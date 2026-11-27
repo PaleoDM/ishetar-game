@@ -1,0 +1,20 @@
+{
+  "_about": "Balance targets for `npm run verify` (qa/balance/run.mjs). Content has no difficulty tier field, so targets live here, keyed by campaign folder id and then encounter id. An encounter with no entry is MEASURE-ONLY: reported, never failing. Edit bands here; see qa/README.md.",
+  "defaults": { "n": 100, "seedBase": "verify", "maxRounds": 60 },
+  "tiers": {
+    "_about": "From power-curve.md 11.2 (full party of five at even level, AI-vs-AI). winRate: the acceptance band. hpLeft: party HP left, mean over wins, as a band; hpTolerance widens it by that much on each side (the guide says 'within 10 points of the tier target'). kos: heroes knocked out per battle, reported with a warning outside the band, never failing.",
+    "normal": { "winRate": [0.95, 1.0], "hpLeft": [0.60, 0.78], "hpTolerance": 0.10, "kos": [0.4, 1.3] },
+    "hard": { "winRate": [0.70, 0.90], "hpLeft": [0.39, 0.52], "hpTolerance": 0.10, "kos": [1.9, 2.6] },
+    "boss": { "winRate": [0.40, 0.65], "hpLeft": [0.25, 0.36], "hpTolerance": 0.10, "kos": [3.2, 3.9] }
+  },
+  "campaigns": {
+    "slice": {
+      "ridge": {
+        "note": "Regression pin, not a design target: the slice is a test campaign with a solo level-3 Wren, so the party-of-five tier bands do not apply. Band is about +/-10 points around the value measured when the gate was built (68%). If you change combat on purpose, re-measure and move the pin.",
+        "n": 200,
+        "winRate": [0.58, 0.78]
+      },
+      "test-waves": { "note": "Building-block test encounter: measure-only." }
+    }
+  }
+}

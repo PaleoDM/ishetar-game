@@ -1,0 +1,5 @@
+{
+  "_about": "How hero units are played in simulated battles. A hero unit has no AI profile or tier of its own, so the runner assigns one from this file. 'profile' and 'tier' must name entries in the campaign's rules.json ai.profiles / ai.tiers; if one is missing the runner falls back to 'hunter' / 'tactical' / the first defined. Per-hero overrides go under 'heroes'. AI-played heroes are a floor for human play (power-curve.md 11.1).",
+  "default": { "profile": "hunter", "tier": "tactical" },
+  "heroes": {}
+}
