@@ -75,9 +75,10 @@ ishetar/
       boot.ts         load the campaign, start both Phaser games
       routes.ts       URL shortcuts
       art.ts          art ids -> texture keys (through the catalog), the boot texture check
-      session.ts      the running game's state
+      artPack.ts      loads content/<pack>/art/index.ts by glob and pack id
+      session.ts      the running game's state, new game, rest, battle write-back
       save.ts         save slots, versioned, migrations, sanitizing
-      party.ts        party <-> companion panel, battle write-back
+      party.ts        the party as the companion panel sees it (the panel's provider)
       story/          conditions, the runner, dialogue line resolution
       field/          field-map helpers (path finding)
       battle/         cutaway bridge, battle messages, the result log, battle URL params
@@ -227,7 +228,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 3. **Shape**: map rows rectangular, every character in the legend; positions in bounds; no two units on one tile; starts and spots on enterable terrain; a level-1 ability for every hero; learnset levels within the growth table; level-gap rows sorted.
 4. **Story legality**: battle-only actions (`spawnWave`, `defeatTag`) only in battle events; field-only actions (moving entities, warps, battles, menus) never in battle events; battle and field triggers never mixed in one event.
 
-Errors name the file and the field: `heroes/wren.json learnset[1]: unknown ability "frost-lanse"`. Warnings (a growth table shorter than the level cap) don't fail the check.
+Errors name the file and the field: `heroes/wren.json learnset[1]: unknown ability "frost-lanse"`. Warnings don't fail the check: a growth table shorter than the level cap, an event that can never run (an earlier event has the same trigger and no condition), actions after `startBattle`.
 
 At boot the engine also checks that every texture key in the art catalog was generated (§5.3). `npm run verify` (mini-phase 3) runs validate-content with the type check, the tests, the balance runner and the screenshot checks.
 
@@ -506,3 +507,5 @@ Adding an optional field with a default is not a format change. Renaming or remo
 | A4 | **Save export/import** for phones that clear storage (D-056). | A JSON download/upload from the save menu. |
 | A5 | **Mid-battle saves.** | Not planned: saves happen on the field. Battle state is not serializable by design (no need). |
 | A6 | **Shared texture memory between the two Phaser games.** | The panel generates its own copy of the textures (module review). Fine at this art size; revisit if boot time grows with the real cast. |
+| A7 | **Entity moves don't persist.** | `moveEntity` moves an NPC for the current visit only; a lasting change is a `when` variant of the entity (the hub-stage pattern). Add persisted positions only if a chapter needs them. |
+| A8 | **Seeing the scenes run.** | The scenes were rebuilt without a browser (the architect has no screen in this sprint). Logic is covered in Node (the story beats, the slice loop, saves, the compiler); the visual check is the PM's, then the screenshot gate in mini-phase 3. |
