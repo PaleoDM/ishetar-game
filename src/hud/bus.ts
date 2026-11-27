@@ -1,0 +1,108 @@
+/**
+ * HUD PANEL CONTRACT. The companion panel sits between the game screen and the controls
+ * (on desktop: under the game screen). It's its own small Phaser game (256 x HUD_HEIGHT native px)
+ * so no scene has to make room for it. Scenes talk to it only through this bus, and the panel
+ * knows nothing about sessions, saves or content.
+ *
+ * - The panel renders `state.party` in every mode. The engine publishes the party on the field
+ *   too: hudBus.set({ mode: 'overworld', title, party }) whenever it changes.
+ * - The battle scene publishes live data with hudBus.set({ mode: 'battle', ... }) whenever it changes,
+ *   and calls hudBus.reset() on shutdown.
+ * - Tapping a party card fires hudBus.onCardTap listeners with that member's id. The field opens
+ *   that hero's status; the battle moves the cursor to that unit.
+ */
+
+export type HudMode = 'overworld' | 'battle' | 'other';
+
+export interface HudCondition {
+  /** Condition id (content). Used for the letter fallback when there is no icon. */
+  id: string;
+  /** Texture key of the 8x8 icon (from the art catalog). If the texture is missing, a letter is drawn. */
+  iconKey: string;
+  turns: number;
+}
+
+export interface HudPartyMember {
+  id: string;
+  name: string;
+  /** Texture key of the 16x16 mini portrait (from the art catalog). */
+  portraitKey: string;
+  level: number;
+  hp: number;
+  maxHp: number;
+  mana: number;
+  maxMana: number;
+  conditions: HudCondition[];
+  knockedOut: boolean;
+  /** True for the unit whose turn it is (battle only). */
+  active?: boolean;
+  /** XP toward the next level (D-051). Shown when present. */
+  xp?: number;
+}
+
+export interface HudTurnEntry {
+  id: string;
+  name: string;
+  portraitKey: string;
+  side: 'hero' | 'monster';
+  knockedOut: boolean;
+  /** True for the unit acting now. */
+  active: boolean;
+  /** True once this unit has already acted this round. */
+  done: boolean;
+}
+
+export interface HudState {
+  mode: HudMode;
+  /** Header text, e.g. a location name or 'Ridge · Round 2'. */
+  title: string;
+  round?: number;
+  /** Battle only: this round's turn order, first to last. */
+  turnOrder?: HudTurnEntry[];
+  /** The party cards. The field and the battle both publish them. */
+  party?: HudPartyMember[];
+}
+
+export const PARTY_SLOTS = 6;
+
+type Listener<T> = (value: T) => void;
+
+class HudBus {
+  private state: HudState = { mode: 'overworld', title: '' };
+  private stateListeners = new Set<Listener<HudState>>();
+  private tapListeners = new Set<Listener<string>>();
+
+  get(): HudState {
+    return this.state;
+  }
+
+  /** Merge a partial update and notify the panel. */
+  set(patch: Partial<HudState>): void {
+    this.state = { ...this.state, ...patch };
+    for (const fn of [...this.stateListeners]) fn(this.state);
+  }
+
+  /** Back to the default (no turn order). Call from the battle's shutdown, then publish the field party. */
+  reset(title = ''): void {
+    this.state = { mode: 'overworld', title };
+    for (const fn of [...this.stateListeners]) fn(this.state);
+  }
+
+  subscribe(fn: Listener<HudState>): () => void {
+    this.stateListeners.add(fn);
+    return () => this.stateListeners.delete(fn);
+  }
+
+  /** Called by the panel when a party card is tapped. */
+  emitCardTap(memberId: string): void {
+    for (const fn of [...this.tapListeners]) fn(memberId);
+  }
+
+  /** Scenes subscribe here; unsubscribe on shutdown. */
+  onCardTap(fn: Listener<string>): () => void {
+    this.tapListeners.add(fn);
+    return () => this.tapListeners.delete(fn);
+  }
+}
+
+export const hudBus = new HudBus();

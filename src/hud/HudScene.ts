@@ -1,0 +1,296 @@
+import Phaser from 'phaser';
+import { NATIVE_WIDTH } from '../config';
+import { StatBar, UiColor, addText, addWindow } from '../ui';
+import { PARTY_SLOTS, hudBus, type HudCondition, type HudPartyMember, type HudState, type HudTurnEntry } from './bus';
+
+/**
+ * COMPANION PANEL: header (location, or turn order in battle) over a 3 x 2 grid of party cards.
+ * A 256 x H native-px game of its own. H is 112 on desktop and fills the space above the controls
+ * on phones (96..320), so the layout is computed from `scale.height` on one fixed grid:
+ *
+ *   4 px outer margin, 4 px gaps, 3 columns of 80 px cards.
+ *   Header: 20 px (compact) / 24 px (roomy) / 36 px (roomy battle, chips carry names).
+ *   Cards fill the remaining height (capped); any extra is shared equally between the gaps.
+ *
+ * Roomy card (height >= 72): 32 px portrait + name / level / conditions, a divider, then labelled
+ * HP, MP and XP rows, each a value line over a full-width bar. The block is centred vertically.
+ * Compact card: 16 px portrait + name / level on one line, then HP and MP rows (bar + numbers).
+ */
+
+const M = 4; // outer margin
+const G = 4; // gap
+const COLS = 3;
+const CARD_W = Math.floor((NATIVE_WIDTH - 2 * M - (COLS - 1) * G) / COLS); // 80
+const CARD_MAX_H = 112;
+const PAD = 6; // inner padding of a card
+const LINE = 8; // font cell height
+const SIDE_COLOR = { hero: 0x3a68d8, monster: 0xc84848 } as const;
+
+interface PanelData {
+  mode: HudState['mode'];
+  title: string;
+  round?: number;
+  order: HudTurnEntry[];
+  party: HudPartyMember[];
+}
+
+interface Hit {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  id: string;
+  flash: Phaser.GameObjects.Rectangle;
+}
+
+type Adder = <T extends Phaser.GameObjects.GameObject>(o: T) => T;
+
+export class HudScene extends Phaser.Scene {
+  private objs: Phaser.GameObjects.GameObject[] = [];
+  private pulsers: Phaser.GameObjects.GameObject[] = [];
+  private hits: Hit[] = [];
+  private sig = '';
+  private unsub: (() => void) | null = null;
+
+  constructor() {
+    super('Hud');
+  }
+
+  create(): void {
+    this.cameras.main.setBackgroundColor(0x0e0c1a);
+    this.unsub = hudBus.subscribe(() => this.refresh());
+    const onResize = () => this.refresh(true);
+    this.scale.on(Phaser.Scale.Events.RESIZE, onResize);
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onTap(p));
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.unsub?.();
+      this.scale.off(Phaser.Scale.Events.RESIZE, onResize);
+      this.input.off('pointerdown');
+    });
+    this.refresh(true);
+  }
+
+  update(time: number): void {
+    const a = 0.55 + 0.45 * Math.sin(time / 260);
+    for (const p of this.pulsers) (p as Phaser.GameObjects.Rectangle).setAlpha(a);
+  }
+
+  // ---------------------------------------------------------------- data
+
+  private current(): PanelData {
+    const s = hudBus.get();
+    const party = (s.party ?? []).slice(0, PARTY_SLOTS);
+    if (s.mode === 'battle') return { mode: s.mode, title: s.title, round: s.round, order: s.turnOrder ?? [], party };
+    return { mode: s.mode, title: s.title, order: [], party };
+  }
+
+  private refresh(force = false): void {
+    const d = this.current();
+    const sig = `${this.scale.height}|${JSON.stringify(d)}`;
+    if (!force && sig === this.sig) return;
+    this.sig = sig;
+    this.build(d);
+  }
+
+  // ---------------------------------------------------------------- layout
+
+  private clear(): void {
+    this.objs.forEach((o) => o.destroy());
+    this.objs = [];
+    this.pulsers = [];
+    this.hits = [];
+  }
+
+  private put<T extends Phaser.GameObjects.GameObject>(o: T): T {
+    this.objs.push(o);
+    return o;
+  }
+
+  private build(d: PanelData): void {
+    this.clear();
+    const H = this.scale.height;
+    const battle = d.mode === 'battle' && d.order.length > 0;
+    const roomy = H >= 2 * 72 + 24 + 2 * M + G;
+    const headerH = !roomy ? 20 : battle ? 36 : 24;
+    this.buildHeader(d, headerH, battle, roomy);
+
+    // Cards fill what's left; any height beyond the cap is shared equally between the gaps.
+    const free = H - (M + headerH + G) - M;
+    const cardH = Math.min(CARD_MAX_H, Math.floor((free - G) / 2));
+    const spare = free - G - 2 * cardH;
+    const gap = G + Math.floor(spare / 3);
+    const top = M + headerH + gap;
+
+    for (let i = 0; i < PARTY_SLOTS; i++) {
+      const col = i % COLS;
+      const row = Math.floor(i / COLS);
+      const x = M + col * (CARD_W + G);
+      const y = top + row * (cardH + gap);
+      const member = d.party[i];
+      if (member) this.buildCard(x, y, cardH, member, d.mode === 'battle');
+      // Slots 1-5 are the party; slot 6 is the rotating guest seat (open when no guest travels with you).
+      else this.buildEmpty(x, y, cardH, i === PARTY_SLOTS - 1 ? 'GUEST' : 'EMPTY');
+    }
+  }
+
+  private buildHeader(d: PanelData, h: number, battle: boolean, roomy: boolean): void {
+    this.put(addWindow(this, M, M, NATIVE_WIDTH - 2 * M, h));
+    const textY = M + Math.floor((h - LINE) / 2);
+
+    if (!battle) {
+      this.put(addText(this, M + PAD + 2, textY, d.title, { color: UiColor.gold }));
+      // Five party seats plus the guest seat; the count is the party proper.
+      const filled = Math.min(d.party.length, PARTY_SLOTS - 1);
+      this.put(addText(this, NATIVE_WIDTH - M - PAD - 2, textY, `PARTY ${filled}/${PARTY_SLOTS - 1}`, { color: UiColor.gray, align: 'right' }));
+      return;
+    }
+
+    // Battle: round label, then the turn order as portrait chips (first to last).
+    const chipY = M + (roomy ? 4 : 2);
+    this.put(addText(this, M + PAD, roomy ? chipY + 4 : textY, `R${d.round ?? 1}`, { color: UiColor.gold }));
+    const pitch = 22;
+    const x0 = M + PAD + 22;
+    const maxChips = Math.floor((NATIVE_WIDTH - M - PAD - x0) / pitch);
+    d.order.slice(0, maxChips).forEach((e, i) => {
+      const x = x0 + i * pitch;
+      const faded = e.knockedOut ? 0.45 : e.done && !e.active ? 0.45 : 1;
+      const back = this.put(this.add.rectangle(x - 1, chipY - 1, 18, 18, e.knockedOut ? 0x484858 : SIDE_COLOR[e.side]).setOrigin(0).setDepth(1001));
+      const face = this.put(this.portrait(x, chipY, e.portraitKey, 1001, 1));
+      back.setAlpha(faded);
+      face.setAlpha(faded);
+      if (e.knockedOut && 'setTint' in face) face.setTint(0x707080);
+      if (e.active) this.pulsers.push(this.put(this.add.rectangle(x - 2, chipY - 2, 20, 20).setOrigin(0).setStrokeStyle(1, UiColor.gold).setDepth(1002)));
+      if (roomy) {
+        const color = e.active ? UiColor.gold : e.knockedOut ? UiColor.dim : UiColor.gray;
+        this.put(addText(this, x + 8, chipY + 19, e.name.slice(0, 3), { align: 'center', color }));
+      }
+    });
+  }
+
+  /** Large (32 px) portrait if one exists for this face, else the 16 px mini at 2x. */
+  private portrait(x: number, y: number, key: string, depth: number, size: 1 | 2): Phaser.GameObjects.Image | Phaser.GameObjects.Rectangle {
+    if (size === 2 && this.textures.exists(`${key}-lg`)) {
+      return this.add.image(x, y, `${key}-lg`).setOrigin(0).setDepth(depth);
+    }
+    if (this.textures.exists(key)) return this.add.image(x, y, key).setOrigin(0).setScale(size).setDepth(depth);
+    return this.add.rectangle(x, y, 16 * size, 16 * size, 0x6070a0).setOrigin(0).setDepth(depth);
+  }
+
+  private buildEmpty(x: number, y: number, h: number, label: string): void {
+    this.put(addWindow(this, x, y, CARD_W, h)).setAlpha(0.35);
+    this.put(addText(this, x + CARD_W / 2, y + Math.floor((h - LINE) / 2), label, { align: 'center', color: UiColor.dim, shadow: false }));
+  }
+
+  private buildCard(x: number, y: number, h: number, m: HudPartyMember, battle: boolean): void {
+    this.put(addWindow(this, x, y, CARD_W, h));
+    const c = this.put(this.add.container(x, y).setDepth(1003));
+    const add: Adder = (o) => {
+      c.add(o);
+      return o;
+    };
+    if (!this.roomyCard(add, h, m)) this.compactCard(add, h, m);
+    if (m.knockedOut) c.setAlpha(0.6);
+
+    if (battle && m.active) {
+      this.pulsers.push(this.put(this.add.rectangle(x - 1, y - 1, CARD_W + 2, h + 2).setOrigin(0).setStrokeStyle(1, UiColor.gold).setDepth(1004)));
+    }
+    const flash = this.put(this.add.rectangle(x, y, CARD_W, h, 0xffffff, 0.45).setOrigin(0).setDepth(1005).setVisible(false));
+    this.hits.push({ x, y, w: CARD_W, h, id: m.id, flash });
+  }
+
+  /**
+   * Tall card (phones): name + level on a full-width row, conditions (when any), then HP and MP
+   * rows (label + value line over a full-width bar), plus XP only when there's comfortable room.
+   * No portrait. Centred vertically. Returns false if it doesn't fit (caller uses compact).
+   */
+  private roomyCard(add: Adder, h: number, m: HudPartyMember): boolean {
+    const ko = m.knockedOut;
+    const inner = CARD_W - 2 * PAD; // 68
+    const right = CARD_W - PAD;
+    const ROW = 16; // value line (8) + 3 + bar (5)
+    const COMFORT = 12; // minimum breathing room left over, top + bottom combined
+    const NAME = LINE + 5;
+    const COND = 11;
+
+    const rows: { label: string; cur: number; max: number; color: number; text: string }[] = [
+      { label: 'HP', cur: ko ? 0 : m.hp, max: m.maxHp, color: UiColor.green, text: `${ko ? 0 : m.hp}/${m.maxHp}` },
+    ];
+    if (m.maxMana > 0) rows.push({ label: 'MP', cur: ko ? 0 : m.mana, max: m.maxMana, color: UiColor.blue, text: `${ko ? 0 : m.mana}/${m.maxMana}` });
+    const hasConds = !ko && m.conditions.length > 0;
+
+    let need = NAME + rows.length * ROW - 3 + (hasConds ? COND : 0);
+    if (need > h - 6) return false;
+    // XP is optional: shown only when the card has comfortable room for it.
+    const showXp = m.xp !== undefined && need + ROW + COMFORT <= h;
+    if (showXp) {
+      rows.push({ label: 'XP', cur: m.xp ?? 0, max: 100, color: UiColor.gold, text: `${m.xp}/100` });
+      need += ROW;
+    }
+    let y = Math.floor((h - need) / 2);
+
+    // Name + level. Names are designed for up to 6 letters (36 px); longer ones are cut neatly.
+    const level = ko ? 'KO' : `Lv ${m.level}`;
+    add(addText(this, PAD, y, fitName(m.name, inner - level.length * 6 - 4), { color: ko ? UiColor.gray : UiColor.white }));
+    add(addText(this, right, y, level, { align: 'right', color: ko ? UiColor.red : UiColor.gold }));
+    y += NAME;
+
+    if (hasConds) {
+      m.conditions.slice(0, 3).forEach((c, i) => this.conditionChip(add, PAD + i * 22, y, c, c.turns));
+      y += COND;
+    }
+
+    // Stat rows.
+    for (const r of rows) {
+      add(addText(this, PAD, y, r.label, { color: UiColor.gray }));
+      add(addText(this, right, y, r.text, { align: 'right', color: ko ? UiColor.dim : UiColor.white }));
+      add(new StatBar(this, PAD + 1, y + LINE + 3, inner - 2, r.cur, r.max, r.color));
+      y += ROW;
+    }
+    return true;
+  }
+
+  private conditionChip(add: Adder, x: number, y: number, cond: HudCondition, turns: number): void {
+    if (cond.iconKey && this.textures.exists(cond.iconKey)) add(this.add.image(x, y, cond.iconKey).setOrigin(0));
+    else add(addText(this, x, y, cond.id.slice(0, 1).toUpperCase(), { color: UiColor.orange }));
+    add(addText(this, x + 10, y, String(turns), { color: UiColor.gray }));
+  }
+
+  /** Short card (desktop strip): name + level on one row, then HP and MP as bar + numbers. No portrait. */
+  private compactCard(add: Adder, h: number, m: HudPartyMember): void {
+    const ko = m.knockedOut;
+    const right = CARD_W - PAD + 1;
+    const rows = m.maxMana > 0 ? 3 : 2;
+    const step = 11;
+    let y = Math.max(4, Math.floor((h - (rows - 1) * step - LINE) / 2));
+    const level = ko ? 'KO' : `Lv${m.level}`;
+    add(addText(this, PAD, y, fitName(m.name, right - PAD - level.length * 6 - 4), { color: ko ? UiColor.gray : UiColor.white }));
+    add(addText(this, right, y, level, { align: 'right', color: ko ? UiColor.red : UiColor.gold }));
+    const bar = (label: string, cur: number, max: number, color: number, yy: number) => {
+      add(addText(this, PAD, yy, label, { color: UiColor.gray }));
+      add(new StatBar(this, PAD + 15, yy + 2, 21, ko ? 0 : cur, max, color)); // leaves 2 px before a 30 px "99/99"
+      add(addText(this, right, yy, `${ko ? 0 : cur}/${max}`, { align: 'right', color: ko ? UiColor.dim : UiColor.white }));
+    };
+    y += step;
+    bar('HP', m.hp, m.maxHp, UiColor.green, y);
+    if (m.maxMana > 0) {
+      y += step;
+      bar('MP', m.mana, m.maxMana, UiColor.blue, y);
+    }
+  }
+
+  // ---------------------------------------------------------------- input
+
+  private onTap(p: Phaser.Input.Pointer): void {
+    const hit = this.hits.find((h) => p.x >= h.x && p.x < h.x + h.w && p.y >= h.y && p.y < h.y + h.h);
+    if (!hit) return;
+    hit.flash.setVisible(true).setAlpha(0.45);
+    this.tweens.add({ targets: hit.flash, alpha: 0, duration: 140, onComplete: () => hit.flash.active && hit.flash.setVisible(false) });
+    hudBus.emitCardTap(hit.id);
+  }
+}
+
+/** Fits a name into `px` pixels of the 6 px-wide font, cutting it with a trailing '.' if needed. */
+function fitName(name: string, px: number): string {
+  const max = Math.max(1, Math.floor(px / 6));
+  return name.length <= max ? name : `${name.slice(0, max - 1)}.`;
+}
