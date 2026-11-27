@@ -1,8 +1,9 @@
 import { type EncounterDef, type Point, getCondition, getEncounter, tuning } from '../campaign';
 import { findPath, getUnit, livingUnits, manhattan, stepCost } from './grid';
-import type { Rng } from './rng';
-import type { BattleOutcome, BattleState, HeroProgress, InitiativeEntry, MemoryKind, TurnEvent, Unit } from './types';
+import { type Rng, createRng } from './rng';
+import type { BattleOutcome, BattleState, HeroProgress, InitiativeEntry, LevelUpInfo, MemoryKind, TargetResult, TurnEvent, Unit, XpAward } from './types';
 import { applyAwards, killXp } from './xp';
+import { tickOrphanZones, tickZones, triggerZonesAtTurnStart, triggerZonesOnMove } from './zones';
 import { createHeroUnit, createMonsterUnit, effectiveStat, endConditionsOnDamage, hasTrait, isRooted } from './units';
 
 const signed = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
@@ -58,6 +59,8 @@ export function createBattleFromUnits(p: BattleParts): BattleState {
     bag: p.bag ?? {},
     contributors: {},
     assists: [],
+    zones: [],
+    zoneSeq: 0,
   };
 }
 
@@ -161,6 +164,7 @@ export function endTurn(s: BattleState): TurnEvent[] {
     else kept.push(c);
   }
   u.conditions = kept;
+  events.push(...tickZones(s, u.id));
   // A boss's resolve against a strong condition wears off over its own turns.
   for (const id of Object.keys(u.resolve)) {
     u.resolve[id] -= 1;
@@ -200,6 +204,7 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
       initiative = startRound(s, rng);
       newRound = true;
       events.push({ type: 'round', round: s.round });
+      events.push(...tickOrphanZones(s));
       const woke = updateAwareness(s);
       if (woke.length) events.push({ type: 'woke', unitIds: woke });
       s.turnIndex = 0;
@@ -240,6 +245,16 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
         break;
       }
     }
+    // Terrain zones: a unit starting its turn inside one is hit by it.
+    if (!downed) {
+      for (const hit of triggerZonesAtTurnStart(s, u, rng)) {
+        events.push({ type: 'zone', unitId: u.id, zoneId: hit.zoneId, result: hit.result, xp: hit.xp, levelUps: hit.levelUps });
+        if (u.knockedOut) {
+          downed = true;
+          break;
+        }
+      }
+    }
     if (downed) {
       if (checkOutcome(s) !== 'ongoing') {
         s.turn = null;
@@ -268,12 +283,17 @@ export interface MoveResult {
   error: string | null;
   path: Point[];
   cost: number;
+  /** What terrain zones did to the unit on the way (once per zone per move). Show these in the box. */
+  zoneHits: TargetResult[];
+  /** XP the zone hits earned for the zone's caster, and the level-ups they caused. */
+  xp: XpAward[];
+  levelUps: LevelUpInfo[];
 }
 
 /** Move the unit along the cheapest path. One move per turn when a turn is active (move + action, either order). */
-export function moveUnit(s: BattleState, unitId: string, to: Point): MoveResult {
+export function moveUnit(s: BattleState, unitId: string, to: Point, rng?: Rng): MoveResult {
   const u = getUnit(s, unitId);
-  const fail = (error: string): MoveResult => ({ ok: false, error, path: [], cost: 0 });
+  const fail = (error: string): MoveResult => ({ ok: false, error, path: [], cost: 0, zoneHits: [], xp: [], levelUps: [] });
   if (s.outcome !== 'ongoing') return fail('battle is over');
   if (u.knockedOut) return fail('knocked out');
   if (s.turn && s.turn.unitId !== unitId) return fail('not this unit\'s turn');
@@ -284,19 +304,25 @@ export function moveUnit(s: BattleState, unitId: string, to: Point): MoveResult 
       s.turn.moved = true;
       s.turn.acted = s.turn.actions >= allowedActions(u, true);
     }
-    return { ok: true, error: null, path: [], cost: 0 };
+    return { ok: true, error: null, path: [], cost: 0, zoneHits: [], xp: [], levelUps: [] };
   }
   if (isRooted(u)) return fail('rooted: cannot move');
   const path = findPath(s, u, to);
   if (!path) return fail('tile not reachable');
   const cost = path.reduce((sum, p) => sum + (Number.isFinite(costOf(s, u, p)) ? costOf(s, u, p) : 0), 0);
+  const from = { x: u.x, y: u.y };
   u.x = to.x;
   u.y = to.y;
   if (s.turn) {
     s.turn.moved = true;
     s.turn.acted = s.turn.actions >= allowedActions(u, true);
   }
-  return { ok: true, error: null, path, cost };
+  // Zone effects need dice. Callers should pass their battle Rng; the fallback is seeded from the
+  // battle state, so a move without one is still reproducible.
+  const strikes = triggerZonesOnMove(s, u, from, path, rng ?? createRng(`move:${s.round}:${unitId}:${s.zoneSeq}:${to.x},${to.y}`));
+  const xp = strikes.flatMap((h) => h.xp);
+  checkOutcome(s);
+  return { ok: true, error: null, path, cost, zoneHits: strikes.map((h) => h.result), xp, levelUps: strikes.flatMap((h) => h.levelUps) };
 }
 
 function costOf(s: BattleState, u: Unit, p: Point): number {

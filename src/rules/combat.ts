@@ -1,4 +1,4 @@
-import { type AbilityDef, type CleanseSpec, type ConditionRider, type Point, getAbility, getCondition, getItem, getMonster, tuning } from '../campaign';
+import { type AbilityDef, type CleanseSpec, type ConditionRider, type Point, getAbility, getCondition, getItem, getZone, tuning } from '../campaign';
 import { type DiceSpec, formatDice, rollDice } from './dice';
 import { checkOutcome, remember, spendAction, wakePack } from './battle';
 import { getUnit, inBounds, landAt, manhattan, pointKey } from './grid';
@@ -6,7 +6,9 @@ import { type BonusRoll, rollDamageEffect } from './roll';
 import type { Rng } from './rng';
 import { shapeTiles } from './shapes';
 import type { Action, ActionResult, BattleState, TargetOutcome, TargetResult, Unit, XpAward } from './types';
-import { abilityDamage, applyPlanned, endConditionsOnDamage, hasCondition, planCondition, riderMagnitude } from './units';
+import { abilityDamage, applyPlanned, hasCondition, planCondition, riderMagnitude } from './units';
+import { applyDamage, blankTarget, condName } from './outcome';
+import { placeZone } from './zones';
 import { applyAwards, damageActionXp, enemyXpFactor, healActionXp, killXp, recordContribution, restoreActionXp, supportXpFactor } from './xp';
 
 // ---- gates (power-curve 15.6) -------------------------------------------------------
@@ -209,33 +211,6 @@ export function validateAction(s: BattleState, actorId: string, action: Action):
 
 // ---- resolution ---------------------------------------------------------------------
 
-function blankTarget(u: Unit, actor: Unit): TargetResult {
-  return {
-    unitId: u.id,
-    name: u.name,
-    x: u.x,
-    y: u.y,
-    outcome: 'none',
-    roll: null,
-    damage: 0,
-    diceRolls: [],
-    healed: 0,
-    manaRestored: 0,
-    hpBefore: u.hp,
-    hpAfter: u.hp,
-    manaBefore: u.mana,
-    manaAfter: u.mana,
-    conditionsApplied: [],
-    conditionsCancelled: [],
-    conditionsEnded: [],
-    conditionsRemoved: [],
-    knockedOut: false,
-    revived: false,
-    friendlyFire: u.side === actor.side && u.id !== actor.id,
-    lines: [],
-  };
-}
-
 function failure(s: BattleState, actor: Unit | undefined, actorId: string, action: Action, error: string): ActionResult {
   return {
     ok: false,
@@ -259,29 +234,6 @@ function failure(s: BattleState, actor: Unit | undefined, actorId: string, actio
     readouts: [],
     outcome: s.outcome,
   };
-}
-
-/** A unit at 0 HP: down, stripped of conditions, and gone from the field if its monster flees at zero. */
-function koUnit(u: Unit): void {
-  u.hp = 0;
-  u.knockedOut = true;
-  u.conditions = [];
-  if (u.kind === 'monster' && getMonster(u.defId).fleesAtZero) u.fled = true;
-}
-
-/** Take HP off a unit, handling knock-out and conditions that end on damage. Returns whether it went down. */
-function applyDamage(u: Unit, amount: number, t: TargetResult, newlyDown: Unit[]): void {
-  u.hp = Math.max(0, u.hp - amount);
-  t.hpAfter = u.hp;
-  if (u.hp === 0 && !u.knockedOut) {
-    koUnit(u);
-    t.knockedOut = true;
-    newlyDown.push(u);
-  } else if (!u.knockedOut) t.conditionsEnded.push(...endConditionsOnDamage(u));
-}
-
-function condName(id: string): string {
-  return getCondition(id).name;
 }
 
 function phrase(t: TargetResult): string {
@@ -365,7 +317,8 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
   const support = supportXpFactor(s, actor);
   const xpTuning = tuning().xp.action;
 
-  for (const id of preview.unitIds) {
+  // A terrain ability has no per-unit effect: it places a zone (below) that acts when units move in.
+  for (const id of ability.verb === 'terrain' ? [] : preview.unitIds) {
     const u = getUnit(s, id);
     const t = blankTarget(u, actor);
     const foe = u.side !== actor.side;
@@ -468,7 +421,20 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     }
   }
 
-  return finish(s, actor, action, ability.id, null, ability.fx, ability.roll, ability.name, preview.tiles, targets, ability.cost, xpCandidates, newlyDown, userGained, userLost);
+  let zonePlaced: ActionResult['zonePlaced'];
+  if (ability.verb === 'terrain' && ability.zone) {
+    const zone = placeZone(s, actor, ability.zone, preview.tiles, activeId === actor.id);
+    zonePlaced = { zoneId: zone.zoneId, uid: zone.uid, tiles: zone.tiles, turns: zone.turnsLeft };
+    if (isHero) xpCandidates.push({ t: blankTarget(actor, actor), amount: xpTuning.zonePlaced * support, detail: `${ability.name}` });
+  }
+
+  const result = finish(s, actor, action, ability.id, null, ability.fx, ability.roll, ability.name, preview.tiles, targets, ability.cost, xpCandidates, newlyDown, userGained, userLost);
+  if (zonePlaced) {
+    result.zonePlaced = zonePlaced;
+    result.summary = result.summary.replace(' (no targets).', `: places ${getZone(zonePlaced.zoneId).name} for ${zonePlaced.turns} turns.`);
+    result.readouts.push(`${getZone(zonePlaced.zoneId).name} for ${zonePlaced.turns} turns`);
+  }
+  return result;
 }
 
 /** Cleanse one unit during an action: remove the conditions, note them, and count them for XP. */

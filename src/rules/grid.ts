@@ -1,5 +1,5 @@
-import { type MoveType, type Point, type TerrainDef, type TerrainKind, baseMove, getCondition, moveCost, terrainOf } from '../campaign';
-import type { BattleState, Unit } from './types';
+import { type MoveType, type Point, type TerrainDef, type TerrainKind, baseMove, getCondition, getZone, moveCost, terrainOf, tuning } from '../campaign';
+import type { BattleState, Unit, ZoneInstance } from './types';
 import { isRooted, unitMoveType } from './units';
 
 /** 4-directional only. */
@@ -23,10 +23,26 @@ export function tileAt(s: BattleState, x: number, y: number): string {
 export function terrainAt(s: BattleState, x: number, y: number): TerrainDef {
   return terrainOf(tileAt(s, x, y));
 }
-/** Land effect (D-046) for whoever stands on (x, y). */
+/** The terrain zones covering a tile. */
+export function zonesAt(s: BattleState, x: number, y: number): ZoneInstance[] {
+  return s.zones.filter((z) => z.tiles.some((p) => p.x === x && p.y === y));
+}
+
+/**
+ * Land effect (D-046) for whoever stands on (x, y): the tile's own, or a zone's if that is higher,
+ * never above `tuning().landEffectCap`.
+ */
 export function landAt(s: BattleState, x: number, y: number): { defense: number; resilience: number } {
   const t = terrainAt(s, x, y);
-  return { defense: t.defense, resilience: t.resilience };
+  let defense = t.defense;
+  let resilience = t.resilience;
+  for (const z of zonesAt(s, x, y)) {
+    const def = getZone(z.zoneId);
+    defense = Math.max(defense, def.landDefense);
+    resilience = Math.max(resilience, def.landResilience);
+  }
+  const cap = tuning().landEffectCap;
+  return { defense: Math.min(cap, defense), resilience: Math.min(cap, resilience) };
 }
 
 export function getUnit(s: BattleState, id: string): Unit {
@@ -76,6 +92,13 @@ export function stepCost(s: BattleState, unit: Unit, x: number, y: number): numb
   let c = tileCost(unitMoveType(unit), kind);
   if (!Number.isFinite(c)) return c;
   for (const t of unit.traits) if (t.kind === 'move-cost' && t.terrainKind === kind) c = Math.min(c, t.cost);
+  // Zones add to the cost of entering their tiles (not for flyers, if the zone is ground only).
+  const flying = unitMoveType(unit) === 'flying';
+  for (const z of zonesAt(s, x, y)) {
+    const def = getZone(z.zoneId);
+    if (def.groundOnly && flying) continue;
+    c += def.extraMoveCost;
+  }
   return c;
 }
 

@@ -85,4 +85,5 @@ export * from './battle';
 export * from './combat';
 export * from './ai';
 export * from './drops';
+export * from './zones';
 export * from './sim';

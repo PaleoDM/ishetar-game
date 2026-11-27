@@ -6,6 +6,7 @@ import { distanceField, foesOf, getUnit, landAt, manhattan, reachableTiles, unit
 import type { Rng } from './rng';
 import { attackOdds, riderTurnsOnSave, saveOdds } from './roll';
 import type { Action, ActionResult, BattleState, Unit } from './types';
+import { zoneDanger } from './zones';
 import { abilityDamage, effectiveStat, hasCondition, statShift } from './units';
 
 export interface AiConsidered {
@@ -226,6 +227,7 @@ function positionTerm(ctx: Ctx, dest: Point): number {
   let t = 0;
   if (tier.seesTerrain) t += (land.defense + 0.5 * land.resilience) * prof.cover;
   if (tier.weighsSafety) t -= threatAt(ctx, dest) * prof.safety * 0.5;
+  if (tier.seesTerrain) t -= zoneDanger(s, ctx.actor, dest);
   return t;
 }
 

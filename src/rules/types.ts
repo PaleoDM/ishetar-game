@@ -128,6 +128,24 @@ export interface Assist {
   kind: 'heal' | 'buff';
 }
 
+/**
+ * A terrain zone on the map (verb 'terrain', power-curve 9): a set of tiles with a land effect, a
+ * movement cost and harmful effects, lasting a few of its caster's turns.
+ */
+export interface ZoneInstance {
+  uid: string;
+  zoneId: string;
+  tiles: Point[];
+  casterId: string;
+  /** The caster's side: a zone's `affects` is relative to it. */
+  side: Side;
+  /** The caster's Magic when cast: the save DC for zone damage and conditions. */
+  magic: number;
+  turnsLeft: number;
+  /** Placed during the caster's own turn: skips the tick at the end of that same turn. */
+  fresh: boolean;
+}
+
 export interface BattleState {
   encounterId: string;
   /** Cutaway backdrop art id from the encounter. */
@@ -152,6 +170,10 @@ export interface BattleState {
   /** enemy unit id -> hero ids who damaged it or put an effect on it (D-051). */
   contributors: Record<string, string[]>;
   assists: Assist[];
+  /** Terrain zones in play. */
+  zones: ZoneInstance[];
+  /** Counter for zone uids. */
+  zoneSeq: number;
 }
 
 export type Action =
@@ -252,6 +274,8 @@ export interface ActionResult {
   summary: string;
   /** Flat roll readouts for the cutaway (target name prefixed when more than one target). */
   readouts: string[];
+  /** A terrain zone this action placed. */
+  zonePlaced?: { zoneId: string; uid: string; tiles: Point[]; turns: number };
   outcome: BattleOutcome;
 }
 
@@ -272,6 +296,9 @@ export type TurnEvent =
       /** Conditions that ended because the unit took damage (Asleep). */
       conditionsEnded: string[];
     }
+  /** A unit starting its turn inside a zone was hit by it. */
+  | { type: 'zone'; unitId: string; zoneId: string; result: TargetResult; xp: XpAward[]; levelUps: LevelUpInfo[] }
+  | { type: 'zone-expired'; zoneId: string; uid: string }
   | { type: 'held'; unitId: string; conditionId: string }
   | { type: 'expired'; unitId: string; conditionId: string }
   | { type: 'skipped'; unitId: string; reason: 'knocked-out' | 'condition'; conditionId?: string };
