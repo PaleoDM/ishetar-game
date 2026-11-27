@@ -43,9 +43,6 @@ interface Perceived {
   value: number;
 }
 
-const GUESS_DEFENSE = 12;
-const GUESS_RESILIENCE = 2;
-const GUESS_MAX_HP = 20;
 
 interface Ctx {
   s: BattleState;
@@ -82,11 +79,11 @@ function perceive(s: BattleState, actor: Unit, foe: Unit, prof: AiProfileDef, ti
     hpFrac = foe.hp / foe.maxHp;
     healer = isHealerUnit(foe);
   } else {
-    defense = GUESS_DEFENSE + (tier.seesTerrain ? land.defense + condDef : 0);
-    resilience = GUESS_RESILIENCE + (tier.seesTerrain ? land.resilience + condRes : 0);
+    defense = tuning().ai.guess.defense + (tier.seesTerrain ? land.defense + condDef : 0);
+    resilience = tuning().ai.guess.resilience + (tier.seesTerrain ? land.resilience + condRes : 0);
     if (tier.knowsHp) {
       hpFrac = foe.hp / foe.maxHp;
-      hp = Math.max(1, Math.round(hpFrac * GUESS_MAX_HP));
+      hp = Math.max(1, Math.round(hpFrac * tuning().ai.guess.maxHp));
     }
     if (tier.usesMemory) {
       defense += Math.min(3, noteCount(actor, 'attack-missed', foe.id)) - Math.min(2, noteCount(actor, 'attack-hit', foe.id)) * 0.5;
@@ -259,8 +256,9 @@ export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice
   const tier = tuning().ai.tiers[actor.tier ?? 'instinct'];
   const perceived = new Map(foes.map((f) => [f.id, perceive(s, actor, f, prof, tier)]));
   const foeThreats = foes.map((f) => {
-    let dmg = 4;
-    let immediate = 1;
+    const guess = tuning().ai.guess;
+    let dmg = guess.threatDamage;
+    let immediate = guess.threatReach;
     if (tier.knowsStats) {
       const range = maxDamageRange(f);
       immediate = range;
@@ -271,7 +269,7 @@ export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice
       }, 1);
       return { reach: unitMove(f) + range, immediate, dmg, pos: f };
     }
-    return { reach: unitMove(f) + 1, immediate, dmg, pos: f };
+    return { reach: unitMove(f) + guess.threatReach, immediate, dmg, pos: f };
   });
   const field = distanceField(s, actor, foes.map((f) => ({ x: f.x, y: f.y })));
   const range = maxDamageRange(actor);

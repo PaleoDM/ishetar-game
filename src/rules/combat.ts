@@ -572,8 +572,9 @@ function finish(
 ): ActionResult {
   const awards: XpAward[] = [];
   if (actor.side === 'hero') {
-    // Area XP (D-051): full for the first (best) target, half for each extra.
-    const useful = xpCandidates.filter((c) => !c.t.friendlyFire && c.amount > 0).sort((a, b) => b.amount - a.amount);
+    // Area XP (D-051): full for the first (best) target, half for each extra. Candidates are only ever
+    // foes the hero hit or allies it helped, so friendly fire (which earns nothing) never gets here.
+    const useful = xpCandidates.filter((c) => c.amount > 0).sort((a, b) => b.amount - a.amount);
     useful.forEach((c, i) => {
       const amount = Math.round(c.amount * (i === 0 ? 1 : tuning().xp.areaExtraTargetFactor));
       if (amount > 0) awards.push({ unitId: actor.id, amount, reason: 'action', detail: c.detail });
