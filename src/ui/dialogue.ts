@@ -1,0 +1,164 @@
+import Phaser from 'phaser';
+import { NATIVE_HEIGHT, NATIVE_WIDTH } from '../config';
+import { input } from '../platform/input';
+import { FONT_CELL_W } from '../art/keys';
+import { C } from '../art/palette';
+import { Menu } from './menu';
+import { PixelText, UI_DEPTH, UiColor } from './text';
+import { UiWindow } from './window';
+import { wrapText } from './wrap';
+
+export interface DialogueLine {
+  speaker?: string;
+  /** A portrait texture key from art/keys.ts PortraitKey (32x32 *Large keys). */
+  portrait?: string;
+  text: string;
+}
+
+/**
+ * Bottom-of-screen dialogue box with typewriter text. A/confirm finishes the line,
+ * then advances. Resolves when the last line is dismissed, then destroys itself.
+ * Long lines are word-wrapped to the box and split into extra pages automatically.
+ */
+export function showDialogue(scene: Phaser.Scene, lines: DialogueLine[]): Promise<void> {
+  return runDialogue(scene, lines).then(() => undefined);
+}
+
+/**
+ * Ask a question in the dialogue box (D-060: questions go through the one text box too).
+ * The question types out in the box; on its last page a small choice menu opens just above the
+ * box's right corner. Resolves with the chosen index. B / cancel picks the last choice ("No").
+ */
+export function askDialogue(scene: Phaser.Scene, line: DialogueLine | string, choices: string[] = ['Yes', 'No']): Promise<number> {
+  const l = typeof line === 'string' ? { text: line } : line;
+  return runDialogue(scene, [l], choices.length ? choices : ['OK']);
+}
+
+const DLG_W = NATIVE_WIDTH - 8;
+const DLG_H = 52;
+
+function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: string[]): Promise<number> {
+  return new Promise((resolve) => {
+    const W = DLG_W;
+    const H = DLG_H;
+    const boxY = NATIVE_HEIGHT - H - 4;
+    const box = new UiWindow(scene, 4, boxY, W, H);
+    box.setDepth(UI_DEPTH + 20);
+
+    // Portrait frame: dark outer line, light bevel, then the 32x32 face.
+    const pFrame = scene.add.graphics();
+    pFrame.fillStyle(C.winInk).fillRect(6, 8, 36, 36);
+    pFrame.fillStyle(C.winLt).fillRect(7, 9, 34, 34);
+    pFrame.fillStyle(C.winMid).fillRect(8, 10, 33, 33);
+    pFrame.fillStyle(C.winDeep).fillRect(8, 10, 32, 32);
+    box.add(pFrame);
+
+    const name = new PixelText(scene, 0, 7, '', { color: UiColor.gold });
+    const body = new PixelText(scene, 0, 19, '');
+    box.add([name, body]);
+
+    // Blinking "more" arrow.
+    const more = scene.add.graphics();
+    more.fillStyle(C.winInk).fillRect(-1, -1, 7, 2).fillRect(0, 1, 5, 1).fillRect(1, 2, 3, 1).fillRect(2, 3, 1, 1);
+    more.fillStyle(UiColor.gold).fillRect(0, 0, 5, 1).fillRect(1, 1, 3, 1).fillRect(2, 2, 1, 1);
+    more.setPosition(W - 13, H - 11);
+    box.add(more);
+
+    let portrait: Phaser.GameObjects.Image | undefined;
+    type Page = { speaker?: string; portrait?: string; text: string };
+    const pages: Page[] = [];
+    for (const line of lines) {
+      const hasPortrait = !!(line.portrait && scene.textures.exists(line.portrait));
+      const tx = hasPortrait ? 48 : 8;
+      const maxLines = line.speaker ? 3 : 4;
+      const wrapped = wrapText(line.text, W - tx - 8).split('\n');
+      for (let i = 0; i < wrapped.length; i += maxLines) {
+        pages.push({ speaker: line.speaker, portrait: hasPortrait ? line.portrait : undefined, text: wrapped.slice(i, i + maxLines).join('\n') });
+      }
+    }
+    if (pages.length === 0) pages.push({ text: '' });
+
+    let i = 0;
+    let shown = 0;
+    let full = '';
+    let blink = 0;
+    let menu: Menu | undefined;
+    let finished = false;
+    const onLastPage = () => i === pages.length - 1;
+
+    const finish = (result: number) => {
+      if (finished) return;
+      finished = true;
+      off();
+      timer.remove();
+      menu?.destroy();
+      box.destroy();
+      resolve(result);
+    };
+    // Question mode: once the last page is fully shown, the choices open above the box corner.
+    const openChoices = () => {
+      if (!choices || menu || finished) return;
+      const width = Math.max(...choices.map((c) => c.length)) * FONT_CELL_W + 26;
+      const height = choices.length * Menu.ROW_H + UiWindow.PAD * 2;
+      menu = new Menu(scene, 4 + W - width, boxY - height, choices.map((label) => ({ label })), {
+        width,
+        onSelect: (k) => finish(k),
+        onCancel: () => finish(choices.length - 1),
+      });
+      menu.setDepth(UI_DEPTH + 25);
+    };
+
+    const timer = scene.time.addEvent({
+      delay: 22,
+      loop: true,
+      callback: () => {
+        if (shown < full.length) {
+          shown++;
+          // newlines and spaces are free so the rhythm follows the letters
+          while (shown < full.length && (full[shown - 1] === '\n' || full[shown - 1] === ' ')) shown++;
+          body.setText(full.slice(0, shown));
+          if (shown >= full.length && choices && onLastPage()) openChoices();
+        }
+        blink = (blink + 1) % 24;
+        more.setVisible(shown >= full.length && blink < 14 && !(choices && onLastPage()));
+      },
+    });
+    const render = () => {
+      const page = pages[i];
+      portrait?.destroy();
+      portrait = undefined;
+      let tx = 8;
+      if (page.portrait) {
+        portrait = scene.add.image(8, 10, page.portrait).setOrigin(0);
+        box.add(portrait);
+        tx = 48;
+      }
+      pFrame.setVisible(!!page.portrait);
+      name.setX(tx).setText(page.speaker ?? '');
+      body.setX(tx).setY(page.speaker ? 19 : 8);
+      full = page.text;
+      shown = 0;
+      body.setText('');
+      more.setVisible(false);
+      if (full.length === 0 && choices && onLastPage()) openChoices();
+    };
+    const off = input.onPress((a) => {
+      if (menu || finished) return; // the choice menu owns input once it is open
+      if (a !== 'confirm' && a !== 'cancel') return;
+      if (shown < full.length) {
+        shown = full.length;
+        body.setText(full);
+        if (choices && onLastPage()) openChoices();
+        return;
+      }
+      if (choices && onLastPage()) {
+        openChoices();
+        return;
+      }
+      i++;
+      if (i >= pages.length) finish(-1);
+      else render();
+    });
+    render();
+  });
+}
