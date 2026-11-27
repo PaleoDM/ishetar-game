@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ishetar · Desktop + Android preview</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: #0e0d16; color: #c9c4e6; font: 12px/1.3 system-ui, sans-serif; }
+      #bar {
+        height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 10px; white-space: nowrap; overflow: hidden;
+        background: #1a1828; border-bottom: 1px solid #2c2944;
+      }
+      #hint { margin-left: auto; color: #6d6890; overflow: hidden; text-overflow: ellipsis; }
+      #bar b { color: #f0ecff; }
+      #bar select, #bar button {
+        background: #2c2944; color: #f0ecff; border: 1px solid #3f3a62; border-radius: 4px; padding: 3px 6px; font: inherit;
+      }
+      #stage { height: calc(100% - 36px); display: flex; gap: 12px; padding: 12px; }
+      .col { display: flex; flex-direction: column; min-width: 0; }
+      .label { margin-bottom: 6px; color: #8c86b0; }
+      #desk { flex: 1 1 auto; }
+      #desk iframe { flex: 1 1 auto; width: 100%; border: 1px solid #2c2944; border-radius: 6px; background: #000; }
+      #phone { flex: 0 0 auto; align-items: center; }
+      #device {
+        position: relative; border: 10px solid #05050a; border-radius: 28px; background: #05050a;
+        box-shadow: 0 0 0 2px #2c2944; transform-origin: top center;
+      }
+      #device iframe { display: block; border: 0; border-radius: 18px; background: #000; }
+    </style>
+  </head>
+  <body>
+    <div id="bar">
+      <b>Preview</b>
+      <label>Scene
+        <select id="scene">
+          <option value="field">Overworld</option>
+          <option value="battle">Battle</option>
+          <option value="cutaway">Cutaway</option>
+        </select>
+      </label>
+      <label>Phone
+        <select id="size">
+          <option value="412x900x2.625">Motorola Razr, inner screen (412×900, 2.6x)</option>
+        </select>
+      </label>
+      <button id="reload">Reload both</button>
+      <span id="hint">Phone sizes simulate each device's real pixel density, so pixels can look slightly uneven here. On the device they're crisp.</span>
+    </div>
+    <div id="stage">
+      <div class="col" id="desk">
+        <div class="label">Desktop (keyboard)</div>
+        <iframe id="deskFrame" title="Desktop view"></iframe>
+      </div>
+      <div class="col" id="phone">
+        <div class="label" id="phoneLabel">Motorola Razr (touch pad)</div>
+        <div id="device"><iframe id="phoneFrame" title="Android phone view"></iframe></div>
+      </div>
+    </div>
+    <script>
+      const sceneSel = document.getElementById('scene');
+      const sizeSel = document.getElementById('size');
+      const desk = document.getElementById('deskFrame');
+      const phone = document.getElementById('phoneFrame');
+      const device = document.getElementById('device');
+      const params = new URLSearchParams(location.search);
+      if (params.get('scene')) sceneSel.value = params.get('scene');
+      const extra = [...params].filter(([k]) => k !== 'scene').map(([k, v]) => `&${k}=${encodeURIComponent(v)}`).join('');
+
+      function load() {
+        const s = sceneSel.value;
+        desk.src = `./index.html?scene=${s}&pad=0${extra}`;
+        const dpr = sizeSel.value.split('x')[2];
+        phone.src = `./index.html?scene=${s}&pad=1&dpr=${dpr}${extra}`;
+        history.replaceState(null, "", `?scene=${s}${extra}`);
+      }
+      function fit() {
+        const [w, h] = sizeSel.value.split('x').map(Number);
+        phone.style.width = w + 'px';
+        phone.style.height = h + 'px';
+        const availH = window.innerHeight - 36 - 24 - 22; // bar, padding, label
+        const availW = (window.innerWidth - 36) * 0.45; // phone gets at most ~45% of the width
+        const scale = Math.min(1, availH / (h + 20), availW / (w + 20));
+        device.style.transform = `scale(${scale})`;
+        // Reserve the scaled footprint so the desktop column gets the rest.
+        device.parentElement.style.width = (w + 20) * scale + 'px';
+        device.style.marginBottom = -(h + 20) * (1 - scale) + 'px';
+      }
+      sceneSel.addEventListener('change', load);
+      sizeSel.addEventListener('change', () => { fit(); load(); });
+      document.getElementById('reload').addEventListener('click', load);
+      window.addEventListener('resize', fit);
+      fit();
+      load();
+    </script>
+  </body>
+</html>

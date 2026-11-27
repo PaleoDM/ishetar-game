@@ -1,0 +1,730 @@
+/**
+ * COMPILED CAMPAIGN CONTENT: the shapes the rules engine and the scenes read.
+ *
+ * A campaign folder (content/<id>/) is JSON on disk. src/campaign/schema.ts validates those files
+ * (zod), and src/campaign/compile.ts turns them into one `Campaign` object of these types: dice
+ * strings parsed, map rows expanded to terrain grids, defaults filled in, every reference checked.
+ * Nothing in here is campaign-specific; ids are plain strings that the content defines.
+ *
+ * Layering: this module and the rest of src/campaign import nothing else from src/. The rules
+ * engine (src/rules) reads content only through src/campaign/index.ts. See docs/architecture.md.
+ */
+
+// ---------------------------------------------------------------------------------------------
+// Basics
+// ---------------------------------------------------------------------------------------------
+
+export interface Point {
+  x: number;
+  y: number;
+}
+
+/** Structured dice: fixed + count d sides. {fixed:4,count:1,sides:4} is "4+1d4". */
+export interface DiceSpec {
+  fixed: number;
+  count: number;
+  sides: number;
+}
+
+export type Side = 'hero' | 'enemy';
+export type Facing = 'up' | 'down' | 'left' | 'right';
+
+/** The five stats a condition, a rune or a tonic can shift. HP and Mana are pools, not stats. */
+export type StatKey = 'attack' | 'defense' | 'magic' | 'resilience' | 'speed';
+export const STAT_KEYS: readonly StatKey[] = ['attack', 'defense', 'magic', 'resilience', 'speed'];
+
+/** Movement type id from movement.json (D-045: 'foot', 'armored', 'skirmisher', 'flying', ...). */
+export type MoveType = string;
+/** Terrain kind id from movement.json ('open', 'rough', 'water', 'blocked', ...). */
+export type TerrainKind = string;
+/** AI profile id from rules.json (D-054: 'brute', 'hunter', 'caster', ...). */
+export type AiProfileId = string;
+/** AI intelligence tier id from rules.json ('instinct', 'cunning', 'tactical'). */
+export type AiTier = string;
+
+// ---------------------------------------------------------------------------------------------
+// Rules tuning (rules.json) and movement (movement.json)
+// ---------------------------------------------------------------------------------------------
+
+export interface AiProfileDef {
+  damage: number;
+  ko: number;
+  targetValue: number;
+  safety: number;
+  cover: number;
+  friendly: number;
+  support: number;
+  approach: number;
+  rangePref: 'melee' | 'mid' | 'max';
+  huntsHealers: boolean;
+  lowHpFocus: number;
+  stickToAllies: number;
+}
+
+export interface AiTierDef {
+  topK: number;
+  spread: number;
+  decay: number;
+  knowsHp: boolean;
+  knowsStats: boolean;
+  usesMemory: boolean;
+  seesTerrain: boolean;
+  weighsSafety: boolean;
+}
+
+/** One row of the level-gap table (D-051). gap = hero level - enemy level. */
+export interface LevelGapRow {
+  /** This row applies when gap <= gapAtMost (rows are sorted ascending; the last row catches the rest). */
+  gapAtMost: number;
+  multiplier: number;
+}
+
+export interface RulesTuning {
+  /** Equipped ability slots per hero (D-047). Slot 1 is the free attack (D-048). */
+  abilitySlots: number;
+  xp: {
+    perLevel: number;
+    killBonus: number;
+    areaExtraTargetFactor: number;
+    action: {
+      attackHit: number;
+      attackCrit: number;
+      attackMiss: number;
+      saveFailed: number;
+      savePassed: number;
+      conditionLanded: number;
+      buffApplied: number;
+      healBase: number;
+      healCap: number;
+      restoreBase: number;
+      restoreCap: number;
+      /** XP for removing a condition from an ally (cleanse), before scaling. */
+      cleanse: number;
+      /** XP for placing a terrain zone, before scaling. */
+      zonePlaced: number;
+    };
+    levelGap: LevelGapRow[];
+    /**
+     * X(L), power-curve.md §12.2: a multiplier on every XP earned from an enemy of level L
+     * (action XP and kill bonus), stacked with the level-gap multiplier. Index 0 = level 1.
+     * Levels past the end use the last entry. A monster's own `xpValue` overrides it.
+     */
+    valueByEnemyLevel: number[];
+    /** Kill-bonus multiplier by AI profile (power-curve.md §12.2: boss x4, caster x1.2, support x1.5). */
+    killBonusByProfile: Record<AiProfileId, number>;
+  };
+  drops: {
+    nextBattleBonus: number;
+    maxChance: number;
+  };
+  ai: {
+    alertBase: number;
+    alertGrowth: number;
+    koPoints: number;
+    /** What a non-Tactical AI assumes about stats it can't see (prototype ai.ts constants). */
+    guess: { defense: number; resilience: number; maxHp: number; threatDamage: number; threatReach: number };
+    profiles: Record<AiProfileId, AiProfileDef>;
+    tiers: Record<AiTier, AiTierDef>;
+  };
+  conditions: {
+    /** Total shift to any one stat from conditions is capped at +/- this (power-curve.md §7.2). */
+    statShiftCap: number;
+    /** A weak condition on a boss lasts at most this many turns (§7.3). */
+    bossWeakTurnCap: number;
+    /** After a boss weakens a strong condition, that condition can't land again for this many turns. */
+    bossResolveTurns: number;
+  };
+  /** Land effect from terrain and zones never exceeds this (D-046: +2 at most). */
+  landEffectCap: number;
+}
+
+export interface MovementTable {
+  /** Everyone's base Move (D-045). */
+  baseMove: number;
+  kinds: TerrainKind[];
+  /** cost[moveType][kind]: tiles of Move to enter. Infinity = can't enter. */
+  cost: Record<MoveType, Record<TerrainKind, number>>;
+  /** Movement type the party walks with on hubs and overland maps. */
+  fieldMoveType: MoveType;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Terrain (terrain.json)
+// ---------------------------------------------------------------------------------------------
+
+export interface TerrainDef {
+  id: string;
+  kind: TerrainKind;
+  /** Land effect (D-046): added to the occupant's Defense. */
+  defense: number;
+  /** Land effect: added to the occupant's Resilience. */
+  resilience: number;
+  label: string;
+  /** Art tile id (art catalog `tiles`). */
+  tile: string;
+  /** Optional animation frames (art tile ids) cycled on field and battle maps, e.g. water. */
+  animate?: string[];
+}
+
+// ---------------------------------------------------------------------------------------------
+// Conditions (conditions.json) and zones (zones.json)
+// ---------------------------------------------------------------------------------------------
+
+export interface ConditionDef {
+  id: string;
+  name: string;
+  kind: 'buff' | 'debuff';
+  /** D-043 / power-curve §7.2: a passed save halves a weak condition (min 1) and cancels a strong one. */
+  strength: 'weak' | 'strong';
+  /** Art icon id (art catalog `icons`), shown with a turn counter. */
+  icon: string;
+  /**
+   * Default magnitude: the size of each stat shift, or the damage per turn of a damage-over-time
+   * condition. A rider or an item can set its own (ConditionRider.magnitude / magnitudeByLevel).
+   */
+  magnitude: number;
+  /** Stat shifts as signs (or multipliers): the effective shift is shifts[stat] * magnitude. */
+  shifts: Partial<Record<StatKey, number>>;
+  /** Move multiplier (Slowed 0.5, rounded down). */
+  moveMultiplier?: number;
+  /** Can't move at all (Rooted). */
+  noMove?: boolean;
+  /** Skips its turn (Held, Asleep). */
+  skipsTurn?: boolean;
+  /** Ends the moment the holder takes damage (Asleep). */
+  endsOnDamage?: boolean;
+  /** Ends when the holder uses a damaging ability (Hidden). */
+  endsOnAttack?: boolean;
+  /** Damage over time: `magnitude` damage at the start of the holder's turn (Burning, Poisoned). */
+  dot?: boolean;
+  /** Extra damage dice added to the holder's damaging abilities (Hidden's sneak attack, §Azrael). */
+  bonusDamage?: DiceSpec;
+  /** Condition ids the holder is immune to while this lasts (Aura of Purity). */
+  grantsImmunity: string[];
+  /** Movement type the holder uses while this lasts (Wings of Dawn: 'flying'). */
+  moveTypeOverride?: MoveType;
+  /** Boss rule (D-043, §7.3): on a boss this lands as another condition instead. null = no change. */
+  bossWeakensTo: { id: string; turns: number } | null;
+  /** How much the AI values landing this (HP-ish points). */
+  aiValue: number;
+  description: string;
+}
+
+export interface ConditionRider {
+  id: string;
+  turns: number;
+  /** Turns if the save is passed. 0 cancels it. Default: weak halves (min 1), strong cancels. */
+  savedTurns?: number;
+  /** Overrides the condition's magnitude. */
+  magnitude?: number;
+  /** Magnitude by the source's level: the last entry with level <= source level wins. */
+  magnitudeByLevel?: { level: number; magnitude: number }[];
+}
+
+/** A terrain zone that an ability places on its shape's tiles (verb 'terrain', D-047, power-curve §9). */
+export interface ZoneDef {
+  id: string;
+  name: string;
+  /** Art id of the tile overlay drawn on each zone tile (art catalog `overlays`). */
+  overlay: string;
+  /** Land effect inside the zone. Combined with the tile's own as the higher of the two. */
+  landDefense: number;
+  landResilience: number;
+  /** Extra Move cost to enter a zone tile. */
+  extraMoveCost: number;
+  /** Flying units ignore the zone's movement cost, entry damage and entry condition. */
+  groundOnly: boolean;
+  /** Damage once per move that enters the zone (not per tile). */
+  damageOnEnter?: DiceSpec;
+  /** Damage to a unit that starts its turn inside. */
+  damageAtTurnStart?: DiceSpec;
+  /** Condition applied to a unit that enters, or starts its turn inside. */
+  condition?: ConditionRider;
+  /** Zone damage and conditions allow a save against the caster's Magic (half damage, weakened condition). */
+  save: boolean;
+  /** Who the zone's harmful effects hit, relative to the caster's side. Land effects help everyone inside. */
+  affects: 'enemies' | 'allies' | 'all';
+  /** How hard the AI avoids ending a move inside (HP-ish points per turn). */
+  aiAvoid: number;
+  description: string;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Abilities (abilities.json)
+// ---------------------------------------------------------------------------------------------
+
+export type AbilityVerb = 'damage' | 'heal' | 'buff' | 'debuff' | 'restore' | 'terrain';
+export type ShapeKind = 'single' | 'cross' | 'diamond' | 'square' | 'line' | 'cone' | 'self';
+export type RollType = 'attack' | 'save' | 'none';
+export type FriendlyFire = 'enemies' | 'allies' | 'all';
+/**
+ * What the player or AI aims at:
+ *  self      no aim; centred on / applied to the caster
+ *  enemy     a living enemy unit's tile
+ *  ally      an ally's tile (the caster counts; knocked-out allies count for heals)
+ *  unit      any unit's tile
+ *  ground    any tile in range (area spells placed within range)
+ *  direction any tile; its direction from the caster picks line/cone orientation
+ */
+export type TargetKind = 'self' | 'enemy' | 'ally' | 'unit' | 'ground' | 'direction';
+/** Art fx id (art catalog `fx`), or 'none'. */
+export type FxHint = string;
+
+/** Removes conditions (the Restore verb's cleanse; Antidote, Celestial Tears). */
+export interface CleanseSpec {
+  /** How many to remove; 'all' removes every match. Highest aiValue first. */
+  count: number | 'all';
+  /** Which kinds qualify. Default ['debuff']. */
+  kinds: ('buff' | 'debuff')[];
+  /** If set, only these condition ids qualify. */
+  ids?: string[];
+}
+
+/** Preconditions on using an ability (power-curve §15.6, heroes.md Azrael). */
+export interface AbilityGates {
+  /** The user must not have moved this turn (Psychic Volley, Deathblow, Phantom Blades). */
+  notMoved?: boolean;
+  /** The user must hold all of these conditions (Deathblow: 'hidden'). */
+  userHas?: string[];
+  /** The user must hold none of these. */
+  userLacks?: string[];
+}
+
+/** What using an ability does to its user afterwards (Deathblow leaves Azrael Exposed 1 turn). */
+export interface AfterUse {
+  /** Conditions the user gains. */
+  userGains: ConditionRider[];
+  /** Condition ids the user loses (consumed). */
+  userLoses: string[];
+}
+
+export interface AbilityDef {
+  id: string;
+  name: string;
+  verb: AbilityVerb;
+  shape: ShapeKind;
+  /** Placement range for placed shapes; length for line; ignored for cone and self. */
+  range: number;
+  /** Pool cost (Mana or Ki). 0 = free. */
+  cost: number;
+  roll: RollType;
+  target: TargetKind;
+  damage?: DiceSpec;
+  /** Cantrip-style scaling (D-048): the last entry whose level <= unit level wins. */
+  damageByLevel?: { level: number; damage: DiceSpec }[];
+  heal?: DiceSpec;
+  /** Pool restore (Mana or Ki). */
+  restore?: DiceSpec;
+  /** Condition rider: on a hit, or on a failed save (weakened on a pass), or always for roll 'none'. */
+  condition?: ConditionRider;
+  /** Condition removal (Restore verb). */
+  cleanse?: CleanseSpec;
+  /** Terrain zone placed on the shape's tiles (Terrain verb). */
+  zone?: { id: string; turns: number };
+  gates: AbilityGates;
+  afterUse: AfterUse;
+  friendlyFire: FriendlyFire;
+  fx: FxHint;
+  description: string;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Traits (hero, monster and gear building blocks)
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Rule-bending traits. Each kind is an engine building block; content combines them.
+ * A new kind needs engine code (docs/architecture.md "Extension rules").
+ */
+export type TraitDef =
+  /** Azrael's Steady Hands (D-045, D-070): extra actions on a turn the unit doesn't move. */
+  | { kind: 'extra-action-if-stationary'; actions: number }
+  /** Immune to these conditions (Amulet of Purity, D-053). */
+  | { kind: 'immune'; conditions: string[] }
+  /** Entering terrain of this kind costs this much (Pathfinder's Boots: rough costs 1). */
+  | { kind: 'move-cost'; terrainKind: TerrainKind; cost: number }
+  /** Attacks crit on a natural `min` or higher (D-043: some classes crit on 19-20). */
+  | { kind: 'crit-range'; min: number };
+
+// ---------------------------------------------------------------------------------------------
+// Items, gear, runes (items.json, gear.json, runes.json)
+// ---------------------------------------------------------------------------------------------
+
+export interface ItemDef {
+  id: string;
+  name: string;
+  /** consumable: healing, restores, cures. tonic: a short battle buff (D-053). key: story items, never used. */
+  kind: 'consumable' | 'tonic' | 'key';
+  rarity: 'common' | 'uncommon' | 'rare';
+  heal?: DiceSpec;
+  /** Healing an item does can revive a knocked-out ally. */
+  revives: boolean;
+  restoreMana?: DiceSpec;
+  cleanse?: CleanseSpec;
+  /** Condition the item applies to its target (tonics). */
+  condition?: ConditionRider;
+  /** Can be used outside battle (pause menu). */
+  field: boolean;
+  description: string;
+}
+
+/** Unique rule-bending gear, one slot per hero (D-053). Never adds a number. */
+export interface GearDef {
+  id: string;
+  name: string;
+  traits: TraitDef[];
+  description: string;
+}
+
+/** A +1 to one stat, one slot per hero, placed by hand (D-053). */
+export interface RuneDef {
+  id: string;
+  name: string;
+  stat: StatKey;
+  amount: number;
+  description: string;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Heroes (heroes/*.json) and monsters (monsters.json)
+// ---------------------------------------------------------------------------------------------
+
+export interface StatRow {
+  maxHp: number;
+  maxMana: number;
+  attack: number;
+  defense: number;
+  magic: number;
+  resilience: number;
+  speed: number;
+}
+
+export interface HeroDef {
+  id: string;
+  name: string;
+  className: string;
+  moveType: MoveType;
+  /** Art id (art catalog `characters`): map sprite, battle sprite, mini and large portrait. */
+  art: string;
+  /** What the pool is called in the UI ('Mana', 'Ki'). Empty string = no pool. */
+  poolName: string;
+  /** growth[level - 1] = exact stats at that level (D-052). Length is the hero's level cap. */
+  growth: StatRow[];
+  /** Abilities unlocked at a level (D-047). Until the player chooses, the first learned fill the slots. */
+  learnset: { level: number; abilityId: string }[];
+  traits: TraitDef[];
+  /** Guest-seat characters (storyboard §4.6) join and leave by story event. */
+  guest: boolean;
+  description: string;
+}
+
+export interface MonsterDef {
+  id: string;
+  name: string;
+  level: number;
+  profile: AiProfileId;
+  tier: AiTier;
+  moveType: MoveType;
+  /** Art id (art catalog `characters`). */
+  art: string;
+  stats: StatRow;
+  abilities: string[];
+  immune: string[];
+  traits: TraitDef[];
+  /** Boss rules apply (D-043 boss weakening, §7.3). */
+  boss: boolean;
+  /** Overrides rules.xp.valueByEnemyLevel for this monster. */
+  xpValue?: number;
+  /** Overrides rules.xp.killBonusByProfile for this monster. */
+  killBonusMultiplier?: number;
+  /** Drop table id (drops.json), or null for none. */
+  drops: string | null;
+  /** Leaves the field at 0 HP instead of lying knocked out (storyboard §6.3: the T-rex, the peryton). Counts as down. */
+  fleesAtZero: boolean;
+  description: string;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Drops (drops.json)
+// ---------------------------------------------------------------------------------------------
+
+export interface DropTable {
+  id: string;
+  /** Base chance this enemy drops something. */
+  chance: number;
+  entries: { itemId: string; weight: number }[];
+}
+
+// ---------------------------------------------------------------------------------------------
+// Encounters (encounters/*.json): battle maps and waves
+// ---------------------------------------------------------------------------------------------
+
+export interface EncounterEnemy {
+  monster: string;
+  x: number;
+  y: number;
+  /** Units sharing a pack wake together (D-054). Default: one pack per wave. */
+  pack?: string;
+  /** Story-event handle, e.g. for "when the master goes down" (unitDown triggers, defeatTag action). */
+  tag?: string;
+  /** Starts awake. Default false for the first wave, true for later waves. */
+  awake?: boolean;
+}
+
+export type WaveTrigger =
+  /** When every enemy on the field is down (and the battle would otherwise be won). */
+  | { type: 'cleared' }
+  /** At the start of this round (or earlier, if the field is cleared first). */
+  | { type: 'round'; round: number }
+  /** Only when a story event fires `spawnWave`. */
+  | { type: 'event' };
+
+export interface WaveDef {
+  id: string;
+  trigger: WaveTrigger;
+  enemies: EncounterEnemy[];
+}
+
+export interface EncounterDef {
+  id: string;
+  name: string;
+  width: number;
+  height: number;
+  /** Cutaway backdrop art id (art catalog `backdrops`). */
+  backdrop: string;
+  /** tiles[y][x] = terrain id. */
+  tiles: string[][];
+  heroStarts: Point[];
+  /** Where a guest starts. Defaults to the next free hero start. */
+  guestStart?: Point;
+  /** The first wave, on the field at the start. */
+  enemies: EncounterEnemy[];
+  /** Later waves (storyboard: "two waves", "in waves"). */
+  waves: WaveDef[];
+}
+
+// ---------------------------------------------------------------------------------------------
+// Field maps (maps/*.json): hubs and overland maps (D-055)
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Something placed on a field map: an NPC, an object (shrine, sign, chest-less scenery), or a
+ * marker (a monster pack that starts a battle). Story events refer to it by `id`.
+ */
+export interface MapEntity {
+  id: string;
+  kind: 'npc' | 'object' | 'marker';
+  /** NPC definition id (npcs.json) for kind 'npc': name, art and portrait come from there. */
+  npc?: string;
+  /** Art id: a character (map sprite) for npcs and markers, an object for objects. */
+  art: string;
+  at: Point;
+  facing: Facing;
+  /** Blocks walking. */
+  solid: boolean;
+  /** Shown only while this holds (hub stages, cleared packs). Re-checked after every story event. */
+  when?: Condition;
+  /** Idle animation: 'step' alternates walk frames (monster packs), 'sway' turns slowly (NPCs), 'none'. */
+  idle: 'step' | 'sway' | 'none';
+}
+
+/** Rows that replace part of the map while a condition holds (hub stages: D-055 one hub that changes). */
+export interface TilePatch {
+  when: Condition;
+  at: Point;
+  tiles: string[][];
+}
+
+export interface MapDef {
+  id: string;
+  name: string;
+  kind: 'hub' | 'overland';
+  width: number;
+  height: number;
+  /** tiles[y][x] = terrain id. */
+  tiles: string[][];
+  patches: TilePatch[];
+  entities: MapEntity[];
+  /** Named spots for warps and story moves. */
+  spots: Record<string, { x: number; y: number; facing: Facing }>;
+}
+
+export interface NpcDef {
+  id: string;
+  name: string;
+  /** Map sprite art id. */
+  art: string;
+  /** Large portrait art id for the dialogue box, if any. */
+  portrait?: string;
+  /** Services this NPC offers (engine building blocks). */
+  services: ServiceKind[];
+  description: string;
+}
+
+/** NPC services (D-047, D-053, D-055). Each is an engine building block with its own menu. */
+export type ServiceKind = 'rest' | 'save' | 'blacksmith' | 'relearner';
+
+// ---------------------------------------------------------------------------------------------
+// Dialogue (dialogue/*.json) and illustrations (illustrations/*.json)
+// ---------------------------------------------------------------------------------------------
+
+export interface DialogueLine {
+  /** NPC id or hero id (name and portrait come from there), or a plain label like "Sign". */
+  speaker?: string;
+  /** Large portrait art id; overrides the speaker's. */
+  portrait?: string;
+  text: string;
+}
+
+export interface DialogueDef {
+  id: string;
+  lines: DialogueLine[];
+}
+
+/** A full-screen illustrated cutscene (D-075): one picture, light motion, narration in the box. */
+export interface IllustrationDef {
+  id: string;
+  /** Illustration art id (art catalog `illustrations`, or a backdrop id until the art exists). */
+  art: string;
+  motion: 'none' | 'pan-left' | 'pan-right' | 'pan-up' | 'flicker';
+  narration: DialogueLine[];
+}
+
+// ---------------------------------------------------------------------------------------------
+// Story events (events/*.json): triggers, conditions, actions
+// ---------------------------------------------------------------------------------------------
+
+export type Condition =
+  | { flag: string }
+  | { notFlag: string }
+  | { var: string; eq?: number; gte?: number; lte?: number }
+  | { item: string; atLeast: number }
+  | { inParty: string }
+  | { all: Condition[] }
+  | { any: Condition[] }
+  | { not: Condition };
+
+export type Trigger =
+  /** A pressed (or tapped) while facing an entity. */
+  | { on: 'interact'; map: string; entity: string }
+  /** The player ends a step next to an entity. */
+  | { on: 'approach'; map: string; entity: string }
+  /** The player ends a step on one of these tiles. */
+  | { on: 'step'; map: string; tiles: Point[] }
+  /** The player arrives on a map (new game, warp, return from battle). */
+  | { on: 'enterMap'; map: string }
+  /** A new game starts (before the first map is shown). */
+  | { on: 'newGame' }
+  /** Battle-scoped triggers. */
+  | { on: 'battleStart'; encounter: string }
+  | { on: 'round'; encounter: string; round: number }
+  | { on: 'unitDown'; encounter: string; tag?: string; monster?: string }
+  /** Back on the field after a battle (the field scene runs these on arrival). */
+  | { on: 'victory'; encounter: string }
+  | { on: 'defeat'; encounter: string };
+
+export type StoryAction =
+  /** Dialogue, always through the one text box (D-060). */
+  | { do: 'say'; dialogue?: string; lines?: DialogueLine[] }
+  /** A question in the box with a choice menu; each choice runs its own actions. */
+  | { do: 'ask'; line: DialogueLine; choices: { label: string; then: StoryAction[] }[] }
+  | { do: 'if'; cond: Condition; then: StoryAction[]; else?: StoryAction[] }
+  | { do: 'setFlag'; flag: string; value?: boolean }
+  | { do: 'clearFlag'; flag: string }
+  | { do: 'setVar'; name: string; value: number }
+  | { do: 'addVar'; name: string; amount: number }
+  | { do: 'giveItem'; item: string; count?: number }
+  | { do: 'takeItem'; item: string; count?: number }
+  | { do: 'giveGear'; gear: string }
+  | { do: 'giveRune'; rune: string }
+  /** Party: a hero joins or leaves the roster, or a guest takes or leaves the guest seat. */
+  | { do: 'heroJoin'; hero: string; level?: number }
+  | { do: 'heroLeave'; hero: string }
+  | { do: 'guestJoin'; hero: string; level?: number }
+  | { do: 'guestLeave' }
+  /** Field: move or turn an entity, turn it to face the player, move the player. */
+  | { do: 'moveEntity'; entity: string; path: Point[] }
+  | { do: 'faceEntity'; entity: string; facing: Facing | 'player' }
+  | { do: 'warp'; map: string; spot?: string; at?: Point; facing?: Facing }
+  /** Hub stage (D-055): sets the var `stage:<map>`; entities and patches test it with `when`. */
+  | { do: 'setStage'; map: string; stage: number }
+  /** Services (D-047): shrine rest, the save menu or a direct save, blacksmith, relearner. */
+  | { do: 'rest' }
+  | { do: 'save'; slot?: number }
+  | { do: 'service'; service: ServiceKind }
+  | { do: 'startBattle'; encounter: string }
+  | { do: 'illustration'; id: string }
+  | { do: 'wait'; ms: number }
+  /** Run another event's actions (shared scripts). */
+  | { do: 'run'; event: string }
+  /** Battle-only actions. */
+  | { do: 'spawnWave'; wave: string }
+  | { do: 'defeatTag'; tag: string };
+
+export interface StoryEvent {
+  id: string;
+  /** One trigger or several (any of them fires the event). */
+  triggers: Trigger[];
+  /** Extra condition checked when a trigger fires. */
+  when?: Condition;
+  /** Fires at most once per save (tracked as the flag `event:<id>`). Default false. */
+  once: boolean;
+  actions: StoryAction[];
+}
+
+// ---------------------------------------------------------------------------------------------
+// Manifest (campaign.json) and the whole campaign
+// ---------------------------------------------------------------------------------------------
+
+export interface PartyStart {
+  hero: string;
+  level: number;
+}
+
+export interface CampaignManifest {
+  id: string;
+  name: string;
+  /** Content format version this folder is written for (docs/architecture.md). */
+  formatVersion: number;
+  /** Art pack id the engine generates textures from. */
+  artPack: string;
+  levelCap: number;
+  /** Roster size limit for battle (five heroes) and the guest seat (storyboard §4.6). */
+  partySize: number;
+  guestSeats: number;
+  start: {
+    map: string;
+    spot: string;
+    party: PartyStart[];
+    bag: Record<string, number>;
+    flags: Record<string, boolean>;
+  };
+  /** Where the party wakes after a defeat if no defeat event warps them. */
+  defeatSpot: { map: string; spot: string };
+  /** Title shown in the companion panel when there's no better one. */
+  panelTitle: string;
+}
+
+export interface Campaign {
+  id: string;
+  manifest: CampaignManifest;
+  tuning: RulesTuning;
+  movement: MovementTable;
+  terrain: Record<string, TerrainDef>;
+  conditions: Record<string, ConditionDef>;
+  zones: Record<string, ZoneDef>;
+  abilities: Record<string, AbilityDef>;
+  items: Record<string, ItemDef>;
+  gear: Record<string, GearDef>;
+  runes: Record<string, RuneDef>;
+  heroes: Record<string, HeroDef>;
+  monsters: Record<string, MonsterDef>;
+  dropTables: Record<string, DropTable>;
+  encounters: Record<string, EncounterDef>;
+  maps: Record<string, MapDef>;
+  npcs: Record<string, NpcDef>;
+  dialogue: Record<string, DialogueDef>;
+  illustrations: Record<string, IllustrationDef>;
+  /** In file order (files sorted by path). Triggers match in this order. */
+  events: StoryEvent[];
+}
