@@ -41,10 +41,10 @@ export function runBattle(encounterId, party, opts = {}) {
   const heroes = state.units.filter((u) => u.side === 'hero');
   for (const h of heroes) Object.assign(h, pickPolicy(opts.policy ?? {}, h.defId));
   const startMaxHp = heroes.map((h) => h.maxHp);
-  const stat = Object.fromEntries(heroes.map((h) => [h.id, { id: h.id, hero: h.defId, level: h.level, xp: 0, damage: 0, healed: 0, kos: 0, hpEnd: 0, maxHp: h.maxHp }]));
+  const stat = Object.fromEntries(heroes.map((h) => [h.id, { id: h.id, hero: h.defId, level: h.level, xp: 0, xpKill: 0, damage: 0, healed: 0, kos: 0, hpEnd: 0, maxHp: h.maxHp }]));
   // `kos` counts knock-out events (a revived hero can fall twice); heroKos below counts heroes who fell at least once.
   const heroIds = new Set(heroes.map((h) => h.id));
-  const eachXp = (list) => { for (const a of list ?? []) if (stat[a.unitId]) stat[a.unitId].xp += a.amount; };
+  const eachXp = (list) => { for (const a of list ?? []) if (stat[a.unitId]) { stat[a.unitId].xp += a.amount; if (a.reason === 'kill') stat[a.unitId].xpKill += a.amount; } };
   const eachKo = (ids) => { for (const id of ids ?? []) if (stat[id]) stat[id].kos += 1; };
   let units = 0;
   const savedPerLevel = tuning().xp.perLevel;

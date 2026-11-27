@@ -22,8 +22,8 @@ export function summarize(results) {
   const heroes = new Map();
   for (const r of results) {
     for (const h of r.heroes) {
-      const e = heroes.get(h.id) ?? { id: h.id, hero: h.hero, level: h.level, xp: [], damage: [], healed: [], kos: [] };
-      e.xp.push(h.xp); e.damage.push(h.damage); e.healed.push(h.healed); e.kos.push(h.kos);
+      const e = heroes.get(h.id) ?? { id: h.id, hero: h.hero, level: h.level, xp: [], xpKill: [], damage: [], healed: [], kos: [] };
+      e.xp.push(h.xp); e.xpKill.push(h.xpKill); e.damage.push(h.damage); e.healed.push(h.healed); e.kos.push(h.kos);
       heroes.set(h.id, e);
     }
   }
@@ -41,7 +41,7 @@ export function summarize(results) {
     hpLeftAll: mean(results.map((r) => r.hpFrac)),
     heroes: [...heroes.values()].map((h) => ({
       id: h.id, hero: h.hero, level: h.level,
-      xp: mean(h.xp), damage: mean(h.damage), healed: mean(h.healed), kos: mean(h.kos),
+      xp: mean(h.xp), xpKill: mean(h.xpKill), damage: mean(h.damage), healed: mean(h.healed), kos: mean(h.kos),
       damageShare: totalDamage ? sum(h.damage) / totalDamage : 0,
     })),
   };
