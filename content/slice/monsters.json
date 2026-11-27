@@ -1,20 +1,98 @@
 [
   {
-    "id": "gloomling", "name": "Gloomling", "level": 2, "profile": "brute", "tier": "instinct", "moveType": "foot", "art": "gloomling",
-    "stats": { "maxHp": 14, "maxMana": 0, "attack": 4, "defense": 12, "magic": 10, "resilience": 1, "speed": 1 },
-    "abilities": ["claw"], "drops": "gloomling",
+    "id": "gloomling",
+    "name": "Gloomling",
+    "level": 2,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "gloomling",
+    "stats": {
+      "maxHp": 14,
+      "maxMana": 0,
+      "attack": 4,
+      "defense": 12,
+      "magic": 10,
+      "resilience": 1,
+      "speed": 1
+    },
+    "abilities": [
+      "claw"
+    ],
+    "drops": "gloomling",
     "description": "A small horned fiend. Charges the nearest hero."
   },
   {
-    "id": "emberling", "name": "Emberling", "level": 3, "profile": "hunter", "tier": "cunning", "moveType": "flying", "art": "emberling",
-    "stats": { "maxHp": 12, "maxMana": 6, "attack": 4, "defense": 11, "magic": 12, "resilience": 2, "speed": 2 },
-    "abilities": ["claw", "cinder-spit"], "immune": ["burning"], "drops": "emberling",
+    "id": "emberling",
+    "name": "Emberling",
+    "level": 3,
+    "profile": "hunter",
+    "tier": "cunning",
+    "moveType": "flying",
+    "art": "emberling",
+    "stats": {
+      "maxHp": 12,
+      "maxMana": 6,
+      "attack": 4,
+      "defense": 11,
+      "magic": 12,
+      "resilience": 2,
+      "speed": 2
+    },
+    "abilities": [
+      "claw",
+      "cinder-spit"
+    ],
+    "immune": [
+      "burning"
+    ],
+    "drops": "emberling",
     "description": "A flying cinder imp. Keeps its distance and spits embers."
   },
   {
-    "id": "test-boss", "name": "Gloom Tyrant", "level": 3, "profile": "boss", "tier": "tactical", "moveType": "foot", "art": "gloomling",
-    "stats": { "maxHp": 60, "maxMana": 0, "attack": 5, "defense": 13, "magic": 12, "resilience": 3, "speed": 1 },
-    "abilities": ["claw"], "boss": true,
+    "id": "test-boss",
+    "name": "Gloom Tyrant",
+    "level": 3,
+    "profile": "boss",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "gloomling",
+    "stats": {
+      "maxHp": 60,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 13,
+      "magic": 12,
+      "resilience": 3,
+      "speed": 1
+    },
+    "abilities": [
+      "claw"
+    ],
+    "boss": true,
     "description": "Building-block test boss (boss weakening, resolve, kill-bonus multiplier). No slice scene uses it."
+  },
+  {
+    "id": "test-fleer",
+    "name": "Skittering Imp",
+    "level": 2,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "flying",
+    "art": "emberling",
+    "stats": {
+      "maxHp": 8,
+      "maxMana": 0,
+      "attack": 3,
+      "defense": 11,
+      "magic": 10,
+      "resilience": 1,
+      "speed": 3
+    },
+    "abilities": [
+      "claw"
+    ],
+    "fleesAtZero": true,
+    "description": "Building-block test monster: flees at 0 HP instead of lying down. No slice scene uses it."
   }
 ]

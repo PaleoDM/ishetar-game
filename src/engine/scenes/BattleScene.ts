@@ -1,0 +1,1218 @@
+/**
+ * THE BATTLE SCENE: the grid battle on the rules engine (D-043 to D-054), with Shining Force-style
+ * cutaways (D-009) and every message through the one box (D-060, D-061). Promoted from the
+ * prototype (D-063) and rebuilt to read everything from content: units from the session's party,
+ * the map and waves from the encounter, art through the catalog, story beats from battle events.
+ */
+import Phaser from 'phaser';
+import { NATIVE_HEIGHT, NATIVE_WIDTH, TILE } from '../../config';
+import { input, type Action as InputAction, type Direction } from '../../platform/input';
+import { UiKey, mapFrameIndex, type MapFrame } from '../../art/keys';
+import { FONT_LINE_H } from '../../art/font';
+import { Menu, PixelText, UI_DEPTH, UiColor, UiWindow, addText, addWindow, askDialogue, fadeTo, showDialogue, type MenuItem, type MenuOptions } from '../../ui';
+import { hudBus } from '../../hud/bus';
+import { campaign, getAbility, getCondition, getItem, getZone, terrainOf, type AbilityDef } from '../../campaign';
+import {
+  checkOutcome,
+  chooseAction,
+  concludeBattle,
+  createBattle,
+  createRng,
+  defeatTag,
+  findPath,
+  gateError,
+  landAt,
+  moveUnit,
+  previewAbility,
+  reachableTiles,
+  resolveAction,
+  spawnWave,
+  startNextTurn,
+  takeWaveReports,
+  validTargets,
+  type ActionResult,
+  type AiChoice,
+  type BattleState,
+  type Point,
+  type Rng,
+  type TargetResult,
+  type TurnEvent,
+  type Unit,
+} from '../../rules';
+import { conditionIconKey, faceKey, mapKey, overlayKey, terrainFrames, terrainTileIndex, tilesetKey, unitArt } from '../art';
+import { battleParams, type BattleParams } from '../battle/params';
+import { cutawayFor, playCutaway } from '../battle/cutawayBridge';
+import { BattleLog } from '../battle/log';
+import { fit, levelUpLines, messagesFor, targetLines, wrapLines, xpLines } from '../battle/messages';
+import { applyHeroProgress, battleParty, session } from '../session';
+import type { UiLine } from '../story/lines';
+import { StoryRunner, type StoryHost, type TriggerEvent } from '../story/runner';
+import { CUTSCENE_DONE, SceneKey } from './keys';
+import type { FieldData } from './FieldScene';
+
+const GRID_Y = 0; // the grid fills the top 192px
+const INFO_Y = 192; // bottom area (32px): info line, then help line
+const FLYER_LIFT = 3;
+
+interface BattleData {
+  encounterId?: string;
+}
+
+interface UnitView {
+  unit: Unit;
+  sprite: Phaser.GameObjects.Sprite;
+  facing: Direction;
+  /** HP shown (lags the real value until a cutaway/float has played). */
+  hp: number;
+  maxHp: number;
+  moving: boolean;
+  icons: Phaser.GameObjects.GameObject[];
+}
+
+type Mode = 'busy' | 'menu' | 'move' | 'aim' | 'itemTarget' | 'look';
+
+
+const tilePx = (x: number) => x * TILE;
+const tilePy = (y: number) => GRID_Y + y * TILE;
+
+export class BattleScene extends Phaser.Scene implements StoryHost {
+  private params!: BattleParams;
+  private encounterId = '';
+  private state!: BattleState;
+  private rng!: Rng;
+  private log = new BattleLog();
+  private alive = false;
+  private ended = false;
+
+  private views = new Map<string, UnitView>();
+  private layer!: Phaser.Tilemaps.TilemapLayer;
+  private animated: { x: number; y: number; frames: number[] }[] = [];
+  private animFrame = 0;
+  private beat = 0;
+  private zoneGfx: Phaser.GameObjects.Image[] = [];
+  private runner!: StoryRunner;
+  readonly battle = {
+    spawnWave: (wave: string) => this.storySpawnWave(wave),
+    defeatTag: (tag: string) => this.storyDefeatTag(tag),
+  };
+
+  private overlay!: Phaser.GameObjects.Graphics;
+  private hpGfx!: Phaser.GameObjects.Graphics;
+  private cursor!: Phaser.GameObjects.Sprite;
+  private cur: Point = { x: 0, y: 0 };
+  private cursorFrame = 0;
+
+  private infoLeft!: PixelText;
+  private infoRight!: PixelText;
+  private infoIcons: Phaser.GameObjects.GameObject[] = [];
+  private helpShown = '';
+  private debugBox: Phaser.GameObjects.Container | null = null;
+  private helpTxt!: PixelText;
+  /** Ignore all input (cutaways are showing, or just ended). */
+  private inputLocked = false;
+  private msgChain: Promise<void> = Promise.resolve();
+
+  private mode: Mode = 'busy';
+  private menu: Menu | null = null;
+  private heroUnit: Unit | null = null;
+  private endHeroTurn: (() => void) | null = null;
+  private reach: Point[] = [];
+  private aimTiles: Point[] = [];
+  private previewTiles: Point[] = [];
+  private itemTiles: Point[] = [];
+  private pendingAbility: string | null = null;
+  private pendingItem: string | null = null;
+  private lastAbilityIndex = 0;
+  private cmdIndex = 0;
+  private unsubscribe: (() => void) | null = null;
+  private unsubscribeCards: (() => void) | null = null;
+
+  constructor() {
+    super(SceneKey.Battle);
+  }
+
+  init(data?: BattleData): void {
+    const encounters = campaign().encounters;
+    this.encounterId = data?.encounterId && encounters[data.encounterId] ? data.encounterId : Object.keys(encounters)[0];
+  }
+
+  // ------------------------------------------------------------------ setup
+
+  create(): void {
+    this.params = battleParams();
+    this.rng = createRng(this.params.seed ?? Date.now());
+    this.log = new BattleLog();
+    this.views = new Map();
+    this.animated = [];
+    this.zoneGfx = [];
+    this.runner = new StoryRunner(this);
+    this.infoIcons = [];
+    this.helpShown = '';
+    this.debugBox = null;
+    this.inputLocked = false;
+    this.msgChain = Promise.resolve();
+    this.menu = null;
+    this.mode = 'busy';
+    this.reach = [];
+    this.aimTiles = [];
+    this.previewTiles = [];
+    this.itemTiles = [];
+    this.lastAbilityIndex = 0;
+    this.ended = false;
+    this.alive = true;
+    input.releaseAll();
+
+    this.state = createBattle(this.encounterId, battleParty(), session.bag);
+    this.buildMap();
+    this.overlay = this.add.graphics().setDepth(5);
+    this.hpGfx = this.add.graphics().setDepth(900);
+    for (const u of this.state.units) this.buildView(u);
+    this.buildHud();
+
+    const first = this.state.units.find((u) => u.side === 'hero') as Unit;
+    this.cursor = this.add.sprite(0, 0, UiKey.tileCursor, 0).setOrigin(0).setDepth(500);
+    this.setCursor(first.x, first.y);
+    this.time.addEvent({ delay: 280, loop: true, callback: () => this.cursor.setFrame((this.cursorFrame ^= 1)) });
+    this.time.addEvent({ delay: 420, loop: true, callback: () => this.idleStep() });
+    this.time.addEvent({
+      delay: 550,
+      loop: true,
+      callback: () => {
+        this.animFrame++;
+        for (const t of this.animated) this.layer.putTileAt(t.frames[this.animFrame % t.frames.length], t.x, t.y);
+      },
+    });
+
+    this.unsubscribe = input.onPress((a) => this.onPress(a));
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onTap(p));
+    this.unsubscribeCards = hudBus.onCardTap((id) => this.onCardTap(id));
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.alive = false;
+      this.unsubscribeCards?.();
+      this.unsubscribeCards = null;
+      hudBus.reset();
+      this.unsubscribe?.();
+      this.unsubscribe = null;
+      this.input.off('pointerdown');
+      this.menu?.destroy();
+      this.menu = null;
+    });
+    // Dev aid for QA in hidden frames (the snapshot harness): the live battle scene.
+    (window as unknown as { __battle: BattleScene }).__battle = this;
+
+    this.cameras.main.fadeIn(250, 0, 0, 0);
+    this.syncAll();
+    void this.runBattle();
+  }
+
+  update(): void {
+    this.drawHpBars();
+  }
+
+  private buildMap(): void {
+    const data = this.state.tiles.map((row) => row.map(terrainTileIndex));
+    const map = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
+    const tileset = map.addTilesetImage('tileset', tilesetKey(), TILE, TILE, 0, 0);
+    const layer = tileset ? map.createLayer(0, tileset, 0, GRID_Y) : null;
+    if (!layer) throw new Error('battle: could not create tilemap layer');
+    this.layer = (layer as Phaser.Tilemaps.TilemapLayer).setDepth(0);
+    this.state.tiles.forEach((row, y) =>
+      row.forEach((t, x) => {
+        const frames = terrainFrames(t);
+        if (frames) this.animated.push({ x, y, frames });
+      }),
+    );
+    this.animFrame = 0;
+  }
+
+  /** Zone overlays (Terrain abilities) drawn over their tiles, under the units. */
+  private drawZones(): void {
+    for (const g of this.zoneGfx) g.destroy();
+    this.zoneGfx = [];
+    for (const z of this.state.zones) {
+      const key = overlayKey(getZone(z.zoneId).overlay);
+      if (!key) continue;
+      for (const t of z.tiles) this.zoneGfx.push(this.add.image(tilePx(t.x), tilePy(t.y), key).setOrigin(0).setDepth(3));
+    }
+  }
+
+  private buildView(u: Unit): void {
+    const facing: Direction = u.side === 'hero' ? 'right' : 'left';
+    const sprite = this.add.sprite(0, 0, mapKey(unitArt(u.kind, u.defId)), mapFrameIndex(`${facing}0` as MapFrame)).setOrigin(0.5, 1);
+    const view: UnitView = { unit: u, sprite, facing, hp: u.hp, maxHp: u.maxHp, moving: false, icons: [] };
+    this.views.set(u.id, view);
+    this.place(view, u.x, u.y);
+  }
+
+  private buildHud(): void {
+    // Bottom area, 32px: line 1 = info (unit / terrain), line 2 = help line. Never drawn over the map.
+    addWindow(this, 0, INFO_Y, NATIVE_WIDTH, 32);
+    this.infoLeft = addText(this, 6, INFO_Y + 5, '');
+    this.infoRight = addText(this, NATIVE_WIDTH - 6, INFO_Y + 5, '', { align: 'right', color: UiColor.gray });
+    this.helpTxt = addText(this, 6, INFO_Y + 17, '', { color: UiColor.gray });
+    for (const o of [this.infoLeft, this.infoRight, this.helpTxt]) o.setDepth(UI_DEPTH + 1);
+  }
+
+  /** The always-present help line (menu descriptions, prompts, reasons). One line, 40 characters, cut with ".". */
+  private setHelp(text: string | null, color: number = UiColor.gray): void {
+    this.helpShown = text ? fit(text, 40) : '';
+    this.helpTxt.setText(this.helpShown).setColor(color);
+  }
+
+  // ------------------------------------------------------------------ views
+
+  private isFlyer(u: Unit): boolean {
+    return u.moveType === 'flying';
+  }
+
+  /** Put a unit's sprite on a tile (lying down and grey when knocked out). */
+  private place(v: UnitView, x: number, y: number): void {
+    const u = v.unit;
+    v.sprite.setVisible(!u.fled);
+    if (u.knockedOut) {
+      v.sprite.setOrigin(0.5, 0.5).setPosition(tilePx(x) + 8, tilePy(y) + 9).setAngle(90).setTint(0x707078).setAlpha(0.85).setDepth(tilePy(y) + 1);
+      v.sprite.setFrame(mapFrameIndex('down0'));
+    } else {
+      const lift = this.isFlyer(u) ? FLYER_LIFT : 0;
+      v.sprite.setOrigin(0.5, 1).setAngle(0).clearTint().setAlpha(1).setPosition(tilePx(x) + 8, tilePy(y) + TILE - lift).setDepth(tilePy(y) + 10);
+    }
+  }
+
+  private idleStep(): void {
+    this.beat++;
+    let i = 0;
+    for (const v of this.views.values()) {
+      i++;
+      if (v.moving || v.unit.knockedOut) continue;
+      v.sprite.setFrame(mapFrameIndex(`${v.facing}${(this.beat + i) & 1}` as MapFrame));
+    }
+  }
+
+  private dirTo(from: Point, to: Point): Direction {
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? 'right' : 'left';
+    return dy > 0 ? 'down' : 'up';
+  }
+
+  private face(v: UnitView, to: Point): void {
+    if (v.unit.x === to.x && v.unit.y === to.y) return;
+    v.facing = this.dirTo(v.unit, to);
+    v.sprite.setFrame(mapFrameIndex(`${v.facing}0` as MapFrame));
+  }
+
+  /** Bring a unit's sprite, HP bar and condition icons in line with its real state. */
+  private sync(v: UnitView): void {
+    const u = v.unit;
+    v.hp = u.hp;
+    v.maxHp = u.maxHp;
+    if (!v.moving) this.place(v, u.x, u.y);
+    for (const g of v.icons) g.destroy();
+    v.icons = [];
+    if (u.knockedOut) return;
+    const n = u.conditions.length;
+    u.conditions.forEach((c, i) => {
+      const x = tilePx(u.x) + 8 - (n * 14) / 2 + i * 14;
+      const y = Math.max(GRID_Y + 1, tilePy(u.y) - 12);
+      const ikey = conditionIconKey(c.id);
+      if (ikey && this.textures.exists(ikey)) v.icons.push(this.add.image(Math.round(x), y, ikey).setOrigin(0).setDepth(950));
+      const t = new PixelText(this, Math.round(x) + 8, y, String(c.turns), { color: UiColor.gold });
+      t.setScrollFactor(1).setDepth(951);
+      v.icons.push(t);
+    });
+  }
+
+  private syncAll(): void {
+    for (const u of this.state.units) if (!this.views.has(u.id)) this.buildView(u);
+    for (const v of this.views.values()) this.sync(v);
+    this.drawZones();
+    this.refreshStrip();
+    this.updateInfo();
+  }
+
+  private drawHpBars(): void {
+    const g = this.hpGfx;
+    g.clear();
+    for (const v of this.views.values()) {
+      if (v.unit.knockedOut || v.unit.fled) continue;
+      const left = Math.round(v.sprite.x) - 7;
+      const top = Math.round(v.sprite.y) + (this.isFlyer(v.unit) ? FLYER_LIFT : 0) - 2;
+      g.fillStyle(0x101020, 1).fillRect(left - 1, top - 1, 16, 4);
+      const w = Math.max(v.hp > 0 ? 1 : 0, Math.round((14 * v.hp) / Math.max(1, v.maxHp)));
+      const frac = v.hp / Math.max(1, v.maxHp);
+      g.fillStyle(frac <= 0.25 ? 0xf86060 : v.unit.side === 'hero' ? 0x78e070 : 0xf8a040, 1).fillRect(left, top, w, 2);
+    }
+  }
+
+  // ------------------------------------------------------------------ strip & info
+
+  /** The turn order lives in the companion panel now; this just republishes. */
+  private refreshStrip(): void {
+    this.publishHud();
+  }
+
+  /** Push the live battle to the companion panel (party cards + turn order). */
+  private publishHud(): void {
+    const st = this.state;
+    const turnOrder = st.order.map((id, i) => {
+      const u = st.units.find((v) => v.id === id) as Unit;
+      return {
+        id,
+        name: u.name,
+        portraitKey: faceKey(unitArt(u.kind, u.defId)),
+        side: u.side === 'hero' ? ('hero' as const) : ('monster' as const),
+        knockedOut: u.knockedOut,
+        active: !!st.turn && st.turn.unitId === id,
+        done: i < st.turnIndex || (i === st.turnIndex && !st.turn),
+      };
+    });
+    const party = st.units
+      .filter((u) => u.side === 'hero')
+      .map((u) => ({
+        id: u.id,
+        name: u.name,
+        portraitKey: faceKey(unitArt(u.kind, u.defId)),
+        level: u.level,
+        hp: u.hp,
+        maxHp: u.maxHp,
+        mana: u.mana,
+        maxMana: u.maxMana,
+        conditions: u.conditions.map((c) => ({ id: c.id, iconKey: conditionIconKey(c.id), turns: c.turns })),
+        knockedOut: u.knockedOut,
+        active: !!st.turn && st.turn.unitId === u.id,
+        xp: u.xp,
+      }));
+    hudBus.set({ mode: 'battle', title: campaign().encounters[this.encounterId].name, round: st.round, turnOrder, party });
+  }
+
+  /** A party card was tapped: during a hero's command phase, look at that unit. */
+  private onCardTap(id: string): void {
+    if (this.inputLocked || this.mode !== 'menu') return;
+    const u = this.state.units.find((v) => v.id === id);
+    if (!u) return;
+    this.setCursor(u.x, u.y);
+  }
+
+  private subjectAt(p: Point): Unit | undefined {
+    return this.state.units.find((u) => u.x === p.x && u.y === p.y && !u.knockedOut) ?? this.state.units.find((u) => u.x === p.x && u.y === p.y);
+  }
+
+  /** Info bar zones: unit/message text and condition icons on the left, terrain + land effect on the right. Nothing overlaps. */
+  private updateInfo(): void {
+    const s = this.state;
+    const CH = 6;
+    const subject = this.subjectAt(this.cur) ?? (s.turn ? s.units.find((u) => u.id === s.turn?.unitId) : undefined);
+    for (const g of this.infoIcons) g.destroy();
+    this.infoIcons = [];
+
+    const terr = terrainOf(s.tiles[this.cur.y][this.cur.x]);
+    const zone = s.zones.find((z) => z.tiles.some((t) => t.x === this.cur.x && t.y === this.cur.y));
+    let name = (zone ? getZone(zone.zoneId).name : terr.label).toUpperCase();
+    if (name.length > 8) name = name.split(' ')[0];
+    const le = landAt(s, this.cur.x, this.cur.y);
+    const land = le.defense ? ` +${le.defense}DEF` : le.resilience ? ` +${le.resilience}RES` : '';
+    const right = `${name}${land}`;
+    this.infoRight.setText(right);
+    const leftMax = Math.floor((NATIVE_WIDTH - 6 - right.length * CH - 8 - 6 + 1) / CH);
+
+    if (subject) {
+      const hp = `${subject.hp}/${subject.maxHp}`;
+      const text =
+        subject.side === 'hero'
+          ? `${subject.name} L${subject.level} ${hp}HP ${subject.mana}/${subject.maxMana}MP`
+          : `${subject.name} ${(subject.profile ?? '').replace(/^./, (c) => c.toUpperCase())} ${hp}HP`;
+      const shown = fit(subject.knockedOut ? `${subject.name} is down` : text, leftMax);
+      this.infoLeft.setText(shown).setColor(subject.side === 'hero' ? UiColor.white : UiColor.orange);
+      if (!subject.knockedOut) {
+        const baseX = 6 + shown.length * CH + 6;
+        const limit = NATIVE_WIDTH - 5 - right.length * CH - 4;
+        subject.conditions.forEach((c, i) => {
+          const x = baseX + i * 16;
+          if (x + 14 > limit) return;
+          const ikey = conditionIconKey(c.id);
+          if (ikey && this.textures.exists(ikey)) this.infoIcons.push(this.add.image(x, INFO_Y + 5, ikey).setOrigin(0).setScrollFactor(0).setDepth(UI_DEPTH + 2));
+          const t = new PixelText(this, x + 8, INFO_Y + 5, String(c.turns), { color: UiColor.gold });
+          t.setDepth(UI_DEPTH + 2);
+          this.infoIcons.push(t);
+        });
+      }
+    } else this.infoLeft.setText('');
+  }
+
+  /** What the help line says for the current cursor mode. */
+  private modeHint(): string | null {
+    if (this.mode === 'move') return 'Pick a blue tile. A: go, B: back';
+    if (this.mode === 'aim' && this.pendingAbility) return `${getAbility(this.pendingAbility).name}: A to use, B to go back`;
+    if (this.mode === 'itemTarget') return 'Pick yourself or an adjacent ally';
+    return null;
+  }
+
+  /** Input hints ("Out of reach") go on the help line and fall back to the mode hint. Events never go here. */
+  private flashMsg(text: string, ms = 1400): void {
+    this.setHelp(text, UiColor.orange);
+    const shown = this.helpShown;
+    this.time.delayedCall(ms, () => {
+      if (this.helpShown === shown) this.setHelp(this.modeHint());
+    });
+  }
+
+  // ------------------------------------------------------------------ cursor & overlays
+
+  private setCursor(x: number, y: number): void {
+    this.cur = { x: Phaser.Math.Clamp(x, 0, this.state.width - 1), y: Phaser.Math.Clamp(y, 0, this.state.height - 1) };
+    this.cursor.setPosition(tilePx(this.cur.x), tilePy(this.cur.y));
+    this.updateInfo();
+  }
+
+  private drawOverlays(): void {
+    const g = this.overlay;
+    g.clear();
+    const fill = (tiles: Point[], color: number, alpha: number) => {
+      g.fillStyle(color, alpha);
+      for (const t of tiles) g.fillRect(tilePx(t.x) + 1, tilePy(t.y) + 1, TILE - 2, TILE - 2);
+    };
+    fill(this.reach, 0x3060f0, 0.45);
+    fill(this.aimTiles, 0xf03030, 0.4);
+    fill(this.itemTiles, 0x30c860, 0.45);
+    fill(this.previewTiles, 0xf8a040, 0.7);
+  }
+
+  private clearOverlays(): void {
+    this.reach = [];
+    this.aimTiles = [];
+    this.previewTiles = [];
+    this.itemTiles = [];
+    this.drawOverlays();
+  }
+
+  // ------------------------------------------------------------------ small async helpers
+
+  private delay(ms: number): Promise<void> {
+    return new Promise((res) => this.time.delayedCall(ms, res));
+  }
+
+  private tween(config: Phaser.Types.Tweens.TweenBuilderConfig): Promise<void> {
+    return new Promise((res) => this.tweens.add({ ...config, onComplete: () => res() }));
+  }
+
+  private get autoMessages(): boolean {
+    return session.settings.autoMessages;
+  }
+
+  private blinkArrow(x: number, y: number, depth: number): { arrow: Phaser.GameObjects.Graphics; timer: Phaser.Time.TimerEvent } {
+    const arrow = this.add.graphics().setScrollFactor(0).setDepth(depth).setVisible(false);
+    arrow.fillStyle(0x080818, 1).fillRect(-1, -1, 9, 2).fillRect(0, 1, 7, 1).fillRect(1, 2, 5, 1).fillRect(2, 3, 3, 1).fillRect(3, 4, 1, 1);
+    arrow.fillStyle(0xf8d860, 1).fillRect(0, 0, 7, 1).fillRect(1, 1, 5, 1).fillRect(2, 2, 3, 1).fillRect(3, 3, 1, 1);
+    arrow.setPosition(x, y);
+    let n = 0;
+    const timer = this.time.addEvent({ delay: 260, loop: true, callback: () => arrow.setVisible(++n % 2 === 0) });
+    return { arrow, timer };
+  }
+
+  /** Queue a message. Messages play strictly in order; await the returned promise to wait until it has been dismissed. */
+  private sayText(text: string): Promise<void> {
+    this.msgChain = this.msgChain.then(() => (this.alive ? this.showMessage(text) : undefined));
+    return this.msgChain;
+  }
+
+  /** StoryHost: story dialogue (speakers, portraits) through the dialogue box, after queued messages. */
+  async say(lines: UiLine[]): Promise<void> {
+    await this.msgChain;
+    if (this.alive) await showDialogue(this, lines);
+  }
+
+  private sayAll(lines: string[]): Promise<void> {
+    for (const l of lines) this.sayText(l);
+    return this.msgChain;
+  }
+
+  /** One message box: types out fast, A finishes the line, A again advances. A blinking arrow shows when it is complete. */
+  private showMessage(text: string): Promise<void> {
+    return new Promise((res) => {
+      this.setHelp(null);
+      const lines = wrapLines(text, 39);
+      const full = lines.join('\n');
+      // Covers the bottom area (32px), growing upward for a third line. Never covers the map otherwise.
+      const h = Math.max(32, UiWindow.PAD * 2 + (lines.length - 1) * FONT_LINE_H + 8);
+      const y = NATIVE_HEIGHT - h;
+      const win = addWindow(this, 0, y, NATIVE_WIDTH, h).setDepth(UI_DEPTH + 40);
+      const t = new PixelText(this, UiWindow.PAD + 2, y + Math.floor((h - ((lines.length - 1) * FONT_LINE_H + 8)) / 2), '');
+      t.setDepth(UI_DEPTH + 41);
+      const { arrow, timer: blink } = this.blinkArrow(NATIVE_WIDTH - 20, y + h - 12, UI_DEPTH + 42);
+      arrow.setVisible(false);
+      blink.paused = true;
+      let shown = 0;
+      let typed = false;
+      let done = false;
+      const complete = () => {
+        if (typed) return;
+        typed = true;
+        shown = full.length;
+        t.setText(full);
+        typer.remove();
+        blink.paused = false;
+        arrow.setVisible(true);
+        if (this.autoMessages) this.time.delayedCall(1200, finish);
+      };
+      const typer = this.time.addEvent({
+        delay: 16,
+        loop: true,
+        callback: () => {
+          shown = Math.min(full.length, shown + 2);
+          t.setText(full.slice(0, shown));
+          if (shown >= full.length) complete();
+        },
+      });
+      const finish = () => {
+        if (done) return;
+        done = true;
+        off();
+        this.input.off('pointerdown', onPtr);
+        typer.remove();
+        blink.remove();
+        arrow.destroy();
+        win.destroy();
+        t.destroy();
+        res();
+      };
+      const advance = () => {
+        if (this.inputLocked) return;
+        if (!typed) complete();
+        else finish();
+      };
+      const off = input.onPress((a) => a === 'confirm' && advance());
+      const onPtr = () => advance();
+      this.input.on('pointerdown', onPtr);
+    });
+  }
+
+  private async walk(v: UnitView, path: Point[], msPerTile: number): Promise<void> {
+    v.moving = true;
+    let step = 0;
+    for (const p of path) {
+      v.facing = this.dirTo({ x: Math.round((v.sprite.x - 8) / TILE), y: Math.round((v.sprite.y - TILE - GRID_Y + (this.isFlyer(v.unit) ? FLYER_LIFT : 0)) / TILE) }, p);
+      v.sprite.setFrame(mapFrameIndex(`${v.facing}${step++ & 1}` as MapFrame));
+      const lift = this.isFlyer(v.unit) ? FLYER_LIFT : 0;
+      v.sprite.setDepth(tilePy(p.y) + 10);
+      await this.tween({ targets: v.sprite, x: tilePx(p.x) + 8, y: tilePy(p.y) + TILE - lift, duration: msPerTile, ease: 'Linear' });
+      if (!this.alive) return;
+    }
+    v.moving = false;
+    this.place(v, v.unit.x, v.unit.y);
+    v.sprite.setFrame(mapFrameIndex(`${v.facing}0` as MapFrame));
+  }
+
+  // ------------------------------------------------------------------ battle loop
+
+  private nameOf = (id: string): string => this.state.units.find((u) => u.id === id)?.name ?? id;
+
+  private async runBattle(): Promise<void> {
+    const s = this.state;
+    await this.delay(300);
+    await this.story({ on: 'battleStart', encounter: this.encounterId });
+    while (this.alive && s.outcome === 'ongoing') {
+      const t = startNextTurn(s, this.rng);
+      this.refreshStrip();
+      await this.playEvents(t.events);
+      if (!this.alive) return;
+      if (t.unitId === null) break;
+      this.syncAll();
+      const u = s.units.find((v) => v.id === t.unitId) as Unit;
+      if (u.side === 'hero') await this.heroTurn(u);
+      else await this.enemyTurn(u);
+      if (!this.alive) return;
+      this.syncAll();
+    }
+    if (this.alive) await this.finish();
+  }
+
+  private async playEvents(events: TurnEvent[]): Promise<void> {
+    for (const e of events) {
+      if (!this.alive) return;
+      const view = 'unitId' in e ? this.views.get(e.unitId) : undefined;
+      switch (e.type) {
+        case 'round':
+          this.refreshStrip();
+          await this.sayText(`Round ${e.round} begins.`);
+          await this.story({ on: 'round', encounter: this.encounterId, round: e.round });
+          break;
+        case 'woke':
+          await this.sayText(`The ${e.unitIds.map(this.nameOf).join(' and ')} ${e.unitIds.length > 1 ? 'notice' : 'notices'} you!`);
+          break;
+        case 'dot':
+          if (view) {
+            this.setCursor(view.unit.x, view.unit.y);
+            view.hp = e.hpAfter;
+            if (e.knockedOut) this.sync(view);
+            await this.sayText(`${view.unit.name} took ${e.damage} damage from ${getCondition(e.conditionId).name}.`);
+            for (const id of e.conditionsEnded) await this.sayText(`${view.unit.name}'s ${getCondition(id).name} ended.`);
+            if (e.knockedOut) await this.sayText(`${view.unit.name} was knocked out!`);
+            this.tallyXp(e.xp);
+            this.log.levelUps.push(...e.levelUps);
+            for (const l of xpLines(e.xp, this.nameOf)) await this.sayText(l);
+            for (const l of levelUpLines(e)) await this.sayText(l);
+            if (e.knockedOut) await this.unitsDown([view.unit.id]);
+          }
+          break;
+        case 'zone':
+          if (view) {
+            this.setCursor(view.unit.x, view.unit.y);
+            view.hp = e.result.hpAfter;
+            this.sync(view);
+            await this.sayText(`${getZone(e.zoneId).name}!`);
+            for (const l of targetLines(getZone(e.zoneId).name, e.result)) await this.sayText(l);
+            this.tallyXp(e.xp);
+            this.log.levelUps.push(...e.levelUps);
+            for (const l of xpLines(e.xp, this.nameOf)) await this.sayText(l);
+            for (const l of levelUpLines(e)) await this.sayText(l);
+            if (e.result.knockedOut) await this.unitsDown([view.unit.id]);
+          }
+          break;
+        case 'zone-expired':
+          this.drawZones();
+          await this.sayText(`The ${getZone(e.zoneId).name} fades.`);
+          break;
+        case 'held':
+          if (view) await this.sayText(`${view.unit.name} is ${getCondition(e.conditionId).name} and loses the turn!`);
+          break;
+        case 'expired':
+          await this.sayText(`${this.nameOf(e.unitId)}'s ${getCondition(e.conditionId).name} wore off.`);
+          break;
+        case 'wave':
+          this.syncAll();
+          await this.sayText(`${e.unitIds.length > 1 ? 'Reinforcements arrive' : `${this.nameOf(e.unitIds[0])} joins the fight`}!`);
+          break;
+        case 'skipped':
+          break;
+        default:
+          break;
+      }
+    }
+    this.syncAll();
+  }
+
+  private tallyXp(xp: { unitId: string; amount: number }[]): void {
+    for (const a of xp) if (a.amount > 0) this.log.addXp(a.unitId, this.nameOf(a.unitId), a.amount);
+  }
+
+  // ------------------------------------------------------------------ resolving actions
+
+  private get cutawaysOn(): boolean {
+    return this.params.cutaways && !session.settings.skipCutaways;
+  }
+
+  /** Resolve with the rules engine, then show it. Returns the result (ok:false means nothing happened). */
+  private async perform(actorId: string, action: Parameters<typeof resolveAction>[2]): Promise<ActionResult> {
+    const r = resolveAction(this.state, actorId, action, this.rng);
+    if (!r.ok) return r;
+    this.log.add(r, this.nameOf);
+    await this.present(r);
+    if (r.waveSpawned) {
+      this.syncAll();
+      await this.sayText('Reinforcements arrive!');
+    }
+    await this.unitsDown(r.knockedOut);
+    return r;
+  }
+
+  private async present(r: ActionResult): Promise<void> {
+    this.mode = 'busy';
+    this.setHelp(null);
+    this.clearOverlays();
+    const actorView = this.views.get(r.actorId) as UnitView;
+    const first = r.targets[0];
+    if (first) this.face(actorView, { x: first.x, y: first.y });
+    else if (r.action.type === 'ability' && r.action.target) this.face(actorView, r.action.target);
+    if (r.tiles.length) {
+      this.previewTiles = r.tiles;
+      this.drawOverlays();
+    }
+    await this.delay(160);
+    // The cutaway owns the result of every target it plays, and carries the action's XP on the last one.
+    const reqs = r.targets.map((t) => (this.cutawaysOn ? cutawayFor(this.state, r, t) : null));
+    let last = -1;
+    reqs.forEach((q, i) => q && (last = i));
+    const xpText = xpLines(r.xp, this.nameOf).join(' ');
+    if (last >= 0 && xpText) (reqs[last] as NonNullable<(typeof reqs)[number]>).outcome.xp = xpText;
+    const shown = new Set<string>();
+    for (let i = 0; i < r.targets.length; i++) {
+      if (!this.alive) return;
+      const t = r.targets[i];
+      const req = reqs[i];
+      if (req) {
+        shown.add(t.unitId);
+        this.inputLocked = true;
+        await playCutaway(this, req);
+        await new Promise<void>((res) => window.setTimeout(res, 150)); // swallow the press that ended it
+        this.inputLocked = false;
+      }
+      this.applyTarget(t);
+      await this.delay(req ? 150 : 260);
+    }
+    this.previewTiles = [];
+    this.drawOverlays();
+    this.syncAll();
+    await this.sayAll(messagesFor(r, this.nameOf, shown, last >= 0));
+  }
+
+  /** Non-text feedback only: hit flash and the HP bar. Numbers and words come through the message box. */
+  private applyTarget(t: TargetResult): void {
+    const v = this.views.get(t.unitId);
+    if (!v) return;
+    if (t.damage > 0) this.tweens.add({ targets: v.sprite, alpha: 0.3, yoyo: true, repeat: 2, duration: 60, onComplete: () => v.sprite.setAlpha(v.unit.knockedOut ? 0.85 : 1) });
+    v.hp = t.hpAfter;
+    this.sync(v);
+  }
+
+  // ------------------------------------------------------------------ enemy turn
+
+  private async enemyTurn(u: Unit): Promise<void> {
+    // Up to two decisions: a unit with Steady Hands that stood still may act again (D-045, D-070).
+    for (let step = 0; step < 2 && this.alive && this.state.outcome === 'ongoing'; step++) {
+      const turn = this.state.turn;
+      if (!turn || turn.unitId !== u.id || u.knockedOut || (step > 0 && turn.acted)) break;
+      const choice = chooseAction(this.state, u.id, this.rng);
+      if (this.params.debug) this.showDebug(u, choice);
+      if (choice.idle || (!choice.moveTo && choice.action.type !== 'ability')) {
+        this.hideDebug();
+        break;
+      }
+      const v = this.views.get(u.id) as UnitView;
+      this.setCursor(u.x, u.y);
+      await this.delay(140);
+      if (choice.moveTo) {
+        const path = findPath(this.state, u, choice.moveTo);
+        const moved = path ? moveUnit(this.state, u.id, choice.moveTo, this.rng) : null;
+        if (path && moved?.ok) {
+          await this.walk(v, path, 60);
+          await this.showMoveResult(moved);
+        }
+        this.setCursor(u.x, u.y);
+      }
+      if (choice.action.type === 'ability' && !u.knockedOut) {
+        if (choice.target) this.setCursor(choice.target.x, choice.target.y);
+        await this.perform(u.id, choice.action);
+      }
+      await this.delay(120);
+      this.hideDebug();
+      if (choice.moveTo) break;
+    }
+  }
+
+  /** What a move did on the way (terrain zones): no cutaway, so the box carries it (D-061). */
+  private async showMoveResult(m: ReturnType<typeof moveUnit>): Promise<void> {
+    if (!m.zoneHits.length) return;
+    for (const t of m.zoneHits) {
+      const v = this.views.get(t.unitId);
+      if (v) {
+        v.hp = t.hpAfter;
+        this.sync(v);
+      }
+      for (const l of targetLines('', t)) await this.sayText(l);
+    }
+    this.tallyXp(m.xp);
+    this.log.levelUps.push(...m.levelUps);
+    for (const l of xpLines(m.xp, this.nameOf)) await this.sayText(l);
+    for (const l of levelUpLines(m)) await this.sayText(l);
+    if (m.waves.length) {
+      this.syncAll();
+      await this.sayText('Reinforcements arrive!');
+    }
+    await this.unitsDown(m.zoneHits.filter((t) => t.knockedOut).map((t) => t.unitId));
+    this.syncAll();
+  }
+
+  private showDebug(u: Unit, c: AiChoice): void {
+    this.hideDebug();
+    const lines = [`${u.name}: ${c.reason}`, ...c.considered.slice(0, 3).map((o) => `${o.score.toFixed(1)} ${o.abilityId ?? 'move'} @${o.moveTo.x},${o.moveTo.y}`)];
+    const bg = this.add.rectangle(2, GRID_Y + 2, NATIVE_WIDTH - 4, 50, 0x000000, 0.75).setOrigin(0);
+    const t = new PixelText(this, 5, GRID_Y + 4, lines.join('\n'), { maxWidth: NATIVE_WIDTH - 10, color: UiColor.green });
+    this.debugBox = this.add.container(0, 0, [bg, t]).setScrollFactor(0).setDepth(UI_DEPTH + 30);
+  }
+
+  private hideDebug(): void {
+    this.debugBox?.destroy();
+    this.debugBox = null;
+  }
+
+  // ------------------------------------------------------------------ hero turn
+
+  private heroTurn(u: Unit): Promise<void> {
+    return new Promise((resolve) => {
+      this.heroUnit = u;
+      this.endHeroTurn = () => {
+        this.endHeroTurn = null;
+        this.closeMenu();
+        this.clearOverlays();
+        this.mode = 'busy';
+        resolve();
+      };
+      this.setCursor(u.x, u.y);
+      this.openCommand();
+    });
+  }
+
+  private closeMenu(): void {
+    this.menu?.destroy();
+    this.menu = null;
+    this.setHelp(null);
+  }
+
+  /** A menu sized to its content and kept fully on screen, above the help line and info bar. */
+  private makeMenu(items: MenuItem[], opts: Omit<MenuOptions, 'width'>): Menu {
+    const label = Math.max(...items.map((i) => i.label.length));
+    const detail = Math.max(0, ...items.map((i) => (i.detail ?? '').length));
+    const w = Math.max(64, UiWindow.PAD + 8 + label * 6 + (detail ? 10 + detail * 6 : 0) + UiWindow.PAD + 2);
+    const h = items.length * Menu.ROW_H + UiWindow.PAD * 2;
+    const rightSide = (this.heroUnit?.x ?? 0) < 8;
+    const x = Phaser.Math.Clamp(rightSide ? NATIVE_WIDTH - 4 - w : 4, 2, NATIVE_WIDTH - 2 - w);
+    const y = Math.max(GRID_Y + 2, Math.min(GRID_Y + 4, INFO_Y - 4 - h));
+    return new Menu(this, x, y, items, { ...opts, width: w });
+  }
+
+  private openCommand(startIndex = 0): void {
+    const u = this.heroUnit as Unit;
+    const turn = this.state.turn;
+    if (!turn || this.state.outcome !== 'ongoing') return this.endHeroTurn?.();
+    if (turn.moved && turn.acted) return this.endHeroTurn?.();
+    this.closeMenu();
+    this.clearOverlays();
+    this.setCursor(u.x, u.y);
+    const entries: { id: 'move' | 'ability' | 'item' | 'wait'; item: MenuItem }[] = [];
+    if (!turn.moved) entries.push({ id: 'move', item: { label: 'Move' } });
+    if (!turn.acted) {
+      entries.push({ id: 'ability', item: { label: 'Ability' } });
+      const stock = Object.values(this.state.bag).some((n) => n > 0);
+      entries.push({ id: 'item', item: { label: 'Item', disabled: !stock } });
+    }
+    entries.push({ id: 'wait', item: { label: 'Wait' } });
+    this.mode = 'menu';
+    this.menu = this.makeMenu(entries.map((e) => e.item), {
+      startIndex: Math.min(startIndex, entries.length - 1),
+      onSelect: (i) => this.onCommand(entries[i].id, i),
+    });
+  }
+
+  private onCommand(id: 'move' | 'ability' | 'item' | 'wait', index: number): void {
+    const u = this.heroUnit as Unit;
+    this.cmdIndex = index;
+    if (id === 'wait') {
+      this.closeMenu();
+      this.mode = 'busy';
+      void this.perform(u.id, { type: 'wait' }).then(() => this.endHeroTurn?.());
+      return;
+    }
+    if (id === 'move') {
+      this.closeMenu();
+      this.reach = reachableTiles(this.state, u).filter((t) => !(t.x === u.x && t.y === u.y));
+      this.drawOverlays();
+      this.mode = 'move';
+      this.setHelp('Pick a blue tile. A: go, B: back');
+      this.setCursor(u.x, u.y);
+      return;
+    }
+    if (id === 'ability') return this.openAbilities();
+    this.openItems(index);
+  }
+
+  private abilityEntries(u: Unit): { def: AbilityDef; item: MenuItem; reason: string | null }[] {
+    return u.abilities.map((aid) => {
+      const def = getAbility(aid);
+      const gate = gateError(u, def, !!this.state.turn?.moved);
+      const reason = gate ?? (u.mana < def.cost ? 'Not enough MP' : validTargets(this.state, u.id, aid).length === 0 ? 'No target in range' : null);
+      return { def, reason, item: { label: def.name, detail: def.cost ? `${def.cost}MP` : 'free', disabled: reason !== null } };
+    });
+  }
+
+  private openAbilities(): void {
+    const u = this.heroUnit as Unit;
+    this.closeMenu();
+    const entries = this.abilityEntries(u);
+    this.mode = 'menu';
+    this.menu = this.makeMenu(entries.map((e) => e.item), {
+      startIndex: this.lastAbilityIndex,
+      onSelect: (i) => {
+        this.lastAbilityIndex = i;
+        this.startAim(entries[i].def);
+      },
+      onCancel: () => this.openCommand(this.cmdIndex),
+      onHighlight: (i) => (entries[i].reason ? this.setHelp(entries[i].reason, UiColor.orange) : this.setHelp(entries[i].def.description)),
+    });
+  }
+
+  private startAim(def: AbilityDef): void {
+    const u = this.heroUnit as Unit;
+    this.closeMenu();
+    this.pendingAbility = def.id;
+    this.aimTiles = validTargets(this.state, u.id, def.id);
+    this.drawOverlays();
+    this.mode = 'aim';
+    this.setHelp(`${def.name}: A to use, B to go back`);
+    // start on the legal tile that would hit the most enemies, nearest first
+    let best = this.aimTiles[0];
+    let bestScore = -1;
+    for (const a of this.aimTiles) {
+      const p = previewAbility(this.state, u.id, def.id, a);
+      const score = p.enemyIds.length * 10 - Math.abs(a.x - u.x) - Math.abs(a.y - u.y) * 0.5;
+      if (score > bestScore) {
+        bestScore = score;
+        best = a;
+      }
+    }
+    this.setCursor(best.x, best.y);
+    this.updateAimPreview();
+  }
+
+  private updateAimPreview(): void {
+    const u = this.heroUnit as Unit;
+    this.previewTiles = [];
+    if (this.pendingAbility && this.aimTiles.some((t) => t.x === this.cur.x && t.y === this.cur.y)) {
+      const p = previewAbility(this.state, u.id, this.pendingAbility, this.cur);
+      if (p.valid) {
+        this.previewTiles = p.tiles;
+        const verb = getAbility(this.pendingAbility).verb;
+        const friends = verb === 'damage' || verb === 'debuff' ? p.allyIds.map(this.nameOf) : [];
+        if (friends.length) {
+          this.setHelp(`WARNING: hits ${friends.join(', ')}!`, p.allyIds.includes(u.id) ? UiColor.red : UiColor.orange);
+          this.drawOverlays();
+          return;
+        }
+      }
+    }
+    this.setHelp(this.modeHint());
+    this.drawOverlays();
+  }
+
+  private openItems(index: number): void {
+    this.closeMenu();
+    const ids = Object.keys(this.state.bag).filter((k) => this.state.bag[k] > 0);
+    this.mode = 'menu';
+    this.menu = this.makeMenu(ids.map((id) => ({ label: getItem(id).name, detail: `x${this.state.bag[id]}` })), {
+      onSelect: (i) => this.startItemTarget(ids[i]),
+      onCancel: () => this.openCommand(index),
+      onHighlight: (i) => this.setHelp(getItem(ids[i]).description),
+    });
+  }
+
+  private startItemTarget(itemId: string): void {
+    const u = this.heroUnit as Unit;
+    this.closeMenu();
+    this.pendingItem = itemId;
+    this.itemTiles = this.state.units
+      .filter((v) => v.side === 'hero' && (v.id === u.id || Math.abs(v.x - u.x) + Math.abs(v.y - u.y) === 1))
+      .map((v) => ({ x: v.x, y: v.y }));
+    this.drawOverlays();
+    this.mode = 'itemTarget';
+    this.setHelp('Pick yourself or an adjacent ally');
+    this.setCursor(u.x, u.y);
+  }
+
+  // ------------------------------------------------------------------ input
+
+  private onPress(a: InputAction): void {
+    if (this.inputLocked) return;
+    if (this.mode === 'menu') {
+      if (a === 'menu' && this.menu) {
+        this.menu.setEnabled(false);
+        this.mode = 'look';
+        return;
+      }
+      return;
+    }
+    if (this.mode === 'busy') return;
+    if (a === 'up') this.moveCursor(0, -1);
+    else if (a === 'down') this.moveCursor(0, 1);
+    else if (a === 'left') this.moveCursor(-1, 0);
+    else if (a === 'right') this.moveCursor(1, 0);
+    else if (a === 'confirm') this.confirmCursor();
+    else if (a === 'cancel' || a === 'menu') this.cancelCursor();
+  }
+
+  private moveCursor(dx: number, dy: number): void {
+    this.setCursor(this.cur.x + dx, this.cur.y + dy);
+    if (this.mode === 'aim') this.updateAimPreview();
+  }
+
+  private onTap(p: Phaser.Input.Pointer): void {
+    if (this.inputLocked) return;
+    const x = Math.floor(p.x / TILE);
+    const y = Math.floor((p.y - GRID_Y) / TILE);
+    if (x < 0 || y < 0 || x >= this.state.width || y >= this.state.height) return;
+    if (this.mode === 'busy') return;
+    if (this.mode === 'menu') {
+      this.setCursor(x, y);
+      return;
+    }
+    if (x === this.cur.x && y === this.cur.y) this.confirmCursor();
+    else {
+      this.setCursor(x, y);
+      if (this.mode === 'aim') this.updateAimPreview();
+    }
+  }
+
+  private cancelCursor(): void {
+    const u = this.heroUnit as Unit;
+    if (this.mode === 'look') {
+      this.mode = 'menu';
+      this.menu?.setEnabled(true);
+      this.setCursor(u.x, u.y);
+    } else if (this.mode === 'move') this.openCommand(this.cmdIndex);
+    else if (this.mode === 'aim') {
+      this.clearOverlays();
+      this.openAbilities();
+    } else if (this.mode === 'itemTarget') {
+      this.clearOverlays();
+      this.openItems(this.cmdIndex);
+    }
+  }
+
+  private confirmCursor(): void {
+    const u = this.heroUnit as Unit;
+    const at = (list: Point[]) => list.some((t) => t.x === this.cur.x && t.y === this.cur.y);
+    if (this.mode === 'move') {
+      if (this.cur.x === u.x && this.cur.y === u.y) return this.openCommand(this.cmdIndex);
+      if (!at(this.reach)) return this.flashMsg('Out of reach');
+      const dest = { ...this.cur };
+      const path = findPath(this.state, u, dest);
+      const moved = path ? moveUnit(this.state, u.id, dest, this.rng) : null;
+      if (!path || !moved?.ok) return this.flashMsg('Cannot go there');
+      this.mode = 'busy';
+      this.clearOverlays();
+      void this.walk(this.views.get(u.id) as UnitView, path, 90)
+        .then(() => this.showMoveResult(moved))
+        .then(() => {
+          this.syncAll();
+          if (checkOutcome(this.state) !== 'ongoing' || u.knockedOut) this.endHeroTurn?.();
+          else this.openCommand(0);
+        });
+    } else if (this.mode === 'aim') {
+      if (!at(this.aimTiles) || !this.pendingAbility) return this.flashMsg('Not a valid target');
+      const aim = { ...this.cur };
+      const aid = this.pendingAbility;
+      this.runHeroAction(() => this.perform(u.id, { type: 'ability', abilityId: aid, target: aim }), () => this.updateAimPreview());
+    } else if (this.mode === 'itemTarget') {
+      const target = this.subjectAt(this.cur);
+      if (!at(this.itemTiles) || !target || !this.pendingItem) return this.flashMsg('Pick yourself or an adjacent ally');
+      const item = this.pendingItem;
+      this.runHeroAction(() => this.perform(u.id, { type: 'item', itemId: item, targetId: target.id }), () => undefined);
+    }
+  }
+
+  private runHeroAction(act: () => Promise<ActionResult>, onFail: () => void): void {
+    const prev = this.mode;
+    this.mode = 'busy';
+    void act().then((r) => {
+      if (!this.alive) return;
+      if (!r.ok) {
+        this.mode = prev;
+        this.flashMsg(r.error ?? 'Cannot do that');
+        onFail();
+        return;
+      }
+      this.clearOverlays();
+      this.syncAll();
+      const outcome = checkOutcome(this.state);
+      void this.showWaveReports().then(() => {
+        if (outcome !== 'ongoing' || this.state.outcome !== 'ongoing') this.endHeroTurn?.();
+        else this.openCommand(0);
+      });
+    });
+  }
+
+  // ------------------------------------------------------------------ end of battle
+
+  private async finish(): Promise<void> {
+    if (this.ended) return;
+    this.ended = true;
+    this.mode = 'busy';
+    this.clearOverlays();
+    this.hideDebug();
+    const s = this.state;
+    const outcome = s.outcome === 'victory' ? 'victory' : 'defeat';
+    const c = concludeBattle(s, this.rng, session.dropPity);
+    session.dropPity = c.nextBattleBonus;
+    applyHeroProgress(c.heroes);
+    for (const k of Object.keys(session.bag)) delete session.bag[k];
+    Object.assign(session.bag, c.bag);
+    this.syncAll();
+    await this.delay(700);
+
+    const heroes = s.units.filter((u) => u.side === 'hero').map((u) => u.name);
+    const partyName = heroes.length <= 2 ? heroes.join(' and ') : 'The party';
+    const lines = this.log.resultLines(outcome, partyName, c.drops, (id) => getItem(id).name);
+    await this.sayAll(lines);
+    const back: FieldData = { battle: { encounterId: this.encounterId, outcome } };
+    fadeTo(this, SceneKey.Field, back, 300);
+  }
+
+  // ------------------------------------------------------------------ story events (battle host)
+
+  /** Fire a battle trigger (battleStart, round, unitDown) through the runner. */
+  private async story(e: TriggerEvent): Promise<void> {
+    if (!this.alive) return;
+    const prev = this.mode;
+    this.mode = 'busy';
+    await this.msgChain;
+    await this.runner.fire(e);
+    this.syncAll();
+    this.mode = prev;
+  }
+
+  /** unitDown triggers for every newly downed unit (with its tag and monster id). */
+  private async unitsDown(ids: string[]): Promise<void> {
+    for (const id of ids) {
+      const u = this.state.units.find((v) => v.id === id);
+      if (!u) continue;
+      await this.story({ on: 'unitDown', encounter: this.encounterId, tag: u.tag, monster: u.kind === 'monster' ? u.defId : undefined });
+    }
+  }
+
+  async ask(line: UiLine, choices: string[]): Promise<number> {
+    await this.msgChain;
+    return askDialogue(this, line, choices);
+  }
+
+  wait(ms: number): Promise<void> {
+    return this.delay(ms);
+  }
+
+  refresh(): void {
+    if (this.alive) this.syncAll();
+  }
+
+  illustration(id: string): Promise<void> {
+    return new Promise((resolve) => {
+      this.game.events.once(CUTSCENE_DONE, () => {
+        this.scene.resume();
+        resolve();
+      });
+      this.scene.pause();
+      this.scene.launch(SceneKey.Cutscene, { id });
+    });
+  }
+
+  private async storySpawnWave(waveId: string): Promise<void> {
+    const units = spawnWave(this.state, waveId);
+    takeWaveReports(this.state);
+    if (!units.length) return;
+    this.syncAll();
+    await this.sayText(units.length > 1 ? 'Reinforcements arrive!' : `${units[0].name} joins the fight!`);
+  }
+
+  private async storyDefeatTag(tag: string): Promise<void> {
+    const ids = defeatTag(this.state, tag);
+    if (!ids.length) return;
+    this.syncAll();
+    for (const id of ids) await this.sayText(`${this.nameOf(id)} collapses!`);
+    checkOutcome(this.state);
+    await this.showWaveReports();
+  }
+
+  /** Waves that came outside an action, a move or a turn start (checkOutcome after a story action). */
+  private async showWaveReports(): Promise<void> {
+    const reports = takeWaveReports(this.state);
+    if (!reports.length) return;
+    this.syncAll();
+    for (const w of reports) await this.sayText(w.unitIds.length > 1 ? 'Reinforcements arrive!' : `${this.nameOf(w.unitIds[0])} joins the fight!`);
+  }
+}

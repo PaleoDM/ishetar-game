@@ -45,5 +45,5 @@ export default defineConfig({
   server: { port: 5174, strictPort: true, host: true },
   preview: { port: 4174, host: true },
   build: { outDir: 'dist', assetsInlineLimit: 0 },
-  test: { include: ['src/**/*.test.ts'], environment: 'node' },
+  test: { include: ['src/**/*.test.ts', 'content/**/*.test.ts'], environment: 'node' },
 });

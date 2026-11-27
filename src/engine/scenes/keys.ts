@@ -1,0 +1,14 @@
+/** Scene keys and cross-scene event names. Every scene registers with one of these. */
+export const SceneKey = {
+  Boot: 'Boot',
+  Field: 'Field',
+  Battle: 'Battle',
+  Cutaway: 'Cutaway',
+  Cutscene: 'Cutscene',
+} as const;
+export type SceneKeyName = (typeof SceneKey)[keyof typeof SceneKey];
+
+/** Emitted on game.events when a cutaway has finished (see cutawayContract.ts). */
+export const CUTAWAY_DONE = 'cutaway-done';
+/** Emitted on game.events when an illustrated cutscene has finished. */
+export const CUTSCENE_DONE = 'cutscene-done';

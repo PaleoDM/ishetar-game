@@ -1,0 +1,85 @@
+{
+  "id": "test-waves",
+  "name": "Test: Waves",
+  "backdrop": "forest",
+  "rows": [
+    "TT......ffTT",
+    "T....,....fT",
+    "..rr....h...",
+    "......~~....",
+    "..f...~~..r.",
+    "T.....,....T",
+    "TT....ff..TT"
+  ],
+  "heroStarts": [
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 5
+    }
+  ],
+  "guestStart": {
+    "x": 2,
+    "y": 1
+  },
+  "enemies": [
+    {
+      "monster": "test-boss",
+      "x": 10,
+      "y": 3,
+      "tag": "master"
+    },
+    {
+      "monster": "gloomling",
+      "x": 9,
+      "y": 1,
+      "tag": "minion"
+    },
+    {
+      "monster": "gloomling",
+      "x": 9,
+      "y": 5,
+      "tag": "minion"
+    }
+  ],
+  "waves": [
+    {
+      "id": "ambush",
+      "trigger": {
+        "type": "event"
+      },
+      "enemies": [
+        {
+          "monster": "test-fleer",
+          "x": 6,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "last-stand",
+      "trigger": {
+        "type": "cleared"
+      },
+      "enemies": [
+        {
+          "monster": "emberling",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "monster": "gloomling",
+          "x": 10,
+          "y": 4
+        }
+      ]
+    }
+  ]
+}

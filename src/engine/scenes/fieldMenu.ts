@@ -1,0 +1,271 @@
+/**
+ * The field's pause menu (START): Status, Items, Save, Settings, Close. Promoted from the
+ * prototype's overworld and generalised to a party. Every message goes through the one box (D-060).
+ */
+import Phaser from 'phaser';
+import { campaign, type CleanseSpec, getCondition } from '../../campaign';
+import { createRng, rollDice, type HeroProgress } from '../../rules';
+import { Menu, StatBar, UiColor, UI_DEPTH, addText, addWindow, showDialogue } from '../../ui';
+import { SAVE_SLOTS, browserStorage, slotInfo, writeSave } from '../save';
+import { partyMembers, session } from '../session';
+
+const Z = UI_DEPTH + 10;
+
+export interface FieldMenuHost {
+  scene: Phaser.Scene;
+  /** Route presses to a modal handler (null = back to the scene). */
+  setModal(fn: ((a: string) => void) | null): void;
+  /** Called before saving so the session holds the player's position. */
+  syncPosition(): void;
+}
+
+const heroName = (h: HeroProgress) => campaign().heroes[h.id]?.name ?? h.id;
+const poolName = (h: HeroProgress) => campaign().heroes[h.id]?.poolName ?? 'Mana';
+
+/** Opens the pause menu. Resolves when it closes. `statusOf` opens straight to that hero's Status. */
+export function openPauseMenu(host: FieldMenuHost, statusOf?: string): Promise<void> {
+  const scene = host.scene;
+  return new Promise((resolve) => {
+    let menu: Menu | null = null;
+    const close = () => {
+      host.setModal(null);
+      menu?.destroy();
+      menu = null;
+      resolve();
+    };
+    // START toggles the pause menu closed. Other actions go to the Menu through the input hub.
+    const hotkey = (a: string) => {
+      if (a === 'menu') close();
+    };
+    const back = () => {
+      menu?.setEnabled(true);
+      host.setModal(hotkey);
+    };
+    const items = ['Status', 'Items', 'Save', 'Settings', 'Close'];
+    menu = new Menu(scene, 164, 8, items.map((label) => ({ label })), {
+      width: 84,
+      onCancel: close,
+      onSelect: (i) => {
+        menu?.setEnabled(false);
+        host.setModal(null);
+        if (i === 0) pickHero(host, (h) => openStatus(host, h, back), back);
+        else if (i === 1) openItems(host, back);
+        else if (i === 2) openSave(host, back);
+        else if (i === 3) openSettings(host, back);
+        else close();
+      },
+    });
+    host.setModal(hotkey);
+    if (statusOf) {
+      const h = partyMembers().find((p) => p.id === statusOf);
+      if (h) {
+        menu.setEnabled(false);
+        host.setModal(null);
+        openStatus(host, h, back);
+      }
+    }
+  });
+}
+
+/** One hero: go straight on. Several: a small menu to choose. */
+function pickHero(host: FieldMenuHost, then: (h: HeroProgress) => void, back: () => void, start = 0): void {
+  const members = partyMembers();
+  if (members.length === 1) return then(members[0]);
+  const m = new Menu(host.scene, 8, 24, members.map((h) => ({ label: heroName(h), detail: `Lv${h.level}` })), {
+    width: 120,
+    startIndex: start,
+    onCancel: () => {
+      m.destroy();
+      back();
+    },
+    onSelect: (i) => {
+      m.destroy();
+      then(members[i]);
+    },
+  });
+  m.setDepth(Z);
+}
+
+function openStatus(host: FieldMenuHost, h: HeroProgress, back: () => void): void {
+  const scene = host.scene;
+  const x = 8;
+  const y = 24;
+  const pool = poolName(h);
+  const parts: Phaser.GameObjects.GameObject[] = [];
+  parts.push(addWindow(scene, x, y, 148, pool ? 100 : 78));
+  parts.push(addText(scene, x + 8, y + 6, `${heroName(h)}   Lv ${h.level}`, { color: UiColor.gold }));
+  parts.push(addText(scene, x + 8, y + 20, `XP ${h.xp}/${campaign().tuning.xp.perLevel}`));
+  parts.push(addText(scene, x + 8, y + 34, h.knockedOut ? `HP 0/${h.maxHp}  (down)` : `HP ${h.hp}/${h.maxHp}`, { color: h.knockedOut ? UiColor.red : UiColor.white }));
+  parts.push(new StatBar(scene, x + 8, y + 45, 100, h.knockedOut ? 0 : h.hp, h.maxHp, UiColor.green));
+  let cy = y + 54;
+  if (pool) {
+    parts.push(addText(scene, x + 8, cy, `${pool} ${h.mana}/${h.maxMana}`));
+    parts.push(new StatBar(scene, x + 8, cy + 11, 100, h.mana, h.maxMana, UiColor.blue));
+    cy += 24;
+  }
+  const conds = h.conditions.length ? h.conditions.map((c) => `${getCondition(c.id).name} (${c.turns})`).join(', ') : 'none';
+  parts.push(addText(scene, x + 8, cy, `Conditions: ${conds}`, { maxWidth: 132, color: UiColor.gray }));
+  for (const p of parts) (p as Phaser.GameObjects.Container).setDepth(Z);
+  host.setModal((a) => {
+    if (a === 'cancel' || a === 'confirm') {
+      parts.forEach((p) => p.destroy());
+      host.setModal(null);
+      // Defer so this same press does not also reach the pause menu.
+      scene.time.delayedCall(0, back);
+    }
+  });
+}
+
+/** Removes matching conditions from a hero outside battle; returns their names. */
+function cleanseHero(h: HeroProgress, spec: CleanseSpec): string[] {
+  const c = campaign();
+  const matches = h.conditions
+    .filter((x) => {
+      const def = c.conditions[x.id];
+      return def && spec.kinds.includes(def.kind) && (!spec.ids || spec.ids.includes(x.id));
+    })
+    .sort((a, b) => c.conditions[b.id].aiValue - c.conditions[a.id].aiValue);
+  const take = spec.count === 'all' ? matches : matches.slice(0, spec.count);
+  h.conditions = h.conditions.filter((x) => !take.includes(x));
+  return take.map((x) => c.conditions[x.id].name);
+}
+
+function openItems(host: FieldMenuHost, back: () => void): void {
+  const scene = host.scene;
+  const c = campaign();
+  const rng = createRng(Date.now());
+  const info = addWindow(scene, 8, 150, 148, 22).setDepth(Z);
+  const infoText = addText(scene, 14, 156, '').setDepth(Z + 1);
+  const refreshInfo = () => {
+    const h = partyMembers()[0];
+    const pool = poolName(h);
+    infoText.setText(`HP ${h.hp}/${h.maxHp}${pool ? `   ${pool} ${h.mana}/${h.maxMana}` : ''}`);
+  };
+  refreshInfo();
+  let menu: Menu | null = null;
+  const done = () => {
+    menu?.destroy();
+    info.destroy();
+    infoText.destroy();
+    back();
+  };
+  const say = (line: string, start: number) => {
+    menu?.setEnabled(false);
+    void showDialogue(scene, [{ text: line }]).then(() => build(start));
+  };
+  const useOn = (id: string, h: HeroProgress, keep: number) => {
+    const def = c.items[id];
+    const name = heroName(h);
+    const needsHp = !!def.heal && (h.knockedOut ? def.revives : h.hp < h.maxHp);
+    const needsMana = !!def.restoreMana && h.mana < h.maxMana;
+    const curable = def.cleanse ? h.conditions.some((x) => def.cleanse!.kinds.includes(c.conditions[x.id]?.kind) && (!def.cleanse!.ids || def.cleanse!.ids.includes(x.id))) : false;
+    if (!needsHp && !needsMana && !curable) {
+      const why = h.knockedOut ? `${name} is down. Rest at a shrine.` : def.heal ? `${name}'s HP is already full.` : def.restoreMana ? `${name}'s ${poolName(h) || 'pool'} is already full.` : 'It would have no effect.';
+      return say(why, keep);
+    }
+    session.bag[id]--;
+    if (session.bag[id] <= 0) delete session.bag[id];
+    let line = `${name} used a ${def.name}.`;
+    if (def.heal && needsHp) {
+      const amount = rollDice(def.heal, rng).total;
+      const wasDown = h.knockedOut;
+      if (wasDown) {
+        h.knockedOut = false;
+        h.hp = 0;
+      }
+      const gain = Math.min(amount, h.maxHp - h.hp);
+      h.hp += gain;
+      line += wasDown ? ` ${name} is back on their feet with ${h.hp} HP.` : ` Recovered ${gain} HP.`;
+    }
+    if (def.restoreMana && needsMana) {
+      const gain = Math.min(rollDice(def.restoreMana, rng).total, h.maxMana - h.mana);
+      h.mana += gain;
+      line += ` Recovered ${gain} ${poolName(h)}.`;
+    }
+    if (def.cleanse) {
+      const gone = cleanseHero(h, def.cleanse);
+      if (gone.length) line += ` No longer ${gone.join(' or ')}.`;
+    }
+    refreshInfo();
+    const left = Object.keys(session.bag).filter((k) => session.bag[k] > 0).length;
+    say(line, Math.min(keep, Math.max(0, left - 1)));
+  };
+  const build = (start: number) => {
+    const ids = Object.keys(session.bag).filter((id) => session.bag[id] > 0 && c.items[id]);
+    const entries = ids.length ? ids.map((id) => ({ label: c.items[id].name, detail: `x${session.bag[id]}`, disabled: !c.items[id].field || c.items[id].kind === 'key' })) : [{ label: '(empty)', disabled: true }];
+    menu?.destroy();
+    menu = new Menu(scene, 8, 24, entries, {
+      width: 148,
+      startIndex: start,
+      onCancel: done,
+      onSelect: (i) => {
+        const id = ids[i];
+        if (!id) return;
+        const keep = Math.min(i, Math.max(0, ids.length - 1));
+        menu?.setEnabled(false);
+        pickHero(host, (h) => useOn(id, h, keep), () => menu?.setEnabled(true));
+      },
+    });
+    menu.setDepth(Z);
+  };
+  build(0);
+}
+
+function formatWhen(iso: string): string {
+  const d = new Date(iso);
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+/** The save-slot menu (also used by the `save` story action with no slot). */
+export function openSave(host: FieldMenuHost, back: () => void): void {
+  const scene = host.scene;
+  const storage = browserStorage();
+  const c = campaign();
+  const entries = Array.from({ length: SAVE_SLOTS }, (_, i) => {
+    const s = slotInfo(storage, c.id, i + 1);
+    const detail = !s ? 'Empty' : 'error' in s ? `(${s.error})` : `Lv${s.summary.level} ${formatWhen(s.savedAt)}`;
+    return { label: `Slot ${i + 1}`, detail };
+  });
+  const menu = new Menu(scene, 8, 24, entries, {
+    width: 170,
+    onCancel: () => {
+      menu.destroy();
+      back();
+    },
+    onSelect: (i) => {
+      menu.destroy();
+      host.syncPosition();
+      writeSave(storage, session, c, i + 1);
+      host.setModal(null);
+      void showDialogue(scene, [{ text: `Progress saved to slot ${i + 1}.` }]).then(() => back());
+    },
+  });
+  menu.setDepth(Z);
+}
+
+function openSettings(host: FieldMenuHost, back: () => void): void {
+  let menu: Menu | null = null;
+  const build = (start: number) => {
+    menu?.destroy();
+    const off = session.settings.skipCutaways;
+    menu = new Menu(host.scene, 8, 24, [{ label: `Battle animations: ${off ? 'OFF' : 'ON'}` }, { label: 'Back' }], {
+      width: 164,
+      startIndex: start,
+      onCancel: () => {
+        menu?.destroy();
+        back();
+      },
+      onSelect: (i) => {
+        if (i === 0) {
+          session.settings.skipCutaways = !session.settings.skipCutaways;
+          build(0);
+        } else {
+          menu?.destroy();
+          back();
+        }
+      },
+    });
+    menu.setDepth(Z);
+  };
+  build(0);
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "test-waves-start",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "test-waves"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Test",
+            "text": "A building-block test battle: waves, tags and a fleeing imp. Knock out the Gloom Tyrant and his minions collapse."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-waves-ambush",
+    "trigger": {
+      "on": "round",
+      "encounter": "test-waves",
+      "round": 2
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Test",
+            "text": "Something skitters down from the trees!"
+          }
+        ]
+      },
+      {
+        "do": "spawnWave",
+        "wave": "ambush"
+      }
+    ]
+  },
+  {
+    "id": "test-waves-master-down",
+    "trigger": {
+      "on": "unitDown",
+      "encounter": "test-waves",
+      "tag": "master"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Test",
+            "text": "With the Tyrant down, the hive mind breaks."
+          }
+        ]
+      },
+      {
+        "do": "defeatTag",
+        "tag": "minion"
+      }
+    ]
+  }
+]
