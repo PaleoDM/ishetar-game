@@ -1,0 +1,88 @@
+/**
+ * ISHETAR RULES ENGINE: pure TypeScript, no Phaser. Content lives in src/data.
+ * Everything random goes through an injectable `Rng`, so battles are reproducible.
+ *
+ * ## Quick start (battle scene)
+ *   const rng = createRng(seed);
+ *   const state = createBattle('ridge', session.hero, session.bag);   // round 0
+ *   let t = startNextTurn(state, rng);                                  // rolls initiative, picks the first unit
+ *   // player turn:
+ *   reachableTiles(state, unit) -> highlight;  moveUnit(state, id, tile)
+ *   validTargets(state, id, abilityId) -> highlight;  previewAbility(state, id, abilityId, aim) -> draw tiles
+ *   const r = resolveAction(state, id, { type: 'ability', abilityId, target: aim }, rng);
+ *   r.readouts / r.targets[i].roll.text feed the cutaway; r.summary is the log line.
+ *   // enemy turn:  const c = chooseAction(state, id, rng)  (animate c.moveTo, c.action)  or  runEnemyTurn(...)
+ *   // advance:     t = startNextTurn(state, rng)  (ends the open turn, ticks conditions, burns, skips Held/KO'd)
+ *   // finish:      if (state.outcome !== 'ongoing') concludeBattle(state, rng) -> heroes[], bag, drops
+ *
+ * ## Public API
+ * RNG / dice
+ *   createRng(seed)            seedable mulberry32 Rng {float, d(sides), int, pick}
+ *   scriptedRng(rolls)         tests: queued d() results (d20 first, then damage dice; see rng.ts)
+ *   constantRng(v)             every die shows v (clamped)
+ *   dice('4+1d4')              parse to {fixed,count,sides}; rollDice, avgDice, maxDice, formatDice, probAtLeast
+ * Creating battles / units
+ *   createBattle(encId, hero(es), bag)       from data encounter + persisted HeroProgress
+ *   createBattleFromUnits({width,height,tiles?,units})   raw parts for tests and the tester
+ *   createHeroUnit(progress, pos) / createMonsterUnit(id, pos, opts) / newHeroProgress(id, level)
+ *   heroProgressFromUnit(unit)               back to the session shape
+ * Turn flow
+ *   startRound(state, rng)     re-roll initiative (d20+Speed; ties: Speed, then heroes)
+ *   startNextTurn(state, rng)  advance: new rounds, Burning, skips Held/KO'd; returns TurnStart with TurnEvent[]
+ *   endTurn(state)             tick conditions (startNextTurn calls it for you)
+ *   moveUnit(state, id, to)    validated move, one per turn
+ *   checkOutcome(state)        victory the instant all enemies are down; defeat when all heroes are down
+ * Grid
+ *   reachableTiles(state, unit) end-able tiles with cost;  reachable(...) Dijkstra map;  findPath(state, unit, to)
+ *   unitMove(unit) (Slowed halves), landAt(state,x,y), terrainAt, manhattan, distanceField
+ * Areas
+ *   shapeTiles(dims, shape, caster, aim, length)   single, cross, diamond, square, line, cone, self
+ *   previewAbility(state, id, abilityId, aim) -> {tiles, unitIds, enemyIds, allyIds, valid, error}
+ *   validTargets(state, id, abilityId) legal aim tiles;  validateAction(state, id, action) -> error|null
+ * Actions
+ *   resolveAction(state, id, action, rng) -> ActionResult (rolls, damage, conditions, KOs, XP, level-ups,
+ *       summary line, readouts). Actions: {type:'ability',abilityId,target?} | {type:'item',itemId,targetId?} | {type:'wait'}
+ *   attackOdds / saveOdds      probabilities used by the AI and the tester
+ * Progression / loot
+ *   grantXp(unit, amount)      level-ups per the growth table; adds max increases to current HP/Mana
+ *   killXp, levelGapMultiplier
+ *   rollDrops(state, rng, carryBonus) / concludeBattle(state, rng, carryBonus)
+ * Enemy AI
+ *   chooseAction(state, unitId, rng) -> {idle, moveTo, ability, target, action, reason, considered}
+ *   runEnemyTurn(state, unitId, rng)  decide + apply;  updateAwareness / alertRange / wakePack
+ * Tester
+ *   simulate(attacker, abilityId, defender, n, rng, {landDefense, landResilience, defenderConditions})
+ *
+ * ## Rule interpretations (see also tests)
+ *  - Spells always roll a save; attacks: nat 1 misses, nat 20 crits (always hits), otherwise total >= DEF hits.
+ *    A save passes on total >= caster Magic. Saves have no auto-pass or auto-fail faces.
+ *  - Crit damage = fixed + dice maxed + the dice rolled again. Every hit does at least 1.
+ *  - Passed save: damage floor(full/2), min 1. Rider after a pass: strong conditions cancelled, weak
+ *    halved (min 1) unless the ability sets `savedTurns` (Frost Lance: 0, per the README).
+ *  - Conditions tick down at the end of the holder's own turn. One applied during its own turn
+ *    (Guard on yourself) skips that first tick, so "2 turns" means two full turns of the effect.
+ *  - Burning hits at turn start and can knock the unit out (the kill XP still splits among contributors).
+ *    Knocked-out units lose their conditions, stay on the board, do not block movement, but
+ *    cannot be ended on. Damage areas skip them; heals can revive them.
+ *  - 'self' shape covers the 8 tiles around the caster. friendlyFire 'allies' includes the caster;
+ *    'all' includes the caster if standing in the area (Flame Cross can burn Wren); 'enemies' never.
+ *  - Area XP: the best target earns full XP, each other (enemy) target half. Friendly fire earns nothing.
+ *    Heals/buffs scale by the highest living enemy level. Hitting a foe at all counts as contributing
+ *    only if it did damage or landed a condition.
+ *  - A turn is one move and one action in either order (moveUnit / resolveAction enforce it while a turn is active).
+ *  - Drops: guaranteed one per battle unless the party out-levels every enemy by 3+ (multiplier 0).
+ *  - Enemies wake when a hero is within alertRange (5 + 1 per round after the first), or when any pack member is targeted.
+ */
+export * from './rng';
+export * from './dice';
+export * from './types';
+export * from './grid';
+export * from './shapes';
+export * from './units';
+export * from './roll';
+export * from './xp';
+export * from './battle';
+export * from './combat';
+export * from './ai';
+export * from './drops';
+export * from './sim';

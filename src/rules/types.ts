@@ -1,0 +1,277 @@
+import type { AiProfileId, AiTier, MoveType, Point, Side, TraitDef } from '../campaign';
+
+export type { Point, Side };
+
+/**
+ * What persists about a hero between battles (Pokémon-style, D-047): HP, Mana, conditions and
+ * knocked-out status carry over until the hero rests at a shrine. The save layer stores this.
+ */
+export interface HeroProgress {
+  /** Hero id in the campaign content. */
+  id: string;
+  level: number;
+  /** Toward the next level (`tuning().xp.perLevel` per level, D-051). */
+  xp: number;
+  hp: number;
+  maxHp: number;
+  mana: number;
+  maxMana: number;
+  /** Ongoing conditions carried out of battle, e.g. { id: 'burning', turns: 2 }. Magnitude defaults to the condition's own. */
+  conditions: { id: string; turns: number; magnitude?: number }[];
+  knockedOut: boolean;
+  /** Equipped ability ids in slot order (slot 1 = the free attack). [] = the default (first learned). */
+  equipped: string[];
+  /** Gear id or null (D-053). Its traits apply in battle. */
+  gear: string | null;
+  /** Rune id or null. Adds `amount` to `stat` in battle. */
+  rune: string | null;
+}
+
+export interface ConditionInstance {
+  id: string;
+  turns: number;
+  /** Size of each stat shift, or the damage per turn of a damage-over-time condition. */
+  magnitude: number;
+  /** Applied during the holder's own turn: skips the tick at the end of that same turn. */
+  fresh?: boolean;
+}
+
+export type MemoryKind = 'saw-heal' | 'saw-buff' | 'save-failed' | 'save-passed' | 'attack-hit' | 'attack-missed';
+export interface MemoryNote {
+  kind: MemoryKind;
+  subject: string;
+  round: number;
+}
+
+export interface AiState {
+  awake: boolean;
+  /** Last unit that attacked or affected it (all tiers can use this). */
+  lastHitBy: string | null;
+  /** What it has witnessed (Cunning tier uses this). */
+  memory: MemoryNote[];
+  /** Units sharing a pack wake together. */
+  pack: string;
+}
+
+export interface Unit {
+  id: string;
+  name: string;
+  side: Side;
+  kind: 'hero' | 'monster';
+  /** Hero id or monster id in the campaign content. */
+  defId: string;
+  level: number;
+  x: number;
+  y: number;
+  hp: number;
+  maxHp: number;
+  mana: number;
+  maxMana: number;
+  attack: number;
+  defense: number;
+  magic: number;
+  resilience: number;
+  speed: number;
+  moveType: MoveType;
+  /** Base Move (`baseMove()`). Slowed halves it at move time. */
+  move: number;
+  conditions: ConditionInstance[];
+  knockedOut: boolean;
+  /** Equipped ability ids (heroes: 4 slots, slot 1 is the free attack). */
+  abilities: string[];
+  /** Toward the next level (heroes). */
+  xp: number;
+  profile: AiProfileId | null;
+  tier: AiTier | null;
+  immune: string[];
+  /** Rule-bending traits from the hero or monster definition plus equipped gear (D-053). */
+  traits: TraitDef[];
+  /** Equipped gear id (heroes). */
+  gear: string | null;
+  /** Equipped rune id (heroes). The rune's bonus is already in the unit's stats. */
+  rune: string | null;
+  /** True when the hero's ability slots were chosen (HeroProgress.equipped was non-empty). */
+  customLoadout: boolean;
+  /** Boss resolve: strong condition id -> own turns left in which it cannot land again (power-curve 7.3). */
+  resolve: Record<string, number>;
+  /** Story-event handle from the encounter (defeatTag, unitDown triggers). */
+  tag?: string;
+  /** Left the field at 0 HP instead of lying knocked out (monster.fleesAtZero). Counts as down. */
+  fled?: boolean;
+  ai: AiState;
+}
+
+export type BattleOutcome = 'ongoing' | 'victory' | 'defeat';
+
+export interface InitiativeEntry {
+  unitId: string;
+  natural: number;
+  speed: number;
+  total: number;
+  /** "d20 14 +2 = 16" */
+  text: string;
+}
+
+export interface TurnState {
+  unitId: string;
+  moved: boolean;
+  /** True when the unit has used every action this turn allows (see `allowedActions`). */
+  acted: boolean;
+  /** Actions used this turn. Normally 0 or 1; a unit with Steady Hands that stood still may use 2. */
+  actions: number;
+}
+
+export interface Assist {
+  helperId: string;
+  allyId: string;
+  round: number;
+  kind: 'heal' | 'buff';
+}
+
+export interface BattleState {
+  encounterId: string;
+  /** Cutaway backdrop art id from the encounter. */
+  backdrop: string;
+  width: number;
+  height: number;
+  /** tiles[y][x] is a terrain id. */
+  tiles: string[][];
+  units: Unit[];
+  /** 0 before the first round starts. */
+  round: number;
+  /** Unit ids in this round's turn order. */
+  order: string[];
+  /** Index into `order` of the active unit; -1 before the first turn of a round. */
+  turnIndex: number;
+  /** The active turn, or null between turns. */
+  turn: TurnState | null;
+  initiative: InitiativeEntry[];
+  outcome: BattleOutcome;
+  /** Shared party bag: item id -> count. Mutated by item use and drops. */
+  bag: Record<string, number>;
+  /** enemy unit id -> hero ids who damaged it or put an effect on it (D-051). */
+  contributors: Record<string, string[]>;
+  assists: Assist[];
+}
+
+export type Action =
+  | { type: 'ability'; abilityId: string; /** Aim tile. Omit for self-targeted abilities. */ target?: Point }
+  | { type: 'item'; itemId: string; /** Unit id; defaults to the actor. */ targetId?: string }
+  | { type: 'wait' };
+
+export interface RollDetail {
+  kind: 'attack' | 'save';
+  natural: number;
+  modifier: number;
+  total: number;
+  targetNumber: number;
+  targetLabel: 'DEF' | 'MAG';
+  /** Pieces of the number the roller is up against / adding. */
+  breakdown: { base: number; land: number; conditions: number };
+  /** Attack: it hit. Save: the target passed. */
+  success: boolean;
+  crit: boolean;
+  autoMiss: boolean;
+  /** Cutaway readout, e.g. "d20 17 +5 = 22 vs DEF 12" or "SAVE d20 6 +1 = 7 vs MAG 13". */
+  text: string;
+}
+
+export type TargetOutcome = 'hit' | 'crit' | 'miss' | 'fail' | 'saved' | 'heal' | 'restore' | 'buff' | 'none';
+
+export interface TargetResult {
+  unitId: string;
+  name: string;
+  x: number;
+  y: number;
+  outcome: TargetOutcome;
+  roll: RollDetail | null;
+  damage: number;
+  diceRolls: number[];
+  healed: number;
+  manaRestored: number;
+  hpBefore: number;
+  hpAfter: number;
+  manaBefore: number;
+  manaAfter: number;
+  conditionsApplied: { id: string; turns: number }[];
+  /** Condition prevented (immune, boss resolve) or cancelled by a passed save. */
+  conditionsCancelled: string[];
+  /** Conditions that ended because the target took damage (Asleep). */
+  conditionsEnded: string[];
+  /** Conditions removed by a cleanse. */
+  conditionsRemoved: string[];
+  knockedOut: boolean;
+  revived: boolean;
+  /** True when the target is on the actor's own side (friendly fire). */
+  friendlyFire: boolean;
+  /** Everything a cutaway needs to print for this target, in order. */
+  lines: string[];
+}
+
+export interface XpAward {
+  unitId: string;
+  amount: number;
+  reason: 'action' | 'kill';
+  detail: string;
+}
+
+export interface LevelUpInfo {
+  unitId: string;
+  name: string;
+  from: number;
+  to: number;
+  /** Stat increases. maxHp/maxMana were also added to current hp/mana (no refill). */
+  gains: { maxHp: number; maxMana: number; attack: number; defense: number; magic: number; resilience: number; speed: number };
+  learned: string[];
+}
+
+export interface ActionResult {
+  ok: boolean;
+  error: string | null;
+  actorId: string;
+  actorName: string;
+  action: Action;
+  abilityId: string | null;
+  itemId: string | null;
+  /** Art fx id from the ability, or 'none'. */
+  fx: string;
+  /** Which die the cutaway should show: the attacker's d20 or the target's save. */
+  rollKind: 'attack' | 'save' | 'none';
+  /** Tiles the effect covered. */
+  tiles: Point[];
+  targets: TargetResult[];
+  manaSpent: number;
+  knockedOut: string[];
+  /** Conditions the user gained from `afterUse` (Deathblow leaves the user Exposed). */
+  userGained: { id: string; turns: number }[];
+  /** Conditions the user lost: consumed (`afterUse.userLoses`) or ended by attacking (Hidden). */
+  userLost: string[];
+  xp: XpAward[];
+  levelUps: LevelUpInfo[];
+  /** One human-readable line. */
+  summary: string;
+  /** Flat roll readouts for the cutaway (target name prefixed when more than one target). */
+  readouts: string[];
+  outcome: BattleOutcome;
+}
+
+export type TurnEvent =
+  | { type: 'round'; round: number }
+  | { type: 'woke'; unitIds: string[] }
+  | {
+      type: 'dot';
+      unitId: string;
+      /** The damage-over-time condition that hit (Burning, Poisoned). */
+      conditionId: string;
+      damage: number;
+      hpBefore: number;
+      hpAfter: number;
+      knockedOut: boolean;
+      xp: XpAward[];
+      levelUps: LevelUpInfo[];
+      /** Conditions that ended because the unit took damage (Asleep). */
+      conditionsEnded: string[];
+    }
+  | { type: 'held'; unitId: string; conditionId: string }
+  | { type: 'expired'; unitId: string; conditionId: string }
+  | { type: 'skipped'; unitId: string; reason: 'knocked-out' | 'condition'; conditionId?: string };
