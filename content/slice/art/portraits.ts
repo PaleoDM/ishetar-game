@@ -1,8 +1,8 @@
 import Phaser from 'phaser';
 import { ObjectKey, PortraitKey } from './keys';
-import { C } from './palette';
+import { C } from '../../../src/art/palette';
 import { EMBER_PAL, FIEND_PAL, HERO_PAL, SAGE_PAL } from './mapSprites';
-import { Img, blank, blit, crop, img, outline, sheetFromFrames, type Palette } from './pixel';
+import { Img, blank, blit, crop, img, outline, sheetFromFrames, type Palette } from '../../../src/art/pixel';
 
 /** Portraits (turn strip minis + dialogue faces) and static overworld objects. */
 

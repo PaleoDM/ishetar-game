@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
-import { Img, blank, img, sheetFromFrames, type Palette } from './pixel';
-import { blob, capsule, chain, compose, lighten, mirrorPt, pin, poly, wing, type Pt, type RigLayer, type Stamp } from './rig';
+import { Img, blank, img, sheetFromFrames, type Palette } from '../../../src/art/pixel';
+import { blob, capsule, chain, compose, lighten, mirrorPt, pin, poly, wing, type Pt, type RigLayer, type Stamp } from '../../../src/art/rig';
 import { EMBER_PAL, FIEND_PAL, HERO_BATTLE_PAL } from './mapSprites';
 
 /**

@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
-import { MAP_FRAMES, MAP_SPRITE_H, MAP_SPRITE_W, MapSpriteKey, type MapFrame } from './keys';
-import { C } from './palette';
-import { Img, blank, blit, crop, img, mirrorH, outline, sheetFromFrames, swapPalette, type Palette } from './pixel';
+import { MAP_FRAMES, MAP_SPRITE_H, MAP_SPRITE_W, type MapFrame } from '../../../src/art/keys';
+import { MapSpriteKey } from './keys';
+import { C } from '../../../src/art/palette';
+import { Img, blank, blit, crop, img, mirrorH, outline, sheetFromFrames, swapPalette, type Palette } from '../../../src/art/pixel';
 
 /**
  * Overworld / grid sprites, 16x24, frame order MAP_FRAMES (down, up, left, right x 2 steps).

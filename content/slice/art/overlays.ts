@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { OverlayKey } from './keys';
-import { C } from './palette';
-import { Img, blank, rng, sheetFromFrames, type Palette } from './pixel';
+import { C } from '../../../src/art/palette';
+import { Img, blank, rng, sheetFromFrames, type Palette } from '../../../src/art/pixel';
 
 /**
  * Zone overlays: 16x16 images drawn over a battle tile while a terrain zone lies on it. They are

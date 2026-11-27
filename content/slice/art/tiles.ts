@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
-import { TILESET_KEY, TILE_INDEX, TILE_SIZE, type TileName } from './keys';
-import { C } from './palette';
-import { Canvas, Img, addSheet, blank, blit, img, wrapShift, type Palette } from './pixel';
+import { TILE_SIZE } from '../../../src/art/keys';
+import { TILESET_KEY, TILE_INDEX, type TileName } from './keys';
+import { C } from '../../../src/art/palette';
+import { Canvas, Img, addSheet, blank, blit, img, wrapShift, type Palette } from '../../../src/art/pixel';
 
 /** One palette for the whole tileset strip (each tile uses well under 16 of these). */
 export const TILE_PAL: Palette = {

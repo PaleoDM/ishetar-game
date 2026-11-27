@@ -1,6 +1,6 @@
-import { BATTLE_FRAMES, BATTLE_SPRITE_SIZE, type BattleFrame } from './keys';
-import { Img, blank, img, rot90 } from './pixel';
-import { blob, capsule, chain, compose, lighten, pin, poly, wing, type Pt, type RigLayer, type Stamp } from './rig';
+import { BATTLE_FRAMES, BATTLE_SPRITE_SIZE, type BattleFrame } from '../../../src/art/keys';
+import { Img, blank, img, rot90 } from '../../../src/art/pixel';
+import { blob, capsule, chain, compose, lighten, pin, poly, wing, type Pt, type RigLayer, type Stamp } from '../../../src/art/rig';
 import { F_CLAW, F_EAR_L, F_HORN_L, F_TAIL_TIP, H_FIST, H_OUT, flipStamp } from './refs';
 
 /**
