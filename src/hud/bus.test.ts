@@ -56,6 +56,24 @@ describe('hudBus', () => {
     hudBus.emitCardTap('azrael');
     expect(taps).toEqual(['wren']);
   });
+  it('shows the provider outside battle and the published party in battle', () => {
+    const polled = [member('p')];
+    hudBus.setPartyProvider(() => polled);
+    expect(hudBus.currentParty()).toBe(polled);
+    const live = [member('live')];
+    hudBus.set({ mode: 'battle', party: live });
+    expect(hudBus.currentParty()).toBe(live);
+    hudBus.reset();
+    expect(hudBus.currentParty()).toBe(polled);
+    hudBus.setPartyProvider(null);
+    expect(hudBus.currentParty()).toEqual([]);
+  });
+  it('falls back to the published party when no provider is registered', () => {
+    hudBus.setPartyProvider(null);
+    const party = [member('a')];
+    hudBus.set({ party });
+    expect(hudBus.currentParty()).toBe(party);
+  });
   it('has room for a full party plus a guest', () => {
     expect(PARTY_SLOTS).toBeGreaterThanOrEqual(6);
   });

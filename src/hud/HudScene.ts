@@ -59,6 +59,8 @@ export class HudScene extends Phaser.Scene {
   create(): void {
     this.cameras.main.setBackgroundColor(0x0e0c1a);
     this.unsub = hudBus.subscribe(() => this.refresh());
+    // The party provider has no change notification, so outside battle the panel re-reads it.
+    this.time.addEvent({ delay: 250, loop: true, callback: () => this.refresh() });
     const onResize = () => this.refresh(true);
     this.scale.on(Phaser.Scale.Events.RESIZE, onResize);
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onTap(p));
@@ -79,7 +81,7 @@ export class HudScene extends Phaser.Scene {
 
   private current(): PanelData {
     const s = hudBus.get();
-    const party = (s.party ?? []).slice(0, PARTY_SLOTS);
+    const party = hudBus.currentParty().slice(0, PARTY_SLOTS);
     if (s.mode === 'battle') return { mode: s.mode, title: s.title, round: s.round, order: s.turnOrder ?? [], party };
     return { mode: s.mode, title: s.title, order: [], party };
   }

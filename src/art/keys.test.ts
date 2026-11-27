@@ -1,36 +1,29 @@
 import { describe, expect, it } from 'vitest';
-import { ART_CATALOG, IconKey, OverlayKey, TILE_COUNT, TILE_INDEX } from './keys';
+import { BackdropKey, FxKey, IconKey, ObjectKey, OverlayKey, TILE_COUNT, TILE_INDEX } from './keys';
 import { ICONS, ICON_PAL } from './uiArt';
 import { OVERLAY_PAL, thorns } from './overlays';
 
-describe('art catalog', () => {
-  it('lists every condition icon the engine and the slice campaign use', () => {
+describe('art keys', () => {
+  it('names every condition icon the engine and the slice campaign use', () => {
     for (const id of ['slowed', 'burning', 'guarded', 'held', 'rooted', 'asleep', 'exposed', 'hidden', 'poisoned', 'blessed']) {
-      expect(ART_CATALOG.icons).toHaveProperty(id);
+      expect(IconKey).toHaveProperty(id);
     }
   });
 
   it('has unique texture keys within each group', () => {
     const groups: Record<string, string[]> = {
-      icons: Object.values(ART_CATALOG.icons),
-      overlays: Object.values(ART_CATALOG.overlays),
-      fx: Object.values(ART_CATALOG.fx),
-      backdrops: Object.values(ART_CATALOG.backdrops),
-      objects: Object.values(ART_CATALOG.objects),
+      icons: Object.values(IconKey),
+      overlays: Object.values(OverlayKey),
+      fx: Object.values(FxKey),
+      backdrops: Object.values(BackdropKey),
+      objects: Object.values(ObjectKey),
     };
     for (const [, keys] of Object.entries(groups)) expect(new Set(keys).size).toBe(keys.length);
-  });
-
-  it('gives every character at least a map or a battle sheet or a portrait', () => {
-    for (const [id, c] of Object.entries(ART_CATALOG.characters)) {
-      expect(Object.keys(c).length, id).toBeGreaterThan(0);
-    }
   });
 
   it('indexes tiles densely from 0', () => {
     const values = Object.values(TILE_INDEX).sort((a, b) => a - b);
     expect(values).toEqual(Array.from({ length: TILE_COUNT }, (_, i) => i));
-    expect(ART_CATALOG.tiles).toBe(TILE_INDEX);
   });
 });
 
@@ -52,6 +45,6 @@ describe('generated UI art', () => {
     expect(filled).toBeLessThan(16 * 16 * 0.5);
     for (const c of a.px) if (c !== '.') expect(OVERLAY_PAL[c]).toBeDefined();
     expect(thorns().px).toEqual(a.px);
-    expect(OverlayKey.thorns).toBe(ART_CATALOG.overlays.thorns);
+    expect(OverlayKey.thorns).toBe('overlay-thorns');
   });
 });

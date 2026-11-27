@@ -4,10 +4,11 @@
  * so no scene has to make room for it. Scenes talk to it only through this bus, and the panel
  * knows nothing about sessions, saves or content.
  *
- * - The panel renders `state.party` in every mode. The engine publishes the party on the field
- *   too: hudBus.set({ mode: 'overworld', title, party }) whenever it changes.
- * - The battle scene publishes live data with hudBus.set({ mode: 'battle', ... }) whenever it changes,
- *   and calls hudBus.reset() on shutdown.
+ * - Outside battle the panel shows the party from the provider the engine registers at boot,
+ *   hudBus.setPartyProvider(() => HudPartyMember[]), polled a few times a second. (With no provider
+ *   it shows `state.party`.)
+ * - The battle scene publishes live data with hudBus.set({ mode: 'battle', party, turnOrder, ... })
+ *   whenever it changes, and calls hudBus.reset() on shutdown. In battle mode `state.party` wins.
  * - Tapping a party card fires hudBus.onCardTap listeners with that member's id. The field opens
  *   that hero's status; the battle moves the cursor to that unit.
  */
@@ -59,7 +60,7 @@ export interface HudState {
   round?: number;
   /** Battle only: this round's turn order, first to last. */
   turnOrder?: HudTurnEntry[];
-  /** The party cards. The field and the battle both publish them. */
+  /** The party cards (battle mode, or outside battle when no provider is registered). */
   party?: HudPartyMember[];
 }
 
@@ -71,6 +72,18 @@ class HudBus {
   private state: HudState = { mode: 'overworld', title: '' };
   private stateListeners = new Set<Listener<HudState>>();
   private tapListeners = new Set<Listener<string>>();
+  private provider: (() => HudPartyMember[]) | null = null;
+
+  /** Register where the panel reads the party from outside battle. The engine calls this once at boot. */
+  setPartyProvider(fn: (() => HudPartyMember[]) | null): void {
+    this.provider = fn;
+  }
+
+  /** The cards the panel should draw now: the battle's live party in battle mode, else the provider's, else `state.party`. */
+  currentParty(): HudPartyMember[] {
+    if (this.state.mode !== 'battle' && this.provider) return this.provider();
+    return this.state.party ?? [];
+  }
 
   get(): HudState {
     return this.state;

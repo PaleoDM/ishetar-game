@@ -125,32 +125,6 @@ export const OverlayKey = {
 } as const;
 
 /**
- * THE ART CATALOG. Campaign content refers to art by art id, never by texture key; this table maps
- * each id to the texture keys the generator produces. `scripts/validate-content` checks every art id
- * in a campaign against it, so this file must stay importable in Node (no Phaser).
- */
-export const ART_CATALOG = {
-  /** Characters: map sheet, battle sheet, 16x16 face, 32x32 portrait. Any may be absent. */
-  characters: {
-    wren: { map: MapSpriteKey.hero, battle: BattleSpriteKey.hero, face: PortraitKey.hero, portrait: PortraitKey.heroLarge },
-    gloomling: { map: MapSpriteKey.gloomling, battle: BattleSpriteKey.gloomling, face: PortraitKey.gloomling },
-    emberling: { map: MapSpriteKey.emberling, battle: BattleSpriteKey.emberling, face: PortraitKey.emberling },
-    sage: { map: MapSpriteKey.sage, portrait: PortraitKey.sageLarge },
-  },
-  objects: { shrine: ObjectKey.shrine, sign: ObjectKey.sign },
-  /** Tile art id -> index in the tileset strip (TILE_INDEX). */
-  tiles: TILE_INDEX,
-  backdrops: BackdropKey,
-  fx: { slash: FxKey.slash, bolt: FxKey.bolt, burst: FxKey.burst },
-  /** Condition icon id -> 8x8 icon key. */
-  icons: IconKey,
-  /** Zone overlays. */
-  overlays: OverlayKey,
-  /** Full-screen 256x224 illustrations (D-075). Empty until the hero artist's style lands. */
-  illustrations: {},
-} as const;
-
-/**
  * Pixel font. A fixed-width bitmap font registered so scenes can do:
  *   scene.add.bitmapText(x, y, FONT_KEY, 'TEXT')
  * Glyph cell FONT_CELL_W x FONT_CELL_H, white glyphs (tint for color), chars FONT_CHARS.
