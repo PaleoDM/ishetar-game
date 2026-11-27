@@ -30,9 +30,8 @@ export interface SaveFile {
   session: Session;
 }
 
-export type LoadResult =
-  | { ok: true; file: SaveFile; session: Session; repairs: string[] }
-  | { ok: false; reason: 'empty' | 'corrupt' | 'newer' | 'other-campaign'; detail?: string };
+export type LoadFailure = { ok: false; reason: 'empty' | 'corrupt' | 'newer' | 'other-campaign'; detail?: string };
+export type LoadResult = { ok: true; file: SaveFile; session: Session; repairs: string[] } | LoadFailure;
 
 /** MIGRATIONS[n] upgrades a format-n file to format n+1. Add one whenever SAVE_FORMAT goes up. */
 const MIGRATIONS: Record<number, (file: Record<string, unknown>) => Record<string, unknown>> = {};
@@ -71,7 +70,7 @@ export function writeSave(storage: SaveStorage, s: Session, c: Campaign, slot: n
 }
 
 /** Parse and migrate a slot without touching content. */
-function readFile(storage: SaveStorage, campaignId: string, slot: number): LoadResult | { ok: 'raw'; file: SaveFile } {
+function readFile(storage: SaveStorage, campaignId: string, slot: number): LoadFailure | { ok: 'raw'; file: SaveFile } {
   const raw = storage.getItem(slotKey(campaignId, slot));
   if (raw === null) return { ok: false, reason: 'empty' };
   let file: Record<string, unknown>;
