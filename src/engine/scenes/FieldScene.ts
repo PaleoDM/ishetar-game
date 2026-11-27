@@ -25,7 +25,6 @@ import { CUTSCENE_DONE, SceneKey } from './keys';
 
 const STEP_MS = 170;
 const TURN_MS = 90; // pause when turning in place from rest; a quick tap only turns
-const UI_Z = 1000;
 
 export interface FieldData {
   /** Back from a battle: runs that encounter's victory or defeat event on arrival. */
@@ -656,4 +655,3 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   }
 }
 
-export const FIELD_UI_DEPTH = UI_Z;

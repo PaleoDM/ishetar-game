@@ -501,6 +501,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
 
   // ---- events --------------------------------------------------------------------------------
   const events: StoryEvent[] = [];
+  const claimed = new Map<string, string>();
   const allEntityIds = new Set(Object.values(maps).flatMap((m) => m.entities.map((e) => e.id)));
   for (const [id, { where, value: ev }] of raw.events as Map<string, { where: string; value: Raw<typeof EventSchema> }>) {
     const triggers: Trigger[] = [...(ev.trigger ? [ev.trigger] : []), ...(ev.triggers ?? [])];
@@ -607,6 +608,24 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
         }
       });
     check(ev.actions, `${where} actions`);
+    const afterBattle = (acts: StoryAction[], w: string): void => {
+      acts.forEach((a, i) => {
+        if (a.do === 'startBattle' && i < acts.length - 1) warn(`${w}[${i}]`, 'actions after startBattle never run (put them in the victory/defeat events)');
+        if (a.do === 'if') {
+          afterBattle(a.then, `${w}[${i}].then`);
+          if (a.else) afterBattle(a.else, `${w}[${i}].else`);
+        }
+        if (a.do === 'ask') a.choices.forEach((c, j) => afterBattle(c.then, `${w}[${i}].choices[${j}].then`));
+      });
+    };
+    afterBattle(ev.actions, `${where} actions`);
+    // One trigger runs one event (the first match): an unconditional event shadows later ones.
+    for (const t of triggers) {
+      const sig = JSON.stringify(t);
+      const prior = claimed.get(sig);
+      if (prior) warn(where, `can never run on ${t.on}: event "${prior}" has the same trigger and no condition`);
+    }
+    if (!ev.when && !ev.once) for (const t of triggers) if (!claimed.has(JSON.stringify(t))) claimed.set(JSON.stringify(t), id);
     events.push({ id, triggers, ...(ev.when ? { when: ev.when } : {}), once: ev.once, actions: ev.actions });
   }
 

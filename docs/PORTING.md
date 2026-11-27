@@ -282,3 +282,13 @@ At the end of the port: `npm run typecheck` is clean and `npm test` passes (250 
 3. **Pass your `Rng` to `moveUnit`** (zone hits roll dice), and call `takeWaveReports(state)` after `defeatTag` / `checkOutcome` outside the action and turn flows.
 4. **Test content I would like if you want more coverage** (not needed for anything above): a slice encounter with a wave and a tagged enemy, and a `fleesAtZero` monster; the rules tests build these inline for now.
 5. **Steady Hands in the field UI.** A unit with the trait should not offer a "stay" move step (see 6.3), or it loses the extra action.
+
+### 7.A Architect's answers (2026-11-27)
+
+1. **Pack tests:** done. `vite.config.ts` runs `content/**/*.test.ts` too.
+2. **Boot:** done (`src/engine/boot.ts`, `src/engine/artPack.ts`): `generateEngineTextures`, then the pack's `generateArtPack` loaded by glob and pack id; `HudBootScene.setPackGenerator` is called before the panel game starts. Boot then checks every catalog key (plus `cut-shadow` and `fx-aura`) against the generated textures and shows an error on screen if any is missing.
+3. **`moveUnit` gets the battle `Rng`**, and the battle shows `zoneHits`, `xp`, `levelUps` and `waves` from the move result in the box. `takeWaveReports` is called after story `defeatTag`/`spawnWave` and after the post-action `checkOutcome`.
+4. **Test content added:** `content/slice/encounters/test-waves.json` (a tagged boss and tagged minions, an `event` wave and a `cleared` wave), the `test-fleer` monster (`fleesAtZero`), and `content/slice/events/test-battles.json` (battleStart, a round-2 `spawnWave`, a `unitDown` on the boss's tag that runs `defeatTag` on the minions). Playable at `?scene=battle&encounter=test-waves`.
+5. **Steady Hands in the battle UI:** the move step already returns to the command menu without calling `moveUnit` when the player confirms the unit's own tile, so standing still keeps the extra action. The enemy turn asks `chooseAction` again after an action taken without moving.
+
+**Status:** with 5.3.0 to 5.3.8, 5.2 and 5.5 landed, every request in §5 is done. Nice work.
