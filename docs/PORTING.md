@@ -233,10 +233,52 @@ You own `content/*/art/**/*.ts` for this move; I own the `catalog.json` files. N
 
 ## 6. Porter's log
 
-*(The porter appends: what was promoted, what changed beyond this guide, anything surprising.)*
+*Notes from the porter. Newest facts first within each part. Full per-module findings are in [module-review.md](module-review.md).*
+
+### 6.1 What was promoted
+
+| Prototype | New | State |
+|---|---|---|
+| `rules/*.ts` and 6 test files (108 tests) | `src/rules/*` | Promoted. All 108 pass. 5.3.0 to 5.3.8 done, each with tests: 193 tests in `src/rules` in all (85 new). |
+| `art/*.ts` | `src/art/*` (toolkit, UI, fx, cutaway ground keys) and `content/slice/art/*.ts` (designs) | Split (5.5). `generateArtPack(scene)` is in `content/slice/art/index.ts`. |
+| `ui/index.ts` | `src/ui/{text,window,menu,dialogue,statbar,effects,wrap}.ts` + barrel | Split, no behaviour change. |
+| `platform/*` | `src/platform/*` | As is, plus input tests. |
+| `hud/*` | `src/hud/*` | Party provider, `iconKey`, no session (5.2). |
+
+At the end of the port: `npm run typecheck` is clean and `npm test` passes (250 tests in `src/`: 193 rules, 33 art, ui, hud and platform, the rest the architect's; plus 5 pack tests that need the config change in 7.1).
+
+### 6.2 What changed beyond this guide
+
+- **Behaviour changes** are listed in module-review.md ("Behaviour changes"): support XP now pays on allies, dot knock-outs clear conditions, boss weak-turn cap applies to debuffs only, cleanse needs the effect to land.
+- **Two extra trait kinds** were implemented because the compiler accepts them: `crit-range` (natural roll at or above `min` crits) and `move-cost` (a trait only ever lowers a cost), plus `immune` (a trait or a held condition, `isImmune`). Tests are in `conditions.test.ts`.
+- **`src/art/keys.ts`** now holds only engine keys (frame orders, fx, UI, font). The closed key sets for characters, tiles, backdrops, icons, portraits and overlays are in `content/slice/art/keys.ts`. `ART_CATALOG` was dropped: the catalog is content.
+- **`src/rules/outcome.ts`** (new): `blankTarget`, `koUnit`, `applyDamage`, `condName`, shared by combat, zones and the turn flow.
+
+### 6.3 Rules API notes for the engine (what changed in the surface you call)
+
+- **HeroProgress** gained `equipped`, `gear`, `rune`; conditions carry an optional `magnitude`. `newHeroProgress(id, level)` fills the defaults. A hero with a chosen loadout keeps it on level-up and takes newly learned abilities into open slots; a default loadout re-equips as before.
+- **Unit** gained `traits`, `gear`, `rune`, `customLoadout`, `resolve`, `tag?`, `fled?`.
+- **Turn flow.** `TurnState.actions`; `acted` is true once every allowed action is used (`allowedActions(unit, moved)`, `spendAction`). Steady Hands: `moveUnit(s, id, ownTile)` counts as moving, so to keep the extra action a unit must simply not call `moveUnit`. The AI's `runEnemyTurn` returns `followUps` (second actions); a scene animating `chooseAction` can call it again and it will hold still.
+- **moveUnit(s, id, to, rng?)** takes the battle `Rng` and returns `zoneHits`, `xp`, `levelUps`, `waves`. Without an `rng` it uses one seeded from the battle state, so zone dice are reproducible but not your battle stream: pass yours.
+- **TurnEvent** changes: `burn` is `dot` (`conditionId`, `conditionsEnded`); `held` carries `conditionId`; `skipped.reason` is `'knocked-out' | 'condition'` (+ `conditionId`); new `zone` (a unit started its turn in a zone), `zone-expired`, `wave`.
+- **TargetResult** gained `conditionsEnded` and `conditionsRemoved`; **ActionResult** gained `userGained`, `userLost`, `zonePlaced?`, `waveSpawned?`, `waveUnitIds?`.
+- **Waves.** `BattleState.waves`, `spawnWave(state, id)`, `defeatTag(state, tag)`, `takeWaveReports(state)`. `checkOutcome` spawns the next cleared- or round-triggered wave instead of declaring victory; the spawn is reported on the action result, the turn events or the move result (whichever caused it), and queued in `state.waveReports` for anything else (call `takeWaveReports` after `defeatTag` or `checkOutcome`). Wave units spawn awake unless the encounter says otherwise and act from the next round (round-triggered waves are in this round's order). `createBattle` reads `waves`, `tag` and `awake`.
+- **Zones.** `BattleState.zones`; `landAt` and `stepCost` include them; `zoneDanger` feeds the AI. A caster that is down never takes a turn, so its zones tick once per round instead.
+- **Fled units** (`fleesAtZero`) set `fled` and `knockedOut`: they no longer occupy a tile, cannot be targeted or revived, and count as down.
+- **HUD.** `hudBus.setPartyProvider(fn)`; `HudBootScene.setPackGenerator(generateArtPack)` (call once at boot, before the panel game starts); `generateAllTextures` is now `generateEngineTextures` (font, UI, fx), so boot must call `generateArtPack` after it for the main game as well.
+- **Test helpers.** `src/rules/testkit.ts` exports `hero`, `rogue`, `boss`, `gloom`, `ember`, `arena`, `floatRng`, `addCondition` / `removeTestConditions` (one-off conditions in the active campaign). Rules tests add one-off abilities, zones and conditions to the active campaign and remove them in `afterEach`; the slice JSON was not touched.
+
+### 6.4 Surprises
+
+- The prototype never gave XP for helping an ally (see module-review.md).
+- `combat.test.ts` mutates the active campaign's ability table; that works because the registry hands out the same object, and it would stop working if `campaign()` ever returned a frozen copy.
 
 ---
 
 ## 7. Requests to architect
 
-*(The porter appends.)*
+1. **Run the art pack's tests.** `vite.config.ts` has `include: ['src/**/*.test.ts']`; please add `'content/**/*.test.ts'` so `content/slice/art/art.test.ts` runs in `npm test` (the pack's icons and overlay are checked there). I ran them with a temporary config: 5 tests, all passing.
+2. **Boot.** Switch the engine's boot to `generateEngineTextures(scene)` then `generateArtPack(scene)` (loaded by glob, by pack id), and call `HudBootScene.setPackGenerator(...)` before creating the panel game. Nothing in `src/` imports the pack, as agreed.
+3. **Pass your `Rng` to `moveUnit`** (zone hits roll dice), and call `takeWaveReports(state)` after `defeatTag` / `checkOutcome` outside the action and turn flows.
+4. **Test content I would like if you want more coverage** (not needed for anything above): a slice encounter with a wave and a tagged enemy, and a `fleesAtZero` monster; the rules tests build these inline for now.
+5. **Steady Hands in the field UI.** A unit with the trait should not offer a "stay" move step (see 6.3), or it loses the extra action.

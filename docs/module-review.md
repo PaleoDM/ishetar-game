@@ -4,6 +4,25 @@
 
 **Rule of the port:** behaviour stays identical unless this review justifies a change. Every change that alters behaviour is listed under "Behaviour changes" at the end and updated as the port lands.
 
+## Status after the port
+
+*Added when the port finished. The review below is kept as written, so it shows what was found; this section says what happened to each finding. Where the two disagree, this section is right.*
+
+**Decisions on the review (PORTING.md section 0).** The architect chose a module-level content registry (`src/campaign/index.ts`) instead of the `RulesContent` object proposed below, no fixtures copy (`content/slice` is the test campaign), and no hidden default ruleset. Everything in "Proposed interface" and the "Test porting plan" about `__fixtures__` and `defineContent` was therefore dropped.
+
+| Module | Moved to | Outcome |
+|---|---|---|
+| `rules/**` | `src/rules/**` | Reads content only through `../campaign`. No `data`, `art` or `state` imports. `HeroProgress` lives in `rules/types.ts`. `TileName`, `MoveType`, `AiProfileId` and the backdrop are plain strings. Buff XP reads `tuning().xp.action.buffApplied`; the AI guesses read `tuning().ai.guess`. |
+| `art/**` | `src/art/**` (toolkit, UI, fx, cutaway ground keys) and `content/slice/art/**` (the designs) | Split per PORTING 5.5. Six new condition icons and the thorns overlay were drawn. `generateAllTextures` became `generateEngineTextures` plus the pack's `generateArtPack`. The closed key sets for characters, tiles, backdrops, icons and portraits moved into the pack. |
+| `ui/**` | `src/ui/**` | Split into `text`, `window`, `menu`, `dialogue`, `statbar`, `effects`, `wrap` behind the `ui/index.ts` barrel. Screen geometry reads `config.ts`. `wrapText` is exported and tested. |
+| `platform/**` | `src/platform/**` | As is, plus tests. (The review said listener attachment happens at module load; it does not, `attachKeyboard()` is explicit, so nothing needed moving.) |
+| `hud/**` | `src/hud/**` | No `session` import and no campaign text. `hudBus.setPartyProvider` feeds the panel outside battle; `state.party` wins in battle. Conditions carry an `iconKey`; the letter fallback stays. |
+| `state/session.ts` | `src/engine/session.ts`, `save.ts` (architect) | `HeroProgress` moved into the rules. |
+| `scenes/cutawayContract.ts` | `src/engine/scenes/` (architect) | Not touched by the porter. |
+| `data/**` | `content/slice/*.json` (architect) | Not touched by the porter. |
+
+**What the review predicted and what was found.** Every coupling listed in the summary below was removed. The "dead code" list held up: `ACTION_XP.buffApplied` is now read, `Unit.move` stays, and the unused `pixel.ts` helpers (`shear`, `innerEdge`, `mirrorV`) were kept as toolkit functions. One thing the review missed: the prototype's friendly-fire filter in action XP also dropped heals and buffs on allies (see "Behaviour changes").
+
 ## Summary of what blocks the swap test (D-006)
 
 The rules engine is pure TypeScript with no Phaser, which is right. It is **not** campaign-agnostic yet. Five couplings need fixing in the port:
@@ -180,7 +199,14 @@ Left to the architect as campaign content. Notes for the content split:
 
 ## Behaviour changes
 
-*None yet.* This list is updated during the port. Planned, each needing a visible reason:
+Everything below changes what the prototype did. The 108 prototype tests pass with only import and data-model edits (instance equality now includes `magnitude`, damage-over-time events are `dot`, a turn has `actions`).
 
-- Buff XP reads `ACTION_XP.buffApplied` (value 6, so no numeric change).
-- The `'terrain abilities are not implemented'` validation error is replaced when terrain abilities land (step 3), or reworded.
+1. **Support XP on allies.** Heals, buffs, cleanses and restores on another hero now earn the healer action XP (D-051 says heals and buffs scale by the highest enemy level). The prototype filtered every ally target out as "friendly fire", so only self-targeted support paid. Friendly fire from damage still earns nothing.
+2. **Damage-over-time knock-outs clear conditions**, like every other knock-out (the prototype left Burning on a unit it had just downed).
+3. **Buff XP reads the tuning** (`buffApplied`, value 6): no numeric change.
+4. **The "terrain abilities are not implemented" error is gone**; terrain abilities place zones (5.3.7).
+5. **A unit mid-turn is no longer given a second plan by the AI after it has acted** (`chooseAction` returns idle when the turn's actions are spent, and holds still after an action): needed for Steady Hands, no change for one-action units.
+6. **A weak buff on a boss is not capped**; the boss turn cap applies to weak debuffs only (power-curve 7.3 is about control and damage over time).
+7. **Cleanse only lands when the effect does**: not on a miss or a passed save (the spec was silent).
+
+Everything else the building blocks add (condition magnitudes, stat shifts, immunities, Rooted, Asleep, boss weakening, cleanse, gates, Steady Hands, XP value and role bonus, zones, waves, fleeing, tags, loadout, gear and rune) is new behaviour behind new content fields, so existing content plays as before.
