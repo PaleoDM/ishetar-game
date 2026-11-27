@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sage-welcome",
+    "lines": [
+      {
+        "speaker": "sage",
+        "text": "Welcome, traveler. Walk with the D-pad or arrow keys, or tap the ground to walk there."
+      },
+      {
+        "speaker": "sage",
+        "text": "A speaks and examines. B backs out. START opens your pack, where you can heal and save."
+      },
+      {
+        "speaker": "sage",
+        "text": "Gloomlings and Emberlings are gathering on the ridge to the north-east. Cross the bridge and follow the road."
+      },
+      {
+        "speaker": "sage",
+        "text": "The Dawnfather's shrine lies south. Rest there to mend and save. But the beasts return when you do."
+      }
+    ]
+  }
+]

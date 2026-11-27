@@ -114,7 +114,7 @@ All content comes from `../campaign` (barrel `src/campaign/index.ts`). Exact rep
 
 **Tests:** `src/campaign/testing.ts` exports `useSliceCampaign()`, which compiles `content/slice` and makes it active. Call it at the top of `src/rules/testkit.ts` (and in any test that doesn't use the testkit). The slice JSON has exactly the prototype's values, so every prototype test should pass unchanged once rewired. If one doesn't, it's a content-port bug on my side: add it to §7.
 
-**Until `testing.ts` lands** (it's the architect's next commit after this file), promote art, ui, platform and hud first: they don't touch content.
+**`testing.ts` has landed** (with `content/slice/`). `npm run validate-content` checks every campaign folder.
 
 ---
 

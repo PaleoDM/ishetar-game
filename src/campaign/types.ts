@@ -554,7 +554,7 @@ export interface NpcDef {
   name: string;
   /** Map sprite art id. */
   art: string;
-  /** Large portrait art id for the dialogue box, if any. */
+  /** Character art id whose large portrait the dialogue box shows. Defaults to `art` if it has one. */
   portrait?: string;
   /** Services this NPC offers (engine building blocks). */
   services: ServiceKind[];
@@ -569,9 +569,11 @@ export type ServiceKind = 'rest' | 'save' | 'blacksmith' | 'relearner';
 // ---------------------------------------------------------------------------------------------
 
 export interface DialogueLine {
-  /** NPC id or hero id (name and portrait come from there), or a plain label like "Sign". */
+  /** NPC id or hero id: the box shows its name and portrait. */
   speaker?: string;
-  /** Large portrait art id; overrides the speaker's. */
+  /** A plain name for the box when the speaker isn't a character ("Sign"). */
+  label?: string;
+  /** Character art id whose large portrait to show; overrides the speaker's. */
   portrait?: string;
   text: string;
 }

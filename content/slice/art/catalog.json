@@ -1,0 +1,85 @@
+{
+  "tilesetKey": "tileset",
+  "characters": {
+    "wren": {
+      "map": "map-hero",
+      "battle": "bat-hero",
+      "face": "face-hero",
+      "portrait": "face-hero-lg"
+    },
+    "gloomling": {
+      "map": "map-gloomling",
+      "battle": "bat-gloomling",
+      "face": "face-gloomling"
+    },
+    "emberling": {
+      "map": "map-emberling",
+      "battle": "bat-emberling",
+      "face": "face-emberling"
+    },
+    "sage": {
+      "map": "map-sage",
+      "portrait": "face-sage-lg"
+    }
+  },
+  "objects": {
+    "shrine": {
+      "key": "obj-shrine",
+      "width": 16,
+      "height": 32
+    },
+    "sign": {
+      "key": "obj-sign",
+      "width": 16,
+      "height": 16
+    }
+  },
+  "tiles": {
+    "grass": 0,
+    "grassFlowers": 1,
+    "path": 2,
+    "forest": 3,
+    "rubble": 4,
+    "holy": 5,
+    "water0": 6,
+    "water1": 7,
+    "tree": 8,
+    "rock": 9,
+    "bridge": 10,
+    "shrineFloor": 11
+  },
+  "backdrops": {
+    "field": "bg-field",
+    "forest": "bg-forest"
+  },
+  "fx": {
+    "slash": {
+      "key": "fx-slash",
+      "size": 32
+    },
+    "bolt": {
+      "key": "fx-bolt",
+      "size": 32
+    },
+    "burst": {
+      "key": "fx-burst",
+      "size": 48
+    }
+  },
+  "icons": {
+    "slowed": "icon-slowed",
+    "burning": "icon-burning",
+    "guarded": "icon-guarded",
+    "held": "icon-held",
+    "rooted": "icon-rooted",
+    "asleep": "icon-asleep",
+    "exposed": "icon-exposed",
+    "hidden": "icon-hidden",
+    "poisoned": "icon-poisoned",
+    "blessed": "icon-blessed"
+  },
+  "overlays": {
+    "thorns": "ovl-thorns"
+  },
+  "illustrations": {}
+}

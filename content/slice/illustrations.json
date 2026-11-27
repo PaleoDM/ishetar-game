@@ -1,0 +1,15 @@
+[
+  {
+    "id": "slice-dawn",
+    "art": "field",
+    "motion": "pan-left",
+    "narration": [
+      {
+        "text": "Dawn over the Ishetar outskirts. The river runs high, and the ridge road is quiet."
+      },
+      {
+        "text": "(A placeholder illustrated cutscene. The hero artist sets the real style in mini-phase 3.)"
+      }
+    ]
+  }
+]

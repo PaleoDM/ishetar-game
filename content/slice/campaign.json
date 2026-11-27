@@ -1,0 +1,18 @@
+{
+  "id": "slice",
+  "name": "Ishetar playable slice (test campaign)",
+  "formatVersion": 1,
+  "artPack": "slice",
+  "levelCap": 7,
+  "partySize": 5,
+  "guestSeats": 1,
+  "panelTitle": "Ishetar Outskirts",
+  "start": {
+    "map": "outskirts",
+    "spot": "start",
+    "party": [{ "hero": "wren", "level": 3 }],
+    "bag": { "potion": 2, "ether": 1 },
+    "flags": {}
+  },
+  "defeatSpot": { "map": "outskirts", "spot": "shrine-wake" }
+}

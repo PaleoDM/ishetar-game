@@ -1,0 +1,545 @@
+/**
+ * CONTENT FILE SCHEMAS (zod). One schema per file type in a campaign folder. These validate the
+ * JSON as written on disk; src/campaign/compile.ts then turns it into the compiled types in
+ * ./types.ts and checks every cross-reference.
+ *
+ * Every object is strict: an unknown key is an error, so a typo never silently does nothing.
+ * Optional fields get their defaults here, so the compiler sees complete objects.
+ * The format is documented for authors in docs/architecture.md §3.
+ */
+import { z } from 'zod';
+import { isDice } from './dice';
+import type { Condition, StoryAction, Trigger } from './types';
+
+// ---------------------------------------------------------------------------------------------
+// Shared pieces
+// ---------------------------------------------------------------------------------------------
+
+/** Content ids: letters, digits, '-' and '_' (terrain keeps the prototype's camelCase tile names). */
+export const Id = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]*$/, 'ids use letters, digits, "-" and "_"');
+/** Flags and vars also allow ':' (namespaces like `event:` and `stage:`). */
+export const FlagName = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_:.-]*$/, 'flag names use letters, digits and "-_:."');
+
+/** Dice as a string ("1d8", "4+1d4", "10") or a whole number. */
+export const Dice = z
+  .union([z.string(), z.number().int().nonnegative()])
+  .transform((v) => String(v))
+  .refine(isDice, { message: 'not a dice expression like "1d8", "4+1d4" or "10"' });
+
+export const PointSchema = z.strictObject({ x: z.number().int(), y: z.number().int() });
+export const FacingSchema = z.enum(['up', 'down', 'left', 'right']);
+const StatKeySchema = z.enum(['attack', 'defense', 'magic', 'resilience', 'speed']);
+
+/** A stat row as an object, or as [HP, Pool, Attack, Defense, Magic, Resilience, Speed]. */
+const StatRowObject = z.strictObject({
+  maxHp: z.number().int().positive(),
+  maxMana: z.number().int().nonnegative(),
+  attack: z.number().int(),
+  defense: z.number().int(),
+  magic: z.number().int(),
+  resilience: z.number().int(),
+  speed: z.number().int(),
+});
+export const StatRowSchema = z.union([
+  StatRowObject,
+  z
+    .tuple([z.number(), z.number(), z.number(), z.number(), z.number(), z.number(), z.number()])
+    .transform(([maxHp, maxMana, attack, defense, magic, resilience, speed]) => ({ maxHp, maxMana, attack, defense, magic, resilience, speed }))
+    .pipe(StatRowObject),
+]);
+
+const ConditionRiderSchema = z.strictObject({
+  id: Id,
+  turns: z.number().int().positive(),
+  savedTurns: z.number().int().nonnegative().optional(),
+  magnitude: z.number().optional(),
+  magnitudeByLevel: z.array(z.strictObject({ level: z.number().int().positive(), magnitude: z.number() })).optional(),
+});
+
+const CleanseSchema = z.strictObject({
+  count: z.union([z.number().int().positive(), z.literal('all')]),
+  kinds: z.array(z.enum(['buff', 'debuff'])).default(['debuff']),
+  ids: z.array(Id).optional(),
+});
+
+const TraitSchema = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('extra-action-if-stationary'), actions: z.number().int().positive() }),
+  z.strictObject({ kind: z.literal('immune'), conditions: z.array(Id).min(1) }),
+  z.strictObject({ kind: z.literal('move-cost'), terrainKind: Id, cost: z.number().int().positive() }),
+  z.strictObject({ kind: z.literal('crit-range'), min: z.number().int().min(2).max(20) }),
+]);
+
+/** Map and encounter tiles: rows of characters, read through a legend (default: terrain `char`s). */
+const RowsSchema = z.array(z.string().min(1)).min(1);
+const LegendSchema = z.record(z.string().length(1), Id);
+
+// ---------------------------------------------------------------------------------------------
+// Singletons: campaign.json, rules.json, movement.json
+// ---------------------------------------------------------------------------------------------
+
+/** A campaign folder that exists but isn't built yet: only campaign.json, never compiled or played. */
+export const StubManifestSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  formatVersion: z.literal(1),
+  status: z.literal('stub'),
+  notes: z.string().default(''),
+});
+
+export const ManifestSchema = z.strictObject({
+  status: z.literal('playable').default('playable'),
+  id: Id,
+  name: z.string().min(1),
+  formatVersion: z.literal(1),
+  artPack: Id,
+  levelCap: z.number().int().min(1).max(20),
+  partySize: z.number().int().min(1).max(8),
+  guestSeats: z.number().int().min(0).max(2),
+  panelTitle: z.string().default(''),
+  start: z.strictObject({
+    map: Id,
+    spot: Id,
+    party: z.array(z.strictObject({ hero: Id, level: z.number().int().positive() })).min(1),
+    bag: z.record(Id, z.number().int().nonnegative()).default({}),
+    flags: z.record(FlagName, z.boolean()).default({}),
+  }),
+  defeatSpot: z.strictObject({ map: Id, spot: Id }),
+});
+
+const AiProfileSchema = z.strictObject({
+  damage: z.number(),
+  ko: z.number(),
+  targetValue: z.number(),
+  safety: z.number(),
+  cover: z.number(),
+  friendly: z.number(),
+  support: z.number(),
+  approach: z.number(),
+  rangePref: z.enum(['melee', 'mid', 'max']),
+  huntsHealers: z.boolean(),
+  lowHpFocus: z.number(),
+  stickToAllies: z.number(),
+});
+
+const AiTierSchema = z.strictObject({
+  topK: z.number().int().positive(),
+  spread: z.number().nonnegative(),
+  decay: z.number().positive(),
+  knowsHp: z.boolean(),
+  knowsStats: z.boolean(),
+  usesMemory: z.boolean(),
+  seesTerrain: z.boolean(),
+  weighsSafety: z.boolean(),
+});
+
+const num = z.number();
+export const RulesSchema = z.strictObject({
+  abilitySlots: z.number().int().min(1).max(8),
+  xp: z.strictObject({
+    perLevel: z.number().int().positive(),
+    killBonus: num,
+    areaExtraTargetFactor: num,
+    action: z.strictObject({
+      attackHit: num,
+      attackCrit: num,
+      attackMiss: num,
+      saveFailed: num,
+      savePassed: num,
+      conditionLanded: num,
+      buffApplied: num,
+      healBase: num,
+      healCap: num,
+      restoreBase: num,
+      restoreCap: num,
+      cleanse: num,
+      zonePlaced: num,
+    }),
+    levelGap: z.array(z.strictObject({ gapAtMost: z.number().int(), multiplier: z.number().nonnegative() })).min(1),
+    valueByEnemyLevel: z.array(z.number().nonnegative()).default([]),
+    killBonusByProfile: z.record(Id, z.number().nonnegative()).default({}),
+  }),
+  drops: z.strictObject({ nextBattleBonus: num, maxChance: z.number().min(0).max(1) }),
+  ai: z.strictObject({
+    alertBase: num,
+    alertGrowth: num,
+    koPoints: num,
+    guess: z.strictObject({ defense: num, resilience: num, maxHp: num, threatDamage: num, threatReach: num }),
+    profiles: z.record(Id, AiProfileSchema),
+    tiers: z.record(Id, AiTierSchema),
+  }),
+  conditions: z.strictObject({
+    statShiftCap: z.number().int().positive(),
+    bossWeakTurnCap: z.number().int().positive(),
+    bossResolveTurns: z.number().int().nonnegative(),
+  }),
+  landEffectCap: z.number().int().nonnegative(),
+});
+
+export const MovementSchema = z.strictObject({
+  baseMove: z.number().int().positive(),
+  fieldMoveType: Id,
+  kinds: z.array(Id).min(1),
+  /** cost[moveType][kind]; null = can't enter. */
+  cost: z.record(Id, z.record(Id, z.number().int().positive().nullable())),
+});
+
+// ---------------------------------------------------------------------------------------------
+// Collections (each file holds one entity or an array of them)
+// ---------------------------------------------------------------------------------------------
+
+export const TerrainSchema = z.strictObject({
+  id: Id,
+  kind: Id,
+  defense: z.number().int().default(0),
+  resilience: z.number().int().default(0),
+  label: z.string().min(1),
+  tile: Id,
+  animate: z.array(Id).min(2).optional(),
+  /** Default legend character for map and encounter rows. */
+  char: z.string().length(1).optional(),
+});
+
+export const ConditionSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  kind: z.enum(['buff', 'debuff']),
+  strength: z.enum(['weak', 'strong']),
+  icon: Id,
+  magnitude: z.number().default(0),
+  shifts: z.partialRecord(StatKeySchema, z.number()).default({}),
+  moveMultiplier: z.number().min(0).max(1).optional(),
+  noMove: z.boolean().optional(),
+  skipsTurn: z.boolean().optional(),
+  endsOnDamage: z.boolean().optional(),
+  endsOnAttack: z.boolean().optional(),
+  dot: z.boolean().optional(),
+  bonusDamage: Dice.optional(),
+  grantsImmunity: z.array(Id).default([]),
+  moveTypeOverride: Id.optional(),
+  bossWeakensTo: z.strictObject({ id: Id, turns: z.number().int().positive() }).nullable().default(null),
+  aiValue: z.number(),
+  description: z.string().default(''),
+});
+
+export const ZoneSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  overlay: Id,
+  landDefense: z.number().int().default(0),
+  landResilience: z.number().int().default(0),
+  extraMoveCost: z.number().int().nonnegative().default(0),
+  groundOnly: z.boolean().default(false),
+  damageOnEnter: Dice.optional(),
+  damageAtTurnStart: Dice.optional(),
+  condition: ConditionRiderSchema.optional(),
+  save: z.boolean().default(false),
+  affects: z.enum(['enemies', 'allies', 'all']),
+  aiAvoid: z.number().nonnegative().default(0),
+  description: z.string().default(''),
+});
+
+export const AbilitySchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  verb: z.enum(['damage', 'heal', 'buff', 'debuff', 'restore', 'terrain']),
+  shape: z.enum(['single', 'cross', 'diamond', 'square', 'line', 'cone', 'self']),
+  range: z.number().int().nonnegative(),
+  cost: z.number().int().nonnegative(),
+  roll: z.enum(['attack', 'save', 'none']),
+  target: z.enum(['self', 'enemy', 'ally', 'unit', 'ground', 'direction']),
+  damage: Dice.optional(),
+  damageByLevel: z.array(z.strictObject({ level: z.number().int().positive(), damage: Dice })).optional(),
+  heal: Dice.optional(),
+  restore: Dice.optional(),
+  condition: ConditionRiderSchema.optional(),
+  cleanse: CleanseSchema.optional(),
+  zone: z.strictObject({ id: Id, turns: z.number().int().positive() }).optional(),
+  gates: z
+    .strictObject({ notMoved: z.boolean().optional(), userHas: z.array(Id).optional(), userLacks: z.array(Id).optional() })
+    .default({}),
+  afterUse: z
+    .strictObject({ userGains: z.array(ConditionRiderSchema).default([]), userLoses: z.array(Id).default([]) })
+    .default({ userGains: [], userLoses: [] }),
+  friendlyFire: z.enum(['enemies', 'allies', 'all']),
+  fx: Id,
+  description: z.string().default(''),
+});
+
+export const ItemSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  kind: z.enum(['consumable', 'tonic', 'key']).default('consumable'),
+  rarity: z.enum(['common', 'uncommon', 'rare']),
+  heal: Dice.optional(),
+  revives: z.boolean().default(false),
+  restoreMana: Dice.optional(),
+  cleanse: CleanseSchema.optional(),
+  condition: ConditionRiderSchema.optional(),
+  field: z.boolean().default(true),
+  description: z.string().default(''),
+});
+
+export const GearSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  traits: z.array(TraitSchema).min(1),
+  description: z.string().default(''),
+});
+
+export const RuneSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  stat: StatKeySchema,
+  amount: z.number().int().default(1),
+  description: z.string().default(''),
+});
+
+export const HeroSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  className: z.string().default(''),
+  moveType: Id,
+  art: Id,
+  poolName: z.string().default('Mana'),
+  growth: z.array(StatRowSchema).min(1),
+  learnset: z.array(z.strictObject({ level: z.number().int().positive(), ability: Id })).min(1),
+  traits: z.array(TraitSchema).default([]),
+  guest: z.boolean().default(false),
+  description: z.string().default(''),
+});
+
+export const MonsterSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  level: z.number().int().positive(),
+  profile: Id,
+  tier: Id,
+  moveType: Id,
+  art: Id,
+  stats: StatRowSchema,
+  abilities: z.array(Id).min(1),
+  immune: z.array(Id).default([]),
+  traits: z.array(TraitSchema).default([]),
+  boss: z.boolean().default(false),
+  xpValue: z.number().nonnegative().optional(),
+  killBonusMultiplier: z.number().nonnegative().optional(),
+  drops: Id.nullable().default(null),
+  fleesAtZero: z.boolean().default(false),
+  description: z.string().default(''),
+});
+
+export const DropTableSchema = z.strictObject({
+  id: Id,
+  chance: z.number().min(0).max(1),
+  entries: z.array(z.strictObject({ item: Id, weight: z.number().positive() })).min(1),
+});
+
+const EncounterEnemySchema = z.strictObject({
+  monster: Id,
+  x: z.number().int().nonnegative(),
+  y: z.number().int().nonnegative(),
+  pack: Id.optional(),
+  tag: Id.optional(),
+  awake: z.boolean().optional(),
+});
+
+export const EncounterSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  backdrop: Id,
+  legend: LegendSchema.default({}),
+  rows: RowsSchema,
+  heroStarts: z.array(PointSchema).min(1),
+  guestStart: PointSchema.optional(),
+  enemies: z.array(EncounterEnemySchema).min(1),
+  waves: z
+    .array(
+      z.strictObject({
+        id: Id,
+        trigger: z.discriminatedUnion('type', [
+          z.strictObject({ type: z.literal('cleared') }),
+          z.strictObject({ type: z.literal('round'), round: z.number().int().positive() }),
+          z.strictObject({ type: z.literal('event') }),
+        ]),
+        enemies: z.array(EncounterEnemySchema).min(1),
+      }),
+    )
+    .default([]),
+});
+
+// ---- story conditions, triggers and actions (recursive) --------------------------------------
+
+export const ConditionExpr: z.ZodType<Condition> = z.lazy(() =>
+  z.union([
+    z.strictObject({ flag: FlagName }),
+    z.strictObject({ notFlag: FlagName }),
+    z.strictObject({ var: FlagName, eq: z.number().optional(), gte: z.number().optional(), lte: z.number().optional() }),
+    z.strictObject({ item: Id, atLeast: z.number().int().nonnegative() }),
+    z.strictObject({ inParty: Id }),
+    z.strictObject({ all: z.array(ConditionExpr).min(1) }),
+    z.strictObject({ any: z.array(ConditionExpr).min(1) }),
+    z.strictObject({ not: ConditionExpr }),
+  ]),
+);
+
+export const TriggerSchema: z.ZodType<Trigger> = z.discriminatedUnion('on', [
+  z.strictObject({ on: z.literal('interact'), map: Id, entity: Id }),
+  z.strictObject({ on: z.literal('approach'), map: Id, entity: Id }),
+  z.strictObject({ on: z.literal('step'), map: Id, tiles: z.array(PointSchema).min(1) }),
+  z.strictObject({ on: z.literal('enterMap'), map: Id }),
+  z.strictObject({ on: z.literal('newGame') }),
+  z.strictObject({ on: z.literal('battleStart'), encounter: Id }),
+  z.strictObject({ on: z.literal('round'), encounter: Id, round: z.number().int().positive() }),
+  z.strictObject({ on: z.literal('unitDown'), encounter: Id, tag: Id.optional(), monster: Id.optional() }),
+  z.strictObject({ on: z.literal('victory'), encounter: Id }),
+  z.strictObject({ on: z.literal('defeat'), encounter: Id }),
+]);
+
+export const DialogueLineSchema = z.strictObject({
+  speaker: Id.optional(),
+  label: z.string().min(1).optional(),
+  portrait: Id.optional(),
+  text: z.string().min(1),
+});
+
+export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
+  z.discriminatedUnion('do', [
+    z.strictObject({ do: z.literal('say'), dialogue: Id.optional(), lines: z.array(DialogueLineSchema).min(1).optional() }),
+    z.strictObject({
+      do: z.literal('ask'),
+      line: DialogueLineSchema,
+      choices: z.array(z.strictObject({ label: z.string().min(1), then: z.array(ActionSchema) })).min(2),
+    }),
+    z.strictObject({ do: z.literal('if'), cond: ConditionExpr, then: z.array(ActionSchema), else: z.array(ActionSchema).optional() }),
+    z.strictObject({ do: z.literal('setFlag'), flag: FlagName, value: z.boolean().optional() }),
+    z.strictObject({ do: z.literal('clearFlag'), flag: FlagName }),
+    z.strictObject({ do: z.literal('setVar'), name: FlagName, value: z.number() }),
+    z.strictObject({ do: z.literal('addVar'), name: FlagName, amount: z.number() }),
+    z.strictObject({ do: z.literal('giveItem'), item: Id, count: z.number().int().positive().optional() }),
+    z.strictObject({ do: z.literal('takeItem'), item: Id, count: z.number().int().positive().optional() }),
+    z.strictObject({ do: z.literal('giveGear'), gear: Id }),
+    z.strictObject({ do: z.literal('giveRune'), rune: Id }),
+    z.strictObject({ do: z.literal('heroJoin'), hero: Id, level: z.number().int().positive().optional() }),
+    z.strictObject({ do: z.literal('heroLeave'), hero: Id }),
+    z.strictObject({ do: z.literal('guestJoin'), hero: Id, level: z.number().int().positive().optional() }),
+    z.strictObject({ do: z.literal('guestLeave') }),
+    z.strictObject({ do: z.literal('moveEntity'), entity: Id, path: z.array(PointSchema).min(1) }),
+    z.strictObject({ do: z.literal('faceEntity'), entity: Id, facing: z.union([FacingSchema, z.literal('player')]) }),
+    z.strictObject({ do: z.literal('warp'), map: Id, spot: Id.optional(), at: PointSchema.optional(), facing: FacingSchema.optional() }),
+    z.strictObject({ do: z.literal('setStage'), map: Id, stage: z.number().int().nonnegative() }),
+    z.strictObject({ do: z.literal('rest') }),
+    z.strictObject({ do: z.literal('save'), slot: z.number().int().positive().optional() }),
+    z.strictObject({ do: z.literal('service'), service: z.enum(['rest', 'save', 'blacksmith', 'relearner']) }),
+    z.strictObject({ do: z.literal('startBattle'), encounter: Id }),
+    z.strictObject({ do: z.literal('illustration'), id: Id }),
+    z.strictObject({ do: z.literal('wait'), ms: z.number().int().positive().max(10000) }),
+    z.strictObject({ do: z.literal('run'), event: Id }),
+    z.strictObject({ do: z.literal('spawnWave'), wave: Id }),
+    z.strictObject({ do: z.literal('defeatTag'), tag: Id }),
+  ]),
+);
+
+export const EventSchema = z.strictObject({
+  id: Id,
+  /** `trigger` for one, `triggers` for several. */
+  trigger: TriggerSchema.optional(),
+  triggers: z.array(TriggerSchema).optional(),
+  when: ConditionExpr.optional(),
+  once: z.boolean().default(false),
+  actions: z.array(ActionSchema).min(1),
+});
+
+const EntitySchema = z.strictObject({
+  id: Id,
+  kind: z.enum(['npc', 'object', 'marker']),
+  npc: Id.optional(),
+  art: Id.optional(),
+  at: PointSchema,
+  facing: FacingSchema.default('down'),
+  solid: z.boolean().default(true),
+  when: ConditionExpr.optional(),
+  idle: z.enum(['step', 'sway', 'none']).optional(),
+});
+
+export const MapSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  kind: z.enum(['hub', 'overland']),
+  legend: LegendSchema.default({}),
+  rows: RowsSchema,
+  patches: z.array(z.strictObject({ when: ConditionExpr, at: PointSchema, rows: RowsSchema })).default([]),
+  entities: z.array(EntitySchema).default([]),
+  spots: z.record(Id, z.strictObject({ x: z.number().int(), y: z.number().int(), facing: FacingSchema.default('down') })).default({}),
+});
+
+export const NpcSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  art: Id,
+  portrait: Id.optional(),
+  services: z.array(z.enum(['rest', 'save', 'blacksmith', 'relearner'])).default([]),
+  description: z.string().default(''),
+});
+
+export const DialogueSchema = z.strictObject({ id: Id, lines: z.array(DialogueLineSchema).min(1) });
+
+export const IllustrationSchema = z.strictObject({
+  id: Id,
+  art: Id,
+  motion: z.enum(['none', 'pan-left', 'pan-right', 'pan-up', 'flicker']).default('none'),
+  narration: z.array(DialogueLineSchema).min(1),
+});
+
+// ---------------------------------------------------------------------------------------------
+// Art catalog (content/<pack>/art/catalog.json)
+// ---------------------------------------------------------------------------------------------
+
+export const ArtCatalogSchema = z.strictObject({
+  tilesetKey: z.string().min(1),
+  characters: z.record(
+    Id,
+    z.strictObject({
+      map: z.string().optional(),
+      battle: z.string().optional(),
+      face: z.string().optional(),
+      portrait: z.string().optional(),
+    }),
+  ),
+  objects: z.record(Id, z.strictObject({ key: z.string().min(1), width: z.number().int().positive(), height: z.number().int().positive() })),
+  tiles: z.record(Id, z.number().int().nonnegative()),
+  backdrops: z.record(Id, z.string().min(1)),
+  fx: z.record(Id, z.strictObject({ key: z.string().min(1), size: z.number().int().positive() })),
+  icons: z.record(Id, z.string().min(1)),
+  overlays: z.record(Id, z.string().min(1)),
+  illustrations: z.record(Id, z.string().min(1)).default({}),
+});
+export type ArtCatalog = z.infer<typeof ArtCatalogSchema>;
+
+/** Which schema each collection (top-level file or folder name) uses. */
+export const COLLECTIONS = {
+  terrain: TerrainSchema,
+  conditions: ConditionSchema,
+  zones: ZoneSchema,
+  abilities: AbilitySchema,
+  items: ItemSchema,
+  gear: GearSchema,
+  runes: RuneSchema,
+  heroes: HeroSchema,
+  monsters: MonsterSchema,
+  drops: DropTableSchema,
+  encounters: EncounterSchema,
+  maps: MapSchema,
+  npcs: NpcSchema,
+  dialogue: DialogueSchema,
+  illustrations: IllustrationSchema,
+  events: EventSchema,
+} as const;
+export type CollectionName = keyof typeof COLLECTIONS;
+
+/** Singleton files at the campaign root. */
+export const SINGLETONS = {
+  campaign: ManifestSchema,
+  rules: RulesSchema,
+  movement: MovementSchema,
+} as const;
+export type SingletonName = keyof typeof SINGLETONS;

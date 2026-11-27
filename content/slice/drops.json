@@ -1,0 +1,4 @@
+[
+  { "id": "gloomling", "chance": 0.5, "entries": [{ "item": "potion", "weight": 3 }, { "item": "ether", "weight": 1 }] },
+  { "id": "emberling", "chance": 0.5, "entries": [{ "item": "ether", "weight": 3 }, { "item": "potion", "weight": 2 }] }
+]

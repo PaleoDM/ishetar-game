@@ -1,0 +1,202 @@
+[
+  {
+    "id": "sage-talk",
+    "trigger": {
+      "on": "interact",
+      "map": "outskirts",
+      "entity": "sage"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "sage",
+        "facing": "player"
+      },
+      {
+        "do": "setFlag",
+        "flag": "met_sage"
+      },
+      {
+        "do": "say",
+        "dialogue": "sage-welcome"
+      }
+    ]
+  },
+  {
+    "id": "sign-read",
+    "trigger": {
+      "on": "interact",
+      "map": "outskirts",
+      "entity": "sign"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Sign",
+            "text": "East: Bridge and Ridge Road. South: Dawnfather Shrine. Beware the beasts!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shrine-rest",
+    "trigger": {
+      "on": "interact",
+      "map": "outskirts",
+      "entity": "shrine"
+    },
+    "actions": [
+      {
+        "do": "ask",
+        "line": {
+          "text": "Rest at the Dawnfather's shrine?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "if",
+                "cond": {
+                  "flag": "ridge_cleared"
+                },
+                "then": [
+                  {
+                    "do": "rest"
+                  },
+                  {
+                    "do": "clearFlag",
+                    "flag": "ridge_cleared"
+                  },
+                  {
+                    "do": "save",
+                    "slot": 1
+                  },
+                  {
+                    "do": "say",
+                    "lines": [
+                      {
+                        "text": "Warm light settles over Wren. Health and Mana restored. Progress saved to slot 1."
+                      },
+                      {
+                        "text": "Far to the north-east, something stirs on the ridge."
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "rest"
+                  },
+                  {
+                    "do": "save",
+                    "slot": 1
+                  },
+                  {
+                    "do": "say",
+                    "lines": [
+                      {
+                        "text": "Warm light settles over Wren. Health and Mana restored. Progress saved to slot 1."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ridge-encounter",
+    "triggers": [
+      {
+        "on": "approach",
+        "map": "outskirts",
+        "entity": "ridge-gloomling"
+      },
+      {
+        "on": "approach",
+        "map": "outskirts",
+        "entity": "ridge-emberling"
+      },
+      {
+        "on": "interact",
+        "map": "outskirts",
+        "entity": "ridge-gloomling"
+      },
+      {
+        "on": "interact",
+        "map": "outskirts",
+        "entity": "ridge-emberling"
+      }
+    ],
+    "when": {
+      "notFlag": "ridge_cleared"
+    },
+    "actions": [
+      {
+        "do": "startBattle",
+        "encounter": "ridge"
+      }
+    ]
+  },
+  {
+    "id": "ridge-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "ridge"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "ridge_cleared"
+      },
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "The ridge falls quiet. The beasts are gone for now."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ridge-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "ridge"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "clearFlag",
+        "flag": "ridge_cleared"
+      },
+      {
+        "do": "warp",
+        "map": "outskirts",
+        "spot": "shrine-wake"
+      },
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "Wren wakes at the Dawnfather's shrine, bruised but whole. Health and Mana restored."
+          }
+        ]
+      }
+    ]
+  }
+]

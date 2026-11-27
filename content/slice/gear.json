@@ -1,0 +1,4 @@
+[
+  { "id": "pathfinder-boots", "name": "Pathfinder's Boots", "traits": [{ "kind": "move-cost", "terrainKind": "rough", "cost": 1 }], "description": "Rough ground costs 1. (Building-block test content.)" },
+  { "id": "amulet-of-purity", "name": "Amulet of Purity", "traits": [{ "kind": "immune", "conditions": ["poisoned"] }], "description": "Immune to poison. (Building-block test content.)" }
+]

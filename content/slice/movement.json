@@ -1,0 +1,11 @@
+{
+  "baseMove": 6,
+  "fieldMoveType": "foot",
+  "kinds": ["open", "rough", "water", "blocked"],
+  "cost": {
+    "foot": { "open": 1, "rough": 2, "water": null, "blocked": null },
+    "armored": { "open": 1, "rough": 3, "water": null, "blocked": null },
+    "skirmisher": { "open": 1, "rough": 1, "water": null, "blocked": null },
+    "flying": { "open": 1, "rough": 1, "water": 1, "blocked": null }
+  }
+}

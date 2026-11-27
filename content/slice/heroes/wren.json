@@ -1,0 +1,24 @@
+{
+  "id": "wren",
+  "name": "Wren",
+  "className": "Spellblade",
+  "moveType": "foot",
+  "art": "wren",
+  "poolName": "Mana",
+  "description": "Placeholder spellblade from the pre-production slice (D-029, D-030).",
+  "growth": [
+    [20, 8, 4, 13, 12, 2, 2],
+    [23, 10, 4, 13, 12, 3, 2],
+    [26, 12, 5, 14, 13, 3, 2],
+    [30, 14, 5, 14, 14, 3, 3],
+    [34, 16, 6, 15, 14, 4, 3],
+    [37, 18, 6, 15, 15, 4, 3],
+    [41, 20, 7, 16, 16, 5, 4]
+  ],
+  "learnset": [
+    { "level": 1, "ability": "blade" },
+    { "level": 1, "ability": "frost-lance" },
+    { "level": 2, "ability": "guard" },
+    { "level": 3, "ability": "flame-cross" }
+  ]
+}

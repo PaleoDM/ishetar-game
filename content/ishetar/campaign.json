@@ -1,0 +1,7 @@
+{
+  "id": "ishetar",
+  "name": "Ishetar",
+  "formatVersion": 1,
+  "status": "stub",
+  "notes": "The real campaign. Filled in from the chapter pipeline (PLAN.md Production 2), starting with Chapter 1 (Arc 1, the Caldrows). Copy rules.json and movement.json from content/slice and retune them from planning/design/power-curve.md."
+}

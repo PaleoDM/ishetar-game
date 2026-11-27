@@ -1,0 +1,5 @@
+[
+  { "id": "potion", "name": "Potion", "rarity": "common", "heal": "10", "revives": true, "description": "Restores 10 HP. Revives the fallen." },
+  { "id": "ether", "name": "Ether", "rarity": "common", "restoreMana": "5", "description": "Restores 5 Mana." },
+  { "id": "antidote", "name": "Antidote", "rarity": "common", "cleanse": { "count": "all", "ids": ["poisoned"] }, "description": "Cures poison. (Building-block test content.)" }
+]

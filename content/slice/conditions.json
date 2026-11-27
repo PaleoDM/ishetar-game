@@ -1,0 +1,13 @@
+[
+  { "id": "slowed", "name": "Slowed", "kind": "debuff", "strength": "weak", "icon": "slowed", "moveMultiplier": 0.5, "aiValue": 2.5, "description": "Move is halved (rounded down)." },
+  { "id": "burning", "name": "Burning", "kind": "debuff", "strength": "weak", "icon": "burning", "dot": true, "magnitude": 2, "aiValue": 1, "description": "Takes 2 damage at the start of its turn." },
+  { "id": "guarded", "name": "Guarded", "kind": "buff", "strength": "weak", "icon": "guarded", "shifts": { "defense": 1 }, "magnitude": 2, "aiValue": 2, "description": "+2 Defense." },
+  { "id": "held", "name": "Held", "kind": "debuff", "strength": "strong", "icon": "held", "skipsTurn": true, "bossWeakensTo": { "id": "rooted", "turns": 1 }, "aiValue": 8, "description": "Skips its turn. A passed save cancels it entirely." },
+
+  { "id": "rooted", "name": "Rooted", "kind": "debuff", "strength": "strong", "icon": "rooted", "noMove": true, "bossWeakensTo": { "id": "slowed", "turns": 1 }, "aiValue": 3, "description": "Can't move. (Building-block test content.)" },
+  { "id": "asleep", "name": "Asleep", "kind": "debuff", "strength": "strong", "icon": "asleep", "skipsTurn": true, "endsOnDamage": true, "bossWeakensTo": { "id": "slowed", "turns": 2 }, "aiValue": 3.2, "description": "Skips its turns until it takes damage. (Building-block test content.)" },
+  { "id": "exposed", "name": "Exposed", "kind": "debuff", "strength": "weak", "icon": "exposed", "shifts": { "defense": -1 }, "magnitude": 2, "aiValue": 2.5, "description": "-2 Defense. (Building-block test content.)" },
+  { "id": "hidden", "name": "Hidden", "kind": "buff", "strength": "weak", "icon": "hidden", "shifts": { "defense": 1 }, "magnitude": 2, "endsOnAttack": true, "bonusDamage": "1d6", "aiValue": 2, "description": "+2 Defense; the next attack adds 1d6 and ends it. (Building-block test content.)" },
+  { "id": "poisoned", "name": "Poisoned", "kind": "debuff", "strength": "weak", "icon": "poisoned", "dot": true, "magnitude": 2, "aiValue": 1.2, "description": "Takes damage at the start of its turn. (Building-block test content.)" },
+  { "id": "blessed", "name": "Blessed", "kind": "buff", "strength": "weak", "icon": "blessed", "shifts": { "attack": 1, "resilience": 1 }, "magnitude": 2, "aiValue": 2.9, "description": "+2 Attack and +2 Resilience. (Building-block test content.)" }
+]

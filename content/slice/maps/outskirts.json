@@ -1,0 +1,97 @@
+{
+  "id": "outskirts",
+  "name": "Ishetar Outskirts",
+  "kind": "overland",
+  "rows": [
+    "RTTTTTTTRTTTRTTTTTTTRTTTRTTTTTTT",
+    "TTTTTRTRTTTRTRTRTTTRTTTTTTTRTTTT",
+    "TT..T..R.RT...~~TRTR..TTTTTTTTTT",
+    "TT.ffffTf.ffff~~..TTTfRRRRRRTRTT",
+    "TT.fffffT.ffff.~~.TTfRRrrrrRRTTT",
+    "TTRT=ffff.ffff.~~.TfTTRrrrrRTTTT",
+    "RTTf=fffT.ffff.~~.fTTRRrrrrRTTTT",
+    "TRRf=Tfff....,.~~.....RR==RRTRTR",
+    "RTT.=.,.,......~~...R,.f..f.RTTT",
+    "TT.,=.....,.,..~~..R..f.=...TTTR",
+    "RTTT===========bb========..RTTTT",
+    "TT....,.=..,...~~........,.TTRTT",
+    "TTTT,..,=...T..~~..TTT.,...TRTTT",
+    "TTTT....=..T.T.~~,.TTT.....TTTTR",
+    "TT.TTsssssTf..~~..ffffT....TTRTT",
+    "TTRT,shshsTf..~~..fffffRTTTR.TTT",
+    "TTTTTsssss,f.,~~..TfTffR~~~R..TT",
+    "TT.TTsssssTf..~~..fTfffR~~~R..TT",
+    "TT.T.TRTRTffT.~~..fffffRfffRTRRT",
+    "TT..T....ffff,~~..fffff.......TT",
+    "TT...RR.,fTff~~.T,..T..,.,....TT",
+    "TT.TR..T.TR..~~TR..T...TR.R...TT",
+    "TTTTTTTTTTRTTTTTTTTTRTRTTTRTTTTT",
+    "TRTTTTTTTTTTTTTTTTTTTTTRTTTTTRTR"
+  ],
+  "entities": [
+    {
+      "id": "sage",
+      "kind": "npc",
+      "npc": "sage",
+      "at": {
+        "x": 7,
+        "y": 9
+      },
+      "facing": "down"
+    },
+    {
+      "id": "sign",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 11,
+        "y": 9
+      }
+    },
+    {
+      "id": "shrine",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 7,
+        "y": 15
+      }
+    },
+    {
+      "id": "ridge-gloomling",
+      "kind": "marker",
+      "art": "gloomling",
+      "at": {
+        "x": 24,
+        "y": 5
+      },
+      "when": {
+        "notFlag": "ridge_cleared"
+      }
+    },
+    {
+      "id": "ridge-emberling",
+      "kind": "marker",
+      "art": "emberling",
+      "at": {
+        "x": 25,
+        "y": 5
+      },
+      "when": {
+        "notFlag": "ridge_cleared"
+      }
+    }
+  ],
+  "spots": {
+    "start": {
+      "x": 6,
+      "y": 9,
+      "facing": "down"
+    },
+    "shrine-wake": {
+      "x": 7,
+      "y": 16,
+      "facing": "up"
+    }
+  }
+}
