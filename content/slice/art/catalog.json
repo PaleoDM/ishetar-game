@@ -5,17 +5,32 @@
       "map": "map-hero",
       "battle": "bat-hero",
       "face": "face-hero",
-      "portrait": "face-hero-lg"
+      "portrait": "face-hero-lg",
+      "body": {
+        "x": 31,
+        "y": 36,
+        "top": 10
+      }
     },
     "gloomling": {
       "map": "map-gloomling",
       "battle": "bat-gloomling",
-      "face": "face-gloomling"
+      "face": "face-gloomling",
+      "body": {
+        "x": 33,
+        "y": 40,
+        "top": 10
+      }
     },
     "emberling": {
       "map": "map-emberling",
       "battle": "bat-emberling",
-      "face": "face-emberling"
+      "face": "face-emberling",
+      "body": {
+        "x": 33,
+        "y": 40,
+        "top": 10
+      }
     },
     "sage": {
       "map": "map-sage",
@@ -49,8 +64,14 @@
     "shrineFloor": 11
   },
   "backdrops": {
-    "field": "bg-field",
-    "forest": "bg-forest"
+    "field": {
+      "key": "bg-field",
+      "ground": "bg-field-ground"
+    },
+    "forest": {
+      "key": "bg-forest",
+      "ground": "bg-forest-ground"
+    }
   },
   "fx": {
     "slash": {
@@ -79,7 +100,7 @@
     "blessed": "icon-blessed"
   },
   "overlays": {
-    "thorns": "ovl-thorns"
+    "thorns": "overlay-thorns"
   },
   "illustrations": {}
 }

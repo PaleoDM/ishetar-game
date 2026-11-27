@@ -1,0 +1,508 @@
+# Ishetar engine architecture
+
+*The source of truth for how the engine is built and how campaign content is written. Owned by the engine architect. Decisions it rests on: D-005 and D-006 (three layers, the swap test), D-043 to D-061 (the rules and the two presentation rules), D-058 (technical choices), D-063 (promote, then rebuild scenes on a framework), D-064 to D-075. Where this file and the code disagree, the code is wrong or this file is stale: fix one of them in the same commit.*
+
+**Contents**
+1. [Layers and the swap test](#1-layers-and-the-swap-test)
+2. [Repository layout](#2-repository-layout)
+3. [The campaign content format](#3-the-campaign-content-format)
+4. [Validation](#4-validation)
+5. [Runtime: boot, session, art](#5-runtime-boot-session-art)
+6. [The scene framework](#6-the-scene-framework)
+7. [Story events](#7-story-events)
+8. [Battles and the rules engine](#8-battles-and-the-rules-engine)
+9. [Saves](#9-saves)
+10. [Extension rules for future campaigns](#10-extension-rules-for-future-campaigns)
+11. [Open questions](#11-open-questions)
+
+---
+
+## 1. Layers and the swap test
+
+Three layers (D-005):
+
+| Layer | Where | What it is |
+|---|---|---|
+| **Engine** | `src/` | Rules, battles, scenes, UI, screen drawing, the content compiler, saves, story events. Knows nothing about any campaign. |
+| **Content** | `content/<campaign>/*.json` | One folder of data per campaign: heroes, monsters, abilities, items, maps, encounters, dialogue, story events. |
+| **Art generator** | toolkit in `src/art/`, designs in the campaign's art pack | Code that draws every sprite, tile and effect from parts, joints and palettes (D-007, D-059). |
+
+**The swap test (D-006): changing content never needs engine code.** It is enforced four ways, so a mistake shows up as a failing check, not a quiet coupling:
+
+1. **One import rule.** Nothing under `src/` imports anything under `content/`, except `src/campaign/load.ts` (by glob, choosing the folder by id at run time) and the test helper `src/campaign/testing.ts`. The rules engine reads content only through the registry in `src/campaign/index.ts`.
+2. **Ids, not code.** Content refers to everything by string id: other content (`"ability": "frost-lance"`), engine building blocks (`"verb": "debuff"`, `"kind": "extra-action-if-stationary"`), and art (`"art": "gloomling"`, resolved through the art pack's catalog). The engine has no tables keyed by content ids. (The prototype's `battle/keys.ts`, which mapped `'wren'` to a texture, is the kind of leak this rules out.)
+3. **`npm run validate-content`** compiles every campaign folder and fails on any unknown id, unknown key, broken reference or malformed map (§4).
+4. **Two campaigns.** `content/slice/` (the pre-production slice as data, plus building-block test content) and `content/ishetar/` (the real game) run on the same engine. The slice is the standing proof: if a change makes the engine assume something about Ishetar, the slice breaks.
+
+**Import layers** (an arrow is "may import"):
+
+```
+src/config.ts   constants only (screen size, tile size, panel sizes)
+src/campaign    zod + its own files            content types, schemas, compiler, registry, loader
+src/rules       src/campaign                   pure rules engine (no Phaser, no art)
+src/platform    Phaser, config                 input hub, integer scaling
+src/art         Phaser, config                 the art toolkit and generators
+src/ui          Phaser, art, platform          text, windows, menus, the dialogue box
+src/hud         Phaser, art, ui                the companion panel (its own Phaser game)
+src/engine      everything above               boot, session, saves, story events, scenes, battle glue
+```
+
+---
+
+## 2. Repository layout
+
+```
+ishetar/
+  index.html          the game page (phone layout: screen, panel, controls)
+  dev.html            desktop + Razr preview side by side
+  vite.config.ts      dev server on 5174, the /__snap QA plugin
+  scripts/
+    validate-content.mjs
+  docs/
+    architecture.md   this file
+    PORTING.md        prototype -> engine module map, porter requests
+    module-review.md  the porter's review of the prototype modules
+  content/
+    slice/            the test campaign (frozen values; see §3.10)
+    ishetar/          the real campaign (a stub until Chapter 1 is built)
+  src/
+    main.ts           entry: calls engine/boot
+    config.ts
+    campaign/         types.ts schema.ts compile.ts index.ts load.ts testing.ts dice.ts
+    rules/            the rules engine (porter)
+    art/ ui/ platform/ hud/   promoted modules (porter)
+    engine/
+      boot.ts         load the campaign, start both Phaser games
+      routes.ts       URL shortcuts
+      art.ts          art ids -> texture keys (through the catalog), the boot texture check
+      session.ts      the running game's state
+      save.ts         save slots, versioned, migrations, sanitizing
+      party.ts        party <-> companion panel, battle write-back
+      story/          conditions, the runner, dialogue line resolution
+      field/          field-map helpers (path finding)
+      battle/         cutaway bridge, battle messages, the result log, battle URL params
+      scenes/         Boot, Field, Battle, Cutaway, Cutscene, the pause menu
+```
+
+---
+
+## 3. The campaign content format
+
+### 3.1 Folder and file rules
+
+A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
+
+- **Three singleton files** at the root: `campaign.json` (the manifest), `rules.json` (rules tuning), `movement.json` (movement types and terrain costs). All three are required.
+- **Collections**, each either one file `<collection>.json` or a folder `<collection>/*.json` (both may exist; they merge). A file holds **one entity or an array of entities**. A folder file that holds a single entity must be named after its id (`heroes/wren.json` holds `"id": "wren"`).
+  - `terrain`, `conditions`, `zones`, `abilities`, `items`, `gear`, `runes`, `heroes`, `monsters`, `drops`, `npcs`, `encounters`, `maps`, `dialogue`, `illustrations`, `events`.
+  - Collections are one level deep. Any other file is an error.
+- **`art/`** holds the art pack: `art/catalog.json` (art ids -> texture keys, §5.3) and, once the pack split lands, the pack's generator code (`art/index.ts`).
+- **Ids** use letters, digits, `-` and `_`. They are unique within a collection. Flags and vars may also use `:` and `.`.
+- **Every object is strict**: an unknown key is an error (a typo never silently does nothing). Optional fields have defaults, listed below as `field = default`.
+- **Dice** are strings: `"1d8"`, `"4+1d4"`, `"2d6+3"`, or a whole number (`10`).
+- **Stat rows** are an object (`{ "maxHp": 26, "maxMana": 12, "attack": 5, "defense": 14, "magic": 13, "resilience": 3, "speed": 2 }`) or the array `[HP, Pool, Attack, Defense, Magic, Resilience, Speed]`. Attack, Resilience and Speed are modifiers; Defense and Magic are target numbers (D-043).
+- **Map rows** are strings, one character per tile, read through a legend. Every terrain may declare a default `char`; a map's `legend` adds or overrides characters.
+- A **stub** campaign (`"status": "stub"` in `campaign.json`, and nothing else in the folder) is checked but not compiled or played.
+
+### 3.2 `campaign.json` (manifest)
+
+| Field | Meaning |
+|---|---|
+| `id`, `name` | Folder id; display name. |
+| `formatVersion` | `1`. Bumped when the format changes incompatibly (§10.3). |
+| `status = "playable"` | Or `"stub"`. |
+| `artPack` | Campaign folder whose `art/` this campaign draws with (usually its own id). |
+| `levelCap` | Hero level cap (D-068: 7 to 10 for Ishetar). Growth tables shorter than this warn. |
+| `partySize`, `guestSeats` | Five heroes and one guest seat for Ishetar (storyboard §4.6). |
+| `panelTitle = ""` | Companion-panel title when nothing better applies. |
+| `start` | `{ map, spot, party: [{ hero, level }], bag: { item: count }, flags }`: the new-game state. |
+| `defeatSpot` | `{ map, spot }`: where the party wakes after a defeat if no defeat event moves it. |
+
+### 3.3 Rules tuning: `rules.json` and `movement.json`
+
+`rules.json` holds every balance number the rules engine uses. Nothing balance-related lives in engine code. A new campaign copies one and retunes it from `planning/design/power-curve.md`.
+
+| Section | Fields |
+|---|---|
+| `abilitySlots` | Equipped slots per hero (D-047: 4; slot 1 is the free attack, D-048). |
+| `xp` | `perLevel`, `killBonus`, `areaExtraTargetFactor`; `action` (per-outcome XP: `attackHit`, `attackCrit`, `attackMiss`, `saveFailed`, `savePassed`, `conditionLanded`, `buffApplied`, `healBase`, `healCap`, `restoreBase`, `restoreCap`, `cleanse`, `zonePlaced`); `levelGap` (D-051 table, rows `{ gapAtMost, multiplier }` sorted ascending; gap = hero level - enemy level); `valueByEnemyLevel = []` (X(L), power-curve §12.2: index 0 is level 1, past the end uses the last; empty = 1); `killBonusByProfile = {}` (kill-bonus multiplier by AI profile: boss 4, caster 1.2, support 1.5). |
+| `drops` | `nextBattleBonus`, `maxChance` (D-053). |
+| `ai` | `alertBase`, `alertGrowth`, `koPoints`; `guess` (what a non-Tactical AI assumes about stats it can't see); `profiles` (D-054 personalities, by id); `tiers` (Instinct, Cunning, Tactical, by id). |
+| `conditions` | `statShiftCap` (total shift to one stat, ±3), `bossWeakTurnCap` (2), `bossResolveTurns` (2): power-curve §7.2 and §7.3. |
+| `landEffectCap` | D-046: land effect never exceeds +2. |
+
+`movement.json`: `baseMove` (everyone's Move, 6, D-045); `kinds` (terrain kinds: `open`, `rough`, `water`, `blocked`, and any a campaign adds, such as `sand`); `cost[moveType][kind]` (Move to enter; `null` = can't enter); `fieldMoveType` (how the party walks on hubs and overland maps). New movement types are data (D-045).
+
+### 3.4 Terrain, conditions, zones
+
+**`terrain`**: `{ id, kind, defense = 0, resilience = 0, label, tile, animate?, char? }`. `kind` is from `movement.json`; `defense`/`resilience` are the land effect (D-046); `tile` is a tile art id; `animate` cycles tile art ids (water); `char` is its default legend character. A tile's art and its terrain are one thing (D-056).
+
+**`conditions`** (D-043, power-curve §7): `{ id, name, kind: buff|debuff, strength: weak|strong, icon, magnitude = 0, shifts = {}, moveMultiplier?, noMove?, skipsTurn?, endsOnDamage?, endsOnAttack?, dot?, bonusDamage?, grantsImmunity = [], moveTypeOverride?, bossWeakensTo = null, aiValue, description }`.
+- **Magnitudes.** `shifts` gives each stat a sign (or multiplier); the shift is `shifts[stat] × magnitude`. Guarded: `{ defense: 1 }`, magnitude 2. Bless: `{ attack: 1, resilience: 1 }`, magnitude 2. A damage-over-time condition (`dot`) deals `magnitude` damage at the start of its holder's turn. A rider can override the magnitude, flat or by the source's level (§3.5), which is how damage over time scales with level.
+- **The standard set**, by building block: Slowed (`moveMultiplier 0.5`), Rooted (`noMove`), Held (`skipsTurn`), Asleep (`skipsTurn` + `endsOnDamage`), Burning and Poisoned (`dot`), stat shifts (Guarded, Exposed, Blessed, Frail, Weakened, tonics), Hidden (`shifts` + `bonusDamage` + `endsOnAttack`), Aura of Purity (`shifts` + `grantsImmunity`), Wings of Dawn (`moveTypeOverride: "flying"`).
+- **Strength** (§7.2): a passed save halves a weak condition (minimum 1 turn) and cancels a strong one, unless the rider says otherwise (`savedTurns`).
+- **Bosses** (§7.3): on a monster with `boss: true`, a strong condition with `bossWeakensTo` lands as that condition instead and gives the boss resolve against the original; weak conditions are capped at `rules.conditions.bossWeakTurnCap` turns.
+
+**`zones`** (the Terrain verb, D-047, power-curve §9): `{ id, name, overlay, landDefense = 0, landResilience = 0, extraMoveCost = 0, groundOnly = false, damageOnEnter?, damageAtTurnStart?, condition?, save = false, affects: enemies|allies|all, aiAvoid = 0, description }`. An ability places a zone on its shape's tiles for a number of turns. Land effects inside combine with the tile's as the higher of the two (capped); harmful effects hit the side `affects` names, relative to the caster; entering triggers once per move, not per tile.
+
+### 3.5 Abilities
+
+`abilities`: one shared library for heroes and monsters (D-017, D-047).
+
+| Field | Meaning |
+|---|---|
+| `id`, `name`, `description = ""` | |
+| `verb` | `damage`, `heal`, `buff`, `debuff`, `restore`, `terrain` (D-047). The verb is the ability's job; shape, range, cost and riders make two damage spells feel different. |
+| `shape` | `single`, `cross` (5), `diamond` (13), `square` (3×3), `line`, `cone` (1-3-5), `self` (the 8 around the caster) (D-049). |
+| `range` | Placement range; length for `line`; ignored for `cone` and `self`. |
+| `target` | `self`, `enemy`, `ally`, `unit`, `ground`, `direction` (what the player aims at). |
+| `cost` | Pool cost (Mana or Ki); 0 = free. |
+| `roll` | `attack` (the attacker rolls d20 + Attack vs Defense: can miss and crit), `save` (the target rolls d20 + Resilience vs the caster's Magic: always lands, half on a pass), `none` (D-043). |
+| `damage?`, `damageByLevel?` | Dice; `damageByLevel` is the cantrip ladder (D-048): the last step at or below the user's level wins. |
+| `heal?`, `restore?` | Dice. `restore` refills the pool. |
+| `condition?` | The rider: `{ id, turns, savedTurns?, magnitude?, magnitudeByLevel? }`. Lands on a hit, on a failed save (weakened on a pass), or always for `roll: none`. |
+| `cleanse?` | `{ count: n or "all", kinds = ["debuff"], ids? }`: removes conditions (highest AI value first). Runs before the rider, so "strip Hidden, then Exposed" is one ability. |
+| `zone?` | `{ id, turns }`: places a zone (Terrain verb). |
+| `gates = {}` | `{ notMoved?, userHas?, userLacks? }`: preconditions (Azrael: "must not have moved", "must be Hidden"). |
+| `afterUse = {}` | `{ userGains = [riders], userLoses = [ids] }`: what using it does to the user (Deathblow leaves Azrael Exposed 1 turn and ends Hidden). |
+| `friendlyFire` | `enemies`, `allies`, `all` (D-049): who in the area is affected. |
+| `fx` | Fx art id, or `"none"`. |
+
+### 3.6 Heroes, monsters, items, gear, runes, drops
+
+**`heroes`** (one file each is the convention): `{ id, name, className = "", moveType, art, poolName = "Mana", growth: [stat rows, level 1 first], learnset: [{ level, ability }], traits = [], guest = false, description }`. `growth` is the exact stats at every level, the same in every playthrough (D-052); its length is the hero's own cap. The learnset draws from the shared library (D-047); until the player picks (the relearner), the first learned abilities fill the slots in order, and slot 1 is the free attack (D-048). `poolName` is what the UI calls the pool (`"Ki"` for Vicas, `""` for none). `guest: true` marks guest-seat characters (storyboard §4.6).
+
+**`monsters`**: `{ id, name, level, profile, tier, moveType, art, stats, abilities, immune = [], traits = [], boss = false, xpValue?, killBonusMultiplier?, drops = null, fleesAtZero = false, description }`. `profile` and `tier` are AI ids from `rules.json` (D-054). Monsters use the same ability library and aren't limited to four. `xpValue` and `killBonusMultiplier` override the tables in `rules.json` (power-curve §12.2). `fleesAtZero` removes the monster at 0 HP instead of knocking it out (it still counts as down: storyboard §6.3).
+
+**Traits** (heroes, monsters, gear): a list of engine building blocks, each `{ kind, ... }`:
+- `extra-action-if-stationary` `{ actions }`: Azrael's Steady Hands (D-045, D-070).
+- `immune` `{ conditions }`: Amulet of Purity.
+- `move-cost` `{ terrainKind, cost }`: Pathfinder's Boots.
+- `crit-range` `{ min }`: crits on `min`-20 (D-043).
+
+**`items`** (D-053): `{ id, name, kind = consumable|tonic|key, rarity, heal?, revives = false, restoreMana?, cleanse?, condition?, field = true, description }`. Using one is the unit's action, on itself or an adjacent ally. `field` allows use from the pause menu. Tonics are items with a condition rider (+2 to a stat for 3 turns). Key items are never used.
+
+**`gear`**: `{ id, name, traits, description }`. Rule-bending, never a number, each unique (D-053). **`runes`**: `{ id, name, stat, amount = 1, description }`, placed by hand. Both are equipped at the blacksmith.
+
+**`drops`**: `{ id, chance, entries: [{ item, weight }] }`. A monster names its table. The per-battle guarantees and the bad-luck bonus are rules (D-053), tuned in `rules.json`.
+
+### 3.7 Encounters (battle maps and waves)
+
+`encounters` (one file each): `{ id, name, backdrop, legend = {}, rows, heroStarts, guestStart?, enemies, waves = [] }`.
+- `backdrop` is the cutaway's backdrop art id.
+- `heroStarts` are taken in party order; the guest uses `guestStart` or the next free start.
+- `enemies` are the first wave: `{ monster, x, y, pack?, tag?, awake? }`. Packs wake together (D-054); `tag` is a handle for story events ("when the master goes down").
+- `waves`: `{ id, trigger, enemies }`, with `trigger` one of `{ "type": "cleared" }` (when the field is clear), `{ "type": "round", "round": n }` (at that round, or sooner if the field is cleared first), `{ "type": "event" }` (only when a story event spawns it). The battle is won when every enemy is down and no cleared- or round-triggered wave is left (D-050 still holds for the last wave).
+
+### 3.8 Field maps: hubs and overland (D-055)
+
+`maps` (one file each): `{ id, name, kind: hub|overland, legend = {}, rows, patches = [], entities = [], spots = {} }`.
+- **Entities** are everything placed on the map: `{ id, kind: npc|object|marker, npc?, art?, at, facing = down, solid = true, when?, idle? }`. An `npc` entity names an NPC definition (its art and portrait come from there); an `object` is scenery with object art (shrine, sign); a `marker` is a character sprite with no NPC behind it, such as a monster pack that starts a battle. `when` is a story condition: the entity is shown only while it holds, re-checked after every story event (so a cleared pack disappears and comes back when its flag clears). `idle`: `step` (walk-cycle in place), `sway` (turns now and then), `none`. Defaults: npc `sway`, marker `step`, object `none`.
+- **Patches** are rows that replace part of the map while a condition holds: `{ when, at, rows }`. With entity `when`s, they make one hub that changes with the story (D-055) instead of copies per stage. Hub stages are a var, `stage:<map>`, set by the `setStage` action.
+- **Spots** are named positions for the start, warps and story moves: `{ x, y, facing = down }`.
+- Hub-only and overland-only behaviour is data, not a scene type: a hub has NPC services; an overland map has markers, offering-marker shrines and hidden runes. Both run in the one field scene (§6).
+
+**`npcs`**: `{ id, name, art, portrait?, services = [], description }`. `portrait` defaults to the art's own portrait. `services` lists engine building blocks the NPC offers (`rest`, `save`, `blacksmith`, `relearner`), opened by a story action.
+
+### 3.9 Dialogue, illustrations, story events
+
+**`dialogue`**: `{ id, lines: [{ speaker?, label?, portrait?, text }] }`. `speaker` is an NPC or hero id (the box shows its name and portrait); `label` is a plain name ("Sign"); `portrait` (a character art id) overrides. Every line goes through the one text box (D-060).
+
+**`illustrations`** (D-075): `{ id, art, motion = none|pan-left|pan-right|pan-up|flicker, narration: [lines] }`. Full-screen 256×224 art with narration in the box.
+
+**`events`**: story events, the subject of §7. `{ id, trigger | triggers, when?, once = false, actions }`.
+
+### 3.10 The slice test campaign
+
+`content/slice/` is the prototype's slice as data, with the prototype's exact values, so the promoted rules tests pass against it. It also holds **building-block test content** no slice scene uses (Rooted, Asleep, Exposed, Hidden, Poisoned, Blessed, the thorns zone, gated and cleansing abilities, a test boss, a Steady Hands test hero; listed in PORTING.md §5.4). Its values are frozen: changing an existing one is a test change and needs a reason. Balance work happens in `content/ishetar/`.
+
+---
+
+## 4. Validation
+
+`src/campaign/compile.ts` runs in three places: the browser at boot, the tests, and `npm run validate-content` (Node, through Vite's module runner). Same code, same errors.
+
+1. **Schema**: each file against its zod schema in `src/campaign/schema.ts` (strict keys, types, ranges, defaults).
+2. **References**: every id resolves: abilities in learnsets and monster lists; conditions in riders, immunities, cleanses, gates, traits, boss rules; zones; items in drop tables, bags and story actions; drop tables; heroes; monsters in encounters; terrain in legends; NPCs in entities and dialogue; maps, spots and entities in triggers and warps; encounters, waves and tags in battle events; dialogue, illustrations and events in actions; AI profiles and tiers; movement types and terrain kinds; and every art id against the art pack's catalog.
+3. **Shape**: map rows rectangular, every character in the legend; positions in bounds; no two units on one tile; starts and spots on enterable terrain; a level-1 ability for every hero; learnset levels within the growth table; level-gap rows sorted.
+4. **Story legality**: battle-only actions (`spawnWave`, `defeatTag`) only in battle events; field-only actions (moving entities, warps, battles, menus) never in battle events; battle and field triggers never mixed in one event.
+
+Errors name the file and the field: `heroes/wren.json learnset[1]: unknown ability "frost-lanse"`. Warnings (a growth table shorter than the level cap) don't fail the check.
+
+At boot the engine also checks that every texture key in the art catalog was generated (§5.3). `npm run verify` (mini-phase 3) runs validate-content with the type check, the tests, the balance runner and the screenshot checks.
+
+---
+
+## 5. Runtime: boot, session, art
+
+### 5.1 Boot (`src/engine/boot.ts`)
+
+1. Read the URL (§6.5). Pick the campaign: `?campaign=<id>`, else the default (the first playable folder; `slice` until `ishetar` is built).
+2. `loadCampaign(id)`: fetch that folder's JSON, compile it, and stop with the error list on screen if it doesn't compile.
+3. `setActiveCampaign()` and `setArtCatalog()`.
+4. Make the session: a new game from the manifest, or `?slot=N` to load a save.
+5. Start the two Phaser games (the game screen and the companion panel, D-063) and attach integer scaling. The boot scene generates textures, runs the catalog texture check, then starts the requested scene.
+
+### 5.2 The session (`src/engine/session.ts`)
+
+The running game's state, one object, which is exactly what a save stores (§9):
+
+```ts
+interface Session {
+  campaign: string;
+  party: HeroProgress[];          // the roster in order; party[0] leads on the field
+  guest: HeroProgress | null;     // the guest seat
+  bag: Record<string, number>;    // shared party bag (D-053)
+  gear: string[]; runes: string[];// owned and not equipped
+  position: { map; x; y; facing };
+  flags: Record<string, boolean>; // story flags, including event:<id> for once-events
+  vars: Record<string, number>;   // story vars, including stage:<map>
+  dropPity: number;               // bad-luck protection between battles (D-053)
+  settings: { skipCutaways: boolean; autoMessages: boolean };
+  playMs: number;
+}
+```
+
+`HeroProgress` (from `src/rules`) carries a hero's level, XP, current HP and pool, conditions and knock-out between battles (D-047, Pokémon-style), plus the equipped abilities, gear and rune. Battles copy it in and write it back. Shrine rest restores everything (D-047).
+
+### 5.3 Art ids and the catalog (`src/engine/art.ts`)
+
+Content names art by id; `content/<pack>/art/catalog.json` maps ids to the texture keys the generator produces:
+
+- `characters`: `{ map?, battle?, face?, portrait?, body }`: map sheet (16×24, D-058), battle sheet (64×64), mini face (16×16), large portrait (32×32), and the battle frame's body anchors for cutaway effects.
+- `objects`: `{ key, width, height }`. `tiles`: tile id -> index in the tileset strip (`tilesetKey`). `backdrops`: `{ key, ground }`. `fx`: `{ key, size }`. `icons`, `overlays`, `illustrations`: id -> key.
+
+Validation checks content against the catalog; boot checks the catalog against the generated textures. The art pack split (PORTING.md §5.5) moves character designs out of `src/art/` into `content/<pack>/art/`, so a campaign's look is swappable without engine code, exactly like its data.
+
+---
+
+## 6. The scene framework
+
+### 6.1 Scenes
+
+| Scene | Key | What it does |
+|---|---|---|
+| Boot | `Boot` | Generates textures, checks the catalog, routes to the first scene. |
+| Field | `Field` | Hubs and overland maps (D-055): walking (D-pad, keys, tap-to-walk), entities, story triggers, the pause menu (Status, Items, Save, Settings). Switches maps in place, so a story event can warp the party and keep running. |
+| Battle | `Battle` | The grid battle: the turn loop on the rules engine, the command menus, aiming with area previews, enemy turns, cutaways, battle story events, the end-of-battle sequence. |
+| Cutaway | `Cutaway` | Plays one already-resolved action (D-009). Launched over the battle by contract. |
+| Cutscene | `Cutscene` | A full-screen illustration with narration (D-075). Launched over the field or a battle by a story action. |
+| Companion panel | `HudBoot`, `Hud` (second Phaser game) | Party cards and the turn order, fed only through `hudBus` (D-063). |
+
+Flow: **Field → (startBattle) → Battle ⇄ Cutaway → Field** with the result, which runs the encounter's `victory` or `defeat` event. Cutscenes play on top of whatever is running and return to it.
+
+### 6.2 Contracts between scenes
+
+- **Battle → Cutaway** (`src/engine/scenes/cutawayContract.ts`): the battle resolves the action with the rules engine first, then launches the cutaway with a `CutawayRequest` (combatants with texture keys, the ability's kind and fx, the outcome text, the condition icon, the closing XP line) and waits for `CUTAWAY_DONE`. The cutaway never changes state. Texture keys are resolved from content by the battle glue, so the cutaway knows no content.
+- **Field ⇄ Battle**: `Battle` starts with `{ encounterId }`; `Field` starts with `{ battle: { encounterId, outcome } }`. The session carries everything else.
+- **Any scene → Cutscene**: `{ id }`, then `CUTSCENE_DONE` on `game.events`.
+- **Any scene → panel**: `hudBus.set(...)`. The field publishes the party whenever it changes; the battle publishes live units and the turn order, then resets.
+
+### 6.3 The two presentation rules
+
+- **One text box (D-060).** Every message (dialogue, battle results, round starts, victory, XP, drops, item use, system notices) goes through the dialogue box (`showDialogue` / `askDialogue` in `src/ui`) or, in a battle, the battle's message box, which is the same box. Nothing else draws text over the playfield. Menus and status displays are not messages.
+- **Each result shown once (D-061).** When an action plays a cutaway, the cutaway shows its whole result and the closing XP line; the battle's box shows only what happened outside cutaways. With battle animations off, the box carries the full result.
+- **Press to advance** is the default for every message; `autoMessages` is a setting.
+
+### 6.4 Story hosts
+
+Each scene that runs story events implements `StoryHost` (§7.4): the field implements the field actions, the battle the battle actions. The runner itself is scene-independent and tested in Node.
+
+### 6.5 URL shortcuts (D-056)
+
+| Param | Effect |
+|---|---|
+| `?campaign=<id>` | Which campaign folder to play. |
+| `?scene=field` (default), `battle`, `cutaway`, `cutscene` | First scene. |
+| `&map=<id>&spot=<spot>` | Field: start on that map and spot. |
+| `&encounter=<id>` | Battle: which encounter (default: the first). |
+| `&id=<illustration>` | Cutscene: which illustration (default: the first). |
+| `&slot=N` | Load save slot N instead of a new game. |
+| `&seed=N`, `&debug=1`, `&cutaways=0` | Battle RNG seed, the AI overlay, cutaways off. |
+| `&pad=1`, `&dpr=N` | Touch pad on desktop; device pixel ratio override (D-058). |
+
+`dev.html` previews desktop and the Razr side by side and forwards these params.
+
+---
+
+## 7. Story events
+
+Story beats are data (D-055): which NPC says what, what a shrine asks, what starts a battle, what a victory changes. No scene contains a story beat.
+
+### 7.1 An event
+
+```json
+{
+  "id": "ridge-encounter",
+  "triggers": [
+    { "on": "approach", "map": "outskirts", "entity": "ridge-gloomling" },
+    { "on": "interact", "map": "outskirts", "entity": "ridge-gloomling" }
+  ],
+  "when": { "notFlag": "ridge_cleared" },
+  "once": false,
+  "actions": [{ "do": "startBattle", "encounter": "ridge" }]
+}
+```
+
+**Matching: one trigger runs one event.** When a trigger fires, the first event (files in path order, then array order) that lists a matching trigger, whose `when` holds, and that isn't a spent `once` event, runs. Later events with the same trigger are fallbacks behind more specific earlier ones, so put the most specific first. `once` events record the flag `event:<id>` when they start.
+
+### 7.2 Triggers
+
+| Trigger | Fires when |
+|---|---|
+| `interact` `{ map, entity }` | A (or a tap) while facing the entity. |
+| `approach` `{ map, entity }` | The player ends a step next to it. |
+| `step` `{ map, tiles }` | The player ends a step on one of the tiles. |
+| `enterMap` `{ map }` | The party arrives on the map (new game, warp, return from battle). |
+| `newGame` | A new game starts, before the first map is shown. |
+| `battleStart` `{ encounter }` | Battle-scoped: after the battle is set up, before round 1. |
+| `round` `{ encounter, round }` | Battle-scoped: at the start of that round. |
+| `unitDown` `{ encounter, tag?, monster? }` | Battle-scoped: a unit with that tag (or of that monster) goes down. |
+| `victory` / `defeat` `{ encounter }` | Back on the field after that battle. |
+
+### 7.3 Conditions
+
+`{ flag }`, `{ notFlag }`, `{ var, eq?, gte?, lte? }`, `{ item, atLeast }`, `{ inParty: hero }`, `{ all: [...] }`, `{ any: [...] }`, `{ not: {...} }`. Used by event `when`, `if` actions, entity `when` and map patches. An unset var is 0.
+
+### 7.4 Actions
+
+Run in order; each waits for the previous one (a `say` waits for the player's press).
+
+| Action | Effect | Where |
+|---|---|---|
+| `say` `{ dialogue }` or `{ lines }` | Lines through the one box (D-060). | both |
+| `ask` `{ line, choices: [{ label, then }] }` | A question in the box with a choice menu; runs the chosen branch. | both |
+| `if` `{ cond, then, else? }` | Branch. | both |
+| `setFlag`, `clearFlag`, `setVar`, `addVar` | Story state. | both |
+| `giveItem`, `takeItem` `{ item, count = 1 }` | The party bag. | both |
+| `giveGear` `{ gear }`, `giveRune` `{ rune }` | Into the unequipped pool (the blacksmith equips). | field |
+| `heroJoin`, `heroLeave` `{ hero, level? }` | The roster. A joining hero comes at the party's level unless `level` is given. | field |
+| `guestJoin` `{ hero, level? }`, `guestLeave` | The guest seat (one guest at a time). | field |
+| `moveEntity` `{ entity, path }`, `faceEntity` `{ entity, facing or "player" }` | Field choreography. | field |
+| `warp` `{ map, spot or at, facing? }` | Moves the party, on the same map or another (in place: the event keeps running). | field |
+| `setStage` `{ map, stage }` | Sets `stage:<map>` (hub stages). | field |
+| `rest` | Shrine rest: full HP and pool, conditions and knock-outs cleared (D-047). | field |
+| `save` `{ slot? }` | Saves to a slot, or opens the save menu. | field |
+| `service` `{ service }` | Opens an NPC service: `rest`, `save`, `blacksmith`, `relearner`. | field |
+| `startBattle` `{ encounter }` | Ends the event and starts the battle; its `victory`/`defeat` events carry on. | field |
+| `illustration` `{ id }` | Plays an illustrated cutscene. | both |
+| `wait` `{ ms }` | A pause. | both |
+| `run` `{ event }` | Runs another event's actions (shared scripts). | both |
+| `spawnWave` `{ wave }`, `defeatTag` `{ tag }` | Battle choreography (reinforcements, a hive mind collapsing). | battle |
+
+The pure actions (state, bag, party, rest) are done by the runner on the session. The rest go to the scene's `StoryHost`:
+
+```ts
+interface StoryHost {
+  say(lines: UiLine[]): Promise<void>;
+  ask(line: UiLine, choices: string[]): Promise<number>;
+  wait(ms: number): Promise<void>;
+  refresh(): void;                       // re-check entity and patch conditions
+  field?: { moveEntity, faceEntity, warp, startBattle, openSaveMenu, openService, illustration };
+  battle?: { spawnWave, defeatTag, illustration };
+}
+```
+
+### 7.5 The slice's beats, as data
+
+`content/slice/events/outskirts.json`: the Sage's welcome (`interact` → face the player, set `met_sage`, `say` the `sage-welcome` dialogue), the sign, the shrine (`ask` → rest, save to slot 1, and if the ridge was cleared, clear it so the pack returns), the ridge encounter (`approach`/`interact` on either marker → `startBattle`), the victory (`ridge_cleared`, a line) and the defeat (rest, warp to `shrine-wake`, a line).
+
+---
+
+## 8. Battles and the rules engine
+
+### 8.1 The rules engine (`src/rules`)
+
+Pure TypeScript, no Phaser, every random number through an injectable `Rng`, so battles are reproducible and simulated battles run in Node. Its public API is documented in `src/rules/index.ts`. It reads content only through the campaign registry. The battle scene drives it:
+
+```
+createBattle(encounterId, party, bag)       units from HeroProgress, monsters from the encounter
+startNextTurn(state, rng)                   rounds, initiative (D-045), dot, skips, waves
+reachableTiles / moveUnit                   movement with terrain and zone costs
+validTargets / previewAbility               aim tiles and the exact area preview (D-049)
+resolveAction(state, id, action, rng)       the whole result: rolls, damage, conditions, KOs, XP, level-ups
+chooseAction(state, id, rng)                enemy AI (D-054)
+concludeBattle(state, rng, pity)            heroes back to HeroProgress, drops (D-053)
+```
+
+### 8.2 Building blocks the design needs
+
+From D-070, D-072 and power-curve.md §7 to §9 and §15.6. The content shapes are in `src/campaign/types.ts` and §3; the rules implementation is specified in PORTING.md §5.3 and done by the porter, each with tests on the slice's test content.
+
+| Building block | Content | Rules (PORTING.md) |
+|---|---|---|
+| Conditions with stat-shift magnitudes, damage over time with a magnitude | `shifts`, `magnitude`, `dot`, rider `magnitude` / `magnitudeByLevel` | §5.3.1 |
+| Rooted, Asleep, boss weakening and resolve | `noMove`, `skipsTurn` + `endsOnDamage`, `bossWeakensTo`, monster `boss` | §5.3.2 |
+| Cleanse | ability and item `cleanse` | §5.3.3 |
+| Gated abilities (not moved, Hidden, Exposed after) | `gates`, `afterUse`, condition `endsOnAttack` / `bonusDamage` | §5.3.4 |
+| Steady Hands: stand still, act twice | trait `extra-action-if-stationary` | §5.3.5 |
+| XP by enemy level, role kill bonus | `rules.xp.valueByEnemyLevel`, `killBonusByProfile`, monster overrides | §5.3.6 |
+| Terrain-creating abilities | `zones`, ability `zone` | §5.3.7 |
+| Waves, fleeing, tags | encounter `waves`, monster `fleesAtZero`, enemy `tag` | §5.3.8 |
+| Gear and runes in battle | trait list, rune stat | §5.3.0 |
+
+### 8.3 The battle scene's loop
+
+Start: build units from the session's party and guest, publish the panel, fire `battleStart`. Loop: `startNextTurn` → show its events in the box (round start, waking, damage over time, conditions wearing off, skipped turns, waves) → fire `round` events at a round start → hero turn (menus) or enemy turn (AI) → each action resolved, then shown (cutaway, or the box when cutaways are off) → fire `unitDown` events for anything that went down. End: the end-of-battle sequence in the box (victory or defeat, XP, level-ups, drops), write the party back to the session, return to the field with the outcome.
+
+---
+
+## 9. Saves
+
+`src/engine/save.ts`. A few slots per campaign in `localStorage` (D-056), key `ishetar:<campaign>:slot<N>`.
+
+```ts
+interface SaveFile {
+  format: number;          // the save format version (SAVE_FORMAT)
+  campaign: string;        // campaign id; a save never loads into another campaign
+  savedAt: string;         // ISO time
+  summary: { level: number; map: string; mapName: string; playMs: number };  // for the slot menu
+  session: Session;
+}
+```
+
+- **Versioned with migrations.** `SAVE_FORMAT` is bumped whenever the session shape changes; `MIGRATIONS[n]` upgrades a format-n file to n+1, applied in order. A save from a newer format is refused, never guessed at.
+- **Sanitized against the content on load.** Content changes between versions (an item renamed, a map redrawn), so loading drops what no longer exists and repairs what can be repaired: unknown items, gear, runes and conditions are removed; unknown heroes leave the party; equipped abilities the hero no longer knows are dropped; HP and pool are clamped to the hero's current maxima; a position on a missing map or a blocked tile moves to the manifest's start. Each repair is reported, so a save never crashes the game.
+- **Load results are explicit:** `{ ok: true, session, repairs }` or `{ ok: false, reason: 'empty' | 'corrupt' | 'newer' | 'other-campaign' }`, so the slot menu can tell "empty" from "broken" (the prototype could not).
+- **Phone storage** can be cleared by the browser (D-056). Export/import of a save file is a later addition (§11).
+
+---
+
+## 10. Extension rules for future campaigns
+
+### 10.1 What is data (no engine code)
+
+Everything a designer writes for a chapter or a new campaign:
+- heroes, growth tables, learnsets, guests; monsters, their AI profile and tier, drops; abilities from the existing verbs, shapes, targets, rolls and riders; conditions built from the existing condition building blocks; zones; items, tonics, gear (from existing trait kinds), runes;
+- terrain types, terrain kinds, movement types and costs; every balance number in `rules.json`; new AI profiles and tiers (as new weight sets);
+- battle maps, waves, tags; hubs, overland maps, stages, entities, spots; NPCs and which services they offer;
+- dialogue, story events (from the existing triggers, conditions and actions), illustrations;
+- art designs, in the campaign's art pack (D-059: a character is part definitions, so revising one regenerates its frames).
+
+### 10.2 What needs a new engine building block
+
+A new **kind** of thing, as opposed to a new instance of a known kind:
+- a new verb, shape, target kind or roll type;
+- a new condition behaviour (a field on `ConditionDef` that the rules must act on), a new trait kind, a new zone behaviour;
+- a new trigger, condition or story action;
+- a new NPC service (a new menu), a new scene type;
+- a new AI behaviour that isn't a reweighting of the existing terms.
+
+**How to add one:** add the field or union member to `src/campaign/types.ts` and its schema in `schema.ts` (with a default, so existing content stays valid), the reference checks in `compile.ts`, the behaviour in the rules engine or the scene with tests, test content in `content/slice/` that exercises it, and a line in this file. A building block is never named after the campaign that first needed it ("extra-action-if-stationary", not "azrael-steady-hands").
+
+### 10.3 Changing the format
+
+Adding an optional field with a default is not a format change. Renaming or removing a field, or changing a field's meaning, is: bump `formatVersion`, update every campaign folder in the same commit, and note it here. Save format changes follow §9.
+
+---
+
+## 11. Open questions
+
+| # | Question | Notes |
+|---|---|---|
+| A1 | **Bosses act once per round** (power-curve §15.2). | If bosses need more than escorts and area abilities, the engine needs a second initiative slot or an "extra action" trait for monsters. `extra-action-if-stationary` is close; a plain `extra-action` trait kind would be a small building block. Wait for the first boss playtest. |
+| A2 | **Title screen and Continue.** | The slice (like the prototype) starts a new game on load; saves are written but only `?slot=N` loads them. A title screen with New and Continue is a small scene to add before Chapter 1's playtest. |
+| A3 | **Blacksmith and relearner menus.** | The `service` action and NPC `services` exist in the format; the menus themselves are the next engine pieces (needed by Chapter 1: Hrothgar, Sombra). |
+| A4 | **Save export/import** for phones that clear storage (D-056). | A JSON download/upload from the save menu. |
+| A5 | **Mid-battle saves.** | Not planned: saves happen on the field. Battle state is not serializable by design (no need). |
+| A6 | **Shared texture memory between the two Phaser games.** | The panel generates its own copy of the textures (module review). Fine at this art size; revisit if boot time grows with the real cast. |

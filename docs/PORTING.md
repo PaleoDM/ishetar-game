@@ -128,7 +128,7 @@ So `src/art/keys.ts` keeps its keys as they are; there is nothing to add there f
 
 **What I need from you in the art generator:**
 - **New 8x8 icons** in the existing style, for the building-block conditions in the slice test campaign: `icon-rooted`, `icon-asleep`, `icon-exposed`, `icon-hidden`, `icon-poisoned`, `icon-blessed`.
-- **One 16x16 zone overlay**, `ovl-thorns` (Spike Growth, drawn over a tile, partly transparent).
+- **One 16x16 zone overlay**, `overlay-thorns` (Spike Growth, drawn over a tile, partly transparent).
 - `validate-content` fails until these exist in the catalog, and the catalog already names them, so the boot check will fail until they're generated. Small and quick; the look is yours.
 
 ### 5.2 HUD: no session import

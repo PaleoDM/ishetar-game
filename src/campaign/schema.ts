@@ -503,11 +503,14 @@ export const ArtCatalogSchema = z.strictObject({
       battle: z.string().optional(),
       face: z.string().optional(),
       portrait: z.string().optional(),
+      /** Body centre and head top inside the 64x64 battle frame (cutaway FX anchors). */
+      body: z.strictObject({ x: z.number().int(), y: z.number().int(), top: z.number().int() }).default({ x: 32, y: 38, top: 10 }),
     }),
   ),
   objects: z.record(Id, z.strictObject({ key: z.string().min(1), width: z.number().int().positive(), height: z.number().int().positive() })),
   tiles: z.record(Id, z.number().int().nonnegative()),
-  backdrops: z.record(Id, z.string().min(1)),
+  /** Cutaway backdrop (256x112) and the ground strip under the fighters. */
+  backdrops: z.record(Id, z.strictObject({ key: z.string().min(1), ground: z.string().min(1) })),
   fx: z.record(Id, z.strictObject({ key: z.string().min(1), size: z.number().int().positive() })),
   icons: z.record(Id, z.string().min(1)),
   overlays: z.record(Id, z.string().min(1)),
