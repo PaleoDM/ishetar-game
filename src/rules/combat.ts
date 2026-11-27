@@ -9,6 +9,7 @@ import type { Action, ActionResult, BattleState, TargetOutcome, TargetResult, Un
 import { abilityDamage, applyPlanned, hasCondition, planCondition, riderMagnitude } from './units';
 import { applyDamage, blankTarget, condName } from './outcome';
 import { placeZone } from './zones';
+import { takeWaveReports } from './waves';
 import { applyAwards, damageActionXp, enemyXpFactor, healActionXp, killXp, recordContribution, restoreActionXp, supportXpFactor } from './xp';
 
 // ---- gates (power-curve 15.6) -------------------------------------------------------
@@ -76,7 +77,7 @@ export function previewAreaFrom(s: BattleState, actor: Unit, origin: Point, abil
 
   const occupant = s.units.find((u) => {
     const p = posOf(u, actor, origin);
-    return p.x === a.x && p.y === a.y && (!u.knockedOut || (ability.verb === 'heal' && u.side === actor.side));
+    return !u.fled && p.x === a.x && p.y === a.y && (!u.knockedOut || (ability.verb === 'heal' && u.side === actor.side));
   });
   if (ability.target === 'enemy' && (!occupant || occupant.side === actor.side)) return bad('needs an enemy target', true);
   if (ability.target === 'ally' && (!occupant || occupant.side !== actor.side)) return bad('needs an ally target', true);
@@ -87,7 +88,7 @@ export function previewAreaFrom(s: BattleState, actor: Unit, origin: Point, abil
   const canTouchKo = ability.verb === 'heal';
   const hit: Unit[] = [];
   for (const u of s.units) {
-    if (u.knockedOut && !canTouchKo) continue;
+    if (u.fled || (u.knockedOut && !canTouchKo)) continue;
     const same = u.side === actor.side;
     if (ability.friendlyFire === 'enemies' && same) continue;
     if (ability.friendlyFire === 'allies' && !same) continue;
@@ -549,6 +550,7 @@ function finish(
   }
   const levelUps = applyAwards(s, awards);
   const outcome = checkOutcome(s);
+  const waves = takeWaveReports(s);
 
   const own = awards.filter((a) => a.unitId === actor.id).reduce((n, a) => n + a.amount, 0);
   const body = targets.map(phrase).join('; ');
@@ -559,6 +561,7 @@ function finish(
   if (own > 0) summary += ` ${actor.name} +${own} XP.`;
   for (const a of others) summary += ` ${getUnit(s, a.unitId).name} +${a.amount} XP.`;
   for (const l of levelUps) summary += ` ${l.name} reached level ${l.to}!`;
+  if (waves.length) summary += ' Reinforcements arrive!';
   if (outcome === 'victory') summary += ' Victory!';
   if (outcome === 'defeat') summary += ' Defeat...';
 
@@ -585,6 +588,7 @@ function finish(
     levelUps,
     summary,
     readouts,
+    ...(waves.length ? { waveSpawned: waves[0].waveId, waveUnitIds: waves.flatMap((w) => w.unitIds) } : {}),
     outcome,
   };
 }

@@ -54,7 +54,7 @@ export function getUnit(s: BattleState, id: string): Unit {
 export function unitAt(s: BattleState, x: number, y: number): Unit | undefined {
   let ko: Unit | undefined;
   for (const u of s.units) {
-    if (u.x !== x || u.y !== y) continue;
+    if (u.fled || u.x !== x || u.y !== y) continue;
     if (!u.knockedOut) return u;
     ko = u;
   }
@@ -155,7 +155,7 @@ export function reachableTiles(s: BattleState, unit: Unit, budget?: number): { x
   const map = reachable(s, unit, budget);
   const out: { x: number; y: number; cost: number }[] = [];
   for (const n of map.values()) {
-    const occupant = s.units.find((u) => u.x === n.x && u.y === n.y && u.id !== unit.id);
+    const occupant = s.units.find((u) => !u.fled && u.x === n.x && u.y === n.y && u.id !== unit.id);
     if (occupant) continue;
     out.push({ x: n.x, y: n.y, cost: n.cost });
   }
@@ -167,7 +167,7 @@ export function findPath(s: BattleState, unit: Unit, to: Point, budget?: number)
   const map = reachable(s, unit, budget);
   const dest = map.get(pointKey(to));
   if (!dest) return null;
-  if (s.units.some((u) => u.x === to.x && u.y === to.y && u.id !== unit.id)) return null;
+  if (s.units.some((u) => !u.fled && u.x === to.x && u.y === to.y && u.id !== unit.id)) return null;
   const path: Point[] = [];
   let n: ReachNode | undefined = dest;
   while (n && n.prev !== null) {

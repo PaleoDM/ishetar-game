@@ -1,4 +1,4 @@
-import type { AiProfileId, AiTier, MoveType, Point, Side, TraitDef } from '../campaign';
+import type { AiProfileId, AiTier, EncounterEnemy, MoveType, Point, Side, TraitDef, WaveTrigger } from '../campaign';
 
 export type { Point, Side };
 
@@ -146,6 +146,20 @@ export interface ZoneInstance {
   fresh: boolean;
 }
 
+/** A wave of reinforcements: enemies that join the battle later. */
+export interface WaveState {
+  id: string;
+  trigger: WaveTrigger;
+  enemies: EncounterEnemy[];
+  spawned: boolean;
+}
+
+/** A wave that came, reported to the caller once. */
+export interface WaveReport {
+  waveId: string;
+  unitIds: string[];
+}
+
 export interface BattleState {
   encounterId: string;
   /** Cutaway backdrop art id from the encounter. */
@@ -170,6 +184,10 @@ export interface BattleState {
   /** enemy unit id -> hero ids who damaged it or put an effect on it (D-051). */
   contributors: Record<string, string[]>;
   assists: Assist[];
+  /** Reinforcement waves, spawned or not. */
+  waves: WaveState[];
+  /** Waves that spawned and have not been reported yet (drain with `takeWaveReports`). */
+  waveReports: WaveReport[];
   /** Terrain zones in play. */
   zones: ZoneInstance[];
   /** Counter for zone uids. */
@@ -274,6 +292,9 @@ export interface ActionResult {
   summary: string;
   /** Flat roll readouts for the cutaway (target name prefixed when more than one target). */
   readouts: string[];
+  /** Reinforcements that arrived because this action cleared the field (the last foe went down). */
+  waveSpawned?: string;
+  waveUnitIds?: string[];
   /** A terrain zone this action placed. */
   zonePlaced?: { zoneId: string; uid: string; tiles: Point[]; turns: number };
   outcome: BattleOutcome;
@@ -282,6 +303,8 @@ export interface ActionResult {
 export type TurnEvent =
   | { type: 'round'; round: number }
   | { type: 'woke'; unitIds: string[] }
+  /** Reinforcements arrived. */
+  | { type: 'wave'; waveId: string; unitIds: string[] }
   | {
       type: 'dot';
       unitId: string;

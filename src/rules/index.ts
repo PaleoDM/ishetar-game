@@ -86,4 +86,5 @@ export * from './combat';
 export * from './ai';
 export * from './drops';
 export * from './zones';
+export * from './waves';
 export * from './sim';

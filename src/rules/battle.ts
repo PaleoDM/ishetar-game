@@ -1,8 +1,10 @@
 import { type EncounterDef, type Point, getCondition, getEncounter, tuning } from '../campaign';
 import { findPath, getUnit, livingUnits, manhattan, stepCost } from './grid';
 import { type Rng, createRng } from './rng';
-import type { BattleOutcome, BattleState, HeroProgress, InitiativeEntry, LevelUpInfo, MemoryKind, TargetResult, TurnEvent, Unit, XpAward } from './types';
+import type { BattleOutcome, BattleState, HeroProgress, InitiativeEntry, LevelUpInfo, MemoryKind, TargetResult, TurnEvent, Unit, WaveReport, WaveState, XpAward } from './types';
+import { nextClearedWave, spawnRoundWaves, spawnWave, takeWaveReports } from './waves';
 import { applyAwards, killXp } from './xp';
+import { koUnit } from './outcome';
 import { tickOrphanZones, tickZones, triggerZonesAtTurnStart, triggerZonesOnMove } from './zones';
 import { createHeroUnit, createMonsterUnit, effectiveStat, endConditionsOnDamage, hasTrait, isRooted } from './units';
 
@@ -15,16 +17,17 @@ export function createBattle(encounter: string | EncounterDef, heroes: HeroProgr
   const enc = typeof encounter === 'string' ? getEncounter(encounter) : encounter;
   const list = Array.isArray(heroes) ? heroes : [heroes];
   const units: Unit[] = list.map((h, i) => createHeroUnit(h, enc.heroStarts[i] ?? enc.heroStarts[0]));
+  const waves: WaveState[] = enc.waves.map((w) => ({ id: w.id, trigger: w.trigger, enemies: w.enemies, spawned: false }));
   const counts: Record<string, number> = {};
   for (const e of enc.enemies) counts[e.monster] = (counts[e.monster] ?? 0) + 1;
   const seen: Record<string, number> = {};
   for (const e of enc.enemies) {
     const n = (seen[e.monster] = (seen[e.monster] ?? 0) + 1);
-    const unit = createMonsterUnit(e.monster, e, { id: `${e.monster}-${n}`, pack: e.pack });
+    const unit = createMonsterUnit(e.monster, e, { id: `${e.monster}-${n}`, pack: e.pack, awake: e.awake ?? false, tag: e.tag });
     if (counts[e.monster] > 1) unit.name = `${unit.name} ${String.fromCharCode(64 + n)}`;
     units.push(unit);
   }
-  return createBattleFromUnits({ width: enc.width, height: enc.height, tiles: enc.tiles.map((r) => [...r]), units, bag: { ...bag }, encounterId: enc.id, backdrop: enc.backdrop });
+  return createBattleFromUnits({ width: enc.width, height: enc.height, tiles: enc.tiles.map((r) => [...r]), units, bag: { ...bag }, encounterId: enc.id, backdrop: enc.backdrop, waves });
 }
 
 export interface BattleParts {
@@ -38,6 +41,7 @@ export interface BattleParts {
   encounterId?: string;
   /** Cutaway backdrop art id. */
   backdrop?: string;
+  waves?: WaveState[];
 }
 
 /** Build a battle from raw parts (tests, the combat tester). Open grass unless tiles are given. */
@@ -59,6 +63,8 @@ export function createBattleFromUnits(p: BattleParts): BattleState {
     bag: p.bag ?? {},
     contributors: {},
     assists: [],
+    waves: p.waves ?? [],
+    waveReports: [],
     zones: [],
     zoneSeq: 0,
   };
@@ -66,11 +72,19 @@ export function createBattleFromUnits(p: BattleParts): BattleState {
 
 // ---- outcome ----------------------------------------------------------------------
 
-/** Victory the instant the last enemy goes down; defeat when every hero is down (D-050). */
+/**
+ * Victory the instant the last enemy goes down (D-050), unless a reinforcement wave is waiting: then
+ * the next one that comes on its own (cleared or round-triggered, lowest index first) joins instead
+ * and the battle goes on. Defeat when every hero is down. Waves that spawn here are queued for
+ * `takeWaveReports`, which the caller drains to show them.
+ */
 export function checkOutcome(s: BattleState): BattleOutcome {
   if (s.outcome !== 'ongoing') return s.outcome;
-  if (livingUnits(s, 'enemy').length === 0) s.outcome = 'victory';
-  else if (livingUnits(s, 'hero').length === 0) s.outcome = 'defeat';
+  if (livingUnits(s, 'enemy').length === 0) {
+    const next = nextClearedWave(s);
+    if (next) spawnWave(s, next);
+    else s.outcome = 'victory';
+  } else if (livingUnits(s, 'hero').length === 0) s.outcome = 'defeat';
   return s.outcome;
 }
 
@@ -112,6 +126,7 @@ export function remember(u: Unit, kind: MemoryKind, subject: string, round: numb
 /** Re-roll initiative (D-045): d20 + Speed, ties to higher Speed, then heroes. One d20 per living unit, in `state.units` order. */
 export function startRound(s: BattleState, rng: Rng): InitiativeEntry[] {
   s.round += 1;
+  spawnRoundWaves(s);
   const entries = s.units
     .filter((u) => !u.knockedOut)
     .map((u, index) => {
@@ -193,7 +208,13 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
   const events: TurnEvent[] = [];
   let newRound = false;
   let initiative: InitiativeEntry[] | null = null;
-  const finish = (unitId: string | null): TurnStart => ({ unitId, round: s.round, newRound, initiative, events, outcome: s.outcome });
+  const reportWaves = () => {
+    for (const w of takeWaveReports(s)) events.push({ type: 'wave', waveId: w.waveId, unitIds: w.unitIds });
+  };
+  const finish = (unitId: string | null): TurnStart => {
+    reportWaves();
+    return { unitId, round: s.round, newRound, initiative, events, outcome: s.outcome };
+  };
 
   events.push(...endTurn(s));
   if (checkOutcome(s) !== 'ongoing') return finish(null);
@@ -204,6 +225,7 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
       initiative = startRound(s, rng);
       newRound = true;
       events.push({ type: 'round', round: s.round });
+      reportWaves();
       events.push(...tickOrphanZones(s));
       const woke = updateAwareness(s);
       if (woke.length) events.push({ type: 'woke', unitIds: woke });
@@ -233,7 +255,7 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
       let levelUps: ReturnType<typeof applyAwards> = [];
       let conditionsEnded: string[] = [];
       if (ko) {
-        u.knockedOut = true;
+        koUnit(u);
         if (u.side === 'enemy') {
           xp = killXp(s, u);
           levelUps = applyAwards(s, xp);
@@ -288,12 +310,14 @@ export interface MoveResult {
   /** XP the zone hits earned for the zone's caster, and the level-ups they caused. */
   xp: XpAward[];
   levelUps: LevelUpInfo[];
+  /** Reinforcements that arrived because a zone hit cleared the field. */
+  waves: WaveReport[];
 }
 
 /** Move the unit along the cheapest path. One move per turn when a turn is active (move + action, either order). */
 export function moveUnit(s: BattleState, unitId: string, to: Point, rng?: Rng): MoveResult {
   const u = getUnit(s, unitId);
-  const fail = (error: string): MoveResult => ({ ok: false, error, path: [], cost: 0, zoneHits: [], xp: [], levelUps: [] });
+  const fail = (error: string): MoveResult => ({ ok: false, error, path: [], cost: 0, zoneHits: [], xp: [], levelUps: [], waves: [] });
   if (s.outcome !== 'ongoing') return fail('battle is over');
   if (u.knockedOut) return fail('knocked out');
   if (s.turn && s.turn.unitId !== unitId) return fail('not this unit\'s turn');
@@ -304,7 +328,7 @@ export function moveUnit(s: BattleState, unitId: string, to: Point, rng?: Rng): 
       s.turn.moved = true;
       s.turn.acted = s.turn.actions >= allowedActions(u, true);
     }
-    return { ok: true, error: null, path: [], cost: 0, zoneHits: [], xp: [], levelUps: [] };
+    return { ok: true, error: null, path: [], cost: 0, zoneHits: [], xp: [], levelUps: [], waves: [] };
   }
   if (isRooted(u)) return fail('rooted: cannot move');
   const path = findPath(s, u, to);
@@ -322,7 +346,7 @@ export function moveUnit(s: BattleState, unitId: string, to: Point, rng?: Rng): 
   const strikes = triggerZonesOnMove(s, u, from, path, rng ?? createRng(`move:${s.round}:${unitId}:${s.zoneSeq}:${to.x},${to.y}`));
   const xp = strikes.flatMap((h) => h.xp);
   checkOutcome(s);
-  return { ok: true, error: null, path, cost, zoneHits: strikes.map((h) => h.result), xp, levelUps: strikes.flatMap((h) => h.levelUps) };
+  return { ok: true, error: null, path, cost, zoneHits: strikes.map((h) => h.result), xp, levelUps: strikes.flatMap((h) => h.levelUps), waves: takeWaveReports(s) };
 }
 
 function costOf(s: BattleState, u: Unit, p: Point): number {
