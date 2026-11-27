@@ -1,0 +1,118 @@
+/**
+ * THE SESSION: everything about the running game that persists between scenes, and exactly what a
+ * save stores (docs/architecture.md §5.2, §9). Pokémon-style carry-over (D-047): HP, pool,
+ * conditions and knock-outs persist until a shrine rest.
+ *
+ * Scenes read and write `session` directly. It is one mutable object so references stay valid;
+ * replaceSession() swaps its contents (new game, load).
+ */
+import { campaign, type Campaign, type Facing } from '../campaign';
+import { newHeroProgress, type HeroProgress } from '../rules';
+
+export interface Position {
+  map: string;
+  x: number;
+  y: number;
+  facing: Facing;
+}
+
+export interface Settings {
+  /** Battle animations off (D-010, D-061: the map's box then carries full results). */
+  skipCutaways: boolean;
+  /** Messages close by themselves instead of waiting for a press (D-060 default: off). */
+  autoMessages: boolean;
+}
+
+export interface Session {
+  campaign: string;
+  /** The roster in order; party[0] leads on the field. */
+  party: HeroProgress[];
+  /** The guest seat (storyboard §4.6): one guest at a time. */
+  guest: HeroProgress | null;
+  /** Shared party bag (D-053): item id -> count. */
+  bag: Record<string, number>;
+  /** Owned, unequipped gear and runes (the blacksmith equips them, D-053). */
+  gear: string[];
+  runes: string[];
+  position: Position;
+  /** Story flags, including `event:<id>` for once-events. */
+  flags: Record<string, boolean>;
+  /** Story vars, including `stage:<map>` for hub stages. */
+  vars: Record<string, number>;
+  /** Bad-luck protection carried between battles (D-053). */
+  dropPity: number;
+  settings: Settings;
+  playMs: number;
+}
+
+export function blankSession(): Session {
+  return {
+    campaign: '',
+    party: [],
+    guest: null,
+    bag: {},
+    gear: [],
+    runes: [],
+    position: { map: '', x: 0, y: 0, facing: 'down' },
+    flags: {},
+    vars: {},
+    dropPity: 0,
+    settings: { skipCutaways: false, autoMessages: false },
+    playMs: 0,
+  };
+}
+
+export const session: Session = blankSession();
+
+export function replaceSession(next: Session): void {
+  for (const k of Object.keys(session)) delete (session as unknown as Record<string, unknown>)[k];
+  Object.assign(session, next);
+}
+
+/** A new game from the manifest's start (campaign.json `start`). */
+export function newGameSession(c: Campaign = campaign()): Session {
+  const st = c.manifest.start;
+  const spot = c.maps[st.map].spots[st.spot];
+  return {
+    ...blankSession(),
+    campaign: c.id,
+    party: st.party.map((p) => newHeroProgress(p.hero, p.level)),
+    bag: { ...st.bag },
+    flags: { ...st.flags },
+    position: { map: st.map, x: spot.x, y: spot.y, facing: spot.facing },
+  };
+}
+
+/** Everyone in the party, guest last. */
+export const partyMembers = (s: Session = session): HeroProgress[] => (s.guest ? [...s.party, s.guest] : [...s.party]);
+
+/** Who fights: the roster up to the party size, then the guest (storyboard §4.6). */
+export function battleParty(s: Session = session, c: Campaign = campaign()): HeroProgress[] {
+  const roster = s.party.slice(0, c.manifest.partySize);
+  return s.guest ? [...roster, s.guest] : roster;
+}
+
+/** Shrine rest (D-047): full HP and pool, conditions and knock-outs cleared, for everyone. */
+export function restParty(s: Session = session): void {
+  for (const h of partyMembers(s)) {
+    h.hp = h.maxHp;
+    h.mana = h.maxMana;
+    h.conditions = [];
+    h.knockedOut = false;
+  }
+}
+
+/** Write battle results back (heroes by id), D-047 carry-over. */
+export function applyHeroProgress(results: HeroProgress[], s: Session = session): void {
+  for (const r of results) {
+    const i = s.party.findIndex((h) => h.id === r.id);
+    if (i >= 0) s.party[i] = { ...r };
+    else if (s.guest?.id === r.id) s.guest = { ...r };
+  }
+}
+
+/** The level a joining hero comes in at: the roster's average, rounded down (at least 1). */
+export function partyLevel(s: Session = session): number {
+  if (!s.party.length) return 1;
+  return Math.max(1, Math.floor(s.party.reduce((n, h) => n + h.level, 0) / s.party.length));
+}

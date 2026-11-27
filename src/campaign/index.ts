@@ -29,6 +29,7 @@ import type {
 
 export * from './types';
 export { parseDice, isDice } from './dice';
+export type { ArtCatalog } from './schema';
 
 let active: Campaign | null = null;
 

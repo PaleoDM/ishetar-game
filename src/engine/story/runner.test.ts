@@ -1,0 +1,147 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { Facing, ServiceKind } from '../../campaign';
+import { useTestEngine } from '../testing';
+import { session } from '../session';
+import { StoryRunner, findEvent, type StoryHost } from './runner';
+import type { UiLine } from './lines';
+
+/** A host that records what the runner asked the scene to do. */
+function fakeHost(answers: number[] = []) {
+  const log: string[] = [];
+  const said: UiLine[][] = [];
+  const host: StoryHost = {
+    say: async (lines) => void said.push(lines),
+    ask: async (line, choices) => {
+      log.push(`ask ${line.text} [${choices.join('/')}]`);
+      return answers.shift() ?? 0;
+    },
+    wait: async (ms) => void log.push(`wait ${ms}`),
+    refresh: () => void log.push('refresh'),
+    illustration: async (id) => void log.push(`illustration ${id}`),
+    field: {
+      moveEntity: async (id) => void log.push(`move ${id}`),
+      faceEntity: (id: string, f: Facing | 'player') => void log.push(`face ${id} ${f}`),
+      warp: async (map: string, x: number, y: number, f?: Facing) => void log.push(`warp ${map} ${x},${y} ${f}`),
+      startBattle: (enc: string) => void log.push(`battle ${enc}`),
+      save: async (slot?: number) => void log.push(`save ${slot}`),
+      openService: async (k: ServiceKind) => void log.push(`service ${k}`),
+    },
+  };
+  return { host, log, said };
+}
+
+describe('the slice story beats run as data', () => {
+  beforeEach(() => useTestEngine());
+
+  it("the Sage turns to the player, sets met_sage and gives the welcome through the box", async () => {
+    const { host, log, said } = fakeHost();
+    expect(await new StoryRunner(host).fire({ on: 'interact', map: 'outskirts', entity: 'sage' })).toBe(true);
+    expect(log[0]).toBe('face sage player');
+    expect(session.flags.met_sage).toBe(true);
+    expect(said[0]).toHaveLength(4);
+    expect(said[0][0]).toMatchObject({ speaker: 'Sage', portrait: 'face-sage-lg' });
+  });
+
+  it('the sign reads with a plain label', async () => {
+    const { host, said } = fakeHost();
+    await new StoryRunner(host).fire({ on: 'interact', map: 'outskirts', entity: 'sign' });
+    expect(said[0][0]).toEqual({ speaker: 'Sign', text: expect.stringContaining('Bridge and Ridge Road') });
+  });
+
+  it('approaching the ridge pack starts the battle, and nothing runs after', async () => {
+    const { host, log } = fakeHost();
+    await new StoryRunner(host).fire({ on: 'approach', map: 'outskirts', entity: 'ridge-emberling' });
+    expect(log).toEqual(['battle ridge']);
+  });
+
+  it('a cleared ridge has no encounter', () => {
+    session.flags.ridge_cleared = true;
+    expect(findEvent({ on: 'approach', map: 'outskirts', entity: 'ridge-gloomling' })).toBeNull();
+  });
+
+  it('victory clears the ridge; the shrine rests, saves and brings the pack back', async () => {
+    const r = new StoryRunner(fakeHost().host);
+    await r.fire({ on: 'victory', encounter: 'ridge' });
+    expect(session.flags.ridge_cleared).toBe(true);
+
+    session.party[0].hp = 3;
+    session.party[0].conditions = [{ id: 'burning', turns: 2 }];
+    const { host, log, said } = fakeHost([0]);
+    await new StoryRunner(host).fire({ on: 'interact', map: 'outskirts', entity: 'shrine' });
+    expect(log[0]).toMatch(/^ask Rest at the Dawnfather's shrine\? \[Yes\/No\]$/);
+    expect(session.party[0]).toMatchObject({ hp: session.party[0].maxHp, conditions: [] });
+    expect(session.flags.ridge_cleared).toBeUndefined();
+    expect(log).toContain('save 1');
+    expect(said[0].map((l) => l.text)).toEqual([expect.stringContaining('Warm light'), expect.stringContaining('something stirs')]);
+  });
+
+  it('saying No at the shrine does nothing', async () => {
+    session.party[0].hp = 3;
+    const { host, log } = fakeHost([1]);
+    await new StoryRunner(host).fire({ on: 'interact', map: 'outskirts', entity: 'shrine' });
+    expect(session.party[0].hp).toBe(3);
+    expect(log).not.toContain('save 1');
+  });
+
+  it('defeat rests the party and wakes it at the shrine', async () => {
+    session.party[0].hp = 0;
+    session.party[0].knockedOut = true;
+    const { host, log, said } = fakeHost();
+    await new StoryRunner(host).fire({ on: 'defeat', encounter: 'ridge' });
+    expect(session.party[0]).toMatchObject({ knockedOut: false, hp: session.party[0].maxHp });
+    expect(log).toContain('warp outskirts 7,16 up');
+    expect(said[0][0].text).toContain('wakes');
+  });
+
+  it('ignores a trigger while an event is running', async () => {
+    let release!: () => void;
+    const { host } = fakeHost();
+    host.say = () => new Promise<void>((res) => (release = res));
+    const r = new StoryRunner(host);
+    const first = r.fire({ on: 'interact', map: 'outskirts', entity: 'sign' });
+    expect(await r.fire({ on: 'interact', map: 'outskirts', entity: 'sage' })).toBe(false);
+    release();
+    await first;
+  });
+});
+
+describe('pure actions', () => {
+  beforeEach(() => useTestEngine());
+
+  it('items, gear, runes, vars, stages and the guest seat', async () => {
+    const r = new StoryRunner(fakeHost().host);
+    await r.runActions(
+      [
+        { do: 'giveItem', item: 'potion', count: 2 },
+        { do: 'takeItem', item: 'ether' },
+        { do: 'giveGear', gear: 'pathfinder-boots' },
+        { do: 'giveRune', rune: 'rune-of-might' },
+        { do: 'addVar', name: 'trust', amount: 2 },
+        { do: 'setStage', map: 'outskirts', stage: 3 },
+        { do: 'guestJoin', hero: 'test-rogue' },
+      ],
+      0,
+    );
+    expect(session.bag).toEqual({ potion: 4 });
+    expect(session.gear).toEqual(['pathfinder-boots']);
+    expect(session.runes).toEqual(['rune-of-might']);
+    expect(session.vars).toEqual({ trust: 2, 'stage:outskirts': 3 });
+    expect(session.guest).toMatchObject({ id: 'test-rogue', level: 3 });
+    await r.runActions([{ do: 'guestLeave' }, { do: 'heroJoin', hero: 'test-rogue', level: 2 }], 0);
+    expect(session.guest).toBeNull();
+    expect(session.party.map((p) => `${p.id}:${p.level}`)).toEqual(['wren:3', 'test-rogue:2']);
+  });
+
+  it('if, var conditions and inParty', async () => {
+    const { host, said } = fakeHost();
+    const r = new StoryRunner(host);
+    session.vars.trust = 3;
+    await r.runActions(
+      [
+        { do: 'if', cond: { all: [{ var: 'trust', gte: 3 }, { inParty: 'wren' }, { not: { item: 'potion', atLeast: 5 } }] }, then: [{ do: 'say', lines: [{ text: 'yes' }] }], else: [{ do: 'say', lines: [{ text: 'no' }] }] },
+      ],
+      0,
+    );
+    expect(said[0][0].text).toBe('yes');
+  });
+});
