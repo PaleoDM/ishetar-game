@@ -358,6 +358,46 @@
       "when": {
         "flag": "sombra_found"
       }
+    },
+    {
+      "id": "th0l-town",
+      "kind": "npc",
+      "npc": "th0l",
+      "at": {
+        "x": 9,
+        "y": 10
+      },
+      "facing": "right",
+      "when": {
+        "all": [
+          {
+            "flag": "festival_on"
+          },
+          {
+            "notFlag": "ch5_go"
+          }
+        ]
+      }
+    },
+    {
+      "id": "joy-town",
+      "kind": "npc",
+      "npc": "joy",
+      "at": {
+        "x": 10,
+        "y": 10
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "joy_restored"
+          },
+          {
+            "notFlag": "ch5_go"
+          }
+        ]
+      }
     }
   ],
   "spots": {

@@ -69,7 +69,10 @@
           }
         ]
       }
-    ]
+    ],
+    "when": {
+      "notFlag": "ch5_hook"
+    }
   },
   {
     "id": "c1-hrothgar-first",

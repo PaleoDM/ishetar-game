@@ -1,0 +1,267 @@
+[
+  {
+    "id": "c5-vespa-rest",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "vespa"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "shrine"
+      }
+    ],
+    "when": {
+      "flag": "ch5_hook"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-vespa-greet"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "vespa",
+          "text": "Will you rest, and have your progress recorded?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "rest"
+              },
+              {
+                "do": "service",
+                "service": "save"
+              },
+              {
+                "do": "say",
+                "dialogue": "c1-vespa-rest-done"
+              },
+              {
+                "do": "if",
+                "cond": {
+                  "notFlag": "festival_on"
+                },
+                "then": [
+                  {
+                    "do": "setFlag",
+                    "flag": "festival_on"
+                  },
+                  {
+                    "do": "say",
+                    "dialogue": "c5-festival-eve"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c5-rowena-eve",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "rowena-c3"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "festival_on"
+        },
+        {
+          "notFlag": "joy_restored"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "rowena-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c5-rowena-eve"
+      }
+    ]
+  },
+  {
+    "id": "c5-joy",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "th0l-town"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "festival_on"
+        },
+        {
+          "notFlag": "joy_restored"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "th0l-town",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c5-joy-flashback"
+      },
+      {
+        "do": "say",
+        "dialogue": "c5-joy-restore"
+      },
+      {
+        "do": "takeItem",
+        "item": "joys-shards"
+      },
+      {
+        "do": "setFlag",
+        "flag": "joy_restored"
+      },
+      {
+        "do": "say",
+        "dialogue": "c5-festival"
+      }
+    ]
+  },
+  {
+    "id": "c5-th0l-after",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "th0l-town"
+    },
+    "when": {
+      "flag": "joy_restored"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "th0l-town",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c5-th0l-after"
+      }
+    ]
+  },
+  {
+    "id": "c5-joy-after",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "joy-town"
+    },
+    "when": {
+      "flag": "joy_restored"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "joy-town",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c5-joy-after"
+      }
+    ]
+  },
+  {
+    "id": "c5-rowena-seal",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "rowena-c3"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "joy_restored"
+        },
+        {
+          "notFlag": "ch5_go"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "rowena-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c5-rowena-seal"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "rowena",
+          "text": "Step through the seal to Emberspost?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c5-seal-go"
+              },
+              {
+                "do": "setFlag",
+                "flag": "ch5_go"
+              },
+              {
+                "do": "warp",
+                "map": "emberspost-palace",
+                "spot": "arrive"
+              },
+              {
+                "do": "say",
+                "dialogue": "c5-garden-arrival"
+              },
+              {
+                "do": "guestJoin",
+                "hero": "rowena",
+                "level": 5
+              },
+              {
+                "do": "startBattle",
+                "encounter": "palace-garden"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c5-rowena-seal-wait"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

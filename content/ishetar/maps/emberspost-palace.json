@@ -226,7 +226,7 @@
     },
     "gate-outside": {
       "x": 14,
-      "y": 24,
+      "y": 25,
       "facing": "down"
     },
     "temple": {

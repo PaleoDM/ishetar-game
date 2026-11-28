@@ -1,0 +1,298 @@
+[
+  {
+    "id": "c5-dukes-intro",
+    "lines": [
+      {
+        "speaker": "simbon",
+        "text": "Sealed? Say that again and I will sit on the gate myself."
+      },
+      {
+        "speaker": "kirin",
+        "text": "He means no one leaves. Not you, not us, not the cook."
+      },
+      {
+        "speaker": "simbon",
+        "text": "Someone sent that stalker. Someone let it in."
+      }
+    ]
+  },
+  {
+    "id": "c5-rowena-leaves",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "My cousins need me, and the Majilis will hear of this by morning. I am more use there than here."
+      },
+      {
+        "speaker": "rowena",
+        "text": "Mind yourselves. This palace has too many smiles."
+      },
+      {
+        "text": "Rowena leaves for the Majilis."
+      }
+    ]
+  },
+  {
+    "id": "c5-dukes-healers",
+    "lines": [
+      {
+        "speaker": "kirin",
+        "text": "Three healers have tended the Duchess: Xona of the Moon, Assam of the Sun, and Hiccup at the Raven Queen's temple."
+      },
+      {
+        "speaker": "kirin",
+        "text": "Speak to each. One of them is lying, or all three are wrong."
+      }
+    ]
+  },
+  {
+    "id": "c5-dukes-again",
+    "lines": [
+      {
+        "speaker": "simbon",
+        "text": "Walk the palace. The truth is in a cup somewhere."
+      }
+    ]
+  },
+  {
+    "id": "c5-xona",
+    "lines": [
+      {
+        "speaker": "xona",
+        "text": "I weave the moon into her sleep, not into her wine. Ask who carries the cup."
+      },
+      {
+        "speaker": "xona",
+        "text": "She thins by the week. Something eats at her that I cannot see."
+      }
+    ]
+  },
+  {
+    "id": "c5-xona-again",
+    "lines": [
+      {
+        "speaker": "xona",
+        "text": "Moonlight keeps no secrets. Ask the others."
+      }
+    ]
+  },
+  {
+    "id": "c5-assam",
+    "lines": [
+      {
+        "speaker": "assam",
+        "text": "The sun heals what the gods have not yet taken. Do not look at me. Look at the cup-bearer."
+      },
+      {
+        "speaker": "assam",
+        "text": "I pray over her every day. If you want someone to blame, blame whoever does not."
+      }
+    ]
+  },
+  {
+    "id": "c5-assam-again",
+    "lines": [
+      {
+        "speaker": "assam",
+        "text": "I have said what I know. Go and be thorough elsewhere."
+      }
+    ]
+  },
+  {
+    "id": "c5-hiccup-clue",
+    "lines": [
+      {
+        "speaker": "hiccup",
+        "text": "Grey gums, and a taste of metal on her breath. I would call that mercury, if anyone asked me."
+      },
+      {
+        "speaker": "hiccup",
+        "text": "No one has asked me. I would not say so in front of the others, yet."
+      }
+    ]
+  },
+  {
+    "id": "c5-hiccup-menu",
+    "lines": [
+      {
+        "speaker": "hiccup",
+        "text": "The Raven Queen keeps this temple open to anyone who is tired. Sit down."
+      }
+    ]
+  },
+  {
+    "id": "c5-hiccup-rested",
+    "lines": [
+      {
+        "speaker": "hiccup",
+        "text": "There. Written down, and rested. The Queen is patient with the living."
+      }
+    ]
+  },
+  {
+    "id": "c5-poison",
+    "lines": [
+      {
+        "text": "Rooker closes his eyes and reaches for the Duchess's mind. It is a long way down."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Your Grace. Do not speak. Blink, if you can hear me."
+      },
+      {
+        "speaker": "duchess",
+        "text": "The heavy metal fellow. Good. It is in my wine. Mercury. I could not say so aloud."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Then I draw it out."
+      },
+      {
+        "text": "Vicas lays his hands on her wrists. Grey beads of metal rise through her skin like sweat. He wipes them off, and the cloth turns black."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Mercury. She will live. Whoever is pouring it will not stop because we noticed."
+      }
+    ]
+  },
+  {
+    "id": "c5-duchess-pre",
+    "lines": [
+      {
+        "text": "The Duchess is propped among cushions, grey and very still. A servant draws the curtain between her and the room."
+      },
+      {
+        "text": "Whatever she wants to say, she cannot say it yet. Her healers might know why."
+      }
+    ]
+  },
+  {
+    "id": "c5-duchess-tasks",
+    "lines": [
+      {
+        "speaker": "duchess",
+        "text": "That is the first clear breath I have had in a month. Thank you."
+      },
+      {
+        "speaker": "duchess",
+        "text": "Three tasks, and you are one party. My mine is being eaten. My dukes' alliances are fraying. And someone wants me dead before I can say who."
+      },
+      {
+        "speaker": "duchess",
+        "text": "The mine is the one I can hand to you. Go."
+      }
+    ]
+  },
+  {
+    "id": "c5-duchess-vicas",
+    "lines": [
+      {
+        "speaker": "duchess",
+        "text": "Vicas, a word. Alone."
+      },
+      {
+        "text": "The others turn away, one by one."
+      },
+      {
+        "speaker": "duchess",
+        "text": "If I fall, say I am dead. Say it as a doctor, not as a friend. I will know when."
+      },
+      {
+        "speaker": "vicas",
+        "text": "That is a strange thing to ask a healer."
+      },
+      {
+        "speaker": "duchess",
+        "text": "A healer is the only one anyone believes."
+      }
+    ]
+  },
+  {
+    "id": "c5-duchess-leads",
+    "lines": [
+      {
+        "speaker": "duchess",
+        "text": "The Goldwarren is down the road. Foreman Uzoma will meet you. Start with my stablemaster: he was in the garden before you came."
+      }
+    ]
+  },
+  {
+    "id": "c5-duchess-again",
+    "lines": [
+      {
+        "speaker": "duchess",
+        "text": "The mine, then. And mind my hedges."
+      }
+    ]
+  },
+  {
+    "id": "c5-stablemaster",
+    "lines": [
+      {
+        "speaker": "stablemaster",
+        "text": "A man stood in the hedge. He was not a man. He was a fire in a man's coat."
+      },
+      {
+        "speaker": "stablemaster",
+        "text": "And then I was somewhere else with cold hands. I do not remember the rest."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Someone has been in his head with a spoon."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Then the thing in the topiary knew the palace."
+      }
+    ]
+  },
+  {
+    "id": "c5-stablemaster-again",
+    "lines": [
+      {
+        "speaker": "stablemaster",
+        "text": "The horses are quiet. They like the new smell less than I do."
+      }
+    ]
+  },
+  {
+    "id": "c5-oneeye-palace",
+    "lines": [
+      {
+        "speaker": "one-eye",
+        "text": "Sulfur. Down the road, where the dwarves dig. Do try to keep up."
+      },
+      {
+        "speaker": "one-eye",
+        "text": "I am Old King One-Eye. The cats of this palace have a vote, and I hold it."
+      }
+    ]
+  },
+  {
+    "id": "c5-oneeye-again",
+    "lines": [
+      {
+        "speaker": "one-eye",
+        "text": "Still sulfur. Still down the road."
+      }
+    ]
+  },
+  {
+    "id": "c5-oneeye-road",
+    "lines": [
+      {
+        "speaker": "one-eye",
+        "text": "Closer. The stink is in the hill. I will wait here, where it is clean."
+      }
+    ]
+  },
+  {
+    "id": "c5-gate-closed",
+    "lines": [
+      {
+        "text": "The gate warden shakes his head. The Duchess wants a word with you before you take the road."
+      }
+    ]
+  }
+]

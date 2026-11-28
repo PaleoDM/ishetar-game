@@ -100,7 +100,14 @@
       "entity": "rowena-c3"
     },
     "when": {
-      "flag": "ch5_hook"
+      "all": [
+        {
+          "flag": "ch5_hook"
+        },
+        {
+          "notFlag": "festival_on"
+        }
+      ]
     },
     "actions": [
       {

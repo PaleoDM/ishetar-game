@@ -1,0 +1,423 @@
+[
+  {
+    "id": "c5-mine-arrive",
+    "lines": [
+      {
+        "text": "Sulfur and cold iron. The Goldwarren breathes out of its hill like a sick animal."
+      },
+      {
+        "speaker": "thump",
+        "text": "Even the moss is sulking."
+      }
+    ]
+  },
+  {
+    "id": "c5-uzoma-first",
+    "lines": [
+      {
+        "speaker": "uzoma",
+        "text": "You are the Duchess's lot. Good. I have lost a month of shifts and a keg of mercury."
+      },
+      {
+        "speaker": "uzoma",
+        "text": "Something golden and scaled has been eating my tunnels. A cave-in shut the lower shaft. Past that, the crossroads. Past that, I do not know."
+      },
+      {
+        "speaker": "uzoma",
+        "text": "Take the shaft. I will keep the fire lit."
+      }
+    ]
+  },
+  {
+    "id": "c5-uzoma-again",
+    "lines": [
+      {
+        "speaker": "uzoma",
+        "text": "Rest by the fire. The fire stays."
+      }
+    ]
+  },
+  {
+    "id": "c5-vero-first",
+    "lines": [
+      {
+        "speaker": "vero",
+        "text": "Vero. Accounts. I also solder and brew, if asked nicely."
+      },
+      {
+        "speaker": "vero",
+        "text": "The ledger says mercury leaves the mine for a cleric of the Dawnfather. I wrote it down. The elementals came for the book last week. Odd thing for fire to want."
+      },
+      {
+        "speaker": "vero",
+        "text": "Bring me gear and I will fit it. There is no line for it in the books. I will make one."
+      }
+    ]
+  },
+  {
+    "id": "c5-vero-again",
+    "lines": [
+      {
+        "speaker": "vero",
+        "text": "Gear? Good. Balanced books, balanced blades."
+      }
+    ]
+  },
+  {
+    "id": "c5-cavein-early",
+    "lines": [
+      {
+        "text": "Rubble to the ceiling, and a draught beyond it that smells of burnt metal. The Foreman should hear about this first."
+      }
+    ]
+  },
+  {
+    "id": "c5-cavein",
+    "lines": [
+      {
+        "text": "Rubble to the ceiling, and a draught beyond it that smells of burnt metal."
+      },
+      {
+        "speaker": "thump",
+        "text": "Stand back. I have exactly the thing."
+      },
+      {
+        "text": "Fire swells in Thump's hands and bursts. The rubble goes up, and a good deal of it comes down somewhere else."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Subtle."
+      },
+      {
+        "speaker": "thump",
+        "text": "It is open, is it not?"
+      }
+    ]
+  },
+  {
+    "id": "c5-crossroads",
+    "lines": [
+      {
+        "text": "The crossroads is a round room on a turntable, with four doors and no good reason."
+      },
+      {
+        "text": "The floor lurches. By the second turn, everyone is on the ground."
+      },
+      {
+        "speaker": "azrael",
+        "text": "It is spinning."
+      },
+      {
+        "speaker": "vicas",
+        "text": "It is a joke."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Someone's idea of one."
+      },
+      {
+        "text": "They crawl out through whichever door stops in front of them. It is, mostly, the right one."
+      }
+    ]
+  },
+  {
+    "id": "c5-gas",
+    "lines": [
+      {
+        "text": "The air turns sweet, then thick. Vicas sways, and goes down."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Gas! Hold your breath!"
+      },
+      {
+        "text": "A canary in a cage on the wall has stopped singing. Azrael ties a rope on. Rooker's Mage Hand drags Vicas out by the collar."
+      },
+      {
+        "speaker": "vicas",
+        "text": "I am fine. I am fine."
+      },
+      {
+        "speaker": "lyra",
+        "text": "You are not."
+      },
+      {
+        "text": "Where the gas thins, the floor is dusted with pale mushroom caps. Lyra's light and Rooker's dark push against each other, and in the flicker an afterimage kneels: Vicar Xona, planting spores."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Our moonweaver, gardening."
+      },
+      {
+        "speaker": "lyra",
+        "text": "She does not garden."
+      }
+    ]
+  },
+  {
+    "id": "c5-b10-approach",
+    "lines": [
+      {
+        "text": "Past the gas, the tunnel opens into a long hall. At its far end a figure of slag and flame holds a bound dwarf by the collar."
+      },
+      {
+        "label": "Elemental Warrior",
+        "text": "You are late for the witnessing."
+      }
+    ]
+  },
+  {
+    "id": "c5-b10-execution",
+    "lines": [
+      {
+        "text": "The hall narrows to three tiles. The party holds the mouth of it."
+      },
+      {
+        "label": "Elemental Warrior",
+        "text": "The Foreman's men dug too deep."
+      },
+      {
+        "text": "The blade comes down. The miner does not get up."
+      },
+      {
+        "speaker": "lyra",
+        "text": "No."
+      }
+    ]
+  },
+  {
+    "id": "c5-b10-mephit",
+    "lines": [
+      {
+        "label": "Mephit",
+        "text": "Tell them the ledger is found! Tell them!"
+      },
+      {
+        "text": "It spits a fistful of cinders and is gone up the shaft."
+      }
+    ]
+  },
+  {
+    "id": "c5-b10-warrior-down",
+    "lines": [
+      {
+        "text": "The warrior folds into slag, and the cavern is darker for it."
+      }
+    ]
+  },
+  {
+    "id": "c5-b10-defeat",
+    "lines": [
+      {
+        "text": "The heat folds over you. When it lifts, the hall is quiet and Uzoma's rope is around your wrist."
+      },
+      {
+        "speaker": "uzoma",
+        "text": "Again. And do not stand in the middle."
+      }
+    ]
+  },
+  {
+    "id": "c5-b10-after",
+    "lines": [
+      {
+        "text": "Silence, except for the tick of cooling stone. One mephit is still in the cavern, blinded, backed against a wall and spitting."
+      },
+      {
+        "text": "Thump has not said a word since the execution."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Easy. You are blind. Nobody here will hurt you."
+      },
+      {
+        "label": "Mephit",
+        "text": "Liar."
+      },
+      {
+        "text": "Its claws find his throat. It is a small cut, and a deep one."
+      },
+      {
+        "text": "Azrael sits down, as if tired, and looks at his own hand. Then he lies back."
+      }
+    ]
+  },
+  {
+    "id": "c5-azrael-dies",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "Azrael."
+      },
+      {
+        "text": "Vicas is on his knees beside him before anyone breathes. There is nothing under his hands to hold."
+      },
+      {
+        "speaker": "vicas",
+        "text": "...He is gone."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Say that again, and see what I do."
+      },
+      {
+        "text": "Nobody tells him to stop."
+      }
+    ]
+  },
+  {
+    "id": "c5-resurrection",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "I will make tea. It is what I have."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Let me wash him. He should not go like this."
+      },
+      {
+        "speaker": "thump",
+        "text": "Moss. A bed of it, thick as a mattress."
+      },
+      {
+        "text": "It is the first thing Thump has said in an hour, and the moss grows to meet it."
+      },
+      {
+        "speaker": "rooker",
+        "text": "There is a patron who answers when I call him by the right name. He always wants something."
+      },
+      {
+        "text": "The thing in the dark answers. It does not ask for much. Only to be remembered."
+      }
+    ]
+  },
+  {
+    "id": "c5-raven-queen",
+    "lines": [
+      {
+        "text": "Azrael wakes in a grey hall of black feathers. A woman with a raven's patience sits on a small chair, and a doll sits in her lap."
+      },
+      {
+        "label": "Raven Queen",
+        "text": "You are early."
+      },
+      {
+        "speaker": "azrael",
+        "text": "I am told that happens."
+      },
+      {
+        "label": "Raven Queen",
+        "text": "I keep an account of you. It is not finished."
+      },
+      {
+        "label": "Obitris",
+        "text": "Dull one. Send him back."
+      },
+      {
+        "label": "Raven Queen",
+        "text": "Roll the ball to your cleric. It is hers."
+      },
+      {
+        "text": "A wooden ball is in his hand. He rolls it across the floor, and it rolls farther than the hall is wide."
+      }
+    ]
+  },
+  {
+    "id": "c5-azrael-wakes",
+    "lines": [
+      {
+        "text": "At the camp, a ball rolls to Lyra's boot. Azrael takes a breath that sounds like tearing paper."
+      },
+      {
+        "text": "White light opens along his shoulder blades. Wings come out of it, folded and wet."
+      },
+      {
+        "speaker": "azrael",
+        "text": "...Did anyone feed the cat?"
+      },
+      {
+        "speaker": "lyra",
+        "text": "Welcome back."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Lie still."
+      },
+      {
+        "label": "Wings of Dawn",
+        "text": "The sun's gift, kept for him since the first fight. At level 6 Azrael can carry it in a slot; Hiccup's temple will fit it in."
+      }
+    ]
+  },
+  {
+    "id": "c5-b10-loot",
+    "lines": [
+      {
+        "text": "In the ash by the warrior: two Scrolls of Bless, a few potions, and a black glass sting that Rooker pockets, whistling."
+      },
+      {
+        "speaker": "uzoma",
+        "text": "Take the lamp's diamond too. The old one cracked on the first flame."
+      }
+    ]
+  },
+  {
+    "id": "c5-rooker-confession",
+    "lines": [
+      {
+        "speaker": "rooker",
+        "text": "While I have everyone sitting down. I am not a wizard."
+      },
+      {
+        "speaker": "thump",
+        "text": "We know."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Been known."
+      },
+      {
+        "speaker": "rooker",
+        "text": "...Oh."
+      },
+      {
+        "speaker": "vicas",
+        "text": "You hold up the sky with swearing, Rooker. Nobody minds the school."
+      }
+    ]
+  },
+  {
+    "id": "c5-broadsheet",
+    "lines": [
+      {
+        "text": "A runner from Emberspost comes down the road waving a broadsheet. Uzoma reads it twice before he reads it aloud."
+      },
+      {
+        "speaker": "uzoma",
+        "text": "\"Duchess Lyla found dead.\""
+      },
+      {
+        "speaker": "vicas",
+        "text": "Not tonight. That is not possible."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Not possible? You were there."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Palace. Now."
+      }
+    ]
+  },
+  {
+    "id": "c5-camp-after",
+    "lines": [
+      {
+        "speaker": "uzoma",
+        "text": "The road is yours. The fire stays lit."
+      }
+    ]
+  }
+]
