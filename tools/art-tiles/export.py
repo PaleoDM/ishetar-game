@@ -70,7 +70,8 @@ def main():
     os.makedirs(DEST, exist_ok=True)
     idx = dict(INDEX)
     idx["tiles"] = list(S.keys())
-    idx["animate"] = {"water0": ["water0", "water1"], "water1": ["water1", "water0"]}
+    idx["animate"] = {"water0": ["water0", "water1"], "water1": ["water1", "water0"],
+                      "shallows0": ["shallows0", "shallows1"], "shallows1": ["shallows1", "shallows0"]}
     allk = set()
     for tid, d in S.items():
         j = tile_json(tid, d)
@@ -83,6 +84,31 @@ def main():
         json.dump(idx, f, indent=1)
         f.write("\n")
     print("wrote %d tiles + index.json to %s (%d palette keys in all)" % (len(S), DEST, len(allk)))
+    export_objects()
+
+
+def export_objects():
+    """The town's objects (objects.py) -> content/ishetar/art/tiles/objects/<id>.json, each a whole texture sheet
+    (key, width, height, palette, rows; '.' transparent). The art pack registers each under its key (objects.ts)."""
+    import objects
+    dest = os.path.join(DEST, "objects")
+    os.makedirs(dest, exist_ok=True)
+    built = objects.build()
+    for oid, d in built.items():
+        cv = d["canvas"]
+        rows = cv.rows()
+        assert len(rows) == cv.h and all(len(r) == cv.w for r in rows), oid
+        used = sorted({c for r in rows for c in r if c != "."})
+        assert len(used) <= 16, (oid, "16 colours per object at most, as the sprites")
+        j = {"id": oid, "key": "obj-" + oid, "width": cv.w, "height": cv.h, "source": "tools/art-tiles/objects.py",
+             "note": d["note"], "palette": {k: "#%06X" % PAL[k] for k in used}, "rows": rows}
+        with open(os.path.join(dest, oid + ".json"), "w") as f:
+            json.dump(j, f, indent=1)
+            f.write("\n")
+    for stale in os.listdir(dest):
+        if stale.endswith(".json") and stale[:-5] not in built:
+            os.remove(os.path.join(dest, stale))
+    print("wrote %d objects to %s" % (len(built), dest))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,41 @@
+{
+ "id": "sun-emblem",
+ "key": "obj-sun-emblem",
+ "width": 24,
+ "height": 24,
+ "source": "tools/art-tiles/objects.py",
+ "note": "Pelor's gold sun, for the shrine's front (on the wall or roof cell above the door)",
+ "palette": {
+  "#": "#000000",
+  "P": "#F8E070",
+  "Q": "#D0A030",
+  "R": "#8C6418",
+  "S": "#FCF8E8"
+ },
+ "rows": [
+  "........................",
+  "...........##...........",
+  "..........#PP#..........",
+  ".....#....#PP#....#.....",
+  "....#P#...#PP#...#P#....",
+  "...#PPP#..####..#PQQ#...",
+  "....#PPP##PPPP##PQQ#....",
+  ".....#P#SPPPPQQQ#Q#.....",
+  "......#SPPPPQQQQQ#......",
+  "......#PPPPQQQQQQ#......",
+  "..####PPPPQQQQQQQQ####..",
+  ".#PPP#PPPQQQQQQQQQ#QQQ#.",
+  ".#PPP#PPQQQQQQQQQR#QQQ#.",
+  "..####PQQQQQQQQQRR####..",
+  "......#QQQQQQQQRR#......",
+  "......#QQQQQQQRRR#......",
+  ".....#P#QQQQQRRR#Q#.....",
+  "....#PQQ##QQRR##QQQ#....",
+  "...#PQQ#..####..#QQQ#...",
+  "....#Q#...#QQ#...#Q#....",
+  ".....#....#QQ#....#.....",
+  "..........#QQ#..........",
+  "...........##...........",
+  "........................"
+ ]
+}

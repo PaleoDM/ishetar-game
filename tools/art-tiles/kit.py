@@ -4,7 +4,7 @@ from PIL import Image
 
 N = 24
 
-# One shared palette for the whole tileset: 48 keys in 10 ramps, dark to light, lit from the upper left.
+# One shared palette for the whole tileset: 52 keys in 11 ramps, dark to light, lit from the upper left.
 PAL = {
     "#": 0x000000,                                                   # ink: object outlines only (as the sprites)
     # greens: grass, leaves
@@ -25,6 +25,8 @@ PAL = {
     "P": 0xF8E070, "Q": 0xD0A030, "R": 0x8C6418,
     # odds: holy light, cave dark, flower pink and violet
     "S": 0xFCF8E8, "U": 0x241C18, "W": 0xE8506C, "X": 0x9068D8,
+    # slate (Q-23, the town): the gate and guard-house roofs, the library roof; muted blue like the original's gatehouses
+    "K": 0x262C48, "V": 0x3C4C7C, "Y": 0x5A70A8, "Z": 0x8CA4D4,
 }
 
 

@@ -33,7 +33,33 @@
   "door",
   "floor",
   "caveFloor",
-  "caveWall"
+  "caveWall",
+  "sand",
+  "shallows0",
+  "shallows1",
+  "dock",
+  "soil",
+  "wheat",
+  "crops",
+  "fence",
+  "plaza",
+  "plazaNW",
+  "plazaNE",
+  "plazaSW",
+  "plazaSE",
+  "rampart",
+  "gateArch",
+  "thatch",
+  "slate",
+  "shingle",
+  "roofHoly",
+  "timber",
+  "plank",
+  "marble",
+  "doorTimber",
+  "doorPlank",
+  "doorHoly",
+  "doorRampart"
  ],
  "animate": {
   "water0": [
@@ -43,7 +69,15 @@
   "water1": [
    "water1",
    "water0"
+  ],
+  "shallows0": [
+   "shallows0",
+   "shallows1"
+  ],
+  "shallows1": [
+   "shallows1",
+   "shallows0"
   ]
  },
- "paletteKeys": 47
+ "paletteKeys": 52
 }

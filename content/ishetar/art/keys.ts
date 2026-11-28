@@ -50,14 +50,45 @@ export const TILE_INDEX = {
   floor: 16,
   caveFloor: 17,
   caveWall: 18,
+  // the town (Q-23, tools/art-tiles/town.py)
+  sand: 19,
+  shallows0: 20,
+  shallows1: 21,
+  dock: 22,
+  soil: 23,
+  wheat: 24,
+  crops: 25,
+  fence: 26,
+  plaza: 27,
+  plazaNW: 28,
+  plazaNE: 29,
+  plazaSW: 30,
+  plazaSE: 31,
+  rampart: 32,
+  gateArch: 33,
+  thatch: 34,
+  slate: 35,
+  shingle: 36,
+  roofHoly: 37,
+  timber: 38,
+  plank: 39,
+  marble: 40,
+  doorTimber: 41,
+  doorPlank: 42,
+  doorHoly: 43,
+  doorRampart: 44,
 } as const;
 export type TileName = keyof typeof TILE_INDEX;
 
 /** Cutaway backdrops, 256x112 (backdrops.ts, placeholder copies of the slice's). */
 export const BackdropKey = { field: 'bg-field', forest: 'bg-forest' } as const;
 
-/** Static overworld objects (objects.ts, placeholder). */
-export const ObjectKey = { shrine: 'obj-shrine', sign: 'obj-sign', offering: 'obj-offering', 'cave-mouth': 'obj-cave-mouth' } as const;
+/** Static overworld objects (objects.ts: the placeholders, and the town's objects from tiles/objects/*.json). */
+export const ObjectKey = {
+  shrine: 'obj-shrine', sign: 'obj-sign', offering: 'obj-offering', 'cave-mouth': 'obj-cave-mouth',
+  // the town's objects (Q-23): tools/art-tiles/objects.py, exported to tiles/objects/*.json, registered in objects.ts
+  anvil: 'obj-anvil', banner: 'obj-banner', barrels: 'obj-barrels', boat: 'obj-boat', chimney: 'obj-chimney', nets: 'obj-nets', 'sign-bakery': 'obj-sign-bakery', 'sign-library': 'obj-sign-library', 'sign-smithy': 'obj-sign-smithy', 'sign-tavern': 'obj-sign-tavern', 'sun-emblem': 'obj-sun-emblem', well: 'obj-well',
+} as const;
 
 /** Placeholder monster art (monsters.ts): map-<id>, bat-<id>, face-<id> per monster art id. */
 export const MonsterKey = {

@@ -1,0 +1,43 @@
+{
+ "id": "nets",
+ "key": "obj-nets",
+ "width": 24,
+ "height": 24,
+ "source": "tools/art-tiles/objects.py",
+ "note": "a net drying on poles, by the cottages",
+ "palette": {
+  "#": "#000000",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "v": "#A89480",
+  "w": "#CCBCA4",
+  "x": "#ECE0C8"
+ },
+ "rows": [
+  "........................",
+  "........................",
+  "........................",
+  "...##################...",
+  "..#NNNNNNNNNNNNNNNNNN#..",
+  "..#LLLLLLLLLLLLLLLLLL#..",
+  "..#ML#w##v##w##v##wML#..",
+  "..#MLw#wv#vw#wv#vw#ML#..",
+  "..#MLv#v#.##.###wv#ML#..",
+  "..#ML#v#w#wv#vw###vML#..",
+  "..#MLv#v#w##v##wwv#ML#..",
+  "..#MLw#ww#wv#vw#vw#ML#..",
+  "..#ML#w#v#vw#wv###wML#..",
+  "..#MLw#w#v##w##vvw#ML#..",
+  "..#MLv#vv#vw#wv#wv#ML#..",
+  "..#ML#v#wwwvvvxw##vML#..",
+  "..#MLv#vwxwv#vw#wv#ML#..",
+  "..#ML#.#####.##.###ML#..",
+  "..#ML#............#ML#..",
+  "..#ML#............#ML#..",
+  "..#ML#............#ML#..",
+  "..#ML#............#ML#..",
+  "...##..............##...",
+  "........................"
+ ]
+}

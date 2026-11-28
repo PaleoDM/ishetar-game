@@ -77,7 +77,12 @@
     "grassFlowers",
     "forest",
     "tree",
-    "rock"
+    "rock",
+    "fence",
+    "plazaNW",
+    "plazaNE",
+    "plazaSW",
+    "plazaSE"
    ],
    "rows": [
     "dedddddedddddedddddedddd",
@@ -113,7 +118,12 @@
     "grassFlowers",
     "forest",
     "tree",
-    "rock"
+    "rock",
+    "fence",
+    "plazaNW",
+    "plazaNE",
+    "plazaSW",
+    "plazaSE"
    ],
    "rows": [
     ".....................cdd",
@@ -149,7 +159,12 @@
     "grassFlowers",
     "forest",
     "tree",
-    "rock"
+    "rock",
+    "fence",
+    "plazaNW",
+    "plazaNE",
+    "plazaSW",
+    "plazaSE"
    ],
    "rows": [
     "........................",
@@ -185,7 +200,12 @@
     "grassFlowers",
     "forest",
     "tree",
-    "rock"
+    "rock",
+    "fence",
+    "plazaNW",
+    "plazaNE",
+    "plazaSW",
+    "plazaSE"
    ],
    "rows": [
     "ddc.....................",

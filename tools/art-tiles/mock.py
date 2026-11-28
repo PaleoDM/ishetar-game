@@ -1,6 +1,7 @@
 """Review images for the tileset, written to ishetar/.snaps/art/tiles/ (outside git).
 
     python3 -I mock.py           # tiles-pass1.png, town-mock.png, road-mock.png
+    python3 -I mock.py town-sheet town-original    # Q-23: town-tiles-pass1.png, town-original-mock.png
 
 The maps are read from content/ishetar/maps/*.json and the legend from terrain.json; the heroes are
 the approved map sprites from content/ishetar/art/sprites/*-map.json. Tiles are read from the exported
@@ -195,6 +196,172 @@ def sheet(S):
     print("wrote", os.path.join(OUT, "tiles-pass1.png"), c.size)
 
 
+# ---------------------------------------------------------------- the town (Q-23)
+
+TOWN_TILES = ["sand", "shallows0", "shallows1", "dock", "soil", "wheat", "crops", "fence", "plaza", "plazaNW", "plazaNE",
+              "plazaSW", "plazaSE", "rampart", "gateArch", "thatch", "slate", "shingle", "roofHoly", "timber", "plank",
+              "marble", "doorTimber", "doorPlank", "doorHoly", "doorRampart"]
+SCRATCH = os.path.join(OUT, "town-original.json")
+
+
+def load_objects():
+    """The exported objects: content/ishetar/art/tiles/objects/<id>.json -> PIL image (the whole sheet)."""
+    d = os.path.join(CONTENT, "art", "tiles", "objects")
+    out = {}
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".json"):
+            j = json.load(open(os.path.join(d, f)))
+            pal = {k: int(v[1:], 16) for k, v in j["palette"].items()}
+            im = Image.new("RGBA", (j["width"], j["height"]), (0, 0, 0, 0))
+            px = im.load()
+            for y, row in enumerate(j["rows"]):
+                for x, c in enumerate(row):
+                    if c != ".":
+                        v = pal[c]
+                        px[x, y] = ((v >> 16) & 255, (v >> 8) & 255, v & 255, 255)
+            out[j["id"]] = im
+    return out
+
+
+def all_heroes():
+    out = {}
+    for hid in ("lyra", "rooker", "azrael", "thump", "vicas"):
+        f = os.path.join(CONTENT, "art", "sprites", hid + "-map.json")
+        if os.path.exists(f):
+            d = json.load(open(f))
+            out[hid] = {k: sprite_image(v, d["palette"]) for k, v in d["frames"].items()}
+    return out
+
+
+def draw_things(im, things, objs, spr):
+    """Objects and heroes, anchored bottom-centre on their cell, drawn in order of their bottom edge (as the game)."""
+    items = []
+    for t in things:
+        x, y = t["at"]["x"], t["at"]["y"]
+        if "art" in t:
+            o = objs[t["art"]]
+        else:
+            o = spr[t["hero"]][t.get("frame", "down0")]
+        px = x * N + N // 2 - o.width // 2
+        py = (y + 1) * N - o.height
+        items.append(((y + 1) * N, px, py, o))
+    for (_, px, py, o) in sorted(items, key=lambda v: v[0]):
+        im.alpha_composite(o, (px, py))
+
+
+def grid_of(rows):
+    terr = json.load(open(os.path.join(CONTENT, "terrain.json")))
+    char = {t["char"]: t["tile"] for t in terr if "char" in t}
+    return [[char[c] for c in row] for row in rows]
+
+
+def town_sheet(S):
+    """town-tiles-pass1.png: every new tile variant and object at 1x and 3x, the edges in context, small assemblies."""
+    objs = load_objects()
+    pad, k = 14, 3
+    cell_w = k * N + 6 + N + 14
+    cols = 8
+    items = []
+    for tid in TOWN_TILES:
+        for i, v in enumerate(S[tid]["variants"]):
+            items.append(("%s v%d" % (tid, i + 1), to_image(v.rows())))
+    oitems = [(oid, im) for oid, im in objs.items()]
+    # assemblies: each a little map shown at 1x and 3x
+    T_ = [
+        ("shore: sea ~, shallows -, sand ;, dock +", ["~~~~-;;..", "~~~--;;..", "~+++++;..", "~~~~-;;..", "~~~-;;;..", "~~~~-;;.."]),
+        ("the square: 1ooo2 / ooooo x3 / 3ooo4, roads :", ["...:...", ".1ooo2.", ".ooooo.", ":ooooo:", ".ooooo.", ".3ooo4.", "...:..."]),
+        ("farm: fence F, wheat y, crops v, soil u", ["FFFFF.", "yyvvu.", "yyvvu.", "vvyyu.", "vvyyu.", "......"]),
+        ("north gate: L.L over gAg in the town wall #", ["...=...", "..L=L..", "##gAg##", "...=...", "...=..."]),
+        ("east gate: L/g/gap/L/# down the wall", ["..#...", "..L...", "..g...", "::::==", "..L...", "..#...", "..#..."]),
+        ("shrine P/M/p, house O/I/d, library L/W/D", ["PPP.OOO.LL", "PPP.OOO.LL", "MpM.IdI.DW", "=:=.===.=="]),
+        ("cottages H/J/j, smithy K/W/D, tavern K/I/d", ["HH.HHH.KKK", "Jj.JjJ.KKK", "==.===.WDW", "...KKKK...", "...IdII...", "...=====.."]),
+    ]
+    asm = []
+    for (name, rows) in T_:
+        g = grid_of(rows)
+        im = render_map(S, g, True)
+        asm.append((name, rows, im))
+    # where the objects go in the assemblies
+    asm_things = {
+        0: [{"art": "boat", "at": {"x": 1, "y": 1}}],
+        1: [{"art": "well", "at": {"x": 3, "y": 3}}],
+        5: [{"art": "sun-emblem", "at": {"x": 1, "y": 1}}, {"art": "sign-library", "at": {"x": 9, "y": 2}}],
+        6: [{"art": "nets", "at": {"x": 2, "y": 2}}, {"art": "sign-bakery", "at": {"x": 5, "y": 1}}, {"art": "chimney", "at": {"x": 9, "y": 1}},
+            {"art": "sign-smithy", "at": {"x": 7, "y": 2}}, {"art": "anvil", "at": {"x": 9, "y": 3}}, {"art": "sign-tavern", "at": {"x": 3, "y": 4}},
+            {"art": "barrels", "at": {"x": 2, "y": 5}}],
+    }
+    for i, (name, rows, im) in enumerate(asm):
+        if i in asm_things:
+            draw_things(im, asm_things[i], objs, {})
+    rows_a = (len(items) + cols - 1) // cols
+    ocols = 6
+    ocell_w = 3 * 72 + 6 + 72 + 10
+    rows_o = (len(oitems) + ocols - 1) // ocols
+    asm_h = sum(max(3 * im.height, 0) + 28 for (_, _, im) in asm)
+    W = pad * 2 + max(cols * cell_w, ocols * ocell_w)
+    H = 30 + rows_a * (k * N + 20) + 30 + rows_o * (3 * 32 + 20) + 30 + asm_h + pad
+    c = Image.new("RGBA", (W, H), BG + (255,))
+    d = ImageDraw.Draw(c)
+    label(d, (pad, 8), "Ishetar town tiles (Q-23) - every new tile variant at 3x with its 1x beside it (%d grids); objects; small assemblies with edges" % len(items))
+    y0 = 30
+    for i, (name, im) in enumerate(items):
+        x = pad + (i % cols) * cell_w
+        y = y0 + (i // cols) * (k * N + 20)
+        c.paste(up(im, k), (x, y))
+        c.paste(im, (x + k * N + 6, y))
+        label(d, (x, y + k * N + 3), name)
+    y0 += rows_a * (k * N + 20) + 8
+    label(d, (pad, y0), "Objects (anchored bottom-centre on their cell) at 3x and 1x, on a mid grey")
+    y0 += 20
+    for i, (oid, im) in enumerate(oitems):
+        x = pad + (i % ocols) * ocell_w
+        y = y0 + (i // ocols) * (3 * 32 + 20)
+        bg = Image.new("RGBA", (im.width, im.height), (96, 104, 96, 255))
+        bg.alpha_composite(im)
+        c.paste(up(bg, 3), (x, y))
+        c.paste(bg, (x + 3 * im.width + 6, y))
+        label(d, (x, y + 3 * im.height + 3), "%s %dx%d" % (oid, im.width, im.height))
+    y0 += rows_o * (3 * 32 + 20) + 8
+    label(d, (pad, y0), "Assemblies (edges on): the map rows are printed with each; 1x left, 3x right")
+    y0 += 20
+    for (name, rows, im) in asm:
+        c.paste(im, (pad, y0 + 14))
+        c.paste(up(im, 3), (pad + im.width + 16, y0 + 14))
+        label(d, (pad, y0), name + "   rows: " + " / ".join(rows))
+        y0 += 3 * im.height + 28
+    c = c.crop((0, 0, W, y0 + pad))
+    c.save(os.path.join(OUT, "town-tiles-pass1.png"))
+    print("wrote", os.path.join(OUT, "town-tiles-pass1.png"), c.size)
+
+
+def town_original(S, path=SCRATCH):
+    """town-original-mock.png: the scratch map of the ORIGINAL town (.snaps/art/tiles/town-original.json) with its
+    objects and the five heroes, at 1x (with and without edges) and 3x."""
+    m = json.load(open(path))
+    g = grid_of(m["rows"])
+    objs, spr = load_objects(), all_heroes()
+    things = [t for t in m.get("entities", []) if t.get("art") in objs or t.get("hero") in spr]
+    full = render_map(S, g, True)
+    draw_things(full, things, objs, spr)
+    big = up(full, 3)
+    pad = 16
+    W = pad * 2 + big.width
+    H = pad + 16 + full.height + 30 + big.height + pad
+    c = Image.new("RGBA", (W, H), BG + (255,))
+    d = ImageDraw.Draw(c)
+    label(d, (pad, 4), "The ORIGINAL Ishetar (ishetar_new, D-140 to D-142) rebuilt in the new town tiles: 32x24, 1x (the phone shows ~2.6x). Scratch map: .snaps/art/tiles/town-original.json")
+    c.paste(full, (pad, pad + 16))
+    ref = os.path.join(OUT, "town-reference-numbered.png")
+    if os.path.exists(ref):
+        r = Image.open(ref).convert("RGBA").resize((full.width, full.height), Image.LANCZOS)
+        c.paste(r, (pad + full.width + 24, pad + 16))
+        label(d, (pad + full.width + 24, pad + 4), "the original, numbered (reference, scaled to the same size)")
+    label(d, (pad, pad + 16 + full.height + 10), "3x, the same map (nearest neighbour)")
+    c.paste(big, (pad, pad + 16 + full.height + 30))
+    c.save(os.path.join(OUT, "town-original-mock.png"))
+    print("wrote", os.path.join(OUT, "town-original-mock.png"), c.size)
+
+
 TOWN_CELLS = [("lyra", "down0", 15, 9), ("rooker", "right0", 13, 10), ("azrael", "left0", 18, 9),
               ("lyra", "down1", 6, 8)]
 ROAD_CELLS = [("lyra", "down0", 11, 24), ("rooker", "up0", 12, 29), ("azrael", "down0", 9, 21),
@@ -214,3 +381,7 @@ if __name__ == "__main__":
         mock(S, "ishetar-town", TOWN_CELLS, "town-mock.png", "Objects (shrine, signs) are not tiles and are left out.")
     if "road" in what:
         mock(S, "shrine-road", ROAD_CELLS, "road-mock.png", "Objects (offerings, signs) are left out.")
+    if "town-sheet" in what:
+        town_sheet(S)
+    if "town-original" in what:
+        town_original(S)

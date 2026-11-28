@@ -1374,6 +1374,66 @@
       "key": "obj-cave-mouth",
       "width": 72,
       "height": 48
+    },
+    "anvil": {
+      "key": "obj-anvil",
+      "width": 24,
+      "height": 24
+    },
+    "banner": {
+      "key": "obj-banner",
+      "width": 24,
+      "height": 24
+    },
+    "barrels": {
+      "key": "obj-barrels",
+      "width": 24,
+      "height": 24
+    },
+    "boat": {
+      "key": "obj-boat",
+      "width": 72,
+      "height": 24
+    },
+    "chimney": {
+      "key": "obj-chimney",
+      "width": 24,
+      "height": 32
+    },
+    "nets": {
+      "key": "obj-nets",
+      "width": 24,
+      "height": 24
+    },
+    "sign-bakery": {
+      "key": "obj-sign-bakery",
+      "width": 24,
+      "height": 24
+    },
+    "sign-library": {
+      "key": "obj-sign-library",
+      "width": 24,
+      "height": 24
+    },
+    "sign-smithy": {
+      "key": "obj-sign-smithy",
+      "width": 24,
+      "height": 24
+    },
+    "sign-tavern": {
+      "key": "obj-sign-tavern",
+      "width": 24,
+      "height": 24
+    },
+    "sun-emblem": {
+      "key": "obj-sun-emblem",
+      "width": 24,
+      "height": 24
+    },
+    "well": {
+      "key": "obj-well",
+      "width": 24,
+      "height": 32
     }
   },
   "tiles": {
@@ -1395,7 +1455,33 @@
     "door": 15,
     "floor": 16,
     "caveFloor": 17,
-    "caveWall": 18
+    "caveWall": 18,
+    "sand": 19,
+    "shallows0": 20,
+    "shallows1": 21,
+    "dock": 22,
+    "soil": 23,
+    "wheat": 24,
+    "crops": 25,
+    "fence": 26,
+    "plaza": 27,
+    "plazaNW": 28,
+    "plazaNE": 29,
+    "plazaSW": 30,
+    "plazaSE": 31,
+    "rampart": 32,
+    "gateArch": 33,
+    "thatch": 34,
+    "slate": 35,
+    "shingle": 36,
+    "roofHoly": 37,
+    "timber": 38,
+    "plank": 39,
+    "marble": 40,
+    "doorTimber": 41,
+    "doorPlank": 42,
+    "doorHoly": 43,
+    "doorRampart": 44
   },
   "backdrops": {
     "field": {

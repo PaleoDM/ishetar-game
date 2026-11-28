@@ -680,6 +680,15 @@ GRASSY = ["grass", "grassFlowers", "forest", "tree", "rock"]
 WATERY = ["water0", "water1", "bridge"]
 ROOFY = ["roof"]
 WALLY = ["wall", "roof", "door"]
+# Q-23 (the town): grass-based town tiles also raise the grass lip on earth and stone; the shallows and the dock
+# don't raise the water's bank; every roof material shades a wall below it, and every wall or door takes no cap
+# under a roof. These only add names, so no existing map changes.
+GRASSY += ["fence", "plazaNW", "plazaNE", "plazaSW", "plazaSE"]
+WATERY += ["shallows0", "shallows1", "dock"]
+ROOFS = ["roof", "thatch", "slate", "shingle", "roofHoly"]
+WALLS = ["wall", "timber", "plank", "marble", "rampart"]
+DOORS = ["door", "doorTimber", "doorPlank", "doorHoly", "doorRampart", "gateArch"]
+WALLY += [k for k in ROOFS + WALLS + DOORS if k not in WALLY]
 
 
 def edges_grass_fringe():
@@ -722,8 +731,8 @@ def build():
                    "note": "rounded grey setts in offset courses"}
     S["wall"] = {"variants": [masonry(121), masonry(122, crack=True), masonry(123, moss=True)],
                  "edges": [{"side": "n", "whenNot": WALLY, "rows": wall_cap().rows()},
-                           {"side": "n", "when": ROOFY, "rows": eave_shadow().rows()},
-                           {"side": "n", "when": ROOFY, "andS": ["wall"], "rows": window().rows()}],
+                           {"side": "n", "when": ROOFS, "rows": eave_shadow().rows()},
+                           {"side": "n", "when": ROOFS, "andS": ["wall"], "rows": window().rows()}],
                  "note": "warm limestone, running bond"}
     S["roof"] = {"variants": [roof(131), roof(132)],
                  "edges": [{"side": "n", "whenNot": ROOFY, "rows": roof_edge("n").rows()},
@@ -733,7 +742,7 @@ def build():
                  "note": "terracotta clay tiles in courses"}
     S["door"] = {"variants": [door()],
                  "edges": [{"side": "n", "whenNot": WALLY, "rows": wall_cap().rows()},
-                           {"side": "n", "when": ROOFY, "rows": eave_shadow().rows()}],
+                           {"side": "n", "when": ROOFS, "rows": eave_shadow().rows()}],
                  "note": "planked door with iron bands in a stone frame"}
     S["floor"] = {"variants": [floor(141)], "note": "wooden boards, staggered joints"}
     S["caveFloor"] = {"variants": [cave_floor(151), cave_floor(152)], "edges": edges_grass_fringe(), "note": "dusty dark earth with grit"}
@@ -741,6 +750,8 @@ def build():
                      "edges": [{"side": "s", "whenNot": ["caveWall"], "rows": cave_face().rows()}] +
                               [{"side": s, "whenNot": ["caveWall"], "rows": cave_lip(s).rows()} for s in "new"],
                      "note": "lumpy dark rock; a lit face where floor lies below"}
+    import town  # Q-23: the town's shore, docks, farm, square, gates and building materials (town.py)
+    S.update(town.build())
     return S
 
 

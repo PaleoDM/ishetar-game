@@ -1,0 +1,43 @@
+{
+ "id": "barrels",
+ "key": "obj-barrels",
+ "width": 24,
+ "height": 24,
+ "source": "tools/art-tiles/objects.py",
+ "note": "two barrels, by the tavern",
+ "palette": {
+  "#": "#000000",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "O": "#E8BC70",
+  "o": "#444C54",
+  "q": "#909AA0"
+ },
+ "rows": [
+  "........................",
+  "........................",
+  "........................",
+  "........................",
+  "........................",
+  ".............#######....",
+  "............#OOONNNN#...",
+  "....########NLLLLLLLL#..",
+  "...#OOONNNN#qqooooooo#..",
+  "..#NLLLLLLLLNNMMMMLLL#..",
+  "..#qqoooooooNNMMMMLLL#..",
+  "..#NNMMMMLLLNNMMMMLLL#..",
+  "..#NNMMMMLLLNNMMMMLLL#..",
+  "..#NNMMMMLLLNNMMMMLLL#..",
+  "..#NNMMMMLLLNNMMMMLLL#..",
+  "..#NNMMMMLLLNNMMMMLLL#..",
+  "..#NNMMMMLLLNNMMMMLLL#..",
+  "..#NNMMMMLLLqqooooooo#..",
+  "..#NNMMMMLLLNNMMMMLLL#..",
+  "..#qqooooooo#NMMMMLL#...",
+  "..#NNMMMMLLL########....",
+  "...#NMMMMLL#............",
+  "....#######.............",
+  "........................"
+ ]
+}

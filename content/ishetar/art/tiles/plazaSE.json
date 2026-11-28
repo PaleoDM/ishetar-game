@@ -1,0 +1,45 @@
+{
+ "id": "plazaSE",
+ "size": 24,
+ "source": "tools/art-tiles/tiles.py",
+ "note": "a corner of the 5x5 round square: grass outside the kerb ring, cobbles inside",
+ "palette": {
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "f": "#A8D860",
+  "o": "#444C54",
+  "p": "#687078",
+  "q": "#909AA0",
+  "r": "#B8C0C4"
+ },
+ "variants": [
+  [
+   "orrroooqqroodddddddddddc",
+   "rqqqppoorroedddddddddddd",
+   "rqqqpqqooodcdddddddddddd",
+   "rqqpqqrrodddddddddddeddd",
+   "oppqqqrodddddddddddecedd",
+   "ooqqqrodddddddddddddcfed",
+   "pqorroddddddddeddddddcdd",
+   "qqroodddddddddcedddddddd",
+   "qrroeddddddddddcdddddddd",
+   "rroecddddddddddddddddddd",
+   "oodcdddddddddddddddddddd",
+   "odddddddddddcddddddddddd",
+   "dddddddddddddddddddddddc",
+   "dddddddddddddddddddddddd",
+   "ddeddddddddddddddddddddd",
+   "ddddddddddddddedddeddddd",
+   "ddddddddddddddcedddddddd",
+   "dddddddddddcdddcdddddddd",
+   "ddddddddedddcdddddfddddd",
+   "dddddddecdddddddddddddfd",
+   "dddddddcdddddddddddddddd",
+   "dddddddddddddddddddddddd",
+   "dddddddddddddddddddddddd",
+   "dddddddddddddddddddddddd"
+  ]
+ ],
+ "edges": []
+}

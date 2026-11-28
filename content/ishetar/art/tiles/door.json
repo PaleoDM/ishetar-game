@@ -55,7 +55,20 @@
    "whenNot": [
     "wall",
     "roof",
-    "door"
+    "door",
+    "thatch",
+    "slate",
+    "shingle",
+    "roofHoly",
+    "timber",
+    "plank",
+    "marble",
+    "rampart",
+    "doorTimber",
+    "doorPlank",
+    "doorHoly",
+    "doorRampart",
+    "gateArch"
    ],
    "rows": [
     "tttttttttttttttttttttttt",
@@ -87,7 +100,11 @@
   {
    "side": "n",
    "when": [
-    "roof"
+    "roof",
+    "thatch",
+    "slate",
+    "shingle",
+    "roofHoly"
    ],
    "rows": [
     "tttttttttttttttttttttttt",
