@@ -24,6 +24,14 @@ GAME = os.path.abspath(os.path.join(HERE, "..", ".."))
 ROOT = os.path.abspath(os.path.join(GAME, ".."))
 OLD = os.path.join(ROOT, "Archive", "Ishetar Web Game", "Art Assets", "Character Portraits")
 MAP = os.path.join(GAME, "tools", "art-map", "out")
+NPC_PORTRAITS = os.path.join(ROOT, "Archive", "Ishetar Web Game", "Art Assets", "Monster Portraits")
+# The guest heroes' map sprites are drawn as characters (art-map/npc_<id>.py), and their old portraits sit with
+# the monsters'. The guest look is the one shown.
+GUESTS = {
+    "sprigg": ("npc-sprigg-map.png", None),
+    "sombra": ("npc-sombra-guest-map.png", os.path.join(NPC_PORTRAITS, "Sombra Portrait.png")),
+    "rowena": ("npc-rowena-guest-map.png", os.path.join(NPC_PORTRAITS, "Rowena Portrait.png")),
+}
 BG, INK, DIM = (88, 94, 102, 255), (240, 240, 240, 255), (190, 196, 204, 255)
 
 
@@ -103,7 +111,7 @@ def main(hero, title, note, map_frames=(0, 6, 4)):
     dx, dy = x0 + 1152 + 60, 66
     d.text((dx, dy), "Design sources", fill=INK, font=FS)
     dy += 22
-    mp = os.path.join(MAP, "%s-map.png" % hero.replace("_", "-"))
+    mp = os.path.join(MAP, GUESTS[hero][0] if hero in GUESTS else "%s-map.png" % hero.replace("_", "-"))
     if os.path.exists(mp):
         strip = Image.open(mp).convert("RGBA")
         cells = [strip.crop((f * 24, 0, f * 24 + 24, 24)) for f in map_frames]
@@ -119,8 +127,8 @@ def main(hero, title, note, map_frames=(0, 6, 4)):
         d.text((dx, dy), "first-pass reference (ref-%s), 4x" % hero.split("-")[0], fill=DIM, font=FS)
         sheet.alpha_composite(B.preview(r, 4, bg=(200, 204, 210, 255)), (dx, dy + 18))
         dy += r.height * 4 + 30
-    por = os.path.join(OLD, "%s Portrait.png" % hero.split("-")[0].capitalize())
-    if os.path.exists(por):
+    por = GUESTS[hero][1] if hero in GUESTS else os.path.join(OLD, "%s Portrait.png" % hero.split("-")[0].capitalize())
+    if por and os.path.exists(por):
         d.text((dx, dy), "the player's portrait", fill=DIM, font=FS)
         sheet.alpha_composite(Image.open(por).convert("RGBA").resize((300, 300), Image.LANCZOS), (dx, dy + 18))
         dy += 300 + 30
@@ -158,6 +166,11 @@ HEROES = {
               "Base body: Shining Force II Gerhalt, wolfman row (pose and proportions only)",
               "Repainted: a dragon head with the snout reaching past the skull, the orange eye, ivory horns swept back and a spiked neck crest (Gerhalt's bandana and wolf ears are gone), "
               "the olive wrap robe with new folds, a rope belt, the satchel on its strap, bandaged forearms, bare green clawed hands, olive trousers, scaled shins and clawed feet."),
+    "sprigg": ("Elder Sprigg attack-scene sprite, reskin pass 1 (96x96, facing left, three-quarters from behind). "
+               "Base body: Shining Force II Jaha, gladiator row (pose and the squat proportions only)",
+               "Repainted after his map sprite: a crest of four lichen-tipped fronds and a mossy sage head where the plumed helmet was, white lichen beard strands past the cheek, "
+               "bark armour and pauldrons where the black plates were, a straw reed kilt, stubby fungal legs, the bark staff with its red toadstool cap. "
+               "Attack: the staff raised over his head toward the enemy. Cast (healing word): the staff held high, motes of light."),
 }
 
 if __name__ == "__main__":

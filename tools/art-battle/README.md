@@ -10,7 +10,7 @@ Attack-scene sprites drawn as palette-keyed grids, reskinned from Shining Force 
 | `bgrid.py` | The grid toolkit: the base underpainting (`from_base`, every base colour mapped to a key or refused), patches, strokes and fills, flat fills, layered parts with their own ink ring, mail rings, the SF2 outline, previews. |
 | `lyra.py`, `rooker.py`, ... | Each hero's frames (idle, attack, and cast for the casters). `python3 -I lyra.py idle 40 20 70 60` prints a ruled box of a frame. |
 | `measure.py` | Colours, edge ink, ink share, clusters, dabs, size beside the SF2 references' ranges, and the base-overlap check. `python3 -I measure.py lyra`. |
-| `present.py` | The review sheet: `python3 -I present.py lyra` writes `.snaps/art/battle/lyra-battle-pass1.png` (outside git). |
+| `present.py` | The review sheet: `python3 -I present.py lyra` writes `.snaps/art/battle/lyra-battle-pass1.png` (outside git). The guest heroes (`sprigg`, `sombra`, `rowena`) show their character map sprites (the guest look) and old portraits. |
 
 **Frame:** 96×96, facing left, three-quarters from behind; the lowest opaque row is 91, so the figure stands on `BATTLE_FEET_Y` (92). The engine's comment says heroes face right; the art is drawn facing left as SF2 does, and a mirror is one line.
 
@@ -189,3 +189,40 @@ Further from Luke than most pairs of different characters, as expected, since on
 **Measured** (`python3 -I measure.py vicas`):
 - idle against Gerhalt 0: silhouette 0.67, ink 0.23, inside the range for an SF2 character's closest other character in a similar pose.
 - attack against Gerhalt 3, after the D-103 overlap fix: silhouette 0.64, ink 0.13, inside that range. The body leans 7 px further into the punch, the kicked leg swings 5 px further back, and there's a new shadow. It was 0.71 and 0.24. Before the robe was loosened, both frames sat at 0.86–0.90 and 0.49–0.50.
+
+## Provenance: Elder Sprigg, guest hero, pass 1 (D-103)
+
+**Base:** Shining Force II, Jaha, the gladiator row (`art-reference/sf2/full/jaha.png`). His map sprite stands on Jaha's warrior row (r0), so the battle body is the same short, broad dwarf.
+
+| Sprigg frame | Base sprite |
+|---|---|
+| idle | Jaha 5 (the gladiator's wide stance, fists forward) |
+| attack (key) | Jaha 8 (the windup, both fists raised behind the far shoulder) |
+| cast | Jaha 5's body, the front arm redrawn raised with the staff |
+
+**Why the gladiator row, not the warrior row:** Thump already stands on the warrior row (idle 0, swing 4). The gladiator is the same squat build in a different stance and armour, and the windup lets Sprigg's staff go up over his head, where Thump's attack swings his staff down. Both are short staff-bearers, so the two attacks are kept apart.
+
+**Kept from the base:** the squat proportions, the stance and the windup, the torso's and the legs' outline.
+
+**Repainted or drawn new:**
+- **Palette:** 12 colours after his map sprite, on the Mega Drive's 8 levels. The straw's shade is the bark's light, the sage shade is the legs' shade, and lichen white lights the fronds, the beard, the cap's spots and the shins. Only the ink is shared with the base.
+- **Head:** a mossy sage dome from behind, lit on the crown, with a nose bump at the front, and a crest of four fronds fanning up from the crown (code-drawn: long leaves with an ink midrib, a lit edge and lichen-white tips). They replace the plumed helmet, so the top of the silhouette is new. White lichen beard strands hang past his cheek at the front.
+- **Bark armour:** where the black back plates and the teal scales were. It's flat-filled with the base's inner lines removed, and re-grained (ridges every 4 columns, broken ink cracks, the grain stepping every 8 rows), lit on the left. Two bark pauldrons in two lames are drawn new, the near one standing on his shoulder. A bark bracer sits on his forearm at idle.
+- **Kilt:** the teal tassets become a straw reed kilt: reeds parted by ink, shaded toward a ragged hem. The tassets' back flare is cut.
+- **Arms:** sage skin, re-lit, with the base's lines inside removed; fists drawn new on the staff.
+- **Legs:** stubby fungal legs where the gladiator's boots were, flat-filled with the base's lines removed and redrawn: cream flesh lit on the left, ringed by broken gill lines, a sage foot.
+- **Staff:** the bark staff with the red toadstool cap (code-drawn: a dome lit on its upper left with white spots, straw gills under it). It's planted upright at idle, raised over his head toward the enemy in the attack, and held high in the cast with motes of light round the cap (healing word).
+- **Shadow:** new.
+
+**Measured** (`python3 -I measure.py sprigg`):
+
+| Frame | Silhouette IoU vs base | Ink IoU vs base |
+|---|---|---|
+| idle (Jaha 5) | 0.64 | 0.24 |
+| attack (Jaha 8) | 0.50 | 0.14 |
+| cast (Jaha 5) | 0.61 | 0.24 |
+
+- **All three:** inside the range for an SF2 character's closest other character in a similar pose (idle: silhouette 0.59–0.84, ink 0.15–0.27; attack: 0.46–0.64, 0.11–0.16).
+- **The attack's own pose (the D-103 overlap fix, built in from the start):** the front foot 4 px forward, the back foot 5 px back, the body leaning 8 px toward the enemy, and a new shadow. Before it, the attack sat at 0.59 and 0.22.
+- **Cluster:** 3.0–3.8 px, over SF2's p90 (3.0): the fronds, the dome and the cream legs are broad.
+
