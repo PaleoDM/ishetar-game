@@ -116,6 +116,14 @@
       "night-siege": {
         "n": 200,
         "note": "B14, Chapter 7, the arc's boss. Gated at n=200 for a tighter interval. The band is the boss tier (power-curve 11.2); the party is its own `party` (level 7). Four waves by round (shock troops, the master on the tyrannosaur, the peryton). Knocking out the master collapses the hive mind (a story event that defeats every tag `hive`), the peryton curses the master, and Lyra's Dawn is equipped by the story: the simulation plays none of these, so the measured figure is the conservative one. The peryton is an ordinary enemy here: a third side that attacks anyone is a future engine piece."
+      },
+      "the-maggots": {
+        "n": 200,
+        "note": "B15, Chapter 8. Gated at n=200 for a tighter interval. The band is the normal tier (power-curve 11.2); the party is its own `party` (level 8), with Deft in the guest seat. Rooker stands at the center of the circle and the maggots come at him from the ring; the ritual, his arm and the prosthetic are story beats the simulation does not play."
+      },
+      "training-pit": {
+        "n": 200,
+        "note": "O6, Vero's Training Pit (optional, repeatable), Chapter 8. Gated at n=200 for a tighter interval. The band is the normal tier (power-curve 11.2); the party is its own `party` (level 8), with Hrothgar in the guest seat. Four constructs (two punchers, an archer, a boiler bomb), all immune to poison. Later tiers (the pit unlocks more with the story) are not built."
       }
     }
   }

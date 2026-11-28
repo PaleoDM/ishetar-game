@@ -1,0 +1,124 @@
+{
+  "id": "hrothgar",
+  "name": "Hrothgar",
+  "className": "Fighter",
+  "moveType": "armored",
+  "art": "hrothgar-guest",
+  "poolName": "Ki",
+  "guest": true,
+  "description": "Old Hrothgar, a dwarf general long retired and never quite. The Training Pit's guest: he spars from the front, trips what he cannot outrun, and stands where the hard hits land.",
+  "growth": [
+    [
+      24,
+      6,
+      4,
+      13,
+      12,
+      3,
+      0
+    ],
+    [
+      28,
+      7,
+      5,
+      14,
+      12,
+      3,
+      0
+    ],
+    [
+      31,
+      8,
+      5,
+      14,
+      12,
+      4,
+      0
+    ],
+    [
+      35,
+      9,
+      6,
+      15,
+      13,
+      4,
+      0
+    ],
+    [
+      38,
+      10,
+      6,
+      15,
+      13,
+      4,
+      0
+    ],
+    [
+      42,
+      10,
+      7,
+      16,
+      13,
+      5,
+      1
+    ],
+    [
+      45,
+      11,
+      7,
+      16,
+      13,
+      5,
+      1
+    ],
+    [
+      49,
+      12,
+      8,
+      17,
+      14,
+      5,
+      1
+    ],
+    [
+      52,
+      13,
+      8,
+      17,
+      14,
+      6,
+      1
+    ],
+    [
+      56,
+      14,
+      9,
+      18,
+      14,
+      6,
+      1
+    ]
+  ],
+  "learnset": [
+    {
+      "level": 1,
+      "ability": "strike"
+    },
+    {
+      "level": 1,
+      "ability": "cunning-strike"
+    },
+    {
+      "level": 2,
+      "ability": "patient-defense"
+    },
+    {
+      "level": 4,
+      "ability": "expose-weakness"
+    },
+    {
+      "level": 6,
+      "ability": "stunning-strike"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "deft",
+  "name": "Deft",
+  "className": "Sorcerer",
+  "moveType": "foot",
+  "art": "deft-guest",
+  "poolName": "Mana",
+  "guest": true,
+  "description": "A young sorcerer of the monastery, with shadow magic he does not yet trust. Fights beside Rooker at the ritual: small, quick, and learning what he is as he goes.",
+  "growth": [
+    [
+      17,
+      10,
+      3,
+      12,
+      13,
+      2,
+      1
+    ],
+    [
+      20,
+      12,
+      3,
+      12,
+      13,
+      2,
+      1
+    ],
+    [
+      22,
+      14,
+      4,
+      13,
+      14,
+      3,
+      1
+    ],
+    [
+      25,
+      16,
+      4,
+      13,
+      14,
+      3,
+      2
+    ],
+    [
+      27,
+      18,
+      4,
+      14,
+      15,
+      3,
+      2
+    ],
+    [
+      30,
+      20,
+      5,
+      14,
+      15,
+      4,
+      2
+    ],
+    [
+      32,
+      22,
+      5,
+      15,
+      16,
+      4,
+      2
+    ],
+    [
+      35,
+      24,
+      5,
+      15,
+      16,
+      4,
+      3
+    ],
+    [
+      37,
+      26,
+      6,
+      16,
+      17,
+      5,
+      3
+    ],
+    [
+      40,
+      28,
+      6,
+      16,
+      17,
+      5,
+      3
+    ]
+  ],
+  "learnset": [
+    {
+      "level": 1,
+      "ability": "eldritch-blast"
+    },
+    {
+      "level": 1,
+      "ability": "magic-missile"
+    },
+    {
+      "level": 1,
+      "ability": "darkness"
+    },
+    {
+      "level": 3,
+      "ability": "hex"
+    },
+    {
+      "level": 5,
+      "ability": "shatter"
+    }
+  ]
+}

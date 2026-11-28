@@ -33,5 +33,12 @@
     "stat": "speed",
     "amount": 1,
     "description": "+1 Speed. Scratched into a nook of the Duchess's spy passages, where someone once waited to run."
+  },
+  {
+    "id": "rune-of-the-lantern",
+    "name": "Rune of the Lantern",
+    "stat": "magic",
+    "amount": 1,
+    "description": "+1 Magic. Warm to the touch, scratched into the lantern's base on Firewatch hill, the place a good man lit his own light."
   }
 ]

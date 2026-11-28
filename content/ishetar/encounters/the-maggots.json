@@ -1,0 +1,117 @@
+{
+  "id": "the-maggots",
+  "name": "The Maggots",
+  "backdrop": "forest",
+  "music": "battle",
+  "rows": [
+    "WWWWWWWWWWWWWWWW",
+    "W::::::::::::::W",
+    "W:rr::::::::rr:W",
+    "W:r::::hhh:::r:W",
+    "W:::::hsssh::::W",
+    "W:::::hsssh::::W",
+    "W:::::hsssh::::W",
+    "W:r::::hhh:::r:W",
+    "W:rr::::::::rr:W",
+    "W::::::::::::::W",
+    "WWWWWWWWWWWWWWWW"
+  ],
+  "heroStarts": [
+    {
+      "x": 6,
+      "y": 4
+    },
+    {
+      "x": 10,
+      "y": 4
+    },
+    {
+      "x": 6,
+      "y": 6
+    },
+    {
+      "x": 10,
+      "y": 6
+    },
+    {
+      "x": 8,
+      "y": 5
+    },
+    {
+      "x": 8,
+      "y": 3
+    }
+  ],
+  "difficulty": "normal",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 8
+    },
+    {
+      "hero": "azrael",
+      "level": 8
+    },
+    {
+      "hero": "lyra",
+      "level": 8
+    },
+    {
+      "hero": "thump",
+      "level": 8
+    },
+    {
+      "hero": "rooker",
+      "level": 8
+    },
+    {
+      "hero": "deft",
+      "level": 8
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "eldritch-maggot",
+      "x": 3,
+      "y": 5,
+      "awake": true,
+      "tag": "maggot"
+    },
+    {
+      "monster": "eldritch-maggot",
+      "x": 13,
+      "y": 4,
+      "awake": true,
+      "tag": "maggot"
+    },
+    {
+      "monster": "eldritch-maggot",
+      "x": 12,
+      "y": 9,
+      "awake": true,
+      "tag": "maggot"
+    },
+    {
+      "monster": "swarm-maggot",
+      "x": 4,
+      "y": 8,
+      "awake": true,
+      "tag": "maggot"
+    },
+    {
+      "monster": "maggot-spitter",
+      "x": 13,
+      "y": 6,
+      "awake": true,
+      "tag": "maggot"
+    },
+    {
+      "monster": "brood-maggot",
+      "x": 8,
+      "y": 9,
+      "awake": true,
+      "tag": "brood"
+    }
+  ],
+  "waves": []
+}

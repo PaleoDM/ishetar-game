@@ -1095,5 +1095,185 @@
     "drops": "peryton-drops",
     "description": "A stag with a bird's wings and a man's shadow. It takes hearts, and it does not care whose.",
     "fleesAtZero": true
+  },
+  {
+    "id": "eldritch-maggot",
+    "name": "Eldritch Maggot",
+    "level": 8,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "eldritch-maggot",
+    "stats": {
+      "maxHp": 30,
+      "maxMana": 0,
+      "attack": 9,
+      "defense": 14,
+      "magic": 12,
+      "resilience": 2,
+      "speed": 2
+    },
+    "abilities": [
+      "maggot-bite"
+    ],
+    "traits": [],
+    "drops": "maggot-drops",
+    "description": "A pale grub the size of a loaf, bright with a light that is not its own. It came out of someone."
+  },
+  {
+    "id": "maggot-spitter",
+    "name": "Maggot Spitter",
+    "level": 8,
+    "profile": "hunter",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "maggot-spitter",
+    "stats": {
+      "maxHp": 26,
+      "maxMana": 8,
+      "attack": 9,
+      "defense": 13,
+      "magic": 13,
+      "resilience": 2,
+      "speed": 3
+    },
+    "abilities": [
+      "maggot-spit",
+      "maggot-bite"
+    ],
+    "traits": [],
+    "drops": "maggot-drops",
+    "description": "A grub with a long throat. It spits the thing it was fed."
+  },
+  {
+    "id": "swarm-maggot",
+    "name": "Swarm Maggot",
+    "level": 8,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "swarm-maggot",
+    "stats": {
+      "maxHp": 16,
+      "maxMana": 0,
+      "attack": 9,
+      "defense": 14,
+      "magic": 12,
+      "resilience": 1,
+      "speed": 4
+    },
+    "abilities": [
+      "swarm-nip"
+    ],
+    "traits": [],
+    "drops": "maggot-drops",
+    "description": "Small, red and everywhere at once."
+  },
+  {
+    "id": "brood-maggot",
+    "name": "Brood Maggot",
+    "level": 8,
+    "profile": "support",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "brood-maggot",
+    "stats": {
+      "maxHp": 34,
+      "maxMana": 12,
+      "attack": 6,
+      "defense": 13,
+      "magic": 15,
+      "resilience": 3,
+      "speed": 2
+    },
+    "abilities": [
+      "brood-bite",
+      "brood-mend"
+    ],
+    "traits": [],
+    "drops": "maggot-drops",
+    "description": "The fat one at the back. It keeps the others knitted together."
+  },
+  {
+    "id": "construct-puncher",
+    "name": "Pit Puncher",
+    "level": 8,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "construct-puncher",
+    "stats": {
+      "maxHp": 44,
+      "maxMana": 0,
+      "attack": 9,
+      "defense": 15,
+      "magic": 11,
+      "resilience": 3,
+      "speed": 1
+    },
+    "abilities": [
+      "construct-slam"
+    ],
+    "traits": [],
+    "drops": "construct-drops",
+    "description": "A man-shaped frame of plates and gears, built by Vero to hit what is in front of it. Poison does nothing; it has nothing to poison.",
+    "immune": [
+      "poisoned"
+    ]
+  },
+  {
+    "id": "construct-archer",
+    "name": "Pit Archer",
+    "level": 8,
+    "profile": "hunter",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "construct-archer",
+    "stats": {
+      "maxHp": 34,
+      "maxMana": 0,
+      "attack": 9,
+      "defense": 14,
+      "magic": 12,
+      "resilience": 2,
+      "speed": 2
+    },
+    "abilities": [
+      "construct-bolt"
+    ],
+    "traits": [],
+    "drops": "construct-drops",
+    "description": "A tall frame with a crossbow where the hand should be. It never tires and never misses by much.",
+    "immune": [
+      "poisoned"
+    ]
+  },
+  {
+    "id": "construct-bomb",
+    "name": "Boiler Bomb",
+    "level": 8,
+    "profile": "caster",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "construct-bomb",
+    "stats": {
+      "maxHp": 36,
+      "maxMana": 12,
+      "attack": 6,
+      "defense": 14,
+      "magic": 16,
+      "resilience": 2,
+      "speed": 1
+    },
+    "abilities": [
+      "construct-burst",
+      "construct-pop"
+    ],
+    "traits": [],
+    "drops": "construct-drops",
+    "description": "A round brass thing full of steam, with a very short temper. Vero calls it a teaching aid.",
+    "immune": [
+      "poisoned"
+    ]
   }
 ]

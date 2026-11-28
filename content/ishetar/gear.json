@@ -108,5 +108,41 @@
       }
     ],
     "description": "A salt-black trident that sank with a better man. It finds the soft place on a 19 or 20."
+  },
+  {
+    "id": "sun-morningstar",
+    "name": "Sun Morningstar",
+    "traits": [
+      {
+        "kind": "regenerate",
+        "amount": 2
+      }
+    ],
+    "description": "Janore's mace shaft with Deft's magic in the head, a little sun that hums when it is held. It knits the one who carries it, 2 HP at the start of each of her turns."
+  },
+  {
+    "id": "natures-mantle",
+    "name": "Nature's Mantle",
+    "traits": [
+      {
+        "kind": "move-cost",
+        "terrainKind": "rough",
+        "cost": 1
+      }
+    ],
+    "description": "A cloak of living leaf that Lyra grew on a frame. Forest and rubble cost the wearer 1 to cross, as if he belonged there."
+  },
+  {
+    "id": "mimic-arm",
+    "name": "Mimic Arm",
+    "traits": [
+      {
+        "kind": "immune",
+        "conditions": [
+          "slowed"
+        ]
+      }
+    ],
+    "description": "A prosthetic arm that learned its wearer's gestures in an afternoon. It does not slow down, and the wearer, at last, does not have to either."
   }
 ]

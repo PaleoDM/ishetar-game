@@ -512,5 +512,41 @@
         "weight": 1
       }
     ]
+  },
+  {
+    "id": "maggot-drops",
+    "chance": 0.3,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 3
+      },
+      {
+        "item": "ether",
+        "weight": 2
+      },
+      {
+        "item": "antidote",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "construct-drops",
+    "chance": 0.35,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 2
+      },
+      {
+        "item": "ether",
+        "weight": 2
+      },
+      {
+        "item": "antidote",
+        "weight": 1
+      }
+    ]
   }
 ]
