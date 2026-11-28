@@ -208,3 +208,118 @@ export function compose(w: number, h: number, layers: readonly RigLayer[]): Img 
 
 /** Mirror a joint across a vertical axis (for symmetric front-view rigs). */
 export const mirrorPt = (p: Pt, axis: number): Pt => [axis * 2 - p[0], p[1]];
+
+// ---------------------------------------------------------------------------------------------
+// Additions for the campaign packs (hero references, D-059). Existing parts above are unchanged.
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Polygon shaded as an upright cylinder, row by row (torsos, robes, skirts, cloaks): each row's
+ * span is a half-cylinder lit from the top-left, so the light side and the shadow side band the
+ * same way capsules do. `tilt` leans every normal up (negative) or down, which moves the bands.
+ */
+export function slab(dst: Img, pts: readonly Pt[], ramp: string, opts: { tilt?: number; thresholds?: readonly number[] } = {}): Img {
+  const th = opts.thresholds ?? thresholdsFor(ramp);
+  const ny = opts.tilt ?? -0.25;
+  const s = Math.sqrt(1 - ny * ny);
+  const mask = poly(blank(dst.w, dst.h), pts, 'x');
+  for (let y = 0; y < mask.h; y++) {
+    let x0 = -1;
+    let x1 = -1;
+    for (let x = 0; x < mask.w; x++)
+      if (mask.filled(x, y)) {
+        if (x0 < 0) x0 = x;
+        x1 = x;
+      }
+    if (x0 < 0) continue;
+    const mid = (x0 + x1 + 1) / 2;
+    const half = (x1 - x0 + 1) / 2;
+    for (let x = x0; x <= x1; x++) {
+      if (!mask.filled(x, y)) continue;
+      const nx = Math.max(-1, Math.min(1, (x + 0.5 - mid) / half));
+      const nz = Math.sqrt(Math.max(0, 1 - nx * nx));
+      dst.set(x, y, band(nx * s * LIGHT[0] + ny * LIGHT[1] + nz * s * LIGHT[2], ramp, th));
+    }
+  }
+  return dst;
+}
+
+/** Mirror a stamp left-right, carrying its pivot (the right-side twin of a left-side part). */
+export function flipStamp(s: Stamp): Stamp {
+  const out = blank(s.img.w, s.img.h);
+  for (let y = 0; y < s.img.h; y++) for (let x = 0; x < s.img.w; x++) out.set(s.img.w - 1 - x, y, s.img.get(x, y));
+  return { img: out, px: s.img.w - 1 - s.px, py: s.py };
+}
+
+/** A full-frame layer drawn by `draw` and outlined on its own when composed. */
+export function rigLayer(w: number, h: number, outline: RigLayer['outline'], draw: (l: Img) => void): RigLayer {
+  const l = blank(w, h);
+  draw(l);
+  return { img: l, outline };
+}
+
+/**
+ * Feathered wing (angels, birds, griffons): the arm bone root -> wrist, the hand to the first tip,
+ * and a fan of feathers to the remaining tips (listed from the wrist outward, ending near the
+ * root). Filled like the bat wing, but the trailing edge is notched between feathers instead of
+ * scalloped, a line runs down each feather, and the fill bands by distance from the leading edge:
+ * `cols.covert` (the small feathers along the arm), `cols.mid`, then `cols.flight` (the long
+ * outer feathers), with `cols.line` between feathers and `cols.edge` on the leading edge.
+ * `cols.bands` sets the two band distances in pixels (default 2.6 and 6.5).
+ */
+export function featherWing(
+  dst: Img,
+  root: Pt,
+  wrist: Pt,
+  tips: readonly Pt[],
+  cols: { edge: string; covert: string; mid: string; flight: string; line: string; bands?: readonly [number, number] },
+): Img {
+  const [covertD, midD] = cols.bands ?? [2.6, 6.5];
+  const w = blank(dst.w, dst.h);
+  poly(w, [root, wrist, ...tips], cols.flight);
+  // small notches between neighbouring feather tips
+  for (let i = 0; i + 1 < tips.length; i++) {
+    const [a, b] = [tips[i], tips[i + 1]];
+    const mx = (a[0] + b[0]) / 2;
+    const my = (a[1] + b[1]) / 2;
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const ox = mx - wrist[0];
+    const oy = my - wrist[1];
+    const ol = Math.hypot(ox, oy) || 1;
+    const r = len * 0.34;
+    const cx = mx + (ox / ol) * r * 0.5;
+    const cy = my + (oy / ol) * r * 0.5;
+    for (let y = 0; y < w.h; y++) for (let x = 0; x < w.w; x++) if (Math.hypot(x + 0.5 - cx, y + 0.5 - cy) < r) w.set(x, y, CLEAR);
+  }
+  // bands by distance from the leading edge (root -> wrist -> first tip)
+  const seg = (px: number, py: number, a: Pt, b: Pt) => {
+    const vx = b[0] - a[0];
+    const vy = b[1] - a[1];
+    const t = Math.max(0, Math.min(1, ((px - a[0]) * vx + (py - a[1]) * vy) / (vx * vx + vy * vy || 1)));
+    return Math.hypot(px - a[0] - vx * t, py - a[1] - vy * t);
+  };
+  for (let y = 0; y < w.h; y++)
+    for (let x = 0; x < w.w; x++) {
+      if (!w.filled(x, y)) continue;
+      const d = Math.min(seg(x + 0.5, y + 0.5, root, wrist), seg(x + 0.5, y + 0.5, wrist, tips[0]));
+      w.set(x, y, d < covertD ? cols.covert : d < midD ? cols.mid : cols.flight);
+    }
+  // a line down each feather, from the arm to the notch beside its tip
+  const n = tips.length;
+  for (let i = 1; i < n; i++) {
+    const t = 1 - i / (n - 1);
+    const base: Pt = [root[0] + (wrist[0] - root[0]) * t, root[1] + (wrist[1] - root[1]) * t];
+    const end: Pt = [(tips[i - 1][0] + tips[i][0]) / 2, (tips[i - 1][1] + tips[i][1]) / 2];
+    const start: Pt = [base[0] + (end[0] - base[0]) * 0.42, base[1] + (end[1] - base[1]) * 0.42];
+    const steps = Math.ceil(Math.hypot(end[0] - start[0], end[1] - start[1]) * 2);
+    for (let k = 0; k <= steps; k++) {
+      const x = Math.floor(start[0] + ((end[0] - start[0]) * k) / steps);
+      const y = Math.floor(start[1] + ((end[1] - start[1]) * k) / steps);
+      if (w.filled(x, y)) w.set(x, y, cols.line);
+    }
+  }
+  line(w, root, wrist, cols.edge, 2);
+  line(w, wrist, tips[0], cols.edge, 1);
+  blit(dst, w, 0, 0);
+  return dst;
+}
