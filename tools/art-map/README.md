@@ -15,8 +15,9 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `present.py` | The review sheet, written to `.snaps/art/map/lyra-map-reskin-pass1.png` (outside git). |
 | `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`; `azrael-winged` writes the winged sheet; `thump-b` writes Thump B's sheet on Kiwi). |
 | `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker`, `thump-map-AB.png` with `thump` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with what changed. Thump's also shows both bases. |
-| `npc_<id>.py` | The characters' 8 frames as keyed grids, one file each (`npc_meris.py`, ...; Chapters 2 and 3 from `npc_sprigg.py` on). Each writes `out/npc-<id>-map.png`; add a frame name to print it. |
+| `npc_<id>.py` | The characters' 8 frames as keyed grids, one file each (`npc_meris.py`, ...; Chapters 2 and 3 from `npc_sprigg.py` on; the starting town's people from the townsfolk run: `npc_guard.py`, `npc_baker.py`, `npc_young_boy.py`, `npc_young_girl.py`, and pass 2 of `npc_hrothgar.py`, `npc_sombra.py`, `npc_rowena.py`, `npc_gertrude.py`). Each writes `out/npc-<id>-map.png`; add a frame name to print it. |
 | `present_npc.py` | Their review sheets (`python3 -I present_npc.py meris` writes `.snaps/art/map/npc-meris-pass1.png`; `--all` writes every one; an entry can name another module, palette or `mon` prefix for a variant): sprite and base at 8x, 4x and 1x, grass, the old portrait where one exists, the canon and dialogue lines it was designed from, and the measure table. |
+| `present_townsfolk.py` | The townsfolk run's review sheets (D-149): `python3 -I present_townsfolk.py guard` writes `.snaps/art/map/townsfolk-guard.png` (`--all` writes every one): the 8 frames at 4x, 2x and 1x, the SF2 base at 4x, the character beside an approved hero on the game's grass and cobble at 1x and 3x, the user's own art of the character from the original game, the measure table and the base overlap. Bases on the NPC sheet (`npcs/npcs.png`) are cut out by bounding box; the town folk rip's side pairs are swapped (it faces left in f2-f3). An entry can add a before/after strip of the head at 8x. |
 | `mon_<id>.py` | The monsters' 8 frames as keyed grids, one file each. Chapter 1's are original designs; the cursed founders (`mon_cursed_sylvari.py`, `mon_cursed_solara.py`) are reskins on Taya, presented by `present_npc.py` with the base check. Chapter 6's minions (`mon_brimstone_lemure.py`, `mon_pit_imp.py`) stand on the Chapter 1 lemure's and imp's frames; Assam's boss form is `npc_assam.build_devil()`. The Seven Eyes cultists (`mon_seven_eyes.py`, three art ids from one body) are reskins on Slade, presented by `present_npc.py` with the base check. Each writes `out/mon-<id>-map.png`. |
 | `present_mon.py` | Their review sheets (`python3 -I present_mon.py hellhound` writes `.snaps/art/map/mon-hellhound-pass1.png`; `--all` writes every one, Chapters 1–6): sprite at 8x, 4x and 1x, grass, design lines, the measure table, and an SF2 enemy's map-size frames beside it for size study only. |
 | `mon_kit.py` | Helpers for the Chapter 2–5 monsters (and, from Chapter 5, the characters' layers, B frames and light): layers (`rows`, `sym`, `stack`), edits (`touch`, `cut`, `paste_rows`), the B frames (`legs`, `bob`), the light pass (`light`), texture (`mottle`, `streaks`) and the command line. |
@@ -1059,3 +1060,68 @@ The Firewatch island: the guest hero, the sky-ship's triton guards and captain, 
 - **The drawing:** a stag's head with branching bone antlers, ears out under them, red eyes and a long face narrowing to a buff muzzle with two nostrils; the deer's forelegs hanging to small dark hooves; a great bird's body with a buff chest, tawny feathered wings (a lit leading edge, ink between the coverts and the long primaries), a fan of tail feathers and tucked bone talons (in profile). Tawny, buff and bone after the game's placeholder; the red eyes are mine. The man's shadow isn't drawn: the shadow is SF2's flat lozenge.
 - **Flying:** it hovers, its hooves 2 rows clear of its shadow. The walk is a wingbeat: A has the wings up and out, B swept down with the body 1 px higher. Every layer is drawn a row lower than its grid and the wings stop at columns 2 and 22, so the antler tips and wing tips keep their ink inside the frame.
 - **Measured:** 7–9 colours, ink share 54% (51–57), cluster 1.9 px, width 19–23; SF2's Griffin for size.
+
+## Townsfolk run: the starting town's people (D-149)
+
+Map sprites for the people of Ishetar's restored town (D-140 to D-142), each sent to the user one at a time and none wired into the game until approved. Sheets: `.snaps/art/map/townsfolk-<id>.png` (`present_townsfolk.py`). The same reskin rule (D-103): an SF2 base gives pose, proportions and walk only, and every pixel that makes the character is repainted. Left frames mirror right ones; feet and face point the way the frame faces.
+
+**The design sources are the user's own sprites from the original game,** in `Archive/Ishetar Web Game/Art Assets/Monster Sprites/` (read only), four views each. The original's town map (`ishetar-game/public/data/maps/ishetar_new.json`) names who each sprite is: `villager_male` is the Baker, `villager_female` is Gertrude, `child_male` the Young Boy, `child_female` the Young Girl, and `guard_*` every gate guard. Rowena and Sombra have their own sprites and portraits. Hrothgar has none: the original stood him in with the villager sprite. Pass 1 of Rowena, Sombra and Gertrude had been drawn without these sprites, so their colours and props were redone to match them.
+
+**Overlap against each base** (silhouette IoU and ink IoU, frame by frame; two different SF2 characters span 0.63-0.86 and 0.24-0.39 at p10-p90, 0.54-0.96 and 0.20-0.53 min-max): every frame of every character sits inside the two-character min-max range.
+
+| Character | File | Base | Why this base | Silhouette / ink IoU | Colours |
+|---|---|---|---|---|---|
+| Hrothgar | `npc_hrothgar.py` (pass 2) | Randolf row 0 (the dwarf) | SF2's dwarf: a big head on a wide short body | 0.68-0.80 / 0.26-0.29 | 11 |
+| Sombra | `npc_sombra.py` (pass 3) | Kazin row 0 (the hooded mage) | A small robed caster with a staff at the side | 0.64-0.77 / 0.21-0.28 | 12 |
+| Lady Rowena | `npc_rowena.py` (pass 4) | Lemon row 0 (the plate knight) | A lean armoured build with a cape | 0.62-0.68 / 0.21-0.24 | 13 |
+| Town Guard | `npc_guard.py` | NPC sheet, band 3, the spear soldier (x 200-243, y 212-285) | A soldier holding a spear upright at the same side as the user's guard | 0.71-0.84 / 0.22-0.36 | 12 |
+| Baker | `npc_baker.py` | town folk row 3 (the young woman) | A slim woman in a dress; Gertrude's stout matron is taken | 0.72-0.83 / 0.21-0.32 | 11 |
+| Gertrude | `npc_gertrude.py` (pass 2) | town folk row 0 (the stout matron) | The stout build in a long dress | 0.71-0.79 / 0.20-0.25 | 12 |
+| Young Boy | `npc_young_boy.py` | NPC sheet, band 2, the small child (x 759-792, y 68-141) | A child's proportions and walk, a head under the adults | 0.76-0.82 / 0.27-0.36 | 9 |
+| Young Girl | `npc_young_girl.py` | NPC sheet, band 2, the little girl with braids (x 797-830, y 68-141) | A child's head and proportions; her floor-length dress becomes a knee skirt | 0.75-0.80 / 0.26-0.31 | 10 |
+
+### Hrothgar, pass 2 (`npc_hrothgar.py`; pass 1 is `0d7684c`)
+
+- **Approved** (D-154).
+- **Design:** no art of him exists, so this is the pass 1 design: Old Hrothgar, the dwarf veteran, bald under a lit crown, a huge white beard, bushy brows, his old general's coat in faded red with brass buttons, a smith's leather apron, a hammer.
+- **What pass 2 changed:** one row shorter (21 rows), so he stands under the heroes' heads, between Thump and the humans. The front face is rebuilt in Lyra A's construction: brows over two ink eyes and a big nose, the moustache over the mouth. The beard forks into two braids with brass rings (one braid in profile). In profile the beard grows straight from his cheek: the beard layer's top ink, which read as a chin strap, is opened to white. The hammer's head is bigger, and the coat has more folds.
+
+### Sombra, pass 3 (`npc_sombra.py`; pass 1 is `17cd513`)
+
+- **Design source:** her sprite (`Sombra *.png`): a black cat, gold eyes, a charcoal robe trimmed in gold with a deep cowl, a brown satchel on a strap at her left hip with a red book in it, a wooden staff with a gold knob in her right hand, a tail. The portrait adds the glowing orb.
+- **Pass 2:** the robe is a warm charcoal (a step browner than the source, so it parts from the black fur at 1x), edged in gold with a gold hem. The hood is down as a cowl. The strap crosses her chest to the satchel with the red book, the staff is wood with a gold orb, and her ears are red inside. Pass 1's umber robe, gold staff and scroll are gone. The orb stays put in the high frames, so it never touches the frame's top.
+- **Pass 3, the user's notes:** a cool grey rim light on the lit side of her crown, her cheek and her ear edges, taller upright ears, a pale muzzle with a red nose and a mouth line, and a gold collar under the chin that parts her head from the robe. In profile the satchel rides in front of her hip with the red book showing. `GUEST_PAL` (the Chapter 3 guest look) is kept, with the rim lifted too.
+
+### Lady Rowena, pass 4 (`npc_rowena.py`; pass 1 is `5d02c5c`, its guest look `23fcb45`)
+
+- **Approved with lilac eyes** (D-158).
+- **Design source:** her sprite (`Rowena *.png`): deep brown skin, long black locs, pointed ears, silver plate with gold trim and an emblem on the breast, brown leather belts and tassets, a long white cape, and a wooden staff in leaf in the side views.
+- **Pass 2, drawn fresh on Lemon:** the plate in three greys, the gold emblem, the brown belt and tassets, plate greaves, and the cape in its own warm white (folded in the plate's mid grey) behind her legs and across her back. The locs are a near-black brown with lit strands. The staff in leaf is carried in every view (the source shows it only in the side views), where Lemon held a sword and shield. Pass 1's purple tabard, purple cape and sheathed sword were the PM's inventions and are gone.
+- **Passes 3 and 4, the user's notes on her eyes and locs:** the brows are in the skin's shade instead of ink. The locs' highlights break at varied heights, so the back reads as locs, not a striped dome; the user then locked them. The eyes went from a white catch (pass 2), to amber (pass 3), to lilac (pass 4, approved): three lilac pixels around one dark pupil. `build(eyes=...)` rebuilds any of the three. `GUEST_PAL` is kept.
+
+### Town Guard (`npc_guard.py`)
+
+- **Design source:** the guard sprite (`Guard *.png`): a steel kettle helm with a wide brim, brown hair, a pale blue and cream padded tunic, a brown belt, a spear in his right hand and a round wooden shield with an iron boss on his left arm, boots.
+- **Kept from the base:** the soldier's height and stance, the spear upright at his right side, and the walk timing.
+- **Repainted or redrawn:** the kettle helm and brim (the base wears a closed helm), Lyra A's face under it, the pale blue gambeson with quilted cream sleeves, the belt and buckle, cream trousers, boots, and the round shield, which is new to the silhouette. In profile the shield is on his far arm behind him and the spear is in front.
+- **Measured nearest its base of the eight:** the front frames reach silhouette 0.84 and ink 0.36, inside the range but near its top, because the spear sits where the base's does.
+
+### Baker (`npc_baker.py`; the first, male Baker is `npc_baker_male.py`)
+
+- **A woman, at the user's word** ("that's on me, you never got a reference"). The original's Baker is its male villager sprite. That version was drawn first, on the NPC sheet's working man (band 2, first figure), and is kept as a record at `.snaps/art/map/townsfolk-baker-male.png`. No reference exists for her, so she is a new design for the user's approval.
+- **Kept from the male pass:** the floury white apron and the loaf.
+- **New:** a red kerchief knotted at the back with two tails, dark hair at her temples, a dusty blue dress, and short white sleeves rolled over bare forearms. She is slim, so she reads apart from Gertrude at 1x (slim against stout, a kerchief against a round bun, blue and red against browns). Single-pixel weave, fold and flour dabs come from `mon_kit.mottle`, and her cluster size (3.2 px) still sits above SF2's p90.
+
+### Gertrude, pass 2 (`npc_gertrude.py`; pass 1 is `0d41bc0`)
+
+- **Design source:** the original's "Gertrude" (`Villager Female *.png`): brown hair in a bun, a cream blouse with puffed sleeves, a brown dress with a bodice, a cream apron tied in a bow at the back, boots.
+- **Pass 2:** pass 1's grids re-keyed. The kerchief becomes her hair, the dress's shoulders and sleeves become the cream blouse with a yoke under the chin, and her bare feet become boots. She keeps pass 1's stout build and the tankard; both are mine, not in the source.
+- **The user's notes:** two eyes either side of the nose with a skin pixel between (pass 1's ink on the centre column read as one eye), and a round head. The hair is pulled back around a round skull, and the bun is its own round knot with its own ink ring, so the head no longer tapers into a cone. Her before strip is `.snaps/art/map/townsfolk-gertrude-pass1-frames.png`.
+
+### Young Boy (`npc_young_boy.py`) and Young Girl (`npc_young_girl.py`)
+
+- **Design sources:** `Child Male *.png` (messy brown hair, a cream shirt, brown knee breeches, boots) and `Child Female *.png` (light brown hair in two bunches at the sides, a cream shirt, a brown skirt, boots).
+- **Both 19 rows tall,** about Thump's height and a head under the adults, on two of the NPC sheet's children.
+- **The boy:** a mop of messy hair with tufts, his ears out, Lyra A's face, the short-sleeved shirt, breeches, bare shins and boots.
+- **The girl:** a fringe and two bunches tied low at the sides (their own layer, so each reads as a tail), Lyra A's face, the shirt, a knee skirt where the base wears a floor-length dress, bare shins and boots. The girl's file was first written from the boy's as a template; every grid in it is redrawn.
+
