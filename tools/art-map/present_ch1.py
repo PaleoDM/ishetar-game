@@ -55,6 +55,13 @@ CHARS = {
                 "hands, dangling legs, two pairs of insect wings in white with lavender veins. It flies: its shadow "
                 "lies apart on the ground. The walk: it bobs 1 px and its wings beat.",
     },
+    "spined-devil": {
+        "name": "Spined devil", "module": "ch1_spined_devil", "orig": "Spined Devil", "hero": "azrael",
+        "base": ("enemy", "lesser-demon", [2, 3, "4m", "5m", 4, 5, 0, 1]), "base_name": "the lesser demon (enemies), map-size frames",
+        "note": "A crouching red devil: big curved horns of bone, glowing yellow eyes, pointed ears, a fanged mouth, "
+                "dark maroon bat wings spread behind it, spines of bone at its shoulders and down its back, clawed hands "
+                "and feet, a long tail ending in a barb.",
+    },
 }
 
 

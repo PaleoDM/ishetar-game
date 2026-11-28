@@ -1135,6 +1135,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Pelor's statue | `ch1_pelor.py` | the golem (`enemies/golem.png`, map-size frames) | SF2's stone man: a stocky body, arms hanging at its sides | 0.79-0.80 / 0.18-0.23 | 9 |
 | Lemure | `ch1_lemure.py` | the mud man (`enemies/mud-man.png`, map-size frames) | SF2's mud monster: a lumpy brown body, arms hanging clear of it (the golem's sprite in another palette) | 0.66-0.79 / 0.17-0.23 | 6 |
 | Imp | `ch1_imp.py` | the fairy (NPC sheet, band 4, x 195-224, y 350-430) | SF2's small winged flyer: the hover, the dangling legs, wings spread from the back | 0.21-0.30 / 0.10-0.14 | 6-8 |
+| Spined devil | `ch1_spined_devil.py` | the lesser demon (`enemies/lesser-demon.png`, map-size frames) | SF2's winged red demon in a crouch, its wings spread behind it | 0.69-0.81 / 0.23-0.26 | 8-9 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1159,4 +1160,11 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 - **Kept from the base:** the hover (no feet on the ground, the shadow apart), the legs dangling, the wings spread from the back in two pairs, and the walk's timing. It is drawn far bigger than the fairy, at the user's proportions (the big head), so the overlap is well under the two-character range: nothing of the fairy's drawing is in it.
 - **Drawn by hand:** the bald dome and the ears (ink at their roots so they part from the head), the brows over the yellow eyes with their pupils turned in, the grin's teeth split by ink, the body, the bent arms with their claws, the legs, and the wings with a lavender vein down each (the far pair's tips in a greyer white in profile). The left wings are drawn and the right ones mirrored.
 - **The walk:** it bobs 1 px and its wings beat: the upper pair swing down level and the lower pair up.
+
+### Spined devil (`ch1_spined_devil.py`)
+
+- **Design source:** `Spined Devil *.png`: a crouching red devil, big curved horns of bone, glowing yellow eyes, pointed ears, a fanged mouth, dark red bat wings spread behind, spines down its shoulders and back, clawed hands and feet, a long spined tail ending in a barb.
+- **Kept from the base:** the crouch, the wings spread high behind the shoulders, the side frame's forward lean, and the walk's timing.
+- **Drawn by hand:** the horns, the head (ears, the ink brow over the yellow eyes, the fangs), the chest and arms with their bone claws, the shoulder spines, the spine's row of bone spikes from behind, the legs in a crouch, the wings (bones in shade, trailing edges scalloped, a darker maroon than the skin so they part from it), the tail behind the legs to its barb. Front and back are drawn as a left half mirrored about column 12; the legs are drawn whole, so the stepping foot can differ.
+- **The walk:** front and back, the body bobs 1 px and the legs swap (`flip12()`, mirrored about column 12); in profile, a stride and a pass, the pass 1 px higher.
 
