@@ -23,14 +23,14 @@ PAL = {
     "#": 0x000000,  # ink
     "q": 0x442222,  # skin and membrane, deep
     "r": 0x882222,  # skin shadow, the wing bones' dark
-    "R": 0xCC3322,  # skin, devil red
+    "R": 0xCC4422,  # skin, devil red
     "S": 0xEE6644,  # skin, lit
-    "n": 0x662233,  # membrane shade
-    "m": 0xAA3344,  # wing membrane
+    "n": 0x662244,  # membrane shade
+    "m": 0xAA2244,  # wing membrane
     "Y": 0xEEEE66,  # eyes; the fire
     "O": 0xEE8822,  # the fire's edge
-    "b": 0x887755,  # bone shade
-    "B": 0xCCBB99,  # horns, fangs, claws, the stinger
+    "b": 0x886644,  # bone shade
+    "B": 0xCCCCAA,  # horns, fangs, claws, the stinger
     "W": 0xEEEECC,  # bone's highlight; the fire's core
 }
 SKIN = ["#", "q", "r", "R", "S"]

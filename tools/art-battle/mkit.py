@@ -267,6 +267,14 @@ def peek(name, frames, pal, refs=(), k=3):
     return path
 
 
+MD = (0x00, 0x22, 0x44, 0x66, 0x88, 0xAA, 0xCC, 0xEE)
+
+
+def off_grid(pal):
+    """Palette keys with a channel off the Mega Drive's 8 levels."""
+    return [k for k, v in pal.items() if any(((v >> s) & 255) not in MD for s in (16, 8, 0))]
+
+
 def run(name, frames_fn, pal, refs=()):
     """The module's command line: no args writes out/<name>-battle.png and a peek; `<frame> x0 y0 x1 y1` prints ASCII."""
     a = sys.argv[1:]
@@ -279,6 +287,8 @@ def run(name, frames_fn, pal, refs=()):
     B.strip([B.to_image(fr[k], pal) for k in fr]).save(os.path.join(HERE, "out", "%s-battle.png" % name))
     for k, g in fr.items():
         print(check(g, k))
+    if off_grid(pal):
+        print("OFF THE MEGA DRIVE LEVELS:", off_grid(pal))
     print("peek:", peek(name, fr, pal, refs))
 
 

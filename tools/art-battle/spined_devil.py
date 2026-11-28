@@ -22,13 +22,13 @@ from mkit import ell, chain  # noqa: E402
 # horns, fangs and claws; its shade is the quills' underside; the hide's deep step is the mouth.
 PAL = {
     "#": 0x000000,  # ink
-    "q": 0x442233,  # hide, deep; the mouth
+    "q": 0x442244,  # hide, deep; the mouth
     "r": 0x662244,  # hide shadow
-    "R": 0xAA4455,  # hide, a bruised devil red
-    "S": 0xCC6677,  # hide, lit
+    "R": 0xAA4466,  # hide, a bruised devil red
+    "S": 0xCC6688,  # hide, lit
     "Y": 0xEEEE66,  # eyes
     "b": 0x886644,  # spine shade
-    "B": 0xCCBB99,  # spines, horns, fangs, claws
+    "B": 0xCCCCAA,  # spines, horns, fangs, claws
     "W": 0xEEEECC,  # the bone's highlight
 }
 HIDE = ["#", "q", "r", "R", "S"]

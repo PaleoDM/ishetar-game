@@ -23,7 +23,7 @@ PAL = {
     "#": 0x000000,  # ink
     "D": 0x442222,  # flesh, cooling deep
     "d": 0x662222,  # flesh, cooling dark
-    "o": 0xAA4433,  # flesh
+    "o": 0xAA4422,  # flesh
     "O": 0xEE6644,  # flesh, lit
     "Q": 0xEEAA66,  # flesh, the crest
     "y": 0xCC8844,  # the glow's edge
