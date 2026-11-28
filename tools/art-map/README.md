@@ -15,7 +15,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `present.py` | The review sheet, written to `.snaps/art/map/lyra-map-reskin-pass1.png` (outside git). |
 | `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`; `azrael-winged` writes the winged sheet; `thump-b` writes Thump B's sheet on Kiwi). |
 | `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker`, `thump-map-AB.png` with `thump` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with what changed. Thump's also shows both bases. |
-| `npc_<id>.py` | The Chapter 1 characters' 8 frames as keyed grids, one file each (`npc_meris.py`, ...). Each writes `out/npc-<id>-map.png`; add a frame name to print it. |
+| `npc_<id>.py` | The characters' 8 frames as keyed grids, one file each (`npc_meris.py`, ...; Chapters 2 and 3 from `npc_sprigg.py` on). Each writes `out/npc-<id>-map.png`; add a frame name to print it. |
 | `present_npc.py` | Their review sheets (`python3 -I present_npc.py meris` writes `.snaps/art/map/npc-meris-pass1.png`; `--all` writes every one): sprite and base at 8x, 4x and 1x, grass, the old portrait where one exists, the canon and dialogue lines it was designed from, and the measure table. |
 | `mon_<id>.py` | The Chapter 1 monsters' 8 frames as keyed grids, one file each (original designs, not reskins). Each writes `out/mon-<id>-map.png`. |
 | `present_mon.py` | Their review sheets (`python3 -I present_mon.py hellhound` writes `.snaps/art/map/mon-hellhound-pass1.png`): sprite at 8x, 4x and 1x, grass, design lines, the measure table, and an SF2 enemy's map-size frames beside it for size study only. |
@@ -491,3 +491,24 @@ The monsters are drawn from scratch, not reskinned. The enemy sheets' 24×24 fra
 - **Walk:** the front and back pairs swap feet with a 1 px bob, and the side pair is a stride and a gather.
 - **Shading:** a `muscle()` pass lays staggered shade dabs on its lit skin and a few ink muscle lines.
 - **Measured:** 9 colours, height 24 (the tallest monster). Cluster 3.2 px and ink share 40%, both lighter on ink than SF2's heroes.
+
+## Chapters 2 and 3, pass 1 (D-103)
+
+Drawn the Chapter 1 way: an SF2 base body for pose, proportions and walk, everything that makes the character repainted, only the pure-black outline shared with the base. Left frames mirror right ones. Sheets in `.snaps/art/map/`. None of these characters has a portrait, so each is a fresh design from the lines quoted on its sheet; the assumptions are listed per character.
+
+### Elder Sprigg (`npc_sprigg.py`), Chapter 2's guest hero
+
+**Base:** Jaha, row 0 (the dwarf warrior with a shield and an axe). The down and up pairs run low (f6, f0) then high (f7, f1); the side pair is a pass (f2, high) and a stride (f3, low). The feet step as Jaha's do.
+
+**Design sources:** `heroes/sprigg.json` (Elder: strike, healing word, barkskin; "a sturdy mender who strikes and shields"), `npcs.json`, the village and vale scenes in `c2-village.json` and `c2-vale.json` ("a staff in one hand and murder in his eyes"), canon-reference (the Great Toadstool Circle).
+
+**Assumptions (no portrait):** vegepygmies as the D&D fungus folk, grey-green with leafy fronds; the white lichen beard to say "elder"; bark armour for barkskin; a toadstool-headed staff for the mushroom village. The stand-in palette's grey-green skin, white hair and brown trim are kept as a starting point.
+
+**Kept from the base:** the short, broad build (a big head over a wide body on short legs), the arms out from the body, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** a fan of four fronds with lichen-white tips, split by ink with a centre part, where Jaha's helmet was. A sage face with a heavy ink brow and 1×2 eyes, a lit nose, a white lichen mustache and a long beard with sage strands to mid-chest.
+- **Body:** bark pauldrons and bracers, mossy sage skin, a bark belt with a straw buckle, a straw reed kilt split by ink strands, stubby fungal legs and feet.
+- **Staff:** a bark staff with a red toadstool head (spotted white, straw gills) in his right hand, the viewer's left in the front view, where Jaha carries his shield. Jaha's axe and shield are both gone; his left hand hangs empty. In profile the near arm and the staff are their own layer, held upright in front of him.
+
+**Measured:** silhouette IoU 0.62–0.74 and ink IoU 0.22–0.33 against Jaha r0, inside the range for two different SF2 characters (the side frames sit just under the silhouette p10, further from the base). Cluster 2.0 px, ink share 47%, 9 colours, highlight L 232. Opaque area 345 px, raised by the staff.

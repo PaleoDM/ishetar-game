@@ -146,6 +146,21 @@ NPCS = {
             "  This is his humanoid form; the phase-2 elk would be its own sprite.",
         ],
     },
+    # Chapters 2 and 3 (pass 1)
+    "sprigg": {
+        "name": "Elder Sprigg", "base": ("jaha", 0), "base_name": "Jaha (the dwarf warrior)",
+        "note": "Elder Sprigg, the vegepygmy guest hero: sage fungal skin, a crest of lichen-tipped fronds, a heavy brow, a long white lichen beard, bark pauldrons and bracers, a straw reed kilt, a toadstool-headed staff.",
+        "sources": [
+            "heroes/sprigg.json: Elder, guest. \"A sturdy mender who strikes and shields\"",
+            "  (strike, healing word, barkskin).",
+            "npcs.json: a vegepygmy elder who wants his people made citizens of Ishetar.",
+            "c2-village: grey-green figures under glass lanterns; \"The mushrooms keep",
+            "  watch.\" The Great Toadstool Circle (canon-reference).",
+            "c2-vale: \"Elder Sprigg bursts out, a staff in one hand and murder in his eyes.\"",
+            "No portrait exists: a fresh design. The fronds and moss say vegepygmy, the",
+            "  lichen beard says elder, the bark says barkskin, the toadstool his village.",
+        ],
+    },
 }
 
 
