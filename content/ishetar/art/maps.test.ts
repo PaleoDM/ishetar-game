@@ -48,8 +48,8 @@ const maps = Object.values(import.meta.glob('../maps/*.json', { eager: true, imp
 const encounters = Object.values(import.meta.glob('../encounters/*.json', { eager: true, import: 'default' }) as Record<string, Layout>);
 
 describe('ishetar maps and battle layouts', () => {
-  it('has the Chapter 1 to 4 field maps', () => {
-    expect(maps.map((m) => m.id).sort()).toEqual(['ishetar-town', 'lily-shrine', 'myreshade', 'red-vale', 'restful-lily', 'shrine-road', 'vegepygmy-village']);
+  it('has the Chapter 1 to 5 field maps', () => {
+    expect(maps.map((m) => m.id).sort()).toEqual(['emberspost-palace', 'emberspost-road', 'goldwarren', 'ishetar-town', 'lily-shrine', 'myreshade', 'red-vale', 'restful-lily', 'shrine-road', 'vegepygmy-village']);
   });
 
   for (const l of [...maps, ...encounters]) {
@@ -71,7 +71,7 @@ describe('ishetar maps and battle layouts', () => {
     for (const m of maps) {
       const start = m.id === 'ishetar-town' ? m.spots!.start : m.spots!['from-town'];
       // story gates (a marker with a `when`) are open once their beat is done; the Red Vale's own test holds them shut
-      const gated = m.id === 'red-vale' || m.id === 'myreshade'; // the Myreshade's gates hold in their own test below
+      const gated = m.id === 'red-vale' || m.id === 'myreshade' || m.id === 'goldwarren'; // the Myreshade's gates hold in their own test below; the mine's signs open one by one in Chapter 5's flow test
       const solid = new Set((m.entities ?? []).filter((e) => e.kind !== 'npc' && !(gated && e.when)).map((e) => `${e.at.x},${e.at.y}`));
       const r = reach(patched(m), start, solid);
       for (const [id, p] of Object.entries(m.spots!)) {

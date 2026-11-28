@@ -1,0 +1,97 @@
+{
+  "id": "rowena",
+  "name": "Rowena",
+  "className": "Paladin",
+  "moveType": "armored",
+  "art": "rowena-guest",
+  "poolName": "Mana",
+  "guest": true,
+  "description": "Lady Rowena, a paladin of the Lawbearer and Ishetar's voice to the Empire. The palace garden's guest: she wards, she heals, and she stands where her cousins are.",
+  "growth": [
+    [
+      20,
+      6,
+      4,
+      13,
+      12,
+      3,
+      0
+    ],
+    [
+      23,
+      7,
+      4,
+      13,
+      12,
+      3,
+      0
+    ],
+    [
+      26,
+      8,
+      5,
+      14,
+      13,
+      4,
+      0
+    ],
+    [
+      29,
+      10,
+      5,
+      15,
+      13,
+      4,
+      1
+    ],
+    [
+      32,
+      12,
+      5,
+      16,
+      14,
+      5,
+      1
+    ],
+    [
+      35,
+      13,
+      6,
+      16,
+      14,
+      5,
+      1
+    ],
+    [
+      38,
+      14,
+      6,
+      17,
+      15,
+      6,
+      1
+    ]
+  ],
+  "learnset": [
+    {
+      "level": 1,
+      "ability": "strike"
+    },
+    {
+      "level": 1,
+      "ability": "cure-wounds"
+    },
+    {
+      "level": 2,
+      "ability": "bless"
+    },
+    {
+      "level": 3,
+      "ability": "healing-word"
+    },
+    {
+      "level": 4,
+      "ability": "lesser-restoration"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "emberspost-road",
+  "name": "The Goldwarren Road",
+  "music": "overland",
+  "kind": "overland",
+  "rows": [
+    "TTT......==......TTT",
+    "TTT......==......TTT",
+    "TTT......==......TTT",
+    "TTT......==.,....TTT",
+    "TTT......==...f..TTT",
+    "TTT.f....==....f.TTT",
+    "TTT..f...==......TTT",
+    "TTT......==......TTT",
+    "TTT......==..f...TTT",
+    "TTT......==......TTT",
+    "TTT...,..==......TTT",
+    "TTT....,.==......TTT",
+    "TTTR.....==......TTT",
+    "TTTRR....==......TTT",
+    "TTT......==...f..TTT",
+    "TTT..f...==......TTT",
+    "TTT~~~~~~bb~~~~~~TTT",
+    "TTT~~~~~~bb~~~~~~TTT",
+    "TTT......==.,....TTT",
+    "TTT......==..,...TTT",
+    "TTT.f....==......TTT",
+    "TTT......==......TTT",
+    "TTT......==.....RTTT",
+    "TTT....,.==.....RTTT",
+    "TTT...,..==....f.TTT",
+    "TTT......==......TTT",
+    "TTT.f....==......TTT",
+    "TTT..f...==......TTT",
+    "TTT......==......TTT",
+    "TTT......==..f...TTT",
+    "TTT......==...f..TTT",
+    "TTT......==......TTT",
+    "TTT......==......TTT",
+    "TTT......==......TTT"
+  ],
+  "entities": [
+    {
+      "id": "one-eye-road",
+      "kind": "npc",
+      "npc": "one-eye",
+      "at": {
+        "x": 11,
+        "y": 21
+      },
+      "facing": "left",
+      "when": {
+        "flag": "b9_done"
+      }
+    },
+    {
+      "id": "sign-road-palace",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 11,
+        "y": 31
+      }
+    },
+    {
+      "id": "sign-road-mine",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 8,
+        "y": 2
+      }
+    },
+    {
+      "id": "offering-road",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 8,
+        "y": 26
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 9,
+      "y": 32,
+      "facing": "up"
+    },
+    "from-palace": {
+      "x": 9,
+      "y": 32,
+      "facing": "up"
+    },
+    "to-palace": {
+      "x": 9,
+      "y": 33,
+      "facing": "down"
+    },
+    "from-mine": {
+      "x": 9,
+      "y": 1,
+      "facing": "down"
+    }
+  }
+}

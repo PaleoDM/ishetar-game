@@ -1,0 +1,243 @@
+{
+  "id": "emberspost-palace",
+  "name": "Emberspost: the Duchess's Palace",
+  "music": "ishetar-town",
+  "kind": "hub",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TWWWWWWWWWWWWWWWWWWWWWWWWWWWWT",
+    "TWsssssssssW________________WT",
+    "TWsssssssssW________________WT",
+    "TWsssssssssW________________WT",
+    "TWsssssssssW________________WT",
+    "TWsssssssssD________________WT",
+    "TWsssssssssW________________WT",
+    "TWsssssssssW________________WT",
+    "TWWWWWWWWWWWWWDDWWWWWWWWWWWWWT",
+    "TT............::............TT",
+    "TT.ff.........::........ff..TT",
+    "TT.f....f.....::...,.fOOOOOOTT",
+    "TT..........~~~~~~....OOOOOOTT",
+    "TT...,,.....~~~~~~....WWDWWWTT",
+    "TT.....,..::bbbbbb::..,.....TT",
+    "TT..........~~~~~~..........TT",
+    "TT......ff..~~~~~~..ff......TT",
+    "TT............::............TT",
+    "TT.ff.....,...::........ff..TT",
+    "TT.f..........::.........f..TT",
+    "TT....,,......::.....,,.....TT",
+    "TT............::............TT",
+    "TWWWWWWWWWWWWWDDWWWWWWWWWWWWWT",
+    "TTTTTTTTTTTTT.::.TTTTTTTTTTTTT",
+    "TTTTTTTTTTTTT.::.TTTTTTTTTTTTT",
+    "TTTTTTTTTTTTT.::.TTTTTTTTTTTTT",
+    "TTTTTTTTTTTTT.::.TTTTTTTTTTTTT"
+  ],
+  "entities": [
+    {
+      "id": "altar",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 6,
+        "y": 3
+      }
+    },
+    {
+      "id": "hiccup",
+      "kind": "npc",
+      "npc": "hiccup",
+      "at": {
+        "x": 6,
+        "y": 5
+      },
+      "facing": "down"
+    },
+    {
+      "id": "sign-temple",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 9,
+        "y": 6
+      }
+    },
+    {
+      "id": "duchess",
+      "kind": "npc",
+      "npc": "duchess",
+      "at": {
+        "x": 20,
+        "y": 3
+      },
+      "facing": "down",
+      "when": {
+        "flag": "b9_done"
+      }
+    },
+    {
+      "id": "simbon",
+      "kind": "npc",
+      "npc": "simbon",
+      "at": {
+        "x": 17,
+        "y": 5
+      },
+      "facing": "right",
+      "when": {
+        "flag": "b9_done"
+      }
+    },
+    {
+      "id": "kirin",
+      "kind": "npc",
+      "npc": "kirin",
+      "at": {
+        "x": 24,
+        "y": 5
+      },
+      "facing": "left",
+      "when": {
+        "flag": "b9_done"
+      }
+    },
+    {
+      "id": "xona",
+      "kind": "npc",
+      "npc": "xona",
+      "at": {
+        "x": 13,
+        "y": 4
+      },
+      "facing": "right",
+      "when": {
+        "flag": "b9_done"
+      }
+    },
+    {
+      "id": "assam",
+      "kind": "npc",
+      "npc": "assam",
+      "at": {
+        "x": 26,
+        "y": 7
+      },
+      "facing": "left",
+      "when": {
+        "flag": "b9_done"
+      }
+    },
+    {
+      "id": "noble-a",
+      "kind": "npc",
+      "npc": "noble-lad",
+      "at": {
+        "x": 11,
+        "y": 17
+      },
+      "facing": "right",
+      "when": {
+        "all": [
+          {
+            "flag": "ch5_go"
+          },
+          {
+            "notFlag": "b9_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "noble-b",
+      "kind": "npc",
+      "npc": "noble-lass",
+      "at": {
+        "x": 11,
+        "y": 18
+      },
+      "facing": "right",
+      "when": {
+        "all": [
+          {
+            "flag": "ch5_go"
+          },
+          {
+            "notFlag": "b9_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stablemaster",
+      "kind": "npc",
+      "npc": "stablemaster",
+      "at": {
+        "x": 24,
+        "y": 15
+      },
+      "facing": "down",
+      "when": {
+        "flag": "b9_done"
+      }
+    },
+    {
+      "id": "one-eye",
+      "kind": "npc",
+      "npc": "one-eye",
+      "at": {
+        "x": 19,
+        "y": 19
+      },
+      "facing": "left",
+      "when": {
+        "flag": "b9_done"
+      }
+    },
+    {
+      "id": "sign-garden",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 13,
+        "y": 11
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 8,
+      "y": 15,
+      "facing": "right"
+    },
+    "arrive": {
+      "x": 8,
+      "y": 15,
+      "facing": "right"
+    },
+    "hall-door": {
+      "x": 14,
+      "y": 10,
+      "facing": "up"
+    },
+    "gate-inside": {
+      "x": 14,
+      "y": 22,
+      "facing": "up"
+    },
+    "gate-outside": {
+      "x": 14,
+      "y": 24,
+      "facing": "down"
+    },
+    "temple": {
+      "x": 6,
+      "y": 7,
+      "facing": "up"
+    },
+    "from-mine": {
+      "x": 14,
+      "y": 22,
+      "facing": "up"
+    }
+  }
+}

@@ -526,6 +526,148 @@
       "map": "map-morgana-npc",
       "portrait": "face-morgana-npc-lg",
       "placeholder": true
+    },
+    "ethereal-scorpion": {
+      "map": "map-ethereal-scorpion",
+      "battle": "bat-ethereal-scorpion",
+      "face": "face-ethereal-scorpion",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "invisible-stalker": {
+      "map": "map-invisible-stalker",
+      "battle": "bat-invisible-stalker",
+      "face": "face-invisible-stalker",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "elemental-warrior": {
+      "map": "map-elemental-warrior",
+      "battle": "bat-elemental-warrior",
+      "face": "face-elemental-warrior",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "earth-elemental-knight": {
+      "map": "map-earth-elemental-knight",
+      "battle": "bat-earth-elemental-knight",
+      "face": "face-earth-elemental-knight",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "auromvax": {
+      "map": "map-auromvax",
+      "battle": "bat-auromvax",
+      "face": "face-auromvax",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "fire-mephit": {
+      "map": "map-fire-mephit",
+      "battle": "bat-fire-mephit",
+      "face": "face-fire-mephit",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "rowena-guest": {
+      "map": "map-rowena-guest",
+      "battle": "bat-rowena-guest",
+      "face": "face-rowena-guest",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "joy": {
+      "map": "map-joy",
+      "portrait": "face-joy-lg",
+      "placeholder": true
+    },
+    "hiccup": {
+      "map": "map-hiccup",
+      "portrait": "face-hiccup-lg",
+      "placeholder": true
+    },
+    "duchess": {
+      "map": "map-duchess",
+      "portrait": "face-duchess-lg",
+      "placeholder": true
+    },
+    "simbon": {
+      "map": "map-simbon",
+      "portrait": "face-simbon-lg",
+      "placeholder": true
+    },
+    "kirin": {
+      "map": "map-kirin",
+      "portrait": "face-kirin-lg",
+      "placeholder": true
+    },
+    "xona": {
+      "map": "map-xona",
+      "portrait": "face-xona-lg",
+      "placeholder": true
+    },
+    "assam": {
+      "map": "map-assam",
+      "portrait": "face-assam-lg",
+      "placeholder": true
+    },
+    "noble-lad": {
+      "map": "map-noble-lad",
+      "portrait": "face-noble-lad-lg",
+      "placeholder": true
+    },
+    "noble-lass": {
+      "map": "map-noble-lass",
+      "portrait": "face-noble-lass-lg",
+      "placeholder": true
+    },
+    "stablemaster": {
+      "map": "map-stablemaster",
+      "portrait": "face-stablemaster-lg",
+      "placeholder": true
+    },
+    "one-eye": {
+      "map": "map-one-eye",
+      "portrait": "face-one-eye-lg",
+      "placeholder": true
+    },
+    "uzoma": {
+      "map": "map-uzoma",
+      "portrait": "face-uzoma-lg",
+      "placeholder": true
+    },
+    "vero": {
+      "map": "map-vero",
+      "portrait": "face-vero-lg",
+      "placeholder": true
     }
   },
   "objects": {

@@ -205,5 +205,91 @@
     "name": "Morgana",
     "art": "morgana-npc",
     "description": "The Lily's portraitist, and a hag. Everyone sits for her once."
+  },
+  {
+    "id": "joy",
+    "name": "Joy",
+    "art": "joy",
+    "description": "Th0l's partner, a halfling in grey stone until Lyra's work, and now a woman in a festival shawl."
+  },
+  {
+    "id": "hiccup",
+    "name": "High Priest Hiccup",
+    "art": "hiccup",
+    "description": "A gnome, High Priest of the Raven Queen at Emberspost, and the one healer in the palace the party can trust with a bed. Rest, save, and relearn.",
+    "services": [
+      "rest",
+      "save",
+      "relearner"
+    ]
+  },
+  {
+    "id": "duchess",
+    "name": "Duchess Lyla",
+    "art": "duchess",
+    "description": "Lyla O'Rin, Duchess of Emberspost, a woman with a poisoned cup and a plan."
+  },
+  {
+    "id": "simbon",
+    "name": "Duke Simbon",
+    "art": "simbon",
+    "description": "One of the Duchess's two dukes: hot-tempered, loyal, and quick to put himself in front of someone."
+  },
+  {
+    "id": "kirin",
+    "name": "Duke Kirin",
+    "art": "kirin",
+    "description": "The other duke: cooler, careful, and counting the exits."
+  },
+  {
+    "id": "xona",
+    "name": "Vicar Xona",
+    "art": "xona",
+    "description": "A half-orc Moonweaver, the Duchess's healer of the Moon. Watchful and quiet."
+  },
+  {
+    "id": "assam",
+    "name": "Father Assam",
+    "art": "assam",
+    "description": "A priest of the Dawnfather, the Duchess's healer of the Sun. Bitter, and angrier than he should be."
+  },
+  {
+    "id": "noble-lad",
+    "name": "Young Noble",
+    "art": "noble-lad",
+    "description": "A boy in court silk, in the wrong garden at the wrong time."
+  },
+  {
+    "id": "noble-lass",
+    "name": "Young Noble",
+    "art": "noble-lass",
+    "description": "His sister, with a better sense of when to scream."
+  },
+  {
+    "id": "stablemaster",
+    "name": "Stablemaster",
+    "art": "stablemaster",
+    "description": "The palace stablemaster, who remembers the topiary and nothing after it."
+  },
+  {
+    "id": "one-eye",
+    "name": "Old King One-Eye",
+    "art": "one-eye",
+    "description": "A one-eyed tressym, self-appointed king of the palace cats. He smells sulfur, and says so."
+  },
+  {
+    "id": "uzoma",
+    "name": "Foreman Uzoma",
+    "art": "uzoma",
+    "description": "Foreman of the Goldwarren, a dwarf whose mine has gone wrong. Keeps the camp, and the rest point."
+  },
+  {
+    "id": "vero",
+    "name": "Vero",
+    "art": "vero",
+    "description": "The mine's accountant and, when asked, its alchemist. Vero's bench fits gear and runes.",
+    "services": [
+      "blacksmith"
+    ]
   }
 ]

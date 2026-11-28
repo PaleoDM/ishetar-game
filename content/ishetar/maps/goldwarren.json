@@ -1,0 +1,176 @@
+{
+  "id": "goldwarren",
+  "name": "The Goldwarren",
+  "music": "overland",
+  "kind": "overland",
+  "rows": [
+    "XXXXXXXXXXXXXXXXXXXXXX",
+    "XXXXXXXXXXXXXXXXXXXXXX",
+    "XXXXXXXXXXXXXXXXXXXXXX",
+    "XXXXXXXXXccXXXXXXXXXXX",
+    "XXXXXXXXXccXXXXXXXXXXX",
+    "XXXXXXXXXccXXXXXXXXXXX",
+    "XXXXXccccccccccXXXXXXX",
+    "XXXXXccccccccccXXXXXXX",
+    "XXXXXccrcccccccXXXXXXX",
+    "XXXXXccccccccrcXXXXXXX",
+    "XXXXXccccccccccXXXXXXX",
+    "XXXXXccccccccccXXXXXXX",
+    "XXXXXXXXXcXXXXXXXXXXXX",
+    "XXXXXXXXXcXXXXXXXXXXXX",
+    "XXXXXXXXXcXXXXXXXXXXXX",
+    "XXXXXXXXXcXXXXXXXXXXXX",
+    "XXXXXXccccccccXXXXXXXX",
+    "XXXXXXccccccccXXXXXXXX",
+    "XXXXXrccccccccXXXXXXXX",
+    "XXXXXXccrcccccXXXXXXXX",
+    "XXXXXXccccccrcXXXXXXXX",
+    "XXXXXXccccccccXXXXXXXX",
+    "XXXXXXccccccccXXXXXXXX",
+    "XXXXXXccccccccXXXXXXXX",
+    "XXXXXXXXXcXXXXXXXXXXXX",
+    "XXXXXXXXXcXXXXXXXXXXXX",
+    "XXXXXXXXXccXXXXXXXXXXX",
+    "XXXXXXXXXccXXXXXXXXXXX",
+    "XXXXXXXXXccXXXXXXXXXXX",
+    "XXXXXXXXXccXXXXXXXXXXX",
+    "XXXccccccccccccccccXXX",
+    "XXXccccccccccccccccXXX",
+    "XXXccccccccccccccccXXX",
+    "XXXccccccccccccccccXXX",
+    "XXXccccccccccccccccXXX",
+    "XXXccccccccccccccccXXX",
+    "XXXcrccccccccccccrcXXX",
+    "XXXccccccccccccccccXXX",
+    "XXXccccccccccccccccXXX",
+    "XXXXXXXXXccXXXXXXXXXXX"
+  ],
+  "entities": [
+    {
+      "id": "uzoma",
+      "kind": "npc",
+      "npc": "uzoma",
+      "at": {
+        "x": 7,
+        "y": 34
+      },
+      "facing": "right"
+    },
+    {
+      "id": "vero",
+      "kind": "npc",
+      "npc": "vero",
+      "at": {
+        "x": 14,
+        "y": 34
+      },
+      "facing": "left"
+    },
+    {
+      "id": "offering-camp",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 10,
+        "y": 36
+      }
+    },
+    {
+      "id": "sign-camp",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 11,
+        "y": 31
+      }
+    },
+    {
+      "id": "cavein",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 9,
+        "y": 28
+      },
+      "when": {
+        "notFlag": "cavein_open"
+      }
+    },
+    {
+      "id": "cavein-b",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 10,
+        "y": 28
+      },
+      "when": {
+        "notFlag": "cavein_open"
+      }
+    },
+    {
+      "id": "turntable",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 9,
+        "y": 24
+      },
+      "when": {
+        "notFlag": "crossroads_done"
+      }
+    },
+    {
+      "id": "canary",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 9,
+        "y": 14
+      },
+      "when": {
+        "notFlag": "gas_done"
+      }
+    },
+    {
+      "id": "elemental-warrior",
+      "kind": "marker",
+      "art": "elemental-warrior",
+      "at": {
+        "x": 9,
+        "y": 6
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "b10_done"
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 9,
+      "y": 38,
+      "facing": "up"
+    },
+    "from-road": {
+      "x": 9,
+      "y": 38,
+      "facing": "up"
+    },
+    "to-road": {
+      "x": 9,
+      "y": 39,
+      "facing": "down"
+    },
+    "camp": {
+      "x": 9,
+      "y": 33,
+      "facing": "down"
+    },
+    "cavern-mouth": {
+      "x": 9,
+      "y": 8,
+      "facing": "up"
+    }
+  }
+}

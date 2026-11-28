@@ -62,5 +62,17 @@
     "rarity": "rare",
     "field": false,
     "description": "Warm grey stone, gathered from the Lily's halls: Joy, Th0l's partner, in pieces. Lyra means to put her back."
+  },
+  {
+    "id": "scroll-of-bless",
+    "name": "Scroll of Bless",
+    "kind": "tonic",
+    "rarity": "uncommon",
+    "condition": {
+      "id": "blessed",
+      "turns": 3
+    },
+    "field": false,
+    "description": "Read it in battle: +2 Attack and Resilience for 3 turns. Found among the palace garden's ruined spoils and the mine's dead."
   }
 ]

@@ -92,6 +92,14 @@
       "portrait-sitting": {
         "n": 200,
         "note": "B8, the arc boss. Gated at n=200 for a tighter interval. The band is the boss tier (power-curve 11.2); the party is its own `party`. Morgana's invisibility and the founders' weakening are story beats the simulation does not play."
+      },
+      "palace-garden": {
+        "n": 200,
+        "note": "B9, Chapter 5. Gated at n=200 for a tighter interval. The band is the normal tier (power-curve 11.2); the party is its own `party`, with Rowena in the guest seat. The stalker and two scorpions start hidden; the simulation's heroes find them by adjacency, and the story's round-5 reveal is not played."
+      },
+      "goldwarren-cavern": {
+        "n": 200,
+        "note": "B10, Chapter 5. Gated at n=200 for a tighter interval. The band is the hard tier (power-curve 11.2); the party is its own `party`. The opening execution, the mephits' warnings and Azrael's death are story beats the simulation does not play."
       }
     }
   }

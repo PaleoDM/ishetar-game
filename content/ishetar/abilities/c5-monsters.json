@@ -1,0 +1,108 @@
+[
+  {
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "id": "scorpion-sting",
+    "name": "Phase Sting",
+    "verb": "damage",
+    "damage": "2+1d6",
+    "condition": {
+      "id": "poisoned",
+      "turns": 2
+    },
+    "description": "A stinger that comes out of nowhere. Poisons."
+  },
+  {
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "id": "stalker-slam",
+    "name": "Unseen Blow",
+    "verb": "damage",
+    "damage": "4+1d6",
+    "description": "A blow from empty air."
+  },
+  {
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "id": "ember-blade",
+    "name": "Ember Blade",
+    "verb": "damage",
+    "damage": "4+1d6",
+    "condition": {
+      "id": "burning",
+      "turns": 2
+    },
+    "description": "A blade of living coals. Burns."
+  },
+  {
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "id": "knight-hammer",
+    "name": "Stone Hammer",
+    "verb": "damage",
+    "damage": "3+1d6",
+    "description": "A fist of fitted stone."
+  },
+  {
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "id": "auromvax-bite",
+    "name": "Metal-Eater Bite",
+    "verb": "damage",
+    "damage": "3+1d4",
+    "description": "Teeth that have eaten a mine."
+  },
+  {
+    "id": "raw-spark",
+    "name": "Raw Magic",
+    "verb": "damage",
+    "shape": "single",
+    "range": 3,
+    "cost": 3,
+    "roll": "save",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "bolt",
+    "damage": "2+1d6",
+    "description": "The metal it ate, let out as light."
+  },
+  {
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "id": "mephit-claws",
+    "name": "Cinder Claws",
+    "verb": "damage",
+    "damage": "2+1d4",
+    "description": "Small, hot and fast."
+  }
+]

@@ -624,5 +624,145 @@
     "traits": [],
     "drops": "hag-drops",
     "description": "The youngest sister and the painter, fond of her own cleverness. She has diplomatic immunity, she says."
+  },
+  {
+    "id": "ethereal-scorpion",
+    "name": "Ethereal Scorpion",
+    "level": 5,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "skirmisher",
+    "art": "ethereal-scorpion",
+    "stats": {
+      "maxHp": 16,
+      "maxMana": 0,
+      "attack": 7,
+      "defense": 13,
+      "magic": 11,
+      "resilience": 0,
+      "speed": 3
+    },
+    "abilities": [
+      "scorpion-sting"
+    ],
+    "drops": "scorpion-drops",
+    "description": "A scorpion half in another world: it blinks out, and in again at your elbow."
+  },
+  {
+    "id": "invisible-stalker",
+    "name": "Invisible Stalker",
+    "level": 5,
+    "profile": "hunter",
+    "tier": "cunning",
+    "moveType": "flying",
+    "art": "invisible-stalker",
+    "stats": {
+      "maxHp": 34,
+      "maxMana": 0,
+      "attack": 7,
+      "defense": 14,
+      "magic": 12,
+      "resilience": 2,
+      "speed": 4
+    },
+    "abilities": [
+      "stalker-slam"
+    ],
+    "drops": "stalker-drops",
+    "description": "A hunter of air. Nobody has ever seen one. Nobody has needed to twice."
+  },
+  {
+    "id": "elemental-warrior",
+    "name": "Elemental Warrior",
+    "level": 5,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "elemental-warrior",
+    "stats": {
+      "maxHp": 62,
+      "maxMana": 0,
+      "attack": 8,
+      "defense": 13,
+      "magic": 11,
+      "resilience": 2,
+      "speed": 2
+    },
+    "abilities": [
+      "ember-blade"
+    ],
+    "drops": "elemental-drops",
+    "description": "A soldier of flame and slag, called up in the deep to guard what the mine is hiding."
+  },
+  {
+    "id": "earth-elemental-knight",
+    "name": "Earth Elemental Knight",
+    "level": 5,
+    "profile": "guard",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "earth-elemental-knight",
+    "stats": {
+      "maxHp": 62,
+      "maxMana": 0,
+      "attack": 6,
+      "defense": 16,
+      "magic": 11,
+      "resilience": 3,
+      "speed": 0
+    },
+    "abilities": [
+      "knight-hammer"
+    ],
+    "drops": "elemental-drops",
+    "description": "Fitted stone in the shape of a knight. It waited in the wall until the party was past."
+  },
+  {
+    "id": "auromvax",
+    "name": "Auromvax",
+    "level": 5,
+    "profile": "hunter",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "auromvax",
+    "stats": {
+      "maxHp": 32,
+      "maxMana": 8,
+      "attack": 5,
+      "defense": 12,
+      "magic": 15,
+      "resilience": 2,
+      "speed": 2
+    },
+    "abilities": [
+      "auromvax-bite",
+      "raw-spark"
+    ],
+    "drops": "auromvax-drops",
+    "description": "A golden metal-eater, thought extinct. What it eats, it bursts into raw magic."
+  },
+  {
+    "id": "fire-mephit",
+    "name": "Fire Mephit",
+    "level": 5,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "flying",
+    "art": "fire-mephit",
+    "stats": {
+      "maxHp": 10,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 13,
+      "magic": 12,
+      "resilience": 0,
+      "speed": 4
+    },
+    "abilities": [
+      "mephit-claws"
+    ],
+    "drops": "mephit-drops",
+    "fleesAtZero": true,
+    "description": "A cinder imp with a message to carry, and no wish to stay for the reply."
   }
 ]
