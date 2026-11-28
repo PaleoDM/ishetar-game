@@ -10,7 +10,8 @@ Bases are read at run time from the local reference sheets (art-reference/sf2/, 
 comparison. A base on an SF2 enemy sheet is its map-size frames (present_mon.enemy_frames), put in SF2 order by
 the entry's `order`: indices into those frames, with "m" for a mirrored one; an entry with no SF2 base (the chest)
 has `base` None. An entry's `pal` names another
-palette in its module (a variant on the same pixels). Everything else comes from present_townsfolk.py (read only).
+palette in its module (a variant on the same pixels), and its `build` the arguments for the module's build() (a
+pass: Quetzi's A and B). `--ab quetzi quetzi-B` writes one sheet with both side by side (ch1-quetzi-AB.png). Everything else comes from present_townsfolk.py (read only).
 """
 import contextlib
 import importlib
@@ -134,12 +135,19 @@ CHARS = {
                 "PM's guess and is kept as a record.",
     },
     "quetzi": {
-        "name": "Quetzi", "module": "ch1_quetzi", "orig": "Quetzi", "hero": "lyra",
+        "name": "Quetzi, pass A", "module": "ch1_quetzi", "orig": "Quetzi", "hero": "lyra", "build": {"version": "A"},
         "base": ("enemy", "hydra", [2, 3, "4m", "5m", 4, 5, 0, 1]), "base_name": "the hydra (enemies), map-size frames",
-        "note": "A feathered serpent, upright: its body rises tall and thick from a compact base of teal coils, a broad "
-                "cream belly up its front, small hands at its chest, the head high with a crest of small gold horns and "
-                "yellow eyes, and great golden wings spread behind its upper body, yellow fading to orange and red at "
-                "the tips. The sway: the body, head and wings rise 1 px while the coils stay on the ground.",
+        "note": "Pass A, the first: a feathered serpent, its teal scales coiled wide on the ground in three loops with "
+                "the tail curling up, a cream belly up the front of its slim rising neck, a dragon's head with a crest "
+                "of small gold horns and yellow eyes, golden wings of feathers spread behind it, yellow fading to "
+                "orange and red at the tips. The sway: the neck, head and wings rise 1 px while the coils stay.",
+    },
+    "quetzi-B": {
+        "name": "Quetzi, pass B", "module": "ch1_quetzi", "orig": "Quetzi", "hero": "lyra", "build": {"version": "B"},
+        "base": ("enemy", "hydra", [2, 3, "4m", "5m", 4, 5, 0, 1]), "base_name": "the hydra (enemies), map-size frames",
+        "note": "Pass B, upright (the PM's note on A): the body rises tall and thick from a compact base of teal coils, "
+                "a broad cream belly up its front, small hands at its chest, the head high with its gold crest and "
+                "yellow eyes, bigger golden wings spread behind the upper body. The same sway.",
     },
     "treasure-chest": {
         "name": "Treasure chest", "module": "ch1_treasure_chest", "orig": "Treasure Chest", "hero": "vicas",
@@ -169,7 +177,7 @@ def base_images(spec):
 def build_sheet(cid):
     c = CHARS[cid]
     mod = importlib.import_module(c["module"])
-    fr = mod.build()
+    fr = mod.build(**c.get("build", {}))
     pal = getattr(mod, c.get("pal", "PAL"))
     me = {k: G.to_image(fr[k], pal) for k in ORDER}
     base = base_images(c["base"])
@@ -259,8 +267,75 @@ def build_sheet(cid):
     return out, lines
 
 
+def ab_sheet(ida, idb):
+    """Two passes of one character side by side: each one's 8 frames at 4x, 2x and 1x, and both beside the hero on
+    the game's grass and cobble at 1x and 3x; the user's four views once, under them."""
+    rows = []
+    for cid in (ida, idb):
+        c = CHARS[cid]
+        mod = importlib.import_module(c["module"])
+        fr = mod.build(**c.get("build", {}))
+        pal = getattr(mod, c.get("pal", "PAL"))
+        rows.append((c, {k: G.to_image(fr[k], pal) for k in ORDER}))
+    hr = PT.hero(rows[0][0]["hero"])
+    W = 1640
+    im = Image.new("RGBA", (W, 1800), BG)
+    d = ImageDraw.Draw(im)
+    y = 14
+    d.text((16, y), "%s and %s, side by side (24x24, the heroes' frame order)" % (rows[0][0]["name"], rows[1][0]["name"]),
+           font=PT.F, fill=INK)
+    y += 30
+    k = 4
+    for c, me in rows:
+        line = ""
+        for w in c["note"].split():
+            if len(line) + len(w) > 190:
+                d.text((16, y), line, font=PT.FS, fill=DIM)
+                y += 17
+                line = ""
+            line += w + " "
+        d.text((16, y), line, font=PT.FS, fill=DIM)
+        y += 20
+        x1 = 16 + 8 * (24 * k + 12) + 20
+        d.text((16, y), "%s: 4x" % c["name"], font=PT.FS, fill=INK)
+        d.text((x1, y), "1x, and 2x", font=PT.FS, fill=INK)
+        y += 18
+        im.alpha_composite(PT.on(BG, PT.strip([me[o] for o in ORDER], k, 12)), (16, y))
+        for i, l in enumerate(LABELS):
+            d.text((16 + i * (24 * k + 12), y + 24 * k + 3), l, font=PT.FS, fill=DIM)
+        im.alpha_composite(PT.strip([me[o] for o in ORDER], 1, 6), (x1, y + 10))
+        im.alpha_composite(PT.strip([me[o] for o in ORDER], 2, 8), (x1, y + 44))
+        y += 24 * k + 30
+    d.text((16, y), "Beside %s (approved), on the game's grass and cobble, 1x and 3x: pass A on top, pass B under it"
+           % PT.hr_name(rows[0][0]["hero"]), font=PT.FS, fill=INK)
+    y += 18
+    for c, me in rows:
+        sc = PT.scene(me, hr)
+        im.alpha_composite(sc, (16, y))
+        im.alpha_composite(sc.resize((sc.width * 3, sc.height * 3), Image.NEAREST), (16 + sc.width + 24, y))
+        d.text((16, y + sc.height + 4), c["name"], font=PT.FS, fill=DIM)
+        y += sc.height * 3 + 12
+    d.text((16, y), "The user's own sprite (Art Assets/Monster Sprites/%s *.png): South, East, North, West"
+           % rows[0][0]["orig"], font=PT.FS, fill=INK)
+    y += 18
+    x = 16
+    for p in PT.orig(rows[0][0]["orig"]):
+        t = PT.thumb(p, 220)
+        im.alpha_composite(PT.on((200, 200, 200, 255), t), (x, y))
+        x += t.width + 10
+    y += 236
+    im = im.crop((0, 0, W, y))
+    os.makedirs(SHEETS, exist_ok=True)
+    out = os.path.join(SHEETS, "ch1-%s-AB.png" % ida)
+    im.save(out)
+    return out
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    if "--ab" in sys.argv:
+        print("wrote", ab_sheet(*args[:2]))
+        sys.exit()
     for cid in (list(CHARS) if "--all" in sys.argv else args):
         out, lines = build_sheet(cid)
         print("wrote", out)
