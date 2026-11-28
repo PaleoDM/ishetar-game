@@ -21,10 +21,13 @@ const illustrations: string[] = [];
 const warps: string[] = [];
 const battles: string[] = [];
 const services: string[] = [];
+/** Answers to the next questions, in order (0 = the first choice). */
+let answers: number[] = [];
+const drops: string[][] = [];
 
 const host = (): StoryHost => ({
   say: async (lines) => void said.push(...lines.map((l) => l.text)),
-  ask: async () => 0,
+  ask: async () => answers.shift() ?? 0,
   wait: async () => undefined,
   refresh: () => undefined,
   illustration: async (id) => void illustrations.push(id),
@@ -79,6 +82,7 @@ async function winBattle(id: string) {
   }
   expect(checkOutcome(s)).toBe('victory');
   const done = concludeBattle(s, createRng(11), session.dropPity);
+  drops.push(done.drops.map((d) => d.itemId));
   applyHeroProgress(done.heroes);
   Object.assign(session.bag, done.bag);
   session.dropPity = done.nextBattleBonus;
@@ -132,9 +136,15 @@ describe('Chapter 1 plays start to finish', () => {
 
     // 4. Meris's plea at Dirty Gerty's
     expect(warps.at(-1)).toBe('ishetar-town 7,15');
+    expect(saidHas('Shut that door')).toBe(true); // Hrothgar and Meris speak first, so nobody stands silent
     expect(saidHas('hooded stranger')).toBe(true);
     expect(session.flags.plea_heard).toBe(true);
     expect(shown('meris') && shown('hrothgar')).toBe(true);
+
+    // Meris has a word for the party until the Caldrows are home
+    said.length = 0;
+    await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'meris' });
+    expect(saidHas('Please bring them home')).toBe(true);
 
     // Hrothgar's forge opens, and he speaks first the first time only
     await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'hrothgar' });
@@ -158,6 +168,7 @@ describe('Chapter 1 plays start to finish', () => {
     expect(saidHas('hunting paths')).toBe(true);
     // the optional ogre toll (O1)
     expect(shown('ogre-toll', 'shrine-road')).toBe(true);
+    answers = [1]; // refuse and fight
     await r.fire({ on: 'approach', map: 'shrine-road', entity: 'ogre-toll' });
     expect(saidHas('toll road')).toBe(true);
     await fightNext(r, 'ogre-toll');
@@ -221,7 +232,36 @@ describe('Chapter 1 plays start to finish', () => {
     expect(services.at(-1)).toBe('relearner');
     expect(saidHas('goes quiet')).toBe(true);
 
+    said.length = 0;
+    await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'meris' });
+    expect(saidHas('They\'re home')).toBe(true);
+
+    // every battle dropped something (D-053)
+    expect(drops).toHaveLength(4); // B1, the ogre toll, B2, B3
+    for (const d of drops) expect(d.length).toBeGreaterThanOrEqual(1);
+
     expect(partyMembers().length).toBe(5);
+  });
+
+  it('the ogre toll is a choice: pay in words (no fight), refuse (fight), or turn back (to the road below)', async () => {
+    const toll = async (answer: number) => {
+      replaceSession(newGameSession(c));
+      battles.length = 0;
+      warps.length = 0;
+      said.length = 0;
+      answers = [answer];
+      await new StoryRunner(host()).fire({ on: 'approach', map: 'shrine-road', entity: 'ogre-toll' });
+    };
+    await toll(0);
+    expect(battles).toEqual([]);
+    expect(session.flags).toMatchObject({ o1_cleared: true, o1_paid: true });
+    expect(saidHas('That is two')).toBe(true);
+    await toll(2);
+    expect(battles).toEqual([]);
+    expect(session.flags.o1_cleared).toBeUndefined();
+    expect(warps).toEqual(['shrine-road 11,30']);
+    await toll(1);
+    expect(battles).toEqual(['ogre-toll']);
   });
 
   it('a defeat at the gate puts the party back on its feet and starts the fight again', async () => {

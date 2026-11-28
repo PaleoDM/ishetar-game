@@ -57,5 +57,52 @@
         "text": "Let's keep that thought and keep walking."
       }
     ]
+  },
+  {
+    "id": "c1-ogre-pay",
+    "lines": [
+      {
+        "speaker": "thump",
+        "text": "We can pay in news. The apples are in, and the old bridge is mended."
+      },
+      {
+        "speaker": "ogre",
+        "text": "News. Hm. That's one."
+      },
+      {
+        "speaker": "rooker",
+        "text": "And a compliment about your brands. A sincere one. That is two."
+      },
+      {
+        "speaker": "ogre",
+        "text": "...Pass. Mind the road."
+      }
+    ]
+  },
+  {
+    "id": "c1-ogre-refuse",
+    "lines": [
+      {
+        "speaker": "azrael",
+        "text": "We're not paying anyone to walk to a shrine."
+      },
+      {
+        "speaker": "ogre",
+        "text": "Then it's two of you. We pick."
+      }
+    ]
+  },
+  {
+    "id": "c1-ogre-back",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "Not today. We'll take the path around."
+      },
+      {
+        "speaker": "ogre",
+        "text": "Smart. Small ones are always smart. At first."
+      }
+    ]
   }
 ]

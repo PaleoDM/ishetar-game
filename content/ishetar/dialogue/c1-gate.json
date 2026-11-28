@@ -90,5 +90,40 @@
         "text": "You'll scout beside me, where I can see you fall over."
       }
     ]
+  },
+  {
+    "id": "c1-gerty-arrive",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Shut that door, the draught's got teeth. Devils at the gate, was it? Finally."
+      },
+      {
+        "speaker": "meris",
+        "text": "Please. You were at the gate. I need a moment of your time."
+      }
+    ]
+  },
+  {
+    "id": "c1-meris-wait",
+    "lines": [
+      {
+        "speaker": "meris",
+        "text": "Please bring them home. I keep listening for the gate."
+      }
+    ]
+  },
+  {
+    "id": "c1-meris-after",
+    "lines": [
+      {
+        "speaker": "meris",
+        "text": "They're home. All four. I haven't found a way to say it yet."
+      },
+      {
+        "speaker": "talene",
+        "text": "You don't have to. We know."
+      }
+    ]
   }
 ]

@@ -99,8 +99,58 @@
         "dialogue": "c1-ogre-toll"
       },
       {
-        "do": "startBattle",
-        "encounter": "ogre-toll"
+        "do": "ask",
+        "line": {
+          "speaker": "ogre",
+          "text": "Well? Pay the toll, or we take it."
+        },
+        "choices": [
+          {
+            "label": "Pay in words",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c1-ogre-pay"
+              },
+              {
+                "do": "setFlag",
+                "flag": "o1_cleared"
+              },
+              {
+                "do": "setFlag",
+                "flag": "o1_paid"
+              }
+            ]
+          },
+          {
+            "label": "Refuse and fight",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c1-ogre-refuse"
+              },
+              {
+                "do": "startBattle",
+                "encounter": "ogre-toll"
+              }
+            ]
+          },
+          {
+            "label": "Turn back",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c1-ogre-back"
+              },
+              {
+                "do": "warp",
+                "map": "shrine-road",
+                "spot": "toll-front",
+                "facing": "down"
+              }
+            ]
+          }
+        ]
       }
     ]
   },
