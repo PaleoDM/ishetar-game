@@ -18,11 +18,7 @@ mkdirSync(ROUNDS, { recursive: true });
 
 /** The round's sheets and the references each one carries. */
 const SHEETS = {
-  'r2-lyra': {
-    sprite: `${ARCHIVE}Character Sprites/Lyra South.png`,
-    r1: `${ROUNDS}r2-lyra-r1a@4x.png`,
-  },
-  'r2-tibbets': { ref: `${ARCHIVE}Monster Portraits/Miss Tibbets.png` },
+  'r3-tibbets': { ref: `${ARCHIVE}Monster Portraits/Miss Tibbets.png`, r2: `${ROUNDS}r3-tibbets-r2a@4x.png` },
 };
 const dataUrl = (f) => `data:image/png;base64,${readFileSync(f).toString('base64')}`;
 

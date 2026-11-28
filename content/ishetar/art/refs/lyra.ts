@@ -11,8 +11,10 @@ import { S, dots, layer, m, st, type HeroRef } from './common';
  *
  * Every part is an authored stamp (D-085): a hand-placed grid in her palette, pinned to its joint by
  * its pivot pixel (the two numbers after each grid). The haft is the one straight line. Each layer
- * is outlined on its own, then stacked back to front. The braids are gone (D-085); round 1 offers two
- * hair-back stamps, HAIR_A and HAIR_B, for the user to choose between.
+ * is outlined on its own, then stacked back to front.
+ *
+ * APPROVED (D-085): hair A (round 1), face 1 and the slim pauldrons (round 2). She is the quality
+ * anchor for the other heroes; what makes her work is written into the style guide (§6).
  */
 export const LYRA_PAL: Palette = {
   K: 0x301820, // ink
@@ -335,15 +337,11 @@ const EAR_L = st(
   4,
 );
 /**
- * Faces (round 2): fringe, eyes, freckles, mouth, one grid each, pinned at the neck. They vary how
- * far they go toward the old sprite's face, whose life is its tall dark eyes against bright skin.
- *   1  light touch: taller eyes with the catchlight on the lit side, a nose shadow, the cheek and
- *      jaw shaded away from the light, the freckles moved below the eyes
- *   2  further: face 1 plus an outer lash on each eye, rosy freckled cheeks and a small smile
- *   3  furthest: the fringe parts higher so the face is bigger and brighter, tall eyes set wide,
- *      the hair's shadow framing the cheeks, a small mouth
+ * The face (approved, round 2's face 1): the fringe parted at the centre, tall 2x3 eyes with the
+ * catchlight on the lit side of both, a nose shadow, the cheek and jaw shaded away from the light,
+ * the freckles below the eyes, a two-pixel mouth.
  */
-const FACE_1 = st(
+const FACE = st(
   `
   ....hhhhhhhh....
   ..hhHHIIHHHHhh..
@@ -366,54 +364,6 @@ const FACE_1 = st(
   8,
   16,
 );
-const FACE_2 = st(
-  `
-  ....hhhhhhhh....
-  ..hhHHIIHHHHhh..
-  .hHHIIHHHHHHHHh.
-  hHHIIHHHhHHHHHHh
-  hHIHHHHhsHHHHHHh
-  hHHHHHhsSsHHHHhh
-  hHHHHhsSSSsHHHhh
-  hHHHhsSSSSSsHHhh
-  hHHhsSSSSSSSsHhh
-  hHhsKKKSSSSKKKhh
-  hHhsSUKSSSSUKShh
-  hhhsSKKSSSSKKshh
-  .hhSssSSSsSssSh.
-  .hhSSSSsSSsSSsh.
-  ..hhSSSSssSSsh..
-  ...hhSSSSSSss...
-  .......ssss.....
-`,
-  8,
-  16,
-);
-const FACE_3 = st(
-  `
-  ....hhhhhhhh....
-  ..hhHHIIHHHHhh..
-  .hHHIIHhHHHHHHh.
-  hHHIIHhsSHHHHHHh
-  hHIHHhsSSsHHHHHh
-  hHHHhsSSSSsHHHhh
-  hHHhsSSSSSSsHHhh
-  hHhsSSSSSSSSsHhh
-  hHhSSSSSSSSSShhh
-  hhsSKKSSSSKKShhh
-  hhsSUKSSSSUKSsh.
-  hhsSKKSSSSKKSsh.
-  .hsSSsSSSSSsSsh.
-  .hhSSSSSSSSSSsh.
-  ..hhSSSssSSSsh..
-  ...hhSSSSSSss...
-  .......ssss.....
-`,
-  8,
-  16,
-);
-export type LyraFace = 1 | 2 | 3;
-const FACES: Record<LyraFace, Stamp> = { 1: FACE_1, 2: FACE_2, 3: FACE_3 };
 /** The teacup. */
 const TEACUP = st(
   `
@@ -472,7 +422,7 @@ const MACE_HEAD = st(
   4,
 );
 
-function lyraFront(weapon: 'sun' | 'plain', face: LyraFace): Img {
+function lyraFront(weapon: 'sun' | 'plain'): Img {
   const J = LYRA_JOINTS;
   const R = m; // the mirrored joint on her left (the viewer's right)
   return compose(S, S, [
@@ -505,7 +455,7 @@ function lyraFront(weapon: 'sun' | 'plain', face: LyraFace): Img {
       pin(l, EAR_L, J.earL);
       pin(l, flipStamp(EAR_L), R(J.earL));
     }),
-    layer(OUT, (l) => pin(l, FACES[face], J.neck)),
+    layer(OUT, (l) => pin(l, FACE, J.neck)),
     layer(OUT, (l) => pin(l, TEACUP, J.cupWrist)),
     layer(OUT, (l) => pin(l, HAND, J.cupWrist)),
     // the weapon: the haft (a straight line) with two gold bands, the head, the hand on the haft
@@ -526,29 +476,26 @@ export const LYRA: HeroRef = {
   role: 'Healer and support: long-reach heals, cleansing, group buffs, a divine burst.',
   palette: LYRA_PAL,
   joints: LYRA_JOINTS,
-  draw: () => lyraFront('sun', 2),
-  variants: [
-    { id: 'early', label: 'face 2, before the sun morningstar', draw: () => lyraFront('plain', 2) },
-    { id: 'face-1', label: 'face 1 (light touch)', draw: () => lyraFront('sun', 1) },
-    { id: 'face-3', label: 'face 3 (toward the old sprite)', draw: () => lyraFront('sun', 3) },
-  ],
+  draw: () => lyraFront('sun'),
+  variants: [{ id: 'early', label: 'before the sun morningstar', draw: () => lyraFront('plain') }],
   source: 'Character Portraits/Lyra Portrait.png',
   sprite: 'Character Sprites/Lyra South.png',
   notes: {
     kept: [
-      'Long wavy copper hair, the long elf ears, freckles.',
-      'Bronze-gold plate (big layered pauldrons, gorget, vambraces) over grey mail; the white surcoat with the Dawnfather\'s gold sun; the brown belt.',
+      'Copper hair, the long elf ears, freckles.',
+      'Bronze-gold plate (slim layered pauldrons, gorget, vambraces) over grey mail; the white surcoat with the Dawnfather\'s gold sun; the brown belt.',
       'The teacup, raised in her right hand, and the tall sun-headed morningstar.',
-      'Round 1 (D-085): every part is now an authored stamp. Everything but the hair is the approved drawing, pixel for pixel.',
+      'Every part is an authored stamp (D-085). Approved: hair A (round 1), face 1 and the slim pauldrons (round 2).',
     ],
     simplified: [
       'Her closed, sipping eyes become calm open eyes: the battle frames need her looking at the fight.',
       'The cup is a few pixels of white; the morningstar\'s head is a sun disc with eight spikes.',
       'Below the waist (not in the portrait) the armour is invented to match: tassets, mail thighs, greaves, sabatons.',
-      'Round 1 hair: A is a jaw-length bob that curls under above the pauldrons. B keeps the long hair: it falls behind the shoulders and pauldrons, shows beside her right arm and past the haft on her left, as in the original sprite.',
+      'Her long hair becomes a jaw-length bob that curls under above the pauldrons (the user\'s pick).',
+      'The face takes the old sprite\'s life at our scale: tall dark eyes with a catchlight on the lit side, the jaw shaded away from the light.',
     ],
     dropped: [
-      'The braids down the front of her shoulders (the user, D-085).',
+      'The braids down the front of her shoulders, and the beefy pauldrons (the user, D-085).',
       'The greenhouse background.',
       'The sun morningstar is canon gear from Chapter 8 (Vero and Deft), so it\'s a part swap: until then she carries a plain flanged mace on the same haft.',
     ],

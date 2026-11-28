@@ -261,90 +261,40 @@ async function roundSheet(id: string, src: Record<string, string>): Promise<stri
     ctx.drawImage(im, sx, sy, sw, sh, x, y, w, h);
   };
   const crisp = (im: CanvasImageSource, x: number, y: number, s: number, sx: number, sy: number, sw: number, sh: number, bg = COL.panel) => tile(im, x, y, sw * s, sh * s, sx, sy, sw, sh, bg);
-  if (id === 'r2-lyra') {
+  if (id === 'r3-tibbets') {
     c.width = 1136;
-    c.height = 1240;
+    c.height = 1000;
     ctx.fillStyle = COL.bg;
     ctx.fillRect(0, 0, c.width, c.height);
-    label('ROUND 2 - LYRA: the face, slimmer pauldrons', 16, 12, 34, COL.white);
-    const f1 = pack.get('ref-lyra-face-1')!;
-    const f2 = pack.get('ref-lyra')!;
-    const f3 = pack.get('ref-lyra-face-3')!;
-    const e2 = pack.get('ref-lyra-early')!;
-    const X = [16, 296, 576, 856];
-    label('FACE 1', X[0], 64, 34);
-    label('FACE 2 *', X[1], 64, 34);
-    label('FACE 3', X[2], 64, 34);
-    label('ROUND 1 A', X[3], 70, 26, COL.gray);
-    [f1, f2, f3].forEach((im, i) => crisp(im, X[i], 108, 4, 0, 0, 64, 64));
-    if (imgs.r1) tile(imgs.r1, X[3], 108, 256, 256);
-    label('the head at 8x', 16, 384, 26, COL.white);
-    [f1, f2, f3].forEach((im, i) => crisp(im, X[i], 424, 8, 16, 6, 32, 32));
-    label('OLD SPRITE', X[3], 384, 26, COL.gray);
-    if (imgs.sprite) {
-      ctx.fillStyle = COL.panel;
-      ctx.fillRect(X[3], 424, 256, 256);
-      ctx.drawImage(imgs.sprite, 196, 84, 176, 176, X[3], 424, 256, 256);
-    }
-    label('face 2, early', X[0], 704, 22);
-    crisp(e2, X[0], 738, 4, 0, 0, 64, 64);
-    label('old sprite, whole', X[1], 704, 22, COL.gray);
-    if (imgs.sprite) {
-      ctx.fillStyle = COL.panel;
-      ctx.fillRect(X[1], 738, 256, 256);
-      ctx.drawImage(imgs.sprite, 112, 56, 300, 330, X[1] + 12, 738, 233, 256);
-    }
-    label('1x, as in the game', X[2], 704, 22, COL.white);
-    [f1, f2, f3, e2].forEach((im, i) => {
-      tile(im, X[2] + i * 72, 738, 64, 64);
-      label(['1', '2', '3', '2e'][i], X[2] + i * 72, 806, 20, COL.gray);
-    });
-    label('2x', X[2], 846, 22, COL.white);
-    [f1, f2, f3].forEach((im, i) => crisp(im, X[2] + i * 136, 878, 2, 0, 0, 64, 64));
-    label('* recommended. Hair A, and everything but the face and', 16, 1024, 22, COL.gray);
-    label('  pauldrons, is round 1 pixel for pixel.', 16, 1052, 22, COL.gray);
-    label('1 light touch: tall eyes, lit-side catchlight, jaw shade  (7/10)', 16, 1092, 22, COL.gray);
-    label('2 + outer lashes, rosy freckles, a small smile          (7.5/10)', 16, 1120, 22, COL.gray);
-    label('3 toward the old sprite: higher fringe, bigger brighter', 16, 1148, 22, COL.gray);
-    label('  face, eyes set wide                                    (6.5/10)', 16, 1176, 22, COL.gray);
-  } else if (id === 'r2-tibbets') {
-    c.width = 1136;
-    c.height = 1040;
-    ctx.fillStyle = COL.bg;
-    ctx.fillRect(0, 0, c.width, c.height);
-    label('ROUND 2 - MISS TIBBETS: the bust (64x96)', 16, 12, 34, COL.white);
-    const a = pack.get(PortraitKey.missTibbetsBust)!;
-    const b = pack.get(TIBBETS_VARIANTS[0].key)!;
-    label('A', 16, 64, 40);
-    label('B (stars)', 296, 64, 34);
+    label('ROUND 3 - MISS TIBBETS: three-quarter, side-lit', 16, 12, 34, COL.white);
+    const sf2 = pack.get(PortraitKey.missTibbetsBust)!;
+    const real = pack.get(TIBBETS_VARIANTS[0].key)!;
+    const BLUE = '#2038a0';
+    label('A: realism', 16, 64, 34);
+    label('B: SF2 style', 296, 64, 34);
     label('REFERENCE', 576, 70, 26, COL.gray);
-    crisp(a, 16, 112, 4, 0, 0, 64, 96);
-    crisp(b, 296, 112, 4, 0, 0, 64, 96);
+    label('ROUND 2 A', 856, 70, 26, COL.gray);
+    crisp(real, 16, 112, 4, 0, 0, 64, 96, BLUE);
+    crisp(sf2, 296, 112, 4, 0, 0, 64, 96, BLUE);
     if (imgs.ref) {
       ctx.imageSmoothingEnabled = true;
       ctx.drawImage(imgs.ref, 576, 112, 271, 384);
       ctx.imageSmoothingEnabled = false;
     }
-    label('1x', 880, 70, 26, COL.white);
-    tile(a, 880, 112, 64, 96);
-    tile(b, 960, 112, 64, 96);
-    label('2x', 880, 230, 26, COL.white);
-    crisp(a, 880, 268, 2, 0, 0, 64, 96);
-    label('in the save screen\'s left column (mock, 2x)', 16, 520, 26, COL.white);
-    for (const [i, im] of [a, b].entries()) {
-      const x = 16 + i * 280;
-      ctx.fillStyle = '#f8f8f8';
-      ctx.fillRect(x, 560, 152, 216);
-      ctx.fillStyle = '#2038a0';
-      ctx.fillRect(x + 4, 564, 144, 208);
-      crisp(im, x + 12, 572, 2, 0, 0, 64, 96, '#2038a0');
-    }
-    label('A: on the window\'s blue, like the other portraits   (6/10)', 16, 800, 22, COL.gray);
-    label('B: the same bust over her starry night               (6/10)', 16, 828, 22, COL.gray);
-    label('Kept: topknot and blue tie, the long up-swept ears, pale', 16, 868, 22, COL.gray);
-    label('blue eyes under straight brows, the lined face, the smile,', 16, 896, 22, COL.gray);
-    label('loose strands, violet wrap robe with pale lapels, red pin.', 16, 924, 22, COL.gray);
-    label('64 wide, not 80: the save column fits 64 at 1x (Q-11).', 16, 964, 22, COL.gray);
+    if (imgs.r2) tile(imgs.r2, 856, 112, 256, 384);
+    label('the face at 8x', 16, 516, 26, COL.white);
+    crisp(real, 16, 556, 8, 14, 18, 32, 34, BLUE);
+    crisp(sf2, 296, 556, 8, 14, 18, 32, 34, BLUE);
+    label('1x', 576, 516, 26, COL.white);
+    tile(real, 576, 556, 64, 96, 0, 0, 64, 96, BLUE);
+    tile(sf2, 656, 556, 64, 96, 0, 0, 64, 96, BLUE);
+    label('2x', 760, 516, 26, COL.white);
+    crisp(sf2, 760, 556, 2, 0, 0, 64, 96, BLUE);
+    label('A: five-tone skin, forehead lines and crow\'s feet as', 16, 840, 22, COL.gray);
+    label('   shadow clusters, a closed knowing grin       (6.5/10)', 16, 868, 22, COL.gray);
+    label('B: the same light and shapes, a clean forehead, the', 16, 900, 22, COL.gray);
+    label('   grin open on a glimpse of teeth              (7/10)', 16, 928, 22, COL.gray);
+    label('Both: turned toward the save cards, key light upper left, short neck.', 16, 960, 22, COL.gray);
   }
   return c.toDataURL('image/png');
 }
