@@ -283,8 +283,7 @@ SHADE = {15: [(13, "zzzzzzzzzzzzzzzzzzzzzzz")], 16: [(12, "zz"), (17, "z"), (22,
          23: [(11, "z")], 24: [(11, "z")], 25: [(11, "z")],
          28: [(13, "xSSSx"), (30, "zz")], 29: [(12, "xSSSSx"), (30, "zzg")], 30: [(12, "zxxSxz"), (30, "zgg")],
          31: [(12, "zzzzxz"), (29, "zzgg"), (22, "m")], 32: [(12, "gzzz"), (21, "m"), (29, "zgg")],
-         33: [(13, "ggz"), (20, "m"), (30, "gg")], 34: [(14, "gz"), (19, "m")],
-         16 + 0: [(12, "zz"), (17, "z"), (22, "z"), (30, "z"), (35, "zz")]}
+         33: [(13, "ggz"), (20, "m"), (30, "gg")], 34: [(14, "gz"), (19, "m")]}
 # the elder's brow: two furrows across the forehead, each lit below, bark-like
 WRINKLES = {16: [(15, "gmgg"), (24, "gmmg")], 17: [(15, "SS"), (25, "SS")], 18: [(17, "gg"), (24, "gmg")]}
 

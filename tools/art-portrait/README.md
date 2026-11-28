@@ -355,3 +355,24 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.07-0.08, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.10-0.12, against 0.13-0.29 (min 0.10).
 - **Density:** mean cluster 4.6 px, 316 one-pixel clusters. **Contrast:** the luminance spread is 61.5, under SF2's p10 (64.8) and inside its range.
+
+## Provenance: Kareth Varn, pass 1 (D-103, by hand; Chapter 2)
+
+**Base:** Shining Force II, Chaz, `art-reference/sf2/full/chaz.png`, not mirrored (his face already turns toward the text box). No character art exists; the design follows the map sprite (long grey hair gone straw-pale, weathered skin, battered steel pauldrons, the faded crimson gambeson where his breastplate was, a small gold sigil for the oath; no helm) and his lines in the Vale (an old paladin, tired, still bound).
+
+**Kept from the base (construction only):**
+- a long, narrow face turned toward the text box, between two curtains of long hair parted in the middle and falling to the frame's foot
+- the eye line (rows 22-28), a long nose, a moustache over the chin, the chin at row 46 over a neck
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of his own, after the map sprite. The hair's sheen is the eye whites, the steel's glint and the scar; the steel's mid is his irises; the skin's shadow is the Red Vale's dusk behind him; the gambeson's shade is the backdrop's lower band and his mouth.
+- **Hair:** lank straw-grey, every pixel's strand set by where it leaves the parting (radiating over the skull, then falling straight with a sway), its tone from a hand-typed strand profile; the locks darken toward the face, at the back of the head and behind the neck, the far side greyer, a sheen dithered across the crown, a few strands across the brow, the ends thinning at the frame's edges. Chaz's hair is dark green-brown and curly under a gold headband.
+- **Face:** an old soldier's, gaunt: deep sockets, heavy level brows, weary steel-blue eyes under a heavy lid with bags beneath, a lit cheekbone over a hollow cheek, lines from the nose to the mouth, an old scar in a pale line on the far cheek, a long straight nose, a grizzled jaw (dithered grey stubble) and a drooping grey moustache. Chaz is younger, with round blue eyes and a dark moustache.
+- **Expressions:** the talking mouth (teeth, a dark interior) and the closed eyes (lids in skin, the lash a downward arc, the bags kept) are new drawings.
+- **Below:** a sinewy neck in the jaw's shadow, the crimson gambeson quilted in diamonds with the oath's gold sigil, and battered steel pauldrons in lames at the corners. Chaz wears a gold-trimmed collar.
+- **Backdrop:** the Red Vale's dusk over dark crimson. Chaz's is a green field.
+
+**Measured** (`python3 -I measure.py out/kareth-portrait.png --base chaz`):
+- **Ink only (L < 30):** 0.04-0.05, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.11-0.12, against 0.13-0.29 (min 0.10).
+- **Density:** mean cluster 3.8 px, 484 one-pixel clusters. **Contrast:** the luminance spread is 62.8, under SF2's p10 (64.8) and inside its range.
