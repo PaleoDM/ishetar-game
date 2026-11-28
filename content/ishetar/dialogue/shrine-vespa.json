@@ -1,6 +1,6 @@
 [
   {
-    "id": "c1-vespa-greet",
+    "id": "shrine-vespa-greet",
     "lines": [
       {
         "speaker": "vespa",
@@ -13,7 +13,7 @@
     ]
   },
   {
-    "id": "c1-vespa-rest-done",
+    "id": "shrine-vespa-rest-done",
     "lines": [
       {
         "speaker": "vespa",

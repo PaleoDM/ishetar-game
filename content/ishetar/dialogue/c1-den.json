@@ -1,68 +1,69 @@
 [
   {
-    "id": "c1-den-before",
+    "id": "c1-den-sealed",
     "lines": [
       {
-        "speaker": "thump",
-        "text": "The ground's wrong here. Something mean has made a home."
-      },
-      {
-        "speaker": "vicas",
-        "text": "Dogs. Big ones. I smell them."
-      },
-      {
-        "speaker": "lyra",
-        "text": "Stay close. Spread out when it starts."
+        "text": "A powerful stench of fire and brimstone permeates this cave."
       }
     ]
   },
   {
-    "id": "c1-den-fae",
+    "id": "c1-den-enter",
     "lines": [
       {
-        "speaker": "minor-key",
-        "text": "Please, no more blades. We were only passing through. The bites were not kind."
+        "label": "Wilderness",
+        "text": "...growl..."
       },
       {
-        "speaker": "lyra",
-        "text": "You're poisoned. Hold still."
-      },
-      {
-        "speaker": "major-chord",
-        "text": "We are the Thornsong. Do not owe us. We would rather owe you nothing, too."
-      },
-      {
-        "speaker": "minor-key",
-        "text": "Vessan was once a champion of the Archeart. Remember that when you see what it is now."
-      },
-      {
-        "speaker": "major-chord",
-        "text": "Take the hounds' hearts. That shrine will want a flame that burns holy."
-      },
-      {
-        "speaker": "minor-key",
-        "text": "We will speak well of Ishetar when we are asked."
+        "label": "Wilderness",
+        "text": "Something large is hunting you. No, somethings!"
       }
     ]
   },
   {
-    "id": "c1-den-harvest",
+    "id": "c1-den-intro",
     "lines": [
       {
-        "speaker": "thump",
-        "text": "Steady. Cut along the sternum. There. Oh, look at that."
+        "speaker": "vicas",
+        "text": "We've got a family waiting on us. Let's not do anything too crazy."
       },
       {
-        "speaker": "vicas",
-        "text": "Clean work. Wrap them. They'll stay warm a while."
+        "speaker": "thump",
+        "text": "These beasts don't belong this close to Ishetar."
+      },
+      {
+        "speaker": "azrael",
+        "text": "If we leave them, they'll just cause trouble later."
       },
       {
         "speaker": "rooker",
-        "text": "I'd like it noted that I do not enjoy this part."
+        "text": "Monster parts are powerful spell components..."
       },
       {
-        "speaker": "thump",
-        "text": "Noted. Next time you can hold the lantern."
+        "speaker": "lyra",
+        "text": "Then let's do this. By the book. No mistakes."
+      },
+      {
+        "text": "Roll for Initiative!"
+      }
+    ]
+  },
+  {
+    "id": "c1-den-win",
+    "lines": [
+      {
+        "text": "The monsters are felled, and all is quiet once more..."
+      },
+      {
+        "text": "The heroes take the hounds' hearts."
+      }
+    ]
+  },
+  {
+    "id": "c1-den-cleared",
+    "lines": [
+      {
+        "text": "The path is now safe, thanks to you!"
       }
     ]
   }

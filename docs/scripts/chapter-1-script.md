@@ -14,93 +14,175 @@ Lines are in play order. The italic line under each scene name says where and wh
 ---
 <!-- script-begins -->
 
-# Part 1. A morning in Ishetar
+# Part 1. Ishetar before the gate
 
-## 1. The opening: Ishetar from the monument <!-- scene:opening -->
+## 1. The title screen <!-- scene:title -->
 
-*Plays when a new game starts, before the town appears: a full-screen picture of the sea-star monument with the narration, then one line in town.*
+*The first screen, from power-on: the user's Defenders of Ishetar art, the prompt and the credit.*
 
-*A full-screen picture (monument-sea-star) with narration:*
+**Title screen:** Press Start <!-- t:title.prompt -->
 
-**Narration:** Autumn, 1136 TA. Fifty-four years since a stubborn colony put down roots on the wild Ekkorai coast. <!-- i:c1-opening.1 -->
+**Title screen:** By Carlos Mauricio Peredo <!-- t:title.credit -->
 
-**Narration:** High above the misty cliffs, five heroes of granite stand locked against a sea star, and look down at what they started. <!-- i:c1-opening.2 -->
+## 2. Miss Tibbets's save screen <!-- scene:save-screen -->
 
-**Narration:** Ishetar has grown strong. Strong enough to dream of standing on its own. <!-- i:c1-opening.3 -->
+*After Press Start. She says her three lines, then asks the question and the three slots appear. Picking a filled slot, an empty slot, deleting, and copying a save in or out each have their own words.*
 
-**Narration:** But the Empire's princes have gone to war, and the supply ships have stopped coming. <!-- i:c1-opening.4 -->
+**Miss Tibbets:** Oh good; you're finally here! <!-- t:tibbets.intro.1 -->
 
-**Narration:** Morning in Ishetar. Around town, a few people are about their day. <!-- e:c1-opening.1 -->
+**Miss Tibbets:** My name is Miss Tibbets, and I've been looking for an adventurer just like you... <!-- t:tibbets.intro.2 -->
 
-## 2. Vicas's clinic (Azrael drops by) <!-- scene:vig-vicas -->
+**Miss Tibbets:** Now now, you can't expect an old woman to remember every adventurer... <!-- t:tibbets.intro.3 -->
 
-*Optional morning scene. Walk past the clinic in the south-west corner of town.*
+**Miss Tibbets:** Tell me, have I sent you on a quest already? <!-- t:tibbets.ask -->
 
-**Old Man:** Ow. Doc, it was fine yesterday. <!-- d:c1-vig-vicas.1 -->
+**Miss Tibbets:** Which tale shall we continue? <!-- t:tibbets.continue -->
 
-**Vicas:** It was fine yesterday because you were lying down. Hold still. <!-- d:c1-vig-vicas.2 -->
+**Miss Tibbets:** Continue / Export / Delete <!-- t:tibbets.slot-menu -->
 
-**Vicas:** There. Shoulder's home. Don't lift anything you can't name. <!-- d:c1-vig-vicas.3 -->
+**Miss Tibbets:** Delete Slot {n}? This cannot be undone. <!-- t:tibbets.delete-ask -->
 
-**Old Man:** Thank you, Doc. You never say it's nothing. <!-- d:c1-vig-vicas.4 -->
+**Miss Tibbets:** Slot {n} is empty again. <!-- t:tibbets.deleted -->
 
-**Vicas:** Nothing is a thing I've yet to find on a body. <!-- d:c1-vig-vicas.5 -->
+**Miss Tibbets:** Begin a new adventure in slot {n}? <!-- t:tibbets.new-ask -->
 
-**Azrael:** Morning, Vicas. Any more work for me, or just for your bandages? <!-- d:c1-vig-azrael.1 -->
+**Miss Tibbets:** Begin / Not yet <!-- t:tibbets.new-ask.choices -->
 
-**Vicas:** You're standing in my light, boy. <!-- d:c1-vig-azrael.2 -->
+**Miss Tibbets:** I can read it. Which slot should I copy it into? <!-- t:tibbets.import-where -->
 
-**Azrael:** I'm walking the wall at noon. I wanted to be seen being useful first. <!-- d:c1-vig-azrael.3 -->
+**Miss Tibbets:** Slot {n} already holds a save. Replace it? <!-- t:tibbets.import-replace -->
 
-**Vicas:** Then be seen on the wall. Go. <!-- d:c1-vig-azrael.4 -->
+**Miss Tibbets:** Done. Slot {n} holds your save. <!-- t:tibbets.imported -->
 
-**Azrael:** Yes, sir. I mean, going. <!-- d:c1-vig-azrael.5 -->
+**Miss Tibbets:** I couldn't read that slot, so I can't copy it out. <!-- t:tibbets.export-fail -->
 
-## 3. Rooker and Sombra at the library <!-- scene:vig-rooker -->
+**Miss Tibbets:** I can't open that slot. It is damaged. <!-- t:tibbets.load-fail -->
 
-*Optional morning scene. Walk up to the library door in the north-east of town.*
+## 3. Choosing your hero <!-- scene:hero-choice -->
 
-**Rooker:** Sombra. The book. It was due when the maples were green. <!-- d:c1-vig-rooker.1 -->
+*After New Game: Miss Tibbets asks which of the heroes you are, the five portraits are labelled, and she names your pick.*
 
-**Sombra:** Rooker. The book has been due since before you could read the bindings upside down. <!-- d:c1-vig-rooker.2 -->
+**Miss Tibbets:** Oh, a new adventurer! Which of our heroes are you? <!-- t:tibbets.hero-ask -->
 
-**Rooker:** You keep a ledger of my sins and call it a library. <!-- d:c1-vig-rooker.3 -->
+**Hero labels:** Rogue / Cleric / Mage / Druid / Monk <!-- t:herochoice.labels -->
 
-**Sombra:** The ledger is the library. Return it, or I start charging in sarcasm. <!-- d:c1-vig-rooker.4 -->
+**Miss Tibbets:** A new tale begins, and {hero} shall be our protagonist! <!-- t:tibbets.picked -->
 
-**Rooker:** ...It's in my coat. I'm not pleased about this. <!-- d:c1-vig-rooker.5 -->
+## 4. The opening: Miss Tibbets under the maple <!-- scene:opening -->
 
-## 4. Lyra's tea cart <!-- scene:vig-lyra -->
+*Plays when a new game starts, after the hero is chosen, before the town appears: the maple picture with its falling leaves and Miss Tibbets telling the four opening lines.*
 
-*Optional morning scene. Walk past Lyra's tea cart, just south of Dirty Gerty's.*
+*A full-screen picture (maple) with narration:*
 
-**Lyra:** Another cup? The leaves are fresh. <!-- d:c1-vig-lyra.1 -->
+**Miss Tibbets:** Welcome to Ekkorai, a remote land overrun with demons, celestials, and fey. <!-- t:opening.1 -->
 
-**Young Man:** I'm sixteen, and I don't know what to do with my life. Is that stupid? <!-- d:c1-vig-lyra.2 -->
+**Miss Tibbets:** The town of Ishetar clings to survival here, isolated and far from any aid. <!-- t:opening.2 -->
 
-**Lyra:** No. It's honest. What did you do yesterday that you didn't want to stop? <!-- d:c1-vig-lyra.3 -->
+**Miss Tibbets:** Thankfully for Lady Rowena, a few heroes call Ishetar home. <!-- t:opening.3 -->
 
-**Young Man:** ...I fixed the gate hinge. It stopped squeaking and I just stood there. <!-- d:c1-vig-lyra.4 -->
+**Miss Tibbets:** Now then, let's begin your adventure! <!-- t:opening.4 -->
 
-**Lyra:** Then start with the gate. Drink your tea. <!-- d:c1-vig-lyra.5 -->
+## 5. The people of Ishetar, before the gate battle <!-- scene:town-people -->
 
-## 5. Thump and the autumn leaves <!-- scene:vig-thump -->
+*Walk around town before the gate battle and talk to everyone: Lady Rowena at the mansion, the two gate guards, Azzana the Baker, Gertrude, the Young Boy and Young Girl, Pelor's shrine, and the other four heroes at the well (the hero you chose is the one you walk as).*
 
-*Optional morning scene. Walk past Thump and the drying leaves below Dirty Gerty's.*
+*The player is asked:*
 
-**Thump:** Red here, gold there, and one bold orange that thinks it's the sun. I'll leave that one alone. <!-- d:c1-vig-thump.1 -->
+**Choice 1:** Yes <!-- e:c1-shrine-pelor.3 -->
 
-**Baker:** Thump! Biscuit for the painter. <!-- d:c1-vig-thump.2 -->
+**Choice 2:** No <!-- e:c1-shrine-pelor.4 -->
 
-**Thump:** Oh, bless you. Look, the whole hill's drying. I only helped a little. <!-- d:c1-vig-thump.3 -->
+**Lady Rowena:** Oh {hero}, nice to see you! I heard there was some trouble at the south gate. Would you mind checking it out? <!-- t:town.rowena.1 -->
 
-**Baker:** You say that every autumn. <!-- d:c1-vig-thump.4 -->
+**Lady Rowena:** Ishetar is a small town, but it was built in a tumultuous region. <!-- t:town.rowena.2 -->
 
-**Thump:** And every autumn it's true. The trees do the real work. <!-- d:c1-vig-thump.5 -->
+**Lady Rowena:** For centuries, devil and celestial forces battled here. When they called a truce, it was given to the fey for 1,000 years! <!-- t:town.rowena.3 -->
 
-## 6. Signs around town, and the barred north gate <!-- scene:signs -->
+**Town Guard:** Sorry {hero}, the North road isn't safe. It passes too close to the Red Vale! <!-- t:town.guard-north.1 -->
 
-*Optional. Read the signs outside Dirty Gerty's, the forge and the library; or walk to the north gate before Meris has been heard (the way is barred).*
+**Town Guard:** Sorry {hero}, the East road isn't safe. There are many wild creatures in the wilderness! <!-- t:town.guard-east.1 -->
+
+**Shrine:** *You burn your offering at the shrine. You find yourself fully rested.* <!-- t:town.shrine.rest -->
+
+**Shrine:** Would you like to record your progress for the bards? <!-- t:town.shrine.ask -->
+
+**Shrine:** Overwrite {hero}'s tale in Slot {n}? <!-- t:town.shrine.overwrite -->
+
+**Shrine:** *Your progress has been recorded by the bards.* <!-- t:town.shrine.saved -->
+
+**Shrine:** *The bards seem distracted. Your progress could not be recorded.* <!-- t:town.shrine.save-fail -->
+
+**Azzana:** Did you see Thump this morning? He paints the Fall colors on all the leaves, you know! <!-- t:town.baker.1 -->
+
+**Gertrude:** Winter's coming and no supply ships from the Empire... we'll have to rely on each other, as always. <!-- t:town.gertrude.1 -->
+
+**Young Boy:** Wow, are you one of the heroes? I heard you can beat up demons! <!-- t:town.boy.1 -->
+
+**Young Girl:** Mama says Gatekeeper's Remembrance Day is almost here. We have to leave offerings for the departed! <!-- t:town.girl.1 -->
+
+**Vicas:** I sure hope this is just a social call...don't tell me you've been in a scrap without me! <!-- t:town.hero.vicas -->
+
+**Rooker:** Hey! I'm busy pondering the arcane...don't distract me! <!-- t:town.hero.rooker -->
+
+**Lyra:** The light of the Dawnfather truly spoils us on this fine Autumn day! <!-- t:town.hero.lyra -->
+
+**Azrael:** Is today a nappin' kinda day, or a stabbin' kinda day? <!-- t:town.hero.azrael -->
+
+**Thump:** I hope you've brought a few acorns. The chipmunks are cranky after last time... <!-- t:town.hero.thump -->
+
+## 6. Hrothgar at the smithy <!-- scene:hrothgar -->
+
+*Talk to Hrothgar at his smithy, from the very start. His menu follows: Guide, Manage Equipment (the blacksmith) and Close.*
+
+*The player is asked:*
+
+**Choice 1:** Party <!-- e:c1-hrothgar.2 -->
+
+**Choice 2:** Inventory <!-- e:c1-hrothgar.3 -->
+
+**Choice 3:** Guide <!-- e:c1-hrothgar.4 -->
+
+**Choice 4:** Manage Equipment <!-- e:c1-hrothgar.5 -->
+
+**Choice 5:** Close <!-- e:c1-hrothgar.6 -->
+
+*If the player picks choice 5:*
+
+**Hrothgar:** I may be an old veteran, but I can still help you learn combat tactics! <!-- t:town.hrothgar.1 -->
+
+**Hrothgar:** And be sure to bring me any equipment you find. I can help you attune to it. <!-- t:town.hrothgar.2 -->
+
+**Hrothgar:** Now get out there and show those demons what ya got! <!-- t:town.hrothgar.bye -->
+
+## 7. Sombra at the library <!-- scene:sombra -->
+
+*Talk to Sombra at the library beside the mansion, from the very start and before the gate battle. Her menu follows: Relearn and Close. (After the gate battle she has new lines: see below.)*
+
+*The player is asked:*
+
+**Choice 1:** Party <!-- e:c1-sombra-pre.2 -->
+
+**Choice 2:** Inventory <!-- e:c1-sombra-pre.3 -->
+
+**Choice 3:** Guide <!-- e:c1-sombra-pre.4 -->
+
+**Choice 4:** Relearn <!-- e:c1-sombra-pre.5 -->
+
+**Choice 5:** Close <!-- e:c1-sombra-pre.6 -->
+
+**Sombra:** Ishetar is a great place to study magic. I can help you understand your special abilities. <!-- t:town.sombra.1 -->
+
+**Sombra:** I can also help you recall any you might have forgotten! <!-- t:town.sombra.2 -->
+
+## 8. The field menu <!-- scene:menus -->
+
+*Press Start while walking around town.*
+
+**Menu:** Party / Inventory / Guide / Settings / Close <!-- t:menu.field -->
+
+## 9. Signs around town <!-- scene:signs -->
+
+*Optional. Read the signs outside Dirty Gerty's, the forge and the library.*
 
 **Sign:** Dirty Gerty's. Everyone welcome. <!-- e:c1-sign-gerty.1 -->
 
@@ -108,458 +190,336 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 **Sign:** The mage academy's library. Return your books. <!-- e:c1-sign-library.1 -->
 
-**North Gate:** The way north is barred for now. <!-- e:c1-leave-town-early.1 -->
+# Part 2. The South Gate
 
-## 7. Hrothgar, before the gate battle <!-- scene:hrothgar-pre -->
+## 10. The alarm and the South Gate battle <!-- scene:alarm -->
 
-*Talk to Hrothgar at Dirty Gerty's before the gate battle.*
+*Walk south onto the South Gate. Two unnamed voices shout, the party is moved outside the gate, the narrator sets the scene, and the gate battle (1A) begins.*
 
-**Hrothgar:** Not now, lad. I'm halfway through a drink and a grudge. <!-- d:c1-hrothgar-pre.1 -->
+**Narration:** To Arms! Monsters at the South Gate! <!-- d:c1-gate-alarm.1 -->
 
-**Hrothgar:** Come back when you've got something worth showing me. <!-- d:c1-hrothgar-pre.2 -->
+**Narration:** They're chasing someone! Quick, somebody help her! <!-- d:c1-gate-alarm.2 -->
 
-# Part 2. The South Gate and Meris's plea
+**Narration:** Our heroes step outside to find vicious devils bearing down on a young woman. <!-- d:c1-gate-intro.1 -->
 
-## 8. The alarm at the South Gate <!-- scene:alarm -->
+**Narration:** The guards marshal their forces, but our heroes are faster. <!-- d:c1-gate-intro.2 -->
 
-*Walk south toward the South Gate (at any time; no morning scene is needed). The bell rings and the party is moved outside the gate. The gate battle (B1) follows.*
+**Narration:** Roll for Initiative! <!-- d:c1-gate-intro.3 -->
 
-**Narration:** Shouts and a clanging bell rise from beyond the gate. <!-- e:c1-gate-approach.1 -->
+## 11. After the gate battle: Meris <!-- scene:gate-after -->
 
-*Only if: not: the gate alarm has already sounded.*
+*Right after the gate battle is won. The heroes line up, Meris thanks them and hurries north into Ishetar, and the party is back at the South Gate. The town now has its new lines (next scenes); the north gate opens.*
 
-**Gate Warden:** Alarm! Devils at the South Gate! Imps, a swarm of them! <!-- d:c1-gate-alarm.1 -->
+**Narration:** The last devil falls. The townspeople cheer. <!-- d:c1-gate-win.1 -->
 
-**Lyra:** Stay behind us. Everyone who can walk, get inside. <!-- d:c1-gate-alarm.2 -->
+**Meris:** Thank you so much for rescuing me and Ellie. <!-- d:c1-gate-meris.1 -->
 
-**Azrael:** Riders are down on the road. I'm going. <!-- d:c1-gate-alarm.3 -->
+**Meris:** Please, I desperately need to speak to Lady Rowena! <!-- d:c1-gate-meris.2 -->
 
-**Vicas:** Together, boy. Don't get ahead of the line. <!-- d:c1-gate-alarm.4 -->
+# Part 3. Ishetar after the gate (Chapter 1A)
 
-**Rooker:** Wonderful. A morning off, ruined by hell. <!-- d:c1-gate-alarm.5 -->
+## 12. The people of Ishetar, after the gate battle <!-- scene:gate-town -->
 
-## 9. The spined devil bursts (during the gate battle) <!-- scene:b1-burst -->
+*Talk to everyone in town once the gate battle is won: Lady Rowena and Meris at the mansion, the guards, Azzana, Gertrude, the Young Boy and Young Girl, and the four other heroes at the well. The north gate guard now stands aside.*
 
-*During the gate battle (B1), the moment the spined devil goes down.*
+**Lady Rowena:** Ishetar is a safe haven for everyone. We have to help poor Meris and her family. <!-- d:c1-gate-rowena.1 -->
 
-**Narration:** The spined devil bursts apart into a crawling mass of lemures! <!-- e:c1-b1-burst.1 -->
+**Lady Rowena:** Please, travel to the North Gate and see what you can do. <!-- d:c1-gate-rowena.2 -->
 
-## 10. If the party falls at the gate <!-- scene:b1-defeat -->
+**Lady Rowena:** Don't forget to burn an offering, and talk to Hrothgar if you need combat advice. <!-- d:c1-gate-rowena.3 -->
 
-*Only if the whole party is beaten in the gate battle (B1). They get back up and the battle starts again.*
+**Meris:** I was so foolish to come alone. But I had to find help for my family. <!-- d:c1-gate-meris-town.1 -->
 
-**Narration:** The devils are still coming. The party gets back up and holds the gate! <!-- e:c1-b1-defeat.1 -->
+**Meris:** My husband took our oldest to pay respects at Old Quetzi's Shrine. <!-- d:c1-gate-meris-town.2 -->
 
-## 11. After the gate battle: Kivan <!-- scene:gate-after -->
+**Meris:** But they should have been home two days ago... <!-- d:c1-gate-meris-town.3 -->
 
-*Right after the gate battle (B1) is won, at the South Gate.*
+**Town Guard:** Lady Rowena said you'd be going on a rescue mission. You're so brave! <!-- d:c1-gate-guard-north.1 -->
 
-**Kivan:** It stung me. It only stung a little. Don't tell my mum. <!-- d:c1-gate-after.1 -->
+**Town Guard:** I recommend taking the old hunting paths. The cliffs are full of harpies this time of year! <!-- d:c1-gate-guard-north.2 -->
 
-**Vicas:** Let me see. Poison's shallow. You'll sleep and you'll be sore, nothing worse. <!-- d:c1-gate-after.2 -->
+**Town Guard:** Steer clear of the Red Vale though. It's much too dangerous! <!-- d:c1-gate-guard-north.3 -->
 
-**Lyra:** You were brave. Now someone find her mother. <!-- d:c1-gate-after.3 -->
+**Town Guard:** The south gate is secure again, thanks to you. <!-- d:c1-gate-guard-east.1 -->
 
-**Azrael:** They didn't come here by accident. That was a chase. <!-- d:c1-gate-after.4 -->
+**Town Guard:** But I wonder... where did those creatures come from? <!-- d:c1-gate-guard-east.2 -->
 
-## 12. Meris's plea at Dirty Gerty's <!-- scene:plea -->
+**Azzana:** He may be surly, but Vicas is the best medic I've ever seen. <!-- d:c1-gate-baker.1 -->
 
-*Straight after the gate scene: the party is moved to Dirty Gerty's door. This opens the north gate.*
+**Azzana:** We're so lucky he chose to make Ishetar home. <!-- d:c1-gate-baker.2 -->
 
-**Hrothgar:** Shut that door, the draught's got teeth. Devils at the gate, was it? Finally. <!-- d:c1-gerty-arrive.1 -->
+**Gertrude:** Oh, what a terrible fright! And that young lady had a little one with her! <!-- d:c1-gate-gertrude.1 -->
 
-**Meris:** Please. You were at the gate. I need a moment of your time. <!-- d:c1-gerty-arrive.2 -->
+**Gertrude:** She'll be in need of one of Miss Lyra's special cups of tea! <!-- d:c1-gate-gertrude.2 -->
 
-**Gertrude:** Sit, all of you. Not one of you pays tonight. <!-- d:c1-gerty-meris.1 -->
+**Young Boy:** Did you really fight those monsters?! Wow! <!-- d:c1-gate-boy.1 -->
 
-**Meris:** My husband's kin went north, to a shrine. A hooded stranger swore it could cure Ellie's marks. <!-- d:c1-gerty-meris.2 -->
+**Young Boy:** I bet Azrael got em all by himself! I hear their daggers are invisible! <!-- d:c1-gate-boy.2 -->
 
-**Meris:** Four of them left: Dalrick, Bran, Jora, Mickell. That was days ago. Nobody has come back. <!-- d:c1-gerty-meris.3 -->
+**Young Girl:** When I grow up, I want to learn magic! <!-- d:c1-gate-girl.1 -->
 
-**Talene:** Then the devils came for us instead. We ran here with what we could carry. <!-- d:c1-gerty-meris.4 -->
+**Young Girl:** But maybe not from Rooker... he's kind of scary! <!-- d:c1-gate-girl.2 -->
 
-**Ellie:** ... <!-- d:c1-gerty-meris.5 -->
+**Vicas:** We were lucky. That young lady and her baby could have been killed. <!-- d:c1-gate-hero-vicas.1 -->
 
-**Lyra:** Ellie's safe in this town. We'll go and bring the rest home. <!-- d:c1-gerty-agree.1 -->
+**Rooker:** Fascinating creatures...I wonder what drew them here. <!-- d:c1-gate-hero-rooker.1 -->
 
-**Vicas:** North, by the hunting paths. It's the short way, and the quiet one. <!-- d:c1-gerty-agree.2 -->
+**Lyra:** Light can heal or it can blind. Those devils learned the difference. <!-- d:c1-gate-hero-lyra.1 -->
 
-**Azrael:** I'll scout ahead. <!-- d:c1-gerty-agree.3 -->
+**Azrael:** Heh. That was a good warm-up. When's the real fight? <!-- d:c1-gate-hero-azrael.1 -->
 
-**Rooker:** You'll scout beside me, where I can see you fall over. <!-- d:c1-gerty-agree.4 -->
+**Thump:** The spirits are uneasy. Something feels very wrong... <!-- d:c1-gate-hero-thump.1 -->
 
-# Part 3. The north gate and the shrine road
+## 13. Sombra, after the gate battle <!-- scene:gate-sombra -->
 
-## 13. Onto the shrine road <!-- scene:road-start -->
+*Talk to Sombra at the library after the gate battle, until Quetzi is back in Ishetar. Her menu follows: Relearn and Close.*
 
-*The first time the party walks through the north gate onto the shrine road (open once Meris's plea has been heard).*
-
-**Thump:** The shrine road floods in the open. The hunting paths run over the cliffs. I know them. <!-- d:c1-paths-start.1 -->
-
-**Rooker:** Do the paths know you? <!-- d:c1-paths-start.2 -->
-
-**Thump:** Oh, they're old friends. Mind the roots, they like to trip the proud. <!-- d:c1-paths-start.3 -->
-
-## 14. Signs on the road <!-- scene:road-signs -->
-
-*Optional. Read the signpost at the fork and the one by the den path.*
-
-**Sign:** The toll road runs north. A narrow path loops west around it. <!-- e:c1-sign-fork.1 -->
-
-**Sign:** Hounds in the den to the east. Keep to the road. <!-- e:c1-sign-den.1 -->
-
-## 15. The ogre's toll (a choice) <!-- scene:ogre -->
-
-*Optional. Walk up to the ogre on the toll road, or talk to him. A three-way choice follows: pay in words, refuse and fight, or turn back.*
-
-**Ogre:** Halt. This is the toll road. We want a toll. <!-- d:c1-ogre-toll.1 -->
-
-**Vicas:** How much? <!-- d:c1-ogre-toll.2 -->
-
-**Ogre:** Two. Two of you. Pick. <!-- d:c1-ogre-toll.3 -->
-
-**Azrael:** That's not a price, that's a threat. <!-- d:c1-ogre-toll.4 -->
-
-**Ogre:** Same thing, small one. <!-- d:c1-ogre-toll.5 -->
+**Sombra:** Devils. At the gate. I admit to being curious, but not this close... <!-- d:c1-gate-sombra.1 -->
 
 *The player is asked:*
 
-**Ogre:** Well? Pay the toll, or we take it. <!-- e:c1-ogre-toll.1 -->
+**Choice 1:** Party <!-- e:c1-sombra-gate.2 -->
 
-**Choice 1:** Pay in words <!-- e:c1-ogre-toll.2 -->
+**Choice 2:** Inventory <!-- e:c1-sombra-gate.3 -->
 
-*If the player picks choice 1:*
+**Choice 3:** Guide <!-- e:c1-sombra-gate.4 -->
 
-**Thump:** We can pay in news. The apples are in, and the old bridge is mended. <!-- d:c1-ogre-pay.1 -->
+**Choice 4:** Relearn <!-- e:c1-sombra-gate.5 -->
 
-**Ogre:** News. Hm. That's one. <!-- d:c1-ogre-pay.2 -->
+**Choice 5:** Close <!-- e:c1-sombra-gate.6 -->
 
-**Rooker:** And a compliment about your brands. A sincere one. That is two. <!-- d:c1-ogre-pay.3 -->
+# Part 4. The Hunting Paths and Quetzi's Shrine (Chapter 1A)
 
-**Ogre:** ...Pass. Mind the road. <!-- d:c1-ogre-pay.4 -->
+## 14. The ogres on the Hunting Paths <!-- scene:ogres -->
 
-**Choice 2:** Refuse and fight <!-- e:c1-ogre-toll.3 -->
+*Walk the shrine road north and cross the river (any bridge). The ogres stop the party and the ogre battle begins; it ends with the way forward clear.*
 
-*If the player picks choice 2:*
+**Narration:** A band of ogres has made camp on the hunting paths. <!-- d:c1-ogres-intro.1 -->
 
-**Azrael:** We're not paying anyone to walk to a shrine. <!-- d:c1-ogre-refuse.1 -->
+**Narration:** Two massive brutes guard the front, clubs at the ready. <!-- d:c1-ogres-intro.2 -->
 
-**Ogre:** Then it's two of you. We pick. <!-- d:c1-ogre-refuse.2 -->
+**Narration:** Behind them, hunters with crossbows take aim while shamans mutter arcane words. <!-- d:c1-ogres-intro.3 -->
 
-**Choice 3:** Turn back <!-- e:c1-ogre-toll.4 -->
+**Narration:** Roll for Initiative! <!-- d:c1-ogres-intro.4 -->
 
-*If the player picks choice 3:*
+**Narration:** The way forward lies clear once again. <!-- d:c1-ogres-win.1 -->
 
-**Lyra:** Not today. We'll take the path around. <!-- d:c1-ogre-back.1 -->
+## 15. The sealed cave <!-- scene:den-sealed -->
 
-**Ogre:** Smart. Small ones are always smart. At first. <!-- d:c1-ogre-back.2 -->
+*Walk to the cave mouth east of the road before Sombra has named the hounds' cave.*
 
-## 16. After beating the ogre <!-- scene:ogre-after -->
+**Narration:** A powerful stench of fire and brimstone permeates this cave. <!-- d:c1-den-sealed.1 -->
 
-*Only if the player chose to fight the ogre and won.*
+## 16. The Old Maple Tree, before the ritual <!-- scene:maple-sealed -->
 
-**Ogre:** Ow. You hit hard. ...The brands on us were not our idea. <!-- d:c1-ogre-after.1 -->
+*Talk to the maple marker outside the town's east gate before the hounds' hearts are won (or after the chapter is done).*
 
-**Rooker:** Brands? Hm. Celestial. Infernal. Both. That should not be possible. <!-- d:c1-ogre-after.2 -->
+**Narration:** A quiet place where an ancient maple tree stands, its trunk wider than a house. <!-- d:c1-maple-quiet.1 -->
 
-**Thump:** Let's keep that thought and keep walking. <!-- d:c1-ogre-after.3 -->
+**Narration:** Thump visits often, and tends to the spirits here. It is peaceful here. <!-- d:c1-maple-quiet.2 -->
 
-## 17. The first offering marker (a rest point) <!-- scene:marker-1 -->
+## 17. Quetzi's Shrine <!-- scene:shrine -->
 
-*Talk to the first roadside offering marker, near the south end of the road. It rests the party. Every marker later uses these same lines.*
+*Walk up the shrine steps. The five heroes speak, Vessan answers, and the shrine battle begins; after the win the family speaks. This ends Chapter 1A. Afterwards the steps say the shrine is cleansed.*
 
-**Narration:** The marker's bowl is still warm with offerings. A quiet falls over the party. <!-- d:c1-marker-rest.1 -->
+**Lyra:** There's a divine presence here. But it feels...corrupted. Profane, even. <!-- d:c1-shrine-intro.1 -->
 
-**Narration:** Rested. Health and Mana restored. <!-- d:c1-marker-rest.2 -->
+**Thump:** I can feel a spirit. A powerful one. But she's fading! <!-- d:c1-shrine-intro.2 -->
 
-## 18. The Hellhound Den, before the battle <!-- scene:den-before -->
+**Vicas:** Look! Civilians! That must be Meris's family. <!-- d:c1-shrine-intro.3 -->
 
-*Walk to the cave mouth east of the road. The den battle (B2) follows.*
+**Azrael:** This is dredging up some painful memories... <!-- d:c1-shrine-intro.4 -->
 
-**Thump:** The ground's wrong here. Something mean has made a home. <!-- d:c1-den-before.1 -->
+**Rooker:** Look at those runes on the shrine. We need to act fast! <!-- d:c1-shrine-intro.5 -->
 
-**Vicas:** Dogs. Big ones. I smell them. <!-- d:c1-den-before.2 -->
+**Vessan:** Three hundred years I have waited. Three hundred years of silence, of solitude, of unwavering faith... <!-- d:c1-shrine-intro.6 -->
 
-**Lyra:** Stay close. Spread out when it starts. <!-- d:c1-den-before.3 -->
+**Vessan:** And now you come to undo it all? Very well. Let us see if your conviction burns as brightly as mine. <!-- d:c1-shrine-intro.7 -->
 
-## 19. The Thornsong fae <!-- scene:den-fae -->
+**Narration:** Roll for Initiative! <!-- d:c1-shrine-intro.8 -->
 
-*Right after the den battle (B2) is won.*
+**Narration:** Vessan is defeated, and the spirits begin to settle. <!-- d:c1-shrine-win.1 -->
 
-**Minor Key:** Please, no more blades. We were only passing through. The bites were not kind. <!-- d:c1-den-fae.1 -->
+**Narration:** You touch Quetzi, but her scales are colder than the oncoming winter. <!-- d:c1-shrine-win.2 -->
 
-**Lyra:** You're poisoned. Hold still. <!-- d:c1-den-fae.2 -->
+**Mickell:** She saved me and poppa. <!-- d:c1-shrine-win.3 -->
 
-**Major Chord:** We are the Thornsong. Do not owe us. We would rather owe you nothing, too. <!-- d:c1-den-fae.3 -->
+**Mickell:** We came to burn her an offering. She kept Vessan from hurting us. <!-- d:c1-shrine-win.4 -->
 
-**Minor Key:** Vessan was once a champion of the Archeart. Remember that when you see what it is now. <!-- d:c1-den-fae.4 -->
+**Dalrick:** We owe her, and you all, everything. <!-- d:c1-shrine-win.5 -->
 
-**Major Chord:** Take the hounds' hearts. That shrine will want a flame that burns holy. <!-- d:c1-den-fae.5 -->
+**Dalrick:** We've got to get her back to Ishetar, and fast! <!-- d:c1-shrine-win.6 -->
 
-**Minor Key:** We will speak well of Ishetar when we are asked. <!-- d:c1-den-fae.6 -->
+**Narration:** The Shrine has been cleansed, thanks to you. <!-- d:c1-shrine-cleared.1 -->
 
-## 20. Harvesting the hounds' hearts <!-- scene:den-harvest -->
+# Part 5. Quetzi is back in Ishetar (Chapter 1B)
 
-*Straight after the fae leave.*
+## 18. The town with Quetzi in the bakery <!-- scene:quetzi-town -->
 
-**Thump:** Steady. Cut along the sternum. There. Oh, look at that. <!-- d:c1-den-harvest.1 -->
+*Back in Ishetar after Quetzi's Shrine. Lady Rowena and the four heroes at the well talk about Quetzi.*
 
-**Vicas:** Clean work. Wrap them. They'll stay warm a while. <!-- d:c1-den-harvest.2 -->
+**Lady Rowena:** Dalrick and Mickell are recovering well. Meris is so grateful. Thank you. <!-- d:c1-quetzi-rowena.1 -->
 
-**Rooker:** I'd like it noted that I do not enjoy this part. <!-- d:c1-den-harvest.3 -->
+**Lady Rowena:** Quetzi is another story. Azzana has her heating up in the bakery. <!-- d:c1-quetzi-rowena.2 -->
 
-**Thump:** Noted. Next time you can hold the lantern. <!-- d:c1-den-harvest.4 -->
+**Vicas:** I'm no mage, but I know how bodies work. We can definitely do something for her. <!-- d:c1-quetzi-hero-vicas.1 -->
 
-## 21. The second offering marker: Quetzi's boon <!-- scene:marker-2 -->
+**Rooker:** She's inherently magical. Fixing her should be an academic endeavor... <!-- d:c1-quetzi-hero-rooker.1 -->
 
-*Talk to the marker near the north end of the road, after the den is cleared. Plays once; the party is rested.*
+**Lyra:** By the Sunset, we all heal. I'm sure we can do something for Quetzi. <!-- d:c1-quetzi-hero-lyra.1 -->
 
-**Narration:** A weathered marker stands beside the shrine path, a shallow bowl at its foot. <!-- d:c1-offering-flower.1 -->
+**Azrael:** A blade that cuts to the soul? Just call me Scalp-real. <!-- d:c1-quetzi-hero-azrael.1 -->
 
-**Thump:** Someone has left offerings here for years. I'll add mine. <!-- d:c1-offering-flower.2 -->
+**Thump:** She's a spirit at heart. We should get her to the Old Maple Tree as soon as possible. <!-- d:c1-quetzi-hero-thump.1 -->
 
-**Narration:** Thump lays a single flower in the bowl. <!-- d:c1-offering-flower.3 -->
+## 19. Sombra and the hounds' hearts <!-- scene:quetzi-sombra -->
 
-**Quetzi:** ...Travelers. Please. Hurry. <!-- d:c1-offering-quetzi.1 -->
+*Talk to Sombra once Quetzi is back in Ishetar. She names the hellhounds' cave, which opens it. Her menu follows.*
 
-**Quetzi:** I am held, and I am failing. The well is leaking. The ones you seek are close. <!-- d:c1-offering-quetzi.2 -->
+*Only if: not: Sombra has named the hellhounds' cave.*
 
-**Lyra:** We're coming. Hold on. <!-- d:c1-offering-quetzi.3 -->
+**Sombra:** A corrupted celestial? And they tried to kill Quetzi? <!-- d:c1-quetzi-sombra.1 -->
 
-**Quetzi:** Take this. It is not much. Use it when it matters most. <!-- d:c1-offering-boon.1 -->
+**Sombra:** I don't like this one bit. I'll search our ancient tomes and see if I can help somehow... <!-- d:c1-quetzi-sombra.2 -->
 
-**Narration:** A warmth settles over Lyra. She has Quetzi's boon: one blessing, kept for when it is needed. <!-- d:c1-offering-boon.2 -->
-
-## 22. Heading for the shrine too early <!-- scene:shrine-early -->
-
-*Optional. Walk up the shrine steps before the den is cleared, or before the second marker has been visited. The party is turned back.*
-
-**Road:** Howls carry from a cave east of the road. The shrine can wait a moment longer. <!-- e:c1-oracle-not-den.1 -->
-
-**Road:** A weathered marker stands beside the road below. Something about it is calling. <!-- e:c1-oracle-not-boon.1 -->
-
-# Part 4. The Oracle's Shrine
-
-## 23. The cliff-top dais: Vessan <!-- scene:shrine-arrival -->
-
-*Walk up the shrine steps once the den is cleared and Quetzi's boon is received. It ends on Azrael's strike, which starts the shrine battle (B3).*
-
-**Narration:** On the cliff-top dais, the Caldrows are bound in a ring around a great, wounded couatl. <!-- d:c1-shrine-arrival.1 -->
-
-**Vessan:** Visitors. How tiresome. I only wanted the child. <!-- d:c1-shrine-arrival.2 -->
-
-**Rooker:** You came all this way for an infant? Tell me why. I'm quite curious. <!-- d:c1-shrine-arrival.3 -->
-
-**Vessan:** The well must break. The land should be soaked in what I was, not what I became. <!-- d:c1-shrine-arrival.4 -->
-
-**Lyra:** (softly) Vicas. The ropes. Now. <!-- d:c1-shrine-arrival.5 -->
-
-**Azrael:** Now. <!-- d:c1-shrine-arrival.6 -->
-
-## 24. Vessan changes shape (during the shrine battle) <!-- scene:vessan-phase2 -->
-
-*During the shrine battle (B3), at the start of round 3.*
-
-**Vessan:** Enough. I was a champion before your grandmothers were born. <!-- d:c1-vessan-phase2.1 -->
-
-**Narration:** Vessan's shape tears and unfolds into a vast elk. Four sparks of light drift up to tend it. <!-- d:c1-vessan-phase2.2 -->
-
-**Lyra:** The sparks are healing it! Take them first! <!-- d:c1-vessan-phase2.3 -->
-
-## 25. Vessan falls; the Caldrows are freed <!-- scene:vessan-down -->
-
-*Right after the shrine battle (B3) is won. The rune of resolve is given.*
-
-**Vessan:** So. That is all it takes. <!-- d:c1-vessan-defeat.1 -->
-
-**Narration:** The light leaves Vessan's eyes. A small rune glimmers where it fell. <!-- d:c1-vessan-defeat.2 -->
-
-**Dalrick:** We thought no one would come. <!-- d:c1-shrine-after.1 -->
-
-**Bran:** Thank you. <!-- d:c1-shrine-after.2 -->
-
-**Jora:** Is that the soul-blade? The one who struck first? ...Can you teach me? <!-- d:c1-shrine-after.3 -->
-
-**Azrael:** Later. After we help her. <!-- d:c1-shrine-after.4 -->
-
-## 26. Quetzi explains; Mickell's trees <!-- scene:quetzi-mickell -->
-
-*Straight after, on the shrine dais. The party then carries Quetzi and the Caldrows home.*
-
-**Quetzi:** This was a well of divinity. The wards failed, and now it leaks across the land. <!-- d:c1-quetzi-explains.1 -->
-
-**Quetzi:** If I die, nothing guards it. Wild divinity will spill where it should not. <!-- d:c1-quetzi-explains.2 -->
-
-**Lyra:** Then you can't die. What do you need? <!-- d:c1-quetzi-explains.3 -->
-
-**Mickell:** I felt them coming. The trees whispered. Hounds, hot as coals, and the roots were furious about it. <!-- d:c1-mickell-trees.1 -->
-
-**Thump:** They were right. They're good listeners, the trees. <!-- d:c1-mickell-trees.2 -->
-
-**Rooker:** Fascinating. A child who hears the forest. I'd like him on my notes. <!-- d:c1-mickell-trees.3 -->
-
-**Narration:** They carry Quetzi and the Caldrows home, to the maple in Thump's grove. <!-- e:c1-b3-victory.1 -->
-
-# Part 5. Back in town: the surgery and Rowena
-
-## 27. Sombra's plan, under the maple <!-- scene:surgery-plan -->
-
-*The party arrives at the maple in Thump's grove, with Quetzi, the Caldrows and Sombra.*
-
-**Sombra:** I've read the old texts. It needs arcane, divine and primal power, working together. <!-- d:c1-surgery-plan.1 -->
-
-**Sombra:** It needs a surgeon, a soul-blade, and a flame that burns holy. Do we have all that? <!-- d:c1-surgery-plan.2 -->
-
-**Vicas:** We do. Barely. <!-- d:c1-surgery-plan.3 -->
-
-**Lyra:** Under the maple. Thump's grove. It's holy ground to him. <!-- d:c1-surgery-plan.4 -->
-
-**Narration:** Beneath the maple, the couatl lies on a bed of leaves. The hearts glow in a ring around her. <!-- d:c1-surgery-start.1 -->
-
-**Sombra:** Step one. Arcane. Vicas, trace the weave. Slowly. <!-- d:c1-surgery-start.2 -->
-
-**Rooker:** I'm not in the order. Of course I'm not. I'll watch the borders. <!-- d:c1-surgery-start.3 -->
-
-## 28. The five-step soul surgery <!-- scene:surgery-steps -->
-
-*Under the maple, one short scene per hero: Vicas (arcane), Thump (primal), Lyra (divine, with tea), Vicas (the surgeon's sight), Azrael (the soul-blade). Rooker watches.*
-
-**Vicas:** Left thread. Right thread. Cross at the base. Steady hands, old man. <!-- d:c1-surgery-1.1 -->
-
-**Narration:** The weave of arcane power settles into place. <!-- d:c1-surgery-1.2 -->
-
-**Thump:** Primal now. Come up through the roots. The maple knows you, little one. <!-- d:c1-surgery-2.1 -->
-
-**Narration:** Green warmth rises through the ground and into the couatl's wounds. <!-- d:c1-surgery-2.2 -->
-
-**Lyra:** Divine. Warm tea first. A cup for the healer, a cup for the healed. <!-- d:c1-surgery-3.1 -->
-
-**Narration:** Lyra's light is soft and slow. The hearts burn bright. <!-- d:c1-surgery-3.2 -->
-
-**Vicas:** Now the cut. I can see where the pain lives. <!-- d:c1-surgery-4.1 -->
-
-**Narration:** Vicas guides the light into what was broken, and closes it behind him. <!-- d:c1-surgery-4.2 -->
-
-**Azrael:** The soul-blade. I'll go in as lightly as I can. <!-- d:c1-surgery-5.1 -->
-
-**Narration:** A psychic edge slides across the last of the leak and seals it. <!-- d:c1-surgery-5.2 -->
-
-## 29. The surgery is done <!-- scene:surgery-done -->
-
-*Right after the fifth step. The party is rested and Sombra's relearner opens at the library.*
-
-**Quetzi:** It is closed. I am whole. I did not think I would say so. <!-- d:c1-surgery-done.1 -->
-
-**Lyra:** You'll mend in the bakery ovens. Warm, and no one asks questions. <!-- d:c1-surgery-done.2 -->
-
-**Sombra:** I can help whoever wants to relearn their craft, now that this is done. <!-- d:c1-surgery-done.3 -->
-
-**Rooker:** A practical use for a ritual. At last. <!-- d:c1-surgery-done.4 -->
-
-## 30. Rowena's briefing, then the harbor picture <!-- scene:rowena -->
-
-*Right after the surgery: the party is moved to the monument, where Lady Rowena briefs them. A full-screen picture of the harbor closes the chapter.*
-
-**Lady Rowena:** The Empire is at war. My brothers have every ship and every sail. None will come here this winter. <!-- d:c1-rowena-briefing.1 -->
-
-**Lady Rowena:** Ishetar has to feed itself. The first help is a cart of salted meat for the plant folk in the Red Vale. <!-- d:c1-rowena-briefing.2 -->
-
-**Lady Rowena:** Be polite. The Vale holds grudges, and so do the plants. <!-- d:c1-rowena-briefing.3 -->
-
-**Lyra:** We'll carry it. <!-- d:c1-rowena-briefing.4 -->
-
-**Vicas:** Then it's a long winter. Let's see what it asks of us. <!-- d:c1-rowena-briefing.5 -->
-
-*A full-screen picture (harbor-meat-cart) with narration:*
-
-**Narration:** Lady Rowena stands at the harbor wall beside a loaded cart. The bay is empty of sails. <!-- i:c1-rowena-harbor.1 -->
-
-**Narration:** First frost has touched the maple. The Empire has turned inward. <!-- i:c1-rowena-harbor.2 -->
-
-**Narration:** Ishetar will have to make its own friends before winter. <!-- i:c1-rowena-harbor.3 -->
-
-# Part 6. Repeat visits and services
-
-## 31. Meris, while the Caldrows are still missing <!-- scene:meris-wait -->
-
-*Talk to Meris at Dirty Gerty's after the plea, until the shrine is cleared.*
-
-**Meris:** Please bring them home. I keep listening for the gate. <!-- d:c1-meris-wait.1 -->
-
-## 32. Meris, once they are home <!-- scene:meris-after -->
-
-*Talk to Meris at Dirty Gerty's after the shrine is cleared.*
-
-**Meris:** They're home. All four. I haven't found a way to say it yet. <!-- d:c1-meris-after.1 -->
-
-**Talene:** You don't have to. We know. <!-- d:c1-meris-after.2 -->
-
-## 33. Keeper Vespa and the lighthouse shrine <!-- scene:vespa -->
-
-*Talk to Vespa, or the shrine, at the lighthouse temple in the middle of town. A Yes/No question: rest and save.*
-
-**Keeper Vespa:** Welcome to the lighthouse. The light is low, but the temple is warm. <!-- d:c1-vespa-greet.1 -->
-
-**Keeper Vespa:** Rest here. Pelor keeps watch when the rest of us can't. <!-- d:c1-vespa-greet.2 -->
+**Sombra:** That cave that reeks of brimstone? Hellhounds. Their hearts burn hot enough to fuel the ritual. <!-- d:c1-quetzi-sombra.3 -->
 
 *The player is asked:*
 
-**Keeper Vespa:** Will you rest, and have your progress recorded? <!-- e:c1-vespa-rest.1 -->
+**Choice 1:** Party <!-- e:c1-sombra-quetzi.2 -->
 
-**Choice 1:** Yes <!-- e:c1-vespa-rest.2 -->
+**Choice 2:** Inventory <!-- e:c1-sombra-quetzi.3 -->
 
-*If the player picks choice 1:*
+**Choice 3:** Guide <!-- e:c1-sombra-quetzi.4 -->
 
-**Keeper Vespa:** There. Warm light and a quiet hour. Your journey is written down. <!-- d:c1-vespa-rest-done.1 -->
+**Choice 4:** Relearn <!-- e:c1-sombra-quetzi.5 -->
 
-**Choice 2:** No <!-- e:c1-vespa-rest.3 -->
+**Choice 5:** Close <!-- e:c1-sombra-quetzi.6 -->
 
-## 34. Hrothgar at the forge, the first time <!-- scene:hrothgar-first -->
+## 20. The Hellhound Den <!-- scene:den -->
 
-*Talk to Hrothgar after the gate battle, the first time. Then the blacksmith menu opens.*
+*Walk to the cave mouth east of the road after Sombra's word. The wilderness growls, the heroes speak, and the den battle begins; the heroes take the hounds' hearts. Afterwards the cave says the path is safe.*
 
-**Hrothgar:** So you're the lot who shut the gate on devils. Sit down. Have a look at what you're carrying. <!-- d:c1-hrothgar-intro.1 -->
+**Wilderness:** ...growl... <!-- d:c1-den-enter.1 -->
 
-**Hrothgar:** I fit gear and runes. No coin, just a fair hand. Don't thank me, thank the metal. <!-- d:c1-hrothgar-intro.2 -->
+**Wilderness:** Something large is hunting you. No, somethings! <!-- d:c1-den-enter.2 -->
 
-## 35. Hrothgar at the forge, later <!-- scene:hrothgar-later -->
+**Vicas:** We've got a family waiting on us. Let's not do anything too crazy. <!-- d:c1-den-intro.1 -->
 
-*Talk to Hrothgar on any later visit. Then the blacksmith menu opens.*
+**Thump:** These beasts don't belong this close to Ishetar. <!-- d:c1-den-intro.2 -->
 
-**Hrothgar:** Back again. Show me what needs fitting. <!-- d:c1-hrothgar-greet.1 -->
+**Azrael:** If we leave them, they'll just cause trouble later. <!-- d:c1-den-intro.3 -->
 
-## 36. Sombra at the library, the first time <!-- scene:sombra-first -->
+**Rooker:** Monster parts are powerful spell components... <!-- d:c1-den-intro.4 -->
 
-*Talk to Sombra at the library after the surgery, the first time. Then the relearner menu opens.*
+**Lyra:** Then let's do this. By the book. No mistakes. <!-- d:c1-den-intro.5 -->
 
-**Sombra:** What you've learned doesn't leave you. It only goes quiet. I can wake it again. <!-- d:c1-sombra-intro.1 -->
+**Narration:** Roll for Initiative! <!-- d:c1-den-intro.6 -->
 
-**Sombra:** Choose which four stay in hand. The first one stays, always. It's your steadiest friend. <!-- d:c1-sombra-intro.2 -->
+**Narration:** The monsters are felled, and all is quiet once more... <!-- d:c1-den-win.1 -->
 
-## 37. Sombra at the library, later <!-- scene:sombra-later -->
+**Narration:** The heroes take the hounds' hearts. <!-- d:c1-den-win.2 -->
 
-*Talk to Sombra on any later visit. Then the relearner menu opens.*
+**Narration:** The path is now safe, thanks to you! <!-- d:c1-den-cleared.1 -->
 
-**Sombra:** Back so soon? Choose carefully. Books are cheaper than regret. <!-- d:c1-sombra-greet.1 -->
+## 21. The Old Maple Tree: the ritual <!-- scene:maple -->
 
-## 38. Mickell, Quetzi and Rowena, after the surgery <!-- scene:townfolk -->
+*Talk to the maple marker outside the east gate once the hearts are won. The ritual, the shadows rise, and the maple battle begins; after the win Quetzi wakes and the party is back inside the east gate. This ends Chapter 1.*
 
-*Talk to Mickell, Quetzi (resting by the maple) or Lady Rowena in town once the surgery is done. They only chat; nothing changes.*
+**Narration:** Our heroes place Quetzi amidst the roots of the ancient Maple Tree, the hounds' hearts burning around her... <!-- d:c1-maple-ritual.1 -->
 
-**Mickell:** The maple's humming again. It likes having her under it. <!-- d:c1-mickell-talk.1 -->
+**Narration:** Rooker attunes the leylines and opens the world's Arcana... <!-- d:c1-maple-ritual.2 -->
 
-**Mickell:** I told the trees you'd win. They said they knew. <!-- d:c1-mickell-talk.2 -->
+**Narration:** Thump calms the restless spirits and borrows their power... <!-- d:c1-maple-ritual.3 -->
 
-**Quetzi:** The warmth helps. I am tired, but it is the good kind. <!-- d:c1-quetzi-talk.1 -->
+**Narration:** Lyra channels Quetzi's natural divinity... <!-- d:c1-maple-ritual.4 -->
 
-**Quetzi:** Thank you. I will keep my watch from here. <!-- d:c1-quetzi-talk.2 -->
+**Narration:** Vicas uses his knowledge of anatomy to guide Azrael's hand... <!-- d:c1-maple-ritual.5 -->
 
-**Lady Rowena:** The cart is loaded and the road is cold. Go when you're ready. <!-- d:c1-rowena-talk.1 -->
+**Narration:** Azrael uses his psychic blades to cut to Quetzi's soul... <!-- d:c1-maple-ritual.6 -->
 
-**Lady Rowena:** Ishetar will still be here when you come back. <!-- d:c1-rowena-talk.2 -->
+**Narration:** As the ritual comes to a close, our heroes wait with bated breath... <!-- d:c1-maple-ritual.7 -->
 
-## 39. Offering markers, later visits <!-- scene:marker-again -->
+**Narration:** ...and the shadows that cling to Quetzi rise up! <!-- d:c1-maple-ritual.8 -->
 
-*Talk to the north offering marker again after its first scene. It only rests the party.*
+**Narration:** Roll for Initiative! <!-- d:c1-maple-ritual.9 -->
 
-*(Plays the "c1-marker-rest" lines again; they are in scene 17.)*
+**Narration:** The shadows dissipate, and Quetzi stirs... <!-- d:c1-maple-win.1 -->
+
+**Thump:** Her spirit! It stirs anew... <!-- d:c1-maple-win.2 -->
+
+**Vicas:** We did it? This is unprecedented... <!-- d:c1-maple-win.3 -->
+
+**Rooker:** Exactly! Wait until the Red Mantle hears about this. Talk about uncharted territory... <!-- d:c1-maple-win.4 -->
+
+**Azrael:** I wasn't nervous or anything. Unprecedented? C'mon, I do this kinda thing all the time! <!-- d:c1-maple-win.5 -->
+
+**Lyra:** You know Azrael, the gap between confidence and faith is razor thin... <!-- d:c1-maple-win.6 -->
+
+**Quetzi:** *cough cough*. Thank you heroes. I'm so lucky you came when you did. <!-- d:c1-maple-win.7 -->
+
+**Quetzi:** There are dark omens on the horizon. The portents bring me awful visions... <!-- d:c1-maple-win.8 -->
+
+**Quetzi:** *shiver*. I need warmth. Back to that kind baker I think. <!-- d:c1-maple-win.9 -->
+
+**Quetzi:** When I recover, we'll see to how I can repay you. I, and the celestials that still linger here, owe you a great boon... <!-- d:c1-maple-win.10 -->
+
+# Part 6. Ishetar at the end of Chapter 1
+
+## 22. The people of Ishetar, at the end of the chapter <!-- scene:end-town -->
+
+*Talk to everyone in town after the maple battle: Lady Rowena, the guards, Azzana, Gertrude, the Young Boy and Young Girl.*
+
+**Lady Rowena:** Rest now, heroes. You've earned it. But I sense this is only the beginning... <!-- d:c1-end-rowena.1 -->
+
+**Town Guard:** First the devils, then those hellhounds... Ishetar is lucky to have you. <!-- d:c1-end-guard-north.1 -->
+
+**Town Guard:** But I hear our neighbors in the Red Vale are overrun with undead. <!-- d:c1-end-guard-north.2 -->
+
+**Town Guard:** The path to the Old Maple Tree should be safe. <!-- d:c1-end-guard-east.1 -->
+
+**Town Guard:** We're all so grateful Master Thump tends to the spirits there. <!-- d:c1-end-guard-east.2 -->
+
+**Azzana:** Heroes! The whole town is talking about your deeds! <!-- d:c1-end-baker.1 -->
+
+**Azzana:** Free bread for you, anytime. You've more than earned it. <!-- d:c1-end-baker.2 -->
+
+**Gertrude:** Oh my stars, you saved Meris AND her family! <!-- d:c1-end-gertrude.1 -->
+
+**Gertrude:** And cleared those awful beasts from the roads! Bless you, truly. <!-- d:c1-end-gertrude.2 -->
+
+**Young Boy:** You fought HELLHOUNDS?! Real actual hellhounds?! <!-- d:c1-end-boy.1 -->
+
+**Young Boy:** I'm gonna tell EVERYONE! You're the coolest heroes ever! <!-- d:c1-end-boy.2 -->
+
+**Young Girl:** Meris told me you saved her whole family! <!-- d:c1-end-girl.1 -->
+
+**Young Girl:** And a dragon too! Well... a little dragon. She's so pretty! <!-- d:c1-end-girl.2 -->
+
+## 23. Pelor's shrine, at the end of the chapter <!-- scene:end-shrine -->
+
+*Talk to Pelor's shrine after the maple battle. The party rests; the same save question follows.*
+
+**Narration:** *The flame burns bright. You sense the gods are pleased with your heroism.* <!-- d:c1-end-shrine.1 -->
+
+*The player is asked:*
+
+**Choice 1:** Yes <!-- e:c1-shrine-flame.2 -->
+
+**Choice 2:** No <!-- e:c1-shrine-flame.3 -->
+
+## 24. Sombra, at the end of the chapter <!-- scene:end-sombra -->
+
+*Talk to Sombra after the maple battle. Her menu follows.*
+
+*The player is asked:*
+
+**Choice 1:** Party <!-- e:c1-sombra-end.2 -->
+
+**Choice 2:** Inventory <!-- e:c1-sombra-end.3 -->
+
+**Choice 3:** Guide <!-- e:c1-sombra-end.4 -->
+
+**Choice 4:** Relearn <!-- e:c1-sombra-end.5 -->
+
+**Choice 5:** Close <!-- e:c1-sombra-end.6 -->

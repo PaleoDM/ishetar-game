@@ -70,8 +70,8 @@
       "id": "meris",
       "kind": "npc",
       "at": {
-        "x": 7,
-        "y": 20
+        "x": 21,
+        "y": 7
       },
       "facing": "right",
       "npc": "meris",
@@ -79,6 +79,9 @@
         "all": [
           {
             "flag": "gate_cleared"
+          },
+          {
+            "notFlag": "oracle_cleared"
           },
           {
             "notFlag": "ch2_done"
@@ -109,43 +112,7 @@
       "facing": "left",
       "npc": "sombra",
       "when": {
-        "all": [
-          {
-            "not": {
-              "all": [
-                {
-                  "flag": "surgery_begun"
-                },
-                {
-                  "notFlag": "surgery_done"
-                }
-              ]
-            }
-          },
-          {
-            "notFlag": "ch2_done"
-          }
-        ]
-      }
-    },
-    {
-      "id": "sombra-maple",
-      "kind": "npc",
-      "at": {
-        "x": 28,
-        "y": 8
-      },
-      "facing": "down",
-      "npc": "sombra",
-      "when": {
-        "all": [
-          {
-            "flag": "surgery_begun"
-          },
-          {
-            "notFlag": "surgery_done"
-          }
-        ]
+        "notFlag": "ch2_done"
       }
     },
     {
@@ -158,33 +125,14 @@
       "facing": "left",
       "npc": "vespa",
       "when": {
-        "flag": "gate_cleared"
-      }
-    },
-    {
-      "id": "quetzi",
-      "kind": "npc",
-      "at": {
-        "x": 28,
-        "y": 7
-      },
-      "facing": "down",
-      "npc": "quetzi",
-      "when": {
-        "flag": "surgery_begun"
-      }
-    },
-    {
-      "id": "mickell",
-      "kind": "npc",
-      "at": {
-        "x": 30,
-        "y": 6
-      },
-      "facing": "left",
-      "npc": "mickell",
-      "when": {
-        "flag": "surgery_begun"
+        "any": [
+          {
+            "flag": "ch2_started"
+          },
+          {
+            "flag": "ch2_done"
+          }
+        ]
       }
     },
     {
@@ -822,7 +770,7 @@
       },
       "facing": "down",
       "when": {
-        "notFlag": "gate_cleared"
+        "notFlag": "surgery_done"
       }
     },
     {
@@ -835,7 +783,30 @@
       },
       "facing": "down",
       "when": {
-        "notFlag": "plea_heard"
+        "notFlag": "gate_cleared"
+      }
+    },
+    {
+      "id": "guard-north-2",
+      "kind": "npc",
+      "npc": "guard",
+      "at": {
+        "x": 15,
+        "y": 3
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "gate_cleared"
+          },
+          {
+            "notFlag": "ch2_started"
+          },
+          {
+            "notFlag": "ch2_done"
+          }
+        ]
       }
     },
     {
@@ -852,6 +823,29 @@
       }
     },
     {
+      "id": "guard-east-2",
+      "kind": "npc",
+      "npc": "guard",
+      "at": {
+        "x": 25,
+        "y": 11
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "gate_cleared"
+          },
+          {
+            "notFlag": "ch2_started"
+          },
+          {
+            "notFlag": "ch2_done"
+          }
+        ]
+      }
+    },
+    {
       "id": "baker",
       "kind": "npc",
       "npc": "baker",
@@ -861,7 +855,14 @@
       },
       "facing": "left",
       "when": {
-        "notFlag": "gate_cleared"
+        "all": [
+          {
+            "notFlag": "ch2_started"
+          },
+          {
+            "notFlag": "ch2_done"
+          }
+        ]
       }
     },
     {
@@ -874,7 +875,14 @@
       },
       "facing": "left",
       "when": {
-        "notFlag": "gate_cleared"
+        "all": [
+          {
+            "notFlag": "ch2_started"
+          },
+          {
+            "notFlag": "ch2_done"
+          }
+        ]
       }
     },
     {
@@ -887,7 +895,14 @@
       },
       "facing": "down",
       "when": {
-        "notFlag": "gate_cleared"
+        "all": [
+          {
+            "notFlag": "ch2_started"
+          },
+          {
+            "notFlag": "ch2_done"
+          }
+        ]
       }
     },
     {
@@ -900,7 +915,14 @@
       },
       "facing": "right",
       "when": {
-        "notFlag": "gate_cleared"
+        "all": [
+          {
+            "notFlag": "ch2_started"
+          },
+          {
+            "notFlag": "ch2_done"
+          }
+        ]
       }
     },
     {
@@ -931,7 +953,7 @@
             ]
           },
           {
-            "notFlag": "gate_cleared"
+            "notFlag": "ch1_done"
           }
         ]
       }
@@ -955,7 +977,7 @@
             ]
           },
           {
-            "notFlag": "gate_cleared"
+            "notFlag": "ch1_done"
           }
         ]
       }
@@ -985,7 +1007,7 @@
             ]
           },
           {
-            "notFlag": "gate_cleared"
+            "notFlag": "ch1_done"
           }
         ]
       }
@@ -1012,7 +1034,7 @@
             ]
           },
           {
-            "notFlag": "gate_cleared"
+            "notFlag": "ch1_done"
           }
         ]
       }
@@ -1039,7 +1061,7 @@
             ]
           },
           {
-            "notFlag": "gate_cleared"
+            "notFlag": "ch1_done"
           }
         ]
       }
@@ -1069,7 +1091,7 @@
             ]
           },
           {
-            "notFlag": "gate_cleared"
+            "notFlag": "ch1_done"
           }
         ]
       }
@@ -1093,7 +1115,7 @@
             ]
           },
           {
-            "notFlag": "gate_cleared"
+            "notFlag": "ch1_done"
           }
         ]
       }
@@ -1126,7 +1148,26 @@
             ]
           },
           {
-            "notFlag": "gate_cleared"
+            "notFlag": "ch1_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maple-tree",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 28,
+        "y": 10
+      },
+      "when": {
+        "all": [
+          {
+            "notFlag": "ch2_started"
+          },
+          {
+            "notFlag": "ch2_done"
           }
         ]
       }
@@ -1341,44 +1382,9 @@
       "y": 10,
       "facing": "up"
     },
-    "surgery-1": {
-      "x": 27,
-      "y": 8,
-      "facing": "up"
-    },
-    "surgery-2": {
-      "x": 27,
-      "y": 9,
-      "facing": "up"
-    },
-    "surgery-3": {
-      "x": 28,
-      "y": 9,
-      "facing": "up"
-    },
-    "surgery-4": {
-      "x": 29,
-      "y": 8,
-      "facing": "up"
-    },
-    "surgery-5": {
-      "x": 29,
-      "y": 9,
-      "facing": "up"
-    },
-    "sombra": {
-      "x": 28,
-      "y": 8,
-      "facing": "down"
-    },
-    "quetzi-bed": {
-      "x": 28,
-      "y": 7,
-      "facing": "down"
-    },
-    "mickell": {
-      "x": 30,
-      "y": 6,
+    "east-gate": {
+      "x": 25,
+      "y": 12,
       "facing": "left"
     }
   }

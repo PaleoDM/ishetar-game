@@ -1,0 +1,172 @@
+[
+  {
+    "id": "c1-gate-rowena",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "Ishetar is a safe haven for everyone. We have to help poor Meris and her family."
+      },
+      {
+        "speaker": "rowena",
+        "text": "Please, travel to the North Gate and see what you can do."
+      },
+      {
+        "speaker": "rowena",
+        "text": "Don't forget to burn an offering, and talk to Hrothgar if you need combat advice."
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-meris-town",
+    "lines": [
+      {
+        "speaker": "meris",
+        "text": "I was so foolish to come alone. But I had to find help for my family."
+      },
+      {
+        "speaker": "meris",
+        "text": "My husband took our oldest to pay respects at Old Quetzi's Shrine."
+      },
+      {
+        "speaker": "meris",
+        "text": "But they should have been home two days ago..."
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-guard-north",
+    "lines": [
+      {
+        "speaker": "guard",
+        "text": "Lady Rowena said you'd be going on a rescue mission. You're so brave!"
+      },
+      {
+        "speaker": "guard",
+        "text": "I recommend taking the old hunting paths. The cliffs are full of harpies this time of year!"
+      },
+      {
+        "speaker": "guard",
+        "text": "Steer clear of the Red Vale though. It's much too dangerous!"
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-guard-east",
+    "lines": [
+      {
+        "speaker": "guard",
+        "text": "The south gate is secure again, thanks to you."
+      },
+      {
+        "speaker": "guard",
+        "text": "But I wonder... where did those creatures come from?"
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-baker",
+    "lines": [
+      {
+        "speaker": "baker",
+        "text": "He may be surly, but Vicas is the best medic I've ever seen."
+      },
+      {
+        "speaker": "baker",
+        "text": "We're so lucky he chose to make Ishetar home."
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-gertrude",
+    "lines": [
+      {
+        "speaker": "gertrude",
+        "text": "Oh, what a terrible fright! And that young lady had a little one with her!"
+      },
+      {
+        "speaker": "gertrude",
+        "text": "She'll be in need of one of Miss Lyra's special cups of tea!"
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-boy",
+    "lines": [
+      {
+        "speaker": "young-boy",
+        "text": "Did you really fight those monsters?! Wow!"
+      },
+      {
+        "speaker": "young-boy",
+        "text": "I bet Azrael got em all by himself! I hear their daggers are invisible!"
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-girl",
+    "lines": [
+      {
+        "speaker": "young-girl",
+        "text": "When I grow up, I want to learn magic!"
+      },
+      {
+        "speaker": "young-girl",
+        "text": "But maybe not from Rooker... he's kind of scary!"
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-sombra",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "Devils. At the gate. I admit to being curious, but not this close..."
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-hero-vicas",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "We were lucky. That young lady and her baby could have been killed."
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-hero-rooker",
+    "lines": [
+      {
+        "speaker": "rooker",
+        "text": "Fascinating creatures...I wonder what drew them here."
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-hero-lyra",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "Light can heal or it can blind. Those devils learned the difference."
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-hero-azrael",
+    "lines": [
+      {
+        "speaker": "azrael",
+        "text": "Heh. That was a good warm-up. When's the real fight?"
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-hero-thump",
+    "lines": [
+      {
+        "speaker": "thump",
+        "text": "The spirits are uneasy. Something feels very wrong..."
+      }
+    ]
+  }
+]

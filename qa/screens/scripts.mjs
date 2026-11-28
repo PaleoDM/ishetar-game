@@ -521,92 +521,135 @@ export const scripts = {
     // ---- B1
     await fightBattle(s, 'B1', { menuShot: '06-battle-hero-menu', cutShot: '07-cutaway', endShot: '08-battle-end' });
 
-    // ---- victory: the aftermath at the gate, then Dirty Gerty's and Meris's plea, back on the free field
-    await pressThrough(s, 'the victory and the plea', async () => (await active(s, 'Field')) && !(await active(s, 'Battle')) && !(await s.eval(`${FIELD}.ui === true`)), 200);
+    // ---- victory: Meris thanks the party, then it is back in Ishetar at the South Gate (no exploring, no Dirty Gerty's)
+    await pressThrough(s, 'the victory and Meris', async () => (await active(s, 'Field')) && !(await active(s, 'Battle')) && !(await s.eval(`${FIELD}.ui === true`)), 200);
     await s.advance(1000);
-    await s.shot('09-after-the-plea');
+    await s.shot('09-after-the-gate');
 
-    // ---- the town after the plea: Hrothgar's forge opens (the blacksmith menu), then the north gate
+    // ---- Ishetar after the gate: Rowena and Meris at the mansion, Hrothgar's forge, the north gate
+    const needTalk = (r, what) => { if (r !== 'talked' && r !== 'busy') throw new Error(`${what} (${r})`); };
+    needTalk(await walkOn(s, { talk: [22, 7] }, { label: 'the walk to Lady Rowena', maxTaps: 80 }), 'tapping Lady Rowena did nothing');
+    await s.until(`${FIELD}.ui === true`, { what: "Rowena's first line" });
+    await s.advance(3500);
+    await s.shot('10-rowena');
+    await talkThrough(s, 'Lady Rowena');
+    needTalk(await walk(s, { talk: [21, 7] }, { label: 'the walk to Meris', maxTaps: 20 }), 'tapping Meris did nothing');
+    await s.until(`${FIELD}.ui === true`, { what: "Meris's first line" });
+    await s.advance(3500);
+    await s.shot('11-meris');
+    await talkThrough(s, 'Meris');
+
     const toHrothgar = await walk(s, { talk: [14, 18] }, { label: 'the walk to Hrothgar' });
     if (toHrothgar !== 'busy' && toHrothgar !== 'talked') throw new Error(`tapping Hrothgar did nothing (${toHrothgar})`);
     await s.until(`${FIELD}.ui === true`, { what: "Hrothgar's first line" });
     await s.advance(3500);
-    await s.shot('10-hrothgar');
+    await s.shot('12-hrothgar');
     await pressUntilText(s, 'Manage Equipment', "Hrothgar's menu");
     for (let i = 0; i < 3; i++) await s.key('ArrowDown', { after: 200 });
     await s.key('Enter', { after: 500 }); // Manage Equipment: the blacksmith
     await pressUntilText(s, 'needs fitting', 'the forge menu');
     await s.advance(2500);
     await s.key('Enter', { after: 1500 }); // the line is read; the hero list opens under it
-    await s.shot('11-forge-menu');
+    await s.shot('13-forge-menu');
     for (let k = 0; k < 8 && !(await fieldFree(s)); k++) await s.key('Escape', { after: 500 });
     await s.advance(700);
     if (!(await fieldFree(s))) throw new Error('the forge menu would not close with Escape (a softlock for a player)');
 
-    const north = await walkOn(s, { to: [14, 1] }, { label: 'the walk to the north gate', maxTaps: 60, shotOnScene: '11b-a-scene-on-the-way' });
-    if (north !== 'map:shrine-road') throw new Error(`the north gate did not lead to the shrine road (${north}); on screen: ${(await textsOnScreen(s)).join(' ; ')}; at ${JSON.stringify(await fieldInfo(s))}`);
-    await talkThrough(s, 'the shrine road opening');
+    const toRoad = async (what) => {
+      const north = await walkOn(s, { to: [14, 1] }, { label: `the walk to the north gate (${what})`, maxTaps: 80 });
+      if (north !== 'map:shrine-road') throw new Error(`the north gate did not lead to the shrine road (${north}); on screen: ${(await textsOnScreen(s)).join(' ; ')}; at ${JSON.stringify(await fieldInfo(s))}`);
+      await talkThrough(s, `the shrine road (${what})`);
+      await s.advance(600);
+    };
+    const toTown = async (what) => {
+      const south = await walkOn(s, { to: [11, 43] }, { label: `the walk home down the road (${what})`, maxTaps: 120 });
+      await arrived(s, 'ishetar-town', south, `the road home (${what})`);
+      await talkThrough(s, `the town (${what})`);
+      await s.advance(600);
+    };
+    await toRoad('1A');
+    await s.shot('14-shrine-road');
+
+    // ---- the Hunting Paths: the ogres stop the party at the bridge, then the fight
+    const bridge = await walk(s, { to: [11, 27] }, { label: 'the walk to the ogres', maxTaps: 80 });
+    if (bridge !== 'busy') throw new Error(`the ogres did not stop the party (${bridge})`);
+    await s.until(`${FIELD}.ui === true`, { what: "the ogres' scene" });
+    await s.advance(3500);
+    await s.shot('15-ogres');
+    await pressThrough(s, 'the ogres', async () => await active(s, 'Battle'), 60);
+    await fightBattle(s, 'the ogres', { endShot: '16-ogres-battle-end' });
+    await talkThrough(s, 'the ogre victory', { stopOnBattle: false });
     await s.advance(600);
-    await s.shot('12-shrine-road');
 
-    // ---- the road: the first offering marker (a rest point), the ogre's toll as a choice
-    const m1 = await walk(s, { talk: [13, 39] }, { label: 'the walk to the first offering marker' });
-    if (m1 !== 'talked' && m1 !== 'busy') throw new Error(`the first offering marker did nothing (${m1})`);
+    // ---- the den is sealed in 1A
+    const den1 = await walk(s, { to: [19, 20] }, { label: 'the walk to the sealed den', maxTaps: 60 });
+    if (den1 !== 'busy') throw new Error(`the sealed den said nothing (${den1})`);
+    await s.until(`${FIELD}.ui === true`, { what: 'the sealed den line' });
     await s.advance(3500);
-    await s.shot('13-offering-marker');
-    await talkThrough(s, 'the first offering marker');
+    await s.shot('17-den-sealed');
+    await talkThrough(s, 'the sealed den');
+    if (await active(s, 'Battle')) throw new Error('the sealed den started a battle in 1A');
 
-    const toll = await walk(s, { to: [11, 27] }, { label: 'the walk up to the ogre', maxTaps: 60 });
-    if (toll !== 'busy') throw new Error(`the ogre did not stop the party (${toll})`);
-    await s.until(`${FIELD}.ui === true`, { what: "the ogre's challenge" });
-    await s.advance(3500);
-    await s.shot('14-ogre-challenge');
-    // the question: press until the choice menu shows, shoot it, then take "Pay in words" (the first choice)
-    await pressUntilText(s, 'Pay in words', "the ogre's question");
-    await s.shot('15-ogre-choice');
-    await talkThrough(s, 'the ogre toll (pay in words)');
-    await s.advance(500);
-    await s.shot('16-past-the-ogre');
-
-    // ---- the den: walk to the cave mouth, B2, the fae and the harvest
-    const den = await walk(s, { to: [19, 20] }, { label: 'the walk to the den', maxTaps: 60 });
-    if (den !== 'busy') throw new Error(`the den mouth did not start the den scene (${den})`);
-    await s.until(`${FIELD}.ui === true || window.game.scene.isActive('Battle')`, { what: 'the den line' });
-    await s.advance(3500);
-    await s.shot('17-den-before');
-    await pressThrough(s, 'the den approach', async () => await active(s, 'Battle'), 60);
-    await fightBattle(s, 'B2', { endShot: '18-den-battle-end' });
-    await talkThrough(s, 'the den victory (the fae and the harvest)', { stopOnBattle: false });
-    await s.advance(800);
-    await s.shot('19-after-the-den');
-
-    // ---- Quetzi's marker, then up the shrine steps
-    const m2 = await walk(s, { talk: [13, 12] }, { label: 'the walk to the second offering marker', maxTaps: 60 });
-    if (m2 !== 'talked' && m2 !== 'busy') throw new Error(`the second offering marker did nothing (${m2})`);
-    await s.until(`${FIELD}.ui === true`, { what: "the second marker's first line" });
-    await s.advance(3500);
-    await s.shot('20-quetzi-marker');
-    await talkThrough(s, "Quetzi's boon");
-    await s.shot('21-after-the-boon');
-    const steps = await walk(s, { to: [11, 5] }, { label: "the walk to the Oracle's Shrine", maxTaps: 40 });
+    // ---- Quetzi's Shrine
+    const steps = await walk(s, { to: [11, 5] }, { label: "the walk to Quetzi's Shrine", maxTaps: 60 });
     if (steps !== 'busy') throw new Error(`the shrine steps did not start the shrine scene (${steps})`);
     await s.until(`${FIELD}.ui === true || window.game.scene.isActive('Battle')`, { what: 'the shrine arrival' });
     await s.advance(3500);
-    await s.shot('22-shrine-arrival');
+    await s.shot('18-shrine-arrival');
     await pressThrough(s, 'the shrine arrival', async () => await active(s, 'Battle'), 60);
+    await fightBattle(s, 'the shrine (Vessan)', { endShot: '19-shrine-battle-end' });
+    await talkThrough(s, 'the shrine victory', { stopOnBattle: false, max: 80 });
+    await s.advance(800);
+    await s.shot('20-1a-end');
 
-    // ---- B3, then Mickell, the surgery and Rowena
-    await fightBattle(s, 'B3', { endShot: '23-shrine-battle-end' });
-    await talkThrough(s, 'the shrine victory, the surgery and Rowena', { stopOnBattle: false, max: 300 });
+    // ---- 1B: home to Ishetar with Quetzi, Rowena and Sombra (who names the hounds' cave)
+    await toTown('1B');
+    needTalk(await walkOn(s, { talk: [22, 7] }, { label: 'the walk to Lady Rowena (1B)', maxTaps: 80 }), 'tapping Lady Rowena did nothing (1B)');
+    await s.until(`${FIELD}.ui === true`, { what: "Rowena's 1B line" });
+    await s.advance(3500);
+    await s.shot('21-rowena-quetzi');
+    await talkThrough(s, 'Lady Rowena (1B)');
+    needTalk(await walkOn(s, { talk: [19, 4] }, { label: 'the walk to Sombra', maxTaps: 80 }), 'tapping Sombra did nothing');
+    await s.until(`${FIELD}.ui === true`, { what: "Sombra's 1B line" });
+    await s.advance(3500);
+    await s.shot('22-sombra-hellhounds');
+    await pressUntilText(s, 'Relearn', "Sombra's menu");
+    for (let i = 0; i < 4; i++) await s.key('ArrowDown', { after: 200 });
+    await s.key('Enter', { after: 500 }); // Close
+    await talkThrough(s, 'Sombra');
+    const sombraOpened = await s.eval(`import('/src/engine/session.ts').then((m) => !!m.session.flags.den_open)`);
+    if (!sombraOpened) throw new Error("Sombra's line did not open the Hellhound Den");
+
+    // ---- the Hellhound Den
+    await toRoad('1B');
+    const den2 = await walk(s, { to: [19, 20] }, { label: 'the walk to the den', maxTaps: 80 });
+    if (den2 !== 'busy') throw new Error(`the den mouth did not start the den scene (${den2})`);
+    await s.until(`${FIELD}.ui === true || window.game.scene.isActive('Battle')`, { what: 'the den line' });
+    await s.advance(3500);
+    await s.shot('23-den-before');
+    await pressThrough(s, 'the den approach', async () => await active(s, 'Battle'), 60);
+    await fightBattle(s, 'the den', { endShot: '24-den-battle-end' });
+    await talkThrough(s, 'the den victory', { stopOnBattle: false });
+    await s.advance(600);
+
+    // ---- the Old Maple Tree: home, out the east gate, the ritual and the fight
+    await toTown('the maple');
+    needTalk(await walkOn(s, { talk: [28, 10] }, { label: 'the walk to the Old Maple Tree', maxTaps: 100 }), 'the maple did nothing');
+    await s.until(`${FIELD}.ui === true`, { what: "the maple's first line" });
+    await s.advance(3500);
+    await s.shot('25-maple-ritual');
+    await pressThrough(s, 'the maple ritual', async () => await active(s, 'Battle'), 60);
+    await fightBattle(s, 'the maple', { endShot: '26-maple-battle-end' });
+    await talkThrough(s, 'the maple victory', { stopOnBattle: false, max: 80 });
     await s.advance(1000);
-    await s.shot('24-chapter-end');
-    const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ ch1: !!m.session.flags.ch1_done, surgery: !!m.session.flags.surgery_done, oracle: !!m.session.flags.oracle_cleared, map: m.session.position?.map }))`);
-    if (!done.ch1 || !done.surgery || !done.oracle) throw new Error(`Chapter 1 did not finish: ${JSON.stringify(done)}`);
+    await s.shot('27-chapter-end');
+    const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ ch1: !!m.session.flags.ch1_done, oracle: !!m.session.flags.oracle_cleared, den: !!m.session.flags.den_cleared, o1: !!m.session.flags.o1_cleared, map: m.session.position?.map }))`);
+    if (!done.ch1 || !done.oracle || !done.den || !done.o1) throw new Error(`Chapter 1 did not finish: ${JSON.stringify(done)}`);
 
-    // ---- town again: the people who are standing there answer
-    for (const [who, at, shotName] of [['Mickell', [30, 6], '25-mickell'], ['Quetzi', [28, 7], '26-quetzi'], ['Lady Rowena', [22, 7], '27-rowena']]) {
-      const r = await walk(s, { talk: at }, { label: `the walk to ${who}`, maxTaps: 60 });
-      if (r !== 'talked' && r !== 'busy') throw new Error(`${who} stands in town but says nothing when spoken to (${r})`);
+    // ---- Ishetar at the end of the chapter: the people who are standing there answer
+    for (const [who, at, shotName] of [['Lady Rowena', [22, 7], '28-rowena-end'], ['Azzana', [10, 9], '29-azzana-end']]) {
+      const r = await walkOn(s, { talk: at }, { label: `the walk to ${who}`, maxTaps: 100 });
+      needTalk(r, `${who} stands in town but says nothing when spoken to`);
       await s.until(`${FIELD}.ui === true`, { what: `${who}'s line` });
       await s.advance(3500);
       await s.shot(shotName);

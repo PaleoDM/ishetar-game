@@ -27,22 +27,6 @@
     ]
   },
   {
-    "id": "c1-rowena-harbor",
-    "art": "harbor-meat-cart",
-    "motion": "none",
-    "narration": [
-      {
-        "text": "Lady Rowena stands at the harbor wall beside a loaded cart. The bay is empty of sails."
-      },
-      {
-        "text": "First frost has touched the maple. The Empire has turned inward."
-      },
-      {
-        "text": "Ishetar will have to make its own friends before winter."
-      }
-    ]
-  },
-  {
     "id": "c10-spring-maple",
     "art": "maple",
     "motion": "flicker",

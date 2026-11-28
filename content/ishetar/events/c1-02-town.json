@@ -1,41 +1,60 @@
 [
   {
-    "id": "c1-alarm-script",
+    "id": "c1-gate-approach",
     "trigger": {
       "on": "step",
       "map": "ishetar-town",
       "tiles": [
         {
-          "x": 0,
-          "y": 0
+          "x": 20,
+          "y": 19
+        },
+        {
+          "x": 21,
+          "y": 19
+        },
+        {
+          "x": 20,
+          "y": 20
+        },
+        {
+          "x": 21,
+          "y": 20
+        },
+        {
+          "x": 21,
+          "y": 21
+        },
+        {
+          "x": 21,
+          "y": 22
         }
       ]
     },
+    "when": {
+      "notFlag": "alarm_sounded"
+    },
     "actions": [
       {
-        "do": "if",
-        "cond": {
-          "notFlag": "alarm_sounded"
-        },
-        "then": [
-          {
-            "do": "setFlag",
-            "flag": "alarm_sounded"
-          },
-          {
-            "do": "warp",
-            "map": "ishetar-town",
-            "spot": "gate-outside"
-          },
-          {
-            "do": "say",
-            "dialogue": "c1-gate-alarm"
-          },
-          {
-            "do": "startBattle",
-            "encounter": "south-gate"
-          }
-        ]
+        "do": "setFlag",
+        "flag": "alarm_sounded"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-gate-alarm"
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "gate-outside"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-gate-intro"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "south-gate"
       }
     ]
   },
@@ -109,63 +128,13 @@
       ]
     },
     "when": {
-      "flag": "plea_heard"
+      "flag": "gate_cleared"
     },
     "actions": [
       {
         "do": "warp",
         "map": "shrine-road",
         "spot": "from-town"
-      }
-    ]
-  },
-  {
-    "id": "c1-gate-approach",
-    "trigger": {
-      "on": "step",
-      "map": "ishetar-town",
-      "tiles": [
-        {
-          "x": 20,
-          "y": 19
-        },
-        {
-          "x": 21,
-          "y": 19
-        },
-        {
-          "x": 20,
-          "y": 20
-        },
-        {
-          "x": 21,
-          "y": 20
-        },
-        {
-          "x": 21,
-          "y": 21
-        },
-        {
-          "x": 21,
-          "y": 22
-        }
-      ]
-    },
-    "when": {
-      "notFlag": "alarm_sounded"
-    },
-    "actions": [
-      {
-        "do": "say",
-        "lines": [
-          {
-            "text": "Shouts and a clanging bell rise from beyond the gate."
-          }
-        ]
-      },
-      {
-        "do": "run",
-        "event": "c1-alarm-script"
       }
     ]
   }

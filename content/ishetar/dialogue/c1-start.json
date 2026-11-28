@@ -141,18 +141,5 @@
         "text": "@town.hero.rooker"
       }
     ]
-  },
-  {
-    "id": "c1-sombra-rescue",
-    "lines": [
-      {
-        "speaker": "sombra",
-        "text": "A corrupted celestial? And they tried to kill Quetzi?"
-      },
-      {
-        "speaker": "sombra",
-        "text": "I don't like this one bit. I'll search our ancient tomes and see if I can help somehow..."
-      }
-    ]
   }
 ]

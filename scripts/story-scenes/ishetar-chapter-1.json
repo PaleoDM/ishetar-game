@@ -1,7 +1,13 @@
 {
   "title": "Chapter 1, Help the Caldrows",
   "flags": {
-    "alarm_sounded": "the gate alarm has already sounded"
+    "alarm_sounded": "the gate alarm has already sounded",
+    "gate_cleared": "the South Gate battle is won",
+    "oracle_cleared": "Quetzi's Shrine is won (Quetzi is back in Ishetar)",
+    "den_open": "Sombra has named the hellhounds' cave",
+    "ch1_done": "the Old Maple Tree is won (the end of Chapter 1)",
+    "o1_cleared": "the ogres are beaten",
+    "den_cleared": "the Hellhound Den is won"
   },
   "scenes": [
     {
@@ -55,7 +61,7 @@
     {
       "key": "town-people",
       "title": "The people of Ishetar, before the gate battle",
-      "when": "Walk around town before the gate battle and talk to everyone: Lady Rowena at the mansion, the two gate guards, the Baker, Gertrude, the Young Boy and Young Girl, Pelor's shrine, and the other four heroes at the well (the hero you chose is the one you walk as).",
+      "when": "Walk around town before the gate battle and talk to everyone: Lady Rowena at the mansion, the two gate guards, Azzana the Baker, Gertrude, the Young Boy and Young Girl, Pelor's shrine, and the other four heroes at the well (the hero you chose is the one you walk as).",
       "items": [
         "event:c1-talk-rowena-start",
         "event:c1-talk-guard-north",
@@ -92,7 +98,7 @@
     {
       "key": "sombra",
       "title": "Sombra at the library",
-      "when": "Talk to Sombra at the library beside the mansion, from the very start (before the gate battle and until the surgery). Her menu follows: Relearn and Close.",
+      "when": "Talk to Sombra at the library beside the mansion, from the very start and before the gate battle. Her menu follows: Relearn and Close. (After the gate battle she has new lines: see below.)",
       "items": [
         "event:c1-sombra-pre",
         "text:town.sombra"
@@ -117,295 +123,167 @@
       ]
     },
     {
-      "part": "Part 2. The South Gate and Meris's plea"
+      "part": "Part 2. The South Gate"
     },
     {
       "key": "alarm",
-      "title": "The alarm at the South Gate",
-      "when": "Walk south toward the South Gate (at any time; no morning scene is needed). The bell rings and the party is moved outside the gate. The gate battle (B1) follows.",
+      "title": "The alarm and the South Gate battle",
+      "when": "Walk south onto the South Gate. Two unnamed voices shout, the party is moved outside the gate, the narrator sets the scene, and the gate battle (1A) begins.",
       "items": [
-        "event:c1-gate-approach",
-        "event:c1-alarm-script"
-      ]
-    },
-    {
-      "key": "b1-burst",
-      "title": "The spined devil bursts (during the gate battle)",
-      "when": "During the gate battle (B1), the moment the spined devil goes down.",
-      "items": [
-        "event:c1-b1-burst"
-      ]
-    },
-    {
-      "key": "b1-defeat",
-      "title": "If the party falls at the gate",
-      "when": "Only if the whole party is beaten in the gate battle (B1). They get back up and the battle starts again.",
-      "items": [
-        "event:c1-b1-defeat"
+        "event:c1-gate-approach"
       ]
     },
     {
       "key": "gate-after",
-      "title": "After the gate battle: Kivan",
-      "when": "Right after the gate battle (B1) is won, at the South Gate.",
+      "title": "After the gate battle: Meris",
+      "when": "Right after the gate battle is won. The heroes line up, Meris thanks them and hurries north into Ishetar, and the party is back at the South Gate. The town now has its new lines (next scenes); the north gate opens.",
       "items": [
-        {
-          "event": "c1-b1-victory",
-          "from": 0,
-          "to": 1
-        }
+        "event:c1-b1-victory"
       ]
     },
     {
-      "key": "plea",
-      "title": "Meris's plea at Dirty Gerty's",
-      "when": "Straight after the gate scene: the party is moved to Dirty Gerty's door. This opens the north gate.",
+      "part": "Part 3. Ishetar after the gate (Chapter 1A)"
+    },
+    {
+      "key": "gate-town",
+      "title": "The people of Ishetar, after the gate battle",
+      "when": "Talk to everyone in town once the gate battle is won: Lady Rowena and Meris at the mansion, the guards, Azzana, Gertrude, the Young Boy and Young Girl, and the four other heroes at the well. The north gate guard now stands aside.",
       "items": [
-        {
-          "event": "c1-b1-victory",
-          "from": 2,
-          "to": 6
-        }
+        "event:c1-gate-talk-rowena",
+        "event:c1-gate-talk-meris",
+        "event:c1-gate-talk-guard-north",
+        "event:c1-gate-talk-guard-east",
+        "event:c1-gate-talk-baker",
+        "event:c1-gate-talk-gertrude",
+        "event:c1-gate-talk-boy",
+        "event:c1-gate-talk-girl",
+        "event:c1-gate-talk-hero-vicas",
+        "event:c1-gate-talk-hero-rooker",
+        "event:c1-gate-talk-hero-lyra",
+        "event:c1-gate-talk-hero-azrael",
+        "event:c1-gate-talk-hero-thump"
       ]
     },
     {
-      "part": "Part 3. The north gate and the shrine road"
-    },
-    {
-      "key": "road-start",
-      "title": "Onto the shrine road",
-      "when": "The first time the party walks through the north gate onto the shrine road (open once Meris's plea has been heard).",
+      "key": "gate-sombra",
+      "title": "Sombra, after the gate battle",
+      "when": "Talk to Sombra at the library after the gate battle, until Quetzi is back in Ishetar. Her menu follows: Relearn and Close.",
       "items": [
-        "event:c1-paths-start"
+        "event:c1-sombra-gate"
       ]
     },
     {
-      "key": "road-signs",
-      "title": "Signs on the road",
-      "when": "Optional. Read the signpost at the fork and the one by the den path.",
-      "items": [
-        "event:c1-sign-fork",
-        "event:c1-sign-den"
-      ]
+      "part": "Part 4. The Hunting Paths and Quetzi's Shrine (Chapter 1A)"
     },
     {
-      "key": "ogre",
-      "title": "The ogre's toll (a choice)",
-      "when": "Optional. Walk up to the ogre on the toll road, or talk to him. A three-way choice follows: pay in words, refuse and fight, or turn back.",
+      "key": "ogres",
+      "title": "The ogres on the Hunting Paths",
+      "when": "Walk the shrine road north and cross the river (any bridge). The ogres stop the party and the ogre battle begins; it ends with the way forward clear.",
       "items": [
-        "event:c1-ogre-toll"
-      ]
-    },
-    {
-      "key": "ogre-after",
-      "title": "After beating the ogre",
-      "when": "Only if the player chose to fight the ogre and won.",
-      "items": [
+        "event:c1-ogres",
         "event:c1-o1-victory"
       ]
     },
     {
-      "key": "marker-1",
-      "title": "The first offering marker (a rest point)",
-      "when": "Talk to the first roadside offering marker, near the south end of the road. It rests the party. Every marker later uses these same lines.",
+      "key": "den-sealed",
+      "title": "The sealed cave",
+      "when": "Walk to the cave mouth east of the road before Sombra has named the hounds' cave.",
       "items": [
-        "event:c1-offering-1"
+        "event:c1-den-sealed"
       ]
     },
     {
-      "key": "den-before",
-      "title": "The Hellhound Den, before the battle",
-      "when": "Walk to the cave mouth east of the road. The den battle (B2) follows.",
+      "key": "maple-sealed",
+      "title": "The Old Maple Tree, before the ritual",
+      "when": "Talk to the maple marker outside the town's east gate before the hounds' hearts are won (or after the chapter is done).",
       "items": [
-        "event:c1-den-enter"
+        "event:c1-maple-quiet"
       ]
     },
     {
-      "key": "den-fae",
-      "title": "The Thornsong fae",
-      "when": "Right after the den battle (B2) is won.",
+      "key": "shrine",
+      "title": "Quetzi's Shrine",
+      "when": "Walk up the shrine steps. The five heroes speak, Vessan answers, and the shrine battle begins; after the win the family speaks. This ends Chapter 1A. Afterwards the steps say the shrine is cleansed.",
       "items": [
-        {
-          "event": "c1-b2-victory",
-          "from": 0,
-          "to": 0
-        }
+        "event:c1-oracle-go",
+        "event:c1-b3-victory",
+        "event:c1-oracle-cleared"
       ]
     },
     {
-      "key": "den-harvest",
-      "title": "Harvesting the hounds' hearts",
-      "when": "Straight after the fae leave.",
+      "part": "Part 5. Quetzi is back in Ishetar (Chapter 1B)"
+    },
+    {
+      "key": "quetzi-town",
+      "title": "The town with Quetzi in the bakery",
+      "when": "Back in Ishetar after Quetzi's Shrine. Lady Rowena and the four heroes at the well talk about Quetzi.",
       "items": [
-        {
-          "event": "c1-b2-victory",
-          "from": 1,
-          "to": 3
-        }
+        "event:c1-quetzi-talk-rowena",
+        "event:c1-quetzi-talk-hero-vicas",
+        "event:c1-quetzi-talk-hero-rooker",
+        "event:c1-quetzi-talk-hero-lyra",
+        "event:c1-quetzi-talk-hero-azrael",
+        "event:c1-quetzi-talk-hero-thump"
       ]
     },
     {
-      "key": "marker-2",
-      "title": "The second offering marker: Quetzi's boon",
-      "when": "Talk to the marker near the north end of the road, after the den is cleared. Plays once; the party is rested.",
+      "key": "quetzi-sombra",
+      "title": "Sombra and the hounds' hearts",
+      "when": "Talk to Sombra once Quetzi is back in Ishetar. She names the hellhounds' cave, which opens it. Her menu follows.",
       "items": [
-        "event:c1-offering-2-first"
+        "event:c1-sombra-quetzi"
       ]
     },
     {
-      "key": "shrine-early",
-      "title": "Heading for the shrine too early",
-      "when": "Optional. Walk up the shrine steps before the den is cleared, or before the second marker has been visited. The party is turned back.",
+      "key": "den",
+      "title": "The Hellhound Den",
+      "when": "Walk to the cave mouth east of the road after Sombra's word. The wilderness growls, the heroes speak, and the den battle begins; the heroes take the hounds' hearts. Afterwards the cave says the path is safe.",
       "items": [
-        "event:c1-oracle-not-den",
-        "event:c1-oracle-not-boon"
+        "event:c1-den-enter",
+        "event:c1-b2-victory",
+        "event:c1-den-cleared"
       ]
     },
     {
-      "part": "Part 4. The Oracle's Shrine"
-    },
-    {
-      "key": "shrine-arrival",
-      "title": "The cliff-top dais: Vessan",
-      "when": "Walk up the shrine steps once the den is cleared and Quetzi's boon is received. It ends on Azrael's strike, which starts the shrine battle (B3).",
+      "key": "maple",
+      "title": "The Old Maple Tree: the ritual",
+      "when": "Talk to the maple marker outside the east gate once the hearts are won. The ritual, the shadows rise, and the maple battle begins; after the win Quetzi wakes and the party is back inside the east gate. This ends Chapter 1.",
       "items": [
-        "event:c1-oracle-go"
+        "event:c1-maple-ritual",
+        "event:c1-maple-victory"
       ]
     },
     {
-      "key": "vessan-phase2",
-      "title": "Vessan changes shape (during the shrine battle)",
-      "when": "During the shrine battle (B3), at the start of round 3.",
+      "part": "Part 6. Ishetar at the end of Chapter 1"
+    },
+    {
+      "key": "end-town",
+      "title": "The people of Ishetar, at the end of the chapter",
+      "when": "Talk to everyone in town after the maple battle: Lady Rowena, the guards, Azzana, Gertrude, the Young Boy and Young Girl.",
       "items": [
-        "event:c1-b3-phase2"
+        "event:c1-end-talk-rowena",
+        "event:c1-end-talk-guard-north",
+        "event:c1-end-talk-guard-east",
+        "event:c1-end-talk-baker",
+        "event:c1-end-talk-gertrude",
+        "event:c1-end-talk-boy",
+        "event:c1-end-talk-girl"
       ]
     },
     {
-      "key": "vessan-down",
-      "title": "Vessan falls; the Caldrows are freed",
-      "when": "Right after the shrine battle (B3) is won. The rune of resolve is given.",
+      "key": "end-shrine",
+      "title": "Pelor's shrine, at the end of the chapter",
+      "when": "Talk to Pelor's shrine after the maple battle. The party rests; the same save question follows.",
       "items": [
-        {
-          "event": "c1-b3-victory",
-          "from": 0,
-          "to": 3
-        }
+        "event:c1-shrine-flame"
       ]
     },
     {
-      "key": "quetzi-mickell",
-      "title": "Quetzi explains; Mickell's trees",
-      "when": "Straight after, on the shrine dais. The party then carries Quetzi and the Caldrows home.",
+      "key": "end-sombra",
+      "title": "Sombra, at the end of the chapter",
+      "when": "Talk to Sombra after the maple battle. Her menu follows.",
       "items": [
-        {
-          "event": "c1-b3-victory",
-          "from": 4,
-          "to": 8
-        }
-      ]
-    },
-    {
-      "part": "Part 5. Back in town: the surgery and Rowena"
-    },
-    {
-      "key": "surgery-plan",
-      "title": "Sombra's plan, under the maple",
-      "when": "The party arrives at the maple in Thump's grove, with Quetzi, the Caldrows and Sombra.",
-      "items": [
-        {
-          "event": "c1-b3-victory",
-          "from": 9,
-          "to": 11
-        }
-      ]
-    },
-    {
-      "key": "surgery-steps",
-      "title": "The five-step soul surgery",
-      "when": "Under the maple, one short scene per hero: Vicas (arcane), Thump (primal), Lyra (divine, with tea), Vicas (the surgeon's sight), Azrael (the soul-blade). Rooker watches.",
-      "items": [
-        {
-          "event": "c1-b3-victory",
-          "from": 12,
-          "to": 20
-        }
-      ]
-    },
-    {
-      "key": "surgery-done",
-      "title": "The surgery is done",
-      "when": "Right after the fifth step. The party is rested and Sombra's relearner opens at the library.",
-      "items": [
-        {
-          "event": "c1-b3-victory",
-          "from": 21,
-          "to": 24
-        }
-      ]
-    },
-    {
-      "key": "rowena",
-      "title": "Rowena's briefing, then the harbor picture",
-      "when": "Right after the surgery: the party is moved to the monument, where Lady Rowena briefs them. A full-screen picture of the harbor closes the chapter.",
-      "items": [
-        {
-          "event": "c1-b3-victory",
-          "from": 25,
-          "to": 28
-        }
-      ]
-    },
-    {
-      "part": "Part 6. Repeat visits and services"
-    },
-    {
-      "key": "meris-wait",
-      "title": "Meris, while the Caldrows are still missing",
-      "when": "Talk to Meris at Dirty Gerty's after the plea, until the shrine is cleared.",
-      "items": [
-        "event:c1-meris-wait"
-      ]
-    },
-    {
-      "key": "meris-after",
-      "title": "Meris, once they are home",
-      "when": "Talk to Meris at Dirty Gerty's after the shrine is cleared.",
-      "items": [
-        "event:c1-meris-after"
-      ]
-    },
-    {
-      "key": "vespa",
-      "title": "Keeper Vespa and the lighthouse shrine",
-      "when": "Talk to Vespa, or the shrine, at Pelor's shrine in the north-west of town (after the gate battle). A Yes/No question: rest and save.",
-      "items": [
-        "event:c1-vespa-rest"
-      ]
-    },
-    {
-      "key": "townfolk",
-      "title": "Mickell, Quetzi and Rowena, after the surgery",
-      "when": "Talk to Mickell, Quetzi (resting by the maple) or Lady Rowena in town once the surgery is done. They only chat; nothing changes.",
-      "items": [
-        "event:c1-mickell-talk",
-        "event:c1-quetzi-talk",
-        "event:c1-rowena-talk"
-      ]
-    },
-    {
-      "key": "marker-again",
-      "title": "Offering markers, later visits",
-      "when": "Talk to the north offering marker again after its first scene. It only rests the party.",
-      "items": [
-        "event:c1-offering-2"
-      ]
-    },
-    {
-      "key": "sombra-after",
-      "title": "Sombra at the library, after the rescue",
-      "when": "Talk to Sombra after the surgery. Her menu follows: Relearn and Close.",
-      "items": [
-        "event:c1-sombra-after"
+        "event:c1-sombra-end"
       ]
     }
   ],
@@ -417,7 +295,7 @@
     "town.rowena": "Lady Rowena",
     "town.guard": "Town Guard",
     "town.shrine": "Shrine",
-    "town.baker": "Baker",
+    "town.baker": "Azzana",
     "town.gertrude": "Gertrude",
     "town.boy": "Young Boy",
     "town.girl": "Young Girl",

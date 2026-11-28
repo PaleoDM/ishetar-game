@@ -1,0 +1,172 @@
+[
+  {
+    "id": "c1-quetzi-rowena",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "Dalrick and Mickell are recovering well. Meris is so grateful. Thank you."
+      },
+      {
+        "speaker": "rowena",
+        "text": "Quetzi is another story. Azzana has her heating up in the bakery."
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-sombra",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "A corrupted celestial? And they tried to kill Quetzi?"
+      },
+      {
+        "speaker": "sombra",
+        "text": "I don't like this one bit. I'll search our ancient tomes and see if I can help somehow..."
+      },
+      {
+        "speaker": "sombra",
+        "text": "That cave that reeks of brimstone? Hellhounds. Their hearts burn hot enough to fuel the ritual."
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-hero-vicas",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "I'm no mage, but I know how bodies work. We can definitely do something for her."
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-hero-rooker",
+    "lines": [
+      {
+        "speaker": "rooker",
+        "text": "She's inherently magical. Fixing her should be an academic endeavor..."
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-hero-lyra",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "By the Sunset, we all heal. I'm sure we can do something for Quetzi."
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-hero-azrael",
+    "lines": [
+      {
+        "speaker": "azrael",
+        "text": "A blade that cuts to the soul? Just call me Scalp-real."
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-hero-thump",
+    "lines": [
+      {
+        "speaker": "thump",
+        "text": "She's a spirit at heart. We should get her to the Old Maple Tree as soon as possible."
+      }
+    ]
+  },
+  {
+    "id": "c1-end-rowena",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "Rest now, heroes. You've earned it. But I sense this is only the beginning..."
+      }
+    ]
+  },
+  {
+    "id": "c1-end-guard-north",
+    "lines": [
+      {
+        "speaker": "guard",
+        "text": "First the devils, then those hellhounds... Ishetar is lucky to have you."
+      },
+      {
+        "speaker": "guard",
+        "text": "But I hear our neighbors in the Red Vale are overrun with undead."
+      }
+    ]
+  },
+  {
+    "id": "c1-end-guard-east",
+    "lines": [
+      {
+        "speaker": "guard",
+        "text": "The path to the Old Maple Tree should be safe."
+      },
+      {
+        "speaker": "guard",
+        "text": "We're all so grateful Master Thump tends to the spirits there."
+      }
+    ]
+  },
+  {
+    "id": "c1-end-baker",
+    "lines": [
+      {
+        "speaker": "baker",
+        "text": "Heroes! The whole town is talking about your deeds!"
+      },
+      {
+        "speaker": "baker",
+        "text": "Free bread for you, anytime. You've more than earned it."
+      }
+    ]
+  },
+  {
+    "id": "c1-end-gertrude",
+    "lines": [
+      {
+        "speaker": "gertrude",
+        "text": "Oh my stars, you saved Meris AND her family!"
+      },
+      {
+        "speaker": "gertrude",
+        "text": "And cleared those awful beasts from the roads! Bless you, truly."
+      }
+    ]
+  },
+  {
+    "id": "c1-end-boy",
+    "lines": [
+      {
+        "speaker": "young-boy",
+        "text": "You fought HELLHOUNDS?! Real actual hellhounds?!"
+      },
+      {
+        "speaker": "young-boy",
+        "text": "I'm gonna tell EVERYONE! You're the coolest heroes ever!"
+      }
+    ]
+  },
+  {
+    "id": "c1-end-girl",
+    "lines": [
+      {
+        "speaker": "young-girl",
+        "text": "Meris told me you saved her whole family!"
+      },
+      {
+        "speaker": "young-girl",
+        "text": "And a dragon too! Well... a little dragon. She's so pretty!"
+      }
+    ]
+  },
+  {
+    "id": "c1-end-shrine",
+    "lines": [
+      {
+        "text": "*The flame burns bright. You sense the gods are pleased with your heroism.*"
+      }
+    ]
+  }
+]

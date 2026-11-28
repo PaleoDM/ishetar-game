@@ -1,5 +1,57 @@
 [
   {
+    "id": "c1-shrine-flame",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "shrine"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "ch1_done"
+        },
+        {
+          "notFlag": "ch2_started"
+        },
+        {
+          "notFlag": "ch2_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-end-shrine"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "label": "Shrine",
+          "text": "@town.shrine.ask"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "service",
+                "service": "save"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "c1-shrine-pelor",
     "trigger": {
       "on": "interact",
@@ -7,7 +59,7 @@
       "entity": "shrine"
     },
     "when": {
-      "notFlag": "gate_cleared"
+      "notFlag": "ch1_done"
     },
     "actions": [
       {
@@ -45,59 +97,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "c1-vespa-rest",
-    "triggers": [
-      {
-        "on": "interact",
-        "map": "ishetar-town",
-        "entity": "vespa"
-      },
-      {
-        "on": "interact",
-        "map": "ishetar-town",
-        "entity": "shrine"
-      }
-    ],
-    "actions": [
-      {
-        "do": "say",
-        "dialogue": "c1-vespa-greet"
-      },
-      {
-        "do": "ask",
-        "line": {
-          "speaker": "vespa",
-          "text": "Will you rest, and have your progress recorded?"
-        },
-        "choices": [
-          {
-            "label": "Yes",
-            "then": [
-              {
-                "do": "rest"
-              },
-              {
-                "do": "service",
-                "service": "save"
-              },
-              {
-                "do": "say",
-                "dialogue": "c1-vespa-rest-done"
-              }
-            ]
-          },
-          {
-            "label": "No",
-            "then": []
-          }
-        ]
-      }
-    ],
-    "when": {
-      "notFlag": "ch5_hook"
-    }
   },
   {
     "id": "c1-hrothgar",
@@ -182,7 +181,7 @@
       "entity": "sombra-library"
     },
     "when": {
-      "notFlag": "surgery_done"
+      "notFlag": "gate_cleared"
     },
     "actions": [
       {
@@ -248,14 +247,21 @@
     ]
   },
   {
-    "id": "c1-sombra-after",
+    "id": "c1-sombra-gate",
     "trigger": {
       "on": "interact",
       "map": "ishetar-town",
       "entity": "sombra-library"
     },
     "when": {
-      "flag": "surgery_done"
+      "all": [
+        {
+          "flag": "gate_cleared"
+        },
+        {
+          "notFlag": "oracle_cleared"
+        }
+      ]
     },
     "actions": [
       {
@@ -265,7 +271,168 @@
       },
       {
         "do": "say",
-        "dialogue": "c1-sombra-rescue"
+        "dialogue": "c1-gate-sombra"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "sombra",
+          "text": "@town.sombra.2"
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-heroes"
+              }
+            ]
+          },
+          {
+            "label": "Relearn",
+            "then": [
+              {
+                "do": "service",
+                "service": "relearner"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-sombra-quetzi",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sombra-library"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "sombra-library",
+        "facing": "player"
+      },
+      {
+        "do": "if",
+        "cond": {
+          "notFlag": "den_open"
+        },
+        "then": [
+          {
+            "do": "say",
+            "dialogue": "c1-quetzi-sombra"
+          },
+          {
+            "do": "setFlag",
+            "flag": "den_open"
+          }
+        ]
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "sombra",
+          "text": "@town.sombra.2"
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-heroes"
+              }
+            ]
+          },
+          {
+            "label": "Relearn",
+            "then": [
+              {
+                "do": "service",
+                "service": "relearner"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-sombra-end",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sombra-library"
+    },
+    "when": {
+      "flag": "ch1_done"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "sombra-library",
+        "facing": "player"
       },
       {
         "do": "ask",

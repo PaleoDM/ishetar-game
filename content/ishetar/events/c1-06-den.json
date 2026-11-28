@@ -12,16 +12,68 @@
       ]
     },
     "when": {
-      "notFlag": "den_cleared"
+      "all": [
+        {
+          "flag": "den_open"
+        },
+        {
+          "notFlag": "den_cleared"
+        }
+      ]
     },
     "actions": [
       {
         "do": "say",
-        "dialogue": "c1-den-before"
+        "dialogue": "c1-den-enter"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-den-intro"
       },
       {
         "do": "startBattle",
         "encounter": "hellhound-den"
+      }
+    ]
+  },
+  {
+    "id": "c1-den-cleared",
+    "trigger": {
+      "on": "step",
+      "map": "shrine-road",
+      "tiles": [
+        {
+          "x": 19,
+          "y": 20
+        }
+      ]
+    },
+    "when": {
+      "flag": "den_cleared"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-den-cleared"
+      }
+    ]
+  },
+  {
+    "id": "c1-den-sealed",
+    "trigger": {
+      "on": "step",
+      "map": "shrine-road",
+      "tiles": [
+        {
+          "x": 19,
+          "y": 20
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-den-sealed"
       }
     ]
   },
@@ -34,11 +86,7 @@
     "actions": [
       {
         "do": "say",
-        "dialogue": "c1-den-fae"
-      },
-      {
-        "do": "say",
-        "dialogue": "c1-den-harvest"
+        "dialogue": "c1-den-win"
       },
       {
         "do": "giveItem",

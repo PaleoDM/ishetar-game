@@ -1,0 +1,85 @@
+{
+  "id": "maple-tree",
+  "name": "The Old Maple Tree",
+  "music": "battle",
+  "backdrop": "forest",
+  "rows": [
+    "TTTTTTTTTTTTTTTT",
+    "TT....T......fTT",
+    "..f............,",
+    "....f....f.....f",
+    "..ff....rr......",
+    "================",
+    "================",
+    "fff.....rr.,f..,",
+    ".........,...,..",
+    "..,..f.........f",
+    "TT.......T,..fTT",
+    "TTTTTTTTTTTTTTTT"
+  ],
+  "heroStarts": [
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 6
+    }
+  ],
+  "difficulty": "normal",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 1
+    },
+    {
+      "hero": "azrael",
+      "level": 1
+    },
+    {
+      "hero": "lyra",
+      "level": 1
+    },
+    {
+      "hero": "thump",
+      "level": 1
+    },
+    {
+      "hero": "rooker",
+      "level": 1
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "ogre",
+      "x": 11,
+      "y": 5,
+      "awake": true
+    },
+    {
+      "monster": "ogre-crossbow",
+      "x": 11,
+      "y": 6,
+      "awake": true
+    },
+    {
+      "monster": "ogre-mage",
+      "x": 12,
+      "y": 5,
+      "awake": true
+    }
+  ]
+}

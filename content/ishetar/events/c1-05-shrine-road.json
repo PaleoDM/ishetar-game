@@ -1,19 +1,5 @@
 [
   {
-    "id": "c1-paths-start",
-    "trigger": {
-      "on": "enterMap",
-      "map": "shrine-road"
-    },
-    "once": true,
-    "actions": [
-      {
-        "do": "say",
-        "dialogue": "c1-paths-start"
-      }
-    ]
-  },
-  {
     "id": "c1-leave-road",
     "trigger": {
       "on": "step",
@@ -39,45 +25,7 @@
     ]
   },
   {
-    "id": "c1-sign-fork",
-    "trigger": {
-      "on": "interact",
-      "map": "shrine-road",
-      "entity": "sign-fork"
-    },
-    "actions": [
-      {
-        "do": "say",
-        "lines": [
-          {
-            "label": "Sign",
-            "text": "The toll road runs north. A narrow path loops west around it."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "c1-sign-den",
-    "trigger": {
-      "on": "interact",
-      "map": "shrine-road",
-      "entity": "sign-den"
-    },
-    "actions": [
-      {
-        "do": "say",
-        "lines": [
-          {
-            "label": "Sign",
-            "text": "Hounds in the den to the east. Keep to the road."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "c1-ogre-toll",
+    "id": "c1-ogres",
     "triggers": [
       {
         "on": "approach",
@@ -88,6 +36,24 @@
         "on": "interact",
         "map": "shrine-road",
         "entity": "ogre-toll"
+      },
+      {
+        "on": "step",
+        "map": "shrine-road",
+        "tiles": [
+          {
+            "x": 5,
+            "y": 28
+          },
+          {
+            "x": 11,
+            "y": 28
+          },
+          {
+            "x": 12,
+            "y": 28
+          }
+        ]
       }
     ],
     "when": {
@@ -96,61 +62,11 @@
     "actions": [
       {
         "do": "say",
-        "dialogue": "c1-ogre-toll"
+        "dialogue": "c1-ogres-intro"
       },
       {
-        "do": "ask",
-        "line": {
-          "speaker": "ogre",
-          "text": "Well? Pay the toll, or we take it."
-        },
-        "choices": [
-          {
-            "label": "Pay in words",
-            "then": [
-              {
-                "do": "say",
-                "dialogue": "c1-ogre-pay"
-              },
-              {
-                "do": "setFlag",
-                "flag": "o1_cleared"
-              },
-              {
-                "do": "setFlag",
-                "flag": "o1_paid"
-              }
-            ]
-          },
-          {
-            "label": "Refuse and fight",
-            "then": [
-              {
-                "do": "say",
-                "dialogue": "c1-ogre-refuse"
-              },
-              {
-                "do": "startBattle",
-                "encounter": "ogre-toll"
-              }
-            ]
-          },
-          {
-            "label": "Turn back",
-            "then": [
-              {
-                "do": "say",
-                "dialogue": "c1-ogre-back"
-              },
-              {
-                "do": "warp",
-                "map": "shrine-road",
-                "spot": "toll-front",
-                "facing": "down"
-              }
-            ]
-          }
-        ]
+        "do": "startBattle",
+        "encounter": "ogre-toll"
       }
     ]
   },
@@ -167,78 +83,7 @@
       },
       {
         "do": "say",
-        "dialogue": "c1-ogre-after"
-      }
-    ]
-  },
-  {
-    "id": "c1-offering-1",
-    "trigger": {
-      "on": "interact",
-      "map": "shrine-road",
-      "entity": "offering-1"
-    },
-    "actions": [
-      {
-        "do": "say",
-        "dialogue": "c1-marker-rest"
-      },
-      {
-        "do": "rest"
-      }
-    ]
-  },
-  {
-    "id": "c1-offering-2-first",
-    "trigger": {
-      "on": "interact",
-      "map": "shrine-road",
-      "entity": "offering-2"
-    },
-    "when": {
-      "flag": "den_cleared"
-    },
-    "once": true,
-    "actions": [
-      {
-        "do": "say",
-        "dialogue": "c1-offering-flower"
-      },
-      {
-        "do": "say",
-        "dialogue": "c1-offering-quetzi"
-      },
-      {
-        "do": "say",
-        "dialogue": "c1-offering-boon"
-      },
-      {
-        "do": "giveItem",
-        "item": "quetzi-boon"
-      },
-      {
-        "do": "setFlag",
-        "flag": "quetzi_boon"
-      },
-      {
-        "do": "rest"
-      }
-    ]
-  },
-  {
-    "id": "c1-offering-2",
-    "trigger": {
-      "on": "interact",
-      "map": "shrine-road",
-      "entity": "offering-2"
-    },
-    "actions": [
-      {
-        "do": "say",
-        "dialogue": "c1-marker-rest"
-      },
-      {
-        "do": "rest"
+        "dialogue": "c1-ogres-win"
       }
     ]
   }

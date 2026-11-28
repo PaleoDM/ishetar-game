@@ -1,78 +1,72 @@
 [
   {
-    "id": "c1-shrine-arrival",
+    "id": "c1-shrine-intro",
     "lines": [
       {
-        "text": "On the cliff-top dais, the Caldrows are bound in a ring around a great, wounded couatl."
+        "speaker": "lyra",
+        "text": "There's a divine presence here. But it feels...corrupted. Profane, even."
       },
       {
-        "speaker": "vessan",
-        "text": "Visitors. How tiresome. I only wanted the child."
+        "speaker": "thump",
+        "text": "I can feel a spirit. A powerful one. But she's fading!"
+      },
+      {
+        "speaker": "vicas",
+        "text": "Look! Civilians! That must be Meris's family."
+      },
+      {
+        "speaker": "azrael",
+        "text": "This is dredging up some painful memories..."
       },
       {
         "speaker": "rooker",
-        "text": "You came all this way for an infant? Tell me why. I'm quite curious."
+        "text": "Look at those runes on the shrine. We need to act fast!"
       },
       {
         "speaker": "vessan",
-        "text": "The well must break. The land should be soaked in what I was, not what I became."
+        "text": "Three hundred years I have waited. Three hundred years of silence, of solitude, of unwavering faith..."
       },
       {
-        "speaker": "lyra",
-        "text": "(softly) Vicas. The ropes. Now."
+        "speaker": "vessan",
+        "text": "And now you come to undo it all? Very well. Let us see if your conviction burns as brightly as mine."
       },
       {
-        "speaker": "azrael",
-        "text": "Now."
+        "text": "Roll for Initiative!"
       }
     ]
   },
   {
-    "id": "c1-vessan-phase2",
+    "id": "c1-shrine-win",
     "lines": [
       {
-        "speaker": "vessan",
-        "text": "Enough. I was a champion before your grandmothers were born."
+        "text": "Vessan is defeated, and the spirits begin to settle."
       },
       {
-        "text": "Vessan's shape tears and unfolds into a vast elk. Four sparks of light drift up to tend it."
+        "text": "You touch Quetzi, but her scales are colder than the oncoming winter."
       },
       {
-        "speaker": "lyra",
-        "text": "The sparks are healing it! Take them first!"
-      }
-    ]
-  },
-  {
-    "id": "c1-vessan-defeat",
-    "lines": [
-      {
-        "speaker": "vessan",
-        "text": "So. That is all it takes."
+        "speaker": "mickell",
+        "text": "She saved me and poppa."
       },
       {
-        "text": "The light leaves Vessan's eyes. A small rune glimmers where it fell."
-      }
-    ]
-  },
-  {
-    "id": "c1-shrine-after",
-    "lines": [
+        "speaker": "mickell",
+        "text": "We came to burn her an offering. She kept Vessan from hurting us."
+      },
       {
         "speaker": "dalrick",
-        "text": "We thought no one would come."
+        "text": "We owe her, and you all, everything."
       },
       {
-        "speaker": "bran",
-        "text": "Thank you."
-      },
+        "speaker": "dalrick",
+        "text": "We've got to get her back to Ishetar, and fast!"
+      }
+    ]
+  },
+  {
+    "id": "c1-shrine-cleared",
+    "lines": [
       {
-        "speaker": "jora",
-        "text": "Is that the soul-blade? The one who struck first? ...Can you teach me?"
-      },
-      {
-        "speaker": "azrael",
-        "text": "Later. After we help her."
+        "text": "The Shrine has been cleansed, thanks to you."
       }
     ]
   }

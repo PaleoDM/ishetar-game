@@ -3,126 +3,45 @@
     "id": "c1-gate-alarm",
     "lines": [
       {
-        "label": "Gate Warden",
-        "text": "Alarm! Devils at the South Gate! Imps, a swarm of them!"
+        "text": "To Arms! Monsters at the South Gate!"
       },
       {
-        "speaker": "lyra",
-        "text": "Stay behind us. Everyone who can walk, get inside."
-      },
-      {
-        "speaker": "azrael",
-        "text": "Riders are down on the road. I'm going."
-      },
-      {
-        "speaker": "vicas",
-        "text": "Together, boy. Don't get ahead of the line."
-      },
-      {
-        "speaker": "rooker",
-        "text": "Wonderful. A morning off, ruined by hell."
+        "text": "They're chasing someone! Quick, somebody help her!"
       }
     ]
   },
   {
-    "id": "c1-gate-after",
+    "id": "c1-gate-intro",
     "lines": [
       {
-        "speaker": "kivan",
-        "text": "It stung me. It only stung a little. Don't tell my mum."
+        "text": "Our heroes step outside to find vicious devils bearing down on a young woman."
       },
       {
-        "speaker": "vicas",
-        "text": "Let me see. Poison's shallow. You'll sleep and you'll be sore, nothing worse."
+        "text": "The guards marshal their forces, but our heroes are faster."
       },
       {
-        "speaker": "lyra",
-        "text": "You were brave. Now someone find her mother."
-      },
-      {
-        "speaker": "azrael",
-        "text": "They didn't come here by accident. That was a chase."
+        "text": "Roll for Initiative!"
       }
     ]
   },
   {
-    "id": "c1-gerty-meris",
+    "id": "c1-gate-win",
     "lines": [
       {
-        "speaker": "gertrude",
-        "text": "Sit, all of you. Not one of you pays tonight."
-      },
-      {
-        "speaker": "meris",
-        "text": "My husband's kin went north, to a shrine. A hooded stranger swore it could cure Ellie's marks."
-      },
-      {
-        "speaker": "meris",
-        "text": "Four of them left: Dalrick, Bran, Jora, Mickell. That was days ago. Nobody has come back."
-      },
-      {
-        "speaker": "talene",
-        "text": "Then the devils came for us instead. We ran here with what we could carry."
-      },
-      {
-        "speaker": "ellie",
-        "text": "..."
+        "text": "The last devil falls. The townspeople cheer."
       }
     ]
   },
   {
-    "id": "c1-gerty-agree",
-    "lines": [
-      {
-        "speaker": "lyra",
-        "text": "Ellie's safe in this town. We'll go and bring the rest home."
-      },
-      {
-        "speaker": "vicas",
-        "text": "North, by the hunting paths. It's the short way, and the quiet one."
-      },
-      {
-        "speaker": "azrael",
-        "text": "I'll scout ahead."
-      },
-      {
-        "speaker": "rooker",
-        "text": "You'll scout beside me, where I can see you fall over."
-      }
-    ]
-  },
-  {
-    "id": "c1-gerty-arrive",
-    "lines": [
-      {
-        "speaker": "hrothgar",
-        "text": "Shut that door, the draught's got teeth. Devils at the gate, was it? Finally."
-      },
-      {
-        "speaker": "meris",
-        "text": "Please. You were at the gate. I need a moment of your time."
-      }
-    ]
-  },
-  {
-    "id": "c1-meris-wait",
+    "id": "c1-gate-meris",
     "lines": [
       {
         "speaker": "meris",
-        "text": "Please bring them home. I keep listening for the gate."
-      }
-    ]
-  },
-  {
-    "id": "c1-meris-after",
-    "lines": [
-      {
-        "speaker": "meris",
-        "text": "They're home. All four. I haven't found a way to say it yet."
+        "text": "Thank you so much for rescuing me and Ellie."
       },
       {
-        "speaker": "talene",
-        "text": "You don't have to. We know."
+        "speaker": "meris",
+        "text": "Please, I desperately need to speak to Lady Rowena!"
       }
     ]
   }

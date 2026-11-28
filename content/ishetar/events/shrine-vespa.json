@@ -1,0 +1,69 @@
+[
+  {
+    "id": "shrine-vespa-rest",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "vespa"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "shrine"
+      }
+    ],
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "shrine-vespa-greet"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "vespa",
+          "text": "Will you rest, and have your progress recorded?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "rest"
+              },
+              {
+                "do": "service",
+                "service": "save"
+              },
+              {
+                "do": "say",
+                "dialogue": "shrine-vespa-rest-done"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "flag": "ch2_started"
+            },
+            {
+              "flag": "ch2_done"
+            }
+          ]
+        },
+        {
+          "notFlag": "ch5_hook"
+        }
+      ]
+    }
+  }
+]

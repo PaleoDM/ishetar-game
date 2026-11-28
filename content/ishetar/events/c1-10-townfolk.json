@@ -1,26 +1,191 @@
 [
   {
-    "id": "c1-mickell-talk",
-    "trigger": { "on": "interact", "map": "ishetar-town", "entity": "mickell" },
+    "id": "c1-end-talk-rowena",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "rowena"
+      }
+    ],
+    "when": {
+      "flag": "ch1_done"
+    },
     "actions": [
-      { "do": "faceEntity", "entity": "mickell", "facing": "player" },
-      { "do": "say", "dialogue": "c1-mickell-talk" }
+      {
+        "do": "faceEntity",
+        "entity": "rowena",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-end-rowena"
+      }
     ]
   },
   {
-    "id": "c1-quetzi-talk",
-    "trigger": { "on": "interact", "map": "ishetar-town", "entity": "quetzi" },
+    "id": "c1-end-talk-guard-north",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "guard-north-2"
+      }
+    ],
+    "when": {
+      "flag": "ch1_done"
+    },
     "actions": [
-      { "do": "faceEntity", "entity": "quetzi", "facing": "player" },
-      { "do": "say", "dialogue": "c1-quetzi-talk" }
+      {
+        "do": "say",
+        "dialogue": "c1-end-guard-north"
+      }
     ]
   },
   {
-    "id": "c1-rowena-talk",
-    "trigger": { "on": "interact", "map": "ishetar-town", "entity": "rowena" },
+    "id": "c1-end-talk-guard-east",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "guard-east-2"
+      }
+    ],
+    "when": {
+      "flag": "ch1_done"
+    },
     "actions": [
-      { "do": "faceEntity", "entity": "rowena", "facing": "player" },
-      { "do": "say", "dialogue": "c1-rowena-talk" }
+      {
+        "do": "say",
+        "dialogue": "c1-end-guard-east"
+      }
+    ]
+  },
+  {
+    "id": "c1-end-talk-baker",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "baker"
+      }
+    ],
+    "when": {
+      "flag": "ch1_done"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "baker",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-end-baker"
+      }
+    ]
+  },
+  {
+    "id": "c1-end-talk-gertrude",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "gertrude-start"
+      }
+    ],
+    "when": {
+      "flag": "ch1_done"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "gertrude-start",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-end-gertrude"
+      }
+    ]
+  },
+  {
+    "id": "c1-end-talk-boy",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "young-boy"
+      }
+    ],
+    "when": {
+      "flag": "ch1_done"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "young-boy",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-end-boy"
+      }
+    ]
+  },
+  {
+    "id": "c1-end-talk-girl",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "young-girl"
+      }
+    ],
+    "when": {
+      "flag": "ch1_done"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "young-girl",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-end-girl"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-talk-rowena",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "rowena-start"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "rowena-start",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-rowena"
+      }
     ]
   }
 ]

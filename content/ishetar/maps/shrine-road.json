@@ -60,42 +60,6 @@
       }
     },
     {
-      "id": "offering-1",
-      "kind": "object",
-      "art": "offering",
-      "at": {
-        "x": 13,
-        "y": 39
-      }
-    },
-    {
-      "id": "offering-2",
-      "kind": "object",
-      "art": "offering",
-      "at": {
-        "x": 13,
-        "y": 12
-      }
-    },
-    {
-      "id": "sign-fork",
-      "kind": "object",
-      "art": "sign",
-      "at": {
-        "x": 10,
-        "y": 32
-      }
-    },
-    {
-      "id": "sign-den",
-      "kind": "object",
-      "art": "sign",
-      "at": {
-        "x": 14,
-        "y": 19
-      }
-    },
-    {
       "id": "ogre-toll",
       "kind": "marker",
       "art": "ogre",

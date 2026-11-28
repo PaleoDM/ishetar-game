@@ -1,0 +1,89 @@
+[
+  {
+    "id": "c1-maple-quiet",
+    "lines": [
+      {
+        "text": "A quiet place where an ancient maple tree stands, its trunk wider than a house."
+      },
+      {
+        "text": "Thump visits often, and tends to the spirits here. It is peaceful here."
+      }
+    ]
+  },
+  {
+    "id": "c1-maple-ritual",
+    "lines": [
+      {
+        "text": "Our heroes place Quetzi amidst the roots of the ancient Maple Tree, the hounds' hearts burning around her..."
+      },
+      {
+        "text": "Rooker attunes the leylines and opens the world's Arcana..."
+      },
+      {
+        "text": "Thump calms the restless spirits and borrows their power..."
+      },
+      {
+        "text": "Lyra channels Quetzi's natural divinity..."
+      },
+      {
+        "text": "Vicas uses his knowledge of anatomy to guide Azrael's hand..."
+      },
+      {
+        "text": "Azrael uses his psychic blades to cut to Quetzi's soul..."
+      },
+      {
+        "text": "As the ritual comes to a close, our heroes wait with bated breath..."
+      },
+      {
+        "text": "...and the shadows that cling to Quetzi rise up!"
+      },
+      {
+        "text": "Roll for Initiative!"
+      }
+    ]
+  },
+  {
+    "id": "c1-maple-win",
+    "lines": [
+      {
+        "text": "The shadows dissipate, and Quetzi stirs..."
+      },
+      {
+        "speaker": "thump",
+        "text": "Her spirit! It stirs anew..."
+      },
+      {
+        "speaker": "vicas",
+        "text": "We did it? This is unprecedented..."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Exactly! Wait until the Red Mantle hears about this. Talk about uncharted territory..."
+      },
+      {
+        "speaker": "azrael",
+        "text": "I wasn't nervous or anything. Unprecedented? C'mon, I do this kinda thing all the time!"
+      },
+      {
+        "speaker": "lyra",
+        "text": "You know Azrael, the gap between confidence and faith is razor thin..."
+      },
+      {
+        "speaker": "quetzi",
+        "text": "*cough cough*. Thank you heroes. I'm so lucky you came when you did."
+      },
+      {
+        "speaker": "quetzi",
+        "text": "There are dark omens on the horizon. The portents bring me awful visions..."
+      },
+      {
+        "speaker": "quetzi",
+        "text": "*shiver*. I need warmth. Back to that kind baker I think."
+      },
+      {
+        "speaker": "quetzi",
+        "text": "When I recover, we'll see to how I can repay you. I, and the celestials that still linger here, owe you a great boon..."
+      }
+    ]
+  }
+]

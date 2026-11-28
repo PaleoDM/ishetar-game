@@ -1,27 +1,5 @@
 [
   {
-    "id": "c1-b1-burst",
-    "trigger": {
-      "on": "unitDown",
-      "encounter": "south-gate",
-      "tag": "spined-devil"
-    },
-    "actions": [
-      {
-        "do": "say",
-        "lines": [
-          {
-            "text": "The spined devil bursts apart into a crawling mass of lemures!"
-          }
-        ]
-      },
-      {
-        "do": "spawnWave",
-        "wave": "burst"
-      }
-    ]
-  },
-  {
     "id": "c1-b1-victory",
     "trigger": {
       "on": "victory",
@@ -33,30 +11,22 @@
         "flag": "gate_cleared"
       },
       {
+        "do": "setFlag",
+        "flag": "plea_heard"
+      },
+      {
         "do": "say",
-        "dialogue": "c1-gate-after"
+        "dialogue": "c1-gate-win"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-gate-meris"
       },
       {
         "do": "warp",
         "map": "ishetar-town",
-        "spot": "gerty-door",
+        "spot": "gate-inside",
         "facing": "up"
-      },
-      {
-        "do": "say",
-        "dialogue": "c1-gerty-arrive"
-      },
-      {
-        "do": "say",
-        "dialogue": "c1-gerty-meris"
-      },
-      {
-        "do": "say",
-        "dialogue": "c1-gerty-agree"
-      },
-      {
-        "do": "setFlag",
-        "flag": "plea_heard"
       }
     ]
   },
@@ -76,60 +46,8 @@
         "spot": "gate-outside"
       },
       {
-        "do": "say",
-        "lines": [
-          {
-            "text": "The devils are still coming. The party gets back up and holds the gate!"
-          }
-        ]
-      },
-      {
         "do": "startBattle",
         "encounter": "south-gate"
-      }
-    ]
-  },
-  {
-    "id": "c1-meris-after",
-    "trigger": {
-      "on": "interact",
-      "map": "ishetar-town",
-      "entity": "meris"
-    },
-    "when": {
-      "flag": "oracle_cleared"
-    },
-    "actions": [
-      {
-        "do": "faceEntity",
-        "entity": "meris",
-        "facing": "player"
-      },
-      {
-        "do": "say",
-        "dialogue": "c1-meris-after"
-      }
-    ]
-  },
-  {
-    "id": "c1-meris-wait",
-    "trigger": {
-      "on": "interact",
-      "map": "ishetar-town",
-      "entity": "meris"
-    },
-    "when": {
-      "flag": "plea_heard"
-    },
-    "actions": [
-      {
-        "do": "faceEntity",
-        "entity": "meris",
-        "facing": "player"
-      },
-      {
-        "do": "say",
-        "dialogue": "c1-meris-wait"
       }
     ]
   }

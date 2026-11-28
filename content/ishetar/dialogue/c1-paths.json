@@ -1,107 +1,26 @@
 [
   {
-    "id": "c1-paths-start",
+    "id": "c1-ogres-intro",
     "lines": [
       {
-        "speaker": "thump",
-        "text": "The shrine road floods in the open. The hunting paths run over the cliffs. I know them."
+        "text": "A band of ogres has made camp on the hunting paths."
       },
       {
-        "speaker": "rooker",
-        "text": "Do the paths know you?"
+        "text": "Two massive brutes guard the front, clubs at the ready."
       },
       {
-        "speaker": "thump",
-        "text": "Oh, they're old friends. Mind the roots, they like to trip the proud."
+        "text": "Behind them, hunters with crossbows take aim while shamans mutter arcane words."
+      },
+      {
+        "text": "Roll for Initiative!"
       }
     ]
   },
   {
-    "id": "c1-ogre-toll",
+    "id": "c1-ogres-win",
     "lines": [
       {
-        "speaker": "ogre",
-        "text": "Halt. This is the toll road. We want a toll."
-      },
-      {
-        "speaker": "vicas",
-        "text": "How much?"
-      },
-      {
-        "speaker": "ogre",
-        "text": "Two. Two of you. Pick."
-      },
-      {
-        "speaker": "azrael",
-        "text": "That's not a price, that's a threat."
-      },
-      {
-        "speaker": "ogre",
-        "text": "Same thing, small one."
-      }
-    ]
-  },
-  {
-    "id": "c1-ogre-after",
-    "lines": [
-      {
-        "speaker": "ogre",
-        "text": "Ow. You hit hard. ...The brands on us were not our idea."
-      },
-      {
-        "speaker": "rooker",
-        "text": "Brands? Hm. Celestial. Infernal. Both. That should not be possible."
-      },
-      {
-        "speaker": "thump",
-        "text": "Let's keep that thought and keep walking."
-      }
-    ]
-  },
-  {
-    "id": "c1-ogre-pay",
-    "lines": [
-      {
-        "speaker": "thump",
-        "text": "We can pay in news. The apples are in, and the old bridge is mended."
-      },
-      {
-        "speaker": "ogre",
-        "text": "News. Hm. That's one."
-      },
-      {
-        "speaker": "rooker",
-        "text": "And a compliment about your brands. A sincere one. That is two."
-      },
-      {
-        "speaker": "ogre",
-        "text": "...Pass. Mind the road."
-      }
-    ]
-  },
-  {
-    "id": "c1-ogre-refuse",
-    "lines": [
-      {
-        "speaker": "azrael",
-        "text": "We're not paying anyone to walk to a shrine."
-      },
-      {
-        "speaker": "ogre",
-        "text": "Then it's two of you. We pick."
-      }
-    ]
-  },
-  {
-    "id": "c1-ogre-back",
-    "lines": [
-      {
-        "speaker": "lyra",
-        "text": "Not today. We'll take the path around."
-      },
-      {
-        "speaker": "ogre",
-        "text": "Smart. Small ones are always smart. At first."
+        "text": "The way forward lies clear once again."
       }
     ]
   }

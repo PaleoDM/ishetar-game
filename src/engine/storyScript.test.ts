@@ -79,41 +79,41 @@ describe('story-script tool', () => {
   it('one edited line round-trips into the JSON, and a second import is a no-op', () => {
     exportIt();
     const md = readFileSync(script(), 'utf8');
-    const old = 'Together, boy. Don\'t get ahead of the line.';
+    const old = 'The guards marshal their forces, but our heroes are faster.';
     expect(md).toContain(old);
-    writeFileSync(script(), md.replace(old, 'Together, boy. Stay level with the line.'));
+    writeFileSync(script(), md.replace(old, 'The guards marshal their forces, and our heroes are faster.'));
     const before = snapshot();
     expect(importIt()).toContain('applied 1 reworded');
     const after = snapshot();
     const changed = Object.keys(after).filter((k) => after[k] !== before[k]);
     expect(changed).toEqual(['dialogue/c1-gate.json']);
-    const d = JSON.parse(after['dialogue/c1-gate.json']).find((x: { id: string }) => x.id === 'c1-gate-alarm');
-    expect(d.lines[3].text).toBe('Together, boy. Stay level with the line.');
-    expect(report()).toContain('d:c1-gate-alarm.4');
+    const d = JSON.parse(after['dialogue/c1-gate.json']).find((x: { id: string }) => x.id === 'c1-gate-intro');
+    expect(d.lines[1].text).toBe('The guards marshal their forces, and our heroes are faster.');
+    expect(report()).toContain('d:c1-gate-intro.2');
     expect(importIt()).toContain('applied 0 reworded'); // the same file again
     // a fresh export carries the new wording
     exportIt();
-    expect(readFileSync(script(), 'utf8')).toContain('Together, boy. Stay level with the line.');
+    expect(readFileSync(script(), 'utf8')).toContain('The guards marshal their forces, and our heroes are faster.');
   });
 
   it('an inline event line and a choice label round-trip too', () => {
     exportIt();
     let md = readFileSync(script(), 'utf8');
-    md = md.replace('The forge.', 'The smithy.').replace('Pay in words', 'Pay in news');
+    md = md.replace('The forge.', 'The smithy.').replace('**Choice 4:** Manage Equipment', '**Choice 4:** Manage Gear');
     writeFileSync(script(), md);
     expect(importIt()).toContain('applied 2 reworded');
     const s = snapshot();
     expect(s['events/c1-02-town.json']).toContain('The smithy.');
-    expect(s['events/c1-05-shrine-road.json']).toContain('"label": "Pay in news"');
+    expect(s['events/c1-09-services.json']).toContain('"label": "Manage Gear"');
   });
 
   it('notes, cuts, new lines and a changed speaker are reported, never applied', () => {
     exportIt();
     let md = readFileSync(script(), 'utf8');
-    const rooker = '**Rooker:** Wonderful. A morning off, ruined by hell. <!-- d:c1-gate-alarm.5 -->';
+    const rooker = "**Lyra:** Then let's do this. By the book. No mistakes. <!-- d:c1-den-intro.5 -->";
     expect(md).toContain(rooker);
-    md = md.replace(rooker, `~~${rooker.replace(' <!-- d:c1-gate-alarm.5 -->', '')}~~ <!-- d:c1-gate-alarm.5 -->\n\n> NOTE: Rooker is too chipper here`);
-    md = md.replace('**Vicas:** Together, boy. Don\'t get ahead of the line. <!--', '**Lyra:** Together, boy. Don\'t get ahead of the line. <!--');
+    md = md.replace(rooker, `~~${rooker.replace(' <!-- d:c1-den-intro.5 -->', '')}~~ <!-- d:c1-den-intro.5 -->\n\n> NOTE: Lyra is too chipper here`);
+    md = md.replace("**Thump:** These beasts don't belong this close to Ishetar. <!--", "**Azrael:** These beasts don't belong this close to Ishetar. <!--");
     md = md.replace('## 3. ', '**Vicas:** An invented line.\n\n## 3. ');
     const before = snapshot();
     writeFileSync(script(), md);
@@ -121,7 +121,7 @@ describe('story-script tool', () => {
     expect(snapshot()).toEqual(before);
     const r = report();
     expect(r).toContain('Notes: **1**');
-    expect(r).toContain('Rooker is too chipper here');
+    expect(r).toContain('Lyra is too chipper here');
     expect(r).toContain('cut the whole line');
     expect(r).toContain('Speaker or label changes (not applied): **1**');
     expect(r).toContain('An invented line.');
