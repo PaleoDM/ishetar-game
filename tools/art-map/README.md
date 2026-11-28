@@ -443,3 +443,11 @@ The monsters are drawn from scratch, not reskinned. The enemy sheets' 24×24 fra
 - **Heads:** one. SF2's Hell Hound has three, and the death dog has two, so each of the three reads apart.
 - **Walk:** a quadruped's. The side pair is a stride (legs reaching) and a gather (legs under it, 1 px higher). The front and back pairs bob 1 px and swap legs. The front view's near paws reach a row lower than the far ones, for depth.
 - **Measured:** 7 colours (under the heroes' 8–12: a black dog is mostly two fur tones). Height 18–20, lower than a standing hero. Cluster 2.7 px. One frame's ink share sits just under the heroes' minimum. The highlight is the furnace light, L 219.
+
+### Death dog (`mon_death_dog.py`)
+
+- **Design:** from `monsters.json` ("a two-headed hunting hound. Its bite festers"; immune to poison).
+- **Body:** the hellhound's walking body and legs (it imports `mon_hellhound.py`), recoloured and given new heads. The den's two hounds read as kin but apart.
+- **The drawing:** dun mangy fur in two tones with ragged tufts where the hellhound has embers, red eyes, pink gums, bone fangs and claws, a hint of ribs, festering green drool.
+- **Two heads:** in the front view they sit side by side. In the back view, two pairs of ears. In profile the far head rides higher and further forward, laid behind the near one with its own ink.
+- **Measured:** 7 colours, height 19–22, cluster 2.8 px, ink share 40%. The size study is SF2's Cerberus.

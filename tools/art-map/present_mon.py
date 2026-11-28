@@ -39,6 +39,17 @@ MONSTERS = {
             "  stand apart from the death dog's two.",
         ],
     },
+    "death-dog": {
+        "name": "Death Dog", "study": "cerberus",
+        "note": "An original two-headed hunting hound on the hellhound's walking body: dun mangy fur, red eyes, gums and fangs, festering green drool. In profile the far head rides higher and further forward.",
+        "sources": [
+            "monsters.json: a two-headed hunting hound. Its bite festers. Immune to",
+            "  poison.",
+            "It shares the hellhound's body and walk (mon_hellhound.py): same build,",
+            "  new heads and colours, so the den's two hounds read as kin but apart.",
+            "SF2's Cerberus (right) is shown for size only.",
+        ],
+    },
 }
 
 
