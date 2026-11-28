@@ -508,4 +508,26 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 **Measured** (`python3 -I measure.py out/solara-portrait.png --base kazin`):
 - **Ink only (L < 30):** 0.00-0.05, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.14-0.15, against 0.13-0.29.
-- **Density:** mean cluster 3.6 px, 530 one-pixel clusters. **Contrast:** the luminance spread is 65.1.
+- **Density:** mean cluster 3.8 px, 497 one-pixel clusters. **Contrast:** the luminance spread is 64.9.
+
+## Provenance: Th0l, pass 1 (D-103, by hand; Chapters 3-4)
+
+**Base:** Shining Force II, Jaro, `art-reference/sf2/full/jaro.png`, **mirrored** so he turns toward the text box (Miss Tibbets stands on the same base and mirror; the two share only the construction). No character art and no map sprite exist; the design follows the stand-in palette (`th0l`: slate-violet skin, white hair, violet and red trim) and the canon: a drow agent of the Peregrine Society, Azrael's friend, met soaking in the Lily's baths with the steam eating his memory ("Do I know you?").
+
+**Kept from the base (construction only):**
+- a three-quarter head turned well to one side, the far contour near profile, the light from the side
+- a long pointed ear sweeping out, long hair falling behind the head to the frame's foot
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 14 colours of his own, after the stand-in. The hair's shade is the skin's light and the hair's darkest the skin's mid, as SF2 shares hair and skin; white is the hair's sheen, the eye whites, the towel and the steam; the red is his irises and the towel's stripe.
+- **Hair:** white and wet, combed back from the brow in strands that run toward the back of the head (an index read by the angle round a point behind it) and fall there with a slow sway, the ends darkening, a few strands stuck to the brow. Jaro's hair is long, loose and blond.
+- **Face:** a drow's, slate-violet with a lit cheekbone and a tapered jaw to a pointed chin: white brows with the far one raised (he is trying to place you), red eyes a little unfocused, a long straight nose, a puzzled half smile in violet lips. Jaro has a fair, hard face with narrowed blue eyes.
+- **Ears:** long drow ears placed as leaves, the near one sweeping out to the edge, the far one a tip behind the head.
+- **Expressions:** the talking mouth (teeth, a dark interior) and the closed eyes (lids in skin, the lash a downward arc) are new drawings.
+- **Below:** bare slate shoulders and a bath towel round his neck and over the near shoulder, cream with a red stripe.
+- **Backdrop:** the baths: glazed teal tiles in a running bond with soft puffs of steam. Jaro's is a light green.
+
+**Measured** (`python3 -I measure.py out/th0l-portrait.png --base jaro:m`):
+- **Ink only (L < 30):** 0.02-0.03, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.06-0.07, against 0.13-0.29 (min 0.10): further from Jaro than any two SF2 faces.
+- **Density:** mean cluster 3.3 px, 544 one-pixel clusters. **Contrast:** the luminance spread is 62.2, under SF2's p10 (64.8) and inside its range: dark skin kept apart from the white hair.
