@@ -16,6 +16,16 @@ export interface Position {
   facing: Facing;
 }
 
+/** Where a story event left a map entity (an NPC, a marker, an object): its tile and which way it faces. */
+export interface EntityPlace {
+  x: number;
+  y: number;
+  facing: Facing;
+}
+
+/** The key of an entity's remembered place: `<map>/<entity id>` (entity ids are unique per map, not per campaign). */
+export const entityKey = (map: string, entity: string): string => `${map}/${entity}`;
+
 export interface Session {
   campaign: string;
   /** The roster in order; party[0] leads on the field. */
@@ -28,6 +38,11 @@ export interface Session {
   gear: string[];
   runes: string[];
   position: Position;
+  /**
+   * Entities a story event has moved (`moveEntity`), by `entityKey`. An entity with no entry stands where its map puts it;
+   * one with an entry is placed there every time the map is entered, and in every save (Q-4, D-079).
+   */
+  entities: Record<string, EntityPlace>;
   /** Story flags, including `event:<id>` for once-events. */
   flags: Record<string, boolean>;
   /** Story vars, including `stage:<map>` for hub stages. */
@@ -47,6 +62,7 @@ export function blankSession(): Session {
     gear: [],
     runes: [],
     position: { map: '', x: 0, y: 0, facing: 'down' },
+    entities: {},
     flags: {},
     vars: {},
     dropPity: 0,
@@ -82,6 +98,14 @@ export function newGameSession(c: Campaign = campaign()): Session {
     position: { map: st.map, x: spot.x, y: spot.y, facing: spot.facing },
   };
 }
+
+/** Remember where a story event left an entity, so the map shows it there on every later visit. */
+export function rememberEntity(s: Session, map: string, entity: string, place: EntityPlace): void {
+  s.entities[entityKey(map, entity)] = { x: place.x, y: place.y, facing: place.facing };
+}
+
+/** Where an entity was left by a story event, or null if it was never moved (it stands where its map puts it). */
+export const placedEntity = (s: Session, map: string, entity: string): EntityPlace | null => s.entities[entityKey(map, entity)] ?? null;
 
 /** Everyone in the party, guest last. */
 export const partyMembers = (s: Session = session): HeroProgress[] => (s.guest ? [...s.party, s.guest] : [...s.party]);

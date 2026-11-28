@@ -1,0 +1,32 @@
+[
+  {
+    "id": "test-sage-wanders",
+    "trigger": {
+      "on": "enterMap",
+      "map": "outskirts"
+    },
+    "when": {
+      "flag": "test_sage_wanders"
+    },
+    "actions": [
+      {
+        "do": "moveEntity",
+        "entity": "sage",
+        "path": [
+          {
+            "x": 8,
+            "y": 9
+          },
+          {
+            "x": 9,
+            "y": 9
+          }
+        ]
+      },
+      {
+        "do": "clearFlag",
+        "flag": "test_sage_wanders"
+      }
+    ]
+  }
+]

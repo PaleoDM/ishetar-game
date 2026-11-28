@@ -16,7 +16,7 @@ import { hudBus } from '../../hud/bus';
 import { mapKey, objectArt, terrainFrames, terrainTileIndex, tilesetKey } from '../art';
 import { DIR_VEC, dirToward, findFieldPath, opposite, type Step } from '../field/path';
 import { browserStorage, writeSave } from '../save';
-import { partyMembers, restParty, session } from '../session';
+import { partyMembers, placedEntity, restParty, session, type EntityPlace } from '../session';
 import { evalCondition } from '../story/conditions';
 import type { UiLine } from '../story/lines';
 import { StoryRunner, findEvent, type FieldHost, type StoryHost, type TriggerEvent } from '../story/runner';
@@ -226,7 +226,10 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
 
     for (const v of this.entities.values()) v.obj?.destroy();
     this.entities = new Map();
-    for (const def of this.map.entities) this.entities.set(def.id, { def, obj: null, x: def.at.x, y: def.at.y, facing: def.facing, alt: false });
+    for (const def of this.map.entities) {
+      const left = placedEntity(session, this.map.id, def.id); // where a story event left it on an earlier visit (Q-4)
+      this.entities.set(def.id, { def, obj: null, x: left?.x ?? def.at.x, y: left?.y ?? def.at.y, facing: left?.facing ?? def.facing, alt: false });
+    }
     this.refreshEntities(false);
 
     this.tx = x;
@@ -537,14 +540,14 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     });
   }
 
-  private moveEntity(id: string, path: Point[]): Promise<void> {
+  private moveEntity(id: string, path: Point[]): Promise<EntityPlace | void> {
     const v = this.entities.get(id);
     if (!v) return Promise.resolve();
     return new Promise((resolve) => {
       const stepTo = (i: number) => {
         if (i >= path.length || !this.scene.isActive()) {
           if (v.obj instanceof Phaser.GameObjects.Sprite) v.obj.setFrame(mapFrameIndex(this.frameName(v.facing, 0)));
-          return resolve();
+          return resolve({ x: v.x, y: v.y, facing: v.facing });
         }
         const p = path[i];
         v.facing = dirToward(v, p) ?? v.facing;

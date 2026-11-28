@@ -65,3 +65,50 @@ describe('save slots', () => {
     expect(r.repairs.length).toBeGreaterThanOrEqual(4);
   });
 });
+
+describe('remembered entity moves (Q-4)', () => {
+  const round = (mutate: (file: { session: { entities: Record<string, unknown> } }) => void = () => {}) => {
+    const st = memory();
+    writeSave(st, session, c, 1);
+    const key = slotKey('slice', 1);
+    const file = JSON.parse(st.map.get(key)!);
+    mutate(file);
+    st.map.set(key, JSON.stringify(file));
+    return loadSave(st, c, 1);
+  };
+
+  it('round-trips where a story event left an NPC', () => {
+    session.entities['outskirts/sage'] = { x: 9, y: 9, facing: 'right' };
+    const r = round();
+    expect(r.ok && r.session.entities).toEqual({ 'outskirts/sage': { x: 9, y: 9, facing: 'right' } });
+    expect(r.ok && r.repairs).toEqual([]);
+  });
+
+  it('drops a move whose map, entity or tile no longer exists, and says so', () => {
+    session.entities['outskirts/sage'] = { x: 9, y: 9, facing: 'right' };
+    const r = round((f) => {
+      f.session.entities['gone-map/sage'] = { x: 1, y: 1, facing: 'down' };
+      f.session.entities['outskirts/gone-npc'] = { x: 1, y: 1, facing: 'down' };
+      f.session.entities['outskirts/sign'] = { x: 999, y: 1, facing: 'down' }; // off the map
+      f.session.entities['outskirts/shrine'] = { x: 3, y: 3, facing: 'sideways' }; // not a facing
+    });
+    expect(r.ok && Object.keys(r.session.entities)).toEqual(['outskirts/sage']);
+    expect(r.ok && r.repairs).toHaveLength(4);
+  });
+
+  it('survives a save with the field missing or malformed', () => {
+    const r = round((f) => ((f.session as { entities?: unknown }).entities = 'nonsense'));
+    expect(r.ok && r.session.entities).toEqual({});
+  });
+
+  it('the party may stand where an entity used to be, but not where it stands now', () => {
+    const sage = c.maps.outskirts.entities.find((e) => e.id === 'sage')!;
+    session.position = { map: 'outskirts', x: sage.at.x, y: sage.at.y, facing: 'down' };
+    session.entities['outskirts/sage'] = { x: sage.at.x + 2, y: sage.at.y, facing: 'down' };
+    const free = round();
+    expect(free.ok && free.repairs).toEqual([]); // the sage has walked off its old tile
+    session.position = { map: 'outskirts', x: sage.at.x + 2, y: sage.at.y, facing: 'down' };
+    const blocked = round();
+    expect(blocked.ok && blocked.repairs.join()).toContain('no longer walkable');
+  });
+});

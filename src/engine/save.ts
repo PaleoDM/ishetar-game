@@ -7,8 +7,13 @@ import type { Campaign } from '../campaign';
 import { learnedAbilities, statRowAt, type HeroProgress } from '../rules';
 import { blankSession, type Session } from './session';
 
-/** 2: settings moved out of the session to the device-wide store (engine/settings.ts); see MIGRATIONS[1]. */
-export const SAVE_FORMAT = 2;
+const FACINGS = ['up', 'down', 'left', 'right'];
+
+/**
+ * 2: settings moved out of the session to the device-wide store (engine/settings.ts); see MIGRATIONS[1].
+ * 3: `session.entities`, where story events left moved NPCs and objects (Q-4); see MIGRATIONS[2].
+ */
+export const SAVE_FORMAT = 3;
 export const SAVE_SLOTS = 3;
 
 export interface SaveStorage {
@@ -50,6 +55,8 @@ const MIGRATIONS: Record<number, (file: Record<string, unknown>) => Record<strin
     delete session.settings;
     return { ...file, session };
   },
+  // 2 -> 3: remembered entity moves. An older save never recorded any, so every entity stands where its map puts it.
+  2: (file) => ({ ...file, session: { ...(file.session as Record<string, unknown>), entities: {} } }),
 };
 
 /** The campaign's chapter name for this session, or null (no campaign has chapters yet; see SaveSummary.chapter). */
@@ -245,6 +252,19 @@ export function sanitizeSession(input: Session, c: Campaign): { session: Session
   s.gear = keepOwned(s.gear ?? [], c.gear, 'gear');
   s.runes = keepOwned(s.runes ?? [], c.runes, 'rune');
 
+  // Remembered entity moves: keep the ones that still make sense (the map and entity exist, the tile is on the map and enterable).
+  const kept: Session['entities'] = {};
+  for (const [key, p] of Object.entries(s.entities ?? {})) {
+    const [mapId, entityId] = key.split('/');
+    const m = c.maps[mapId];
+    const tid = m?.tiles[p?.y]?.[p?.x];
+    const kind = tid ? c.terrain[tid]?.kind : undefined;
+    const known = !!m?.entities.some((e) => e.id === entityId);
+    const enterable = kind !== undefined && Object.values(c.movement.cost).some((row) => Number.isFinite(row[kind] ?? Infinity));
+    if (!known || !enterable || !FACINGS.includes(p.facing)) repairs.push(`entities: "${key}" no longer exists or its tile is blocked; it stands at its map's own place`);
+    else kept[key] = { x: p.x, y: p.y, facing: p.facing };
+  }
+  s.entities = kept;
   const map = c.maps[s.position?.map];
   const startSpot = () => {
     const st = c.manifest.start;
@@ -259,7 +279,10 @@ export function sanitizeSession(input: Session, c: Campaign): { session: Session
     const tid = map.tiles[y]?.[x];
     const kind = tid ? c.terrain[tid]?.kind : undefined;
     const walkable = kind !== undefined && Number.isFinite(c.movement.cost[c.movement.fieldMoveType]?.[kind] ?? Infinity);
-    const onSolid = map.entities.some((e) => e.solid && e.at.x === x && e.at.y === y);
+    const onSolid = map.entities.some((e) => {
+      const at = s.entities[`${map.id}/${e.id}`] ?? e.at; // where it stands now, after any story move
+      return e.solid && at.x === x && at.y === y;
+    });
     if (!walkable || onSolid) {
       repairs.push(`position: ${x},${y} on "${map.id}" is no longer walkable; moved to the start`);
       s.position = startSpot();

@@ -282,6 +282,7 @@ interface Session {
   position: { map; x; y; facing };
   flags: Record<string, boolean>; // story flags, including event:<id> for once-events
   vars: Record<string, number>;   // story vars, including stage:<map>
+  entities: Record<string, { x: number; y: number; facing: Facing }>; // where story events left moved NPCs, by "<map>/<entity>" (Q-4)
   dropPity: number;               // bad-luck protection between battles (D-053)
   playMs: number;                 // play time; the field and the battle both add to it
 }
@@ -406,7 +407,7 @@ Run in order; each waits for the previous one (a `say` waits for the player's pr
 | `giveGear` `{ gear }`, `giveRune` `{ rune }` | Into the unequipped pool (the blacksmith equips). | field |
 | `heroJoin`, `heroLeave` `{ hero, level? }` | The roster. A joining hero comes at the party's level unless `level` is given. | field |
 | `guestJoin` `{ hero, level? }`, `guestLeave` | The guest seat (one guest at a time). | field |
-| `moveEntity` `{ entity, path }`, `faceEntity` `{ entity, facing or "player" }` | Field choreography. | field |
+| `moveEntity` `{ entity, path }`, `faceEntity` `{ entity, facing or "player" }` | Field choreography. **A `moveEntity` is remembered** (Q-4): where the entity ends up, and which way it faces, is stored in `session.entities` (key `<map>/<entity>`), so the map shows it there on every later visit and in every save. Moving it again replaces the record; to put an NPC back, move it back. A `faceEntity` is not remembered (a turn toward the player is not a move). | field |
 | `warp` `{ map, spot or at, facing? }` | Moves the party, on the same map or another (in place: the event keeps running). | field |
 | `setStage` `{ map, stage }` | Sets `stage:<map>` (hub stages). | field |
 | `rest` | Shrine rest: full HP and pool, conditions and knock-outs cleared (D-047). | field |
@@ -489,7 +490,7 @@ Start: build units from the session's party and guest, publish the panel, fire `
 
 ```ts
 interface SaveFile {
-  format: number;          // the save format version (SAVE_FORMAT, now 2)
+  format: number;          // the save format version (SAVE_FORMAT, now 3)
   campaign: string;        // campaign id; a save never loads into another campaign
   savedAt: string;         // ISO time
   summary: { level: number; map: string; mapName: string; playMs: number; chapter?: string };  // for the slot cards
@@ -497,8 +498,8 @@ interface SaveFile {
 }
 ```
 
-- **Versioned with migrations.** `SAVE_FORMAT` is bumped whenever the session shape changes; `MIGRATIONS[n]` upgrades a format-n file to n+1, applied in order. A save from a newer format is refused, never guessed at. Format 2 removed `session.settings` (§9.3); `MIGRATIONS[1]` drops it.
-- **Sanitized against the content on load.** Content changes between versions (an item renamed, a map redrawn), so loading drops what no longer exists and repairs what can be repaired: unknown items, gear, runes and conditions are removed; unknown heroes leave the party; equipped abilities the hero no longer knows are dropped; HP and pool are clamped to the hero's current maxima; a position on a missing map or a blocked tile moves to the manifest's start. Each repair is reported, so a save never crashes the game. A stray legacy `settings` field is stripped here too.
+- **Versioned with migrations.** `SAVE_FORMAT` is bumped whenever the session shape changes; `MIGRATIONS[n]` upgrades a format-n file to n+1, applied in order. A save from a newer format is refused, never guessed at. Format 2 removed `session.settings` (§9.3); `MIGRATIONS[1]` drops it. Format 3 added `session.entities`, where story events left moved NPCs and objects (§7.4); `MIGRATIONS[2]` gives an older save an empty one, so its entities stand where their maps put them.
+- **Sanitized against the content on load.** Content changes between versions (an item renamed, a map redrawn), so loading drops what no longer exists and repairs what can be repaired: unknown items, gear, runes and conditions are removed; unknown heroes leave the party; equipped abilities the hero no longer knows are dropped; HP and pool are clamped to the hero's current maxima; a position on a missing map or a blocked tile moves to the manifest's start; a remembered entity move whose map or entity is gone, or whose tile is off the map or cannot be entered, is dropped (the entity returns to its map's own place), and the party's position is checked against entities where they now stand. Each repair is reported, so a save never crashes the game. A stray legacy `settings` field is stripped here too.
 - **Load results are explicit:** `{ ok: true, session, repairs }` or `{ ok: false, reason: 'empty' | 'corrupt' | 'newer' | 'other-campaign' }`, so the slot menu can tell "empty" from "broken" (the prototype could not).
 - **One judge for every save.** `parseSaveFile` (shape, migration, campaign) and `sanitizeSession` are used by slot loading and by import alike. The summary of an imported file is rebuilt from its sanitized session, never trusted.
 - **Phone storage** can be cleared by the browser (D-056), which is what export is for (§9.2).

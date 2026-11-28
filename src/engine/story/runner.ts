@@ -9,7 +9,7 @@
  */
 import { campaign, type Facing, type ServiceKind, type StoryAction, type StoryEvent, type Trigger } from '../../campaign';
 import { newHeroProgress } from '../../rules';
-import { partyLevel, restParty, session as liveSession, type Session } from '../session';
+import { partyLevel, rememberEntity, restParty, session as liveSession, type EntityPlace, type Session } from '../session';
 import { evalCondition } from './conditions';
 import { resolveLines, resolveLine, type UiLine } from './lines';
 
@@ -24,7 +24,8 @@ export type TriggerEvent =
   | { on: 'unitDown'; encounter: string; tag?: string; monster?: string };
 
 export interface FieldHost {
-  moveEntity(entity: string, path: { x: number; y: number }[]): Promise<void>;
+  /** Walk an entity along a path. Resolves to where it ended up (the runner remembers it, Q-4), or nothing if the entity is not on the map. */
+  moveEntity(entity: string, path: { x: number; y: number }[]): Promise<EntityPlace | void>;
   faceEntity(entity: string, facing: Facing | 'player'): void;
   /** Move the party (same map or another; the event keeps running). */
   warp(map: string, x: number, y: number, facing?: Facing): Promise<void>;
@@ -219,7 +220,13 @@ export class StoryRunner {
         return ev ? this.runActions(ev.actions, depth + 1) : 'go';
       }
       case 'moveEntity':
-        if (h.field) await h.field.moveEntity(a.entity, a.path);
+        if (h.field) {
+          // The map the event runs on, taken before the walk. Where the entity ends up is remembered in the session, so it is
+          // still there when the map is entered again, and in a save (Q-4).
+          const map = s.position.map;
+          const placed = await h.field.moveEntity(a.entity, a.path);
+          if (placed) rememberEntity(s, map, a.entity, placed);
+        }
         return 'go';
       case 'faceEntity':
         h.field?.faceEntity(a.entity, a.facing);

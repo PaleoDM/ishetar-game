@@ -4,7 +4,8 @@
  */
 import { beforeEach, describe, expect, it } from 'vitest';
 import { checkOutcome, concludeBattle, createBattle, createRng } from '../rules';
-import { applyHeroProgress, battleParty, session } from './session';
+import { applyHeroProgress, battleParty, newGameSession, placedEntity, replaceSession, session } from './session';
+import { loadSave, writeSave } from './save';
 import { evalCondition } from './story/conditions';
 import { StoryRunner, type StoryHost } from './story/runner';
 import { useTestEngine } from './testing';
@@ -78,5 +79,21 @@ describe('the slice loop', () => {
     await new StoryRunner(host()).fire({ on: 'defeat', encounter: 'ridge' });
     expect(session.party[0]).toMatchObject({ knockedOut: false, hp: session.party[0].maxHp, xp: 42 });
     expect(warps).toEqual(['outskirts 7,16 up']);
+  });
+
+  it('an NPC moved by a story event is still moved after a save and a load (Q-4)', async () => {
+    const moving: StoryHost = { ...host(), field: { ...host().field!, moveEntity: async (_id, path) => ({ ...path.at(-1)!, facing: 'right' as const }) } };
+    session.flags.test_sage_wanders = true;
+    await new StoryRunner(moving).fire({ on: 'enterMap', map: 'outskirts' });
+    expect(placedEntity(session, 'outskirts', 'sage')).toEqual({ x: 9, y: 9, facing: 'right' });
+
+    const store = new Map<string, string>();
+    writeSave({ getItem: (k) => store.get(k) ?? null, setItem: (k, v) => void store.set(k, v) }, session, c, 1);
+    replaceSession(newGameSession(c)); // a new game: the sage is back where the map puts it
+    expect(placedEntity(session, 'outskirts', 'sage')).toBeNull();
+    const r = loadSave({ getItem: (k) => store.get(k) ?? null, setItem: () => undefined }, c, 1);
+    expect(r.ok).toBe(true);
+    if (r.ok) replaceSession(r.session);
+    expect(placedEntity(session, 'outskirts', 'sage')).toEqual({ x: 9, y: 9, facing: 'right' });
   });
 });

@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Facing, ServiceKind } from '../../campaign';
 import { useTestEngine } from '../testing';
-import { session } from '../session';
+import { placedEntity, session } from '../session';
 import { StoryRunner, findEvent, type StoryHost } from './runner';
 import type { UiLine } from './lines';
 
 /** A host that records what the runner asked the scene to do. */
-function fakeHost(answers: number[] = []) {
+function fakeHost(answers: number[] = [], moved = false) {
   const log: string[] = [];
   const said: UiLine[][] = [];
   const host: StoryHost = {
@@ -19,7 +19,10 @@ function fakeHost(answers: number[] = []) {
     refresh: () => void log.push('refresh'),
     illustration: async (id) => void log.push(`illustration ${id}`),
     field: {
-      moveEntity: async (id) => void log.push(`move ${id}`),
+      moveEntity: async (id, path) => {
+        log.push(`move ${id}`);
+        return moved ? { ...path.at(-1)!, facing: 'right' as Facing } : undefined; // where the scene says it ended up
+      },
       faceEntity: (id: string, f: Facing | 'player') => void log.push(`face ${id} ${f}`),
       warp: async (map: string, x: number, y: number, f?: Facing) => void log.push(`warp ${map} ${x},${y} ${f}`),
       startBattle: (enc: string) => void log.push(`battle ${enc}`),
@@ -143,5 +146,36 @@ describe('pure actions', () => {
       0,
     );
     expect(said[0][0].text).toBe('yes');
+  });
+});
+
+describe('moved entities are remembered (Q-4)', () => {
+  beforeEach(() => useTestEngine());
+
+  it('records where a story event left an entity, on the map the event ran on', async () => {
+    const { host, log } = fakeHost([], true);
+    session.flags.test_sage_wanders = true;
+    await new StoryRunner(host).fire({ on: 'enterMap', map: 'outskirts' });
+    expect(log).toContain('move sage');
+    expect(session.entities).toEqual({ 'outskirts/sage': { x: 9, y: 9, facing: 'right' } });
+    expect(placedEntity(session, 'outskirts', 'sage')).toEqual({ x: 9, y: 9, facing: 'right' });
+    expect(placedEntity(session, 'outskirts', 'sign')).toBeNull(); // never moved: stands where the map puts it
+  });
+
+  it('remembers nothing when the scene says the entity was not there', async () => {
+    const { host } = fakeHost([], false);
+    session.flags.test_sage_wanders = true;
+    await new StoryRunner(host).fire({ on: 'enterMap', map: 'outskirts' });
+    expect(session.entities).toEqual({});
+  });
+
+  it('a later move replaces the earlier one; a new game starts with none', async () => {
+    const { host } = fakeHost([], true);
+    const r = new StoryRunner(host);
+    await r.runActions([{ do: 'moveEntity', entity: 'sage', path: [{ x: 8, y: 9 }] }], 0);
+    await r.runActions([{ do: 'moveEntity', entity: 'sage', path: [{ x: 7, y: 8 }] }], 0);
+    expect(session.entities['outskirts/sage']).toMatchObject({ x: 7, y: 8 });
+    useTestEngine();
+    expect(session.entities).toEqual({});
   });
 });

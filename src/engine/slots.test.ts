@@ -82,6 +82,36 @@ describe('format migration', () => {
     expect(r.repairs).toEqual([]);
   });
 
+  it('reads a format-2 save: no entity moves were recorded, so entities stand where their maps put them (Q-4)', () => {
+    const st = memory();
+    writeSave(st, session, c, 1);
+    const file = JSON.parse(st.getItem(slotKey('slice', 1))!);
+    file.format = 2;
+    delete file.session.entities;
+    file.session.flags.old = true;
+    st.setItem(slotKey('slice', 1), JSON.stringify(file));
+    const r = loadSave(st, c, 1);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.file.format).toBe(SAVE_FORMAT);
+    expect(r.session.entities).toEqual({});
+    expect(r.session.flags.old).toBe(true);
+    expect(r.repairs).toEqual([]);
+  });
+
+  it('migrates a format-1 save through both steps', () => {
+    const st = memory();
+    writeSave(st, session, c, 1);
+    const file = JSON.parse(st.getItem(slotKey('slice', 1))!);
+    file.format = 1;
+    delete file.session.entities;
+    file.session.settings = { skipCutaways: true };
+    st.setItem(slotKey('slice', 1), JSON.stringify(file));
+    const r = loadSave(st, c, 1);
+    expect(r.ok && r.session.entities).toEqual({});
+    expect(r.ok && 'settings' in r.session).toBe(false);
+  });
+
   it('strips a stray settings field from a session even without a version bump', () => {
     const st = memory();
     writeSave(st, session, c, 1);
