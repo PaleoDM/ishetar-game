@@ -1,0 +1,125 @@
+"""Grid toolkit for 48x64 portraits: keyed text grids to pixels, stamps, ruled ASCII and previews.
+
+A portrait is a list of 64 strings of 48 keys, one key per pixel:
+  '.'  background, filled at render time by a banded backdrop (see backdrop())
+  any other key: a palette colour
+Stamps are small grids pasted over a portrait: '.' keeps what is under it.
+"""
+from PIL import Image, ImageDraw
+
+W, H = 48, 64
+
+
+def parse(text, w=W, h=None):
+    """Rows from a triple-quoted block. A leading 'NN ' row number is ignored; '|' marks the right edge."""
+    rows = []
+    for line in text.strip("\n").split("\n"):
+        line = line.strip()
+        if not line:
+            continue
+        head, _, rest = line.partition(" ")
+        if head.isdigit() and rest:
+            line = rest
+        rows.append(line.rstrip("|"))
+    for i, r in enumerate(rows):
+        if len(r) != w:
+            raise ValueError("row %d is %d wide, want %d: %r" % (i, len(r), w, r))
+    if h is not None and len(rows) != h:
+        raise ValueError("%d rows, want %d" % (len(rows), h))
+    return rows
+
+
+def stamp(text):
+    """A stamp: rows of any equal width."""
+    rows = [l.strip() for l in text.strip("\n").split("\n") if l.strip()]
+    w = len(rows[0])
+    for i, r in enumerate(rows):
+        if len(r) != w:
+            raise ValueError("stamp row %d is %d wide, want %d: %r" % (i, len(r), w, r))
+    return rows
+
+
+def paste(base, st, x0, y0):
+    g = [list(r) for r in base]
+    for j, r in enumerate(st):
+        for i, ch in enumerate(r):
+            if ch == ".":
+                continue
+            x, y = x0 + i, y0 + j
+            if 0 <= x < W and 0 <= y < H:
+                g[y][x] = ch
+    return ["".join(r) for r in g]
+
+
+def patch(base, edits):
+    """Edits as {row: [(x, keys), ...]}: write keys from x on that row ('.' in keys keeps the pixel)."""
+    g = [list(r) for r in base]
+    for y, segs in edits.items():
+        for x, s in segs:
+            for i, ch in enumerate(s):
+                if ch != ".":
+                    g[y][x + i] = ch
+    return ["".join(r) for r in g]
+
+
+def backdrop(bands):
+    """A 48x64 field of keys from horizontal bands [(first_row, key), ...] top to bottom, with a
+    one-row 50% checker at each seam (SF2's dithered band edge)."""
+    out = []
+    for y in range(H):
+        k = bands[0][1]
+        nxt = None
+        for i, (r, key) in enumerate(bands):
+            if y >= r:
+                k = key
+                nxt = bands[i + 1] if i + 1 < len(bands) else None
+        row = []
+        for x in range(W):
+            if nxt and y == nxt[0] - 1 and (x + y) % 2 == 0:
+                row.append(nxt[1])
+            else:
+                row.append(k)
+        out.append("".join(row))
+    return out
+
+
+def fill_bg(rows, bg):
+    return ["".join(bg[y][x] if ch == "." else ch for x, ch in enumerate(r)) for y, r in enumerate(rows)]
+
+
+def to_image(rows, pal):
+    im = Image.new("RGB", (len(rows[0]), len(rows)))
+    px = im.load()
+    for y, r in enumerate(rows):
+        for x, ch in enumerate(r):
+            if ch not in pal:
+                raise KeyError("key %r at %d,%d is not in the palette" % (ch, x, y))
+            v = pal[ch]
+            px[x, y] = ((v >> 16) & 255, (v >> 8) & 255, v & 255)
+    return im
+
+
+def preview(im, k, grid=True, every=4):
+    """Upscaled copy with a faint pixel grid (darker every `every` px)."""
+    w, h = im.size
+    big = im.convert("RGB").resize((w * k, h * k), Image.NEAREST)
+    if grid and k >= 6:
+        d = ImageDraw.Draw(big)
+        for x in range(w + 1):
+            d.line([(x * k, 0), (x * k, h * k)], fill=(40, 40, 48) if x % every else (0, 0, 0))
+        for y in range(h + 1):
+            d.line([(0, y * k), (w * k, y * k)], fill=(40, 40, 48) if y % every else (0, 0, 0))
+    return big
+
+
+def ruled(rows, label=""):
+    w = len(rows[0])
+    out = [label] if label else []
+    out.append("   " + "".join(str(x // 10) if x % 10 == 0 else " " for x in range(w)))
+    out.append("   " + "".join(str(x % 10) for x in range(w)))
+    out += ["%2d %s" % (y, r) for y, r in enumerate(rows)]
+    return "\n".join(out)
+
+
+def diff_count(a, b):
+    return sum(1 for ra, rb in zip(a, b) for ca, cb in zip(ra, rb) if ca != cb)
