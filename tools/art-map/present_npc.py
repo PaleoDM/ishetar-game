@@ -101,6 +101,20 @@ NPCS = {
             "  say the tavern; the kerchief and rolled sleeves say a working keeper.",
         ],
     },
+    "mickell": {
+        "name": "Mickell", "base": ("town-folk", 1), "base_name": "town folk (the young man)",
+        "note": "Mickell, the Caldrow boy who hears the trees: shaggy fair hair, freckles, an oatmeal tunic under a green vest, a leafy sprig in his hand. Drawn a row shorter than the base, as a child.",
+        "sources": [
+            "canon-reference: Dalrick, Bran, Jora, Mickell, the captive Caldrows (S2).",
+            "  Mickell can feel the trees and later finds his own elemental magic.",
+            "npcs.json: a young Caldrow who can feel the trees.",
+            "c1-quetzi: \"I felt them coming. The trees whispered.\" Sombra: \"A child",
+            "  who hears the forest.\"",
+            "c1-townfolk: \"I told the trees you'd win. They said they knew.\"",
+            "No portrait exists: a fresh design. The green vest and the sprig carry",
+            "  the trees; the plain tunic says a farm family on the road.",
+        ],
+    },
 }
 
 

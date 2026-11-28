@@ -378,3 +378,20 @@ First drafts for the morning review, drawn the heroes' way: a base body from Shi
 - **Tankard:** a pewter tankard of foam in her right hand. In profile it's its own layer, held out ahead of her.
 
 **Measured:** silhouette IoU 0.75–0.78 and ink IoU 0.20–0.24 against town folk r0, inside the range for two different SF2 characters. The down frames' ink IoU sits at the range's minimum, which means furthest from the base. Cluster 2.7 px and ink share 40%, both a little lighter on ink than SF2's heroes. Two frames' ink share sits under SF2's minimum: large apron and kerchief areas. 12 colours.
+
+### Mickell (`npc_mickell.py`)
+
+**Base:** town folk, row 1 (the young man in green). The down and up pairs run low (f6, f0) then high (f7, f1). The side pair is a pass (f2, high) and a stride (f3, low).
+
+**Design sources:** no portrait exists, so this is a fresh design. Canon-reference: one of the captive Caldrows, who can feel the trees and later finds his own elemental magic. In `c1-quetzi.json` Sombra calls him "a child who hears the forest". His lines in `c1-townfolk.json`.
+
+**Kept from the base:** the walk timing and the arms out at the sides.
+
+**Repainted or redrawn:**
+- **Shorter:** his head sits a row lower than the base man's, so he reads as a boy.
+- **Head:** shaggy fair hair with a cowlick, his ears showing, Lyra A's face with freckled cheeks. The base's beard and brown hair are gone.
+- **Body:** an oatmeal tunic under a green vest, a belt, brown trousers. The vest runs long over the belt at the back.
+- **Sprig:** a leafy sprig held upright in his right hand. In profile it's its own layer, held out at chest height clear of his face.
+- **Back view:** his first pass sat too close to the base (ink IoU 0.42, above the p90 of 0.39). The cowlick, the wider hair and the long vest back moved it inside the range.
+
+**Measured:** silhouette IoU 0.76–0.82 and ink IoU 0.26–0.37 against town folk r1, inside the range for two different SF2 characters. Cluster 2.5 px, ink share 45%. 11 colours.
