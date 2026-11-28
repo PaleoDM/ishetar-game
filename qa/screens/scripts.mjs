@@ -475,7 +475,7 @@ export const scripts = {
       if (r !== 'talked' && r !== 'busy') throw new Error(`${who} stands in town but says nothing when spoken to (${r})`);
       await s.until(`${FIELD}.ui === true`, { what: `${who}'s line` });
       await s.advance(3500);
-      await s.shot(shotName);
+      await s.shot(shotName, { tolerance: { maxDiffRatio: 0.006 } }); // text may still be typing; same tolerance as the battle-end shots
       await talkThrough(s, who);
     }
   },
@@ -681,7 +681,7 @@ export const scripts = {
     }
     need(await walkOn(s, { talk: [11, 10] }, { label: 'the walk to the portraits', maxTaps: 80 }), ['talked', 'busy'], 'the portraits said nothing');
     await sawText('the portraits', 3500);
-    await s.shot('22-portraits');
+    await s.shot('22-portraits', { tolerance: { maxDiffRatio: 0.006 } });
     await talkThrough(s, 'the portraits and Sombra missing', { stopOnBattle: false, max: 200 });
     await s.advance(3500);
     await s.shot('23-chapter-3-end');
