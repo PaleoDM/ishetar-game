@@ -1,8 +1,10 @@
 import Phaser from 'phaser';
-import { MAP_FRAMES, MAP_SPRITE_H, MAP_SPRITE_W, type MapFrame } from '../../../src/art/keys';
+import { BATTLE_FRAMES, BATTLE_SPRITE_SIZE, MAP_FRAMES, MAP_SPRITE_H, MAP_SPRITE_W, type BattleFrame, type MapFrame } from '../../../src/art/keys';
 import { Img, sheetFromFrames, type Palette } from '../../../src/art/pixel';
 import { HeroKey, MonsterKey, ObjectKey } from './keys';
 import lyraMap from './sprites/lyra-map.json';
+import thumpMap from './sprites/thump-map.json';
+import vicasMap from './sprites/vicas-map.json';
 import rookerMap from './sprites/rooker-map.json';
 import azraelMap from './sprites/azrael-map.json';
 import azraelWingedMap from './sprites/azrael-winged-map.json';
@@ -31,6 +33,14 @@ import gargoyleMon from './sprites/gargoyle-map.json';
 import hyenaMon from './sprites/hyena-map.json';
 import etherealScorpionMon from './sprites/ethereal-scorpion-map.json';
 import invisibleStalkerMon from './sprites/invisible-stalker-map.json';
+import lemureBattle from './sprites/lemure-battle.json';
+import impBattle from './sprites/imp-battle.json';
+import spinedDevilBattle from './sprites/spined-devil-battle.json';
+import deathDogBattle from './sprites/death-dog-battle.json';
+import hellhoundBattle from './sprites/hellhound-battle.json';
+import divineWispBattle from './sprites/divine-wisp-battle.json';
+import ogreBattle from './sprites/ogre-battle.json';
+import vessanBattle from './sprites/vessan-battle.json';
 import caveMouthObject from './sprites/cave-mouth-object.json';
 
 /**
@@ -40,13 +50,16 @@ import caveMouthObject from './sprites/cave-mouth-object.json';
  * catalog uses (`map-<art id>`), in the engine's frame order (MAP_FRAMES).
  *
  * Approved so far: Lyra (set A), Rooker (set B), Azrael wingless, Azrael winged (`azrael-winged`, the
- * Wings of Dawn set; the game does not switch to it yet, see docs/architecture.md). Thump and Vicas are
- * drafts and keep their stand-ins (placeholders.ts). Only the MAP art is real: battle frames, faces and
- * portraits of these heroes are still placeholders.
+ * Wings of Dawn set; the game does not switch to it yet, see docs/architecture.md), Thump (set B, D-121) and
+ * Vicas (D-122). Only the MAP art is real: battle frames, faces and portraits of these heroes are still placeholders.
  *
  * MONSTER DRAFTS (a PM-tier call, 2026-11-28): the monsters' map sprites (`mon_*.py`, exported the same way) replace
  * their stand-ins under `map-<art id>`; their battle frames and faces stay stand-ins. The Shrine Road's cave mouth
  * (an object, `obj_cave_mouth.py`) is registered as the `cave-mouth` object.
+ *
+ * MONSTER ATTACK-SCENE SPRITES (Q-20): Chapter 1's eight monsters' 96x96 battle sheets (`tools/art-battle/`, exported by
+ * `tools/art-battle/export.py` into sprites/<id>-battle.json, already mirrored to the engine's monster facing, LEFT, and
+ * already in BATTLE_FRAMES order; the frame mapping is in that exporter). They replace the stand-in battle sheets.
  */
 interface MapSpriteData {
   id: string;
@@ -55,8 +68,19 @@ interface MapSpriteData {
   frames: Record<string, string[]>;
 }
 
-const DATA: readonly MapSpriteData[] = [lyraMap, rookerMap, azraelMap, azraelWingedMap];
+const DATA: readonly MapSpriteData[] = [lyraMap, rookerMap, azraelMap, azraelWingedMap, thumpMap, vicasMap];
 const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon];
+
+interface BattleSpriteData {
+  id: string;
+  size: number;
+  palette: Record<string, string>;
+  frames: Record<string, string[]>;
+}
+const BATTLE_DATA: readonly BattleSpriteData[] = [lemureBattle, impBattle, spinedDevilBattle, deathDogBattle, hellhoundBattle, divineWispBattle, ogreBattle, vessanBattle];
+
+/** The monster art ids whose attack-scene sprite is a draft from tools/art-battle (the catalog drops `placeholder` for their battle part). */
+export const MONSTER_BATTLE_IDS: readonly string[] = BATTLE_DATA.map((d) => d.id);
 
 /** The monster art ids whose map sprite is a draft from tools/art-map (the catalog drops `placeholder` for their map part). */
 export const MONSTER_MAP_IDS: readonly string[] = MONSTER_DATA.map((d) => d.id);
@@ -90,6 +114,28 @@ export function generateMapSprites(scene: Phaser.Scene): void {
 /** The monsters' map sheets (drafts). Runs after the stand-in monsters, whose map sheets it replaces. */
 export function generateMonsterMapSprites(scene: Phaser.Scene): void {
   for (const id of MONSTER_MAP_IDS) sheetFromFrames(scene, MonsterKey.map(id), mapSpriteFrames(id), mapSpritePalette(id), MAP_SPRITE_W, MAP_SPRITE_H);
+}
+
+/** A monster's 8 battle frames in BATTLE_FRAMES order, as index grids ('.' transparent), facing left. */
+export function monsterBattleFrames(id: string): Img[] {
+  const d = BATTLE_DATA.find((x) => x.id === id);
+  if (!d) throw new Error(`[art] no battle sprite for "${id}"`);
+  return BATTLE_FRAMES.map((name: BattleFrame) => {
+    const rows = d.frames[name];
+    if (!rows || rows.length !== BATTLE_SPRITE_SIZE || rows.some((r) => r.length !== BATTLE_SPRITE_SIZE)) throw new Error(`[art] ${id}: battle frame ${name} is not ${BATTLE_SPRITE_SIZE}x${BATTLE_SPRITE_SIZE}`);
+    return new Img(BATTLE_SPRITE_SIZE, BATTLE_SPRITE_SIZE, [...rows.join('')]);
+  });
+}
+
+export const monsterBattlePalette = (id: string): Palette => {
+  const d = BATTLE_DATA.find((x) => x.id === id);
+  if (!d) throw new Error(`[art] no battle sprite for "${id}"`);
+  return Object.fromEntries(Object.entries(d.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)]));
+};
+
+/** The monsters' battle sheets (drafts). Runs after the stand-in monsters, whose battle sheets it replaces. */
+export function generateMonsterBattleSprites(scene: Phaser.Scene): void {
+  for (const id of MONSTER_BATTLE_IDS) sheetFromFrames(scene, MonsterKey.battle(id), monsterBattleFrames(id), monsterBattlePalette(id), BATTLE_SPRITE_SIZE, BATTLE_SPRITE_SIZE);
 }
 
 /**

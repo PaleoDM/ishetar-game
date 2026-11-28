@@ -7,7 +7,7 @@ import { generateIllustrations } from './illustrations';
 import { generateOverlays } from './overlays';
 import { generatePlaceholderNpcs } from './npcs';
 import { generatePlaceholderHeroes } from './placeholders';
-import { generateCaveMouth, generateMapSprites, generateMonsterMapSprites } from './sprites';
+import { generateCaveMouth, generateMapSprites, generateMonsterBattleSprites, generateMonsterMapSprites } from './sprites';
 import { generatePortraits } from './portraits';
 import { generateRefs } from './refs';
 import { generateTiles } from './tiles';
@@ -43,6 +43,7 @@ export function generateArtPack(scene: Phaser.Scene): void {
   generateMapSprites(scene); // the approved map sprites (sprites.ts) replace the stand-in map sheets
   generatePlaceholderMonsters(scene);
   generateMonsterMapSprites(scene); // the drafted monster map sprites replace the stand-in map sheets
+  generateMonsterBattleSprites(scene); // the drafted monster attack-scene sprites replace the stand-in battle sheets
   generateCaveMouth(scene);
   generatePlaceholderNpcs(scene);
   generateIcons(scene);

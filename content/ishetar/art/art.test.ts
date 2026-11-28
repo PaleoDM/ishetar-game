@@ -8,7 +8,7 @@ import { NPC_IDS, NPC_WALKERS, npcFrames, npcPalette } from './npcs';
 import { tileImg } from './tiles';
 import { MONSTER_IDS, MONSTER_PALETTES, monsterFrames } from './monsters';
 import { BUST_H, BUST_W, TIBBETS_BUSTS, TIBBETS_PAL } from './portraits';
-import { APPROVED_MAP_IDS, MONSTER_MAP_IDS } from './sprites';
+import { APPROVED_MAP_IDS, MONSTER_BATTLE_IDS, MONSTER_MAP_IDS } from './sprites';
 import { heroPlaceholderKeys, placeholderFrames, placeholderPalettes } from './placeholders';
 import { HEROES } from './refs';
 import { GROUND, S } from './refs/common';
@@ -178,8 +178,10 @@ describe('ishetar placeholder tiles, objects and monsters (Q-14, Q-15)', () => {
       const c = catalog.characters[id as keyof typeof catalog.characters] as Record<string, unknown>;
       expect(c, id).toBeDefined();
       expect(c).toMatchObject({ map: MonsterKey.map(id), battle: MonsterKey.battle(id), face: MonsterKey.face(id) });
-      // a monster with a drafted map sprite (sprites.ts) lists its other parts as stand-ins
-      expect(c.placeholder, id).toEqual(MONSTER_MAP_IDS.includes(id) ? (['battle', 'face', 'portrait'] as const).filter((p) => p in c) : true);
+      // a monster with a drafted map or attack-scene sprite (sprites.ts) lists its other parts as stand-ins
+      const wired = MONSTER_MAP_IDS.includes(id) || MONSTER_BATTLE_IDS.includes(id);
+      const standIns = (['map', 'battle', 'face', 'portrait'] as const).filter((p) => p in c && !(p === 'map' && MONSTER_MAP_IDS.includes(id)) && !(p === 'battle' && MONSTER_BATTLE_IDS.includes(id)));
+      expect(c.placeholder, id).toEqual(wired ? standIns : true);
       for (const im of [...f.map, ...f.battle, f.face]) expect(usesOnly(im, MONSTER_PALETTES[id])).toEqual([]);
       for (const col of Object.values(MONSTER_PALETTES[id])) expect(is15bit(col), `${id} #${col.toString(16)}`).toBe(true);
     }

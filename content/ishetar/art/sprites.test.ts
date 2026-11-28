@@ -4,14 +4,15 @@ import { mirrorH } from '../../../src/art/pixel';
 import catalog from './catalog.json';
 import { HeroKey } from './keys';
 import monstersJson from '../monsters.json';
-import { APPROVED_MAP_IDS, MONSTER_MAP_IDS, mapSpriteFrames, mapSpritePalette } from './sprites';
+import { BATTLE_FRAMES, BATTLE_SPRITE_SIZE } from '../../../src/art/keys';
+import { APPROVED_MAP_IDS, MONSTER_BATTLE_IDS, MONSTER_MAP_IDS, mapSpriteFrames, mapSpritePalette, monsterBattleFrames, monsterBattlePalette } from './sprites';
 
 type Entry = { map?: string; battle?: string; placeholder?: boolean | string[] };
 const chars = catalog.characters as Record<string, Entry>;
 
-describe('ishetar approved map sprites (D-105, D-107, D-109, D-110)', () => {
-  it('covers Lyra, Rooker, Azrael and winged Azrael, and not the drafts (Thump, Vicas)', () => {
-    expect([...APPROVED_MAP_IDS].sort()).toEqual(['azrael', 'azrael-winged', 'lyra', 'rooker']);
+describe('ishetar approved map sprites (D-105, D-107, D-109, D-110, D-121, D-122)', () => {
+  it('covers Lyra, Rooker, Azrael, winged Azrael, Thump and Vicas', () => {
+    expect([...APPROVED_MAP_IDS].sort()).toEqual(['azrael', 'azrael-winged', 'lyra', 'rooker', 'thump', 'vicas']);
   });
 
   for (const id of APPROVED_MAP_IDS) {
@@ -88,6 +89,35 @@ describe('ishetar monster map sprites (drafts, 2026-11-28)', () => {
         expect([f.w, f.h]).toEqual([MAP_SPRITE_W, MAP_SPRITE_H]);
         for (const c of f.px) if (c !== '.') expect(pal[c], `${id} '${c}'`).toBeDefined();
       }
+    });
+  }
+});
+
+describe('ishetar monster attack-scene sprites (Q-20)', () => {
+  it('wires the eight Chapter 1 monsters, and lists only their face (and portrait) as stand-ins', () => {
+    expect([...MONSTER_BATTLE_IDS].sort()).toEqual(['death-dog', 'divine-wisp', 'hellhound', 'imp', 'lemure', 'ogre', 'spined-devil', 'vessan']);
+    for (const id of MONSTER_BATTLE_IDS) {
+      const c = chars[id];
+      expect(c.battle, id).toBe(`bat-${id}`);
+      expect(Array.isArray(c.placeholder) && !c.placeholder.includes('battle'), id).toBe(true);
+    }
+  });
+
+  for (const id of MONSTER_BATTLE_IDS) {
+    it(`${id}: 8 frames at 96x96 in engine order, every pixel covered by the palette, 16 colours or fewer, feet on the ground line, facing left`, () => {
+      const frames = monsterBattleFrames(id);
+      const pal = monsterBattlePalette(id);
+      expect(frames).toHaveLength(BATTLE_FRAMES.length);
+      expect(Object.keys(pal).length).toBeLessThanOrEqual(16);
+      for (const f of frames) {
+        expect([f.w, f.h]).toEqual([BATTLE_SPRITE_SIZE, BATTLE_SPRITE_SIZE]);
+        for (const c of f.px) if (c !== '.') expect(pal[c], `${id} '${c}'`).toBeDefined();
+      }
+      const idle = frames[BATTLE_FRAMES.indexOf('idle0')];
+      expect(frames[BATTLE_FRAMES.indexOf('hurt')].px).toEqual(idle.px);
+      expect(frames[BATTLE_FRAMES.indexOf('attack0')].px).not.toEqual(idle.px);
+      const lowest = Math.max(...idle.px.map((c, i) => (c === '.' ? -1 : Math.floor(i / BATTLE_SPRITE_SIZE))));
+      expect(lowest).toBe(91);
     });
   }
 });

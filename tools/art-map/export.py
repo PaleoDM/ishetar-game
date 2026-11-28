@@ -2,8 +2,8 @@
 
     python3 -I export.py        # writes content/ishetar/art/sprites/<id>-map.json
 
-Approved (D-105, D-107, D-109, D-110): Lyra (set A), Rooker (set B), Azrael wingless, Azrael winged.
-Thump, Vicas and the NPCs are drafts and are not exported.
+Approved (D-105, D-107, D-109, D-110, D-121, D-122): Lyra (set A), Rooker (set B), Azrael wingless, Azrael winged,
+Thump (set B, thump.SHIPPED) and Vicas. The NPCs are drafts and are not exported.
 
 Monster drafts (a PM-tier call, run of 2026-11-28): every mon_*.py module is exported under the art id
 content/ishetar/monsters.json uses (MONSTERS below), and the Shrine Road cave-mouth object to
@@ -25,6 +25,8 @@ sys.path.insert(0, HERE)
 import azrael  # noqa: E402
 import lyra  # noqa: E402
 import rooker  # noqa: E402
+import thump  # noqa: E402
+import vicas  # noqa: E402
 import importlib  # noqa: E402
 
 # module -> the art id monsters.json uses (the "art" field; Morty has his own id)
@@ -68,6 +70,8 @@ def main():
         sprite("rooker", rooker.build("B"), rooker.PAL, "tools/art-map/rooker.py, set B"),
         sprite("azrael", azrael.build(), azrael.PAL, "tools/art-map/azrael.py, wingless"),
         sprite("azrael-winged", azrael.build_winged(), azrael.PAL, "tools/art-map/azrael.py, Wings of Dawn"),
+        sprite("thump", thump.build(), thump.PAL, "tools/art-map/thump.py, set %s" % thump.SHIPPED),
+        sprite("vicas", vicas.build(), vicas.PAL, "tools/art-map/vicas.py"),
     ]
     for mod, art_id in MONSTERS.items():
         m = importlib.import_module(mod)
