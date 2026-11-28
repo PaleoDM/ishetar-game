@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
@@ -39,9 +39,35 @@ function qaSnapshots(): Plugin {
   };
 }
 
+/**
+ * Dev-only: the players' campaign portraits (D-067) for the art review page (gallery.html), served
+ * read-only from ../Archive (D-002: reference only, never copied or edited). GET
+ * /__source-art/<Character|Monster> Portraits/<file>.png; anything else is a 404.
+ */
+function sourceArt(): Plugin {
+  const dir = join(process.cwd(), '..', 'Archive', 'Ishetar Web Game', 'Art Assets');
+  return {
+    name: 'source-art',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__source-art', (req, res) => {
+        const rel = decodeURIComponent((req.url ?? '').split('?')[0]).replace(/^\/+/, '');
+        const file = join(dir, rel);
+        if (req.method !== 'GET' || !/^(Character|Monster) Portraits\/[^/]+\.png$/.test(rel) || !existsSync(file)) {
+          res.statusCode = 404;
+          res.end();
+          return;
+        }
+        res.setHeader('Content-Type', 'image/png');
+        res.end(readFileSync(file));
+      });
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [qaSnapshots()],
+  plugins: [qaSnapshots(), sourceArt()],
   server: { port: 5174, strictPort: true, host: true },
   preview: { port: 4174, host: true },
   build: { outDir: 'dist', assetsInlineLimit: 0 },

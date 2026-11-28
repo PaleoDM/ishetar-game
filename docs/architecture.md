@@ -55,9 +55,11 @@ src/engine      everything above               boot, session, saves, story event
 ishetar/
   index.html          the game page (phone layout: screen, panel, controls)
   dev.html            desktop + Razr preview side by side
+  gallery.html        dev-only art review (the page module is content/<pack>/art/review.ts)
   vite.config.ts      dev server on 5174, the /__snap QA plugin
   scripts/
     validate-content.mjs
+    snap-art.mjs      headless renders of the art review page to .snaps/art/
   docs/
     architecture.md   this file
     PORTING.md        prototype -> engine module map, porter requests
