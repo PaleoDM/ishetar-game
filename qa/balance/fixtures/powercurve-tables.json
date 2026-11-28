@@ -34,16 +34,11 @@
     "boss": ["boss", "hunter", "skirmisher", "support"]
   },
   "heroes_heroes_md": {
-    "vicas":  { "name": "Vicas",  "class": "Monk",   "pool": "Ki",   "move": "foot",       "base": { "attack": 4, "defense": 14, "magic": 12, "resilience": 3, "speed": 2 }, "speedSteps": [4, 8],
-                "hp": [24, 27, 30, 33, 37, 40, 44, 48, 51, 54], "mana": [4, 5, 6, 6, 7, 8, 9, 10, 10, 11], "profile": "guard" },
-    "azrael": { "name": "Azrael", "class": "Rogue",  "pool": "",     "move": "skirmisher", "base": { "attack": 4, "defense": 14, "magic": 12, "resilience": 1, "speed": 3 }, "speedSteps": [6],
-                "hp": [17, 19, 21, 24, 26, 29, 31, 34, 36, 38], "mana": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "profile": "skirmisher" },
-    "lyra":   { "name": "Lyra",   "class": "Cleric", "pool": "Mana", "move": "armored",    "base": { "attack": 3, "defense": 15, "magic": 13, "resilience": 4, "speed": 0 }, "speedSteps": [6],
-                "hp": [22, 25, 28, 31, 34, 37, 40, 44, 47, 50], "mana": [10, 12, 14, 16, 18, 20, 21, 23, 25, 27], "profile": "support" },
-    "thump":  { "name": "Thump",  "class": "Druid",  "pool": "Mana", "move": "foot",       "base": { "attack": 2, "defense": 13, "magic": 13, "resilience": 4, "speed": 1 }, "speedSteps": [6],
-                "hp": [18, 20, 23, 25, 28, 30, 33, 36, 38, 41], "mana": [10, 12, 14, 16, 18, 20, 21, 23, 25, 27], "profile": "caster" },
-    "rooker": { "name": "Rooker", "class": "Warlock", "pool": "Mana", "move": "foot",      "base": { "attack": 3, "defense": 12, "magic": 14, "resilience": 3, "speed": 1 }, "speedSteps": [6],
-                "hp": [16, 18, 20, 22, 24, 27, 29, 32, 34, 36], "mana": [12, 14, 16, 19, 21, 23, 25, 27, 30, 32], "profile": "caster" }
+    "vicas": { "profile": "guard" },
+    "azrael": { "profile": "skirmisher" },
+    "lyra": { "profile": "support" },
+    "thump": { "profile": "caster" },
+    "rooker": { "profile": "caster" }
   },
   "steps_2_2": { "attack": [2, 4, 6, 9], "defense": [3, 5, 8], "magic": [3, 5, 8], "resilience": [3, 5, 8] },
   "slot1Modifier_4_1": { "vicas": 1.15, "azrael": 0.88, "lyra": 0.83, "thump": 0.9, "rooker": 0.78 }

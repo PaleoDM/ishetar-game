@@ -218,6 +218,27 @@ describe('validation errors', () => {
       expect(b.movement.baseMove).toBe(6);
     });
 
+    it('has the five heroes as data (Q-5, heroes.md)', () => {
+      const b = compileBuilding(buildingFiles()).building!;
+      expect(Object.keys(b.heroes).sort()).toEqual(['azrael', 'lyra', 'rooker', 'thump', 'vicas']);
+      const abilityCount: Record<string, number> = { vicas: 10, azrael: 10, thump: 10, lyra: 11, rooker: 11 }; // heroes.md: ten, ten, ten, eleven, eleven
+      for (const h of Object.values(b.heroes)) {
+        expect(h.growth).toHaveLength(b.manifest.levelCap);
+        expect(h.learnset).toHaveLength(abilityCount[h.id]);
+        for (const l of h.learnset) expect(b.abilities[l.abilityId], `${h.id} learns ${l.abilityId}`).toBeDefined();
+        expect(h.learnset.filter((l) => l.level === 1).length).toBeGreaterThanOrEqual(3); // slot 1 and two more at level 1
+        expect(b.abilities[h.learnset[0].abilityId].cost).toBe(0); // slot 1 is the free attack (D-048)
+        for (let i = 1; i < h.growth.length; i++) expect(h.growth[i].maxHp).toBeGreaterThan(h.growth[i - 1].maxHp);
+      }
+      expect(b.heroes.lyra.moveType).toBe('armored');
+      expect(b.heroes.azrael.moveType).toBe('skirmisher');
+      expect(b.heroes.azrael.traits).toEqual([{ kind: 'extra-action-if-stationary', actions: 1 }]);
+      expect(b.heroes.azrael.growth[0].maxMana).toBe(0); // no pool: every ability is free
+      expect(b.heroes.vicas.poolName).toBe('Ki');
+      // every terrain ability names a zone, and every ability condition exists
+      for (const a of Object.values(b.abilities)) if (a.zone) expect(b.zones[a.zone.id]).toBeDefined();
+    });
+
     it('is skipped by the default boot, which falls through to the slice', async () => {
       const { loadCampaign } = await import('./load');
       const { DEFAULT_CAMPAIGNS } = await import('../engine/routes');

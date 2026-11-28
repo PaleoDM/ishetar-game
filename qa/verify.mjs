@@ -6,7 +6,7 @@
 //   npm run verify -- --update-baselines   accept the current screenshots as the new baselines (also: npm run baselines)
 //   --head                                 run the gate against a clean copy of HEAD (a temporary git worktree), so other
 //                                          agents' uncommitted files cannot fail it. Use this for per-item checks. Also: npm run verify:head
-//   --only static|balance|powercurve|screens   run just those steps (comma list)
+//   --only static|balance|abilities|powercurve|screens   run just those steps (comma list)
 //   --campaign <id>                        balance: one campaign folder only
 // Exit code 1 on any gated failure: static, balance targets, screenshots. The power-curve report never fails the
 // gate by its numbers (it is a report), only by crashing.
@@ -76,6 +76,14 @@ async function staticStep() {
   return { ok: subs.every((x) => x.ok), subs, lines };
 }
 
+// ---- 2b. ability budgets ---------------------------------------------------------------------------------------------
+async function abilitiesStep() {
+  const { runAbilityChecks, formatAbilityChecks, markdown } = await import('./balance/abilities.mjs');
+  const res = await runAbilityChecks();
+  writeFileSync(join(OUT, 'ability-budgets.md'), markdown(res));
+  return { ok: res.ok, res, lines: [formatAbilityChecks(res), '      report: qa/out/ability-budgets.md'] };
+}
+
 // ---- 2 and 3. balance and power-curve ------------------------------------------------------------------------------
 let pool = null;
 const getPool = () => (pool ??= new BattlePool());
@@ -112,6 +120,7 @@ mkdirSync(OUT, { recursive: true });
 try {
   if (want('static')) await timed('static', 'Static: typecheck, test, validate-content', true, staticStep);
   if (want('balance')) await timed('balance', 'Balance: seeded battles vs targets', true, balanceStep);
+  if (want('abilities')) await timed('abilities', 'Abilities: budgets and hit/save odds (content/ishetar)', true, abilitiesStep);
   if (want('powercurve')) await timed('powercurve', 'Power-curve measurements (report)', false, powerCurveStep);
   if (pool) await pool.close();
   if (want('screens')) await timed('screens', update ? 'Screenshots: UPDATING BASELINES' : 'Screenshots: headless Chromium vs baselines', true, screensStep);
@@ -135,6 +144,7 @@ if (failed.length) {
     md.push(`### ${s.title}`, '');
     if (s.error) md.push(`The step crashed: \`${s.error.split('\n')[0]}\``, '');
     if (s.subs) for (const x of s.subs.filter((y) => !y.ok)) md.push(`- \`npm run ${x.name}\` failed. Full output: \`${x.log}\`. Last lines:`, '', '```', ...x.tail.slice(-10), '```', '');
+    if (s.id === 'abilities') for (const p of s.res?.problems ?? []) md.push(`- ${p} (report: qa/out/ability-budgets.md)`);
     if (s.id === 'balance') {
       for (const e of s.res?.errors ?? []) md.push(`- ${e}`);
       for (const c of s.res?.campaigns ?? []) for (const r of c.encounters.filter((e) => e.status === 'fail')) md.push(`- **${c.id}/${r.id}**: ${r.problems.join('; ')} (n = ${r.summary.n}; targets in qa/balance/targets.json)`);

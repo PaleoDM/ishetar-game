@@ -1,0 +1,33 @@
+{
+  "id": "vicas",
+  "name": "Vicas",
+  "className": "Monk",
+  "moveType": "foot",
+  "art": "vicas",
+  "poolName": "Ki",
+  "description": "Green dragonborn monk and field physician: the party's front-liner and off-healer.",
+  "growth": [
+    [24,4,4,14,12,3,2],
+    [27,5,5,14,12,3,2],
+    [30,6,5,15,13,4,2],
+    [33,6,6,15,13,4,3],
+    [37,7,6,16,14,5,3],
+    [40,8,7,16,14,5,3],
+    [44,9,7,16,14,5,3],
+    [48,10,7,17,15,6,4],
+    [51,10,8,17,15,6,4],
+    [54,11,8,17,15,6,4]
+  ],
+  "learnset": [
+    { "level": 1, "ability": "strike" },
+    { "level": 1, "ability": "healing-hands" },
+    { "level": 1, "ability": "flurry-of-blows" },
+    { "level": 2, "ability": "patient-defense" },
+    { "level": 3, "ability": "stunning-strike" },
+    { "level": 4, "ability": "wing-grapple" },
+    { "level": 5, "ability": "dragon-breath" },
+    { "level": 7, "ability": "poison" },
+    { "level": 8, "ability": "mending-touch" },
+    { "level": 10, "ability": "open-palm" }
+  ]
+}

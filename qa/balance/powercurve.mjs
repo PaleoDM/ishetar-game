@@ -27,7 +27,7 @@ const shortId = (id) => id.replace(/^pc-/, '');
 
 export async function runPowerCurve(opts = {}) {
   const n = opts.n ?? 100;
-  const policy = { default: { profile: 'hunter', tier: 'tactical' }, heroes: Object.fromEntries(FIXTURE_HEROES.map((h) => [`pc-${h}`, { profile: heroProfile(h) }])) };
+  const policy = { default: { profile: 'hunter', tier: 'tactical' }, heroes: Object.fromEntries(FIXTURE_HEROES.map((h) => [h, { profile: heroProfile(h) }])) };
   const pool = opts.pool ?? new BattlePool();
   const t0 = Date.now();
   // cells[tier][level] = summary

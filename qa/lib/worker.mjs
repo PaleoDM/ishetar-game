@@ -14,15 +14,18 @@ function ensure(spec) {
   if (loaded === key) return;
   const { files, catalog } = readCampaign(spec.id);
   let base = files;
+  let own = null;
   if (spec.rulesFrom) {
-    // The measurement fixture runs under another campaign's own rules base (rules, movement, terrain, conditions, zones).
-    const own = readFolder(spec.rulesFrom);
+    // The measurement fixture runs under another campaign's own content: its rules base (rules, movement, terrain, conditions,
+    // zones) and, in buildFixture, its five heroes and abilities.
+    own = readFolder(spec.rulesFrom);
     base = { ...files };
     for (const f of ['rules.json', 'movement.json', 'terrain.json', 'conditions.json', 'zones.json']) base[f] = own[f];
     // xpAtOne: measure XP at X = 1, the basis of the guide's P (12.1), whatever X(L) and kill multipliers the campaign sets.
     if (spec.xpAtOne) base['rules.json'] = { ...base['rules.json'], xp: { ...base['rules.json'].xp, valueByEnemyLevel: [], killBonusByProfile: {} } };
   }
-  const r = sim.loadCampaign(spec.id, spec.fixture ? buildFixture(base) : base, catalog);
+  if (spec.fixture && !own) throw new Error('the measurement fixture needs rulesFrom: the campaign folder whose heroes and rules it measures');
+  const r = sim.loadCampaign(spec.id, spec.fixture ? buildFixture(base, own, catalog) : base, catalog);
   if (!r.ok) throw new Error(`campaign ${spec.id} does not compile: ${r.errors.join('; ')}`);
   loaded = key;
 }

@@ -1,3 +1,7 @@
 [
-  { "id": "thorns", "name": "Thorns", "overlay": "thorns", "extraMoveCost": 1, "groundOnly": true, "damageOnEnter": "1d4", "affects": "all", "aiAvoid": 3, "description": "Rough, thorny ground that cuts anyone walking in." }
+  { "id": "thorns", "name": "Thorns", "overlay": "thorns", "extraMoveCost": 1, "groundOnly": true, "damageOnEnter": "1d4", "affects": "all", "aiAvoid": 3, "description": "Rough, thorny ground that cuts anyone walking in." },
+  { "id": "darkness", "name": "Darkness", "overlay": "darkness", "landDefense": 2, "affects": "all", "description": "A cloud of darkness: +2 Defense for everyone inside, both sides." },
+  { "id": "hunger-of-hadar", "name": "Hunger of Hadar", "overlay": "hunger-of-hadar", "extraMoveCost": 1, "damageAtTurnStart": "1d2", "affects": "enemies", "aiAvoid": 3, "description": "A zone of cold and dark: enemies inside take damage each turn and it costs +1 to cross." },
+  { "id": "dawn", "name": "Dawn", "overlay": "dawn", "damageAtTurnStart": "1d4", "affects": "enemies", "aiAvoid": 3, "description": "A column of sunlight: enemies inside are burned at the start of their turn." },
+  { "id": "black-tentacles", "name": "Black Tentacles", "overlay": "black-tentacles", "damageAtTurnStart": "1d6", "condition": { "id": "rooted", "turns": 1 }, "save": true, "affects": "enemies", "aiAvoid": 4, "description": "Writhing tentacles: enemies inside take damage and are Rooted (a save cancels it)." }
 ]
