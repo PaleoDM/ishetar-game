@@ -7,6 +7,8 @@
   "rangeTax_4_1": { "1": 1.0, "2": 0.88, "3": 0.78, "4": 0.70 },
   "areaFactor_4_4": { "single": 1.0, "line": 0.8, "cross": 0.75, "cone": 0.72, "square": 0.66, "diamond": 0.55, "self": 0.7 },
   "attackOverSpell": 1.2,
+  "bossExtraTurns": 1,
+  "bossActionFactor": 0.7,
   "monsterSpellPrice_10_1": 0.8,
   "monsterStd_2_3": {
     "hp": [16, 15, 24, 30, 44, 53, 53, 55, 61, 62],

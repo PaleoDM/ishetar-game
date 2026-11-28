@@ -94,5 +94,34 @@
     ],
     "fleesAtZero": true,
     "description": "Building-block test monster: flees at 0 HP instead of lying down. No slice scene uses it."
+  },
+  {
+    "id": "test-boss-twice",
+    "name": "Twin-Tyrant",
+    "level": 3,
+    "profile": "boss",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "gloomling",
+    "stats": {
+      "maxHp": 60,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 13,
+      "magic": 12,
+      "resilience": 3,
+      "speed": 1
+    },
+    "abilities": [
+      "claw"
+    ],
+    "boss": true,
+    "description": "Building-block test boss (extra-turn trait: two initiative slots a round). Used by the turn-order screenshot case.",
+    "traits": [
+      {
+        "kind": "extra-turn",
+        "slots": 1
+      }
+    ]
   }
 ]

@@ -171,6 +171,26 @@
       ]
     },
     {
+      "id": "battle-boss-turn-order",
+      "description": "A boss with the extra-turn trait: the turn-order panel shows its two slots (the later chip carries a gold bar and a 2).",
+      "url": "/?scene=battle&encounter=test-boss-twice&seed=3",
+      "steps": [
+        {
+          "waitFor": "scene:Battle"
+        },
+        {
+          "pressUntil": "battle:hero-menu",
+          "max": 60
+        },
+        {
+          "advance": 400
+        },
+        {
+          "shot": "menu"
+        }
+      ]
+    },
+    {
       "id": "cutscene-slice-dawn",
       "description": "A standalone illustrated cutscene.",
       "url": "/?scene=cutscene&id=slice-dawn",

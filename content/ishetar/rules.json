@@ -27,7 +27,7 @@
       { "gapAtMost": 2, "multiplier": 0.2 },
       { "gapAtMost": 3, "multiplier": 0 }
     ],
-    "valueByEnemyLevel": [0.54, 0.54, 0.44, 0.38, 0.34, 0.31, 0.31, 0.33, 0.34],
+    "valueByEnemyLevel": [0.60, 0.55, 0.50, 0.50, 0.50, 0.50, 0.48, 0.45, 0.45, 0.45],
     "killBonusByProfile": { "boss": 4, "caster": 1.2, "support": 1.5 }
   },
   "drops": { "nextBattleBonus": 0.15, "maxChance": 0.95 },

@@ -364,8 +364,10 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         portraitKey: faceKey(unitArt(u.kind, u.defId)),
         side: u.side === 'hero' ? ('hero' as const) : ('monster' as const),
         knockedOut: u.knockedOut,
-        active: !!st.turn && st.turn.unitId === id,
+        // By position, not by id: a unit with the extra-turn trait is in the order more than once.
+        active: !!st.turn && i === st.turnIndex,
         done: i < st.turnIndex || (i === st.turnIndex && !st.turn),
+        ...(st.order.indexOf(id) < i ? { extra: true } : {}),
       };
     });
     const party = st.units

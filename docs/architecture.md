@@ -198,6 +198,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 
 **Traits** (heroes, monsters, gear): a list of engine building blocks, each `{ kind, ... }`:
 - `extra-action-if-stationary` `{ actions }`: Azrael's Steady Hands (D-045, D-070).
+- `extra-turn` `{ slots }`: extra turns each round (boss pacing, D-083); see §8.2.
 - `immune` `{ conditions }`: Amulet of Purity.
 - `move-cost` `{ terrainKind, cost }`: Pathfinder's Boots.
 - `crit-range` `{ min }`: crits on `min`-20 (D-043).
@@ -210,9 +211,10 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 
 ### 3.7 Encounters (battle maps and waves)
 
-`encounters` (one file each): `{ id, name, backdrop, legend = {}, rows, heroStarts, guestStart?, enemies, waves = [] }`.
+`encounters` (one file each): `{ id, name, backdrop, legend = {}, rows, heroStarts, guestStart?, difficulty?, party?, enemies, waves = [] }`.
 - `backdrop` is the cutaway's backdrop art id.
 - `heroStarts` are taken in party order; the guest uses `guestStart` or the next free start.
+- `difficulty` (`normal`, `hard` or `boss`; optional) is the tier the encounter is tuned as (power-curve §11.2). `party` (`[{ hero, level }]`; optional) is the party it is tuned for. Both are QA data: the game ignores them, and the real party fights. The balance runner (`qa/README.md`) judges an encounter against its tier's bands with its `party` (default: the campaign's start party, cut to the number of `heroStarts`); with no `difficulty` it only measures. `party` heroes must exist and the levels must be inside their growth tables.
 - `enemies` are the first wave: `{ monster, x, y, pack?, tag?, awake? }`. Packs wake together (D-054); `tag` is a handle for story events ("when the master goes down").
 - `waves`: `{ id, trigger, enemies }`, with `trigger` one of `{ "type": "cleared" }` (when the field is clear), `{ "type": "round", "round": n }` (at that round, or sooner if the field is cleared first), `{ "type": "event" }` (only when a story event spawns it). The battle is won when every enemy is down and no cleared- or round-triggered wave is left (D-050 still holds for the last wave).
 
@@ -462,10 +464,18 @@ From D-070, D-072 and power-curve.md §7 to §9 and §15.6. The content shapes a
 | Cleanse | ability and item `cleanse` | §5.3.3 |
 | Gated abilities (not moved, Hidden, Exposed after) | `gates`, `afterUse`, condition `endsOnAttack` / `bonusDamage` | §5.3.4 |
 | Steady Hands: stand still, act twice | trait `extra-action-if-stationary` | §5.3.5 |
+| Boss pacing: more than one turn a round (D-083) | trait `extra-turn` `{ slots }` | `battle.ts` `startRound`, below |
 | XP by enemy level, role kill bonus | `rules.xp.valueByEnemyLevel`, `killBonusByProfile`, monster overrides | §5.3.6 |
 | Terrain-creating abilities | `zones`, ability `zone` | §5.3.7 |
 | Waves, fleeing, tags | encounter `waves`, monster `fleesAtZero`, enemy `tag` | §5.3.8 |
 | Gear and runes in battle | trait list, rune stat | §5.3.0 |
+
+**The `extra-turn` trait (boss pacing).** A unit with `{ "kind": "extra-turn", "slots": n }` has `n` extra initiative slots, so it acts `1 + n` times a round.
+- **Initiative.** Every unit rolls its usual d20 + Speed first; then each extra slot rolls separately (after all first rolls, so a battle without the trait consumes the random numbers exactly as before). A slot can land anywhere in the round, Shining Force style: the boss can act twice in a row, or open and close the round. `state.order` holds the unit id once per slot, and `state.initiative` has one entry per slot, the extras marked "(extra turn)".
+- **One round, one tick.** Conditions, damage over time, zone effects and a boss's resolve count once per round, on the unit's first turn in the order. A later turn (`state.turn.extra`) has a full move and action but does not tick any of them. So a Slowed 2 lasts two rounds, not one, and a Burning does not hit twice.
+- **Skips.** A sleeping or Held holder is skipped on every slot; a knocked-out unit loses its remaining slots.
+- **Display.** The turn-order panel shows one chip per slot. The active chip is the one at `turnIndex` (not any chip with the unit's id), and a later chip of the same unit has a gold bar under it and a `2` suffix on its label (`HudTurnEntry.extra`).
+- **Balance.** Two turns at the one-action damage is far too hard (power-curve boss tier 10%, against a 40-65% band). A boss with the trait deals less per action; the measurement fixture uses 0.7 (47%). The slice's `test-boss-twice` carries the trait (rules tests: `src/rules/extraTurn.test.ts`; the `battle-boss-turn-order` screenshot case).
 
 ### 8.3 The battle scene's loop
 
@@ -558,7 +568,7 @@ Adding an optional field with a default is not a format change. Renaming or remo
 
 | # | Question | Notes |
 |---|---|---|
-| A1 | **Bosses act once per round** (power-curve §15.2). | If bosses need more than escorts and area abilities, the engine needs a second initiative slot or an "extra action" trait for monsters. `extra-action-if-stationary` is close; a plain `extra-action` trait kind would be a small building block. Wait for the first boss playtest. |
+| A1 | **Bosses act once per round** (power-curve §15.2). | Built (D-083, Q-2): the `extra-turn` trait, a separately rolled extra initiative slot (§8.2). Open: how many bosses use it and at what damage per action; wait for the first boss playtest. |
 | A2 | **Title screen and Continue.** | Done (D-081): the title, save select, Continue and New Game are built (§6, §9.4). What remains is content: the opening narration, fired by the `newGame` trigger. |
 | A3 | **Blacksmith and relearner menus.** | The `service` action and NPC `services` exist in the format; the menus themselves are the next engine pieces (needed by Chapter 1: Hrothgar, Sombra). |
 | A4 | **Save export/import** for phones that clear storage (D-056). | Done (§9.2): a text code and a `.json` file, from save select. |

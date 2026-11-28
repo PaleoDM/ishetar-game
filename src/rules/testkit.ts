@@ -29,6 +29,11 @@ export function boss(id: string, x: number, y: number, over: Partial<Unit> = {})
   return Object.assign(createMonsterUnit('test-boss', { x, y }, { id, awake: true }), over);
 }
 
+/** The slice's test boss with the extra-turn trait (two initiative slots a round). */
+export function twin(id: string, x: number, y: number, over: Partial<Unit> = {}): Unit {
+  return Object.assign(createMonsterUnit('test-boss-twice', { x, y }, { id, awake: true }), over);
+}
+
 export function gloom(id: string, x: number, y: number, over: Partial<Unit> = {}): Unit {
   return Object.assign(createMonsterUnit('gloomling', { x, y }, { id, awake: true }), over);
 }

@@ -47,23 +47,28 @@ hero, and judges them against the encounter's target. Heroes are driven by the e
 unit has no AI profile, so `qa/balance/policy.json` assigns one (default `hunter` / `tactical`, overridable per hero).
 Nothing in `src/rules` is touched. AI-played heroes are a floor for a human player.
 
-**Targets live in `qa/balance/targets.json`**, keyed by campaign folder id and then encounter id, because the
-content format has no difficulty field. An encounter with no entry is **measure-only**: reported, never failing.
+**An encounter says what it is.** Its own content has `"difficulty": "normal" | "hard" | "boss"` and, optionally,
+`"party": [{ "hero", "level" }]`, the party it is tuned for (architecture 3.7). The runner judges it against that tier's band, so a
+new encounter needs nothing in QA and can never be forgotten. An encounter with no `difficulty` is **measure-only**:
+reported, never failing.
+
+**`qa/balance/targets.json` holds the tier bands** (`tiers`) and, keyed by campaign folder id then encounter id, the few explicit
+overrides an encounter can have: a regression pin on a test encounter, a different `n`, a `party` that overrides the encounter's.
 
 ```json
 "campaigns": {
-  "ishetar": {
-    "b03-hellhound-den": { "tier": "hard", "n": 150, "party": [{ "hero": "vicas", "level": 2 }, { "hero": "azrael", "level": 2 }] },
-    "b01-ridge":         { "winRate": [0.90, 1.0], "note": "an explicit band, no tier" }
+  "slice": {
+    "ridge": { "winRate": [0.58, 0.78], "n": 200, "note": "an explicit band, no tier" }
   }
 }
 ```
 
-- `tier` picks a band from `tiers` (power-curve.md 11.2: normal 95-100%, hard 70-90%, boss 40-65%, plus party-HP-left
-  and KO bands). `winRate`, `hpLeft` and `kos` on the encounter override the tier's. Edit `tiers` to retune bands for everyone.
+- The tier comes from the encounter's `difficulty` (or a `tier` in the entry, which wins). Bands are from power-curve.md 11.2: normal
+  95-100%, hard 70-90%, boss 40-65%, plus party-HP-left and KO bands. `winRate`, `hpLeft` and `kos` in an entry override the tier's.
+  Edit `tiers` to retune bands for everyone.
 - Win rate and party HP left (within `hpTolerance` of its band) gate. KOs outside their band and battles that hit the round
   limit are warnings only.
-- `party` defaults to the campaign's `start.party`, cut to the encounter's number of `heroStarts`. `n` defaults to 100.
+- The party is the entry's `party`, else the encounter's `party`, else the campaign's `start.party`, cut to the encounter's number of `heroStarts`. `n` defaults to 100.
 - A target naming an encounter that does not exist fails the run (stale target).
 - Using a campaign folder id that is not the default: `npm run verify -- --campaign <id>`.
 
@@ -71,15 +76,14 @@ The slice's `ridge` has a **regression pin** (about plus or minus 10 points arou
 test campaign with a solo level-3 Wren, so the party-of-five tier bands do not fit it. If you change combat on purpose,
 re-measure and move the pin.
 
-**Proposed content field** (not added, per the brief): `"difficulty": "normal" | "hard" | "boss"` on `EncounterDef`, plus an
-optional `"party"` for the level the encounter is tuned for. Then targets.json would shrink to tier bands only and a new
-encounter could never be forgotten.
-
 ## Power-curve measurements (a report)
 
 Uses a measurement-only fixture in `qa/balance/fixtures/` (**not game content**; see its README): the five heroes from
 heroes.md and generic tier monsters from power-curve.md 10, built in memory on top of a copy of the slice files, with
-30 encounters (3 tiers x levels 1 to 10). It measures what power-curve.md 15 asks: P (XP per hero per battle at X = 1),
+30 encounters (3 tiers x levels 1 to 10), run under **`content/ishetar`'s own rules base** (`RULES_FROM` in `powercurve.mjs`:
+rules, movement, terrain, conditions and zones; XP is still measured at X = 1, and the campaign's X(L) table is read from its
+`rules.json`). The fixture boss has the `extra-turn` trait (two turns a round) at 0.7 of the guide's damage per action
+(`bossActionFactor`, `fixtures/powercurve-tables.json`): two turns at full damage lands the boss tier at 10%, one turn at 81%, 0.7 at 47%. It measures what power-curve.md 15 asks: P (XP per hero per battle at X = 1),
 Azrael's damage share, Lyra's XP lag, and what a catch-up bonus does over a 20-battle story. The numbers are always
 labelled as AI-played lower bounds. It changes no rules and no content; the PM decides.
 

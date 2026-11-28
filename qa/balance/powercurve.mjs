@@ -18,6 +18,9 @@ const GUIDE = {
   share: { normal: { vicas: 0.17, azrael: 0.21, lyra: 0.10, thump: 0.21, rooker: 0.32 }, hard: { vicas: 0.17, azrael: 0.19, lyra: 0.11, thump: 0.22, rooker: 0.31 }, boss: { vicas: 0.16, azrael: 0.23, lyra: 0.13, thump: 0.21, rooker: 0.27 } },
   xTable: [0.60, 0.55, 0.50, 0.50, 0.50, 0.50, 0.48, 0.45, 0.45, 0.45],
 };
+// The campaign whose own rules.json (and movement, terrain, conditions, zones) the fixture runs under. The report is about
+// that campaign's rules, not the slice's. XP is measured at X = 1 (the guide's P), then its X(L) table is read from the same file.
+const RULES_FROM = 'ishetar';
 const LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const P_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9]; // the guide averages levels 1 to 9 for P
 const shortId = (id) => id.replace(/^pc-/, '');
@@ -31,7 +34,7 @@ export async function runPowerCurve(opts = {}) {
   const cells = Object.fromEntries(TIERS.map((t) => [t, {}]));
   const jobs = [];
   for (const tier of TIERS) for (const L of LEVELS) {
-    jobs.push(pool.battles({ campaign: { id: 'slice', fixture: true }, encounterId: encounterId(tier, L), party: fixtureParty(L), n, opts: { policy, seedBase: 'powercurve', maxRounds: 80, measureXp: true } })
+    jobs.push(pool.battles({ campaign: { id: 'slice', fixture: true, rulesFrom: RULES_FROM, xpAtOne: true }, encounterId: encounterId(tier, L), party: fixtureParty(L), n, opts: { policy, seedBase: 'powercurve', maxRounds: 80, measureXp: true } })
       .then((r) => { cells[tier][L] = summarize(r); }));
   }
   await Promise.all(jobs);
@@ -47,7 +50,8 @@ export async function runPowerCurve(opts = {}) {
   const lyraHealed = Object.fromEntries(TIERS.map((t) => [t, heroMean(t, 'lyra', 'healed')]));
 
   // ---- story bookkeeping model (power-curve 12.3): 20 battles, 2 per level, enemy level ceil(k/2) ---------------
-  const rules = JSON.parse(readFileSync(join(QA, '..', 'content', 'slice', 'rules.json'), 'utf8')).xp;
+  const rules = JSON.parse(readFileSync(join(QA, '..', 'content', RULES_FROM, 'rules.json'), 'utf8')).xp;
+  const campaignX = rules.valueByEnemyLevel.length ? rules.valueByEnemyLevel : GUIDE.xTable;
   const gap = (h, e) => (rules.levelGap.find((r) => h - e <= r.gapAtMost) ?? rules.levelGap.at(-1)).multiplier;
   const xpEven = (hero, L) => mean(TIERS.map((t) => cells[t][Math.min(L, 10)].heroes.find((h) => shortId(h.hero) === hero).xp)); // XP at X = 1, even level
   const story = (xTable, bonusPerLevel, bonusCap) => {
@@ -71,10 +75,10 @@ export async function runPowerCurve(opts = {}) {
     return trail;
   };
   const flatX = LEVELS.map(() => 1);
-  const scaledX = GUIDE.xTable.map((x) => x * (GUIDE.p.normal / P.normal));
+  const scaledX = campaignX.map((x) => x * (GUIDE.p.normal / P.normal));
   const variants = [
     { id: 'raw', label: 'X = 1 (placeholders as written), no catch-up', trail: story(flatX, 0, 0) },
-    { id: 'table', label: "Guide's X(L) table (12.2), no catch-up", trail: story(GUIDE.xTable, 0, 0) },
+    { id: 'table', label: `${RULES_FROM}'s own X(L) table (rules.json), no catch-up`, trail: story(campaignX, 0, 0) },
     { id: 'table-measured', label: `Guide's table rescaled by 133/${fix(P.normal, 0)} (measured P), no catch-up`, trail: story(scaledX, 0, 0) },
     ...[0.15, 0.25, 0.35].map((b) => ({ id: `catchup-${b}`, label: `Rescaled table + catch-up bonus: +${b * 100}% XP per level behind the party mean, capped +50%`, trail: story(scaledX, b, 0.5) })),
   ];
@@ -111,7 +115,7 @@ function markdown(o) {
   L.push(`Fixture: five heroes from heroes.md and generic tier monsters from power-curve.md 10 (qa/balance/fixtures/, **not game content**). ${o.n} seeded battles per cell, 3 tiers x 10 levels, both sides on the engine AI, level-ups switched off so XP is measured at a fixed level (as in 12.1). Run time ${fix(o.ms / 1000, 0)} s.`, '');
   L.push('> **Honest caveat: AI-played heroes are a lower bound on real play.** The AI spends Mana on every turn, does not focus-fire, and never uses items or sets up Deathblow. Win rates here are a floor for a human; and XP is measured from AI fights of about ten rounds (the open question in 15.3), so P is an upper-ish estimate if human fights are shorter. Generated abilities share the named abilities\' shape, cost and roll type, not their exact numbers (see fixtures/README.md).', '');
   L.push('## Headline', '');
-  L.push(`1. **P (XP per hero per standard battle at X = 1, mean levels 1 to 9): normal ${fix(o.P.normal, 0)}, hard ${fix(o.P.hard, 0)}, boss ${fix(o.P.boss, 0)}** (the guide measured 133, 145, 121 on the prototype engine). ${Math.abs(o.P.normal / 133 - 1) <= 0.15 ? 'Within 15% of the guide: the X(L) table in 12.2 stands as written.' : `Off by ${pct(o.P.normal / 133 - 1)} from the guide: rescale the X(L) table by 133/${fix(o.P.normal, 0)} (a row below).`}`);
+  L.push(`1. **P (XP per hero per standard battle at X = 1, mean levels 1 to 9): normal ${fix(o.P.normal, 0)}, hard ${fix(o.P.hard, 0)}, boss ${fix(o.P.boss, 0)}** (the guide measured 133, 145, 121 on the prototype engine). ${Math.abs(o.P.normal / 133 - 1) <= 0.15 ? 'Within 15% of the guide: the campaign X(L) table stands as written.' : `Off by ${pct(o.P.normal / 133 - 1)} from the guide: rescale the X(L) table by 133/${fix(o.P.normal, 0)} (a row below).`}`);
   L.push(`2. **Azrael's damage share: ${azr.map((x, i) => `${TIERS[i]} ${pct(x)}`).join(', ')}** (guide 21%, 19%, 23% at his old 75% accuracy; D-070 expected a few points lower). ${Math.max(...azr) > 0.25 ? 'He is above 25%: dominant. Consider lowering his free-ability values or the double action.' : 'Not dominant: the double action (Steady Hands) needs no nerf.'} Counts direct damage only (poison and zone damage are not attributed).`);
   const lagMean = mean(lyraLag);
   const lagWord = lagMean < 0.7 ? 'a strong support-XP lag' : lagMean < 0.9 ? 'a mild support-XP lag' : 'no real support-XP lag';
@@ -124,10 +128,10 @@ function markdown(o) {
   const drift = TIERS.filter((t) => { const w = mean(LEVELS.map((lv) => o.cells[t][lv].winRate)); return w < GUIDE.band[t][0] || w > GUIDE.band[t][1]; });
   L.push(`5. **Fixture vs the guide's tiers:** normal ${pct(norm)}, hard ${pct(hard)}, boss ${pct(boss)} win (bands 95-100, 70-90, 40-65). ${drift.length ? `Outside the band: ${drift.join(', ')}. Treat the P, share and lag numbers as indicative: this fixture's ${drift.join(' and ')} fights are not what the guide calibrated.` : 'All three tiers are inside the guide\'s bands, so the fixture is a fair stand-in.'}`, '');
   L.push('## Recommendation', '');
-  L.push(`- **XP taper:** ${Math.abs(o.P.normal / 133 - 1) <= 0.15 ? 'keep the 12.2 table.' : `use X(L) = ${o.scaledX.map((x) => fix(x, 2)).join(', ')} for enemy levels 1 to 10 (the 12.2 table x 133/${fix(o.P.normal, 0)}), boss kill bonus x4.`} Put it in the campaign's rules.json (\`xp.valueByEnemyLevel\`, \`xp.killBonusByProfile\`); the engine already reads both. P scales with fight length, so re-run this report after the first human playtest tells us how long fights really run, and rescale.`);
+  L.push(`- **XP taper:** ${Math.abs(o.P.normal / 133 - 1) <= 0.15 ? 'keep the campaign X(L) table.' : `use X(L) = ${o.scaledX.map((x) => fix(x, 2)).join(', ')} for enemy levels 1 to 10 (the campaign's table x 133/${fix(o.P.normal, 0)}), boss kill bonus x4.`} Put it in the campaign's rules.json (\`xp.valueByEnemyLevel\`, \`xp.killBonusByProfile\`); the engine already reads both. P scales with fight length, so re-run this report after the first human playtest tells us how long fights really run, and rescale.`);
   L.push(`- **Support XP and catch-up:** ${needed ? `add the catch-up bonus: ${fixing ? `+${fixing.id.split('-')[1] * 100}% XP per level behind the party mean (cap +50%) is the smallest value tried that keeps every checkpoint within one level` : 'even the largest value tried does not close the gap; raise it or credit support actions'}.` : `no bonus is needed on these numbers: the gap never passes ${noBonus.maxSpread} level${noBonus.maxSpread === 1 ? '' : 's'}, and the engine's own level-gap multiplier (x1.25 one level behind the enemy) already catches stragglers up. Keep "+25% per level behind the mean, cap +50%" as the ready lever if the first playtest shows Lyra two levels behind.`} Do not raise heal XP: it was shown not to help (12.1) and healing earns a small share of her XP here.`);
   L.push(`- **Azrael:** ${Math.max(...azr) > 0.25 ? 'review before content ships.' : 'no change.'} Re-measure when his real abilities (not generated stand-ins) exist.`);
-  L.push(`- **Boss tier:** ${GUIDE.band.boss[1] < boss ? `the fixture's boss fights are won ${pct(boss)} of the time against a 50% target. The boss fixture uses one action per round (15.2) and the engine's boss-weakening rule; if real boss encounters come out this easy, give bosses a second initiative slot or tougher escorts, and tune against the real encounters, not this fixture.` : 'within band.'}`, '');
+  L.push(`- **Boss tier:** ${GUIDE.band.boss[1] < boss || boss < GUIDE.band.boss[0] ? `the fixture's boss fights are won ${pct(boss)} of the time, outside the 40-65% band: re-tune the fixture boss's per-action damage (bossActionFactor in fixtures/powercurve-tables.json).` : `within band at ${pct(boss)}. The fixture boss has the extra-turn trait (${Number(1) + (JSON.parse(readFileSync(join(QA, 'balance', 'fixtures', 'powercurve-tables.json'), 'utf8')).bossExtraTurns ?? 1)} turns a round) at a reduced damage per action (bossActionFactor): two turns at the guide's single-action damage is far too hard (10%). Real bosses with the trait should be tuned the same way.`}`, '');
   L.push('## Fixture sanity check against the guide (11.2)', '');
   L.push('Does the fixture reproduce the guide\'s tier targets on this engine? Win rate by tier and level (bands: normal 95-100%, hard 70-90%, boss 40-65%).', '');
   L.push(row(['Level', ...TIERS.map((t) => `${t} win / HP left / KOs`)]), row(['---', ...TIERS.map(() => '---')]));

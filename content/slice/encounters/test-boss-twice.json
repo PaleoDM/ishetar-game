@@ -1,0 +1,32 @@
+{
+  "id": "test-boss-twice",
+  "name": "Test: Twin-Tyrant",
+  "backdrop": "forest",
+  "rows": [
+    "TT......ffTT",
+    "T....,....fT",
+    "..rr....h...",
+    "......~~....",
+    "..f...~~..r.",
+    "T.....,....T",
+    "TT....ff..TT"
+  ],
+  "heroStarts": [
+    {
+      "x": 1,
+      "y": 3
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "test-boss-twice",
+      "x": 9,
+      "y": 3
+    },
+    {
+      "monster": "gloomling",
+      "x": 8,
+      "y": 4
+    }
+  ]
+}

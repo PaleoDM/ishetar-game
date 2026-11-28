@@ -123,7 +123,11 @@ export function remember(u: Unit, kind: MemoryKind, subject: string, round: numb
 
 // ---- turn flow --------------------------------------------------------------------
 
-/** Re-roll initiative (D-045): d20 + Speed, ties to higher Speed, then heroes. One d20 per living unit, in `state.units` order. */
+/**
+ * Re-roll initiative (D-045): d20 + Speed, ties to higher Speed, then heroes. One d20 per living unit, in `state.units`
+ * order. A unit with the `extra-turn` trait then rolls once more per extra slot (after every unit's first roll, so battles
+ * without the trait roll exactly as before) and appears in `order` once per slot.
+ */
 export function startRound(s: BattleState, rng: Rng): InitiativeEntry[] {
   s.round += 1;
   spawnRoundWaves(s);
@@ -135,6 +139,16 @@ export function startRound(s: BattleState, rng: Rng): InitiativeEntry[] {
       const entry: InitiativeEntry = { unitId: u.id, natural, speed, total: natural + speed, text: `d20 ${natural} ${signed(speed)} = ${natural + speed}` };
       return { entry, index, hero: u.side === 'hero' };
     });
+  for (const u of s.units) {
+    if (u.knockedOut) continue;
+    const slots = hasTrait(u, 'extra-turn')?.slots ?? 0;
+    for (let k = 0; k < slots; k++) {
+      const natural = rng.d(20);
+      const speed = effectiveStat(u, 'speed');
+      const entry: InitiativeEntry = { unitId: u.id, natural, speed, total: natural + speed, text: `d20 ${natural} ${signed(speed)} = ${natural + speed} (extra turn)` };
+      entries.push({ entry, index: s.units.length + entries.length, hero: u.side === 'hero' });
+    }
+  }
   entries.sort((a, b) => b.entry.total - a.entry.total || b.entry.speed - a.entry.speed || Number(b.hero) - Number(a.hero) || a.index - b.index);
   s.initiative = entries.map((e) => e.entry);
   s.order = s.initiative.map((e) => e.unitId);
@@ -166,7 +180,9 @@ export function endTurn(s: BattleState): TurnEvent[] {
   const events: TurnEvent[] = [];
   if (!s.turn) return events;
   const u = getUnit(s, s.turn.unitId);
+  const extra = s.turn.extra === true;
   s.turn = null;
+  if (extra) return events; // a later turn in the same round: durations, zones and resolve count once per round
   const kept = [];
   for (const c of u.conditions) {
     if (c.fresh) {
@@ -241,11 +257,12 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
       const woke = updateAwareness(s);
       if (woke.length) events.push({ type: 'woke', unitIds: woke });
     }
-    s.turn = { unitId: u.id, moved: false, acted: false, actions: 0 };
+    const extra = s.order.slice(0, s.turnIndex).includes(u.id); // the extra-turn trait: this is the unit's later turn this round
+    s.turn = { unitId: u.id, moved: false, acted: false, actions: 0, ...(extra ? { extra } : {}) };
 
     // Damage over time (Burning, Poisoned): each condition hits at the start of the holder's turn.
     let downed = false;
-    for (const c of [...u.conditions]) {
+    for (const c of extra ? [] : [...u.conditions]) {
       const def = getCondition(c.id);
       if (!def.dot || c.magnitude <= 0) continue;
       const hpBefore = u.hp;
@@ -268,7 +285,7 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
       }
     }
     // Terrain zones: a unit starting its turn inside one is hit by it.
-    if (!downed) {
+    if (!downed && !extra) {
       for (const hit of triggerZonesAtTurnStart(s, u, rng)) {
         events.push({ type: 'zone', unitId: u.id, zoneId: hit.zoneId, result: hit.result, xp: hit.xp, levelUps: hit.levelUps });
         if (u.knockedOut) {

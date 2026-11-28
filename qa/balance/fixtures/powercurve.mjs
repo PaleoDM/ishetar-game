@@ -124,8 +124,10 @@ function heroFile(id) {
 // ---- monsters (power-curve 10.1) -----------------------------------------------------------------------------
 const ROLE_ABILITIES = (role, L) => {
   const M = T.monsterStd_2_3;
-  const hit = M.hitPerScale * S(L) * T.roles_10_1[role].dmg;
-  const price = T.monsterSpellPrice_10_1;
+  // A boss with extra turns (D-083) deals less per action: its damage per round is the guide's, spread over more actions.
+  const perAction = role === 'boss' ? (T.bossActionFactor ?? 1) : 1;
+  const hit = M.hitPerScale * S(L) * T.roles_10_1[role].dmg * perAction;
+  const price = T.monsterSpellPrice_10_1 * perAction;
   const melee = ab(`m-${role}-${L}-hit`, 'Strike', { damage: toDice(hit), fx: 'slash' });
   const bolt = (cost) => ab(`m-${role}-${L}-bolt`, 'Bolt', { range: 3, cost, roll: 'save', damage: toDice(spellAvg(L, cost) * price, true) });
   switch (role) {
@@ -145,7 +147,7 @@ function monsterFile(role, L) {
       id: `pc-${role}-${L}`, name: `${role[0].toUpperCase()}${role.slice(1)} L${L}`, level: L, profile: r.profile, tier: r.tier, moveType: r.move, art: 'gloomling',
       stats: { maxHp: Math.round(M.hp[L - 1] * r.hp), maxMana: mana, attack: M.attack[L - 1] + r.attack, defense: M.defense[L - 1] + r.defense, magic: M.magic[L - 1] + r.magic, resilience: M.resilience[L - 1] + r.resilience, speed: M.baseSpeed + r.speed },
       abilities: abilities.map((a) => a.id),
-      ...(role === 'boss' ? { boss: true } : {}),
+      ...(role === 'boss' ? { boss: true, traits: [{ kind: 'extra-turn', slots: T.bossExtraTurns ?? 1 }] } : {}),
       description: 'Power-curve fixture monster (NOT GAME CONTENT).',
     },
     abilities,

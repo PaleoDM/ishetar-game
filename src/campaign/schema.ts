@@ -64,6 +64,7 @@ const CleanseSchema = z.strictObject({
 
 const TraitSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('extra-action-if-stationary'), actions: z.number().int().positive() }),
+  z.strictObject({ kind: z.literal('extra-turn'), slots: z.number().int().min(1).max(3) }),
   z.strictObject({ kind: z.literal('immune'), conditions: z.array(Id).min(1) }),
   z.strictObject({ kind: z.literal('move-cost'), terrainKind: Id, cost: z.number().int().positive() }),
   z.strictObject({ kind: z.literal('crit-range'), min: z.number().int().min(2).max(20) }),
@@ -372,6 +373,10 @@ export const EncounterSchema = z.strictObject({
   rows: RowsSchema,
   heroStarts: z.array(PointSchema).min(1),
   guestStart: PointSchema.optional(),
+  /** QA: the tier this encounter is tuned as (power-curve 11.2). Absent = measure-only. */
+  difficulty: z.enum(['normal', 'hard', 'boss']).optional(),
+  /** QA: the party (heroes and levels) this encounter is tuned for. Absent = the campaign's start party. */
+  party: z.array(z.strictObject({ hero: Id, level: z.number().int().positive() })).min(1).optional(),
   enemies: z.array(EncounterEnemySchema).min(1),
   waves: z
     .array(

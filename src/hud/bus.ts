@@ -53,6 +53,8 @@ export interface HudTurnEntry {
   active: boolean;
   /** True once this unit has already acted this round. */
   done: boolean;
+  /** True for a unit's later slot in the round (the `extra-turn` trait): the chip carries a second-turn mark. */
+  extra?: boolean;
 }
 
 export interface HudState {

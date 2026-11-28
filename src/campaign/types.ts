@@ -339,6 +339,12 @@ export interface AbilityDef {
 export type TraitDef =
   /** Azrael's Steady Hands (D-045, D-070): extra actions on a turn the unit doesn't move. */
   | { kind: 'extra-action-if-stationary'; actions: number }
+  /**
+   * Extra turns each round (power-curve 15.2, D-083: boss pacing). The unit gets `slots` more initiative slots, each rolled
+   * separately (d20 + Speed), so its turns can fall anywhere in the round, Shining Force style. Conditions, damage over
+   * time and zones count once per round, on its first turn.
+   */
+  | { kind: 'extra-turn'; slots: number }
   /** Immune to these conditions (Amulet of Purity, D-053). */
   | { kind: 'immune'; conditions: string[] }
   /** Entering terrain of this kind costs this much (Pathfinder's Boots: rough costs 1). */
@@ -497,6 +503,10 @@ export interface EncounterDef {
   heroStarts: Point[];
   /** Where a guest starts. Defaults to the next free hero start. */
   guestStart?: Point;
+  /** The tier this encounter is tuned as (power-curve 11.2); the QA balance runner judges it against that tier's bands. */
+  difficulty?: 'normal' | 'hard' | 'boss';
+  /** The party this encounter is tuned for (QA only; the game uses the real party). */
+  party?: PartyStart[];
   /** The first wave, on the field at the start. */
   enemies: EncounterEnemy[];
   /** Later waves (storyboard: "two waves", "in waves"). */

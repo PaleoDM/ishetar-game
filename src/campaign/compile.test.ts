@@ -110,6 +110,25 @@ describe('validation errors', () => {
   /** A building folder: the real rules base of content/ishetar. */
   const buildingFiles = (): CampaignFiles => structuredClone(testCampaignFiles('ishetar'));
 
+  it('carries an encounter difficulty and party, and checks them', () => {
+    const ok = compileWith((f) => {
+      f['encounters/ridge.json'].difficulty = 'boss';
+      f['encounters/ridge.json'].party = [{ hero: 'wren', level: 3 }];
+    });
+    expect(ok.errors).toEqual([]);
+    expect(ok.campaign?.encounters.ridge).toMatchObject({ difficulty: 'boss', party: [{ hero: 'wren', level: 3 }] });
+    expect(ok.campaign?.encounters['test-waves'].difficulty).toBeUndefined(); // both fields are optional
+    expect(compileWith((f) => (f['encounters/ridge.json'].difficulty = 'epic')).errors.join('\n')).toContain('difficulty');
+    expect(compileWith((f) => (f['encounters/ridge.json'].party = [{ hero: 'nobody', level: 1 }])).errors.join('\n')).toContain('unknown hero "nobody"');
+    expect(compileWith((f) => (f['encounters/ridge.json'].party = [{ hero: 'wren', level: 99 }])).errors.join('\n')).toContain("past wren's growth table");
+  });
+
+  it('accepts the extra-turn trait and rejects zero slots', () => {
+    expect(compileWith(() => {}).campaign?.monsters['test-boss-twice'].traits).toEqual([{ kind: 'extra-turn', slots: 1 }]);
+    const bad = compileWith((f) => (f['monsters.json'].find((m: { id: string }) => m.id === 'test-boss-twice').traits[0].slots = 0));
+    expect(bad.errors.join('\n')).toContain('test-boss-twice');
+  });
+
   it('checks a stub campaign without compiling it', () => {
     const r = compileCampaign('ishetar', stubFiles(), undefined);
     expect(r).toMatchObject({ campaign: null, errors: [], stub: true, status: 'stub' });
@@ -179,8 +198,8 @@ describe('validation errors', () => {
     it('carries the power-curve rules base (Q-1)', () => {
       const b = compileBuilding(buildingFiles()).building!;
       const t = b.tuning;
-      // 12.2, d = 2 battles per level: X(L) for enemy levels 1 to 9 (a level-10 enemy repeats the last), boss kill x4
-      expect(t.xp.valueByEnemyLevel).toEqual([0.54, 0.54, 0.44, 0.38, 0.34, 0.31, 0.31, 0.33, 0.34]);
+      // 12.3's recommended table (D-086): X(L) for enemy levels 1 to 10, boss kill x4
+      expect(t.xp.valueByEnemyLevel).toEqual([0.6, 0.55, 0.5, 0.5, 0.5, 0.5, 0.48, 0.45, 0.45, 0.45]);
       expect(t.xp.killBonusByProfile).toEqual({ boss: 4, caster: 1.2, support: 1.5 });
       expect(t.xp.perLevel).toBe(100); // D-051
       // 7.2 and 7.3: stat shifts cap at 3, a boss caps weak conditions at 2 turns and gains 2 turns of resolve

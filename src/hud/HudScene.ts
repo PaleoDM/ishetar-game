@@ -176,10 +176,12 @@ export class HudScene extends Phaser.Scene {
       back.setAlpha(faded);
       face.setAlpha(faded);
       if (e.knockedOut && 'setTint' in face) face.setTint(0x707080);
+      // A later slot of a unit that acts more than once a round (extra-turn trait): a gold bar under its chip.
+      if (e.extra) this.put(this.add.rectangle(x - 1, chipY + 17, 18, 2, UiColor.gold).setOrigin(0).setDepth(1002).setAlpha(faded));
       if (e.active) this.pulsers.push(this.put(this.add.rectangle(x - 2, chipY - 2, 20, 20).setOrigin(0).setStrokeStyle(1, UiColor.gold).setDepth(1002)));
       if (roomy) {
         const color = e.active ? UiColor.gold : e.knockedOut ? UiColor.dim : UiColor.gray;
-        this.put(addText(this, x + 8, chipY + 19, e.name.slice(0, 3), { align: 'center', color }));
+        this.put(addText(this, x + 8, chipY + 19, e.extra ? `${e.name.slice(0, 2)}2` : e.name.slice(0, 3), { align: 'center', color }));
       }
     });
   }

@@ -10,13 +10,16 @@ import { fix, pct, summarize } from './stats.mjs';
 
 const readJson = (name) => JSON.parse(readFileSync(join(QA, 'balance', name), 'utf8'));
 
-/** Resolve an encounter's target: tier bands merged with explicit overrides. null = measure-only. */
-export function resolveTarget(targets, campaignId, encId) {
-  const entry = targets.campaigns?.[campaignId]?.[encId];
-  if (!entry) return null;
-  const tier = entry.tier ? targets.tiers?.[entry.tier] : null;
-  if (entry.tier && !tier) throw new Error(`targets.json: ${campaignId}/${encId} names unknown tier "${entry.tier}"`);
-  const t = { tier: entry.tier ?? null, winRate: entry.winRate ?? tier?.winRate ?? null, hpLeft: entry.hpLeft ?? tier?.hpLeft ?? null, hpTolerance: entry.hpTolerance ?? tier?.hpTolerance ?? 0, kos: entry.kos ?? tier?.kos ?? null };
+/**
+ * Resolve an encounter's target: the tier bands of its `difficulty` field (or of a targets.json `tier`), merged with
+ * explicit overrides in targets.json. null = measure-only (no difficulty, no entry).
+ */
+export function resolveTarget(targets, campaignId, encId, difficulty) {
+  const entry = targets.campaigns?.[campaignId]?.[encId] ?? {};
+  const tierId = entry.tier ?? difficulty ?? null;
+  const tier = tierId ? targets.tiers?.[tierId] : null;
+  if (tierId && !tier) throw new Error(`targets.json: ${campaignId}/${encId} names unknown tier "${tierId}"`);
+  const t = { tier: tierId, winRate: entry.winRate ?? tier?.winRate ?? null, hpLeft: entry.hpLeft ?? tier?.hpLeft ?? null, hpTolerance: entry.hpTolerance ?? tier?.hpTolerance ?? 0, kos: entry.kos ?? tier?.kos ?? null };
   return t.winRate || t.hpLeft ? { ...t, note: entry.note } : null;
 }
 
@@ -64,9 +67,10 @@ export async function runBalance(opts = {}) {
     for (const encId of encIds) {
       if (opts.encounter && opts.encounter !== encId) continue;
       const entry = targets.campaigns?.[id]?.[encId] ?? {};
-      const target = resolveTarget(targets, id, encId);
-      const wanted = entry.party ?? sim.startParty();
-      const heroStarts = sim.activeCampaign().encounters[encId].heroStarts.length;
+      const enc = sim.activeCampaign().encounters[encId];
+      const target = resolveTarget(targets, id, encId, enc.difficulty);
+      const wanted = entry.party ?? enc.party ?? sim.startParty();
+      const heroStarts = enc.heroStarts.length;
       const party = wanted.slice(0, Math.max(1, heroStarts));
       const n = opts.n ?? entry.n ?? targets.defaults.n;
       const t0 = Date.now();

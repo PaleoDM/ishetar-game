@@ -454,9 +454,17 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       place(en, en.monster, where2);
       return { ...en };
     };
+    e.party?.forEach((p, i) => {
+      const h = raw.heroes.get(p.hero) as { value: Raw<typeof HeroSchema> } | undefined;
+      if (!h) err(`${where} party[${i}]`, `unknown hero "${p.hero}"`);
+      else if (p.level > h.value.growth.length) err(`${where} party[${i}]`, `level ${p.level} is past ${p.hero}'s growth table`);
+    });
+    if (e.party && e.party.length > e.heroStarts.length) warn(`${where} party`, `${e.party.length} heroes but only ${e.heroStarts.length} hero start tile(s): the extra heroes are cut`);
     const waveIds = new Set<string>();
     const def: EncounterDef = {
       id, name: e.name, width, height, backdrop: e.backdrop, tiles, heroStarts: e.heroStarts.map((p) => ({ ...p })),
+      ...(e.difficulty ? { difficulty: e.difficulty } : {}),
+      ...(e.party ? { party: e.party.map((p) => ({ ...p })) } : {}),
       ...(e.guestStart ? { guestStart: { ...e.guestStart } } : {}),
       enemies: e.enemies.map((en, i) => enemy(en, `${where} enemies[${i}]`)),
       waves: e.waves.map((w, wi) => {

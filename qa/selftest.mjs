@@ -17,6 +17,8 @@ const sum = (o) => ({ n: 100, wins: 90, winRate: 0.97, timeouts: 0, kos: 1, hpLe
 assert.equal(resolveTarget(targets, 'c', 'm'), null, 'an encounter with no band is measure-only');
 assert.equal(resolveTarget(targets, 'c', 'unlisted'), null);
 assert.equal(judge(sum(), null).status, 'measure');
+assert.equal(resolveTarget(targets, 'c', 'unlisted', 'normal')?.tier, 'normal', "an encounter's difficulty field picks its tier with no targets.json entry");
+assert.equal(resolveTarget(targets, 'c', 'unlisted', undefined), null, 'no difficulty and no entry is measure-only');
 assert.equal(judge(sum(), resolveTarget(targets, 'c', 'a')).status, 'pass');
 assert.equal(judge(sum({ winRate: 0.9 }), resolveTarget(targets, 'c', 'a')).status, 'fail', 'win rate below the band fails');
 assert.equal(judge(sum({ hpLeftWins: 0.5 }), resolveTarget(targets, 'c', 'a')).status, 'pass', 'HP left inside the tolerance passes');

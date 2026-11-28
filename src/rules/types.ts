@@ -119,6 +119,8 @@ export interface TurnState {
   acted: boolean;
   /** Actions used this turn. Normally 0 or 1; a unit with Steady Hands that stood still may use 2. */
   actions: number;
+  /** True on a unit's later turn in the same round (the `extra-turn` trait): conditions, burns and zones do not tick again. */
+  extra?: boolean;
 }
 
 export interface Assist {
