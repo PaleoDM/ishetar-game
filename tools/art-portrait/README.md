@@ -64,3 +64,26 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 **Measured** (`python3 -I measure.py out/rooker-portrait.png --base tyrin:m`):
 - **Ink only (L < 30):** 0.07 in all three expressions, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.27-0.28, against 0.13-0.29. High in the range, as expected with the brim and beard construction shared, and inflated by the navy hat and robe falling under the cut.
+
+## Provenance: Azrael, pass 1 (D-103, by hand)
+
+**Base:** Shining Force II, Bowie, `art-reference/sf2/full/bowie.png`, **mirrored** so the face turns toward the text box. Bowie is also the base of Azrael's approved map sprite. Jaro was considered and dropped: his long elf ears and narrow profile don't fit, and the player's portrait shows human ears.
+
+**Kept from the base (construction only):**
+- the head filling the frame, the crown cut by the top edge
+- a spiky fringe crossing the brow, with hair out to both side edges
+- the eye line (rows 29-34) and a chin low in the frame (row 56)
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of his own. The hair's pale sheen is also the eye whites; the armour's darkest is the cloak.
+- **Hair:** bright blue spikes swept back and up to the left, placed by hand as 16 spikes (a tip and two roots each, drawn back to front over the hair's dark) in a scratch draft, then pasted and finished here: lit upper edges with sheen dabs, a broken strand line down each spike, lit strands in the depth between them. Three fringe spikes hang over the brow. Bowie's hair is blond and swept the other way, with a headband.
+- **Face:** narrower and longer, pale, with a stern set: level red eyes under a heavy lash, straight low brows angled down to the centre, a long jaw, a small hard mouth. Bowie's eyes are big and round, blue, and he smiles.
+- **Ears:** a near ear and a small far ear, set behind the side hair.
+- **Expressions:** the talking mouth (teeth, a dark interior, the tongue) and the closed eyes (a lid in skin, the lash a downward arc) are new drawings.
+- **Below the jaw:** a high armoured collar in two plates beside the neck, a gorget, and a dark cloak over both shoulders. Bowie wears a white collar and a blue tunic.
+- **Backdrop:** a flat night blue. Bowie's is a banded sky.
+- His wings don't appear in the portrait, so it has one form.
+
+**Measured** (`python3 -I measure.py out/azrael-portrait.png --base bowie:m`):
+- **Ink only (L < 30):** 0.04-0.06, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.14-0.15, against 0.13-0.29.
