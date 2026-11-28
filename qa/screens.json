@@ -663,6 +663,15 @@
         "razr"
       ],
       "script": "ishetarChapter4Playthrough"
+    },
+    {
+      "id": "ishetar-chapter5-playthrough",
+      "description": "Chapter 5 on the default campaign, played as a phone player plays it (tap-to-walk and Enter, no teleports) from a seeded end-of-Chapter-4 town with the festival begun: Th0l and Joy at the maple, Rowena's seal, B9 in the palace garden (hidden units), the dukes, the three healers and the poison, the Duchess, the gate and the road, Uzoma's camp, the cave-in, the crossroads, the gas pocket, B10, and Azrael's death and return with wings. A flow test, not a balance test. Any stall fails the case.",
+      "url": "/?scene=field&map=ishetar-town&spot=square&seed=7",
+      "profiles": [
+        "razr"
+      ],
+      "script": "ishetarChapter5Playthrough"
     }
   ]
 }

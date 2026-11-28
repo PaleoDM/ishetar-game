@@ -1,0 +1,247 @@
+{
+  "title": "Chapter 5, A Favor Called In",
+  "flags": {},
+  "scenes": [
+    {
+      "part": "Part 1. The festival, and the seal"
+    },
+    {
+      "key": "rest-first",
+      "title": "Rest first",
+      "when": "After Chapter 4, Rowena says to rest first. Rest at the lighthouse shrine (Vespa, or the shrine itself) and say yes: the festival begins at dusk.",
+      "items": [
+        "event:c5-vespa-rest"
+      ]
+    },
+    {
+      "key": "rowena-eve",
+      "title": "Rowena, on festival eve",
+      "when": "Optional. Talk to Rowena once the lanterns are up.",
+      "items": [
+        "event:c5-rowena-eve"
+      ]
+    },
+    {
+      "key": "joy",
+      "title": "Joy, restored",
+      "when": "By the maple, talk to Th0l. Flashback with Azrael; Lyra restores Joy; the Full Moon Festival.",
+      "items": [
+        "event:c5-joy"
+      ]
+    },
+    {
+      "key": "th0l-joy-after",
+      "title": "Th0l and Joy, later",
+      "when": "Optional. Talk to Th0l or Joy after the restoration.",
+      "items": [
+        "event:c5-th0l-after",
+        "event:c5-joy-after"
+      ]
+    },
+    {
+      "key": "seal",
+      "title": "The seal",
+      "when": "Talk to Rowena. She names the garden, Revealing Light and the relearner, and asks if the party is ready. Yes is a one-way teleport; the fight is B9.",
+      "items": [
+        "event:c5-rowena-seal"
+      ]
+    },
+    {
+      "part": "Part 2. The Palace Garden"
+    },
+    {
+      "key": "b9",
+      "title": "Inside B9",
+      "when": "During the fight in the garden: the opening, a hint in round 2, the fountain shows the stalker in round 5 if nobody has, and a line when it falls.",
+      "items": [
+        "event:c5-b9-start",
+        "event:c5-b9-hint",
+        "event:c5-b9-shimmer",
+        "event:c5-b9-stalker"
+      ]
+    },
+    {
+      "key": "b9-defeat",
+      "title": "If the party falls in the garden",
+      "when": "Only if the whole party is beaten in B9. They rise and the battle starts again.",
+      "items": [
+        "event:c5-b9-defeat"
+      ]
+    },
+    {
+      "key": "b9-victory",
+      "title": "The garden is safe",
+      "when": "After B9. The palace is sealed, and the Duchess asks to see the party.",
+      "items": [
+        "event:c5-b9-victory"
+      ]
+    },
+    {
+      "part": "Part 3. The sealed palace"
+    },
+    {
+      "key": "dukes",
+      "title": "The dukes",
+      "when": "In the hall, talk to Simbon or Kirin. Rowena leaves for the Majilis, and the three healers are named.",
+      "items": [
+        "event:c5-dukes-first",
+        "event:c5-dukes-again"
+      ]
+    },
+    {
+      "key": "healers",
+      "title": "The three healers",
+      "when": "Talk to Xona, Assam and Hiccup in any order. The third one starts the poison scene.",
+      "items": [
+        "event:c5-xona-first",
+        "event:c5-xona-again",
+        "event:c5-assam-first",
+        "event:c5-assam-again",
+        "event:c5-hiccup-first",
+        "event:c5-hiccup"
+      ]
+    },
+    {
+      "key": "poison",
+      "title": "Rooker reaches the Duchess",
+      "when": "After the third healer. Rooker reaches the Duchess by mind, and Vicas draws the mercury out.",
+      "items": [
+        "event:c5-poison"
+      ]
+    },
+    {
+      "key": "duchess",
+      "title": "The Duchess",
+      "when": "Talk to the Duchess: before the poison is found, and after. Her three tasks, and a private word with Vicas.",
+      "items": [
+        "event:c5-duchess-pre",
+        "event:c5-duchess-first",
+        "event:c5-duchess-again"
+      ]
+    },
+    {
+      "key": "stable",
+      "title": "The stablemaster and One-Eye",
+      "when": "Optional leads in the palace: the stablemaster who remembers a fire in a coat, and Old King One-Eye, who smells sulfur.",
+      "items": [
+        "event:c5-stablemaster",
+        "event:c5-stablemaster-again",
+        "event:c5-oneeye-palace",
+        "event:c5-oneeye-again"
+      ]
+    },
+    {
+      "key": "gate",
+      "title": "The palace gate",
+      "when": "Walk out of the south gate. It is shut until the Duchess has spoken to the party; then it opens onto the Goldwarren road.",
+      "items": [
+        "event:c5-gate-shut",
+        "event:c5-gate-open"
+      ]
+    },
+    {
+      "key": "palace-signs",
+      "title": "Signs and the altar",
+      "when": "Optional. The palace signs and the Raven Queen's altar.",
+      "items": [
+        "event:c5-sign-temple",
+        "event:c5-sign-garden",
+        "event:c5-altar"
+      ]
+    },
+    {
+      "part": "Part 4. The road and the Goldwarren"
+    },
+    {
+      "key": "road",
+      "title": "The Goldwarren road",
+      "when": "Optional. The road signs, the offering marker, One-Eye on the road, and the way between palace, road and mine.",
+      "items": [
+        "event:c5-road-north",
+        "event:c5-road-south",
+        "event:c5-sign-road-palace",
+        "event:c5-sign-road-mine",
+        "event:c5-offering-road",
+        "event:c5-oneeye-road"
+      ]
+    },
+    {
+      "key": "camp",
+      "title": "Uzoma's camp",
+      "when": "Arriving at the mine, then the Foreman and Vero (gear bench). Rest at the fire.",
+      "items": [
+        "event:c5-mine-arrive",
+        "event:c5-uzoma-first",
+        "event:c5-uzoma-again",
+        "event:c5-vero-first",
+        "event:c5-vero",
+        "event:c5-offering-camp",
+        "event:c5-sign-camp",
+        "event:c5-road-mine-leave"
+      ]
+    },
+    {
+      "key": "cavein",
+      "title": "The cave-in",
+      "when": "Optional order, but the sign says to see the Foreman first. Thump opens the shaft.",
+      "items": [
+        "event:c5-cavein-early",
+        "event:c5-cavein-open"
+      ]
+    },
+    {
+      "key": "crossroads",
+      "title": "The spinning crossroads",
+      "when": "The turntable room. Comic, and not dangerous.",
+      "items": [
+        "event:c5-crossroads"
+      ]
+    },
+    {
+      "key": "gas",
+      "title": "The gas pocket",
+      "when": "The canary, the rope, and Xona's afterimages.",
+      "items": [
+        "event:c5-gas"
+      ]
+    },
+    {
+      "key": "b10",
+      "title": "The deep cavern",
+      "when": "Approach the elemental warrior at the end of the cave. The fight is B10.",
+      "items": [
+        "event:c5-b10-start",
+        "event:c5-b10-execution",
+        "event:c5-b10-mephit",
+        "event:c5-b10-warrior"
+      ]
+    },
+    {
+      "key": "b10-defeat",
+      "title": "If the party falls in the cavern",
+      "when": "Only if the whole party is beaten in B10. They rise and the battle starts again.",
+      "items": [
+        "event:c5-b10-defeat"
+      ]
+    },
+    {
+      "part": "Part 5. Azrael"
+    },
+    {
+      "key": "b10-victory",
+      "title": "After B10: the death, the return, the wings",
+      "when": "After B10. A blinded mephit cuts Azrael's throat (a cutscene: nobody is lost). The party brings him back; he meets the Raven Queen; he wakes with wings. Rooker confesses; the broadsheet says the Duchess is dead. This hands off to Chapter 6.",
+      "items": [
+        "event:c5-b10-victory"
+      ]
+    },
+    {
+      "key": "camp-after",
+      "title": "The camp, afterwards",
+      "when": "Optional. Talk to Uzoma after Chapter 5.",
+      "items": [
+        "event:c5-uzoma-after"
+      ]
+    }
+  ]
+}

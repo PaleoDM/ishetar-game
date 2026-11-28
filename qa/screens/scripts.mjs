@@ -784,4 +784,97 @@ export const scripts = {
     if (!done.b7 || !done.b8 || !done.ch4 || !done.hook || !done.found || done.gifts !== 3 || !done.rune || done.shards !== 1 || done.guest) throw new Error(`Chapter 4 did not finish cleanly: ${JSON.stringify(done)}`);
   },
 
+  /**
+   * Chapter 5 as a player walks it, from a seeded end-of-Chapter-4 town (the flags the chapter's start needs, with the festival begun: the
+   * shrine rest is covered by the headless flow test): Th0l and Joy at the maple, Rowena's seal, B9 in the palace garden (hidden units:
+   * the flow heroes meet them by adjacency), the dukes, the three healers and the poison, the Duchess, the gate and the road, the camp,
+   * the cave-in, the crossroads, the gas pocket, B10, and Azrael's death and return with wings. Tap-to-walk and Enter only. Any stall
+   * (a blocked path, a softlock, a silent person) throws.
+   */
+  async ishetarChapter5Playthrough(s) {
+    await s.until(`window.game.scene.isActive('Cutscene') || window.game.scene.isActive('Field')`, { timeout: 60000, what: 'the opening or the town' });
+    await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 60);
+    await s.advance(600);
+    await s.eval(`import('/src/engine/session.ts').then((m) => { Object.assign(m.session.flags, { gate_cleared: true, plea_heard: true, oracle_cleared: true, surgery_begun: true, surgery_done: true, ch1_done: true, alarm_sounded: true, send_off_seen: true, ch2_started: true, oath_sworn: true, pinto_stays: true, pike_done: true, skyrock: true, b4_done: true, b5_done: true, ch2_done: true, bastions_open: true, lily_found: true, ford_ready: true, b6_done: true, satyrs_a_done: true, satyrs_b_done: true, gate_done: true, clue_azirsa: true, clue_ambrosia: true, clue_th0l: true, clue_cyrena: true, clue_portraits: true, sombra_missing: true, ch3_done: true, b7_done: true, plan_made: true, b8_done: true, sombra_found: true, rootlink: true, ch4_done: true, ch5_hook: true, festival_on: true }); m.session.vars.clues = 5; m.session.vars.gifts = 3; m.session.bag['joys-shards'] = 1; ${FIELD}.refresh(); })`);
+    await s.advance(800);
+    await s.shot('01-town-after-chapter-4');
+    const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
+    const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
+    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
+    const typing = { tolerance: { maxDiffRatio: 0.006 } };
+    const talkTo = async (label, at, shotName, maxTaps = 80) => {
+      need(await walkOn(s, { talk: at }, { label: `the walk to ${label}`, maxTaps }), ['talked', 'busy'], `${label} said nothing`);
+      await sawText(label, 3500);
+      if (shotName) await s.shot(shotName, typing);
+    };
+
+    // ---- the festival: Th0l and Joy at the maple, then Rowena's seal
+    await talkTo('Th0l at the maple', [9, 10], '02-th0l-maple');
+    await talkThrough(s, 'Joy restored', { max: 160 });
+    await s.advance(800);
+    need(await walkOn(s, { talk: [18, 14] }, { label: 'the walk to Rowena', maxTaps: 80 }), ['talked', 'busy'], 'Rowena said nothing');
+    await pressUntilText(s, 'Step through the seal', 'the seal question');
+    await s.shot('03-seal-question', typing);
+    await s.key('Enter', { after: 400 }); // Yes
+    await pressThrough(s, 'the teleport', async () => await active(s, 'Battle'), 80);
+
+    // ---- B9 in the palace garden (stalker and scorpions hidden), then the hall
+    await fightBattle(s, 'B9', { menuShot: '04-b9-hero-menu', menuTolerance: tolerant, endShot: '05-b9-end', endTolerance: tolerant });
+    await talkThrough(s, 'the garden is safe', { stopOnBattle: false, max: 120 });
+    await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === 'emberspost-palace'`, { timeout: 15000, what: 'the palace hall after B9' });
+    await s.advance(800);
+    await s.shot('06-hall-after-b9');
+
+    // ---- the dukes, three healers and the poison
+    await talkTo('Simbon', [17, 5], '07-dukes');
+    await talkThrough(s, 'the dukes', { max: 160 });
+    await talkTo('Xona', [13, 4]);
+    await talkThrough(s, 'Xona');
+    await talkTo('Assam', [26, 7]);
+    await talkThrough(s, 'Assam');
+    need(await walkOn(s, { talk: [6, 5] }, { label: 'the walk to Hiccup', maxTaps: 80 }), ['talked', 'busy'], 'Hiccup said nothing');
+    await pressUntilText(s, 'Nothing', 'Hiccup\'s menu');
+    await s.key('ArrowDown', { after: 300 });
+    await s.key('ArrowDown', { after: 300 });
+    await s.key('Enter', { after: 500 }); // Nothing
+    await sawText('the poison', 3500);
+    await s.shot('08-poison', typing);
+    await talkThrough(s, 'the poison', { max: 160 });
+    await talkTo('the Duchess', [20, 3], '09-duchess-tasks');
+    await talkThrough(s, 'the Duchess', { max: 160 });
+
+    // ---- the gate, the road and the Goldwarren
+    const gate = await walkOn(s, { to: [14, 26] }, { label: 'the walk out of the gate', maxTaps: 60 });
+    await arrived(s, 'emberspost-road', gate, 'the palace gate');
+    await s.advance(800);
+    await s.shot('10-goldwarren-road');
+    const north = await walkOn(s, { to: [9, 0] }, { label: 'the walk up the road', maxTaps: 80 });
+    await arrived(s, 'goldwarren', north, 'the road to the mine');
+    await talkThrough(s, 'the camp', { max: 80 });
+    await s.advance(800);
+    await s.shot('11-goldwarren-camp');
+    await talkTo('Uzoma', [7, 34], '12-uzoma');
+    await talkThrough(s, 'Uzoma');
+    await talkTo('the cave-in', [9, 28], '13-cave-in');
+    await talkThrough(s, 'the cave-in');
+    await talkTo('the crossroads', [9, 24], '14-crossroads', 60);
+    await talkThrough(s, 'the crossroads');
+    await talkTo('the canary', [9, 14], '15-gas', 60);
+    await talkThrough(s, 'the gas pocket');
+
+    // ---- B10, and Azrael
+    need(await walkOn(s, { talk: [9, 6] }, { label: 'the walk to the elemental', maxTaps: 60 }), ['talked', 'busy'], 'the elemental said nothing');
+    await pressThrough(s, 'the cavern', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B10', { menuShot: '16-b10-hero-menu', menuTolerance: tolerant, endShot: '17-b10-end', endTolerance: tolerant });
+    await pressUntilText(s, 'You are early', 'the Raven Queen', 200);
+    await s.shot('18-raven-queen', typing);
+    await pressUntilText(s, 'Welcome back', 'Azrael wakes', 60);
+    await s.shot('19-azrael-wakes', typing);
+    await talkThrough(s, 'Azrael, the confession and the broadsheet', { stopOnBattle: false, max: 200 });
+    await s.advance(1500);
+    await s.shot('20-chapter-5-end');
+    const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b9: !!m.session.flags.b9_done, b10: !!m.session.flags.b10_done, ch5: !!m.session.flags.ch5_done, hook: !!m.session.flags.ch6_hook, poison: !!m.session.flags.poison_found, wings: m.session.heroArt?.azrael, azrael: m.session.party.find((h) => h.id === 'azrael')?.knockedOut, guest: m.session.guest, map: m.session.position?.map }))`);
+    if (!done.b9 || !done.b10 || !done.ch5 || !done.hook || !done.poison || done.wings !== 'azrael-winged' || done.azrael || done.guest) throw new Error(`Chapter 5 did not finish cleanly: ${JSON.stringify(done)}`);
+  },
+
 };

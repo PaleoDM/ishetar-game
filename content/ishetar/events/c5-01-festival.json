@@ -19,7 +19,7 @@
     "actions": [
       {
         "do": "say",
-        "dialogue": "c1-vespa-greet"
+        "dialogue": "c5-vespa-greet"
       },
       {
         "do": "ask",
@@ -40,7 +40,7 @@
               },
               {
                 "do": "say",
-                "dialogue": "c1-vespa-rest-done"
+                "dialogue": "c5-vespa-rest-done"
               },
               {
                 "do": "if",
@@ -242,7 +242,7 @@
               },
               {
                 "do": "guestJoin",
-                "hero": "rowena",
+                "hero": "lady-rowena",
                 "level": 5
               },
               {

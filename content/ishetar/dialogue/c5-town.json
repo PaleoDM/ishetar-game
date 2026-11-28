@@ -1,5 +1,27 @@
 [
   {
+    "id": "c5-vespa-greet",
+    "lines": [
+      {
+        "speaker": "vespa",
+        "text": "You came back from the Lily with petals in your hair. Sit down."
+      },
+      {
+        "speaker": "vespa",
+        "text": "Sit. Pelor keeps the light on for travellers, even the ones with letters."
+      }
+    ]
+  },
+  {
+    "id": "c5-vespa-rest-done",
+    "lines": [
+      {
+        "speaker": "vespa",
+        "text": "There. Warm light, a quiet hour, and your road written down."
+      }
+    ]
+  },
+  {
     "id": "c5-festival-eve",
     "lines": [
       {

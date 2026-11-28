@@ -165,7 +165,7 @@ describe('Chapter 5 plays start to finish', () => {
     await fireAt(r, 'ishetar-town', 'interact', 'rowena-c3');
     expect(warps.at(-1)).toBe('emberspost-palace 8,15');
     expect(session.flags.ch5_go).toBe(true);
-    expect(session.guest?.id).toBe('rowena');
+    expect(session.guest?.id).toBe('lady-rowena');
     expect(session.guest?.level).toBe(5);
     expect(battles).toEqual(['palace-garden']);
     expect(shown('noble-a', 'emberspost-palace')).toBe(true);
@@ -322,7 +322,7 @@ describe('Chapter 5 plays start to finish', () => {
 
   it('B9 and B10 are built to their tiers, and the stalker can be found three ways', () => {
     expect(c.encounters['palace-garden'].difficulty).toBe('normal');
-    expect(c.encounters['palace-garden'].party?.map((p) => p.hero)).toContain('rowena');
+    expect(c.encounters['palace-garden'].party?.map((p) => p.hero)).toContain('lady-rowena');
     expect(c.encounters['goldwarren-cavern'].difficulty).toBe('hard');
     const stalker = c.encounters['palace-garden'].enemies.find((e) => e.tag === 'stalker')!;
     expect(stalker.hidden).toEqual(['ability', 'damage', 'adjacent']);
