@@ -179,7 +179,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 | `range` | Placement range; length for `line`; ignored for `cone` and `self`. |
 | `target` | `self`, `enemy`, `ally`, `unit`, `ground`, `direction` (what the player aims at). |
 | `cost` | Pool cost (Mana or Ki); 0 = free. |
-| `roll` | `attack` (the attacker rolls d20 + Attack vs Defense: can miss and crit), `save` (the target rolls d20 + Resilience vs the caster's Magic: always lands, half on a pass), `none` (D-043). |
+| `roll` | `attack` (the attacker rolls d20 + Attack vs Defense: can miss and crit), `save` (the target rolls d20 + Resilience vs the caster's Magic: always lands, half on a pass), `attack-then-save` (an attack roll; on a hit, then the target's save, and the rider needs both: §8.2), `none` (D-043). |
 | `damage?`, `damageByLevel?` | Dice; `damageByLevel` is the cantrip ladder (D-048): the last step at or below the user's level wins. |
 | `heal?`, `restore?` | Dice. `restore` refills the pool. |
 | `condition?` | The rider: `{ id, turns, savedTurns?, magnitude?, magnitudeByLevel? }`. Lands on a hit, on a failed save (weakened on a pass), or always for `roll: none`. |
@@ -477,6 +477,9 @@ From D-070, D-072 and power-curve.md §7 to §9 and §15.6. The content shapes a
 | Terrain-creating abilities | `zones`, ability `zone` | §5.3.7 |
 | Waves, fleeing, tags | encounter `waves`, monster `fleesAtZero`, enemy `tag` | §5.3.8 |
 | Gear and runes in battle | trait list, rune stat | §5.3.0 |
+| Two-stage roll: attack, then a save for the rider (Stunning Strike, Wing Grapple) | ability `roll: "attack-then-save"` (needs a `condition`) | `roll.ts` `rollDamageEffect`, below |
+| Temporary HP buffer (Wild Shape: Bear) | condition `tempHp` | `units.ts` `tempHpOf` / `absorbTempHp`, `outcome.ts` `applyDamage`, below |
+| Movement through enemies (Blink Step) | condition `passesEnemies` | `grid.ts` `reachable`, below |
 
 **The `extra-turn` trait (boss pacing).** A unit with `{ "kind": "extra-turn", "slots": n }` has `n` extra initiative slots, so it acts `1 + n` times a round.
 - **Initiative.** Every unit rolls its usual d20 + Speed first; then each extra slot rolls separately (after all first rolls, so a battle without the trait consumes the random numbers exactly as before). A slot can land anywhere in the round, Shining Force style: the boss can act twice in a row, or open and close the round. `state.order` holds the unit id once per slot, and `state.initiative` has one entry per slot, the extras marked "(extra turn)".
@@ -484,6 +487,14 @@ From D-070, D-072 and power-curve.md §7 to §9 and §15.6. The content shapes a
 - **Skips.** A sleeping or Held holder is skipped on every slot; a knocked-out unit loses its remaining slots.
 - **Display.** The turn-order panel shows one chip per slot. The active chip is the one at `turnIndex` (not any chip with the unit's id), and a later chip of the same unit has a gold bar under it and a `2` suffix on its label (`HudTurnEntry.extra`).
 - **Balance.** Two turns at the one-action damage is far too hard (power-curve boss tier 10%, against a 40-65% band). A boss with the trait deals less per action; the measurement fixture uses 0.7 (47%). The slice's `test-boss-twice` carries the trait (rules tests: `src/rules/extraTurn.test.ts`; the `battle-boss-turn-order` screenshot case).
+
+**The `attack-then-save` roll.** One target, two stages, in this draw order: the attacker's d20 against Defense; on a hit, the damage dice (a crit maxes and re-rolls them, as for an attack); then, only on a hit, the target's save (d20 + Resilience vs the attacker's Magic). The damage is full on any hit (a passed save never halves it). The rider lands only if the attack hit AND the save failed; a passed save cancels it outright unless the rider names `savedTurns`, and a miss never rolls the save. A crit still has to beat the save for the rider. `TargetResult.saveRoll` carries the second roll (its text is also in `lines`); `outcome` stays `hit`/`crit`/`miss`. The AI prices the rider at P(hit) x P(fail the save). The budget gate (`qa/balance/budget.mjs`) prices the rider's chance as the hit chance times the save-fail chance (0.7 x 0.55), so the damage the same budget leaves for the hit is higher: Stunning Strike is `5+1d6` (it was `3+1d6` as a plain attack). The compiler rejects the roll without a rider.
+
+**Temporary HP.** A condition with `tempHp: n` gives its holder an `n`-point buffer when it lands (`Unit.tempHp`). Damage from abilities, zones and damage over time spends the buffer before HP; a hit it fully covers costs no HP, wakes no sleeper and ends no damage-ended condition (`TargetResult.absorbed`, and a line in the result). The buffer lasts exactly as long as the condition: read it through `tempHpOf`, which is 0 once the condition has expired or been removed or the unit is down. Re-applying refills it, never stacks. It ends with the battle: `heroProgressFromUnit` does not carry such a condition out, and nothing about it is saved (no save-format change). Wild Shape: Bear's `bear-form` is 12 temporary HP plus the +2 Defense.
+
+**Passing through enemies.** A condition with `passesEnemies: true` lets the holder's movement path through enemy-held tiles (normally only allies may be passed). It still cannot end on an occupied tile, so `reachableTiles` and `findPath` never return one. Blink Step's `blinking` has it, with the flying move type that ignores terrain.
+
+**Healing Word revives at range.** Not a new block: a `heal`-verb ability may aim at a knocked-out ally (target `ally`/`unit`) and revives it with the healed HP, at any range the ability has. Tested with the slice's `test-heal-word` at its full range 4 (`src/rules/heroBlocks.test.ts`).
 
 ### 8.3 The battle scene's loop
 

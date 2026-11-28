@@ -101,6 +101,8 @@ export interface BonusRoll {
 export interface EffectRoll {
   outcome: 'hit' | 'crit' | 'miss' | 'fail' | 'saved';
   roll: RollDetail | null;
+  /** attack-then-save: the target's save, rolled only when the attack hit (after the damage dice), else null. */
+  saveRoll: RollDetail | null;
   /** Total damage dealt to the target, bonus dice included. */
   damage: number;
   /** The ability's own dice faces. */
@@ -142,12 +144,13 @@ export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, tar
   const rider = ability.condition;
   let outcome: EffectRoll['outcome'];
   let roll: RollDetail | null = null;
+  let saveRoll: RollDetail | null = null;
   let damage = 0;
   let diceRolls: number[] = [];
   let bonus: BonusRoll[] = [];
   let turns = 0;
 
-  if (ability.roll === 'attack') {
+  if (ability.roll === 'attack' || ability.roll === 'attack-then-save') {
     roll = rollAttack(rng, actor, target, land);
     if (roll.success) {
       const d = dmgRoll(roll.crit);
@@ -156,6 +159,12 @@ export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, tar
       diceRolls = d.rolls;
       outcome = roll.crit ? 'crit' : 'hit';
       turns = rider?.turns ?? 0;
+      if (ability.roll === 'attack-then-save') {
+        // Two stages (Stunning Strike): the blow landed in full; the rider lands only if the target also fails its save.
+        // A passed save cancels it outright unless the rider names `savedTurns`. A miss never reaches the save.
+        saveRoll = rollSave(rng, actor, target, land);
+        if (saveRoll.success) turns = rider?.savedTurns ?? 0;
+      }
     } else outcome = 'miss';
   } else if (ability.roll === 'save') {
     roll = rollSave(rng, actor, target, land);
@@ -190,5 +199,5 @@ export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, tar
     conditionCancelled = plan.cancelled;
     cancelReason = plan.reason;
   }
-  return { outcome, roll, damage, diceRolls, bonus, condition, conditionCancelled, cancelReason };
+  return { outcome, roll, saveRoll, damage, diceRolls, bonus, condition, conditionCancelled, cancelReason };
 }

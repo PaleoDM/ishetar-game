@@ -283,6 +283,8 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (c.dot) def.dot = true;
     if (c.bonusDamage) def.bonusDamage = parseDice(c.bonusDamage);
     if (c.moveTypeOverride) def.moveTypeOverride = c.moveTypeOverride;
+    if (c.tempHp) def.tempHp = c.tempHp;
+    if (c.passesEnemies) def.passesEnemies = true;
     conditions[id] = def;
   }
   const rider = (r: ConditionRider, where: string): ConditionRider => {
@@ -313,6 +315,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (a.verb === 'restore' && !a.restore && !a.cleanse) err(where, 'a restore ability needs restore or cleanse');
     if (a.verb === 'terrain' && !a.zone) err(where, 'a terrain ability needs zone');
     if ((a.verb === 'buff' || a.verb === 'debuff') && !a.condition && !a.cleanse) err(where, `a ${a.verb} ability needs a condition (or a cleanse)`);
+    if (a.roll === 'attack-then-save' && !a.condition) err(`${where} roll`, 'an attack-then-save ability needs a condition rider (the save is what the rider waits on)');
     if (a.target === 'self' && a.shape !== 'single' && a.shape !== 'self') warn(where, `target "self" with shape "${a.shape}" ignores the shape`);
     if (a.zone) ref('zones', a.zone.id, `${where} zone`, 'zone');
     for (const c of a.cleanse?.ids ?? []) ref('conditions', c, `${where} cleanse.ids`, 'condition');

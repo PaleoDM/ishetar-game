@@ -329,11 +329,13 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
       const fx = rollDamageEffect(rng, ability, actor, u, landAt(s, u.x, u.y));
       t.outcome = fx.outcome;
       t.roll = fx.roll;
+      t.saveRoll = fx.saveRoll;
       t.damage = fx.damage;
       t.diceRolls = fx.diceRolls;
       if (fx.roll) t.lines.push(fx.roll.text);
       const dl = damageLine(spec, fx.bonus, t);
       if (dl) t.lines.push(dl);
+      if (fx.saveRoll) t.lines.push(fx.saveRoll.text);
       if (t.damage > 0) applyDamage(u, t.damage, t, newlyDown);
       // Cleanse comes before the rider ("strip Hidden, then Exposed"), and only when the effect lands.
       if (ability.cleanse && !u.knockedOut && (fx.outcome === 'hit' || fx.outcome === 'crit' || fx.outcome === 'fail')) {

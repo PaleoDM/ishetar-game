@@ -48,7 +48,7 @@ export async function runAbilityChecks({ n = 4000 } = {}) {
       if (a.damage && (a.verb === 'damage' || a.verb === 'debuff')) {
         for (const L of slot1 ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] : [e.level]) {
           const r = sim.simulate(hero(id, L), a.id, standard(L), n, rng);
-          const p = a.roll === 'attack' ? r.hitPct / 100 : a.roll === 'save' ? r.failPct / 100 + (r.savePct / 100) * 0.5 : 1;
+          const p = a.roll === 'attack' || a.roll === 'attack-then-save' ? r.hitPct / 100 : a.roll === 'save' ? r.failPct / 100 + (r.savePct / 100) * 0.5 : 1;
           const budget = budgetAvg(a, L, slot1 ? id : null) * p;
           const ratio = r.avgDamage / budget;
           const ok = (ratio >= 0.8 && ratio <= 1.2) || Math.abs(r.avgDamage - budget) <= 0.75;

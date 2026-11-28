@@ -12,8 +12,8 @@
   { "id": "asleep", "name": "Asleep", "kind": "debuff", "strength": "strong", "icon": "asleep", "skipsTurn": true, "endsOnDamage": true, "bossWeakensTo": { "id": "slowed", "turns": 2 }, "aiValue": 3.2, "description": "Skips its turns until it takes damage." },
 
   { "id": "frail", "name": "Frail", "kind": "debuff", "strength": "weak", "icon": "frail", "shifts": { "resilience": -1 }, "magnitude": 2, "aiValue": 2.2, "description": "-2 Resilience." },
-  { "id": "bear-form", "name": "Bear Form", "kind": "buff", "strength": "weak", "icon": "bear-form", "shifts": { "defense": 1 }, "magnitude": 2, "aiValue": 2.2, "description": "+2 Defense: a bear's hide." },
+  { "id": "bear-form", "name": "Bear Form", "kind": "buff", "strength": "weak", "icon": "bear-form", "tempHp": 12, "shifts": { "defense": 1 }, "magnitude": 2, "aiValue": 2.2, "description": "12 temporary HP that take damage first, and +2 Defense: a bear's hide." },
   { "id": "purity", "name": "Purity", "kind": "buff", "strength": "weak", "icon": "purity", "shifts": { "resilience": 1 }, "magnitude": 2, "grantsImmunity": ["poisoned"], "aiValue": 2, "description": "+2 Resilience; immune to poison." },
-  { "id": "blinking", "name": "Blinking", "kind": "buff", "strength": "weak", "icon": "blinking", "moveTypeOverride": "flying", "aiValue": 1, "description": "Movement ignores terrain." },
+  { "id": "blinking", "name": "Blinking", "kind": "buff", "strength": "weak", "icon": "blinking", "moveTypeOverride": "flying", "passesEnemies": true, "aiValue": 1, "description": "Movement ignores terrain and passes through enemies." },
   { "id": "winged", "name": "Winged", "kind": "buff", "strength": "weak", "icon": "winged", "moveTypeOverride": "flying", "aiValue": 1, "description": "Flying: water and rough ground do not stop it." }
 ]

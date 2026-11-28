@@ -15,7 +15,7 @@ export interface SimOptions {
 export interface SimResult {
   n: number;
   abilityId: string;
-  rollType: 'attack' | 'save' | 'none';
+  rollType: 'attack' | 'save' | 'attack-then-save' | 'none';
   /** Attack abilities: percent of trials that were normal hits, crits (nat 20) or misses (incl. nat 1). hitPct includes crits. */
   hitPct: number;
   critPct: number;

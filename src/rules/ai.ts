@@ -125,7 +125,7 @@ function expectation(ability: AbilityDef, actor: Unit, t: { defense: number; res
   let ev = 0;
   let pKo = 0;
   let pCond = 0;
-  if (ability.roll === 'attack') {
+  if (ability.roll === 'attack' || ability.roll === 'attack-then-save') {
     const odds = attackOdds(effectiveStat(actor, 'attack'), t.defense);
     if (spec) {
       const critAvg = maxDice(spec) + (spec.count * (spec.sides + 1)) / 2;
@@ -136,6 +136,10 @@ function expectation(ability: AbilityDef, actor: Unit, t: { defense: number; res
       }
     }
     pCond = rider ? odds.hit : 0;
+    if (rider && ability.roll === 'attack-then-save') {
+      const pass = saveOdds(t.resilience, effectiveStat(actor, 'magic'));
+      pCond = odds.hit * (1 - pass + (rider.savedTurns ? pass * 0.5 : 0));
+    }
   } else if (ability.roll === 'save') {
     const pass = saveOdds(t.resilience, effectiveStat(actor, 'magic'));
     if (spec) {

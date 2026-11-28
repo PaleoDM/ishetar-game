@@ -1,6 +1,6 @@
 import { type MoveType, type Point, type TerrainDef, type TerrainKind, baseMove, getCondition, getZone, moveCost, terrainOf, tuning } from '../campaign';
 import type { BattleState, Unit, ZoneInstance } from './types';
-import { isRooted, unitMoveType } from './units';
+import { isRooted, passesEnemies, unitMoveType } from './units';
 
 /** 4-directional only. */
 export const DIRS: readonly Point[] = [
@@ -140,7 +140,7 @@ export function reachable(s: BattleState, unit: Unit, budget: number = unitMove(
       if (!Number.isFinite(c)) continue;
       const total = best.cost + c;
       if (total > budget) continue;
-      const blocker = s.units.find((u) => u.x === nx && u.y === ny && !u.knockedOut && u.side !== unit.side && u.id !== unit.id);
+      const blocker = !passesEnemies(unit) && s.units.find((u) => u.x === nx && u.y === ny && !u.knockedOut && u.side !== unit.side && u.id !== unit.id);
       if (blocker) continue;
       const k = `${nx},${ny}`;
       const existing = nodes.get(k);

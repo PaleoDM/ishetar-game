@@ -9,5 +9,7 @@
   { "id": "exposed", "name": "Exposed", "kind": "debuff", "strength": "weak", "icon": "exposed", "shifts": { "defense": -1 }, "magnitude": 2, "aiValue": 2.5, "description": "-2 Defense. (Building-block test content.)" },
   { "id": "hidden", "name": "Hidden", "kind": "buff", "strength": "weak", "icon": "hidden", "shifts": { "defense": 1 }, "magnitude": 2, "endsOnAttack": true, "bonusDamage": "1d6", "aiValue": 2, "description": "+2 Defense; the next attack adds 1d6 and ends it. (Building-block test content.)" },
   { "id": "poisoned", "name": "Poisoned", "kind": "debuff", "strength": "weak", "icon": "poisoned", "dot": true, "magnitude": 2, "aiValue": 1.2, "description": "Takes damage at the start of its turn. (Building-block test content.)" },
-  { "id": "blessed", "name": "Blessed", "kind": "buff", "strength": "weak", "icon": "blessed", "shifts": { "attack": 1, "resilience": 1 }, "magnitude": 2, "aiValue": 2.9, "description": "+2 Attack and +2 Resilience. (Building-block test content.)" }
+  { "id": "blessed", "name": "Blessed", "kind": "buff", "strength": "weak", "icon": "blessed", "shifts": { "attack": 1, "resilience": 1 }, "magnitude": 2, "aiValue": 2.9, "description": "+2 Attack and +2 Resilience. (Building-block test content.)" },
+  { "id": "test-buffered", "name": "Buffered", "kind": "buff", "strength": "weak", "icon": "guarded", "tempHp": 6, "shifts": { "defense": 1 }, "magnitude": 2, "aiValue": 2, "description": "6 temporary HP and +2 Defense. (Building-block test content.)" },
+  { "id": "test-phasing", "name": "Phasing", "kind": "buff", "strength": "weak", "icon": "guarded", "passesEnemies": true, "aiValue": 1, "description": "Movement passes through enemies. (Building-block test content.)" }
 ]

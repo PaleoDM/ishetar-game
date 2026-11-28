@@ -94,7 +94,11 @@ export const BORROWED = ['rules.json', 'movement.json', 'terrain.json', 'conditi
 export function buildFixture(files, own, catalog) {
   const out = { ...files };
   const has = (table, id) => Object.prototype.hasOwnProperty.call(catalog[table] ?? {}, id);
-  out['abilities.json'] = [...out['abilities.json'], ...own['abilities.json'].map((a) => (a.fx === 'none' || has('fx', a.fx) ? a : { ...a, fx: 'bolt' }))];
+  // The slice's own test abilities ride along (monsters use some), but one whose rider is a slice-only test condition (the building-block
+  // tests: temporary HP, passing through enemies) is left out: the fixture runs on the real campaign's conditions.
+  const known = new Set(own['conditions.json'].map((c) => c.id));
+  const usable = (a) => [a.condition, ...(a.afterUse?.userGains ?? [])].every((r) => !r || known.has(r.id));
+  out['abilities.json'] = [...out['abilities.json'].filter(usable), ...own['abilities.json'].map((a) => (a.fx === 'none' || has('fx', a.fx) ? a : { ...a, fx: 'bolt' }))];
   out['conditions.json'] = own['conditions.json'].map((c) => (has('icons', c.icon) ? c : { ...c, icon: c.kind === 'buff' ? 'blessed' : 'exposed' }));
   out['zones.json'] = own['zones.json'].map((z) => (has('overlays', z.overlay) ? z : { ...z, overlay: 'thorns' }));
   for (const id of FIXTURE_HEROES) {

@@ -203,6 +203,13 @@ export interface ConditionDef {
   grantsImmunity: string[];
   /** Movement type the holder uses while this lasts (Wings of Dawn: 'flying'). */
   moveTypeOverride?: MoveType;
+  /**
+   * A temporary HP buffer (Wild Shape): applying the condition gives the holder this many points that absorb damage before HP.
+   * The buffer lasts as long as the condition and ends with the battle (it is never carried out). Re-applying refills it; it does not stack.
+   */
+  tempHp?: number;
+  /** The holder's movement passes through enemy-held tiles (Blink Step). It still cannot end its move on one. */
+  passesEnemies?: boolean;
   /** Boss rule (D-043, §7.3): on a boss this lands as another condition instead. null = no change. */
   bossWeakensTo: { id: string; turns: number } | null;
   /** How much the AI values landing this (HP-ish points). */
@@ -255,7 +262,11 @@ export interface ZoneDef {
 
 export type AbilityVerb = 'damage' | 'heal' | 'buff' | 'debuff' | 'restore' | 'terrain';
 export type ShapeKind = 'single' | 'cross' | 'diamond' | 'square' | 'line' | 'cone' | 'self';
-export type RollType = 'attack' | 'save' | 'none';
+/**
+ * How an ability resolves against a target. `attack-then-save` is two stages: an attack roll, then, only on a hit, the target's
+ * save; the damage lands on the hit and the rider only if the save fails (Stunning Strike).
+ */
+export type RollType = 'attack' | 'save' | 'attack-then-save' | 'none';
 export type FriendlyFire = 'enemies' | 'allies' | 'all';
 /**
  * What the player or AI aims at:

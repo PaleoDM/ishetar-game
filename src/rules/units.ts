@@ -134,7 +134,8 @@ export function heroProgressFromUnit(u: Unit): HeroProgress {
     maxHp: u.maxHp,
     mana: u.mana,
     maxMana: u.maxMana,
-    conditions: u.conditions.map((c) => ({ id: c.id, turns: c.turns, magnitude: c.magnitude })),
+    // A temporary HP buffer ends with the battle (the buffer itself is not saved), so its condition is not carried out.
+    conditions: u.conditions.filter((c) => !getCondition(c.id).tempHp).map((c) => ({ id: c.id, turns: c.turns, magnitude: c.magnitude })),
     knockedOut: u.knockedOut,
     equipped: u.customLoadout ? [...u.abilities] : [],
     gear: u.gear,
@@ -235,6 +236,19 @@ export function unitMoveType(u: Unit): MoveType {
   return u.moveType;
 }
 
+/** Whether a held condition lets the unit's movement pass through enemy-held tiles (Blink Step). */
+export const passesEnemies = (u: Unit): boolean => heldDefs(u).some(({ def }) => def.passesEnemies === true);
+
+/** The temporary HP the unit has now: its buffer, but only while a condition that grants one is still held (it ends with the condition). */
+export const tempHpOf = (u: Unit): number => ((u.tempHp ?? 0) > 0 && heldDefs(u).some(({ def }) => !!def.tempHp) ? (u.tempHp as number) : 0);
+
+/** Spend temporary HP first. Returns how much it took and how much is left for HP. */
+export function absorbTempHp(u: Unit, amount: number): { absorbed: number; rest: number } {
+  const absorbed = Math.min(tempHpOf(u), amount);
+  if (absorbed > 0) u.tempHp = (u.tempHp as number) - absorbed;
+  return { absorbed, rest: amount - absorbed };
+}
+
 /** Whether a held condition stops the unit from moving at all (Rooted). */
 export const isRooted = (u: Unit): boolean => heldDefs(u).some(({ def }) => def.noMove === true);
 
@@ -257,7 +271,8 @@ export function riderMagnitude(rider: ConditionRider, sourceLevel: number): numb
  */
 export function applyCondition(u: Unit, id: string, turns: number, isActiveTurn: boolean, magnitude?: number): boolean {
   if (turns <= 0) return false;
-  const mag = magnitude ?? getCondition(id).magnitude;
+  const def = getCondition(id);
+  const mag = magnitude ?? def.magnitude;
   const existing = getConditionInstance(u, id);
   if (existing) {
     const longer = turns > existing.turns;
@@ -266,9 +281,11 @@ export function applyCondition(u: Unit, id: string, turns: number, isActiveTurn:
     if (longer) existing.turns = turns;
     if (stronger) existing.magnitude = mag;
     if (isActiveTurn) existing.fresh = true;
+    if (def.tempHp) u.tempHp = def.tempHp; // a refresh refills the buffer; it never stacks
     return true;
   }
   u.conditions.push(isActiveTurn ? { id, turns, magnitude: mag, fresh: true } : { id, turns, magnitude: mag });
+  if (def.tempHp) u.tempHp = def.tempHp;
   return true;
 }
 

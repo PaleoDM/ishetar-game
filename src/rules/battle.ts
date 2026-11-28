@@ -6,7 +6,7 @@ import { nextClearedWave, spawnRoundWaves, spawnWave, takeWaveReports } from './
 import { applyAwards, killXp } from './xp';
 import { koUnit } from './outcome';
 import { tickOrphanZones, tickZones, triggerZonesAtTurnStart, triggerZonesOnMove } from './zones';
-import { createHeroUnit, createMonsterUnit, effectiveStat, endConditionsOnDamage, hasTrait, isRooted } from './units';
+import { absorbTempHp, createHeroUnit, createMonsterUnit, effectiveStat, endConditionsOnDamage, hasTrait, isRooted } from './units';
 
 const signed = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 
@@ -266,7 +266,7 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
       const def = getCondition(c.id);
       if (!def.dot || c.magnitude <= 0) continue;
       const hpBefore = u.hp;
-      u.hp = Math.max(0, u.hp - c.magnitude);
+      u.hp = Math.max(0, u.hp - absorbTempHp(u, c.magnitude).rest); // temporary HP takes it first
       const ko = u.hp === 0;
       let xp: ReturnType<typeof killXp> = [];
       let levelUps: ReturnType<typeof applyAwards> = [];
@@ -277,7 +277,7 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
           xp = killXp(s, u);
           levelUps = applyAwards(s, xp);
         }
-      } else conditionsEnded = endConditionsOnDamage(u);
+      } else if (u.hp < hpBefore) conditionsEnded = endConditionsOnDamage(u);
       events.push({ type: 'dot', unitId: u.id, conditionId: c.id, damage: hpBefore - u.hp, hpBefore, hpAfter: u.hp, knockedOut: ko, xp, levelUps, conditionsEnded });
       if (ko) {
         downed = true;

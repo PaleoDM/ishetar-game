@@ -40,7 +40,8 @@ export function damageShare(cost, rider, roll) {
   if (!rider) return 1;
   const iv = IV[rider.id] ?? 0.7;
   const strong = ['held', 'rooted', 'asleep'].includes(rider.id);
-  const land = roll === 'attack' ? AVG_ATTACK_HIT : strong ? AVG_SAVE_FAIL : AVG_SAVE_FAIL + (1 - AVG_SAVE_FAIL) * 0.5;
+  // attack-then-save: the rider needs the hit AND a failed save, and a passed save cancels it outright
+  const land = roll === 'attack-then-save' ? AVG_ATTACK_HIT * AVG_SAVE_FAIL : roll === 'attack' ? AVG_ATTACK_HIT : strong ? AVG_SAVE_FAIL : AVG_SAVE_FAIL + (1 - AVG_SAVE_FAIL) * 0.5;
   return Math.max(0.3, 1 - (iv * land) / m(cost));
 }
 
@@ -68,6 +69,6 @@ export const ladderAvg = (L) => T.ladderAvg_4_1[Math.min(10, L) - 1];
 export function budgetAvg(ab, anchor, slot1Hero = null) {
   if (slot1Hero) return ladderAvg(anchor) * SLOT1_MOD[slot1Hero];
   // A roll-less (auto-hit) damage ability pays 15% for its reliability (a PM call: the guide prices only attacks and saves).
-  const base = ab.roll === 'attack' ? atkAvg(anchor, ab.cost, ab.shape, ab.range, ffFactor(ab)) : spellAvg(anchor, ab.cost, ab.shape, ffFactor(ab)) * (ab.roll === 'none' ? 0.85 : 1);
+  const base = ab.roll === 'attack' || ab.roll === 'attack-then-save' ? atkAvg(anchor, ab.cost, ab.shape, ab.range, ffFactor(ab)) : spellAvg(anchor, ab.cost, ab.shape, ffFactor(ab)) * (ab.roll === 'none' ? 0.85 : 1);
   return base * damageShare(ab.cost, ab.condition, ab.roll) * gateMult(ab);
 }

@@ -94,6 +94,8 @@ export interface Unit {
   customLoadout: boolean;
   /** Boss resolve: strong condition id -> own turns left in which it cannot land again (power-curve 7.3). */
   resolve: Record<string, number>;
+  /** Temporary HP from a held condition with `tempHp` (Wild Shape); read it through `tempHpOf`, which is 0 once the condition is gone. */
+  tempHp?: number;
   /** Story-event handle from the encounter (defeatTag, unitDown triggers). */
   tag?: string;
   /** Left the field at 0 HP instead of lying knocked out (monster.fleesAtZero). Counts as down. */
@@ -227,6 +229,10 @@ export interface TargetResult {
   y: number;
   outcome: TargetOutcome;
   roll: RollDetail | null;
+  /** The save of an attack-then-save ability: rolled only when the attack hit. */
+  saveRoll: RollDetail | null;
+  /** Damage the target's temporary HP took instead of its HP. */
+  absorbed: number;
   damage: number;
   diceRolls: number[];
   healed: number;
@@ -278,7 +284,7 @@ export interface ActionResult {
   /** Art fx id from the ability, or 'none'. */
   fx: string;
   /** Which die the cutaway should show: the attacker's d20 or the target's save. */
-  rollKind: 'attack' | 'save' | 'none';
+  rollKind: 'attack' | 'save' | 'attack-then-save' | 'none';
   /** Tiles the effect covered. */
   tiles: Point[];
   targets: TargetResult[];
