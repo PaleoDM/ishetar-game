@@ -131,3 +131,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 **Measured** (`python3 -I measure.py out/vicas-portrait.png --base lemon`):
 - **Ink only (L < 30):** 0.04-0.05, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.30-0.32, just above the pairs' p90 (0.29) and inside their range (up to 0.44). The number measures dark areas, not drawing: Vicas's scale shadow (L 57) and Lemon's dark hood both fall under the cut over the same frontal head. The ink-only number speaks to tracing.
+
+## Provenance: Miss Tibbets, pass 1 (D-103, by hand; the save screen)
+
+**Base:** Shining Force II, Jaro, `art-reference/sf2/full/jaro.png`, **mirrored** so she turns toward the text box. Jaro is SF2's strongest three-quarter head with side light and a long pointed ear, which is what the save screen asked for. It replaces the 64×96 busts, which were frontal and flat.
+
+**Kept from the base (construction only):**
+- a three-quarter head turned well to one side, the far contour in near profile
+- a long pointed ear sweeping out on the near side
+- the light from the side, with a terminator down the far cheek
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of her own. The topknot's band is also her irises and a star; white is the eye white, the catchlight, the band's glint and the stars.
+- **Hair:** near-black, pulled back from the brow in strands swept to a topknot with a pale blue band, and a long tail hanging in strands behind the near shoulder. Jaro's hair is long, loose and blond.
+- **Face:** an old elf woman's: warm skin with lines across the brow, crow's feet, the smile's fold and soft bags; kind pale-blue eyes, the near one larger; thin brows; a long nose on the far contour; a gentle smile. Jaro is a young man with a hard, narrow face.
+- **Ears:** the near ear long and lit, the far ear a tip behind the head.
+- **Expressions:** the talking mouth (teeth, the tongue) and the closed eyes (lids down, the lash a downward arc) are new drawings.
+- **Below the jaw:** a purple robe with a crossed collar, a lit edge, and an orange flower at the far side, after the source portrait.
+- **Backdrop:** night with a few stars, after the source's starfield.
+
+**Measured** (`python3 -I measure.py out/miss-tibbets-portrait.png --base jaro:m`):
+- **Ink only (L < 30):** 0.00, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.20, against 0.13-0.29.
