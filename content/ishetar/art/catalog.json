@@ -668,6 +668,16 @@
       "map": "map-vero",
       "portrait": "face-vero-lg",
       "placeholder": true
+    },
+    "handmaiden": {
+      "map": "map-handmaiden",
+      "portrait": "face-handmaiden-lg",
+      "placeholder": true
+    },
+    "alba": {
+      "map": "map-alba",
+      "portrait": "face-alba-lg",
+      "placeholder": true
     }
   },
   "objects": {

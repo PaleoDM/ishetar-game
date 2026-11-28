@@ -1,0 +1,83 @@
+{
+  "id": "emberspost-canal",
+  "name": "The Emberspost Canal",
+  "music": "overland",
+  "kind": "hub",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTT",
+    "TT....WWWWWWWWWW....TT",
+    "TT....WssssssssW....TT",
+    "TT....WssssssssW....TT",
+    "TT....WssssssssW....TT",
+    "TT....WWWWDDWWWW....TT",
+    "TT.......::::.......TT",
+    "TT.......::::.......TT",
+    "TT~~~~~~~~bb~~~~~~~~TT",
+    "TT~~~~~~~~bb~~~~~~~~TT",
+    "TT........::........TT",
+    "TT........::........TT",
+    "TT.,,.....::....,,..TT",
+    "TT.,,.....::....,,..TT",
+    "TT........::........TT",
+    "TT..ff....::....ff..TT",
+    "TT..ff....::....ff..TT",
+    "TT........::........TT",
+    "TT........::........TT",
+    "TTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "entities": [
+    {
+      "id": "assam-canal",
+      "kind": "npc",
+      "npc": "assam",
+      "at": {
+        "x": 10,
+        "y": 6
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "b12_done"
+      }
+    },
+    {
+      "id": "offering-canal",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 13,
+        "y": 14
+      }
+    },
+    {
+      "id": "sign-canal",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 9,
+        "y": 12
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 10,
+      "y": 17,
+      "facing": "up"
+    },
+    "arrive": {
+      "x": 10,
+      "y": 17,
+      "facing": "up"
+    },
+    "bridge": {
+      "x": 10,
+      "y": 10,
+      "facing": "up"
+    },
+    "shrine-yard": {
+      "x": 10,
+      "y": 7,
+      "facing": "up"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "palace-passages",
+  "name": "The Palace Passages",
+  "music": "overland",
+  "kind": "hub",
+  "rows": [
+    "XXXXXXXXXXXXXXXXXXXXXXXX",
+    "XssXXXXXXXXXXXXXXXXXcccX",
+    "XssXXXXXXXXXXXXXXXXXcccX",
+    "XXcXXXXXXXXXXXXXXXXXXcXX",
+    "XXcXXXXXXXXXXXXXXXXXXcXX",
+    "XXccccccccccccccccccccXX",
+    "XXXXXXXXssssssssXcXXXXXX",
+    "XXXXXXXXssssssssXcXXXXXX",
+    "XXXXXXXXssssssssXcXXXXXX",
+    "XXXXXXXXsssssssscccXXXXX",
+    "XXXXXXXXXXXXXXXXcccXXXXX",
+    "XXXXXXXXXXXXXXXXXXXXXXXX"
+  ],
+  "entities": [
+    {
+      "id": "grinder",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 11,
+        "y": 7
+      }
+    },
+    {
+      "id": "grinder-b",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 13,
+        "y": 7
+      }
+    },
+    {
+      "id": "scarab",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 17,
+        "y": 10
+      }
+    },
+    {
+      "id": "alcove",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 21,
+        "y": 1
+      }
+    },
+    {
+      "id": "sign-passages",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 1,
+        "y": 2
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 2,
+      "y": 2,
+      "facing": "down"
+    },
+    "ladder": {
+      "x": 2,
+      "y": 1,
+      "facing": "up"
+    },
+    "grinding": {
+      "x": 11,
+      "y": 8,
+      "facing": "up"
+    },
+    "scarab-front": {
+      "x": 17,
+      "y": 9,
+      "facing": "down"
+    },
+    "alcove-front": {
+      "x": 21,
+      "y": 2,
+      "facing": "up"
+    }
+  }
+}

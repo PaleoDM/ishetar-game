@@ -291,5 +291,17 @@
     "services": [
       "blacksmith"
     ]
+  },
+  {
+    "id": "handmaiden",
+    "name": "The Handmaiden",
+    "art": "handmaiden",
+    "description": "The Duchess's maid, in black for a mistress who is not dead. She has been told to weep, and is not good at it."
+  },
+  {
+    "id": "alba",
+    "name": "Captain Alba Skylar",
+    "art": "alba",
+    "description": "Captain of the Shooting Star, a sky-ship with a weathered hull and an impatient schedule."
   }
 ]

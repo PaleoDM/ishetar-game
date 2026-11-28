@@ -1,0 +1,123 @@
+{
+  "id": "majilis-lobby",
+  "name": "The Mushin Majilis",
+  "music": "ishetar-town",
+  "kind": "hub",
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWW",
+    "W__________________W",
+    "W__________________W",
+    "W__ssssssssssssss__W",
+    "W________::________W",
+    "Wrrr_____::_____rrrW",
+    "Wrrr_____::_____rrrW",
+    "W________::________W",
+    "W________::________W",
+    "W________::________W",
+    "W________::________W",
+    "W________::________W",
+    "W________DD________W",
+    "WWWWWWWWWWWWWWWWWWWW"
+  ],
+  "entities": [
+    {
+      "id": "rowena-c6",
+      "kind": "npc",
+      "npc": "rowena",
+      "at": {
+        "x": 9,
+        "y": 5
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "flag": "augury_done"
+          },
+          {
+            "notFlag": "b11_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "simbon-lobby",
+      "kind": "npc",
+      "npc": "simbon",
+      "at": {
+        "x": 6,
+        "y": 4
+      },
+      "facing": "right",
+      "when": {
+        "flag": "augury_done"
+      }
+    },
+    {
+      "id": "kirin-lobby",
+      "kind": "npc",
+      "npc": "kirin",
+      "at": {
+        "x": 13,
+        "y": 4
+      },
+      "facing": "left",
+      "when": {
+        "flag": "augury_done"
+      }
+    },
+    {
+      "id": "noblewoman",
+      "kind": "npc",
+      "npc": "noble-lass",
+      "at": {
+        "x": 14,
+        "y": 8
+      },
+      "facing": "left",
+      "when": {
+        "flag": "augury_done"
+      }
+    },
+    {
+      "id": "hearth",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 2,
+        "y": 10
+      }
+    },
+    {
+      "id": "sign-lobby",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 8,
+        "y": 11
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 9,
+      "y": 10,
+      "facing": "up"
+    },
+    "arrive": {
+      "x": 9,
+      "y": 10,
+      "facing": "up"
+    },
+    "door": {
+      "x": 9,
+      "y": 12,
+      "facing": "down"
+    },
+    "dais": {
+      "x": 9,
+      "y": 4,
+      "facing": "down"
+    }
+  }
+}

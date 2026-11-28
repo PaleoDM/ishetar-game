@@ -72,7 +72,14 @@
       },
       "facing": "down",
       "when": {
-        "flag": "b9_done"
+        "all": [
+          {
+            "flag": "b9_done"
+          },
+          {
+            "notFlag": "ch6_hook"
+          }
+        ]
       }
     },
     {
@@ -85,7 +92,14 @@
       },
       "facing": "right",
       "when": {
-        "flag": "b9_done"
+        "all": [
+          {
+            "flag": "b9_done"
+          },
+          {
+            "notFlag": "ch6_hook"
+          }
+        ]
       }
     },
     {
@@ -98,7 +112,14 @@
       },
       "facing": "left",
       "when": {
-        "flag": "b9_done"
+        "all": [
+          {
+            "flag": "b9_done"
+          },
+          {
+            "notFlag": "ch6_hook"
+          }
+        ]
       }
     },
     {
@@ -111,7 +132,14 @@
       },
       "facing": "right",
       "when": {
-        "flag": "b9_done"
+        "all": [
+          {
+            "flag": "b9_done"
+          },
+          {
+            "notFlag": "ch6_hook"
+          }
+        ]
       }
     },
     {
@@ -124,7 +152,14 @@
       },
       "facing": "left",
       "when": {
-        "flag": "b9_done"
+        "all": [
+          {
+            "flag": "b9_done"
+          },
+          {
+            "notFlag": "ch6_hook"
+          }
+        ]
       }
     },
     {
@@ -177,7 +212,14 @@
       },
       "facing": "down",
       "when": {
-        "flag": "b9_done"
+        "all": [
+          {
+            "flag": "b9_done"
+          },
+          {
+            "notFlag": "ch6_hook"
+          }
+        ]
       }
     },
     {
@@ -190,7 +232,14 @@
       },
       "facing": "left",
       "when": {
-        "flag": "b9_done"
+        "all": [
+          {
+            "flag": "b9_done"
+          },
+          {
+            "notFlag": "ch6_hook"
+          }
+        ]
       }
     },
     {
@@ -200,6 +249,97 @@
       "at": {
         "x": 13,
         "y": 11
+      }
+    },
+    {
+      "id": "handmaiden",
+      "kind": "npc",
+      "npc": "handmaiden",
+      "at": {
+        "x": 20,
+        "y": 4
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "ch6_hook"
+          },
+          {
+            "notFlag": "duchess_back"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flagstone",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 4,
+        "y": 6
+      },
+      "when": {
+        "all": [
+          {
+            "flag": "c6_arrived"
+          },
+          {
+            "notFlag": "ch6_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "augury-bowl",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 8,
+        "y": 3
+      },
+      "when": {
+        "all": [
+          {
+            "flag": "vicas_confessed"
+          },
+          {
+            "notFlag": "augury_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "duchess-c6",
+      "kind": "npc",
+      "npc": "duchess",
+      "at": {
+        "x": 20,
+        "y": 3
+      },
+      "facing": "down",
+      "when": {
+        "flag": "duchess_back"
+      }
+    },
+    {
+      "id": "alba",
+      "kind": "npc",
+      "npc": "alba",
+      "at": {
+        "x": 16,
+        "y": 20
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "duchess_back"
+          },
+          {
+            "notFlag": "ch6_done"
+          }
+        ]
       }
     }
   ],

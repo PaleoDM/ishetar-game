@@ -1,0 +1,100 @@
+{
+  "id": "anis-academy",
+  "name": "The Anis Academy",
+  "music": "ishetar-town",
+  "kind": "hub",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTWWWWWWWWWWWWWWWWWWWWTT",
+    "TTWssssss______ssssssWTT",
+    "TTWsssssssWDDWsssssssWTT",
+    "TTWss..ssssssssss..ssWTT",
+    "TTWss..ssssssssss..ssWTT",
+    "TTWssssssssssssssssssWTT",
+    "TTWssssssssssssssssssWTT",
+    "TTWss..ssssssssss..ssWTT",
+    "TTWss..ssssssssss..ssWTT",
+    "TTWssssssssssssssssssWTT",
+    "TTWssssssssssssssssssWTT",
+    "TTWWWWWWWWWDDWWWWWWWWWTT",
+    "TTTTTTTTTTT==TTTTTTTTTTT",
+    "TTTTTTTTTTT==TTTTTTTTTTT"
+  ],
+  "entities": [
+    {
+      "id": "xona-body",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 11,
+        "y": 8
+      }
+    },
+    {
+      "id": "papers",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 13,
+        "y": 3
+      },
+      "when": {
+        "flag": "mouth_heard"
+      }
+    },
+    {
+      "id": "one-eye-academy",
+      "kind": "npc",
+      "npc": "one-eye",
+      "at": {
+        "x": 8,
+        "y": 10
+      },
+      "facing": "right",
+      "when": {
+        "flag": "assam_named"
+      }
+    },
+    {
+      "id": "offering-academy",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 15,
+        "y": 11
+      }
+    },
+    {
+      "id": "sign-academy",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 10,
+        "y": 14
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 11,
+      "y": 12,
+      "facing": "up"
+    },
+    "gate": {
+      "x": 11,
+      "y": 14,
+      "facing": "up"
+    },
+    "desk": {
+      "x": 12,
+      "y": 3,
+      "facing": "down"
+    },
+    "court": {
+      "x": 11,
+      "y": 10,
+      "facing": "up"
+    }
+  }
+}
