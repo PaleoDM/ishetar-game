@@ -304,6 +304,20 @@ NPCS = {
             "  signature; the apron says the bench.",
         ],
     },
+    "xona": {
+        "name": "Vicar Xona", "base": ("sarah", 0), "base_name": "Sarah (the robed priestess with a staff)",
+        "note": "Vicar Xona, the half-orc Moonweaver: near-black hair drawn back into a plait under a moon-grey circlet with a white crescent, pointed ears, grey-green skin, two small tusks, a midnight-blue robe with a moon-grey stole and cord, a crescent at the breast, and a staff topped with a white crescent moon.",
+        "sources": [
+            "canon-reference: Vicar Xona, Father Assam, High Priest Hiccup, the Duchess's",
+            "  three healers (S15).",
+            "npcs.json: a half-orc Moonweaver, the Duchess's healer of the Moon.",
+            "  Watchful and quiet.",
+            "c5-palace: \"I weave the moon into her sleep, not into her wine.\"",
+            "c6-canal: \"Moonweaver on the robes.\" A satchel tied in moon-grey ribbon.",
+            "No portrait exists: a fresh design. The crescent staff and circlet say the",
+            "  Moon; blue, near-black and grey-green follow the game's placeholder.",
+        ],
+    },
     "sombra-guest": {
         "name": "Sombra (guest)", "module": "npc_sombra", "pal": "GUEST_PAL",
         "base": ("kazin", 0), "base_name": "Kazin (the hooded mage)",

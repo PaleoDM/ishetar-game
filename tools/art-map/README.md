@@ -881,3 +881,24 @@ The two drawing fixes are shared, so the Chapter 1 NPC (`PAL`) changes too: same
 - **Layers:** the wings are their own layer behind the body, so the B frame can flap them: each B frame rides 1 px higher with the wings raised.
 - **Apart from Chapter 1's imp:** smaller, orange and yellow with charcoal wings, against the imp's red body and big crimson spread wings.
 - **Measured:** 7 colours, ink share 42–54%, cluster 2.0 px, height 20–21 (a small flyer).
+
+## The suspects and Chapter 6, pass 1 (D-103)
+
+The Duchess's two other healers, who carry from Chapter 5 into Chapter 6, and Chapter 6's monsters. Characters are drawn the Chapter 1 way (an SF2 base body for pose, proportions and walk, everything that makes the character repainted) on `mon_kit.py`'s layers and light. Left frames mirror right ones. Sheets in `.snaps/art/map/`.
+
+### Vicar Xona (`npc_xona.py`)
+
+**Base:** Sarah, row 0 (the robed priestess with a staff). The down and up pairs run low then high; the side pair is a stride then a pass.
+
+**Design sources:** `npcs.json` ("A half-orc Moonweaver, the Duchess's healer of the Moon. Watchful and quiet."), canon-reference (the Duchess's three healers, S15), `c5-palace.json` ("I weave the moon into her sleep, not into her wine."), `c6-canal.json` ("Moonweaver on the robes"; her satchel "tied in moon-grey ribbon"), `c6-palace.json` ("Xona ran past me holding her skirts").
+
+**Assumptions (no portrait):** a woman (the dialogue says "her"); a midnight-blue robe, near-black hair and grey-green skin after the game's placeholder palette for her (its robe is a blue-violet; it's pushed toward blue to keep her apart from Hiccup's violet); a staff with a crescent moon and a circlet for the Moonweaver; small tusks and pointed ears for the half-orc; the hair drawn back into one plait, so the face shows and the back view has a shape.
+
+**Kept from the base:** the long robe to the ground, the staff carried upright on the viewer's right from the front, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** near-black hair with a moonlit grey arc on the crown (no checker), a moon-grey circlet with a white crescent on the brow, pointed ears out at the sides, Lyra A's face, and two white tusks in the chin row. Sarah's long hair and hood are gone; from behind, the hair gathers at the nape into a plait down to the belt, tied off with a moon-grey ribbon (its own layer); in profile the plait hangs behind her.
+- **Robe:** midnight blue with a moon-grey collar and a stole down either side of the front, a white crescent at the breast, moon-grey cuffs and a cord belt, the skirt straight to the ground in ink folds. Lit by `mon_kit.light()`.
+- **Staff:** a white crescent moon on a moon-grey shaft, its own layer, the hand closing over the shaft as another; from behind it's on the viewer's left; in profile the near arm (its own layer) holds it upright in front of her.
+
+**Measured:** silhouette IoU 0.69–0.77 and ink IoU 0.21–0.28 against Sarah r0, inside the range for two different SF2 characters (the ink sits under the p10 and over the minimum). 10 colours, ink share 49% (44–53), cluster 2.7 px (just over SF2's p90: the robe's broad blue), highlight L 248.
