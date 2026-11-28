@@ -1,6 +1,6 @@
 # art-portrait: 48×64 dialogue portraits
 
-Portraits drawn as palette-keyed text grids, measured against Shining Force II's real portraits. The tools use plain Python and PIL. Run every script with `python3 -I` from this folder. The rules are in `planning/design/portrait-grammar.md`.
+Portraits drawn as palette-keyed text grids, measured against Shining Force II's real portraits. The tools use plain Python and PIL. Run every script with `python3 -I` from this folder. The rules are in `planning/design/portrait-grammar.md`. **Read its §10 first: how a portrait is made.** Every approved portrait was drawn by hand on the base's own drawing, never generated.
 
 | File | What it does |
 |---|---|
