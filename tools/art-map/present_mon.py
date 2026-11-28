@@ -93,6 +93,16 @@ MONSTERS = {
             "  the quills replace the wings, since it walks.",
         ],
     },
+    "ogre": {
+        "name": "Branded Ogre", "study": "orc",
+        "note": "An original hunched brute: a small head low between huge shoulders, a topknot, a heavy brow, tusks; a gold celestial brand on one shoulder and a red infernal brand on the other; a hide loincloth; a club dragging from one hand.",
+        "sources": [
+            "monsters.json: a hunting-path ogre branded with a celestial and an infernal",
+            "  mark. Hits hard and talks big. Brute; speed 0.",
+            "c1-paths: the toll's challenge before O1, and its question.",
+            "The two brands sit one on each shoulder, so both read from front and back.",
+        ],
+    },
 }
 
 

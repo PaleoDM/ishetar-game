@@ -481,3 +481,13 @@ The monsters are drawn from scratch, not reskinned. The enemy sheets' 24×24 fra
 - **Body:** the imp's (it imports `mon_imp.py`), recoloured to a bruised red, so B1's devils read as one family. The imp's dangling legs become walking legs that reach the ground: the front and back pairs swap feet, the side pair strides and gathers, and each pair's B frame rides 1 px higher.
 - **Quills:** a sawtooth mantle of bone quills, with ink between them, over its shoulders and back where the imp has wings. The quills are their own outlined layer: behind the body from the front and in profile, over its back from behind.
 - **Measured:** 6 colours. Ink share 54%, the heroes' median. Cluster 2.8 px.
+
+### Branded ogre (`mon_ogre.py`)
+
+- **Design:** from `monsters.json` ("a hunting-path ogre branded with a celestial and an infernal mark. Hits hard and talks big"; speed 0) and the toll scene in `c1-paths.json` (O1).
+- **The drawing:** a hunched brute. Its small head with a topknot, a heavy brow and tusks sits low between huge shoulders.
+- **Brands:** a gold celestial brand on its right shoulder and a red infernal brand on its left, so both read from the front and from behind.
+- **Gear:** a hide loincloth, and a club dragging from its right hand.
+- **Walk:** the front and back pairs swap feet with a 1 px bob, and the side pair is a stride and a gather.
+- **Shading:** a `muscle()` pass lays staggered shade dabs on its lit skin and a few ink muscle lines.
+- **Measured:** 9 colours, height 24 (the tallest monster). Cluster 3.2 px and ink share 40%, both lighter on ink than SF2's heroes.
