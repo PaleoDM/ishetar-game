@@ -1138,6 +1138,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Spined devil | `ch1_spined_devil.py` | the lesser demon (`enemies/lesser-demon.png`, map-size frames) | SF2's winged red demon in a crouch, its wings spread behind it | 0.69-0.81 / 0.23-0.26 | 8-9 |
 | Ogre (club) | `ch1_ogre_club.py` | the cyclops (`enemies/cyclops.png`, map-size frames) | SF2's bald brute: a big head, broad shoulders, short thick legs | 0.58-0.78 / 0.15-0.30 | 8-9 |
 | Ogre (crossbow) | `ch1_ogre_crossbow.py` | the club ogre's body (on the cyclops) | the same ogre in other gear | 0.60-0.83 / 0.16-0.32 | 9-11 |
+| Ogre mage | `ch1_ogre_mage.py` | the club ogre's body (on the cyclops) | the same ogre in a mage's colours and gear | 0.55-0.75 / 0.16-0.25 | 12 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1186,4 +1187,12 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 - **Shared with the club ogre:** the head, the body, the strap, the kilt and the legs (imported from `ch1_ogre_club.py`), so the two read as one kind of ogre.
 - **Drawn by hand for it:** the steel pauldron (the left pad's own pixels repainted as plate, `steel()`), the bolt pouches with their fletchings, both arms bent to the crossbow, the crossbow (the tiller across its belly, the prod bowed at the front end with steel tips, the string drawn back to the nut), the elbows from behind with the prod and stock past its sides, and in profile the crossbow levelled at its chest with the near fist at the trigger and the far hand under the tiller.
 - **The walk:** as the club ogre's; the crossbow rides the bob.
+
+### Ogre mage (`ch1_ogre_mage.py`)
+
+- **Design source:** `Ogre Mage *.png`: a blue-grey ogre with pointed ears and tusks, layered rust leather over its shoulders and chest, a red scarf with a necklace of fangs, a belt with pouches, a long dark grey skirt in tatters with a leather flap, bare feet, a tall wooden staff with a gold claw holding a glowing pale blue orb.
+- **Shared with the club ogre:** the head, the body and the build (imported from `ch1_ogre_club.py`), in the mage's own palette: the same keys, other colours.
+- **Drawn by hand for it:** the longer ears (their own layer, so they part from the head in ink), the chest's skin repainted as quilted leather over the same pixels (`recolor()`), split down the middle, the scarf with its fangs, the belt with its pouches and gold buckle, the skirt with its flap and tattered hem, the leather sleeves, the staff with its gold claw and orb (on the viewer's left in front, the viewer's right from behind, held out in front in profile).
+- **The walk:** the body bobs 1 px and the feet swap under the hem; in profile, the feet come together for the pass.
+- **12 colours,** at the top of SF2's p10-p90.
 

@@ -77,6 +77,15 @@ CHARS = {
                 "steel pauldron on its left, the strap across its chest, bolt pouches on its belt, the leather kilt; "
                 "a heavy crossbow across its belly in both hands, the prod bowed at the front end.",
     },
+    "ogre-mage": {
+        "name": "Ogre mage", "module": "ch1_ogre_mage", "orig": "Ogre Mage", "hero": "rooker",
+        "base": ("enemy", "cyclops", [2, 3, "4m", "5m", 4, 5, 0, 1]),
+        "base_name": "the cyclops (enemies), via the club ogre's body",
+        "note": "The club ogre's hulk with blue-grey skin, longer pointed ears and tusks: layered rust leather over its "
+                "shoulders and chest, a scarf with a necklace of fangs, a belt with pouches and a gold buckle, a long "
+                "dark grey skirt in tatters with a leather flap, bare feet; a tall wooden staff with a gold claw "
+                "holding a glowing pale blue orb.",
+    },
 }
 
 
