@@ -487,3 +487,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.06, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.22, against 0.13-0.29: the dark night falls under the cut where Elric's dark hat does.
 - **Density:** mean cluster 4.9 px, 352 one-pixel clusters. **Contrast:** the luminance spread is 75.4.
+
+## Provenance: Solara, pass 1 (D-103, by hand; Chapter 4, restored)
+
+**Base:** Shining Force II, Kazin, `art-reference/sf2/full/kazin.png`, not mirrored (frontal). No character art exists. The story frees her (`c4-cellar.json`; `npcs.json`: "a lamia for years and an elf again. Kind, and sharper than she lets on"), and every line she speaks comes after, so the portrait is the restored elf. The design follows her cursed map sprite (copper hair parted in the middle, a faded sunset wrap: the sun's half of the sun-and-moon shrine) and the stand-in palette (`solara`).
+
+**Kept from the base (construction only):**
+- a frontal head with long hair parted in the middle and falling down both sides of the face to the frame's foot
+- long ears out through the hair at the sides, the eye line at rows 28-33
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 13 colours of her own, after the cursed sprite. The copper is her irises; the hair's sheen is the dawn's horizon and the sun earring; the skin's line is her freckles; the wrap's shade is the hair's deepest; cream is the eye whites and catchlights.
+- **Hair:** copper, every pixel's strand set by where it leaves the parting (radiating over a rounded crown, then falling straight with a sway), its tone from a hand-typed profile; the locks darken toward the face, on the far side and behind the neck; the scalp shows along the parting, and a few strands escape across the brow. Kazin's hair is blond with a fringe across the brow.
+- **Ears:** long elf ears placed as leaves, out through the hair at both sides, a small gold sun hanging from the near one.
+- **Face:** an elf woman's, warm and keen: copper brows with the far one more sharply arched, almond amber eyes with the lower lid pushed up a little (a smile in the eyes), sun-kissed freckles across the nose and cheeks, a warm smile. Kazin has green eyes and a level, closed mouth.
+- **Expressions:** the talking mouth (teeth, a dark interior) and the closed eyes (lids in skin, the lash a downward arc) are new drawings.
+- **Below:** the sunset wrap round her shoulders in sweeping folds, crossing at the breast.
+- **Backdrop:** dawn ("...Is it morning?"): morning blue over rose over gold, with dithered seams.
+
+**Measured** (`python3 -I measure.py out/solara-portrait.png --base kazin`):
+- **Ink only (L < 30):** 0.00-0.05, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.14-0.15, against 0.13-0.29.
+- **Density:** mean cluster 3.6 px, 530 one-pixel clusters. **Contrast:** the luminance spread is 65.1.
