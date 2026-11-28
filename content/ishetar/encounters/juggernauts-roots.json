@@ -1,0 +1,96 @@
+{
+  "id": "juggernauts-roots",
+  "name": "The Juggernaut's Roots",
+  "music": "vessan",
+  "backdrop": "forest",
+  "rows": [
+    "XXXXXXXXXXXXXXXX",
+    "XccffcccccccffcX",
+    "XcccccccfcccccXX",
+    "XccrrcccccccrrcX",
+    "XccccccffcccccXX",
+    "XccccrrccccccccX",
+    "XccccrrccccccccX",
+    "XccccccffcccccXX",
+    "XccrrcccccccrrcX",
+    "XcccccccfcccccXX",
+    "XccffcccccccffcX",
+    "XXXXXXXXXXXXXXXX"
+  ],
+  "heroStarts": [
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 4
+    }
+  ],
+  "difficulty": "hard",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 10
+    },
+    {
+      "hero": "azrael",
+      "level": 10
+    },
+    {
+      "hero": "lyra",
+      "level": 10
+    },
+    {
+      "hero": "thump",
+      "level": 10
+    },
+    {
+      "hero": "rooker",
+      "level": 10
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "awakened-tree",
+      "x": 10,
+      "y": 4,
+      "awake": true,
+      "tag": "tree"
+    },
+    {
+      "monster": "awakened-tree",
+      "x": 10,
+      "y": 7,
+      "awake": true,
+      "tag": "tree"
+    },
+    {
+      "monster": "root-lasher",
+      "x": 12,
+      "y": 5,
+      "awake": true,
+      "tag": "plant"
+    },
+    {
+      "monster": "thorn-bloom",
+      "x": 13,
+      "y": 6,
+      "awake": true,
+      "tag": "plant"
+    }
+  ],
+  "waves": []
+}

@@ -1,0 +1,81 @@
+{
+  "id": "siege-field",
+  "name": "The Battlefield",
+  "music": "overland",
+  "kind": "overland",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTT",
+    "T......,............,..T",
+    "T..rr.......f.f....R...T",
+    "T.....,.........,.....rT",
+    "T.f........rr.........fT",
+    "T......R..........,....T",
+    "T..rr.....rrrrrr...ff..T",
+    "T........rccccccr......T",
+    "T..f.....rccccccr...rr.T",
+    "T........rccccccr......T",
+    "T.....,..rccccccr......T",
+    "T.........rrrrrr.......T",
+    "T..f..............rr...T",
+    "T.....,........f.......T",
+    "T....WWWWWWWWWWWWWW....T",
+    "T....WWWWWWWWWWWWWW....T",
+    "TTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "spots": {
+    "from-town": {
+      "x": 4,
+      "y": 1,
+      "facing": "down"
+    },
+    "dash-end": {
+      "x": 8,
+      "y": 12,
+      "facing": "right"
+    },
+    "pit-side": {
+      "x": 11,
+      "y": 12,
+      "facing": "up"
+    },
+    "hull-front": {
+      "x": 11,
+      "y": 13,
+      "facing": "down"
+    }
+  },
+  "entities": [
+    {
+      "id": "pit-hrothgar",
+      "kind": "npc",
+      "npc": "hrothgar",
+      "at": {
+        "x": 12,
+        "y": 10
+      },
+      "facing": "up"
+    },
+    {
+      "id": "awakened-trees",
+      "kind": "marker",
+      "art": "awakened-tree",
+      "at": {
+        "x": 13,
+        "y": 8
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "b19_done"
+      }
+    },
+    {
+      "id": "hull-mouth",
+      "kind": "object",
+      "art": "cave-mouth",
+      "at": {
+        "x": 11,
+        "y": 14
+      }
+    }
+  ]
+}

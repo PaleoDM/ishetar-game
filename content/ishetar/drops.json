@@ -598,5 +598,45 @@
         "weight": 2
       }
     ]
+  },
+  {
+    "id": "root-drops",
+    "chance": 0.3,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 3
+      },
+      {
+        "item": "antidote",
+        "weight": 2
+      },
+      {
+        "item": "ether",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "sallow-drops",
+    "chance": 1.0,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 2
+      },
+      {
+        "item": "ether",
+        "weight": 2
+      },
+      {
+        "item": "holy-water",
+        "weight": 1
+      },
+      {
+        "item": "scroll-of-bless",
+        "weight": 1
+      }
+    ]
   }
 ]

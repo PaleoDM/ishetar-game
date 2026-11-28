@@ -136,6 +136,18 @@
       "logging-road": {
         "n": 200,
         "note": "O7, the logging road (optional, repeatable), Chapter 9. Gated at n=200 for a tighter interval. The band is the normal tier (power-curve 11.2); the party is its own `party` (level 8). Two corrupted boars, a corrupted bear and two corrupted wolves; no guest."
+      },
+      "the-gates": {
+        "n": 200,
+        "note": "B18, the one emphasized gate battle (D-071). Gated at n=200. Party of five at L9 plus Hrothgar. The balance runner does not run story events, so the soldiers' break at the captain and the beasts' turning at the alpha (defeatTag in the story) are not in this number: it is the fight with neither of those mercies."
+      },
+      "juggernauts-roots": {
+        "n": 200,
+        "note": "B19, the five alone at L10 (Hrothgar pinned below). Gated at n=200. Grapples are approximated by Rooted."
+      },
+      "sallow": {
+        "n": 200,
+        "note": "B20, the final boss: extra-turn, a wave of root lashers at round 3 and immunity to Held, Asleep and Rooted for legendary saves. Gated at n=200. The stun-spore beat (Slowed 2 turns) is a story event and not in this number."
       }
     }
   }

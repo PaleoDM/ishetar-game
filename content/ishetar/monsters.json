@@ -1497,5 +1497,141 @@
     "traits": [],
     "drops": "beast-drops",
     "description": "A bear that has drunk where the machines drain. It will fight until it falls, and Thump would very much rather it didn't."
+  },
+  {
+    "id": "trust-captain",
+    "name": "Trust Gate Captain",
+    "level": 9,
+    "profile": "guard",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "trust-captain",
+    "stats": {
+      "maxHp": 56,
+      "maxMana": 0,
+      "attack": 10,
+      "defense": 15,
+      "magic": 11,
+      "resilience": 3,
+      "speed": 2
+    },
+    "abilities": [
+      "captain-blade",
+      "captain-pistol"
+    ],
+    "traits": [],
+    "description": "The officer who was told the South Gate would fall by noon. When he goes down, the soldiers around him look at one another and stop.",
+    "drops": "trust-drops"
+  },
+  {
+    "id": "awakened-tree",
+    "name": "Awakened Tree",
+    "level": 10,
+    "profile": "guard",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "awakened-tree",
+    "stats": {
+      "maxHp": 86,
+      "maxMana": 0,
+      "attack": 10,
+      "defense": 16,
+      "magic": 12,
+      "resilience": 3,
+      "speed": 1
+    },
+    "abilities": [
+      "tree-slam",
+      "tree-grasp"
+    ],
+    "traits": [],
+    "description": "An old tree of the Myreshade, woken by the juggernaut and angry about it. It grapples first and swallows after.",
+    "drops": "root-drops"
+  },
+  {
+    "id": "root-lasher",
+    "name": "Root Lasher",
+    "level": 10,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "root-lasher",
+    "stats": {
+      "maxHp": 24,
+      "maxMana": 0,
+      "attack": 10,
+      "defense": 15,
+      "magic": 12,
+      "resilience": 1,
+      "speed": 4
+    },
+    "abilities": [
+      "lasher-whip"
+    ],
+    "traits": [],
+    "description": "A plant creature of vine and thorn that runs on its roots and strikes from two squares away.",
+    "drops": "root-drops"
+  },
+  {
+    "id": "thorn-bloom",
+    "name": "Thorn Bloom",
+    "level": 10,
+    "profile": "caster",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "thorn-bloom",
+    "stats": {
+      "maxHp": 34,
+      "maxMana": 12,
+      "attack": 5,
+      "defense": 14,
+      "magic": 17,
+      "resilience": 3,
+      "speed": 0
+    },
+    "abilities": [
+      "bloom-spores",
+      "lasher-whip"
+    ],
+    "traits": [],
+    "description": "A flower the height of a man that sleeps through the fighting until the pollen is ready.",
+    "drops": "root-drops"
+  },
+  {
+    "id": "sallow",
+    "name": "Sallow",
+    "level": 10,
+    "profile": "boss",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "sallow",
+    "stats": {
+      "maxHp": 140,
+      "maxMana": 24,
+      "attack": 11,
+      "defense": 16,
+      "magic": 18,
+      "resilience": 6,
+      "speed": 3
+    },
+    "abilities": [
+      "sallow-staff",
+      "sallow-flame-burst",
+      "sallow-chain-lightning"
+    ],
+    "traits": [
+      {
+        "kind": "extra-turn",
+        "slots": 1
+      }
+    ],
+    "description": "A druid who loves the wild and has never forgiven anything that was not. He marches on Ishetar for the child the Seed wants, and he believes he is the forest's answer.",
+    "boss": true,
+    "immune": [
+      "held",
+      "asleep",
+      "rooted"
+    ],
+    "drops": "sallow-drops"
   }
 ]

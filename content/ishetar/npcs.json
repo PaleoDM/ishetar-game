@@ -489,5 +489,23 @@
     "name": "Kato's Acolyte",
     "art": "kato-acolyte",
     "description": "A young priest of the Dawnfather, sent by a man who does not forgive. He has the zeal of someone who has not yet been asked a hard question."
+  },
+  {
+    "id": "sallow-talk",
+    "name": "Sallow",
+    "art": "sallow-talk",
+    "description": "A druid lieutenant of the Trust, a nature supremacist who believes the forest is on his side. He is not wrong that it is angry."
+  },
+  {
+    "id": "juggernaut",
+    "name": "The Juggernaut",
+    "art": "juggernaut",
+    "description": "The vast walking engine Sallow rode to Ishetar, grown around a seed of the Myreshade. It speaks to Thump the way a tree would, if a tree were very tired."
+  },
+  {
+    "id": "militia",
+    "name": "Militia Sergeant",
+    "art": "militia",
+    "description": "One of Hrothgar's militia, with a pike, a bandage and a post on the east wall."
   }
 ]

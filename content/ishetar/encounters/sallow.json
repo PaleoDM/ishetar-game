@@ -1,0 +1,97 @@
+{
+  "id": "sallow",
+  "name": "The Command Deck",
+  "music": "vessan",
+  "backdrop": "forest",
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWW",
+    "W__________________W",
+    "W__ff_____rr____ssXW",
+    "W_______R_______ssXW",
+    "W__r_____________ssW",
+    "W_______f____R___ssW",
+    "W_______f____R___ssW",
+    "W__r_____________ssW",
+    "W_______R_______ssXW",
+    "W__ff_____rr____ssXW",
+    "W__________________W",
+    "WWWWWWWWWWWWWWWWWWWW"
+  ],
+  "heroStarts": [
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 4
+    }
+  ],
+  "difficulty": "boss",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 10
+    },
+    {
+      "hero": "azrael",
+      "level": 10
+    },
+    {
+      "hero": "lyra",
+      "level": 10
+    },
+    {
+      "hero": "thump",
+      "level": 10
+    },
+    {
+      "hero": "rooker",
+      "level": 10
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "sallow",
+      "x": 16,
+      "y": 5,
+      "awake": true,
+      "tag": "sallow"
+    }
+  ],
+  "waves": [
+    {
+      "id": "thorns",
+      "trigger": {
+        "type": "round",
+        "round": 3
+      },
+      "enemies": [
+        {
+          "monster": "root-lasher",
+          "x": 12,
+          "y": 3,
+          "tag": "thorn"
+        },
+        {
+          "monster": "root-lasher",
+          "x": 12,
+          "y": 8,
+          "tag": "thorn"
+        }
+      ]
+    }
+  ]
+}

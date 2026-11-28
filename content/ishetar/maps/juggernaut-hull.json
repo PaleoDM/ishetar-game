@@ -1,0 +1,103 @@
+{
+  "id": "juggernaut-hull",
+  "name": "Inside the Juggernaut",
+  "music": "overland",
+  "kind": "overland",
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWWWW",
+    "WWWWWWWWWWWWWWWWWWWWWW",
+    "W__ff____________ff__W",
+    "W__f______ss_______f_W",
+    "W____________________W",
+    "WWWWWW__________WWWWWW",
+    "WWWWWW__________WWWWWW",
+    "W_____r________r_____W",
+    "W__ff_____________ff_W",
+    "W____________________W",
+    "W_____r________r_____W",
+    "W__ff_____________ff_W",
+    "W____________________W",
+    "WWWWWWW________WWWWWWW",
+    "WWWWWWW________WWWWWWW",
+    "WWWWWWW________WWWWWWW",
+    "WWWWWWW________WWWWWWW"
+  ],
+  "spots": {
+    "from-town": {
+      "x": 10,
+      "y": 14,
+      "facing": "up"
+    },
+    "from-field": {
+      "x": 10,
+      "y": 14,
+      "facing": "up"
+    },
+    "command-front": {
+      "x": 10,
+      "y": 2,
+      "facing": "up"
+    },
+    "west-alcove": {
+      "x": 4,
+      "y": 9,
+      "facing": "left"
+    },
+    "east-alcove": {
+      "x": 17,
+      "y": 9,
+      "facing": "right"
+    }
+  },
+  "entities": [
+    {
+      "id": "trap-west",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 3,
+        "y": 9
+      }
+    },
+    {
+      "id": "trap-east",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 18,
+        "y": 9
+      }
+    },
+    {
+      "id": "spore-bloom",
+      "kind": "marker",
+      "art": "thorn-bloom",
+      "at": {
+        "x": 3,
+        "y": 3
+      },
+      "facing": "right",
+      "when": {
+        "notFlag": "c10_spore"
+      }
+    },
+    {
+      "id": "offering-hull",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 11,
+        "y": 3
+      }
+    },
+    {
+      "id": "command-door",
+      "kind": "object",
+      "art": "cave-mouth",
+      "at": {
+        "x": 10,
+        "y": 1
+      }
+    }
+  ]
+}

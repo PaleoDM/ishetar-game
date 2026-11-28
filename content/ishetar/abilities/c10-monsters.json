@@ -1,0 +1,140 @@
+[
+  {
+    "id": "captain-blade",
+    "name": "Captain's Blade",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "6+1d6",
+    "description": "A soldier's sword in a hand that has held a gate before."
+  },
+  {
+    "id": "captain-pistol",
+    "name": "Hand Crossbow",
+    "verb": "damage",
+    "shape": "single",
+    "range": 3,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "bolt",
+    "damage": "5+1d6",
+    "description": "A short bolt, thrown in a hurry."
+  },
+  {
+    "id": "tree-slam",
+    "name": "Branch Slam",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "7+1d6",
+    "description": "A limb the size of a mast, brought down."
+  },
+  {
+    "id": "tree-grasp",
+    "name": "Root Grasp",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 2,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "3+1d4",
+    "description": "Roots close on an ankle and keep closing. Hit: Rooted 2 turns.",
+    "condition": {
+      "id": "rooted",
+      "turns": 2
+    }
+  },
+  {
+    "id": "lasher-whip",
+    "name": "Barbed Lash",
+    "verb": "damage",
+    "shape": "single",
+    "range": 2,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "6+1d6",
+    "description": "A vine with a thorn at every handspan, thrown two squares."
+  },
+  {
+    "id": "bloom-spores",
+    "name": "Heavy Spores",
+    "verb": "damage",
+    "shape": "cone",
+    "range": 3,
+    "cost": 3,
+    "roll": "save",
+    "target": "direction",
+    "friendlyFire": "enemies",
+    "fx": "burst",
+    "damage": "3+1d4",
+    "description": "A cloud of yellow pollen from a bloom that should be smaller. Failed save: Poisoned 2 turns.",
+    "condition": {
+      "id": "poisoned",
+      "turns": 2
+    }
+  },
+  {
+    "id": "sallow-staff",
+    "name": "Heartwood Staff",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "8+1d8",
+    "description": "A staff of living wood, swung by a man who has never been hit back by his own garden."
+  },
+  {
+    "id": "sallow-flame-burst",
+    "name": "Flame Burst",
+    "verb": "damage",
+    "shape": "self",
+    "range": 0,
+    "cost": 4,
+    "roll": "save",
+    "target": "self",
+    "friendlyFire": "enemies",
+    "fx": "burst",
+    "damage": "3+1d6",
+    "description": "Fire from his own body, to every side at once. Failed save: Burning 2 turns.",
+    "condition": {
+      "id": "burning",
+      "turns": 2
+    }
+  },
+  {
+    "id": "sallow-chain-lightning",
+    "name": "Chain Lightning",
+    "verb": "damage",
+    "shape": "line",
+    "range": 5,
+    "cost": 5,
+    "roll": "save",
+    "target": "direction",
+    "friendlyFire": "enemies",
+    "fx": "burst",
+    "damage": "5+1d8",
+    "description": "A fork of lightning down a line, through everyone in it."
+  }
+]

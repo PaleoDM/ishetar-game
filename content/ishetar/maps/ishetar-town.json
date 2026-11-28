@@ -236,7 +236,14 @@
       },
       "facing": "left",
       "when": {
-        "flag": "ch2_done"
+        "all": [
+          {
+            "flag": "ch2_done"
+          },
+          {
+            "notFlag": "ch10_hook"
+          }
+        ]
       }
     },
     {
@@ -269,7 +276,14 @@
       },
       "facing": "right",
       "when": {
-        "flag": "ch2_done"
+        "all": [
+          {
+            "flag": "ch2_done"
+          },
+          {
+            "notFlag": "ch10_hook"
+          }
+        ]
       }
     },
     {
@@ -370,7 +384,14 @@
       },
       "facing": "left",
       "when": {
-        "flag": "sombra_found"
+        "all": [
+          {
+            "flag": "sombra_found"
+          },
+          {
+            "notFlag": "ch10_hook"
+          }
+        ]
       }
     },
     {
@@ -423,7 +444,14 @@
       },
       "facing": "right",
       "when": {
-        "flag": "c8_home"
+        "all": [
+          {
+            "flag": "c8_home"
+          },
+          {
+            "notFlag": "ch10_hook"
+          }
+        ]
       }
     },
     {
@@ -449,7 +477,14 @@
       },
       "facing": "right",
       "when": {
-        "flag": "c8_home"
+        "all": [
+          {
+            "flag": "c8_home"
+          },
+          {
+            "notFlag": "ch10_hook"
+          }
+        ]
       }
     },
     {
@@ -582,6 +617,195 @@
       },
       "when": {
         "flag": "c8_home"
+      }
+    },
+    {
+      "id": "rowena-t10",
+      "kind": "npc",
+      "npc": "rowena",
+      "at": {
+        "x": 18,
+        "y": 14
+      },
+      "facing": "left",
+      "when": {
+        "flag": "ch10_hook"
+      }
+    },
+    {
+      "id": "meris-t10",
+      "kind": "npc",
+      "npc": "meris",
+      "at": {
+        "x": 22,
+        "y": 8
+      },
+      "facing": "right",
+      "when": {
+        "flag": "ch10_hook"
+      }
+    },
+    {
+      "id": "drev-t10",
+      "kind": "npc",
+      "npc": "drev",
+      "at": {
+        "x": 19,
+        "y": 13
+      },
+      "facing": "left",
+      "when": {
+        "flag": "ch10_hook"
+      }
+    },
+    {
+      "id": "hrothgar-gate",
+      "kind": "npc",
+      "npc": "hrothgar",
+      "at": {
+        "x": 14,
+        "y": 21
+      },
+      "facing": "right",
+      "when": {
+        "all": [
+          {
+            "flag": "ch10_hook"
+          },
+          {
+            "notFlag": "c10_peace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vero-north",
+      "kind": "npc",
+      "npc": "vero",
+      "at": {
+        "x": 17,
+        "y": 5
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "ch10_hook"
+          },
+          {
+            "notFlag": "c10_peace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sombra-north",
+      "kind": "npc",
+      "npc": "sombra",
+      "at": {
+        "x": 13,
+        "y": 5
+      },
+      "facing": "right",
+      "when": {
+        "all": [
+          {
+            "flag": "ch10_hook"
+          },
+          {
+            "notFlag": "c10_peace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "militia-east",
+      "kind": "npc",
+      "npc": "militia",
+      "at": {
+        "x": 26,
+        "y": 10
+      },
+      "facing": "right",
+      "when": {
+        "all": [
+          {
+            "flag": "ch10_hook"
+          },
+          {
+            "notFlag": "c10_peace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "creeper-wall",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 27,
+        "y": 16
+      },
+      "when": {
+        "all": [
+          {
+            "flag": "ch10_hook"
+          },
+          {
+            "notFlag": "c10_peace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hrothgar-peace",
+      "kind": "npc",
+      "npc": "hrothgar",
+      "at": {
+        "x": 22,
+        "y": 21
+      },
+      "facing": "right",
+      "when": {
+        "flag": "c10_peace"
+      }
+    },
+    {
+      "id": "vero-peace",
+      "kind": "npc",
+      "npc": "vero",
+      "at": {
+        "x": 20,
+        "y": 21
+      },
+      "facing": "right",
+      "when": {
+        "flag": "c10_peace"
+      }
+    },
+    {
+      "id": "sombra-peace",
+      "kind": "npc",
+      "npc": "sombra",
+      "at": {
+        "x": 24,
+        "y": 8
+      },
+      "facing": "left",
+      "when": {
+        "flag": "c10_peace"
+      }
+    },
+    {
+      "id": "maple-spring",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 5,
+        "y": 9
+      },
+      "when": {
+        "flag": "c10_peace"
       }
     }
   ],

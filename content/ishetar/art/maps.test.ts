@@ -48,8 +48,8 @@ const maps = Object.values(import.meta.glob('../maps/*.json', { eager: true, imp
 const encounters = Object.values(import.meta.glob('../encounters/*.json', { eager: true, import: 'default' }) as Record<string, Layout>);
 
 describe('ishetar maps and battle layouts', () => {
-  it('has the Chapter 1 to 9 field maps', () => {
-    expect(maps.map((m) => m.id).sort()).toEqual(['anis-academy', 'emberspost-canal', 'emberspost-palace', 'emberspost-road', 'firewatch-beach', 'firewatch-cellar', 'firewatch-fort', 'goldwarren', 'ishetar-town', 'lily-shrine', 'logging-road', 'majilis-lobby', 'manor-harsk', 'myreshade', 'palace-passages', 'red-vale', 'restful-lily', 'shooting-star', 'shrine-road', 'ttt-compound', 'vegepygmy-village']);
+  it('has the Chapter 1 to 10 field maps', () => {
+    expect(maps.map((m) => m.id).sort()).toEqual(['anis-academy', 'emberspost-canal', 'emberspost-palace', 'emberspost-road', 'firewatch-beach', 'firewatch-cellar', 'firewatch-fort', 'goldwarren', 'ishetar-town', 'juggernaut-hull', 'lily-shrine', 'logging-road', 'majilis-lobby', 'manor-harsk', 'myreshade', 'palace-passages', 'red-vale', 'restful-lily', 'shooting-star', 'shrine-road', 'siege-field', 'ttt-compound', 'vegepygmy-village']);
   });
 
   for (const l of [...maps, ...encounters]) {

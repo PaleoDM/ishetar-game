@@ -1,0 +1,153 @@
+{
+  "id": "the-gates",
+  "name": "The South Gate",
+  "music": "battle",
+  "backdrop": "field",
+  "rows": [
+    "WWTTTTTTTTTTTTTTTTTTTT",
+    "WWT.TTTTT.TTTT.TTTTTTT",
+    "WWOO.......rr..ff.,...",
+    "WWOO..R...r..R.f..fR..",
+    "WW::::::::=R=..,..,...",
+    "DD:::::R::=====rr=====",
+    "DD:::::R::=====rr=====",
+    "WW::::::::=R=..,......",
+    "WWOO..R...r..R..f.....",
+    "WWOO.......rr..ff.,...",
+    "WWTTT.TTTTT.TTTTT.TTTT",
+    "WWTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "heroStarts": [
+    {
+      "x": 4,
+      "y": 6
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 4
+    }
+  ],
+  "difficulty": "hard",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 9
+    },
+    {
+      "hero": "azrael",
+      "level": 9
+    },
+    {
+      "hero": "lyra",
+      "level": 9
+    },
+    {
+      "hero": "thump",
+      "level": 9
+    },
+    {
+      "hero": "rooker",
+      "level": 9
+    },
+    {
+      "hero": "hrothgar",
+      "level": 9
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "goliath-soldier",
+      "x": 12,
+      "y": 4,
+      "awake": true,
+      "tag": "rank"
+    },
+    {
+      "monster": "trust-sellsword",
+      "x": 12,
+      "y": 7,
+      "awake": true,
+      "tag": "rank"
+    },
+    {
+      "monster": "trust-sellsword",
+      "x": 13,
+      "y": 5,
+      "awake": true,
+      "tag": "rank"
+    },
+    {
+      "monster": "trust-captain",
+      "x": 16,
+      "y": 5,
+      "awake": true,
+      "tag": "captain"
+    }
+  ],
+  "waves": [
+    {
+      "id": "beasts",
+      "trigger": {
+        "type": "round",
+        "round": 2
+      },
+      "enemies": [
+        {
+          "monster": "corrupted-bear",
+          "x": 21,
+          "y": 5,
+          "tag": "alpha"
+        },
+        {
+          "monster": "corrupted-wolf",
+          "x": 21,
+          "y": 4,
+          "tag": "beast"
+        },
+        {
+          "monster": "corrupted-wolf",
+          "x": 21,
+          "y": 6,
+          "tag": "beast"
+        }
+      ]
+    },
+    {
+      "id": "reserve",
+      "trigger": {
+        "type": "round",
+        "round": 4
+      },
+      "enemies": [
+        {
+          "monster": "trust-sellsword",
+          "x": 21,
+          "y": 3,
+          "tag": "rank"
+        },
+        {
+          "monster": "trust-sellsword",
+          "x": 21,
+          "y": 8,
+          "tag": "rank"
+        }
+      ]
+    }
+  ]
+}

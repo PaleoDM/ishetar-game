@@ -1282,6 +1282,76 @@
         "top": 42
       },
       "placeholder": true
+    },
+    "trust-captain": {
+      "map": "map-trust-captain",
+      "battle": "bat-trust-captain",
+      "face": "face-trust-captain",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "awakened-tree": {
+      "map": "map-awakened-tree",
+      "battle": "bat-awakened-tree",
+      "face": "face-awakened-tree",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "root-lasher": {
+      "map": "map-root-lasher",
+      "battle": "bat-root-lasher",
+      "face": "face-root-lasher",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "thorn-bloom": {
+      "map": "map-thorn-bloom",
+      "battle": "bat-thorn-bloom",
+      "face": "face-thorn-bloom",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "sallow": {
+      "map": "map-sallow",
+      "battle": "bat-sallow",
+      "face": "face-sallow",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "sallow-talk": {
+      "map": "map-sallow-talk",
+      "portrait": "face-sallow-talk-lg",
+      "placeholder": true
+    },
+    "juggernaut": {
+      "map": "map-juggernaut",
+      "portrait": "face-juggernaut-lg",
+      "placeholder": true
+    },
+    "militia": {
+      "map": "map-militia",
+      "portrait": "face-militia-lg",
+      "placeholder": true
     }
   },
   "objects": {
