@@ -183,6 +183,17 @@ MONSTERS = {
             "Mud olive and cream, where the giant snake beside it is green and gold.",
         ],
     },
+    "giant-snake": {
+        "name": "Giant Snake", "study": "hydra",
+        "note": "An original teal-and-gold banded python lying in two coils, its neck rising in an S to a wedge head with red eyes and a cream throat, its forked tongue flicking out. It sways between the A and B frames, the tongue in and out.",
+        "sources": [
+            "monsters.json: thick as a thigh and quiet in the reeds. Its bite leaves a",
+            "  slow poison. Skirmisher; Venom Bite (may Poison for 2 turns).",
+            "c3-river: the Myreshade, with the crocodiles.",
+            "Teal rather than grass green so it reads on grass at 1x; gold bands, not",
+            "  Solara's dark diamonds, and no torso: only a coil is shared with her.",
+        ],
+    },
 }
 
 

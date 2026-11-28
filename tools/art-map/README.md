@@ -676,4 +676,12 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **Design:** `monsters.json` ("a river-lurker as long as a cart. It clamps, drags and rolls"; brute, Death Roll) and `c3-river.json` ("breaks the surface like a log that learned to hate"; it clamps onto Thump's leg and drags).
 - **The drawing:** river-mud olive in three tones with a cream belly. In profile it fills the frame's width from tail to snout, 10 rows high: scute bumps and ink studs down its back, a yellow eye on its bump, a long jaw of jagged teeth around a red mouth, short splayed legs with bone claws. From the front the snout comes at you down the frame, narrowing to two nostrils, with teeth jutting from both edges, eye bumps on the head and the forelegs splayed out to the sides. From behind, a spine ridge of ink studs runs from the small far head down a broad back to a tail that tapers toward you.
 - **Walk:** the legs alternate (the near pair steps a column forward in profile; one foreleg lifts in front, one hind leg from behind) and the tail swings: its tip lifts in profile, and from behind it swings out to one side and back.
-- **Measured:** 5–9 colours (the front and back views show no belly or mouth), ink share 46–49%, cluster 2.4 px. Height 13–21: the profile is 13 rows, the lowest of anything drawn.
+- **Measured:** 5–9 colours (the front and back views show no belly or mouth), ink share 46–49%, cluster 2.7 px (a little over SF2's p90: broad olive areas). Height 13–21: the profile is 13 rows, the lowest of anything drawn.
+
+### Giant snake (`mon_giant_snake.py`)
+
+- **Design:** `monsters.json` ("thick as a thigh and quiet in the reeds. Its bite leaves a slow poison"; skirmisher, Venom Bite) and the river in `c3-river.json`.
+- **The drawing:** a python lying in two coils, banded in gold with ink either side of every band, its neck rising in an S to a wedge head with red eyes. The throat and the front of the neck show the cream belly; from behind, the crown and neck carry gold marks instead. In profile the coils lie low and the neck rises to a head facing forward, with a forked red tongue.
+- **Colour:** teal rather than grass green, so it reads on the grass tile at 1x (a first green pass blended into it). It shares only a coil with Solara the lamia, who has a woman's torso and a gold tail with dark diamonds.
+- **Sway:** it doesn't walk; each B frame sways the head and neck a column to the side (and back and up in profile) with the tongue drawn in.
+- **Measured:** 6–8 colours, ink share 41–44% (lighter on ink than SF2's heroes: the coils are broad), cluster 2.5 px.
