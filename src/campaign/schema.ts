@@ -295,6 +295,7 @@ export const AbilitySchema = z.strictObject({
     .default({ userGains: [], userLoses: [] }),
   friendlyFire: z.enum(['enemies', 'allies', 'all']),
   fx: Id,
+  reveals: z.boolean().optional(),
   description: z.string().default(''),
 });
 
@@ -376,6 +377,7 @@ const EncounterEnemySchema = z.strictObject({
   pack: Id.optional(),
   tag: Id.optional(),
   awake: z.boolean().optional(),
+  hidden: z.array(z.enum(['ability', 'damage', 'adjacent'])).min(1).optional(),
 });
 
 export const EncounterSchema = z.strictObject({
@@ -479,6 +481,7 @@ export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
     z.strictObject({ do: z.literal('spawnWave'), wave: Id }),
     z.strictObject({ do: z.literal('defeatTag'), tag: Id }),
     z.strictObject({ do: z.literal('applyCondition'), tag: Id, condition: Id, turns: z.number().int().positive().max(10) }),
+    z.strictObject({ do: z.literal('reveal'), tag: Id }),
   ]),
 );
 

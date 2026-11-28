@@ -10,6 +10,7 @@ import { abilityDamage, applyPlanned, hasCondition, hasTrait, planCondition, rid
 import { applyDamage, blankTarget, condName } from './outcome';
 import { placeZone } from './zones';
 import { takeWaveReports } from './waves';
+import { isConcealed, revealOnTiles, revealUnit } from './hidden';
 import { applyAwards, damageActionXp, enemyXpFactor, healActionXp, killXp, recordContribution, restoreActionXp, supportXpFactor } from './xp';
 
 // ---- gates (power-curve 15.6) -------------------------------------------------------
@@ -75,9 +76,11 @@ export function previewAreaFrom(s: BattleState, actor: Unit, origin: Point, abil
   }
   if (!inRange) return bad('out of range');
 
+  // A concealed foe cannot be aimed at (rules/hidden.ts); the actor standing at `origin` may be what makes it visible.
+  const unseen = (u: Unit): boolean => u.side !== actor.side && isConcealed(s, u, { id: actor.id, at: origin });
   const occupant = s.units.find((u) => {
     const p = posOf(u, actor, origin);
-    return !u.fled && p.x === a.x && p.y === a.y && (!u.knockedOut || (ability.verb === 'heal' && u.side === actor.side));
+    return !u.fled && p.x === a.x && p.y === a.y && !unseen(u) && (!u.knockedOut || (ability.verb === 'heal' && u.side === actor.side));
   });
   if (ability.target === 'enemy' && (!occupant || occupant.side === actor.side)) return bad('needs an enemy target', true);
   if (ability.target === 'ally' && (!occupant || occupant.side !== actor.side)) return bad('needs an ally target', true);
@@ -93,6 +96,7 @@ export function previewAreaFrom(s: BattleState, actor: Unit, origin: Point, abil
     if (ability.friendlyFire === 'enemies' && same) continue;
     if (ability.friendlyFire === 'allies' && !same) continue;
     if (u.knockedOut && !same) continue;
+    if (ability.shape === 'single' && unseen(u)) continue; // an area still finds a concealed foe, a single target never does
     const p = posOf(u, actor, origin);
     const inArea = keys.has(pointKey(p)) || (ability.shape === 'self' && ability.friendlyFire === 'allies' && u.id === actor.id);
     if (inArea) hit.push(u);
@@ -438,7 +442,20 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     if (isHero) xpCandidates.push({ t: blankTarget(actor, actor), amount: xpTuning.zonePlaced * support, detail: `${ability.name}` });
   }
 
+  // Concealed foes: a `reveals` ability uncovers those on its tiles; area damage uncovers those it hurt (rules/hidden.ts).
+  const revealed: string[] = [];
+  if (ability.reveals) revealed.push(...revealOnTiles(s, actor.side, preview.tiles, 'ability'));
+  for (const t of targets) {
+    const u = getUnit(s, t.unitId);
+    if (u.side !== actor.side && t.damage > 0 && u.hidden?.includes('damage') && revealUnit(u)) revealed.push(u.id);
+  }
+
   const result = finish(s, actor, action, ability.id, null, ability.fx, ability.roll, ability.name, preview.tiles, targets, ability.cost, xpCandidates, newlyDown, userGained, userLost);
+  if (revealed.length) {
+    result.revealed = revealed;
+    for (const id of revealed) result.readouts.push(`${getUnit(s, id).name} is revealed!`);
+    result.summary += ` ${revealed.map((id) => getUnit(s, id).name).join(', ')} revealed!`;
+  }
   if (zonePlaced) {
     result.zonePlaced = zonePlaced;
     result.summary = result.summary.replace(' (no targets).', `: places ${getZone(zonePlaced.zoneId).name} for ${zonePlaced.turns} turns.`);

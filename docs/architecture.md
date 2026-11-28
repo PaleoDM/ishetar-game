@@ -223,7 +223,8 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 - `backdrop` is the cutaway's backdrop art id.
 - `heroStarts` are taken in party order; the guest uses `guestStart` or the next free start.
 - `difficulty` (`normal`, `hard` or `boss`; optional) is the tier the encounter is tuned as (power-curve §11.2). `party` (`[{ hero, level }]`; optional) is the party it is tuned for. Both are QA data: the game ignores them, and the real party fights. The balance runner (`qa/README.md`) judges an encounter against its tier's bands with its `party` (default: the campaign's start party, cut to the number of `heroStarts`); with no `difficulty` it only measures. `party` heroes must exist and the levels must be inside their growth tables.
-- `enemies` are the first wave: `{ monster, x, y, pack?, tag?, awake? }`. Packs wake together (D-054); `tag` is a handle for story events ("when the master goes down").
+- `enemies` are the first wave: `{ monster, x, y, pack?, tag?, awake?, hidden? }`. Packs wake together (D-054); `tag` is a handle for story events ("when the master goes down").
+- **Hidden units** (`hidden: ["ability" | "damage" | "adjacent", ...]`, `rules/hidden.ts`): the unit is concealed from the heroes. It cannot be aimed at, a single-target ability never finds it, the battle scene does not draw it (the turn strip calls it "???"), and the battle is not won while it lives. The list says how it can be revealed: `adjacent` (seen only while a foe stands next to it, so a hero can pin it for the others), `ability` (revealed for good when an ability with `reveals: true` covers its tile, e.g. Revealing Light), `damage` (revealed for good when an area effect hurts it). A story `reveal` action reveals a tag for good whatever the list says. Area effects still hit a concealed unit.
 - `waves`: `{ id, trigger, enemies }`, with `trigger` one of `{ "type": "cleared" }` (when the field is clear), `{ "type": "round", "round": n }` (at that round, or sooner if the field is cleared first), `{ "type": "event" }` (only when a story event spawns it). The battle is won when every enemy is down and no cleared- or round-triggered wave is left (D-050 still holds for the last wave).
 
 ### 3.8 Field maps: hubs and overland (D-055)
@@ -430,6 +431,7 @@ Run in order; each waits for the previous one (a `say` waits for the player's pr
 | `run` `{ event }` | Runs another event's actions (shared scripts). | both |
 | `spawnWave` `{ wave }`, `defeatTag` `{ tag }` | Battle choreography (reinforcements, a hive mind collapsing). | battle |
 | `applyCondition` `{ tag, condition, turns }` | Puts a condition on every living enemy with that tag (a portrait destroyed mid-fight weakens the founders, B7). Battle hosts may omit it. | battle |
+| `reveal` `{ tag }` | Reveals every concealed enemy with that tag for good (B9's stalker). Battle hosts may omit it. See "Hidden units" below. | battle |
 
 The pure actions (state, bag, party, rest) are done by the runner on the session. The rest go to the scene's `StoryHost`:
 
@@ -440,7 +442,7 @@ interface StoryHost {
   wait(ms: number): Promise<void>;
   refresh(): void;                       // re-check entity and patch conditions
   field?: { moveEntity, faceEntity, warp, startBattle, openSaveMenu, openService, illustration };
-  battle?: { spawnWave, defeatTag, applyCondition?, illustration };
+  battle?: { spawnWave, defeatTag, applyCondition?, reveal?, illustration };
 }
 ```
 

@@ -41,6 +41,8 @@ export interface BattleHost {
   defeatTag(tag: string): Promise<void>;
   /** Optional building block: a condition on every living enemy with a tag. */
   applyCondition?(tag: string, condition: string, turns: number): Promise<void>;
+  /** Optional building block: reveal every concealed enemy with a tag (rules/hidden.ts). */
+  reveal?(tag: string): Promise<void>;
 }
 
 export interface StoryHost {
@@ -264,6 +266,9 @@ export class StoryRunner {
         return 'go';
       case 'applyCondition':
         if (h.battle?.applyCondition) await h.battle.applyCondition(a.tag, a.condition, a.turns);
+        return 'go';
+      case 'reveal':
+        if (h.battle?.reveal) await h.battle.reveal(a.tag);
         return 'go';
     }
   }

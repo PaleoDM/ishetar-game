@@ -101,6 +101,11 @@ describe('validation errors', () => {
     expect(r.errors.join('\n')).toContain('only allowed in a battle event');
   });
 
+  it('rejects reveal in field events', () => {
+    const r = compileWith((f) => f['events/outskirts.json'][4].actions.push({ do: 'reveal', tag: 'boss' }));
+    expect(r.errors.join('\n')).toContain('only allowed in a battle event');
+  });
+
   it('warns when an event can never run (shadowed by an unconditional one with the same trigger)', () => {
     const r = compileWith((f) => f['events/outskirts.json'].push({ id: 'sign-again', trigger: { on: 'interact', map: 'outskirts', entity: 'sign' }, actions: [{ do: 'say', lines: [{ text: 'x' }] }] }));
     expect(r.errors).toEqual([]);

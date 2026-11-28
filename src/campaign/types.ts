@@ -338,6 +338,8 @@ export interface AbilityDef {
   afterUse: AfterUse;
   friendlyFire: FriendlyFire;
   fx: FxHint;
+  /** Reveals every concealed enemy whose tile the shape covers (Lyra's Revealing Light). */
+  reveals?: boolean;
   description: string;
 }
 
@@ -492,7 +494,16 @@ export interface EncounterEnemy {
   tag?: string;
   /** Starts awake. Default false for the first wave, true for later waves. */
   awake?: boolean;
+  /**
+   * Starts concealed (B9's invisible stalker): untargetable until revealed. The list says how it can be revealed:
+   * `ability` (an ability with `reveals` covers its tile), `damage` (an area effect hurts it), `adjacent` (it is seen
+   * only while a foe stands next to it). A story `reveal` action reveals it for good whatever the list says.
+   */
+  hidden?: RevealWay[];
 }
+
+/** The ways a concealed unit can be revealed (rules/hidden.ts). */
+export type RevealWay = 'ability' | 'damage' | 'adjacent';
 
 export type WaveTrigger =
   /** When every enemy on the field is down (and the battle would otherwise be won). */
@@ -696,7 +707,9 @@ export type StoryAction =
   | { do: 'spawnWave'; wave: string }
   | { do: 'defeatTag'; tag: string }
   /** Put a condition on every living enemy with that tag (a portrait destroyed mid-fight weakens the founders, B7). */
-  | { do: 'applyCondition'; tag: string; condition: string; turns: number };
+  | { do: 'applyCondition'; tag: string; condition: string; turns: number }
+  /** Reveal every concealed enemy with that tag for good (B9: the stalker shows itself). Battle only. */
+  | { do: 'reveal'; tag: string };
 
 export interface StoryEvent {
   id: string;

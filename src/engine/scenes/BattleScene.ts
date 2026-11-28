@@ -19,6 +19,8 @@ import {
   concludeBattle,
   createBattle,
   conditionTag,
+  isConcealed,
+  revealTag,
   createRng,
   defeatTag,
   findPath,
@@ -99,6 +101,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     spawnWave: (wave: string) => this.storySpawnWave(wave),
     defeatTag: (tag: string) => this.storyDefeatTag(tag),
     applyCondition: (tag: string, condition: string, turns: number) => this.storyApplyCondition(tag, condition, turns),
+    reveal: (tag: string) => this.storyReveal(tag),
   };
 
   private overlay!: Phaser.GameObjects.Graphics;
@@ -262,7 +265,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   /** Put a unit's sprite on a tile (lying down and grey when knocked out). */
   private place(v: UnitView, x: number, y: number): void {
     const u = v.unit;
-    v.sprite.setVisible(!u.fled);
+    v.sprite.setVisible(!u.fled && !isConcealed(this.state, u));
     if (u.knockedOut) {
       v.sprite.setOrigin(0.5, 0.5).setPosition(tilePx(x) + HALF, tilePy(y) + HALF + 1).setAngle(90).setTint(0x707078).setAlpha(0.85).setDepth(tilePy(y) + 1);
       v.sprite.setFrame(mapFrameIndex('down0'));
@@ -328,7 +331,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const g = this.hpGfx;
     g.clear();
     for (const v of this.views.values()) {
-      if (v.unit.knockedOut || v.unit.fled) continue;
+      if (v.unit.knockedOut || v.unit.fled || isConcealed(this.state, v.unit)) continue;
       const barW = TILE - 2;
       const left = Math.round(v.sprite.x) - barW / 2;
       const top = Math.round(v.sprite.y) + (this.isFlyer(v.unit) ? FLYER_LIFT : 0) - 2;
@@ -353,7 +356,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       const u = st.units.find((v) => v.id === id) as Unit;
       return {
         id,
-        name: u.name,
+        name: isConcealed(st, u) ? '???' : u.name,
         portraitKey: faceKey(unitArt(u.kind, u.defId)),
         side: u.side === 'hero' ? ('hero' as const) : ('monster' as const),
         knockedOut: u.knockedOut,
@@ -391,7 +394,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   }
 
   private subjectAt(p: Point): Unit | undefined {
-    return this.state.units.find((u) => u.x === p.x && u.y === p.y && !u.knockedOut) ?? this.state.units.find((u) => u.x === p.x && u.y === p.y);
+    const seen = this.state.units.filter((u) => !isConcealed(this.state, u));
+    return seen.find((u) => u.x === p.x && u.y === p.y && !u.knockedOut) ?? seen.find((u) => u.x === p.x && u.y === p.y);
   }
 
   /** Info bar zones: unit/message text and condition icons on the left, terrain + land effect on the right. Nothing overlaps. */
@@ -749,6 +753,10 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     if (r.waveSpawned) {
       this.syncAll();
       await this.sayText('Reinforcements arrive!');
+    }
+    if (r.revealed?.length) {
+      this.syncAll();
+      await this.sayText(r.revealed.length > 1 ? 'Hidden foes are revealed!' : `${this.nameOf(r.revealed[0])} is revealed!`);
     }
     await this.unitsDown(r.knockedOut);
     return r;
@@ -1267,6 +1275,13 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     if (!units.length) return;
     this.syncAll();
     await this.sayText(units.length > 1 ? 'Reinforcements arrive!' : `${units[0].name} joins the fight!`);
+  }
+
+  private async storyReveal(tag: string): Promise<void> {
+    const ids = revealTag(this.state, tag);
+    if (!ids.length) return;
+    this.syncAll();
+    for (const id of ids) await this.sayText(`${this.nameOf(id)} is revealed!`);
   }
 
   private async storyApplyCondition(tag: string, condition: string, turns: number): Promise<void> {

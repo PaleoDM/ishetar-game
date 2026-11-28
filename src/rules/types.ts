@@ -1,4 +1,4 @@
-import type { AiProfileId, AiTier, EncounterEnemy, MoveType, Point, Side, TraitDef, WaveTrigger } from '../campaign';
+import type { AiProfileId, AiTier, EncounterEnemy, MoveType, Point, RevealWay, Side, TraitDef, WaveTrigger } from '../campaign';
 
 export type { Point, Side };
 
@@ -100,6 +100,8 @@ export interface Unit {
   tag?: string;
   /** Left the field at 0 HP instead of lying knocked out (monster.fleesAtZero). Counts as down. */
   fled?: boolean;
+  /** Concealed (rules/hidden.ts): untargetable until revealed. The ways it can be revealed; absent once it has been revealed for good. */
+  hidden?: RevealWay[];
   /** Doused (holy water): its `regenerate` trait is out for the rest of the battle. */
   doused?: boolean;
   ai: AiState;
@@ -305,6 +307,8 @@ export interface ActionResult {
   /** Reinforcements that arrived because this action cleared the field (the last foe went down). */
   waveSpawned?: string;
   waveUnitIds?: string[];
+  /** Concealed enemies this action revealed for good (an ability with `reveals`, or area damage). */
+  revealed?: string[];
   /** A terrain zone this action placed. */
   zonePlaced?: { zoneId: string; uid: string; tiles: Point[]; turns: number };
   outcome: BattleOutcome;

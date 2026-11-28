@@ -39,6 +39,7 @@ function addEnemy(s: BattleState, e: EncounterEnemy, waveId: string | null, awak
     pack: e.pack ?? (waveId ? `wave:${waveId}` : 'a'),
     awake: e.awake ?? awakeDefault,
     tag: e.tag,
+    hidden: e.hidden,
   });
   if (n > 1) unit.name = `${unit.name} ${letter(n)}`;
   s.units.push(unit);

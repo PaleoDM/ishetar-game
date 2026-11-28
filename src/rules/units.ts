@@ -1,4 +1,4 @@
-import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type MoveType, type Point, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, tuning } from '../campaign';
+import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type MoveType, type Point, type RevealWay, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, tuning } from '../campaign';
 import type { ConditionInstance, HeroProgress, LevelUpInfo, Unit } from './types';
 
 /** Ability ids a hero knows at `level` (learnset order); the first four fill the slots. */
@@ -147,6 +147,7 @@ export interface CreateMonsterOptions extends CreateUnitOptions {
   awake?: boolean;
   pack?: string;
   tag?: string;
+  hidden?: RevealWay[];
 }
 
 export function createMonsterUnit(monsterId: string, pos: Point, opts: CreateMonsterOptions = {}): Unit {
@@ -187,6 +188,7 @@ export function createMonsterUnit(monsterId: string, pos: Point, opts: CreateMon
     ai: { awake: opts.awake ?? false, lastHitBy: null, memory: [], pack: opts.pack ?? 'a' },
   };
   if (opts.tag !== undefined) u.tag = opts.tag;
+  if (opts.hidden?.length) u.hidden = [...opts.hidden];
   return u;
 }
 

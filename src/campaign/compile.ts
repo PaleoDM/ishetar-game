@@ -89,8 +89,8 @@ type RawEntity = { id: string } & Record<string, unknown>;
 
 /** Battle-scoped triggers run inside the battle scene; everything else runs on the field. */
 const BATTLE_TRIGGERS = new Set<Trigger['on']>(['battleStart', 'round', 'unitDown']);
-const BATTLE_ACTIONS = new Set<StoryAction['do']>(['say', 'ask', 'if', 'setFlag', 'clearFlag', 'setVar', 'addVar', 'giveItem', 'takeItem', 'spawnWave', 'defeatTag', 'applyCondition', 'wait', 'run']);
-const FIELD_ONLY_FORBIDDEN = new Set<StoryAction['do']>(['spawnWave', 'defeatTag', 'applyCondition']);
+const BATTLE_ACTIONS = new Set<StoryAction['do']>(['say', 'ask', 'if', 'setFlag', 'clearFlag', 'setVar', 'addVar', 'giveItem', 'takeItem', 'spawnWave', 'defeatTag', 'applyCondition', 'reveal', 'wait', 'run']);
+const FIELD_ONLY_FORBIDDEN = new Set<StoryAction['do']>(['spawnWave', 'defeatTag', 'applyCondition', 'reveal']);
 
 export function compileCampaign(folderId: string, files: CampaignFiles, catalogInput: unknown): CompileResult {
   const errors: string[] = [];
@@ -361,6 +361,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (a.condition) def.condition = rider(a.condition, `${where} condition`);
     if (a.cleanse) def.cleanse = { count: a.cleanse.count, kinds: a.cleanse.kinds, ...(a.cleanse.ids ? { ids: a.cleanse.ids } : {}) };
     if (a.zone) def.zone = { ...a.zone };
+    if (a.reveals) def.reveals = true;
     abilities[id] = def;
   }
 
@@ -671,6 +672,9 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
             if (![...encs].some((e) => encounters[e]?.waves.some((wv) => wv.id === a.wave))) err(w2, `no wave "${a.wave}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);
             break;
           case 'defeatTag':
+            if (![...encs].some((e) => encounterTags(e).has(a.tag))) err(w2, `no enemy tagged "${a.tag}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);
+            break;
+          case 'reveal':
             if (![...encs].some((e) => encounterTags(e).has(a.tag))) err(w2, `no enemy tagged "${a.tag}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);
             break;
           case 'applyCondition':
