@@ -781,3 +781,20 @@ The two drawing fixes are shared, so the Chapter 1 NPC (`PAL`) changes too: same
 - **The cup:** a gold goblet in her right hand, the viewer's left from the front, its own outlined layer. From behind it moves to the viewer's right (shifted a column, since the mirror turns about 11.5). In profile the near arm is its own layer and holds the cup forward. Karna's staff is gone.
 
 **Measured:** silhouette IoU 0.74–0.84 and ink IoU 0.28–0.34 against Karna r1, inside the range for two different SF2 characters (the first front frames sat at 0.86, the range's p90, so the hem was belled out). 10–11 colours, ink share 47% (the back view 40%), cluster 2.2 px, highlight L 193–241 (the pearls are the only near-white).
+
+### High Priest Hiccup (`npc_hiccup.py`), the palace relearner
+
+**Base:** town folk, row 2 (the short old man with a staff). His height (19 rows from the hood to the shadow) is the base's, which suits a gnome beside the human cast. The down and up pairs run low then high; the side pair is a stride then a pass.
+
+**Design sources:** `npcs.json` ("a gnome, High Priest of the Raven Queen at Emberspost, and the one healer in the palace the party can trust with a bed"; rest, save, relearner), canon-reference (the Duchess's three healers, S15), `c5-palace.json` ("The Raven Queen keeps this temple open to anyone who is tired. Sit down.").
+
+**Assumptions (no portrait):** violet robes, white hair and gold trim, after the game's placeholder palette for him; a raised hood; a raven perched on his staff for the Raven Queen; the big nose and bushy brows for a gnome.
+
+**Kept from the base:** the short, robed build, the long white beard and the staff carried upright, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** a raised violet hood (its light pair: lit and mid), bushy white brows over 1×2 eyes, a three-pixel nose over a white mustache, a long beard to mid-chest with grey strands. The head is the lightest part of him.
+- **Robe:** dark violet with a gold stole either side of the beard, wide sleeves, round toes under the hem, ink folds (the back's added with `mon_kit.streaks()`). The robe's lit tone is the hood's middle; both are lit by `mon_kit.light()`.
+- **Staff:** gold, in his left hand, the viewer's right from the front (the base carries it on the other side), with the hand closing over the shaft as its own layer. A raven perches on the knob: a gold beak, a white eye, a dark body. In profile he holds it upright in front of him, the near arm its own layer crossing in front of the beard.
+
+**Measured:** silhouette IoU 0.72–0.77 and ink IoU 0.24–0.31 against town folk r2, inside the range for two different SF2 characters. 9–10 colours, ink share 47%, cluster 2.9 px (over SF2's p90: the robe's back and the hood are broad violet areas even with the folds), highlight L 247.

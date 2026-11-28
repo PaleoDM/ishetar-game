@@ -265,6 +265,20 @@ NPCS = {
             "  in it is the poison. Crimson and gold follow the game's placeholder.",
         ],
     },
+    "hiccup": {
+        "name": "High Priest Hiccup", "base": ("town-folk", 2), "base_name": "town folk (the short old man with a staff)",
+        "note": "High Priest Hiccup, the gnome priest of the Raven Queen: a raised violet hood, bushy white brows, a big nose, a long white beard, a dark violet robe with a gold stole, a gold staff in his left hand with a raven perched on its knob.",
+        "sources": [
+            "canon-reference: Vicar Xona, Father Assam, High Priest Hiccup, the Duchess's",
+            "  three healers (S15). Hiccup's temple is the rest point in Ch5-6.",
+            "npcs.json: a gnome, High Priest of the Raven Queen at Emberspost, and the one",
+            "  healer in the palace the party can trust with a bed. Rest, save, relearn.",
+            "c5-palace: \"The Raven Queen keeps this temple open to anyone who is tired.",
+            "  Sit down.\"",
+            "No portrait exists: a fresh design. The raven on the staff says the Raven",
+            "  Queen; the violets, white hair and gold follow the game's placeholder.",
+        ],
+    },
     "sombra-guest": {
         "name": "Sombra (guest)", "module": "npc_sombra", "pal": "GUEST_PAL",
         "base": ("kazin", 0), "base_name": "Kazin (the hooded mage)",
