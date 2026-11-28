@@ -59,6 +59,21 @@ NPCS = {
             "  the apron and hammer say the gear service.",
         ],
     },
+    "sombra": {
+        "name": "Sombra", "base": ("kazin", 0), "base_name": "Kazin (the hooded mage)",
+        "portrait": os.path.join(PORTRAITS, "Sombra Portrait.png"),
+        "note": "Sombra, the tabaxi librarian: a black cat's head with gold slit eyes and whiskers, an umber robe with gold trim and its hood down, a gold staff with a glowing orb in her right hand, a scroll in her left, a tail.",
+        "sources": [
+            "canon-reference: tabaxi librarian and assistant at the mage academy,",
+            "  Rooker's foil. Later Headmistress (S1).",
+            "npcs.json: precise, amused, and always counting overdue books. The",
+            "  relearner: she helps heroes recall what they have learned.",
+            "c1-services: \"Back so soon? Choose carefully. Books are cheaper than regret.\"",
+            "The old portrait: a black cat, gold eyes, a dark robe with gold trim and the",
+            "  hood down, a gold staff with a glowing orb, a scroll.",
+            "The tail is mine: tabaxi have one, and the bust portrait can't show it.",
+        ],
+    },
 }
 
 

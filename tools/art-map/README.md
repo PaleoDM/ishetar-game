@@ -330,3 +330,20 @@ First drafts for the morning review, drawn the heroes' way: a base body from Shi
 - **Hammer:** a smith's hammer, hanging head-down in his right hand. Randolf holds his axe up, so the weapon's shape and place both change. In profile the near arm and the hammer hang behind the beard.
 
 **Measured:** silhouette IoU 0.70–0.81 and ink IoU 0.26–0.31 against Randolf r0, inside the range for two different SF2 characters. Cluster 2.5 px. Ink share 42%, and one front frame (36.9%) sits just under SF2's minimum (37.3%): his front is a wide coat and apron. 11 colours.
+
+### Sombra (`npc_sombra.py`)
+
+**Base:** Kazin, row 0 (the hooded mage with an orb staff). The down and up pairs run low (f6, f0) then high (f7, f1). The side pair is a stride (f2, low) and a pass (f3, high), the reverse of the heroes' side order, kept as Kazin has it.
+
+**Design sources:** the old portrait (`Monster Portraits/Sombra Portrait.png`), canon-reference (the tabaxi librarian at the mage academy, Rooker's foil), `npcs.json` and `c1-services.json`.
+
+**Kept from the base:** a small robed caster's proportions, a staff carried upright at the side, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** a black cat's head with pointed ears and a lit crown. Gold eyes with black slit pupils (each eye one gold pixel and one ink pixel, two rows tall), a whisker either side, a short muzzle in profile. Kazin's hood and face are gone, and her hood is down, bunched at her neck.
+- **Body:** an umber robe whose gold-trimmed front reads as a Y on her chest, a gold hem, a belt.
+- **Staff:** gold, topped with a glowing orb (the sprite's highlight). It's in her right hand, the other side from Kazin's. In profile it's its own layer, upright in front of her.
+- **Scroll:** in her left paw.
+- **Tail:** a black tail curls out from under the hem in the back and side views. The bust portrait can't show it, but tabaxi have one.
+
+**Measured:** silhouette IoU 0.67–0.77 and ink IoU 0.22–0.28 against Kazin r0, inside the range for two different SF2 characters. The side pass sits just under the ink p10 (0.24), which means further from the base. Cluster 2.6 px. 9 colours (she's mostly black fur and umber).
