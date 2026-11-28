@@ -39,6 +39,14 @@ CHARS = {
                 "tabard, fists at its sides, a square plinth. A statue doesn't walk: frame B is the fire's second "
                 "flicker and the stone holds still.",
     },
+    "lemure": {
+        "name": "Lemure", "module": "ch1_lemure", "orig": "Lemure", "hero": "rooker",
+        "base": ("enemy", "mud-man", [2, 3, "4m", "5m", 4, 5, 0, 1]), "base_name": "the mud man (enemies), map-size frames",
+        "note": "A shambling mound of brown devil-flesh: a hump of a head with a melting face (two hollow eyes drooping "
+                "at their outer corners, a moaning open mouth), sloped shoulders, long arms hanging away from the body "
+                "with clawed hands, a lumpy mass spreading to the ground like a skirt. The walk: the mound bobs and its "
+                "base ripples.",
+    },
 }
 
 
