@@ -54,5 +54,7 @@ export interface HeroRef {
   variants: readonly HeroVariant[];
   /** The player's portrait, relative to Archive/Ishetar Web Game/Art Assets/ (read-only, D-067). */
   source: string;
+  /** The original game's front sprite (AI-made, reference only: redrawn, never copied), same root. */
+  sprite?: string;
   notes: { kept: readonly string[]; simplified: readonly string[]; dropped: readonly string[] };
 }
