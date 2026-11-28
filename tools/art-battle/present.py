@@ -137,6 +137,11 @@ HEROES = {
              "Repainted: a copper bob with the elf ear up and out, a cheek sliver, the slim gold pauldron, grey mail, "
              "the white surcoat with the gold sun on its back, cut at the knee, folds and trim, brown boots with gold cuffs, the sun morningstar. "
              "Cast: the idle body with the arm redrawn raised."),
+    "rooker": ("Rooker attack-scene sprite, reskin pass 1 (96x96, facing left, three-quarters from behind). "
+               "Base body: Shining Force II Kazin, mage row (pose and proportions only)",
+               "Repainted: the floppy light-blue star hat with its tip flopping back, long grey hair in locks, the beard's edge under the brim, "
+               "the navy star robe with new folds (Kazin's satchel, strap and brown hair are gone), bony hands with gold nails; spell sparks. "
+               "Cast: the arms redrawn in a raised V clear of the hat."),
 }
 
 if __name__ == "__main__":

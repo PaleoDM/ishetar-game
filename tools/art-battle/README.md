@@ -8,7 +8,7 @@ Attack-scene sprites drawn as palette-keyed grids, reskinned from Shining Force 
 | `study.py` | The grammar's numbers: per-sprite metrics, idle against attack, light. |
 | `board.py`, `ruler.py`, `zoom.py` | Scratch views: sprites side by side, ruled sprites, a ruled crop of one of our frames. Write to `out/`. |
 | `bgrid.py` | The grid toolkit: the base underpainting (`from_base`, every base colour mapped to a key or refused), patches, strokes and fills, flat fills, layered parts with their own ink ring, mail rings, the SF2 outline, previews. |
-| `lyra.py` | Lyra's frames: idle, attack, cast. `python3 -I lyra.py idle 40 20 70 60` prints a ruled box of a frame. |
+| `lyra.py`, `rooker.py`, ... | Each hero's frames (idle, attack, and cast for the casters). `python3 -I lyra.py idle 40 20 70 60` prints a ruled box of a frame. |
 | `measure.py` | Colours, edge ink, ink share, clusters, dabs, size beside the SF2 references' ranges, and the base-overlap check. `python3 -I measure.py lyra`. |
 | `present.py` | The review sheet: `python3 -I present.py lyra` writes `.snaps/art/battle/lyra-battle-pass1.png` (outside git). |
 
@@ -50,3 +50,35 @@ Sarah over Karna and Frayja: Karna's monk row is the same body under another pal
 - **Two different SF2 characters:** idle frames sit at silhouette p10–p90 0.33–0.67 and ink 0.10–0.19. Each idle frame's closest other character is at 0.59–0.84 and 0.15–0.27.
 - **Attack frames:** pairs sit at 0.30–0.54 and 0.08–0.14. The closest other character is at 0.46–0.64 (max 0.67) and ink 0.11–0.16 (max 0.18).
 - **Reading:** Lyra is as close to Sarah as an SF2 character is to another character in a similar pose. The kept pose accounts for that, and the line work inside is new.
+
+## Provenance: Rooker, pass 1 (D-103)
+
+**Base:** Shining Force II, Kazin, the mage row (`art-reference/sf2/full/kazin.png`).
+
+| Rooker frame | Base sprite |
+|---|---|
+| idle | Kazin 0 (mage idle, one hand raised) |
+| attack (key) | Kazin 3 (leaning in, both hands thrust forward) |
+| cast | Kazin 2 (both arms raised). The arms are redrawn in a wider V, clear of the hat. |
+
+**Why Kazin over Tyrin:** Tyrin's mage row is the same body under another palette. Either works; Kazin's slim mage has no staff, and casts from the hands, which is Rooker.
+
+**Kept from the base:** the pose (the stance, the forward lean, the raised arms), the robe's length and the hand positions.
+
+**Repainted or drawn new:**
+- **Palette:** 11 colours after his approved map sprite (Rooker B), on the Mega Drive's 8 levels. The hat's mid is the robe's light, and the hair's grey shades his skin. Only the ink is shared with the base.
+- **Hat:** the floppy light-blue star hat, a code-drawn part. It has a wide brim, the cone leaning back, and the tip flopping over to the back and drooping. Gold stars and two five-pixel stars, a crease where the cone meets the brim. It replaces Kazin's hood and brown hair, so the top of the silhouette is new.
+- **Hair and beard:** long grey hair in locks hanging from under the brim, each its own length, tapering and darker at the tips. The beard's edge pokes out under the brim at the front.
+- **Robe:** navy, flat-filled with the base's inner lines removed. It has a lit left edge, a dithered shadow side, my own sleeve lines and folds (dark creases turning to ink low down), a dark hem and strewn gold stars. Kazin's satchel and strap are gone. The robe is narrowed by 3–4 columns below the waist (Rooker B is gaunt).
+- **Hands:** bony, with gold nails, drawn new. In the attack they're palms out, with spell sparks. In the cast they're open, on bare forearms, the sleeves slipping back.
+
+**Measured** (`python3 -I measure.py rooker`):
+
+| Frame | Silhouette IoU vs base | Ink IoU vs base |
+|---|---|---|
+| idle (Kazin 0) | 0.72 | 0.19 |
+| attack (Kazin 3) | 0.70 | 0.20 |
+| cast (Kazin 2) | 0.65 | 0.20 |
+
+- **Idle:** inside the range for an SF2 character's closest other character in a similar pose (silhouette 0.59–0.84, ink 0.15–0.27).
+- **Attack:** slightly closer than that range's maximum (0.67 and 0.18). The robe's outline follows Kazin's forward lean and its flared hem; that's the weakest point of the reskin.
