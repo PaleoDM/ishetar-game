@@ -175,3 +175,26 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.02-0.03, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.14-0.15, against 0.13-0.29.
 - **Density:** mean cluster 3.7 px, 467 one-pixel clusters (SF2: 2.3-5.3 px, 296-667).
+
+## Provenance: Lady Rowena, pass 1 (D-103, by hand; Chapter 1)
+
+**Base:** Shining Force II, Eric, `art-reference/sf2/full/eric.png`, not mirrored.
+
+**Kept from the base (construction only):**
+- a near-frontal head filling the frame, the crown cut by the top edge
+- pointed ears out at both sides at eye level
+- the chin at row 54 over an armoured collar
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of her own, after the map sprite: deep brown skin, black locs, silver plate, the purple imperial tabard, gold. The locs' lit tone is the plate's darkest and their sheen the plate's mid; the skin's mid is the gold's shade; the skin's line is the window's leading.
+- **Hair:** long black locs tied up high with a gold binding across the crown, falling down both sides past the jaw, one loc in front of the far temple, gold cuffs on a few. Each loc is a hand-placed four-pixel rope that twists in four-row beads. Eric has short brown hair with a swept fringe.
+- **Face:** a woman's, deep brown, with a stern level gaze: straight brows lowered at the inner ends, dark brown almond eyes under a heavy lash, a broad nose, full closed lips, a gold earring on each ear. Eric is a fair young man with round blue eyes.
+- **Ears:** long and pointed, the near one lit, the far one in shadow; redrawn as leaves with the inner ear marked.
+- **Expressions:** the talking mouth (teeth, a dark interior, the tongue) and the closed eyes (lids, a crease, the lash a downward arc) are new drawings.
+- **Below the jaw:** silver pauldrons in lames at both corners, a plate gorget, and the purple tabard with a gold neckline and the Lawbearer's scales. Eric wears a dark collar with gold trim.
+- **Backdrop:** a leaded stained-glass window in diamond panes, after the character art. Eric's is a flat green.
+
+**Measured** (`python3 -I measure.py out/rowena-portrait.png --base eric`):
+- **Ink only (L < 30):** 0.10, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.21, against 0.13-0.29. The dark locs fall under the cut where Eric's hair and collar do.
+- **Density:** mean cluster 3.9 px, 420 one-pixel clusters. **Contrast:** the luminance spread is 51, under SF2's 65-81, as the palette is dark by design (deep skin, black locs).
