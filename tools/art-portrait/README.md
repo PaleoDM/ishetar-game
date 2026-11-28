@@ -619,3 +619,26 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.08-0.10, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.16-0.18, against 0.13-0.29.
 - **Density:** mean cluster 5.3 px and 302 one-pixel clusters, both outside SF2's p10-p90 (smooth: the hood's bands and the beard's locks are broad). **Contrast:** the luminance spread is 72.1.
+
+## Provenance: Vicar Xona, pass 1 (D-103, by hand; Chapters 5-6)
+
+**Base:** Shining Force II, Eric, `art-reference/sf2/full/eric.png`, not mirrored (Lady Rowena stands on the same base; the two share only the construction). No character art exists; the design follows her map sprite (`npc_xona.py`: near-black hair drawn back into a plait, a moon-grey circlet with a white crescent, grey-green skin, small tusks, pointed ears, a midnight-blue robe with a moon-grey collar) and the canon: the half-orc Moonweaver, the Duchess's healer of the Moon, "watchful and quiet" (`npcs.json`); "I weave the moon into her sleep, not into her wine" (`c5-palace.json`).
+
+**Kept from the base (construction only):**
+- a near-frontal head filling the frame, pointed ears out at both sides at eye level
+- a strong jaw tapering to the chin at row 56, a collar under it
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 14 colours of her own, after the map sprite. The hair's mid is the skin's line; the hair's sheen is the moon-grey's shade; the robe's shade is the night; white is the crescent, the tusks, the moon, the stars and the catchlights; the amber of her eyes is her one warm colour. The ink is a blue-black.
+- **Hair:** near-black, combed straight back from a centre parting, strand lines running up and out from it and a sheen band of short strands across the crown on the near side; drawn back into a plait that comes over the near shoulder (hand-placed links, `pgrid.leaf`, leaning one way and the other). Eric's hair is brown and loose.
+- **Ears:** long half-orc ears placed as leaves, out through the hair at both sides, the far one a step darker.
+- **Circlet:** a moon-grey band across the brow with a white crescent standing on it.
+- **Face:** a half-orc's, grey-green, watchful: level dark brows lifting a little at the outer ends, amber eyes narrowed under a heavy upper lid, a broad flat nose, a firm closed mouth with two small white tusks rising from the lower lip; single dabs of the next tone across the skin's planes (`pores()`), the shade along the far side and under the jaw. Eric has round blue eyes and a smile.
+- **Expressions:** the talking mouth (teeth between the tusks, a dark interior) and the closed eyes (lids in skin, the lash a line) are new drawings.
+- **Below:** the midnight-blue robe at the shoulders with a moon-grey collar standing round the neck.
+- **Backdrop:** night, grained with a lighter blue, a few stars and a crescent moon glowing in the top-right corner. Eric's is a green field.
+
+**Measured** (`python3 -I measure.py out/xona-portrait.png --base eric`):
+- **Ink only (L < 30):** 0.06, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.23, against 0.13-0.29 (the night's blue falls under the cut where Eric's outline does).
+- **Density:** mean cluster 5.6 px (over SF2's p90: the face is a broad plane), 356 one-pixel clusters. **Contrast:** the luminance spread is 61.7, under SF2's p10 (64.8) and inside its range.
