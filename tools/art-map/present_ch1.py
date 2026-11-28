@@ -136,10 +136,10 @@ CHARS = {
     "quetzi": {
         "name": "Quetzi", "module": "ch1_quetzi", "orig": "Quetzi", "hero": "lyra",
         "base": ("enemy", "hydra", [2, 3, "4m", "5m", 4, 5, 0, 1]), "base_name": "the hydra (enemies), map-size frames",
-        "note": "A feathered serpent: teal scales coiled on the ground in three loops with the tail curling up, a cream "
-                "belly up the front of its rising neck, a slim dragon's head with a crest of small gold horns and "
-                "yellow eyes, and great golden wings of feathers spread behind it, yellow fading to orange and red at "
-                "the tips. The sway: the neck, head and wings rise 1 px while the coils stay on the ground.",
+        "note": "A feathered serpent, upright: its body rises tall and thick from a compact base of teal coils, a broad "
+                "cream belly up its front, small hands at its chest, the head high with a crest of small gold horns and "
+                "yellow eyes, and great golden wings spread behind its upper body, yellow fading to orange and red at "
+                "the tips. The sway: the body, head and wings rise 1 px while the coils stay on the ground.",
     },
     "treasure-chest": {
         "name": "Treasure chest", "module": "ch1_treasure_chest", "orig": "Treasure Chest", "hero": "vicas",

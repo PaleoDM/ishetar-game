@@ -1,6 +1,6 @@
 """Quetzi, 24x24, Q-27: the user's own sprite of it from the original game (Art Assets/Monster Sprites/Quetzi *.png)
-redrawn to the map-sprite grammar. A feathered serpent: teal scales coiled on the ground, a cream belly up the front
-of its rising neck, a slim dragon's head with a crest of small gold horns and yellow eyes, small clawed hands at its
+redrawn to the map-sprite grammar. A feathered serpent: upright, its body rising tall and thick from teal coils, a
+broad cream belly up its front, a slim dragon's head with a crest of small gold horns and yellow eyes, small clawed hands at its
 chest, and great golden wings of feathers spread behind it, yellow at the top fading to orange and red at the tips.
 Base for pose, proportions and the sway: Shining Force II's hydra (enemies/hydra.png, the map-size frames), the
 serpent coiled on the ground with its neck raised (D-103).
@@ -44,110 +44,110 @@ def flip12(rows):
 
 
 # ---------------------------------------------------------------- down A (base: the hydra's down)
-# The wings spread behind, their feathers in rows: yellow along the top, orange, the red-orange tips hanging in a
-# fringe. The head with its gold crest, the eyes yellow with ink pupils, the snout; the neck rising out of the coils
-# with its cream belly, the small hands at the chest; the coils heaped on the ground, scaled, the seams in shade.
-WINGS_DOWN = K.rows(1, *sym(
-    "..YY.........",
-    ".YYYOY.......",
-    ".YOYOOY......",
-    ".OYOOYOY.....",
-    "..ROOYOYY....",
-    "..RORYOOY....",
-    "...RORYOY....",
-    "....RRORY....",
-    ".....R.RR....",
+# Upright: the body rises tall and thick from a compact base of coils and is most of the frame. The broad cream belly
+# runs up its front in plates; the small hands at its chest; the head high, its gold crest, the yellow eyes with
+# their pupils turned in, the snout. The wings spread wide behind the upper body, their feathers in rows: yellow
+# along the top, orange, the red-orange tips in a fringe. The coils heap round its base, the tail's tip curling up
+# at its left (the viewer's right).
+WINGS_DOWN = K.rows(0, *sym(
+    "...Y.........",
+    "..YYY........",
+    ".YYOYY.......",
+    ".YOYOYY......",
+    ".OYOYOYY.....",
+    ".OOYOYOY.....",
+    ".ROOYOYO.....",
+    "..ROOYOY.....",
+    "..RROOYO.....",
+    "...RROOY.....",
+    "...R.RRO.....",
+    ".....R.R.....",
 ))
 HEAD_DOWN = K.rows(0, *sym(
     ".........Y...",
-    ".........YY..",
-    "..........tTT",
+    ".........YtTT",
     ".........tTTT",
-    ".........TY#T",
-    ".........tTTT",
-    "..........tTn",
+    "........tTTTT",
+    "........tTY#T",
+    "........tTTTT",
+    ".........tnTn",
 ))
-NECK_DOWN = K.rows(7, *sym(
-    "..........tTC",
-    "..........tTC",
-    ".........TtcC",
-    "........Tt#tC",
-    "..........tTC",
-    "..........tTc",
+BODY_DOWN = K.rows(7, *sym(
+    ".........tTCC",
+    "........tTCcC",
+    "........tTCCC",
+    "......tTtTCcC",
+    ".......TttTCC",
+    "........tTCcC",
+    "........tTCCC",
+    ".......ttTCcC",
+    ".......tTtCCC",
+    ".......tTtCcC",
+    "......tTtTCCC",
+    "......ttTtCcC",
 ))
-# the coils heaped in three loops, each its own layer so the seams between them are ink: the top loop the neck
-# rises from, the middle one, the big one on the ground; the cream belly shows along each loop's underside
-LOOP_TOP = K.rows(12,
-    "..........tTTTTTTt......",
-    ".........TtTtTtTtTt.....",
-    ".........ttntntntnt.....",
-    "..........nCcCcCcn......",
-)
-LOOP_MID = K.rows(14,
-    ".......TTTTTTTt.........",
-    ".....TtTtTtTtTtTt.......",
-    "....tTtTtTtTtTtTt.......",
-    "....ttntntntntntn.......",
-    ".....nCcCcCcCcCn........",
-)
-LOOP_BOT = K.rows(17,
-    "....TTTTTTTTTTTTTTTt....",
-    "..TtTtTtTtTtTtTtTtTtTt..",
-    "..tTtTtTtTtTtTtTtTtTtT..",
+COILS_DOWN = K.rows(17,
+    "...tTTTt.........tTTTt..",
+    "..TtTtTt.........tTtTtT.",
+    "..tTtTtTTTTTTTTTTTtTtTt.",
     "..ttntntntntntntntntnt..",
     "...nCcCcCcCcCcCcCcCcn...",
 )
-# the tail's tip, out from behind the coils and curling up at its left (the viewer's right)
-TAIL_DOWN = K.rows(12,
+TAIL_DOWN = K.rows(13,
     "......................T.",
     ".....................tT.",
     ".....................tT.",
     "....................tTt.",
-    "...................tTt..",
-    "..................tTt...",
 )
 
-
-# up A: from behind. The back of the head with its crest, the neck's scales without the belly, the coils with the
-# tail now at the viewer's left; the wings spread from its back, in front of it from here.
+# up A: from behind. The back of the head with its crest, the body's back in scales with the ridge of its spine, the
+# wings spread from its back (in front of it from here), the coils round its base, the tail now at the viewer's left.
 HEAD_UP = K.rows(0, *sym(
     ".........Y...",
-    ".........YY..",
-    "..........tTT",
+    ".........YtTT",
     ".........tTTT",
-    ".........tTtT",
-    ".........ttTt",
-    "..........nnt",
+    "........tTTTT",
+    "........tTtTT",
+    "........ttTtT",
+    ".........tntn",
 ))
-NECK_UP = K.rows(7, *sym(
-    "..........tTt",
-    "..........tTT",
-    ".........TtTt",
-    "........Tt#tT",
-    "..........tTt",
-    "..........tTT",
+BODY_UP = K.rows(7, *sym(
+    ".........tTtn",
+    "........tTtTn",
+    "........tTtTn",
+    "......tTtTtTn",
+    ".......TtTtTn",
+    "........tTtTn",
+    "........tTtTn",
+    ".......ttTtTn",
+    ".......tTtTtn",
+    ".......tTtTtn",
+    "......tTtTtTn",
+    "......ttTtTtn",
 ))
 
-# right A: three-quarter, facing right. The head held high, facing the way it goes: the crest swept back, one yellow
-# eye, the long snout; the neck curving down in an S to the coils, the cream belly on its front; the near wing
-# spread back and up, the far wing's tips above it; the coils heaped on the ground, the tail's tip curling up behind.
+# right A: three-quarter, facing right. The body rising tall, the cream belly down its front; the head high, facing
+# the way it goes, the crest swept back, one yellow eye, the snout; the near wing spread back and up, the far wing's
+# tips past its neck; the coils round its base, the tail's tip curling up behind.
 WING_SIDE = K.rows(0,
     "..YY....................",
     ".YYYOY..................",
     ".YOYOOY.................",
     ".OYOOYOY................",
-    "..ROOYOYY...............",
+    ".OROOYOYY...............",
     "..RORYOOYY..............",
-    "...RORYOYY..............",
-    "....RRORYY..............",
-    ".....R.RRY..............",
+    "..RROORYOY..............",
+    "...RORROYY..............",
+    "....RRORRY..............",
+    ".....R.RRO..............",
+    ".......R.R..............",
 )
 FAR_WING_SIDE = K.rows(0,
-    ".........YY.............",
-    "........YOYO............",
-    ".........ROR............",
+    "..........YY............",
+    ".........YOYO...........",
+    "..........ROR...........",
 )
-HEAD_SIDE = K.rows(1,
+HEAD_SIDE = K.rows(0,
     "...........Y.Y..........",
     "...........YtTT.........",
     "..........tTTTTTt.......",
@@ -155,41 +155,32 @@ HEAD_SIDE = K.rows(1,
     "..........tTTTTTTTTn....",
     "...........ttnnTTn......",
 )
-NECK_SIDE = K.rows(7,
-    "............tTC.........",
-    "............tTCC........",
+BODY_SIDE = K.rows(6,
     "...........tTCC.........",
-    "..........tTCc..........",
-    ".........tTCC...........",
-    ".........tTCC...........",
+    "...........tTCC.........",
+    "..........tTtCCC........",
+    "..........tTtCcC........",
+    "..........tTtCCCT.......",
+    "..........tTtCcCt.......",
+    ".........tTtTCCC........",
+    ".........tTtTCcC........",
+    ".........tTtTCCC........",
+    ".........ttTtCcC........",
+    "........tTtTtCCC........",
+    "........ttTtTCcC........",
 )
-LOOP_TOP_SIDE = K.rows(12,
-    ".......tTTTTTTt.........",
-    "......TtTtTtTtTt........",
-    "......ttntntntnt........",
-    ".......nCcCcCcn.........",
+COILS_SIDE = K.rows(17,
+    "....tTTTt.......tTTTt...",
+    "...TtTtTt.......tTtTtT..",
+    "...tTtTtTTTTTTTTTtTtTt..",
+    "...ttntntntntntntntnt...",
+    "....nCcCcCcCcCcCcCcn....",
 )
-LOOP_MID_SIDE = K.rows(14,
-    "..........TTTTTTTt......",
-    "........TtTtTtTtTtT.....",
-    "........tTtTtTtTtTt.....",
-    "........ttntntntntn.....",
-    ".........nCcCcCcCn......",
-)
-LOOP_BOT_SIDE = K.rows(17,
-    "....TTTTTTTTTTTTTTTt....",
-    "..TtTtTtTtTtTtTtTtTtTt..",
-    "..tTtTtTtTtTtTtTtTtTtT..",
-    "..ttntntntntntntntntnt..",
-    "...nCcCcCcCcCcCcCcCcn...",
-)
-TAIL_SIDE = K.rows(12,
+TAIL_SIDE = K.rows(13,
     ".T......................",
     ".Tt.....................",
     ".Tt.....................",
     ".tTt....................",
-    "..tTt...................",
-    "...tTt..................",
 )
 
 
@@ -203,19 +194,15 @@ def close_top(rows):
 
 
 def build():
-    loops = (LOOP_MID, LOOP_BOT)
-    loops_up = tuple(flip12(l) for l in loops)
-    side_loops = (LOOP_MID_SIDE, LOOP_BOT_SIDE)
-    # the sway (B): the neck, the head and the wings rise 1 px; the coils stay on the ground
+    # the sway (B): the body, head and wings rise 1 px; the coils and the tail stay on the ground
     fr = {
-        "down_a": K.stack(WINGS_DOWN, TAIL_DOWN, NECK_DOWN, LOOP_TOP, *loops, HEAD_DOWN),
-        "down_b": close_top(K.stack(up1(WINGS_DOWN), TAIL_DOWN, up1(NECK_DOWN), LOOP_TOP, *loops, up1(HEAD_DOWN))),
-        "up_a": K.stack(flip12(TAIL_DOWN), NECK_UP, flip12(LOOP_TOP), *loops_up, HEAD_UP, WINGS_DOWN),
-        "up_b": close_top(K.stack(flip12(TAIL_DOWN), up1(NECK_UP), flip12(LOOP_TOP), *loops_up, up1(HEAD_UP),
-                                  up1(WINGS_DOWN))),
-        "right_a": K.stack(FAR_WING_SIDE, WING_SIDE, TAIL_SIDE, NECK_SIDE, LOOP_TOP_SIDE, *side_loops, HEAD_SIDE),
-        "right_b": close_top(K.stack(up1(FAR_WING_SIDE), up1(WING_SIDE), TAIL_SIDE, up1(NECK_SIDE), LOOP_TOP_SIDE,
-                                     *side_loops, up1(HEAD_SIDE))),
+        "down_a": K.stack(WINGS_DOWN, TAIL_DOWN, BODY_DOWN, COILS_DOWN, HEAD_DOWN),
+        "down_b": close_top(K.stack(up1(WINGS_DOWN), TAIL_DOWN, up1(BODY_DOWN), COILS_DOWN, up1(HEAD_DOWN))),
+        "up_a": K.stack(flip12(TAIL_DOWN), BODY_UP, flip12(COILS_DOWN), HEAD_UP, WINGS_DOWN),
+        "up_b": close_top(K.stack(flip12(TAIL_DOWN), up1(BODY_UP), flip12(COILS_DOWN), up1(HEAD_UP), up1(WINGS_DOWN))),
+        "right_a": K.stack(FAR_WING_SIDE, WING_SIDE, TAIL_SIDE, BODY_SIDE, COILS_SIDE, HEAD_SIDE),
+        "right_b": close_top(K.stack(up1(FAR_WING_SIDE), up1(WING_SIDE), TAIL_SIDE, up1(BODY_SIDE), COILS_SIDE,
+                                     up1(HEAD_SIDE))),
     }
     return K.finish(fr, SHADOW)
 

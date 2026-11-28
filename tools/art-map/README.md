@@ -1144,7 +1144,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Hell hound | `ch1_hell_hound.py` | the hell hound (`enemies/hell-hound.png`), via the death dog's body | the same hound with one head | 0.60-0.66 / 0.25-0.29 | 8-9 |
 | Vessan | `ch1_vessan.py` | Chaz row 0 (the robed wizard), as pass 1 | a robed caster's proportions, the robe to the feet | 0.68-0.79 / 0.16-0.30 | 11-12 |
 | Meris | `ch1_meris.py` | town folk row 3 (the young woman), as pass 1 | a slim young woman in a long dress | 0.70-0.84 / 0.24-0.28 | 11 |
-| Quetzi | `ch1_quetzi.py` | the hydra (`enemies/hydra.png`, map-size frames) | SF2's serpent coiled on the ground, its neck raised | 0.63-0.72 / 0.18-0.28 | 9 |
+| Quetzi | `ch1_quetzi.py` | the hydra (`enemies/hydra.png`, map-size frames) | SF2's serpent coiled on the ground, its neck raised | 0.65-0.74 / 0.18-0.24 | 9 |
 | Treasure chest | `ch1_treasure_chest.py` | none: no SF2 chest is among the references | drawn at the frame's scale, as broad as a hero's shadow | (no base) | 7-8 |
 
 ### Pelor's statue (`ch1_pelor.py`)
@@ -1247,8 +1247,9 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 
 - **Design source:** `Quetzi *.png`: a feathered serpent, teal scales coiled on the ground, a cream belly up the front of its rising body, a slim dragon's head with a crest of small gold horns and yellow eyes, small hands at its chest, and great golden wings of feathers spread behind it, yellow fading to orange and red at the tips. No sprite of it was drawn before this.
 - **Kept from the base:** the serpent heaped in coils on the ground with its neck raised, and the sway's timing.
-- **Drawn by hand:** the head and its crest, the neck with its cream belly and small hands, the coils as three loops, each its own layer so ink parts them, set off-centre so they read as winding, not stacked (a lit top, a shaded underside, the belly showing beneath), the tail's tip curling up beside them, and the wings in rows of feathers with a fringe of red-orange tips. The wings are a left half mirrored about column 12; in profile, the near wing spreads back with the far wing's tips above it.
-- **The sway:** the neck, head and wings rise 1 px while the coils stay on the ground.
+- **Drawn by hand:** the head and its crest, the rising body with its cream belly and small hands, the ridge of its spine from behind, the coils round its base (a lit top, a shaded underside, the belly showing beneath), the tail's tip curling up beside them, and the wings in rows of feathers with a fringe of red-orange tips. The wings are a left half mirrored about column 12; in profile, the near wing spreads back with the far wing's tips above it.
+- **The sway:** the body, head and wings rise 1 px while the coils stay on the ground.
+- **The PM's note on the first draft** (wide flat coils read as a dish with a small bird on top): redrawn upright. The body rises tall and thick from a compact base of coils and is most of the frame's height, with a broad cream belly in plates up its front and small hands at its chest. The head sits high, and bigger wings spread behind the upper body. The coils are now a 5-row base round its foot with the tail's tip curling up beside it.
 
 ### Treasure chest (`ch1_treasure_chest.py`)
 
