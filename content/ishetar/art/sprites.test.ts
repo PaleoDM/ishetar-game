@@ -60,8 +60,8 @@ describe('ishetar approved map sprites (D-105, D-107, D-109, D-110, D-121, D-122
 });
 
 describe('ishetar townsfolk map sprites (D-154 to D-161, Q-24)', () => {
-  it('covers the eight approved townsfolk, and the catalog lists only their portraits as stand-ins (Rowena\'s is final too)', () => {
-    expect([...NPC_MAP_IDS].sort()).toEqual(['baker', 'gertrude', 'guard', 'hrothgar', 'rowena', 'sombra', 'young-boy', 'young-girl']);
+  it('covers the approved townsfolk and the Chapter 1 NPCs (Meris and Quetzi, Q-29), and the catalog lists only their portraits as stand-ins (Rowena\'s is final too)', () => {
+    expect([...NPC_MAP_IDS].sort()).toEqual(['baker', 'gertrude', 'guard', 'hrothgar', 'meris', 'quetzi', 'rowena', 'sombra', 'young-boy', 'young-girl']);
     for (const id of NPC_MAP_IDS) {
       expect(chars[id].map, id).toBe(`map-${id}`);
       expect(chars[id].placeholder, id).toEqual(id === 'rowena' ? undefined : ['portrait']);
@@ -84,7 +84,7 @@ describe('ishetar townsfolk map sprites (D-154 to D-161, Q-24)', () => {
 
 describe('ishetar monster map sprites (drafts, 2026-11-28)', () => {
   const artIds = new Set((monstersJson as { art: string }[]).map((m) => m.art));
-  const guestHeroArt = ['sombra-guest', 'rowena-guest']; // a guest hero's later-chapter map art (Q-24): a hero's art id, not a monster's
+  const guestHeroArt = ['sombra-guest', 'rowena-guest', 'divine-wisp-dark']; // divine-wisp-dark (Q-29) is approved art no monster uses yet; // a guest hero's later-chapter map art (Q-24): a hero's art id, not a monster's
 
   it('gives every drafted sprite an art id a monster uses, and lists only its battle and face parts as stand-ins', () => {
     for (const id of MONSTER_MAP_IDS) {
@@ -119,7 +119,7 @@ describe('ishetar monster map sprites (drafts, 2026-11-28)', () => {
 
 describe('ishetar monster attack-scene sprites (Q-20)', () => {
   it('wires the eight Chapter 1 monsters, and lists only their face (and portrait) as stand-ins', () => {
-    expect([...MONSTER_BATTLE_IDS].sort()).toEqual(['death-dog', 'divine-wisp', 'hellhound', 'imp', 'lemure', 'ogre', 'spined-devil', 'vessan']);
+    expect([...MONSTER_BATTLE_IDS].sort()).toEqual(['death-dog', 'divine-wisp', 'hellhound', 'imp', 'lemure', 'ogre', 'ogre-crossbow', 'ogre-mage', 'spined-devil', 'vessan']);
     for (const id of MONSTER_BATTLE_IDS) {
       const c = chars[id];
       expect(c.battle, id).toBe(`bat-${id}`);

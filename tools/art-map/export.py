@@ -14,6 +14,10 @@ Monster drafts (a PM-tier call, run of 2026-11-28): every mon_*.py module is exp
 content/ishetar/monsters.json uses (MONSTERS below), and the Shrine Road cave-mouth object to
 sprites/cave-mouth-object.json. Modules are imported read-only.
 
+Chapter 1 (Q-29, D-169, D-171): the user-approved ch1_<id>.py sprites replace the drafts for the lemure, imp, spined devil,
+death dog, hell hound, divine wisp and the club ogre (art id `ogre`), and add ogre-crossbow, ogre-mage, divine-wisp-dark,
+Vessan, Meris and Quetzi (pass A); Pelor's statue goes to sprites/pelor-statue-object.json (the town shrine's object).
+
 Each file holds the palette (key -> "#rrggbb") and the 8 frames as 24 keyed rows each, named in
 the ENGINE's frame order (src/art/keys.ts MAP_FRAMES: down0, down1, up0, up1, left0, left1, right0, right1).
 The artists' scripts use the SF2 sheet order (up, right, left, down; A and B), so the names are mapped here.
@@ -44,14 +48,23 @@ import npc_young_girl  # noqa: E402
 
 # module -> the art id monsters.json uses (the "art" field; Morty has his own id)
 MONSTERS = {
-    "mon_hellhound": "hellhound", "mon_death_dog": "death-dog", "mon_divine_wisp": "divine-wisp", "mon_imp": "imp",
-    "mon_lemure": "lemure", "mon_spined_devil": "spined-devil", "mon_ogre": "ogre",
+    "ch1_hell_hound": "hellhound", "ch1_death_dog": "death-dog", "ch1_divine_wisp": "divine-wisp", "ch1_imp": "imp",
+    "ch1_lemure": "lemure", "ch1_spined_devil": "spined-devil", "ch1_ogre_club": "ogre",
     "mon_grue": "grue", "mon_mangler": "mangler", "mon_star_seer": "star-seer", "mon_ghoul": "ghoul", "mon_ghast": "ghast",
     "mon_lieutenant": "lieutenant", "mon_giant_crocodile": "giant-crocodile", "mon_giant_snake": "giant-snake",
     "mon_cursed_sylvari": "cursed-sylvari", "mon_cursed_solara": "cursed-solara", "mon_greensong": "greensong",
     "mon_azirsa_hag": "azirsa-hag", "mon_morgana_hag": "morgana-hag", "mon_morty": "morty", "mon_gargoyle": "gargoyle",
     "mon_hyena": "hyena", "mon_ethereal_scorpion": "ethereal-scorpion", "mon_invisible_stalker": "invisible-stalker",
 }
+
+# The approved Chapter 1 map sprites (Q-27, D-169, D-171), drawn to the user's own designs (ch1_<id>.py); they replace the
+# PM's mon_* drafts above for the lemure, imp, spined devil, death dog, hell hound, divine wisp and club ogre (art id `ogre`).
+# Extra art ids: the crossbow and mage ogres, the dark divine wisp (DARK_PAL), Vessan and Meris, and Quetzi (pass A).
+CH1_EXTRA = [
+    ("ch1_ogre_crossbow", "ogre-crossbow", "PAL"), ("ch1_ogre_mage", "ogre-mage", "PAL"),
+    ("ch1_divine_wisp", "divine-wisp-dark", "DARK_PAL"), ("ch1_vessan", "vessan", "PAL"),
+    ("ch1_meris", "meris", "PAL"), ("ch1_quetzi", "quetzi", "PAL"),
+]
 
 # the approved townsfolk (module -> the NPC art id npcs.json uses), and the guest looks (a hero's later-chapter map art)
 NPCS = [
@@ -99,7 +112,11 @@ def main():
         sprites.append(sprite(art_id, m.build(), m.GUEST_PAL, "tools/art-map/%s.py, GUEST_PAL" % m.__name__))
     for mod, art_id in MONSTERS.items():
         m = importlib.import_module(mod)
-        sprites.append(sprite(art_id, m.build(), m.PAL, "tools/art-map/%s.py (draft)" % mod))
+        src = "tools/art-map/%s.py" % mod
+        sprites.append(sprite(art_id, m.build(), m.PAL, src if mod.startswith("ch1_") else src + " (draft)"))
+    for mod, art_id, pal in CH1_EXTRA:
+        m = importlib.import_module(mod)
+        sprites.append(sprite(art_id, m.build(), getattr(m, pal), "tools/art-map/%s.py%s" % (mod, ", DARK_PAL" if pal == "DARK_PAL" else "")))
     os.makedirs(DEST, exist_ok=True)
     for s in sprites:
         path = os.path.join(DEST, "%s-map.json" % s["id"])
@@ -109,6 +126,7 @@ def main():
         print("wrote", path)
 
     export_cave_mouth()
+    export_pelor()
 
 
 def export_cave_mouth():
@@ -123,6 +141,21 @@ def export_cave_mouth():
     out = {"id": "cave-mouth", "size": [48, 48], "source": "tools/art-map/obj_cave_mouth.py (draft)",
            "palette": {k: "#%06X" % pal[k] for k in sorted(used)}, "rows": rows}
     path = os.path.join(DEST, "cave-mouth-object.json")
+    with open(path, "w") as f:
+        json.dump(out, f, indent=1)
+        f.write("\n")
+    print("wrote", path)
+
+
+
+
+def export_pelor():
+    """Pelor's statue (Q-29): the town shrine's object, one 24x24 cell, the front view with the flame at rest (ch1_pelor.py)."""
+    import ch1_pelor  # noqa: E402
+    s = sprite("pelor-statue", ch1_pelor.build(), ch1_pelor.PAL, "tools/art-map/ch1_pelor.py, down_a")
+    rows = s["frames"]["down0"]
+    out = {"id": "pelor-statue", "size": [24, 24], "source": s["source"], "palette": s["palette"], "rows": rows}
+    path = os.path.join(DEST, "pelor-statue-object.json")
     with open(path, "w") as f:
         json.dump(out, f, indent=1)
         f.write("\n")

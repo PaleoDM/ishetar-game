@@ -51,7 +51,14 @@ import youngBoyNpc from './sprites/young-boy-map.json';
 import youngGirlNpc from './sprites/young-girl-map.json';
 import sombraGuestMon from './sprites/sombra-guest-map.json';
 import rowenaGuestMon from './sprites/rowena-guest-map.json';
+import ogreCrossbowMon from './sprites/ogre-crossbow-map.json';
+import ogreMageMon from './sprites/ogre-mage-map.json';
+import divineWispDarkMon from './sprites/divine-wisp-dark-map.json';
+import vessanMon from './sprites/vessan-map.json';
+import merisNpc from './sprites/meris-map.json';
+import quetziNpc from './sprites/quetzi-map.json';
 import caveMouthObject from './sprites/cave-mouth-object.json';
+import pelorStatueObject from './sprites/pelor-statue-object.json';
 
 /**
  * THE APPROVED MAP SPRITES (D-105, D-107, D-109, D-110): the real 24x24 walkers, drawn as palette-keyed
@@ -67,6 +74,11 @@ import caveMouthObject from './sprites/cave-mouth-object.json';
  * their stand-ins under `map-<art id>`; their battle frames and faces stay stand-ins. The Shrine Road's cave mouth
  * (an object, `obj_cave_mouth.py`) is registered as the `cave-mouth` object.
  *
+ * CHAPTER 1 (Q-29, D-169, D-171): the user-approved ch1_*.py map sprites replace the drafts for the lemure, imp, spined devil,
+ * death dog, hell hound, divine wisp and the club ogre (`ogre`), and add the crossbow and mage ogres, the dark wisp, Vessan,
+ * Meris and Quetzi (pass A). The two other ogres share the ogre's draft attack-scene sheet. Pelor's statue is the town shrine's
+ * object (`pelor-statue`).
+ *
  * MONSTER ATTACK-SCENE SPRITES (Q-20): Chapter 1's eight monsters' 96x96 battle sheets (`tools/art-battle/`, exported by
  * `tools/art-battle/export.py` into sprites/<id>-battle.json, already mirrored to the engine's monster facing, LEFT, and
  * already in BATTLE_FRAMES order; the frame mapping is in that exporter). They replace the stand-in battle sheets.
@@ -79,10 +91,10 @@ interface MapSpriteData {
 }
 
 const DATA: readonly MapSpriteData[] = [lyraMap, rookerMap, azraelMap, azraelWingedMap, thumpMap, vicasMap];
-const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, sombraGuestMon, rowenaGuestMon];
+const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, sombraGuestMon, rowenaGuestMon, ogreCrossbowMon, ogreMageMon, divineWispDarkMon, vessanMon];
 
 /** The starting town's townsfolk (D-154 to D-161, Q-24): approved NPC map sprites, drawn under the NPC art ids (`map-<id>`). */
-const NPC_DATA: readonly MapSpriteData[] = [hrothgarNpc, sombraNpc, rowenaNpc, guardNpc, bakerNpc, gertrudeNpc, youngBoyNpc, youngGirlNpc];
+const NPC_DATA: readonly MapSpriteData[] = [hrothgarNpc, sombraNpc, rowenaNpc, guardNpc, bakerNpc, gertrudeNpc, youngBoyNpc, youngGirlNpc, merisNpc, quetziNpc];
 
 interface BattleSpriteData {
   id: string;
@@ -90,7 +102,7 @@ interface BattleSpriteData {
   palette: Record<string, string>;
   frames: Record<string, string[]>;
 }
-const BATTLE_DATA: readonly BattleSpriteData[] = [lemureBattle, impBattle, spinedDevilBattle, deathDogBattle, hellhoundBattle, divineWispBattle, ogreBattle, vessanBattle];
+const BATTLE_DATA: readonly BattleSpriteData[] = [lemureBattle, impBattle, spinedDevilBattle, deathDogBattle, hellhoundBattle, divineWispBattle, ogreBattle, { ...ogreBattle, id: 'ogre-crossbow' }, { ...ogreBattle, id: 'ogre-mage' }, vessanBattle];
 
 /** The monster art ids whose attack-scene sprite is a draft from tools/art-battle (the catalog drops `placeholder` for their battle part). */
 export const MONSTER_BATTLE_IDS: readonly string[] = BATTLE_DATA.map((d) => d.id);
@@ -169,4 +181,10 @@ export function generateCaveMouth(scene: Phaser.Scene): void {
   const pal: Palette = Object.fromEntries(Object.entries(caveMouthObject.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)]));
   const im = new Img(72, 48, [...caveMouthObject.rows.map((r) => '.'.repeat(24) + r).join('')]);
   sheetFromFrames(scene, ObjectKey['cave-mouth'], [im], pal, 72, 48);
+}
+
+/** Pelor's statue (Q-29): the town shrine's object, one 24x24 cell, exported from ch1_pelor.py. */
+export function generatePelorStatue(scene: Phaser.Scene): void {
+  const pal: Palette = Object.fromEntries(Object.entries(pelorStatueObject.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)]));
+  sheetFromFrames(scene, ObjectKey['pelor-statue'], [new Img(24, 24, [...pelorStatueObject.rows.join('')])], pal, 24, 24);
 }

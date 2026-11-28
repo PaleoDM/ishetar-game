@@ -202,6 +202,52 @@
     "description": "A hunting-path ogre branded with a celestial and an infernal mark. Hits hard and talks big."
   },
   {
+    "id": "ogre-crossbow",
+    "name": "Branded Ogre Crossbowman",
+    "level": 1,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "ogre-crossbow",
+    "stats": {
+      "maxHp": 26,
+      "maxMana": 0,
+      "attack": 4,
+      "defense": 10,
+      "magic": 11,
+      "resilience": 0,
+      "speed": 0
+    },
+    "abilities": [
+      "ogre-club"
+    ],
+    "drops": "ogre-drops",
+    "description": "A hunting-path ogre branded with a celestial and an infernal mark. Hits hard and talks big."
+  },
+  {
+    "id": "ogre-mage",
+    "name": "Branded Ogre Mage",
+    "level": 1,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "ogre-mage",
+    "stats": {
+      "maxHp": 26,
+      "maxMana": 0,
+      "attack": 4,
+      "defense": 10,
+      "magic": 11,
+      "resilience": 0,
+      "speed": 0
+    },
+    "abilities": [
+      "ogre-club"
+    ],
+    "drops": "ogre-drops",
+    "description": "A hunting-path ogre branded with a celestial and an infernal mark. Hits hard and talks big."
+  },
+  {
     "id": "grue",
     "name": "Starspawn Grue",
     "level": 2,

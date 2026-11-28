@@ -172,6 +172,20 @@
         "face"
       ]
     },
+    "divine-wisp-dark": {
+      "map": "map-divine-wisp-dark",
+      "battle": "bat-divine-wisp-dark",
+      "face": "face-divine-wisp-dark",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "battle",
+        "face"
+      ]
+    },
     "vessan": {
       "map": "map-vessan",
       "battle": "bat-vessan",
@@ -182,7 +196,6 @@
         "top": 42
       },
       "placeholder": [
-        "map",
         "face",
         "portrait"
       ],
@@ -203,10 +216,38 @@
       ],
       "portrait": "face-ogre-lg"
     },
+    "ogre-crossbow": {
+      "map": "map-ogre-crossbow",
+      "battle": "bat-ogre-crossbow",
+      "face": "face-ogre-crossbow",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "face"
+      ]
+    },
+    "ogre-mage": {
+      "map": "map-ogre-mage",
+      "battle": "bat-ogre-mage",
+      "face": "face-ogre-mage",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "face"
+      ]
+    },
     "meris": {
       "map": "map-meris",
       "portrait": "face-meris-lg",
-      "placeholder": true
+      "placeholder": [
+        "portrait"
+      ]
     },
     "talene": {
       "map": "map-talene",
@@ -262,7 +303,9 @@
     "quetzi": {
       "map": "map-quetzi",
       "portrait": "face-quetzi-lg",
-      "placeholder": true
+      "placeholder": [
+        "portrait"
+      ]
     },
     "dalrick": {
       "map": "map-dalrick",
@@ -1468,6 +1511,11 @@
       "key": "obj-well",
       "width": 24,
       "height": 32
+    },
+    "pelor-statue": {
+      "key": "obj-pelor-statue",
+      "width": 24,
+      "height": 24
     }
   },
   "tiles": {

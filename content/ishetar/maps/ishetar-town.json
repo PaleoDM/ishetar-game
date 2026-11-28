@@ -33,7 +33,7 @@
     {
       "id": "shrine",
       "kind": "object",
-      "art": "shrine",
+      "art": "pelor-statue",
       "at": {
         "x": 8,
         "y": 6

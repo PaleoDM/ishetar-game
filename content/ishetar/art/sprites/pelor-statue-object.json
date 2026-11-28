@@ -1,0 +1,45 @@
+{
+ "id": "pelor-statue",
+ "size": [
+  24,
+  24
+ ],
+ "source": "tools/art-map/ch1_pelor.py, down_a",
+ "palette": {
+  "#": "#000000",
+  "W": "#FFF6C0",
+  "Y": "#F8D040",
+  "O": "#E87C20",
+  "R": "#C02818",
+  "S": "#EEDDB0",
+  "s": "#C8AA74",
+  "d": "#8C6C40",
+  "D": "#5C4224"
+ },
+ "rows": [
+  "...........#............",
+  "..........#R#...........",
+  ".........#RYR#.#........",
+  "........#ROYOR#R#.......",
+  ".......#ROYWYOROR#......",
+  "......##ROOYYYOOR##.....",
+  ".....#SSsssssssssd#.....",
+  ".....##sddddddddd##.....",
+  "......###ddddddd###.....",
+  ".....#SS###SsS###SS#....",
+  "....#SYYs#sSSSs#sYYS#...",
+  "....#SOYs#sOYOs#sYOS#...",
+  "....#ssdd#sYWYs#ddss#...",
+  ".....#sd#ssOYOss#ds#....",
+  ".....#Ss#ddddddd#sS#....",
+  ".....#Ss#sdSSSds#sS#....",
+  "....#SSs#sdSsSds#sSS#...",
+  "....#sdd#sdSSSds#dds#...",
+  ".....###sddSdSdds###....",
+  ".....#S###########s#....",
+  ".....#SssssssssssSs#....",
+  ".....#ssdsssssdssds#....",
+  "....##dsDdddddDddDd##...",
+  ".....###############...."
+ ]
+}

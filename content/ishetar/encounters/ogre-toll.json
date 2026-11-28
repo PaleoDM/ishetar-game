@@ -70,13 +70,13 @@
       "awake": true
     },
     {
-      "monster": "ogre",
+      "monster": "ogre-crossbow",
       "x": 11,
       "y": 6,
       "awake": true
     },
     {
-      "monster": "ogre",
+      "monster": "ogre-mage",
       "x": 12,
       "y": 5,
       "awake": true

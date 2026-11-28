@@ -88,7 +88,7 @@ export const BackdropKey = { field: 'bg-field', forest: 'bg-forest' } as const;
 
 /** Static overworld objects (objects.ts: the placeholders, and the town's objects from tiles/objects/*.json). */
 export const ObjectKey = {
-  shrine: 'obj-shrine', sign: 'obj-sign', offering: 'obj-offering', 'cave-mouth': 'obj-cave-mouth',
+  shrine: 'obj-shrine', sign: 'obj-sign', offering: 'obj-offering', 'cave-mouth': 'obj-cave-mouth', 'pelor-statue': 'obj-pelor-statue',
   // the town's objects (Q-23): tools/art-tiles/objects.py, exported to tiles/objects/*.json, registered in objects.ts
   anvil: 'obj-anvil', banner: 'obj-banner', barrels: 'obj-barrels', boat: 'obj-boat', chimney: 'obj-chimney', nets: 'obj-nets', 'sign-bakery': 'obj-sign-bakery', 'sign-library': 'obj-sign-library', 'sign-smithy': 'obj-sign-smithy', 'sign-tavern': 'obj-sign-tavern', 'sun-emblem': 'obj-sun-emblem', well: 'obj-well',
 } as const;

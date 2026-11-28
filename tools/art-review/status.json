@@ -87,85 +87,85 @@
      "name": "Pelor's statue",
      "png": "tools/art-map/out/ch1-pelor-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Lemure",
      "png": "tools/art-map/out/ch1-lemure-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Imp",
      "png": "tools/art-map/out/ch1-imp-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Spined Devil",
      "png": "tools/art-map/out/ch1-spined-devil-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Ogre (club)",
      "png": "tools/art-map/out/ch1-ogre-club-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Ogre (crossbow)",
      "png": "tools/art-map/out/ch1-ogre-crossbow-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Ogre (mage)",
      "png": "tools/art-map/out/ch1-ogre-mage-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Divine Wisp",
      "png": "tools/art-map/out/ch1-divine-wisp-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Divine Wisp, dark",
      "png": "tools/art-map/out/ch1-divine-wisp-dark-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Death Dog",
      "png": "tools/art-map/out/ch1-death-dog-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Hell Hound",
      "png": "tools/art-map/out/ch1-hell-hound-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Vessan",
      "png": "tools/art-map/out/ch1-vessan-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Meris",
      "png": "tools/art-map/out/ch1-meris-map.png",
      "status": "approved",
-     "note": "wiring: Q-29"
+     "note": "in game"
     },
     {
      "name": "Quetzi",
      "png": "tools/art-map/out/ch1-quetzi-map.png",
      "status": "approved",
-     "note": "pass A; wiring: Q-29"
+     "note": "pass A; in game"
     },
     {
      "name": "Treasure chest",
