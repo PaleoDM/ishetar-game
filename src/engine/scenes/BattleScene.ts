@@ -41,7 +41,8 @@ import {
   type TurnEvent,
   type Unit,
 } from '../../rules';
-import { conditionIconKey, faceKey, mapKey, overlayKey, terrainFrames, terrainTileIndex, tilesetKey, unitArt } from '../art';
+import { conditionIconKey, faceKey, mapKey, overlayKey, unitArt } from '../art';
+import { TerrainLayer } from '../terrainLayer';
 import { battleParams, type BattleParams } from '../battle/params';
 import { cutawayFor, playCutaway } from '../battle/cutawayBridge';
 import { BattleLog } from '../battle/log';
@@ -90,9 +91,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   private ended = false;
 
   private views = new Map<string, UnitView>();
-  private layer!: Phaser.Tilemaps.TilemapLayer;
-  private animated: { x: number; y: number; frames: number[] }[] = [];
-  private animFrame = 0;
+  private terrain!: TerrainLayer;
   private beat = 0;
   private zoneGfx: Phaser.GameObjects.Image[] = [];
   private runner!: StoryRunner;
@@ -149,7 +148,6 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.rng = createRng(this.params.seed ?? Date.now());
     this.log = new BattleLog();
     this.views = new Map();
-    this.animated = [];
     this.zoneGfx = [];
     this.runner = new StoryRunner(this);
     this.infoIcons = [];
@@ -186,8 +184,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       delay: 550,
       loop: true,
       callback: () => {
-        this.animFrame++;
-        for (const t of this.animated) this.layer.putTileAt(t.frames[this.animFrame % t.frames.length], t.x, t.y);
+        this.terrain.step();
       },
     });
 
@@ -219,19 +216,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   }
 
   private buildMap(): void {
-    const data = this.state.tiles.map((row) => row.map(terrainTileIndex));
-    const map = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
-    const tileset = map.addTilesetImage('tileset', tilesetKey(), TILE, TILE, 0, 0);
-    const layer = tileset ? map.createLayer(0, tileset, 0, GRID_Y) : null;
-    if (!layer) throw new Error('battle: could not create tilemap layer');
-    this.layer = (layer as Phaser.Tilemaps.TilemapLayer).setDepth(0);
-    this.state.tiles.forEach((row, y) =>
-      row.forEach((t, x) => {
-        const frames = terrainFrames(t);
-        if (frames) this.animated.push({ x, y, frames });
-      }),
-    );
-    this.animFrame = 0;
+    this.terrain = new TerrainLayer(this, this.state.tiles, TILE, GRID_Y, 'terrain-battle');
   }
 
   /** Zone overlays (Terrain abilities) drawn over their tiles, under the units. */

@@ -202,7 +202,7 @@ function drawMap(m: MapLike): HTMLCanvasElement {
 
 function mapsSection(): HTMLElement {
   const sec = el('section', { id: 'maps', style: `background:${COL.panel2};border-radius:6px;padding:12px;margin:12px 0` });
-  sec.append(el('div', { style: `color:${COL.gold};font-size:16px` }, 'Chapter 1 maps (Q-14), on placeholder tiles'));
+  sec.append(el('div', { style: `color:${COL.gold};font-size:16px` }, 'Chapter 1 maps (Q-14), on the tileset strip (variant 1, no edges)'));
   sec.append(el('div', { style: `color:${COL.gray};margin:2px 0 8px` }, 'Magenta squares are named spots, blue squares hero starts. Monsters and objects are the placeholder art.'));
   const row = el('div', { style: 'display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap' });
   for (const m of Object.values(mapFiles).sort((a, b) => a.id.localeCompare(b.id))) {

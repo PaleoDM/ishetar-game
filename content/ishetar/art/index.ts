@@ -21,7 +21,8 @@ import { generateTitleArt } from './title';
  *                per hero with its 16-colour palette, joints, parts and translation notes
  *   title.ts     the title logo, the title backdrop and its motion layers (D-080, D-081, D-085)
  *   maple.ts     the maple-tree title backdrop: authored stamps placed by hand, two compositions
- *   tiles.ts / backdrops.ts / objects.ts  PLACEHOLDER tileset, backdrops, shrine, sign, offering marker (D-092 method)
+ *   tiles.ts     the REAL 24x24 tileset: the artist's tiles/*.json registered as the tile kit (variants, water frames, neighbour edges)
+ *   backdrops.ts / objects.ts  PLACEHOLDER backdrops, shrine, sign, offering marker (D-092 method)
  *   monsters.ts  PLACEHOLDER monster art: the slice's Gloomling recoloured, one palette per monster
  *   icons.ts / overlays.ts / illustrations.ts  PLACEHOLDER condition icons, zone overlays and the two Chapter 1 cutscene pictures (Q-17)
  *   npcs.ts      PLACEHOLDER NPC art: the slice's Sage recoloured, one palette per NPC (Q-18)

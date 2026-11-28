@@ -28,7 +28,7 @@ export const HeroKey = {
   portrait: (id: string) => `face-${id}-lg`,
 } as const;
 
-/** Tileset: one texture, a horizontal strip of 16x16 tiles in TILE_INDEX order (tiles.ts, placeholder). */
+/** Tileset: one texture, a horizontal strip of 24x24 tiles in TILE_INDEX order (tiles.ts: variant 1 of each, no edges). The maps are drawn from the tile kit, not from this strip. */
 export const TILESET_KEY = 'tileset';
 export const TILE_INDEX = {
   grass: 0,

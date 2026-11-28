@@ -14,7 +14,8 @@ import { input, type Action, type Direction } from '../../platform/input';
 import { mapFrameIndex, type MapFrame } from '../../art/keys';
 import { askDialogue, fadeTo, showDialogue } from '../../ui';
 import { hudBus } from '../../hud/bus';
-import { mapKey, objectArt, terrainFrames, terrainTileIndex, tilesetKey } from '../art';
+import { mapKey, objectArt } from '../art';
+import { TerrainLayer } from '../terrainLayer';
 import { DIR_VEC, dirToward, findFieldPath, opposite, type Step } from '../field/path';
 import { browserStorage, writeSave } from '../save';
 import { heroArtId, partyMembers, placedEntity, restParty, session, type EntityPlace } from '../session';
@@ -52,10 +53,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   private initData: FieldData = {};
   private map!: MapDef;
   private grid: string[][] = [];
-  private layer: Phaser.Tilemaps.TilemapLayer | null = null;
-  private tilemap: Phaser.Tilemaps.Tilemap | null = null;
-  private animated: { x: number; y: number; frames: number[] }[] = [];
-  private animFrame = 0;
+  private terrain: TerrainLayer | null = null;
   private entities = new Map<string, EntityView>();
 
   private hero: Phaser.GameObjects.Sprite | null = null;
@@ -104,7 +102,6 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     this.initData = {};
     this.sys.settings.data = {}; // Phaser keeps start() data; don't replay a result on a plain restart
     this.entities = new Map();
-    this.animated = [];
     this.pathQueue = [];
     this.tapInteract = null;
     this.ui = false;
@@ -115,8 +112,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     this.pendingTurn = null;
     this.lastStepEnd = -1000;
     this.pendingEnter = null;
-    this.layer = null;
-    this.tilemap = null;
+    this.terrain = null;
     this.hero = null; // the display list was cleared on the last shutdown
     input.releaseAll();
     this.runner = new StoryRunner(this);
@@ -219,16 +215,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     if (this.map.music) audio.playMusic(this.map.music);
     session.position = { map: mapId, x, y, facing };
     this.grid = this.effectiveTiles();
-    this.layer?.destroy();
-    this.tilemap?.destroy();
-    const data = this.grid.map((row) => row.map(terrainTileIndex));
-    const map = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
-    const tileset = map.addTilesetImage('tileset', tilesetKey(), TILE, TILE, 0, 0);
-    const layer = tileset ? map.createLayer(0, tileset, 0, 0) : null;
-    if (!layer) throw new Error(`field: could not create the tilemap layer for "${mapId}"`);
-    this.tilemap = map;
-    this.layer = (layer as Phaser.Tilemaps.TilemapLayer).setDepth(0);
-    this.collectAnimated();
+    this.buildTerrain();
 
     for (const v of this.entities.values()) v.obj?.destroy();
     this.entities = new Map();
@@ -261,21 +248,14 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     return g;
   }
 
-  private collectAnimated(): void {
-    this.animated = [];
-    this.grid.forEach((row, y) =>
-      row.forEach((t, x) => {
-        const frames = terrainFrames(t);
-        if (frames) this.animated.push({ x, y, frames });
-      }),
-    );
-    this.animFrame = 0;
+  /** (Re)build the terrain layer from the current grid: variants, edges against the neighbours, water frames. */
+  private buildTerrain(): void {
+    this.terrain?.destroy();
+    this.terrain = new TerrainLayer(this, this.grid, TILE, 0, 'terrain-field');
   }
 
   private animateTiles(): void {
-    if (!this.layer) return;
-    this.animFrame++;
-    for (const t of this.animated) this.layer.putTileAt(t.frames[this.animFrame % t.frames.length], t.x, t.y);
+    this.terrain?.step();
   }
 
   /** Show, hide or create entities by their `when` conditions; patch tiles that changed. */
@@ -532,12 +512,11 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
       row.forEach((t, x) => {
         if (this.grid[y][x] !== t) {
           this.grid[y][x] = t;
-          this.layer?.putTileAt(terrainTileIndex(t), x, y);
           changed = true;
         }
       }),
     );
-    if (changed) this.collectAnimated();
+    if (changed) this.buildTerrain(); // a patch changes its neighbours' edges too, so the whole layer is composed again
     const leaderKey = mapKey(heroArtId(partyMembers()[0].id)); // a story `setHeroArt` may have changed the leader's art
     if (leaderKey !== this.heroKey) {
       this.heroKey = leaderKey;
