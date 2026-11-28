@@ -53,6 +53,14 @@ HEROES = {
         "title": "Thump map sprite, reskin pass 1 (24x24, SF2 order). Base body: Shining Force II Elric, class row 0 (pose, proportions, walk timing only)",
         "note": "Repainted: a curly orange mop where Elric's hat was, pointed ears, rosy cheeks and a grin, a leaf mantle over a green tunic, striped arm wraps, a leafy branch staff in the other hand, the red squirrel on his shoulder.",
     },
+    "thump-b": {
+        "module": "thump", "set": "B", "label": "Thump B", "base": ("kiwi", 0), "base_name": "Kiwi",
+        "ref": os.path.join(GAME, ".snaps", "art", "ref-thump.png"),
+        "portrait": os.path.join(OLD, "Character Portraits", "Thump Portrait.png"),
+        "sprites": [os.path.join(OLD, "Character Sprites", "Thump %s.png" % d) for d in ("South", "East", "North", "West")],
+        "title": "Thump map sprite, set B: squatter (24x24, SF2 order). Base body: Shining Force II Kiwi, class row 0 (pose, proportions, walk timing only)",
+        "note": "Set A's design on Kiwi's shorter, rounder body: A's head pixel for pixel, a body 3 rows shorter and 2-4 px wider (round leaf mantle, wide belt, short legs set wide). Kiwi's helmet, horns, shell and gloves are gone.",
+    },
 }
 
 
@@ -63,7 +71,8 @@ def crop_alpha(im):
 def main(hero):
     h = HEROES[hero]
     mod = importlib.import_module(h["module"])
-    fr = mod.build()
+    fr = mod.build(h["set"]) if "set" in h else mod.build()
+    label = h.get("label", hero.capitalize())
     frames = [G.to_image(fr[k], mod.PAL) for k in mod.ORDER]
     name, row = h["base"]
     base = [B.base_image(name, row, f) for f in range(8)]
@@ -84,21 +93,21 @@ def main(hero):
     d.text((x0, 14), h["title"], fill=INK, font=F)
     d.text((x0, 38), h["note"], fill=DIM, font=FS)
     y = 66
-    for title, im in (("%s, pass 1: 8x" % hero.capitalize(), hs), ("Base: %s r%d (SEGA, reference only, not shipped): 8x" % (h["base_name"], row), bs)):
+    for title, im in (("%s, pass 1: 8x" % label, hs), ("Base: %s r%d (SEGA, reference only, not shipped): 8x" % (h["base_name"], row), bs)):
         d.text((x0, y), title, fill=INK, font=FS)
         y += 18
         sheet.alpha_composite(G.preview(im, 8), (x0, y))
         for i, lab in enumerate(LABELS):
             d.text((x0 + i * 192 + 4, y + 194), lab, fill=DIM, font=FM)
         y += 192 + 22
-    d.text((x0, y), "4x: %s (left), base (right)" % hero.capitalize(), fill=INK, font=FS)
+    d.text((x0, y), "4x: %s (left), base (right)" % label, fill=INK, font=FS)
     y += 18
     sheet.alpha_composite(G.preview(hs, 4, grid=False), (x0, y))
     sheet.alpha_composite(G.preview(bs, 4, grid=False), (x0 + 768 + 32, y))
     y += 96 + 16
 
     top = y
-    d.text((x0, y), "1x: %s, base" % hero.capitalize(), fill=INK, font=FS)
+    d.text((x0, y), "1x: %s, base" % label, fill=INK, font=FS)
     sheet.alpha_composite(G.preview(hs, 1, grid=False), (x0, y + 22))
     sheet.alpha_composite(G.preview(bs, 1, grid=False), (x0 + 200, y + 22))
     d.text((x0, y + 60), "On 3x3 grass (an original stand-in tile): 1x and 4x", fill=INK, font=FS)
@@ -109,7 +118,7 @@ def main(hero):
     d.text((x0, y + 238), "right B, 1x", fill=DIM, font=FM)
 
     dx = x0 + 420
-    d.text((dx, y), "Design: the first-pass reference (ref-%s) at 1x, 4x, 8x; the old game's sprites and the player's portrait" % hero, fill=INK, font=FS)
+    d.text((dx, y), "Design: the first-pass reference (%s) at 1x, 4x, 8x; the old game's sprites and the player's portrait" % os.path.splitext(os.path.basename(h["ref"]))[0], fill=INK, font=FS)
     ref = Image.open(h["ref"]).convert("RGBA")
     pane = Image.new("RGBA", ref.size, (200, 204, 210, 255))
     pane.alpha_composite(ref)
@@ -126,9 +135,9 @@ def main(hero):
     por = Image.open(h["portrait"]).convert("RGBA").resize((232, 232), Image.LANCZOS)
     sheet.alpha_composite(por, (sx, y + 22 + 352 + 8))
     sheet.alpha_composite(G.preview(frames[6], 4, grid=False), (dx + 76, y + 290))
-    d.text((dx + 76, y + 392), "%s down A, 4x" % hero.capitalize(), fill=DIM, font=FM)
+    d.text((dx + 76, y + 392), "%s down A, 4x" % label, fill=DIM, font=FM)
     sheet.alpha_composite(frames[6], (dx, y + 100))
-    d.text((dx, y + 128), "%s, 1x" % hero.capitalize(), fill=DIM, font=FM)
+    d.text((dx, y + 128), "%s, 1x" % label, fill=DIM, font=FM)
 
     ty = top + 400
     d.text((x0, ty), "measure.py (a check, not a score)", fill=INK, font=FS)

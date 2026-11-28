@@ -1,8 +1,11 @@
-"""Thump's 24x24 map sprite, pass 1: a reskin of Shining Force II's Elric (D-103), drawn as keyed grids to the
-map-sprite grammar (planning/design/map-sprite-grammar.md), the face built the Lyra A way. Provenance: README.md.
+"""Thump's 24x24 map sprite: a reskin (D-103), drawn as keyed grids to the map-sprite grammar
+(planning/design/map-sprite-grammar.md), the face built the Lyra A way. Provenance: README.md.
 
-    python3 -I thump.py            # writes out/thump-map.png (SF2 order)
-    python3 -I thump.py down_a     # ASCII of one frame
+Set A is pass 1 on Shining Force II's Elric (the user: "very good"). Set B is the squatter Thump the user asked
+for, the same design on Kiwi's shorter, rounder body and walk. A builds pixel-identical to its pass 1 commit.
+
+    python3 -I thump.py            # writes out/thump-map.png (set A) and out/thump-map-B.png (set B)
+    python3 -I thump.py down_a     # ASCII of one frame (add --b for set B)
 """
 import os
 import sys
@@ -150,19 +153,138 @@ RIGHT_B = G.paste(G.shift(G.norm(RIGHT_A[:19] + ["." * 24] * 5), 0, 1), [
 FRAMES = {"up_a": UP_A, "up_b": UP_B, "right_a": RIGHT_A, "right_b": RIGHT_B, "down_a": DOWN_A, "down_b": DOWN_B}
 
 
-def build():
-    out = {k: finish(G.norm(v)) for k, v in FRAMES.items()}
+# ================================================================ set B: the squatter Thump (base: Kiwi r0)
+# The same Thump as A (the mop, ears, face, leaf mantle, wraps, staff, squirrel, palette), on Kiwi's shorter,
+# rounder body and walk. The head is A's, pixel for pixel, three rows lower; the body below it is 3 rows
+# shorter and 2-4 px wider: a round leaf mantle, a wide belt, a short tunic, short legs set wide apart.
+# Kiwi's timing: the down and side pairs run high-then-low (A's down pair runs low-then-high), the up pair
+# low-then-high, and the feet step as Kiwi's do.
+SHADOW_B = {21: (4, 20), 22: (4, 20), 23: (6, 18)}  # wider than A's, under the wider stance; centred on column 12
+
+# down A (base: Kiwi r0 f6, the high frame): the right foot steps, the left is tucked up
+DOWN_A_B = G.parse("""
+00 ........................
+01 ..gG....................
+02 .gGgG...................
+03 ..gW....................
+04 ...W.....HI.IH.H........
+05 ...W....HIIHHIHHh.......
+06 ...W...HIHhHIHhHHh......
+07 ...W...IHHIHhHIHHh......
+08 ...W...hHIHhHHIHhh......
+09 ...W.S.HHhHIHHhHHh.S....
+10 ...W.Sr.HH##S##HH.rS....
+11 ...W.....#S#S#S#....h...
+12 ...W.....#r#S#r#....Hh..
+13 ...W......#S#S#....IHh..
+14 ...W...gGgGgGgGgGg#HH...
+15 ..SWSwW#fGgfGgfGgfG#....
+16 ..SWSWw#gfGgfgGfgGf#wW..
+17 ...W..#wwwwwWwwwwww#Ww..
+18 ...W..#gGgfgfgfgfgg#SS..
+19 ...W...#gfggfgfgfg#.....
+20 ...W...#wW#...#wW#......
+21 ...w...#ww#...#wWW......
+22 ..............wWWw......
+23 ........................
+""")
+# down B (base: Kiwi r0 f7): 1 px lower, the left foot steps, the right is tucked
+DOWN_B_B = G.paste(G.shift(G.norm(DOWN_A_B[:20] + ["." * 24] * 4), 0, 1), [
+    "...W..#wWW#...#wW#",
+    "...w..wWWw........",
+], 0, 21)
+
+# up A (base: Kiwi r0 f0, the low frame): from behind, the staff on the viewer's right (his right hand) one
+# column further out than A's, clear of the ear; the squirrel on the viewer's left; the left foot steps
+UP_A_B = G.parse("""
+00 ........................
+01 ........................
+02 ....................gG..
+03 ...................gGgG.
+04 ....................gW..
+05 .........HI.IH.H.....W..
+06 ........HIIHHIHHh....W..
+07 .......HIHhHIHhHHh...W..
+08 .......IHHIHhHIHHh...W..
+09 .......hHIHhHHIHhh...W..
+10 .....S.HHhHIHHhHHh.S.W..
+11 .....Sr.HhHIHhHHh.rS.W..
+12 ...h....hHhHhHhh.....W..
+13 ..hH.....hHhHhh......W..
+14 ..hHI..gGgGgGgGgG....W..
+15 ...HH#gGgGgGgGgGgGg#SWS.
+16 ....#gGfGgfGgfGgfGg#SWS.
+17 ....#GfGgfGgfGgfGfG#.W..
+18 ....#SS#wwwwwwwwww#..W..
+19 .....##ggfgfgfgfgg#..W..
+20 .......#gfggfgfgf#...W..
+21 .......#wW#...#wW#...W..
+22 ......wWWw...........w..
+23 ........................
+""")
+# up B (base: Kiwi r0 f1): 1 px higher, the right foot steps
+UP_B_B = G.paste(["." * 24] + G.shift(G.norm(UP_A_B), 0, -1)[1:21] + ["." * 24] * 3, [
+    ".......#wW#...#wW#...W..",
+    ".......#ww#...#wWW...w..",
+    ".............wWWw.......",
+], 0, 20)
+
+# right A (base: Kiwi r0 f3): the passing frame, high, the feet together under the round body
+RIGHT_A_B = G.parse("""
+00 ........................
+01 ........................
+02 ....................gG..
+03 ...................gGgG.
+04 ....................Wg..
+05 ........HIHIH.......W...
+06 .......HIIHHIHH.....W...
+07 ......HIHhHIHHHh....W...
+08 ......IHHIHhHIHH....W...
+09 ....S.hHIHhH#HHH....W...
+10 .....SrHHhH#S#SS....W...
+11 ......hHHhH#S#SS....W...
+12 .......hHH#Sr#S.....W...
+13 ......Ih.#S#S#......W...
+14 .....IHHgGgGgGgG....W...
+15 ......gGgGgGgGgGg#.SWS..
+16 .....#fGgfGgfGgfG#wSWS..
+17 .....#GfGgfGgfGgfGwW.W..
+18 .....#wwwwWwwwwww#...W..
+19 ......#gGfGfgfgG#....W..
+20 .......#wWW#.........W..
+21 .......#wWW#.........w..
+22 .......wWWWw............
+23 ........................
+""")
+# right B (base: Kiwi r0 f2): the stride, 1 px lower
+RIGHT_B_B = G.paste(G.shift(G.norm(RIGHT_A_B[:20] + ["." * 24] * 4), 0, 1), [
+    "....#wW#.....#wW#",
+    "...wWWw.....wWWw.",
+], 0, 21)
+
+FRAMES_B = {"up_a": UP_A_B, "up_b": UP_B_B, "right_a": RIGHT_A_B, "right_b": RIGHT_B_B,
+            "down_a": DOWN_A_B, "down_b": DOWN_B_B}
+SETS = {"A": (FRAMES, SHADOW), "B": (FRAMES_B, SHADOW_B)}
+
+
+def build(which="A"):
+    frames, spans = SETS[which]
+    out = {k: G.shadow(G.outline(G.norm(v)), spans) for k, v in frames.items()}
     out["left_a"] = G.mirror(out["right_a"])
     out["left_b"] = G.mirror(out["right_b"])
     return {k: out[k] for k in ORDER}
 
 
 if __name__ == "__main__":
-    fr = build()
-    if sys.argv[1:]:
-        for k in sys.argv[1:]:
-            print(G.ascii(fr[k], k))
+    args = sys.argv[1:]
+    which = "B" if "--b" in args else "A"
+    args = [a for a in args if a != "--b"]
+    if args:
+        fr = build(which)
+        for k in args:
+            print(G.ascii(fr[k], "%s (set %s)" % (k, which)))
         sys.exit()
     os.makedirs(OUT, exist_ok=True)
-    G.strip([fr[k] for k in ORDER], PAL).save(os.path.join(OUT, "thump-map.png"))
-    print("wrote", os.path.join(OUT, "thump-map.png"), "(SF2 order: " + ", ".join(ORDER) + ")")
+    for w, name in (("A", "thump-map.png"), ("B", "thump-map-B.png")):
+        G.strip([build(w)[k] for k in ORDER], PAL).save(os.path.join(OUT, name))
+        print("wrote", os.path.join(OUT, name), "(set %s, SF2 order: %s)" % (w, ", ".join(ORDER)))

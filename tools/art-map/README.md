@@ -4,7 +4,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 
 | File | What it does |
 |---|---|
-| `thump.py` | Thump's 8 frames as keyed grids. Writes `out/thump-map.png`. |
+| `thump.py` | Thump's 8 frames as keyed grids: set A (on Elric) and set B (squatter, on Kiwi). Writes `out/thump-map.png` (A) and `out/thump-map-B.png`. `python3 -I thump.py --b down_a` prints a B frame. |
 | `azrael.py` | Azrael's 8 frames as keyed grids: wingless (approved) and the Wings of Dawn set (`build_winged()`). Writes `out/azrael-map.png` and `out/azrael-winged-map.png`. |
 | `rooker.py` | Rooker's 8 frames as keyed grids. Writes `out/rooker-map.png`. |
 | `lyra.py` | Lyra's 8 frames as keyed grids. Writes `out/lyra-map.png` (192×24, SF2 order). `python3 -I lyra.py down_a` prints one frame as ruled ASCII. |
@@ -12,8 +12,8 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `measure.py` | Colours, edge ink, ink share, cluster size, orphans, contrast and size, each beside the references' range. `--base karna:0` adds the reskin overlap check. `--refs` and `--study` print the reference numbers. |
 | `base.py` | Reads an SF2 sheet's frames as keyed text, for study and for this provenance record. It reads the local reference at run time and stores no SEGA pixels. |
 | `present.py` | The review sheet, written to `.snaps/art/map/lyra-map-reskin-pass1.png` (outside git). |
-| `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`; `azrael-winged` writes the winged sheet). |
-| `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with an exact pixel-change count. |
+| `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`; `azrael-winged` writes the winged sheet; `thump-b` writes Thump B's sheet on Kiwi). |
+| `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker`, `thump-map-AB.png` with `thump` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with what changed. Thump's also shows both bases. |
 | `present_upfix.py` | The winged up-view fix sheet (`azrael-winged-up-fix.png`): old against new up A and up B. |
 | `cmp.py` | Scratch check while drawing: base and Lyra frames side by side at 8x, 3x and 1x. |
 
@@ -216,3 +216,33 @@ Azrael's B frames already ride 1 px higher, which is what a downstroke would do.
 - Thump against Elric: silhouette IoU 0.60–0.70 and ink-line IoU 0.24–0.32, both inside the range for two different SF2 characters.
 - Cluster size 1.8 px, right at SF2's median of 1.7.
 - Opaque area 357 px on average, raised by the staff and the squirrel; his body itself is lean.
+
+## Thump, set B (the A/B test: squatter, on Kiwi)
+
+The user called Thump A "very good but a more squat version would be a little better," and suggested Kiwi as a comp. **Set A** is pass 1 on Elric, unchanged, and builds pixel-identical. **Set B** is the same Thump on Kiwi's shorter, rounder body and walk. No pick yet.
+
+**Base:** Shining Force II, Kiwi, class row 0 (the small helmeted turtle), from `art-reference/sf2/map-sprites/kiwi.png`.
+
+| Thump B frame | Base frame |
+|---|---|
+| up A, up B | Kiwi r0 f0 (low), f1 (high). Up B is up A, 1 px higher, with the other foot forward. |
+| right A, right B | Kiwi r0 f3 (the pass, high), f2 (the stride, low). Right B is right A, 1 px lower, with stride legs. |
+| left A, left B | Thump B's right frames mirrored |
+| down A, down B | Kiwi r0 f6 (high), f7 (low). Down B is down A, 1 px lower, with the other foot forward. |
+
+**Kept from the base:**
+- Kiwi's squat proportions: a big head over a short, round body, the figure's top 3 rows lower than Elric's, short legs set wide
+- the walk timing: the down and side pairs run high then low (A's down pair runs low then high), the up pair low then high, and the feet step as Kiwi's do
+
+**Kept from Thump A (the design):** the head (mop, ears, face, grin) pixel for pixel, the 11-colour palette, the leaf mantle, the wraps, the staff and the squirrel. In the back view the staff moves one column out, clear of his ear (in A it touches the ear).
+
+**Redrawn for B:**
+- **Body:** 3 rows shorter and 2–4 px wider than A's. The round leaf mantle runs over a wide belt and a short tunic. The legs are 2–3 rows tall, set wide apart.
+- **Arms:** the staff hand grips at chest height as in A. The other arm hangs at his side under the squirrel, with a line of ink between them.
+- **Shadow:** 2 px wider than A's (columns 4–20), under the wider stance.
+- **Gone from Kiwi:** the horned helmet, the shell, the red gloves and the turtle face. None of it is in B.
+
+**Measured** (`python3 -I measure.py out/thump-map-B.png --base kiwi:0`):
+- Thump B against Kiwi: silhouette IoU 0.59–0.67 and ink IoU 0.20–0.26. The down and up frames sit inside the range for two different SF2 characters. The side frames sit just under its p10 (0.63 and 0.24), which means further from Kiwi, not closer.
+- The top of his hair is 18 rows above the frame's bottom on average, against A's 21.
+- Opaque area 345 px on average (A: 357), raised by the staff and the squirrel. Cluster size 1.7 px, SF2's median.
