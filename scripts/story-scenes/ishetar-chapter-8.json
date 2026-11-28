@@ -1,0 +1,167 @@
+{
+  "title": "Chapter 8, Winter in Ishetar",
+  "flags": {},
+  "scenes": [
+    {
+      "part": "Part 1. Firewatch hill"
+    },
+    {
+      "key": "turn-back",
+      "title": "The ship turns back",
+      "when": "Chapter 7 ends with the ship heading home. Half a day out, Lyra asks the captain to turn around: Janore's crystal wants to stand on the island.",
+      "items": [
+        "event:c8-turn-back"
+      ]
+    },
+    {
+      "key": "lantern",
+      "title": "Janore's lantern",
+      "when": "On the fort's bell tower, interact with the lantern. Lyra lights the crystal and the party finds the Rune of the Lantern (R6).",
+      "items": [
+        "event:c8-lantern",
+        "event:c8-lantern-again"
+      ]
+    },
+    {
+      "key": "archais",
+      "title": "Archais with the news",
+      "when": "Talk to Archais on the tower. The Guildsmen have ordered the Timber Trust to squeeze Ishetar and take Rowena hostage.",
+      "items": [
+        "event:c8-archais-news",
+        "event:c8-archais-again"
+      ]
+    },
+    {
+      "key": "banshee",
+      "title": "The banshee and Shallah",
+      "when": "Talk to the banshee at the tower's foot once the lantern is lit. Lyra offers her tea; she shows Vicas a vision of Shallah.",
+      "items": [
+        "event:c8-banshee",
+        "event:c8-banshee-again"
+      ]
+    },
+    {
+      "key": "ritual",
+      "title": "Rooker's ritual",
+      "when": "After the banshee and Archais, the chalk circle appears in the courtyard. Deft joins Rooker for the ritual.",
+      "items": [
+        "event:c8-circle"
+      ]
+    },
+    {
+      "key": "b15",
+      "title": "B15, the Maggots",
+      "when": "The fight in the circle, with Deft as the guest. The ritual's end and the circle home.",
+      "items": [
+        "event:c8-b15-start",
+        "event:c8-b15-round3",
+        "event:c8-b15-brood-down",
+        "event:c8-b15-defeat",
+        "event:c8-b15-victory"
+      ]
+    },
+    {
+      "part": "Part 2. Winter in Ishetar"
+    },
+    {
+      "key": "arrive",
+      "title": "Home in deep winter",
+      "when": "The circle brings the party to the library door. Walk into the town square.",
+      "items": [
+        "event:c8-town-arrive"
+      ]
+    },
+    {
+      "key": "rowena",
+      "title": "Rowena and the barons",
+      "when": "Talk to Lady Rowena at the monument. She offers the heroes the barony of Firewatch, and tells them Vicas is waiting at the hearth.",
+      "items": [
+        "event:c8-rowena-barons",
+        "event:c8-rowena-hearth"
+      ]
+    },
+    {
+      "key": "hearth",
+      "title": "Vicas's story",
+      "when": "Interact with the fire under the maple. Before Rowena's word the fire is cold; after the story it is embers.",
+      "items": [
+        "event:c8-hearth-wait",
+        "event:c8-hearth-story",
+        "event:c8-hearth-after"
+      ]
+    },
+    {
+      "key": "walkups",
+      "title": "The town at its fullest",
+      "when": "Optional walk-up scenes: Amaq on the square, Babs at the library, Hrothgar's militia (the blacksmith is back).",
+      "items": [
+        "event:c8-amaq",
+        "event:c8-babs",
+        "event:c8-hrothgar"
+      ]
+    },
+    {
+      "key": "gifts",
+      "title": "The gifts",
+      "when": "After Vicas's story. Jora and Lyra's Nature's Mantle for Thump; Swift Quick and the blink dogs for Azrael; Vero's morningstar for Lyra and the mimic arm for Rooker (Vero also opens the pit). Before the story, each waits.",
+      "items": [
+        "event:c8-jora-winter-wait",
+        "event:c8-jora-winter-gift",
+        "event:c8-jora-winter-again",
+        "event:c8-swift-quick-town-wait",
+        "event:c8-swift-quick-town-gift",
+        "event:c8-swift-quick-town-again",
+        "event:c8-dogs",
+        "event:c8-vero-town-wait",
+        "event:c8-vero-town-gift",
+        "event:c8-vero-town-again"
+      ]
+    },
+    {
+      "key": "tea",
+      "title": "Th0l, Azrael and the tea",
+      "when": "At the tavern, after Vicas's story. Azrael's old dread, and Lyra teaches him tea.",
+      "items": [
+        "event:c8-th0l-winter-wait",
+        "event:c8-th0l-winter-gift",
+        "event:c8-th0l-winter-again"
+      ]
+    },
+    {
+      "key": "dullahans",
+      "title": "The banshee's dirge",
+      "when": "At the maple, after Vicas's story. Bucephalus's oath, Lyra's ritual and two Dullahans for the walls.",
+      "items": [
+        "event:c8-banshee-town-wait",
+        "event:c8-banshee-town-gift",
+        "event:c8-banshee-town-again",
+        "event:c8-bucephalus",
+        "event:c8-dullahan"
+      ]
+    },
+    {
+      "part": "Part 3. The Training Pit and the war council"
+    },
+    {
+      "key": "pit",
+      "title": "Vero's Training Pit",
+      "when": "Optional and repeatable. After Vero's gifts, the pit gate behind the barracks opens. Hrothgar spars as the guest.",
+      "items": [
+        "event:c8-pit-closed",
+        "event:c8-pit-gate",
+        "event:c8-pit-victory",
+        "event:c8-pit-defeat"
+      ]
+    },
+    {
+      "key": "council",
+      "title": "The war council",
+      "when": "Talk to Rowena once the family business is done (Vicas's story, the gifts, the tea and the Dullahans). Tolvane's spy bird proposes a parley in four days; the plan is to strike in one. The hand-off to Chapter 9.",
+      "items": [
+        "event:c8-council-wait",
+        "event:c8-council",
+        "event:c8-rowena-after"
+      ]
+    }
+  ]
+}
