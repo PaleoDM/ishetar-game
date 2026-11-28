@@ -12,6 +12,7 @@ Attack-scene sprites drawn as palette-keyed grids, reskinned from Shining Force 
 | `measure.py` | Colours, edge ink, ink share, clusters, dabs, size beside the SF2 references' ranges, and the base-overlap check. `python3 -I measure.py lyra`. |
 | `mkit.py` | The monsters' toolkit (original designs, no base): shaded volumes lit from above on their own crests, lumps creased where they meet, tapered limbs, bat wings, lit spikes, sparkles, parts laid with their own ink ring; `peek` writes a 3x scratch view beside the SF2 enemy. |
 | `lemure.py`, `imp.py`, ... | Each monster's frames (idle, attack, and cast for the casters), facing right. Same command line as the heroes. |
+| `hound.py` | The hounds' shared quadruped (legs with clawed paws, torso volumes, neck, tufts) and `scale_pose`, which shrinks a pose's body toward the feet line while the heads keep their size. |
 | `present_mon.py` | A monster's review sheet: `python3 -I present_mon.py imp` writes `.snaps/art/battle/mon-imp-battle-pass1.png` (outside git), the frames beside an SF2 enemy for size, the approved map sprite, and the measure table. |
 | `present.py` | The review sheet: `python3 -I present.py lyra` writes `.snaps/art/battle/lyra-battle-pass1.png` (outside git). The guest heroes (`sprigg`, `sombra`, `rowena`) show their character map sprites (the guest look) and old portraits. |
 
@@ -346,3 +347,23 @@ Further from Luke than most pairs of different characters, as expected, since on
 - **Attack (spined-devil-volley):** a lunge, the near arm flung forward at the heroes, the mantle flared upright, the jaws open, three quills in flight with streaks behind them. One frame serves the claw too.
 
 **Measured** (`python3 -I measure.py spined_devil`): against the gargoyle, silhouette 0.51 and 0.47, ink 0.13 and 0.12. Ink share 45–49%, at SF2's top: every quill has its own ring.
+
+### Death dog, pass 1
+
+**Map sprite:** `tools/art-map/mon_death_dog.py` (on the hellhound's walking body). **Size reference:** SF2's hell hound (idle 0, attack 2).
+
+- **The shared body:** `hound.py`, as the two map sprites share one. The pose tables are drawn at 0.8 (`SCALE`) toward the feet line with the heads at full size, so the heads stay large on the body as SF2's beasts' are.
+- **Palette:** 10 colours: dun fur in four steps, red eyes, pink gums, green drool in two, bone for the fangs, claws and the ribs' light.
+- **Body:** lean and rangy: a deep chest with the ribs showing (curved ink lines with a bone light above each), a tucked waist, the haunch, sores, ragged tufts standing off the back, the neck and the tail.
+- **Heads:** two on one thick neck, the second higher and further back (as on the map sprite): a long lupine skull and upper jaw, the lower jaw dropped on pink gums and a dark throat, fangs top and bottom, a torn ear laid back, a red eye under a brow, green drool hanging from the jaw. The far head is a step darker.
+- **Attack (death-dog-bite):** the pounce: the forelegs reaching, the hind legs thrown back, both heads lunging with the jaws wide.
+
+### Hellhound, pass 1
+
+**Map sprite:** `tools/art-map/mon_hellhound.py`. **Size reference:** SF2's hell hound (idle 0, attack 2).
+
+- **Kept apart from the death dog:** one big blunt head, a heavier build, black fur with a cool sheen, and a crest of fire along the spine where the death dog has mange and a second head.
+- **Palette:** 10 colours: the fur in four steps from near black to a blue-grey sheen, the fire in three (red rim, orange, the furnace light), a dark ember, and bone.
+- **Head:** a broad skull and heavy muzzle, the jaw dropped on the furnace in its throat (orange, the gold light deep in it), fangs, short ears laid back, a heavy brow over a red eye with a hot pupil.
+- **Fire:** tongues of flame standing off the spine, leaning back, each a gold core in an orange body with a red rim at its base and its own ink ring; a burning tail tip; embers floating off its back.
+- **Attack (hellhound-bite and hellhound-breath in one key frame):** braced and crouched, the head thrust low at the heroes, the jaws wide and a cone of fire let out toward them.

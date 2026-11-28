@@ -37,6 +37,12 @@ MONSTERS = {
                      "Grounded, hunched and long-armed on digitigrade legs, a fan of banded bone quills rising behind it into a spiked crown, horns hooked forward, "
                      "a jowl frill, forearm spines, a spiked tail (the imp flies on bat wings; this one stands and bristles). "
                      "Attack (volley): lunging, the near arm flung forward, the mantle flared, three quills in flight."),
+    "death_dog": ("death-dog", "mon-death-dog-map.png", None, "Death dog",
+                  "A lean, mangy two-headed hound in dun fur on the hounds' shared body: the second head higher and further back on one thick neck, torn ears laid back, "
+                  "red eyes, pink gums, fangs and green drool, the ribs showing, sores, ragged tufts along the back and tail. Attack (death-dog-bite): the pounce, both jaws wide."),
+    "hellhound": ("hellhound", "mon-hellhound-map.png", None, "Hellhound",
+                  "A heavy black hound on the hounds' shared body (heavier than the death dog): one big blunt head with a furnace in its throat, a red eye with a hot pupil, "
+                  "a crest of flames standing off its spine, a burning tail tip, embers. Attack (hellhound-bite and -breath in one key frame): braced low, jaws wide, the furnace let out."),
 }
 
 
