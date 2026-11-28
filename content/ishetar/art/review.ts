@@ -12,7 +12,7 @@ import { generatePortraits as slicePortraits } from '../../slice/art/portraits';
 import { generateRefs as sliceRefs } from '../../slice/art/refs';
 import { CREDIT } from '../../../src/engine/scenes/menuText';
 import { generateArtPack } from './index';
-import { PortraitKey, TitleKey } from './keys';
+import { HeroKey, PortraitKey, TitleKey } from './keys';
 import { TIBBETS_VARIANTS } from './portraits';
 import { HEROES } from './refs';
 import type { HeroRef } from './refs/common';
@@ -121,6 +121,22 @@ function heroCard(h: HeroRef): HTMLElement {
   return card;
 }
 
+/** The placeholder hero art (D-092): per hero the 8 map frames, 8 battle frames, face and portrait. */
+function placeholderSection(): HTMLElement {
+  const sec = el('section', { id: 'placeholders', style: `background:${COL.panel2};border-radius:6px;padding:12px;margin:12px 0` });
+  sec.append(el('div', { style: `color:${COL.gold};font-size:16px` }, 'Placeholder hero art (D-092)'));
+  sec.append(el('div', { style: `color:${COL.gray};margin:2px 0 8px` }, "Wren's slice art recoloured per hero, so the game can be built and played. Final art replaces it by id."));
+  for (const h of HEROES) {
+    const row = el('div', { style: 'display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin:10px 0' });
+    row.append(figure(view(pack.get(HeroKey.map(h.id)), 4), `${h.name} map x4`));
+    row.append(figure(view(pack.get(HeroKey.battle(h.id)), 2), 'battle: idle, attack, cast, hurt x2'));
+    row.append(figure(view(pack.get(HeroKey.face(h.id)), 4), 'face'));
+    row.append(figure(view(pack.get(HeroKey.portrait(h.id)), 4), 'portrait'));
+    sec.append(row);
+  }
+  return sec;
+}
+
 /** All references side by side on one floor, with the approved Wren for scale. */
 function lineup(): HTMLCanvasElement {
   const refs = [...HEROES.map((h) => pack.get(h.key)), slice.get('ref-hero')];
@@ -159,6 +175,7 @@ function render(): void {
   line.append(view(lineup(), scale));
   app.append(line);
 
+  app.append(placeholderSection());
   for (const h of HEROES) app.append(heroCard(h));
   app.append(titleSection());
 }
