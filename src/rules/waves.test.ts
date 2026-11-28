@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { type EncounterDef, campaign } from '../campaign';
 import { useSliceCampaign } from '../campaign/testing';
-import { applyCondition, checkOutcome, createBattle, defeatTag, newHeroProgress, previewAbility, reachableTiles, resolveAction, scriptedRng, spawnWave, startNextTurn, unitAt, validateAction } from './index';
+import { applyCondition, checkOutcome, conditionTag, createBattle, defeatTag, newHeroProgress, previewAbility, reachableTiles, resolveAction, scriptedRng, spawnWave, startNextTurn, unitAt, validateAction } from './index';
 import { arena, gloom, hero } from './testkit';
 
 afterEach(() => {
@@ -215,5 +215,27 @@ describe('defeatTag (5.3.8)', () => {
     defeatTag(s, 'mind');
     expect(checkOutcome(s)).toBe('ongoing');
     expect(s.waves[0].spawned).toBe(true);
+  });
+});
+
+describe('conditionTag (a story condition on a tag, architecture 7.4)', () => {
+  it('puts the condition on every living unit with the tag, and only those', () => {
+    const s = createBattle(
+      encounter({
+        enemies: [
+          { monster: 'gloomling', x: 6, y: 3, tag: 'twin' },
+          { monster: 'gloomling', x: 6, y: 4, tag: 'twin' },
+          { monster: 'emberling', x: 6, y: 5, tag: 'other' },
+        ],
+        waves: [],
+      }),
+      newHeroProgress('wren', 3),
+    );
+    s.units.find((u) => u.id === 'gloomling-2')!.knockedOut = true;
+    expect(conditionTag(s, 'twin', 'poisoned', 2)).toEqual(['gloomling-1']);
+    expect(s.units.find((u) => u.id === 'gloomling-1')!.conditions.map((c) => c.id)).toEqual(['poisoned']);
+    expect(s.units.find((u) => u.id === 'emberling-1')!.conditions).toEqual([]);
+    expect(conditionTag(s, 'twin', 'poisoned', 2)).toEqual([]); // already as long and as strong: nothing changed
+    expect(conditionTag(s, 'nobody', 'poisoned', 2)).toEqual([]);
   });
 });

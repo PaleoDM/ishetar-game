@@ -428,6 +428,7 @@ Run in order; each waits for the previous one (a `say` waits for the player's pr
 | `wait` `{ ms }` | A pause. | both |
 | `run` `{ event }` | Runs another event's actions (shared scripts). | both |
 | `spawnWave` `{ wave }`, `defeatTag` `{ tag }` | Battle choreography (reinforcements, a hive mind collapsing). | battle |
+| `applyCondition` `{ tag, condition, turns }` | Puts a condition on every living enemy with that tag (a portrait destroyed mid-fight weakens the founders, B7). Battle hosts may omit it. | battle |
 
 The pure actions (state, bag, party, rest) are done by the runner on the session. The rest go to the scene's `StoryHost`:
 
@@ -438,7 +439,7 @@ interface StoryHost {
   wait(ms: number): Promise<void>;
   refresh(): void;                       // re-check entity and patch conditions
   field?: { moveEntity, faceEntity, warp, startBattle, openSaveMenu, openService, illustration };
-  battle?: { spawnWave, defeatTag, illustration };
+  battle?: { spawnWave, defeatTag, applyCondition?, illustration };
 }
 ```
 

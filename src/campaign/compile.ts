@@ -89,8 +89,8 @@ type RawEntity = { id: string } & Record<string, unknown>;
 
 /** Battle-scoped triggers run inside the battle scene; everything else runs on the field. */
 const BATTLE_TRIGGERS = new Set<Trigger['on']>(['battleStart', 'round', 'unitDown']);
-const BATTLE_ACTIONS = new Set<StoryAction['do']>(['say', 'ask', 'if', 'setFlag', 'clearFlag', 'setVar', 'addVar', 'giveItem', 'takeItem', 'spawnWave', 'defeatTag', 'wait', 'run']);
-const FIELD_ONLY_FORBIDDEN = new Set<StoryAction['do']>(['spawnWave', 'defeatTag']);
+const BATTLE_ACTIONS = new Set<StoryAction['do']>(['say', 'ask', 'if', 'setFlag', 'clearFlag', 'setVar', 'addVar', 'giveItem', 'takeItem', 'spawnWave', 'defeatTag', 'applyCondition', 'wait', 'run']);
+const FIELD_ONLY_FORBIDDEN = new Set<StoryAction['do']>(['spawnWave', 'defeatTag', 'applyCondition']);
 
 export function compileCampaign(folderId: string, files: CampaignFiles, catalogInput: unknown): CompileResult {
   const errors: string[] = [];
@@ -672,6 +672,10 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
             break;
           case 'defeatTag':
             if (![...encs].some((e) => encounterTags(e).has(a.tag))) err(w2, `no enemy tagged "${a.tag}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);
+            break;
+          case 'applyCondition':
+            if (![...encs].some((e) => encounterTags(e).has(a.tag))) err(w2, `no enemy tagged "${a.tag}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);
+            ref('conditions', a.condition, w2, 'condition');
             break;
           default:
             break;

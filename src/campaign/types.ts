@@ -694,7 +694,9 @@ export type StoryAction =
   | { do: 'run'; event: string }
   /** Battle-only actions. */
   | { do: 'spawnWave'; wave: string }
-  | { do: 'defeatTag'; tag: string };
+  | { do: 'defeatTag'; tag: string }
+  /** Put a condition on every living enemy with that tag (a portrait destroyed mid-fight weakens the founders, B7). */
+  | { do: 'applyCondition'; tag: string; condition: string; turns: number };
 
 export interface StoryEvent {
   id: string;

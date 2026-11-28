@@ -478,6 +478,7 @@ export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
     z.strictObject({ do: z.literal('run'), event: Id }),
     z.strictObject({ do: z.literal('spawnWave'), wave: Id }),
     z.strictObject({ do: z.literal('defeatTag'), tag: Id }),
+    z.strictObject({ do: z.literal('applyCondition'), tag: Id, condition: Id, turns: z.number().int().positive().max(10) }),
   ]),
 );
 

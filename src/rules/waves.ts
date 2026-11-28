@@ -2,7 +2,7 @@ import { type EncounterEnemy, getMonster } from '../campaign';
 import { inBounds, terrainAt, tileCost } from './grid';
 import { koUnit } from './outcome';
 import type { BattleState, Unit, WaveReport } from './types';
-import { createMonsterUnit } from './units';
+import { applyCondition, createMonsterUnit } from './units';
 
 /**
  * WAVES, FLEEING AND TAGS (storyboard battles B2, B8, B14, B18).
@@ -74,6 +74,16 @@ export function nextClearedWave(s: BattleState): string | null {
 /** Hand over (and forget) the waves that spawned since the last call, so the caller can report them. */
 export function takeWaveReports(s: BattleState): WaveReport[] {
   return s.waveReports.splice(0);
+}
+
+/** Put a condition on every living unit carrying `tag` (story: a portrait is destroyed and the founders weaken). Returns their ids. */
+export function conditionTag(s: BattleState, tag: string, condition: string, turns: number): string[] {
+  const ids: string[] = [];
+  for (const u of s.units) {
+    if (u.knockedOut || u.fled || u.tag !== tag) continue;
+    if (applyCondition(u, condition, turns, false)) ids.push(u.id);
+  }
+  return ids;
 }
 
 /**

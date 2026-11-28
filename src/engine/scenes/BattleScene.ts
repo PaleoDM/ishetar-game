@@ -18,6 +18,7 @@ import {
   chooseAction,
   concludeBattle,
   createBattle,
+  conditionTag,
   createRng,
   defeatTag,
   findPath,
@@ -98,6 +99,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   readonly battle = {
     spawnWave: (wave: string) => this.storySpawnWave(wave),
     defeatTag: (tag: string) => this.storyDefeatTag(tag),
+    applyCondition: (tag: string, condition: string, turns: number) => this.storyApplyCondition(tag, condition, turns),
   };
 
   private overlay!: Phaser.GameObjects.Graphics;
@@ -1280,6 +1282,13 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     if (!units.length) return;
     this.syncAll();
     await this.sayText(units.length > 1 ? 'Reinforcements arrive!' : `${units[0].name} joins the fight!`);
+  }
+
+  private async storyApplyCondition(tag: string, condition: string, turns: number): Promise<void> {
+    const ids = conditionTag(this.state, tag, condition, turns);
+    if (!ids.length) return;
+    this.syncAll();
+    for (const id of ids) await this.sayText(`${this.nameOf(id)} is ${getCondition(condition).name}!`);
   }
 
   private async storyDefeatTag(tag: string): Promise<void> {

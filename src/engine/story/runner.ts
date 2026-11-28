@@ -39,6 +39,8 @@ export interface FieldHost {
 export interface BattleHost {
   spawnWave(wave: string): Promise<void>;
   defeatTag(tag: string): Promise<void>;
+  /** Optional building block: a condition on every living enemy with a tag. */
+  applyCondition?(tag: string, condition: string, turns: number): Promise<void>;
 }
 
 export interface StoryHost {
@@ -259,6 +261,9 @@ export class StoryRunner {
         return 'go';
       case 'defeatTag':
         if (h.battle) await h.battle.defeatTag(a.tag);
+        return 'go';
+      case 'applyCondition':
+        if (h.battle?.applyCondition) await h.battle.applyCondition(a.tag, a.condition, a.turns);
         return 'go';
     }
   }
