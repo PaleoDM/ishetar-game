@@ -16,7 +16,7 @@
  *  - story actions are legal where they appear (battle-only actions only in battle events).
  */
 import type { z } from 'zod';
-import { MusicSchema, SfxFileSchema, type AudioBank } from '../audio/schema';
+import { AnyMusicSchema, SfxFileSchema, type AudioBank } from '../audio/schema';
 import { parseDice } from './dice';
 import {
   COLLECTIONS,
@@ -224,7 +224,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       if (r.success) audio.sfx = r.data.sfx;
       else for (const i of r.error.issues) errors.push(show(i));
     } else if (music) {
-      const r = MusicSchema.safeParse(files[path]);
+      const r = AnyMusicSchema.safeParse(files[path]);
       if (!r.success) for (const i of r.error.issues) errors.push(show(i));
       else if (r.data.id !== music[1]) err(path, `id "${r.data.id}" must match the file name`);
       else audio.music[r.data.id] = r.data;

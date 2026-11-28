@@ -424,6 +424,63 @@ export const scripts = {
   },
 
   /**
+   * HROTHGAR'S AND SOMBRA'S MENUS from the very start (D-144 to D-147): talk to Hrothgar at his smithy (his two lines, then Party, Inventory,
+   * Guide, Manage Equipment, Close), read the general Combat Guide, leave to his farewell; then Sombra (her two lines, then Party, Inventory,
+   * Guide, Relearn, Close) and the hero pages. Every guide page is paged through, so a page that cannot render fails the case.
+   */
+  async ishetarNpcMenus(s) {
+    const fire = (entity) => s.eval(`void ${FIELD}.fire({ on: 'interact', map: 'ishetar-town', entity: ${JSON.stringify(entity)} })`);
+    await s.until(`window.game.scene.isActive('Field')`, { what: 'the town' });
+    await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 30);
+    await s.advance(600);
+    // ---- Hrothgar
+    await fire('hrothgar');
+    await pressUntilText(s, 'Manage Equipment', "Hrothgar's menu");
+    await s.shot('01-hrothgar-menu', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.key('ArrowDown', { after: 200 });
+    await s.key('ArrowDown', { after: 200 });
+    await s.key('Enter', { after: 500 }); // Guide
+    await s.advance(600);
+    await s.shot('02-guide-list');
+    const pagesRead = [];
+    for (let section = 0; section < 7; section++) {
+      await s.key('Enter', { after: 400 }); // open the section under the cursor
+      let n = 0;
+      for (; n < 12; n++) {
+        if (section === 1 && n === 0) await s.shot('03-general-page');
+        const text = await textsOnScreen(s);
+        if (!text.some((t) => /\d+\/\d+/.test(t))) break; // out of the section (back on the list)
+        await s.key('Enter', { after: 300 });
+      }
+      pagesRead.push(n);
+      await s.advance(300);
+      if (section < 6) await s.key('ArrowDown', { after: 200 });
+    }
+    if (pagesRead.some((n) => n < 1)) throw new Error(`a general guide section had no screens: ${pagesRead}`);
+    await s.key('Escape', { after: 500 }); // out of the guide list, back to the menu
+    for (let i = 0; i < 3; i++) await s.key('ArrowDown', { after: 150 });
+    await s.key('Enter', { after: 400 }); // Close
+    await pressUntilText(s, 'show those demons', "Hrothgar's farewell");
+    await pressThrough(s, 'the farewell', async () => !(await s.eval(`${FIELD}.ui === true`)), 8);
+    // ---- Sombra
+    await fire('sombra-library');
+    await pressUntilText(s, 'Relearn', "Sombra's menu");
+    await s.shot('04-sombra-menu', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.key('ArrowDown', { after: 200 });
+    await s.key('ArrowDown', { after: 200 });
+    await s.key('Enter', { after: 500 }); // Guide: the hero pages
+    await s.advance(500);
+    await s.key('ArrowDown', { after: 200 }); // Azrael
+    await s.key('Enter', { after: 500 });
+    await s.shot('05-hero-page');
+    await s.key('Enter', { after: 500 });
+    await s.key('Enter', { after: 500 });
+    await s.shot('06-hero-ability');
+    for (let i = 0; i < 20 && (await textsOnScreen(s)).some((t) => /\d+\/\d+/.test(t)); i++) await s.key('Escape', { after: 300 });
+    for (let i = 0; i < 3 && !(await fieldFree(s)); i++) await s.key('Escape', { after: 400 });
+  },
+
+  /**
    * The default campaign (Ishetar) from the bare URL, played the way a phone player plays it: the title, New Game, the opening, then
    * ALL of Chapter 1 by tap-to-walk and Enter, with no teleports: the South Gate alarm and B1, Meris's plea, the north gate and the shrine
    * road (offering markers, the ogre's toll choice), the Hellhound Den (B2) and the fae, Quetzi's boon, the Oracle's Shrine (B3), and

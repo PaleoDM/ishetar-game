@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { testCampaignFiles, useTestCampaign } from '../campaign/testing';
 
 const sources = import.meta.glob<string>('/src/**/*.ts', { query: '?raw', import: 'default', eager: true });
-const LOADERS = new Set(['/src/campaign/load.ts', '/src/campaign/testing.ts', '/src/engine/artPack.ts']);
+const LOADERS = new Set(['/src/campaign/load.ts', '/src/campaign/testing.ts', '/src/engine/artPack.ts', '/src/audio/soundFiles.ts']);
 const isTest = (p: string) => p.endsWith('.test.ts') || p.endsWith('/testkit.ts') || p.endsWith('/testing.ts');
 const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
 

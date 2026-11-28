@@ -4,7 +4,7 @@ import { compileCampaign } from '../campaign/compile';
 import { AudioEngine, webAudioCtor } from './engine';
 import { cycleVolume, MUSIC_GAIN, SFX_GAIN, VOLUME_LEVELS } from './levels';
 import { midiToHz, noteToMidi, parseToken, splitLine } from './notes';
-import { MusicSchema, SfxFileSchema, SFX_EVENTS, type MusicInput } from './schema';
+import { AnyMusicSchema, FileMusicSchema, MusicSchema, SfxFileSchema, SFX_EVENTS, isFileMusic, type Music, type MusicInput } from './schema';
 import { compileTrack, loopSeconds, nextRow, scheduleWindow, secondsPerRow, startCursor, trackSeconds } from './sequencer';
 
 const base = (over: Partial<MusicInput> = {}): MusicInput => ({
@@ -165,10 +165,12 @@ describe('the audio engine without WebAudio', () => {
 
 describe("Ishetar's audio content", () => {
   const c = compileTestCampaign('ishetar');
-  const tracks = Object.values(c.audio.music);
+  const tracks = Object.values(c.audio.music).filter((m): m is Music => !isFileMusic(m)); // the sound files have no notes to time
 
   it('has the drafted tracks and every sound effect the game asks for', () => {
-    expect(Object.keys(c.audio.music).sort()).toEqual(['battle', 'ishetar-town', 'level-up', 'maple', 'overland', 'vessan', 'victory']);
+    expect(Object.keys(c.audio.music).sort()).toEqual(['battle', 'ishetar-town', 'level-up', 'maple', 'overland', 'title-screen', 'town', 'vessan', 'victory']);
+    expect(c.audio.music['title-screen']).toMatchObject({ file: 'title_screen.mp3', loop: true }); // the user's original music (D-152)
+    expect(c.audio.music.town).toMatchObject({ file: 'town.mp3' });
     for (const e of SFX_EVENTS) expect(c.audio.sfx[e], `sfx ${e}`).toBeDefined();
   });
   it('keeps every looping theme between 20 and 40 seconds, and jingles short', () => {
@@ -207,5 +209,77 @@ describe("Ishetar's audio content", () => {
   it('the slice campaign has no audio and still compiles', () => {
     const s = compileTestCampaign('slice');
     expect(s.audio).toEqual({ music: {}, sfx: {} });
+  });
+});
+
+describe('music that is a sound file (D-152)', () => {
+  it('checks a file track: an id, a name and a sound file name; either kind validates as music', () => {
+    expect(FileMusicSchema.parse({ id: 'town', name: 'Town', file: 'town.mp3' })).toMatchObject({ loop: true });
+    expect(FileMusicSchema.safeParse({ id: 'town', name: 'Town', file: '../town.exe' }).success).toBe(false);
+    expect(FileMusicSchema.safeParse({ id: 'town', name: 'Town', file: 'town.mp3', tempo: 90 }).success).toBe(false);
+    expect(AnyMusicSchema.safeParse({ id: 'town', name: 'Town', file: 'town.mp3' }).success).toBe(true);
+    expect(AnyMusicSchema.safeParse(base()).success).toBe(true);
+  });
+
+  /** A minimal fake of the bits of WebAudio the engine touches, enough to see a file track start, route through the music bus and stop. */
+  function fakeAudio() {
+    const log: string[] = [];
+    const param = () => ({ value: 1, setValueAtTime: () => undefined, linearRampToValueAtTime: () => undefined, cancelScheduledValues: () => undefined, setTargetAtTime: () => undefined });
+    const node = () => ({ connect: () => undefined, disconnect: () => undefined, gain: param(), threshold: param(), ratio: param() });
+    class Ctx {
+      state = 'running';
+      currentTime = 0;
+      destination = {};
+      createDynamicsCompressor = node;
+      createGain = node;
+      createMediaElementSource = (el: { src: string }) => {
+        log.push(`route ${el.src}`);
+        return node();
+      };
+      resume = () => Promise.resolve();
+    }
+    const element = (url: string) => {
+      const el = { src: url, loop: false, play: () => (log.push(`play ${url} loop=${el.loop}`), Promise.resolve()), pause: () => void log.push(`pause ${url}`) };
+      return el as unknown as HTMLAudioElement;
+    }
+    return { Ctx: Ctx as unknown as new () => AudioContext, element, log };
+  }
+
+  it('plays a file track through the music bus, loops it, and keeps it going when it is asked for again', () => {
+    const { Ctx, element, log } = fakeAudio();
+    const e = new AudioEngine(Ctx);
+    e.setFiles({ url: (f) => `/sound/${f}`, element });
+    e.load({ music: { town: { id: 'town', name: 'Town', file: 'town.mp3', loop: true } }, sfx: {} });
+    e.unlock();
+    e.playMusic('town');
+    expect(log).toEqual(['route /sound/town.mp3', 'play /sound/town.mp3 loop=true']);
+    e.playMusic('town'); // already playing: left alone, no restart
+    expect(log).toHaveLength(2);
+  });
+
+  it('stops a file track for mute and when another track is wanted', async () => {
+    const { Ctx, element, log } = fakeAudio();
+    const e = new AudioEngine(Ctx);
+    e.setFiles({ url: (f) => `/sound/${f}`, element });
+    e.load({ music: { a: { id: 'a', name: 'A', file: 'a.mp3', loop: true }, b: { id: 'b', name: 'B', file: 'b.mp3', loop: true } }, sfx: {} });
+    e.unlock();
+    e.playMusic('a');
+    e.playMusic('b');
+    expect(log.filter((l) => l.startsWith('play'))).toEqual(['play /sound/a.mp3 loop=true', 'play /sound/b.mp3 loop=true']);
+    await new Promise((r) => setTimeout(r, 700));
+    expect(log).toContain('pause /sound/a.mp3');
+    e.setLevels('off', 'medium'); // the music setting's mute
+    await new Promise((r) => setTimeout(r, 700));
+    expect(log).toContain('pause /sound/b.mp3');
+  });
+
+  it('stays silent when a file has no URL, and where there is no audio at all', () => {
+    const { Ctx, log } = fakeAudio();
+    const e = new AudioEngine(Ctx);
+    e.load({ music: { gone: { id: 'gone', name: 'Gone', file: 'gone.mp3', loop: true } }, sfx: {} });
+    e.unlock();
+    expect(() => e.playMusic('gone')).not.toThrow();
+    expect(log).toEqual([]);
+    expect(() => new AudioEngine(null).playMusic('gone')).not.toThrow();
   });
 });

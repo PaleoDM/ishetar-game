@@ -27,6 +27,7 @@ import { CreditsScene } from './scenes/CreditsScene';
 import { FieldScene } from './scenes/FieldScene';
 import { SaveSelectScene } from './scenes/SaveSelectScene';
 import { TitleScene } from './scenes/TitleScene';
+import { soundFileUrl } from '../audio/soundFiles';
 import { HeroChoiceScene } from './scenes/HeroChoiceScene';
 
 /** Show boot errors where the game would be: a broken campaign is loud, never a blank screen. */
@@ -64,6 +65,7 @@ export async function boot(): Promise<void> {
   setArtCatalog(loaded.catalog);
   // Audio (D-114): the campaign's tracks and effects, the device's volumes, and the first-gesture unlock (browsers keep sound off until a touch).
   audio.load(loaded.campaign.audio);
+  audio.setFiles({ url: (file) => soundFileUrl(id, file) }); // sound-file music tracks (D-152)
   audio.setLevels(settings.get().musicVolume, settings.get().sfxVolume);
   settings.subscribe((s) => audio.setLevels(s.musicVolume, s.sfxVolume));
   audio.installAutoUnlock();

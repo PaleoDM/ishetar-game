@@ -24,7 +24,7 @@ function readFolder(id, parseErrors) {
   for (const p of walk(dir)) {
     const rel = relative(dir, p).split(sep).join('/');
     if (!rel.endsWith('.json')) {
-      if (!rel.startsWith('art/') && !rel.endsWith('.DS_Store') && !rel.endsWith('/README.md')) parseErrors.push(`${rel}: not a .json file (content folders hold JSON; art packs live in art/)`);
+      if (!rel.startsWith('art/') && !rel.startsWith('audio/files/') && !rel.endsWith('.DS_Store') && !rel.endsWith('/README.md')) parseErrors.push(`${rel}: not a .json file (content folders hold JSON; art packs live in art/)`);
       continue;
     }
     try {
@@ -55,6 +55,9 @@ for (const id of ids.sort()) {
   const packFiles = pack === id ? files : existsSync(join(contentDir, pack)) ? readFolder(pack, []) : {};
   const result = compiler.compileCampaign(id, files, packFiles['art/catalog.json'] ?? { missing: `content/${pack}/art/catalog.json` });
   const errors = [...parseErrors, ...result.errors];
+  // A sound-file music track names a file in audio/files/ (D-152): it must be there.
+  const audioBank = (result.campaign ?? result.building)?.audio;
+  for (const m of Object.values(audioBank?.music ?? {})) if (m.file && !existsSync(join(contentDir, id, 'audio', 'files', m.file))) errors.push(`audio/music/${m.id}.json file: "${m.file}" is not in audio/files/`);
   const n = Object.keys(files).length;
   if (errors.length) {
     failed++;

@@ -88,7 +88,23 @@ export const MusicSchema = z
       }
     }
   });
+/**
+ * A track that is a sound file instead of notes (Q-22, D-152): `file` names a file in `content/<campaign>/audio/files/`. It plays and loops
+ * through the same music bus as the synth tracks, so the volume setting and mute work on it too.
+ */
+export const FileMusicSchema = z.strictObject({
+  id: AudioId,
+  name: z.string().min(1),
+  file: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]*\.(mp3|ogg|wav|m4a)$/, 'a file name in audio/files/ (mp3, ogg, wav or m4a)'),
+  /** False for a one-off. */
+  loop: z.boolean().default(true),
+});
+/** Either kind of music track: notes (`MusicSchema`) or a file (`FileMusicSchema`). */
+export const AnyMusicSchema = z.union([FileMusicSchema, MusicSchema]);
+export type FileMusic = z.infer<typeof FileMusicSchema>;
+export const isFileMusic = (m: AnyMusic): m is FileMusic => 'file' in m;
 export type Music = z.infer<typeof MusicSchema>;
+export type AnyMusic = Music | FileMusic;
 export type MusicInput = z.input<typeof MusicSchema>;
 export type Channel = z.infer<typeof ChannelSchema>;
 
@@ -130,7 +146,7 @@ export type SfxPart = z.infer<typeof SfxPartSchema>;
 
 /** Everything a campaign's audio folder holds, after validation. */
 export interface AudioBank {
-  music: Record<string, Music>;
+  music: Record<string, AnyMusic>;
   sfx: Record<string, SfxDef>;
 }
 

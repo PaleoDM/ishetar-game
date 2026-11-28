@@ -76,6 +76,10 @@ export class TitleScene extends Phaser.Scene {
     this.tweens.add({ targets: start, alpha: 0.3, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     addText(this, NATIVE_WIDTH / 2, 208, textOf('title.credit'), { align: 'center', color: UiColor.gray });
 
+    // The title theme is asked for now and starts on the first press (browsers keep sound off until then); it then carries on through the
+    // save screen, the hero choice and the opening without a restart (D-152).
+    const theme = campaign().manifest.music?.title;
+    if (theme) audio.playMusic(theme);
     this.cameras.main.fadeIn(500, 0, 0, 0);
     const off = input.onPress((a) => (a === 'confirm' || a === 'menu') && this.next());
     const onTap = () => this.next();
@@ -91,8 +95,6 @@ export class TitleScene extends Phaser.Scene {
     this.going = true;
     // PRESS START is the first gesture, so it is what lets the browser play sound (D-114): unlock, then the title theme.
     audio.unlock();
-    const theme = campaign().manifest.music?.title;
-    if (theme) audio.playMusic(theme);
     this.cameras.main.fadeOut(250, 0, 0, 0);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start(SceneKey.Saves));
   }

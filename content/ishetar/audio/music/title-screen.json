@@ -1,0 +1,6 @@
+{
+  "id": "title-screen",
+  "name": "Title screen (the original game's music)",
+  "file": "title_screen.mp3",
+  "loop": true
+}

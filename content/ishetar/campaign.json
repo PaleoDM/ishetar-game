@@ -8,7 +8,7 @@
   "partySize": 5,
   "guestSeats": 1,
   "music": {
-    "title": "maple",
+    "title": "title-screen",
     "victory": "victory",
     "levelUp": "level-up"
   },

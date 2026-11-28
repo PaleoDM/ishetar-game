@@ -123,7 +123,8 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
       const spot = (data.spot && m.spots[data.spot]) || Object.values(m.spots)[0] || { x: 1, y: 1, facing: 'down' as Facing };
       session.position = { map: m.id, x: spot.x, y: spot.y, facing: spot.facing };
     }
-    this.loadMap(session.position.map, session.position.x, session.position.y, session.position.facing);
+    // A new game keeps the title music through the opening picture; the town's own music starts when the opening is over (D-152).
+    this.loadMap(session.position.map, session.position.x, session.position.y, session.position.facing, !!data.newGame);
 
     const offPress = input.onPress((a) => this.onPress(a));
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onTap(p));
@@ -152,6 +153,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
         if (!ran && arrival.outcome === 'defeat') await this.defaultDefeat();
       } else if (data.newGame) {
         await this.fire({ on: 'newGame' });
+        if (this.map.music) audio.playMusic(this.map.music);
         await this.fire({ on: 'enterMap', map: this.map.id });
       } else await this.fire({ on: 'enterMap', map: this.map.id });
     })();
@@ -211,9 +213,9 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   // ---------------------------------------------------------------- map and entities
 
   /** Build (or rebuild, for a warp) the map, its entities and the hero. */
-  private loadMap(mapId: string, x: number, y: number, facing: Facing): void {
+  private loadMap(mapId: string, x: number, y: number, facing: Facing, keepMusic = false): void {
     this.map = getMap(mapId);
-    if (this.map.music) audio.playMusic(this.map.music);
+    if (this.map.music && !keepMusic) audio.playMusic(this.map.music);
     session.position = { map: mapId, x, y, facing };
     this.grid = this.effectiveTiles();
     this.buildTerrain();

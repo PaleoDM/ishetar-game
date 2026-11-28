@@ -731,6 +731,12 @@
       "url": "/?seed=7",
       "script": "ishetarStartFlow",
       "hero": "vicas"
+    },
+    {
+      "id": "ishetar-npc-menus",
+      "description": "Hrothgar's and Sombra's menus from the start: the Combat Guide's general pages and a hero page.",
+      "url": "/?scene=field&map=ishetar-town&spot=start&seed=7",
+      "script": "ishetarNpcMenus"
     }
   ]
 }

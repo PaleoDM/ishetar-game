@@ -3,6 +3,8 @@
  *
  * - **Safe everywhere.** Where WebAudio is missing (Node, old browsers) or switched off (automation such as the
  *   headless screenshot gate, which sets `navigator.webdriver`), every call is a quiet no-op, so nothing else has to check.
+ * - **Notes or files.** A music track is either notes the engine plays itself or a sound file (`FileMusic`, Q-22) played through an audio
+ *   element on the same music bus, so the volume setting and mute treat both alike.
  * - **After a gesture.** Browsers start an AudioContext suspended until the player touches the page. `installAutoUnlock`
  *   listens for the first press or key and resumes; music asked for before then starts the moment it can.
  * - **Timing by the audio clock.** A 40 ms timer tops up a short lookahead window with `scheduleWindow` (sequencer.ts);
@@ -10,7 +12,7 @@
  */
 import { MUSIC_GAIN, SFX_GAIN, type VolumeLevel } from './levels';
 import { compileTrack, scheduleWindow, startCursor, trackSeconds, type CompiledTrack, type Cursor } from './sequencer';
-import type { AudioBank } from './schema';
+import { isFileMusic, type AudioBank, type FileMusic } from './schema';
 import { playDrum, playNote, playSfxPart } from './synth';
 
 const LOOKAHEAD = 0.35;
@@ -41,7 +43,23 @@ interface Player {
   jingle: boolean;
 }
 
+/** A file track that is playing (an audio element routed through its own gain into the music bus). */
+interface FilePlayer {
+  id: string;
+  el: HTMLAudioElement;
+  out: GainNode;
+  done: boolean;
+}
+
+/** How the engine turns a track's `file` name into a URL, and an audio element from it (the game gives the build's URLs; tests give fakes). */
+export interface FileSupport {
+  url: (file: string) => string | null;
+  element: (url: string) => HTMLAudioElement;
+}
+
 export class AudioEngine {
+  private files: FileSupport = { url: () => null, element: (u) => new Audio(u) };
+  private fileMusic: FilePlayer | null = null;
   private ctor: CtxCtor | null;
   private ctx: AudioContext | null = null;
   private musicBus: GainNode | null = null;
@@ -69,6 +87,18 @@ export class AudioEngine {
   /** The track the game last asked for (null for none), whether or not it is audible yet. */
   get currentMusic(): string | null {
     return this.wantedMusic;
+  }
+
+  /** Tell the engine where a campaign's sound files are (the game's boot passes the build's URLs). */
+  setFiles(files: Partial<FileSupport>): void {
+    this.files = { ...this.files, ...files };
+  }
+
+  /** The id of the music that is playing now (notes or file), or null. */
+  private playingId(): string | null {
+    if (this.music && !this.music.done) return this.music.track.id;
+    if (this.fileMusic && !this.fileMusic.done) return this.fileMusic.id;
+    return null;
   }
 
   load(bank: AudioBank): void {
@@ -107,7 +137,7 @@ export class AudioEngine {
   /** Switch the background music. The same track already playing is left alone; null stops it. */
   playMusic(id: string | null): void {
     if (id === null) return this.stopMusic();
-    if (id === this.wantedMusic && this.music && !this.music.done) return;
+    if (id === this.wantedMusic && this.playingId() === id) return;
     this.wantedMusic = id;
     this.reconcile();
   }
@@ -170,7 +200,7 @@ export class AudioEngine {
     let t = this.compiled.get(id);
     if (!t) {
       const m = this.bank.music[id];
-      if (!m) return null;
+      if (!m || isFileMusic(m)) return null;
       this.compiled.set(id, (t = compileTrack(m)));
     }
     return t;
@@ -181,10 +211,12 @@ export class AudioEngine {
     const ctx = this.ctx;
     if (!ctx || !this.musicBus || !this.unlocked) return;
     const want = this.musicLevel === 'off' || !this.audible() ? null : this.wantedMusic;
-    const cur = this.music && !this.music.done ? this.music : null;
-    if (cur && cur.track.id === want) return;
-    if (cur) this.retire(cur, FADE);
+    if (this.playingId() === want) return;
+    if (this.music && !this.music.done) this.retire(this.music, FADE);
     this.music = null;
+    this.retireFile(FADE);
+    const def = want ? this.bank.music[want] : undefined;
+    if (def && isFileMusic(def)) return this.startFile(def);
     const track = want ? this.track(want) : null;
     if (!track) return;
     const out = ctx.createGain();
@@ -193,6 +225,40 @@ export class AudioEngine {
     out.connect(this.musicBus);
     this.music = { track, cursor: startCursor(ctx.currentTime + 0.05), out, done: false, jingle: false };
     this.ensureTimer();
+  }
+
+  private startFile(def: FileMusic): void {
+    const ctx = this.ctx;
+    const url = this.files.url(def.file);
+    if (!ctx || !this.musicBus || !url) return;
+    try {
+      const el = this.files.element(url);
+      el.loop = def.loop;
+      const out = ctx.createGain();
+      out.gain.setValueAtTime(0, ctx.currentTime);
+      out.gain.linearRampToValueAtTime(1, ctx.currentTime + 0.4);
+      ctx.createMediaElementSource(el).connect(out);
+      out.connect(this.musicBus);
+      this.fileMusic = { id: def.id, el, out, done: false };
+      void el.play().catch(() => undefined);
+    } catch {
+      this.fileMusic = null; // a file that will not play stays silent
+    }
+  }
+
+  private retireFile(fade: number): void {
+    const p = this.fileMusic;
+    this.fileMusic = null;
+    const ctx = this.ctx;
+    if (!p || !ctx) return;
+    p.done = true;
+    p.out.gain.cancelScheduledValues(ctx.currentTime);
+    p.out.gain.setValueAtTime(p.out.gain.value, ctx.currentTime);
+    p.out.gain.linearRampToValueAtTime(0, ctx.currentTime + fade);
+    setTimeout(() => {
+      p.el.pause();
+      p.out.disconnect();
+    }, (fade + 0.2) * 1000);
   }
 
   private retire(p: Player, fade: number): void {
@@ -208,8 +274,9 @@ export class AudioEngine {
   /** Dip the music under a jingle for `seconds`. */
   private duck(seconds: number): void {
     const ctx = this.ctx;
-    if (!ctx || !this.music) return;
-    const g = this.music.out.gain;
+    const cur = this.music && !this.music.done ? this.music : this.fileMusic;
+    if (!ctx || !cur) return;
+    const g = cur.out.gain;
     const now = ctx.currentTime;
     g.cancelScheduledValues(now);
     g.setValueAtTime(g.value, now);

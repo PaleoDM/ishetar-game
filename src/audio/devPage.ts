@@ -4,6 +4,7 @@
  */
 import { loadCampaign } from '../campaign/load';
 import { AudioEngine } from './engine';
+import { isFileMusic, type Music } from './schema';
 import { VOLUME_LEVELS, type VolumeLevel } from './levels';
 import { renderSfx, renderTrack } from './offline';
 import { compileTrack, loopSeconds, trackSeconds } from './sequencer';
@@ -60,7 +61,7 @@ async function main(): Promise<void> {
 
   const table = el('table');
   table.append(el('tr', {}, el('th', { textContent: 'Track' }), el('th', { textContent: 'Used by' }), el('th', { textContent: 'Tempo' }), el('th', { textContent: 'Length' }), el('th', { textContent: 'Levels' }), el('th')));
-  for (const m of Object.values(c.audio.music)) {
+  for (const m of Object.values(c.audio.music).filter((x): x is Music => !isFileMusic(x))) { // sound-file tracks have no notes to show
     const t = compileTrack(m);
     const used = [...(roles.has(m.id) ? [`the ${roles.get(m.id)}`] : []), ...where(m.id)].join(', ');
     const meter = el('td', { textContent: '' });
