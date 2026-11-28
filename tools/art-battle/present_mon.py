@@ -51,6 +51,10 @@ MONSTERS = {
              "A hunched brute in olive-tan hide: the small head thrust forward low on huge shoulders, a heavy lit brow over small hard eyes, tusks, a topknot; "
              "the gold celestial brand (a sunburst) on its near shoulder and the red infernal sigil on its far one; a hide loincloth with a ragged hem and a rope belt; "
              "a knotted club. Attack (ogre-club): the two-handed swing brought down at the heroes, the body twisted into it."),
+    "vessan": ("vessan", "npc-vessan-map.png", "Vessan Portrait.png", "Vessan (B3 boss)",
+               "A gaunt celestial left alone so long he rotted: dead pale-blue skin, long dark hair, a pointed ear, eyes of light, the broken tarnished halo, "
+               "a tattered charcoal robe hanging open at the front over a darker robe, its hood down, gold trim, rot stains; one hand raised and glowing. "
+               "Attack (vessan-strike): a lunge, claws of light. Cast (vessan-judgment, vessan-nova): both arms raised, the halo blazing."),
 }
 
 

@@ -388,3 +388,18 @@ Further from Luke than most pairs of different characters, as expected, since on
 - **Loincloth:** hide, a ragged hem, folds from the belt, a rope belt.
 - **Club:** a tapered, knotted log lit along its top. At idle it hangs from the near fist with its head on the ground behind.
 - **Attack (ogre-club):** the two-handed swing brought down at the heroes, the body twisted into it, the near foot thrown back and the far one planted forward.
+
+### Vessan (the B3 boss), pass 1
+
+**Map sprite:** `tools/art-map/npc_vessan.py`; his old portrait (`Archive/.../Monster Portraits/Vessan Portrait.png`) for the face, the hair and the raised hand. **Size reference:** SF2's necromancer (idle 0, attack 3), a robed caster. His humanoid form only, as on the map sprite; the elk of his second phase isn't drawn.
+
+- **Palette:** 12 colours: the skin in three steps (a dead pale blue), the hair in two (the robe's dark steps), the robe in two more, the glow and its white core (also his eyes), the tarnished gold and the rot.
+- **Head:** long and narrow, a step darker than the hands: hollow cheeks, a narrow chin, the pointed ear out through the hair, eyes of light (a white pixel in a shadowed socket, with blue glare in the attack and cast).
+- **Hair:** long and dark, in locks parted by ink and lit on their crests: a sheet falling down his back and locks hanging in front of the near shoulder.
+- **Halo:** a tarnished gold ring behind his head with a piece broken out of it; it blazes white and blue in the cast, with rays of light round it.
+- **Robe:** tattered charcoal on sloping shoulders, hanging open at the front over a darker robe (the cloak's edge lit), its hood down and bunched behind the neck, gold trim down the front in a V, folds falling from the shoulders, the hem torn into strips, rot stains.
+- **Hands:** gaunt arms and long-fingered hands; the near one raised with the glow in it (a ring of blue round a white core, motes), the far one hanging open at his side.
+- **Attack (vessan-strike):** a lunge: the robe leaning 4 px into it and streaming back, the hair streaming, the far hand thrust at the heroes in three claws of light, the near hand swept back with the glow trailing.
+- **Cast (vessan-judgment and vessan-nova):** both arms raised in a V with the sleeves fallen back, light gathering in both hands, the halo blazing with rays round it, the eyes glaring.
+
+**Measured** (`python3 -I measure.py vessan`): against the necromancer, silhouette 0.43–0.53, ink 0.09–0.10. 87 px tall with the halo, over SF2's p90 for heroes (81): he's the boss.
