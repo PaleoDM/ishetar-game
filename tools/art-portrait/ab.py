@@ -6,6 +6,7 @@ tall and laid out to be read on a phone.
     python3 -I ab.py miss_tibbets ac  # A and C only -> miss-tibbets-portrait-AC.png
     python3 -I ab.py miss_tibbets acd # A, C and D (a reskin on a new base) -> miss-tibbets-portrait-ACD.png
     python3 -I ab.py vicas ad         # A and D -> vicas-portrait-AD.png
+    python3 -I ab.py vicas ade        # A, D and E -> vicas-portrait-ADE.png
 
 Laid out:
   - A's three expressions (neutral, talking, eyes closed) at 4x, then 1x; B's below them
@@ -13,7 +14,7 @@ Laid out:
     small in it (B's HEAD_CROP)
   - the dialogue mock for each version (snes.py, the real layout) at 2x, cropped to the box and portrait
   - a line of measure.py numbers under each version
-  - when the newest version stands on its own SF2 base (D), that base's three portraits at 2x under the
+  - when a D (a version on its own SF2 base) is on the sheet, that base's three portraits at 2x under the
     player's portrait (SEGA's art, read from the local reference at run time, shown for comparison only)
 """
 import importlib
@@ -59,12 +60,13 @@ def build(key, which="ab"):
     d = ImageDraw.Draw(sh)
     title = {"ab": "A (current) above B (from the player's portrait)", "abc": "A (current), B (from the player's portrait), C (the middle ground)",
              "ac": "A (current) above C (the middle-ground style)",
-             "acd": "A, C and D (a reskin on a new SF2 base)", "ad": "A (current) above D (a reskin on a new SF2 base)"}[which]
+             "acd": "A, C and D (a reskin on a new SF2 base)", "ad": "A (current) above D (a reskin on a new SF2 base)",
+             "ade": "A (current), D (on a new SF2 base) and E (A's layout, D's scales)"}[which]
     d.text((20, 12), "%s portrait: %s" % (B.NAME, title), fill=INK, font=f22)
     y = 52
     notes = {"a": getattr(B, "A_NOTE", getattr(mods.get("c"), "A_NOTE", getattr(mods.get("d"), "A_NOTE", ""))),
              "b": getattr(B, "B_NOTE", ""), "c": getattr(mods.get("c"), "C_NOTE", ""),
-             "d": getattr(mods.get("d"), "D_NOTE", "")}
+             "d": getattr(mods.get("d"), "D_NOTE", ""), "e": getattr(mods.get("e"), "E_NOTE", "")}
     for v in which:
         tag, m, note = v.upper(), mods[v], notes[v]
         ims = m.images()
@@ -99,11 +101,11 @@ def build(key, which="ab"):
         d.text((rx, 52 + ph + 28 + 292), "the same, the head in detail", fill=DIM, font=f15)
     # the newest version's own SF2 base, at 2x, under the player's portrait
     yb = 52 + ph + 28 + (318 if crop else 0)
-    newest = mods[which[-1]]
-    if which[-1] in "d" and getattr(newest, "BASE_SHEET", None):
+    newest = mods.get("d")
+    if newest is not None and getattr(newest, "BASE_SHEET", None):
         for i, t in enumerate(base_images(newest.BASE_SHEET, newest.BASE_MIRROR)):
             sh.paste(t.resize((96, 128), Image.NEAREST), (rx + i * 104, yb))
-        d.text((rx, yb + 132), "%s's base: SF2's %s%s" % (which[-1].upper(), newest.BASE_SHEET.capitalize(),
+        d.text((rx, yb + 132), "D's base: SF2's %s%s" % (newest.BASE_SHEET.capitalize(),
                                                           ", mirrored" if newest.BASE_MIRROR else ""), fill=DIM, font=f15)
         d.text((rx, yb + 150), "(SEGA's art, for comparison only)", fill=DIM, font=f15)
         yb += 176

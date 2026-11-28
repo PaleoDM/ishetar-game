@@ -19,8 +19,9 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | `guide.py` | The version-B underlay: `python3 -I guide.py lyra_b` downscales the player's portrait to the module's 48×64 crop and writes it at 1x and ruled at 9x to `out/`. It is checked against, never pasted. |
 | `lyra_c.py`, `azrael_c.py`, `miss_tibbets_c.py` (version C) | The middle ground (below). The heroes' C is A's grid and stamps changed by hand; Miss Tibbets's C is drawn in that style from her source portrait. `KEY` is `<name>-c`; `C_NOTE` labels the sheet. |
 | `miss_tibbets.py` (shipped) | Names Miss Tibbets's shipped version and writes it under her own key (`out/miss-tibbets-portrait.png`): D, approved for now. Her A is `miss_tibbets_a.py`, a record; `ab.py` takes `<key>_a` as A when it exists. |
+| `vicas_e.py` (version E) | Vicas: A's layout (on Lemon) with D's scales and a sterner, calmer face (below). `KEY` is `vicas-e`; `E_NOTE` labels the sheet. |
 | `miss_tibbets_d.py`, `vicas_d.py` (version D) | A style-A reskin on a new base (below): Miss Tibbets on SF2's Mitula, Vicas on SF2's adult Kiwi. `KEY` is `<name>-d`; `D_NOTE` (and Vicas's `A_NOTE`) label the sheet. |
-| `ab.py` | The comparison sheet: `python3 -I ab.py lyra` writes `.snaps/art/portrait/lyra-portrait-AB.png` (outside git), `ab.py lyra abc` adds C (`-ABC.png`), `ab.py miss_tibbets ac` shows A and C only, `ab.py miss_tibbets acd` adds D, and `ab.py vicas ad` shows A and D. When the newest version is a D on its own base, the base's three portraits sit under the player's portrait. Each version's three expressions at 4x and 1x, the player's portrait, each dialogue mock (2x, cropped to the box) and a line of measure numbers. |
+| `ab.py` | The comparison sheet: `python3 -I ab.py lyra` writes `.snaps/art/portrait/lyra-portrait-AB.png` (outside git), `ab.py lyra abc` adds C (`-ABC.png`), `ab.py miss_tibbets ac` shows A and C only, `ab.py miss_tibbets acd` adds D, `ab.py vicas ad` shows A and D, and `ab.py vicas ade` adds E. When a D on its own base is on the sheet, that base's three portraits sit under the player's portrait. Each version's three expressions at 4x and 1x, the player's portrait, each dialogue mock (2x, cropped to the box) and a line of measure numbers. |
 
 ## Version B: drawn from the player's portrait (the method change)
 
@@ -144,6 +145,27 @@ The user's verdict on Miss Tibbets: A (on Jaro) "doesn't look like a person at a
 - **Detail:** mean cluster 4.4 px (A: 7.7) with 195 one-pixel details; contrast (L spread) 57.6, inside SF2's range but under its p10 (the head is mostly mid greens).
 
 **The sheet:** `python3 -I ab.py vicas ad` writes `vicas-portrait-AD.png`: A and D at 4x and 1x, his player portrait, adult Kiwi's three portraits and both dialogue mocks.
+
+**Verdict:** turned down by the user: "The face is awkwardly turned and doesn't even fit in frame." Kept as a record; E follows.
+
+### Provenance: Vicas E (A's layout, D's scales)
+
+**Why:** the user, on D: keep A's layout (frontal, fits the frame, faces the viewer) and repaint the head with D's scales so they clearly read as scales; a sterner, calmer face, with a heavier brow and a closed mouth, and a less goofy talking frame.
+
+**Base:** A's grid (`vicas.py`), so A's record holds: SF2's Lemon, not mirrored, construction only. Overlap against Lemon (`python3 -I measure.py out/vicas-e-portrait.png --base lemon`): **ink only 0.06-0.07** (pairs of SF2 faces: 0.02-0.15), **dark lines 0.31** (A: 0.30-0.32, just above the pairs' p90 of 0.29 and inside their range; the number measures dark areas, as A's record says).
+
+**Kept from A:** the whole layout and silhouette: the outline and rims, the crest and cheek-frill spikes, the muzzle's pale tip and nostrils, the jaw, the throat, the robe and strap, the backdrop.
+
+**Changed:**
+- **Scales, D's manner:** every scale pixel of the head inside A's rims was repainted as imbricate plates (4×4 on the head, 4×3 on the lower jaw), rows offset by half a plate, each lit on its upper left with a pale highlight and its lower rim dark. The tones step with a light from the top left: bright on the crown, the near side and the muzzle's top, falling off across the far cheek, darker on the lower jaw, nudged by A's own shading. A's scales were dabs on a flat field.
+- **Palette:** A's, less the mouth's red and the white (the teeth and catchlights take the pale throat tone), plus D's two extra scale tones (a mid green and a pale highlight). 15 colours.
+- **Sterner and calmer:** heavier brows (five rows, lit on top, a dark underside over the eyes, the inner ends low), narrower eyes under them, and a closed, level mouth whose corners turn a pixel down. A's corners rose into a grin and showed two fangs.
+- **Talking:** the jaws part on one row of teeth over a dark line (39 px). A's opened a red grin (79 px). The closed eyes bring the scaled lid down with a straight lid line.
+- **How it was drawn:** a scratch draft took A's grid, repainted the scale pixels inside A's rims as plate tiles toned by the light, and redrew the mouth's corners; the grid was pasted into `vicas_e.py`, and the brows, eyes, nostrils and talking mouth are stamps.
+
+**Measured:** mean cluster 4.9 px (A: 7.7) with 241 one-pixel details; contrast (L spread) 50, under SF2's range, as A's (48.6) is: the layout is mostly mid greens on a steel-blue field.
+
+**The sheet:** `python3 -I ab.py vicas ade` writes `vicas-portrait-ADE.png`: A, D and E at 4x and 1x, his player portrait, adult Kiwi's three portraits (D's base) and the three dialogue mocks.
 
 ## Provenance: Lyra, pass 1 (D-103)
 
