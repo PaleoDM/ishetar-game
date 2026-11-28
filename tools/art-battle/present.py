@@ -103,7 +103,7 @@ def main(hero, title, note, map_frames=(0, 6, 4)):
     dx, dy = x0 + 1152 + 60, 66
     d.text((dx, dy), "Design sources", fill=INK, font=FS)
     dy += 22
-    mp = os.path.join(MAP, "%s-map.png" % hero)
+    mp = os.path.join(MAP, "%s-map.png" % hero.replace("_", "-"))
     if os.path.exists(mp):
         strip = Image.open(mp).convert("RGBA")
         cells = [strip.crop((f * 24, 0, f * 24 + 24, 24)) for f in map_frames]
@@ -142,6 +142,14 @@ HEROES = {
                "Repainted: the floppy light-blue star hat with its tip flopping back, long grey hair in locks, the beard's edge under the brim, "
                "the navy star robe with new folds (Kazin's satchel, strap and brown hair are gone), bony hands with gold nails; spell sparks. "
                "Cast: the arms redrawn in a raised V clear of the hat."),
+    "azrael": ("Azrael attack-scene sprite, reskin pass 1, no wings (96x96, facing left, three-quarters from behind). "
+               "Base body: Shining Force II Bowie, swordsman row (pose and proportions only)",
+               "Repainted: spiky bright-blue hair with an ear and a pale cheek sliver, dark segmented armour, dark gauntlets, a brown belt with a gold buckle, "
+               "a new dark cloak hanging to the calves (Bowie's green cape is gone; in the attack it flies, torn at the edge), brown boots, the cyan psychic blade with its white-hot core."),
+    "azrael_winged": ("Azrael attack-scene sprite, Wings of Dawn (from level 6), pass 1. Body: Azrael pass 1, untouched. "
+                      "Wings: posed after Shining Force II's Luke (and Peter's spread)",
+                      "Pale-cyan feathered wings from his shoulder blades in his shared tones (the blade's core lights the leading edge): flight feathers fanning short to long, "
+                      "two rows of scalloped coverts, each feather parted by ink. Raised and spread at idle, swept out behind the lunge."),
 }
 
 if __name__ == "__main__":

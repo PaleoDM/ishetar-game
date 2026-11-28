@@ -413,3 +413,28 @@ def tones_to_mail(g, keys=("1", "2", "3")):
             if g[y][x] in keys:
                 g[y][x] = mail_key(keys.index(g[y][x]) + 1, x, y)
     return g
+
+
+def leftovers(g, pal):
+    """Pixels still in a key the palette doesn't have (base keys a region missed): {key: [(x, y), ...]}."""
+    out = {}
+    for y in range(N):
+        for x in range(N):
+            if g[y][x] != "." and g[y][x] not in pal:
+                out.setdefault(g[y][x], []).append((x, y))
+    return out
+
+
+def settle(g, pal):
+    """Each leftover pixel takes the most common palette key among its 8 neighbours (ink if none).
+    For a handful of strays only; returns how many were settled so the count shows in the build."""
+    from collections import Counter
+    n = 0
+    for _ in range(3):
+        for k, pts in leftovers(g, pal).items():
+            for x, y in pts:
+                c = Counter(g[y + b][x + a] for a in (-1, 0, 1) for b in (-1, 0, 1)
+                            if (a or b) and inside(x + a, y + b) and g[y + b][x + a] in pal and g[y + b][x + a] != ".")
+                g[y][x] = c.most_common(1)[0][0] if c else "#"
+                n += 1
+    return n

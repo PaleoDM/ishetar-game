@@ -82,3 +82,50 @@ Sarah over Karna and Frayja: Karna's monk row is the same body under another pal
 
 - **Idle:** inside the range for an SF2 character's closest other character in a similar pose (silhouette 0.59–0.84, ink 0.15–0.27).
 - **Attack:** slightly closer than that range's maximum (0.67 and 0.18). The robe's outline follows Kazin's forward lean and its flared hem; that's the weakest point of the reskin.
+
+## Provenance: Azrael, pass 1, no wings (D-103)
+
+**Base:** Shining Force II, Bowie, the swordsman row (`art-reference/sf2/full/bowie.png`). These are the frames without a weapon; SF2 lays its swords over them as separate sprites.
+
+| Azrael frame | Base sprite |
+|---|---|
+| idle | Bowie 0 (crouched guard, both fists forward) |
+| attack (key) | Bowie 3 (the low lunge, the strike Bowie's sword frames carry forward) |
+
+**Why the swordsman row, not the hero row:** the hero row's huge billowing cape is the most recognisable thing about promoted Bowie. The swordsman's small cape leaves room for Azrael's own cloak.
+
+**Kept from the base:** the crouched stance and the lunge, the proportions, the torso's and the back leg's outline.
+
+**Repainted or drawn new:**
+- **Palette:** 15 colours after his approved map sprite, on the Mega Drive's 8 levels. The blade's cyan is the hair's light, the blade's core lights the wings, and the armour's dark is the cloak. Only the ink is shared with the base.
+- **Hair:** spiky bright blue from behind, the spikes up and swept back, with an ear and a pale cheek sliver at the front. It replaces Bowie's blond hair.
+- **Armour:** dark segmented plate (the base's inner lines removed). It's lit on the left, banded with ink rows, each band's top row catching the light.
+- **The idle's front leg and boots:** an armoured greave with a knee cop standing proud of the line, a flared cuff and plain brown boots, drawn new. The gauntlets close on the blade's hilt in a new two-handed grip.
+- **Cloak:** at idle, a new dark cloak drapes from the far shoulder over his back to the calves, with a ragged hem. Bowie's green cape is erased. In the attack the flying cape is repainted dark, with new folds and its trailing edge torn into points.
+- **Belt:** brown, with a gold buckle.
+- **Blade:** the cyan psychic blade, a code-drawn part: a white-hot core in a 2 px glow broken into flickers, layered with its own ink ring. At idle it's held low and angled down; in the attack it's thrust forward toward the enemy.
+
+**Measured** (`python3 -I measure.py azrael`):
+- idle against Bowie 0: silhouette 0.55, ink 0.16
+- attack against Bowie 3: silhouette 0.47, ink 0.15
+
+Both sit inside the range for an SF2 character's closest other character in a similar pose.
+
+## Provenance: Azrael, Wings of Dawn (from level 6), pass 1 (D-103)
+
+**The body is Azrael pass 1, untouched.** The winged frames are the wingless ones with a wing layer behind (`azrael_winged.py` wraps them for the checks).
+
+**Wing pose reference:** Shining Force II's Luke, row 0 (sprite 0: wings raised and spread; sprite 1: swept out). Peter's spread was studied for the fan of the primaries. Only the poses are used: the wings are code-drawn.
+
+**Drawn:**
+- **The leading edge:** runs from the shoulder blade through the wrist to the tip.
+- **Flight feathers:** 12–14 per wing, fanning from short and pointing down near the body to long and pointing out at the tip. Each is tapered, lit on its upper edge, and drawn with its own ink ring (outer ones first), over a backing so no daylight shows between them.
+- **Coverts:** two rows of scalloped coverts over the feathers' bases.
+- **Colour:** his shared tones only. The lit edge is the blade's core `j`, the feathers are the cyan `G`, and the shadow is the hair's dark blue `h`.
+- **Poses:** raised and spread at idle, swept out behind him in the lunge.
+
+**Measured** (`python3 -I measure.py azrael_winged`, against Luke):
+- idle: silhouette 0.54, ink 0.13
+- attack: 0.35 and 0.09
+
+Further from Luke than most pairs of different characters, as expected, since only the wing poses come from him.
