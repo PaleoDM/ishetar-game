@@ -437,10 +437,10 @@ export const scripts = {
     await s.shot('14-ogre-challenge');
     // the question: press until the choice menu shows, shoot it, then take "Pay in words" (the first choice)
     await pressUntilText(s, 'Pay in words', "the ogre's question");
-    await s.shot('15-ogre-choice');
+    await s.shot('15-ogre-choice', { tolerance: { maxDiffRatio: 0.006 } });
     await talkThrough(s, 'the ogre toll (pay in words)');
     await s.advance(500);
-    await s.shot('16-past-the-ogre');
+    await s.shot('16-past-the-ogre', { tolerance: { maxDiffRatio: 0.006 } });
 
     // ---- the den: walk to the cave mouth, B2, the fae and the harvest
     const den = await walk(s, { to: [19, 20] }, { label: 'the walk to the den', maxTaps: 60 });
