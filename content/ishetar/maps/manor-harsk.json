@@ -183,6 +183,11 @@
       "x": 22,
       "y": 12,
       "facing": "right"
+    },
+    "from-town": {
+      "x": 13,
+      "y": 17,
+      "facing": "up"
     }
   }
 }

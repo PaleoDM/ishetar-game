@@ -110,6 +110,11 @@
       "x": 7,
       "y": 16,
       "facing": "left"
+    },
+    "from-town": {
+      "x": 10,
+      "y": 1,
+      "facing": "down"
     }
   }
 }
