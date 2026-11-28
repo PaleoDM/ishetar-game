@@ -279,6 +279,18 @@ NPCS = {
             "  Queen; the violets, white hair and gold follow the game's placeholder.",
         ],
     },
+    "uzoma": {
+        "name": "Foreman Uzoma", "base": ("randolf", 1), "base_name": "Randolf (the horned dwarf with a shield)",
+        "note": "Foreman Uzoma of the Goldwarren, a dwarf: a brass miner's helmet with a lit lamp, bushy grey brows, a broad nose, a big iron-grey beard, a leather vest over a blue work shirt, a brass-buckled belt, boots, a pick resting on his shoulder.",
+        "sources": [
+            "npcs.json: Foreman of the Goldwarren, a dwarf whose mine has gone wrong.",
+            "  Keeps the camp, and the rest point.",
+            "session digest: Uzoma reports a golden scaled creature and a missing keg",
+            "  of mercury; he later replaces the diamond.",
+            "No portrait exists: a fresh design. The lamp helmet and the pick say the",
+            "  mine; the vest and rolled cuffs say a working foreman.",
+        ],
+    },
     "sombra-guest": {
         "name": "Sombra (guest)", "module": "npc_sombra", "pal": "GUEST_PAL",
         "base": ("kazin", 0), "base_name": "Kazin (the hooded mage)",

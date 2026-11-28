@@ -798,3 +798,20 @@ The two drawing fixes are shared, so the Chapter 1 NPC (`PAL`) changes too: same
 - **Staff:** gold, in his left hand, the viewer's right from the front (the base carries it on the other side), with the hand closing over the shaft as its own layer. A raven perches on the knob: a gold beak, a white eye, a dark body. In profile he holds it upright in front of him, the near arm its own layer crossing in front of the beard.
 
 **Measured:** silhouette IoU 0.72–0.77 and ink IoU 0.24–0.31 against town folk r2, inside the range for two different SF2 characters. 9–10 colours, ink share 47%, cluster 2.9 px (over SF2's p90: the robe's back and the hood are broad violet areas even with the folds), highlight L 247.
+
+### Foreman Uzoma (`npc_uzoma.py`)
+
+**Base:** Randolf, row 1 (the horned dwarf with a shield). The down and up pairs run low then high with the boots swapping; the side pair is a stride then a pass.
+
+**Design sources:** `npcs.json` ("Foreman of the Goldwarren, a dwarf whose mine has gone wrong. Keeps the camp, and the rest point"), the session digest (he reports a golden scaled creature and a missing keg of mercury; he replaces the diamond).
+
+**Assumptions (no portrait):** a miner's brass helmet with a lit lamp and a pick for the mine; a leather vest over a blue work shirt for a working foreman; deep brown skin (his name) under an iron-grey beard, so the head reads light against the ink.
+
+**Kept from the base:** the short, broad dwarf build and stance, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** a brass helmet with a brim and a lamp burning on its brow (the flame is brass and white), bushy grey brows, 1×2 eyes, a broad nose, a big iron-grey beard over his chest. Randolf's horned helm is gone.
+- **Body:** a leather vest over a blue work shirt with rolled cuffs, a brass-buckled belt, blue trousers, boots. Light by `mon_kit.light()`; `tex()` lays `mottle()` scuffs on the leather, strands in the beard and dents in the brass on the A frames before the B frames are derived.
+- **Pick:** resting on his left shoulder, the viewer's right from the front, his hand closing over the haft as its own layer; from behind on the viewer's left; in profile its head shows over his shoulder behind him and the near hand holds the haft at his hip. Randolf's shield is gone.
+
+**Measured:** silhouette IoU 0.62–0.72 and ink IoU 0.26–0.33 against Randolf r1, inside the range for two different SF2 characters (the side frames sit just under the p10, further from the base). 11 colours, ink share 47%, cluster 3.1 px (over SF2's p90: the helmet, vest and beard are broad areas, and `mottle()` only reaches pixels with four same-material neighbours, few in 3 px wide parts).
