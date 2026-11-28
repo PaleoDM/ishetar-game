@@ -109,3 +109,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 **Measured** (`python3 -I measure.py out/thump-portrait.png --base jaha`):
 - **Ink only (L < 30):** 0.07 in all three, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.16, against 0.13-0.29.
+
+## Provenance: Vicas, pass 1 (D-103, by hand)
+
+**Base:** Shining Force II, Lemon, `art-reference/sf2/full/lemon.png`, not mirrored (he faces the viewer). Kiwi and Slade, the two SF2 snouts, were considered and dropped: both are profiles, and Vicas faces the viewer with his muzzle toward us.
+
+**Kept from the base (construction only):**
+- a frontal head filling the frame, symmetrical
+- the outline of the hood around the head, which here becomes the crest and the cheek frills
+- the eye line under a heavy brow, and a strong jaw over the collar
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of his own. The pale throat is also the muzzle's tip and the chest; the scales' darkest is their lit edge; the robe's tan edge is also the strap's light.
+- **Head:** a dragonborn's, built from planes in a scratch draft and pasted here: a scaled skull dome, wide cheeks, a lit snout bridge that widens to a pale tip with nostrils, a long mouth line that runs back along the jaw and rises toward the cheeks, a lower jaw pale beneath, and a plated throat. Scales are marked sparsely (small dark arcs on the mid tone, light dabs on the lit side). Lemon is a man in a red hood.
+- **Crest and frills:** spikes placed by hand (a tip and two roots each, lit on the upper edge, with a lit ridge down the middle): a crest sweeping back and out like horns, three frills at each cheek.
+- **Eyes and brows:** deep-set orange eyes with slit pupils under heavy scaled brow ridges.
+- **Expressions:** the talking frame opens the jaws (two rows of teeth, the red inside); the closed eyes bring the scaled lid down with the lid line in a downward arc. Both are new drawings.
+- **Below the jaw:** an olive monk's robe with a crossed collar and folds, the satchel's leather strap across it. Lemon wears red with a white collar.
+- **Backdrop:** steel blue, a lighter band at the top, after the player's portrait.
+
+**Measured** (`python3 -I measure.py out/vicas-portrait.png --base lemon`):
+- **Ink only (L < 30):** 0.04-0.05, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.30-0.32, just above the pairs' p90 (0.29) and inside their range (up to 0.44). The number measures dark areas, not drawing: Vicas's scale shadow (L 57) and Lemon's dark hood both fall under the cut over the same frontal head. The ink-only number speaks to tracing.
