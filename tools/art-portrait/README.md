@@ -198,3 +198,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.10, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.21, against 0.13-0.29. The dark locs fall under the cut where Eric's hair and collar do.
 - **Density:** mean cluster 3.9 px, 420 one-pixel clusters. **Contrast:** the luminance spread is 51, under SF2's 65-81, as the palette is dark by design (deep skin, black locs).
+
+## Provenance: Sombra, pass 1 (D-103, by hand; Chapter 1)
+
+**Base:** Shining Force II, Slade, `art-reference/sf2/full/slade.png`, not mirrored. SF2 has no cat; Slade is its furred beast head with tall ears and a collar.
+
+**Kept from the base (construction only):**
+- a furred beast head filling the frame, a tall ear at the upper left cut by the top edge and a second ear at the upper right
+- the eyes high in the head (rows 17-27), the muzzle below them, turned a little toward the text box
+- the chin at row 48 over a collar that fills the lower rows
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 14 colours of her own, after the map sprite: a black cat's fur with a cool sheen, gold eyes and trim, the umber robe. The gold is her eyes and the robe's trim; the robe's lit tone is the lamplight in the backdrop.
+- **Head:** a black cat's (a tabaxi), rounder and nearer frontal than Slade's long rat profile: upright ears with grey inner ears and light tufts, a round crown with a sheen band, fur strokes placed by hand along the fur's growth (up and out on the brow, out and down on the cheeks), tufted cheeks, a short muzzle with whisker pads, a small nose and a split upper lip, three whiskers a side in the lightest grey.
+- **Eyes:** big and gold with black slit pupils, the iris shaded under the lid, the catchlight on the upper left, light fur tufts for brows. Slade has one large orange eye in profile.
+- **Expressions:** the talking mouth (fangs, the pink inside) and the closed eyes (furred lids, the lid line a downward arc) are new drawings.
+- **Below the jaw:** her hood bunched at the neck in a roll with gold trim, and the umber robe with gold-trimmed fronts meeting in a V, a gold clasp, and hand-drawn folds. Slade wears a green collar.
+- **Backdrop:** the library's book spines between shelf boards with gilt bands, after the character art. Slade's is a red-to-yellow gradient.
+
+**Measured** (`python3 -I measure.py out/sombra-portrait.png --base slade`):
+- **Ink only (L < 30):** 0.06, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.12, against 0.13-0.29.
+- **Density:** mean cluster 4.7 px, 450 one-pixel clusters. **Contrast:** the luminance spread is 46, under SF2's 65-81: a black cat in a dark robe.
