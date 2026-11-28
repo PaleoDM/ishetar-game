@@ -137,7 +137,7 @@ def main():
     d.text((dx + 870, y + 220), "Lyra down A, 8x", fill=DIM, font=FM)
     d.text((dx + 76, y + 392), "Lyra down A, 4x", fill=DIM, font=FM)
     d.text((dx, y + 128), "Lyra, 1x", fill=DIM, font=FM)
-    d.text((x0 + 76, y + 200), "right B, 1x", fill=DIM, font=FM)
+    d.text((x0, y + 238), "right B, 1x", fill=DIM, font=FM)
 
     # the measure.py table
     ty = top + 390
