@@ -1,5 +1,0 @@
-// Stage 5, the face: the fringe parted at the centre and swept to the sides, tall one-pixel eyes, a shaded chin
-{"op":"pixel","layer":"l1","frame":6,"color":"hair2","cells":[[8,7]]}
-{"op":"pixel","layer":"l1","frame":6,"color":"hair1","cells":[[13,7]]}
-{"op":"pixel","layer":"l1","frame":6,"color":"ink","cells":[[9,8],[9,9],[12,8],[12,9]]}
-{"op":"pixel","layer":"l1","frame":6,"color":"skin1","cells":[[10,10],[11,10]]}
