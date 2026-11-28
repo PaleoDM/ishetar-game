@@ -1,64 +1,321 @@
 {
-  "map": [
-    {"name": "Heroes", "items": [
-      {"name": "Lyra", "json": "lyra-map.json", "status": "approved"},
-      {"name": "Rooker", "json": "rooker-map.json", "status": "approved"},
-      {"name": "Azrael", "json": "azrael-map.json", "status": "approved"},
-      {"name": "Azrael, winged", "json": "azrael-winged-map.json", "status": "approved"},
-      {"name": "Thump", "json": "thump-map.json", "status": "approved"},
-      {"name": "Vicas", "json": "vicas-map.json", "status": "approved"}
-    ]},
-    {"name": "Ishetar townsfolk", "items": [
-      {"name": "Hrothgar", "json": "hrothgar-map.json", "status": "approved"},
-      {"name": "Sombra", "json": "sombra-map.json", "status": "approved"},
-      {"name": "Lady Rowena", "json": "rowena-map.json", "status": "approved"},
-      {"name": "Town Guard", "json": "guard-map.json", "status": "approved"},
-      {"name": "The Baker", "json": "baker-map.json", "status": "approved"},
-      {"name": "Gertrude", "json": "gertrude-map.json", "status": "approved"},
-      {"name": "Young Boy", "json": "young-boy-map.json", "status": "approved"},
-      {"name": "Young Girl", "json": "young-girl-map.json", "status": "approved"}
-    ]},
-    {"name": "Chapter 1, drawn to your own sprites (Q-27)", "items": [
-      {"name": "Pelor's statue", "png": "tools/art-map/out/ch1-pelor-map.png", "status": "approved", "note": "wiring: Q-29"},
-      {"name": "Lemure", "png": "tools/art-map/out/ch1-lemure-map.png", "status": "approved", "note": "wiring: Q-29"},
-      {"name": "Imp", "png": "tools/art-map/out/ch1-imp-map.png", "status": "approved", "note": "wiring: Q-29"},
-      {"name": "Spined Devil", "png": "tools/art-map/out/ch1-spined-devil-map.png", "status": "approved", "note": "wiring: Q-29"},
-      {"name": "Ogre (club)", "png": "tools/art-map/out/ch1-ogre-club-map.png", "status": "approved", "note": "wiring: Q-29"},
-      {"name": "Ogre (crossbow)", "png": "tools/art-map/out/ch1-ogre-crossbow-map.png", "status": "approved", "note": "wiring: Q-29"},
-      {"name": "Ogre (mage)", "png": "tools/art-map/out/ch1-ogre-mage-map.png", "status": "approved", "note": "wiring: Q-29"},
-      {"name": "Divine Wisp", "png": "tools/art-map/out/ch1-divine-wisp-map.png", "status": "approved", "note": "wiring: Q-29"},
-      {"name": "Divine Wisp, dark", "png": "tools/art-map/out/ch1-divine-wisp-dark-map.png", "status": "approved", "note": "wiring: Q-29"}
-    ]},
-    {"name": "Everything else in the game (drafts, not reviewed)", "glob": "json:*-map.json", "status": "in-game-draft"}
-  ],
-  "battle": [
-    {"name": "Heroes", "items": [
-      {"name": "Lyra", "png": "tools/art-battle/out/lyra-battle.png", "status": "approved"},
-      {"name": "Rooker", "png": "tools/art-battle/out/rooker-battle.png", "status": "approved"},
-      {"name": "Azrael", "png": "tools/art-battle/out/azrael-battle.png", "status": "approved"},
-      {"name": "Azrael, winged", "png": "tools/art-battle/out/azrael-winged-battle.png", "status": "approved"},
-      {"name": "Thump", "png": "tools/art-battle/out/thump-battle.png", "status": "approved"},
-      {"name": "Vicas", "png": "tools/art-battle/out/vicas-battle.png", "status": "set-aside", "note": "waiting for your model"}
-    ]},
-    {"name": "Guests", "items": [
-      {"name": "Elder Sprigg", "png": "tools/art-battle/out/sprigg-battle.png", "status": "review"},
-      {"name": "Sombra", "png": "tools/art-battle/out/sombra-battle.png", "status": "review"},
-      {"name": "Lady Rowena", "png": "tools/art-battle/out/rowena-battle.png", "status": "review"}
-    ]},
-    {"name": "Monsters in the game (drafts, not reviewed)", "glob": "json:*-battle.json", "status": "in-game-draft"}
-  ],
-  "portrait": [
-    {"name": "Heroes and hosts", "items": [
-      {"name": "Lyra", "json": "lyra-portrait.json", "status": "approved"},
-      {"name": "Rooker", "json": "rooker-portrait.json", "status": "approved"},
-      {"name": "Azrael", "json": "azrael-portrait.json", "status": "approved"},
-      {"name": "Thump", "json": "thump-portrait.json", "status": "approved"},
-      {"name": "Vicas", "json": "vicas-portrait.json", "status": "approved"},
-      {"name": "Miss Tibbets", "json": "miss-tibbets-portrait.json", "status": "approved"},
-      {"name": "Lady Rowena", "json": "rowena-portrait.json", "status": "approved"},
-      {"name": "Sombra (hand pass)", "png": "tools/art-portrait/out/sombra-portrait.png", "status": "set-aside", "note": "your verdict pending"}
-    ]},
-    {"name": "Night-run drafts (never shown to you)", "glob": "png:tools/art-portrait/out/*-portrait.png", "status": "review",
-     "skip": ["-a-", "-b-", "-c-", "-c.", "-d-", "-e-", "pass1", "mitula", "eric", "townsfolk", "lyra", "rooker", "azrael", "thump", "vicas", "tibbets", "rowena", "sombra", "@"]}
-  ]
+ "map": [
+  {
+   "name": "Heroes",
+   "items": [
+    {
+     "name": "Lyra",
+     "json": "lyra-map.json",
+     "status": "approved"
+    },
+    {
+     "name": "Rooker",
+     "json": "rooker-map.json",
+     "status": "approved"
+    },
+    {
+     "name": "Azrael",
+     "json": "azrael-map.json",
+     "status": "approved"
+    },
+    {
+     "name": "Azrael, winged",
+     "json": "azrael-winged-map.json",
+     "status": "approved"
+    },
+    {
+     "name": "Thump",
+     "json": "thump-map.json",
+     "status": "approved"
+    },
+    {
+     "name": "Vicas",
+     "json": "vicas-map.json",
+     "status": "approved"
+    }
+   ]
+  },
+  {
+   "name": "Ishetar townsfolk",
+   "items": [
+    {
+     "name": "Hrothgar",
+     "json": "hrothgar-map.json",
+     "status": "approved"
+    },
+    {
+     "name": "Sombra",
+     "json": "sombra-map.json",
+     "status": "approved"
+    },
+    {
+     "name": "Lady Rowena",
+     "json": "rowena-map.json",
+     "status": "approved"
+    },
+    {
+     "name": "Town Guard",
+     "json": "guard-map.json",
+     "status": "approved"
+    },
+    {
+     "name": "The Baker",
+     "json": "baker-map.json",
+     "status": "approved"
+    },
+    {
+     "name": "Gertrude",
+     "json": "gertrude-map.json",
+     "status": "approved"
+    },
+    {
+     "name": "Young Boy",
+     "json": "young-boy-map.json",
+     "status": "approved"
+    },
+    {
+     "name": "Young Girl",
+     "json": "young-girl-map.json",
+     "status": "approved"
+    }
+   ]
+  },
+  {
+   "name": "Chapter 1, drawn to your own sprites (Q-27)",
+   "items": [
+    {
+     "name": "Pelor's statue",
+     "png": "tools/art-map/out/ch1-pelor-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Lemure",
+     "png": "tools/art-map/out/ch1-lemure-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Imp",
+     "png": "tools/art-map/out/ch1-imp-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Spined Devil",
+     "png": "tools/art-map/out/ch1-spined-devil-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Ogre (club)",
+     "png": "tools/art-map/out/ch1-ogre-club-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Ogre (crossbow)",
+     "png": "tools/art-map/out/ch1-ogre-crossbow-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Ogre (mage)",
+     "png": "tools/art-map/out/ch1-ogre-mage-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Divine Wisp",
+     "png": "tools/art-map/out/ch1-divine-wisp-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Divine Wisp, dark",
+     "png": "tools/art-map/out/ch1-divine-wisp-dark-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Death Dog",
+     "png": "tools/art-map/out/ch1-death-dog-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Hell Hound",
+     "png": "tools/art-map/out/ch1-hell-hound-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Vessan",
+     "png": "tools/art-map/out/ch1-vessan-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Meris",
+     "png": "tools/art-map/out/ch1-meris-map.png",
+     "status": "approved",
+     "note": "wiring: Q-29"
+    },
+    {
+     "name": "Quetzi",
+     "png": "tools/art-map/out/ch1-quetzi-map.png",
+     "status": "review",
+     "note": "a taller pass is coming"
+    },
+    {
+     "name": "Treasure chest",
+     "png": "tools/art-map/out/ch1-treasure-chest-map.png",
+     "status": "set-aside",
+     "note": "not needed: drops, not chests"
+    }
+   ]
+  },
+  {
+   "name": "Everything else in the game (drafts, not reviewed)",
+   "glob": "json:*-map.json",
+   "status": "in-game-draft"
+  }
+ ],
+ "battle": [
+  {
+   "name": "Heroes",
+   "items": [
+    {
+     "name": "Lyra",
+     "png": "tools/art-battle/out/lyra-battle.png",
+     "status": "approved"
+    },
+    {
+     "name": "Rooker",
+     "png": "tools/art-battle/out/rooker-battle.png",
+     "status": "approved"
+    },
+    {
+     "name": "Azrael",
+     "png": "tools/art-battle/out/azrael-battle.png",
+     "status": "approved"
+    },
+    {
+     "name": "Azrael, winged",
+     "png": "tools/art-battle/out/azrael-winged-battle.png",
+     "status": "approved"
+    },
+    {
+     "name": "Thump",
+     "png": "tools/art-battle/out/thump-battle.png",
+     "status": "approved"
+    },
+    {
+     "name": "Vicas",
+     "png": "tools/art-battle/out/vicas-battle.png",
+     "status": "set-aside",
+     "note": "waiting for your model"
+    }
+   ]
+  },
+  {
+   "name": "Guests",
+   "items": [
+    {
+     "name": "Elder Sprigg",
+     "png": "tools/art-battle/out/sprigg-battle.png",
+     "status": "review"
+    },
+    {
+     "name": "Sombra",
+     "png": "tools/art-battle/out/sombra-battle.png",
+     "status": "review"
+    },
+    {
+     "name": "Lady Rowena",
+     "png": "tools/art-battle/out/rowena-battle.png",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "name": "Monsters in the game (drafts, not reviewed)",
+   "glob": "json:*-battle.json",
+   "status": "in-game-draft"
+  }
+ ],
+ "portrait": [
+  {
+   "name": "Heroes and hosts",
+   "items": [
+    {
+     "name": "Lyra",
+     "json": "lyra-portrait.json",
+     "status": "approved"
+    },
+    {
+     "name": "Rooker",
+     "json": "rooker-portrait.json",
+     "status": "approved"
+    },
+    {
+     "name": "Azrael",
+     "json": "azrael-portrait.json",
+     "status": "approved"
+    },
+    {
+     "name": "Thump",
+     "json": "thump-portrait.json",
+     "status": "approved"
+    },
+    {
+     "name": "Vicas",
+     "json": "vicas-portrait.json",
+     "status": "approved"
+    },
+    {
+     "name": "Miss Tibbets",
+     "json": "miss-tibbets-portrait.json",
+     "status": "approved"
+    },
+    {
+     "name": "Lady Rowena",
+     "json": "rowena-portrait.json",
+     "status": "approved"
+    },
+    {
+     "name": "Sombra (hand pass)",
+     "png": "tools/art-portrait/out/sombra-portrait.png",
+     "status": "set-aside",
+     "note": "your verdict pending"
+    }
+   ]
+  },
+  {
+   "name": "Night-run drafts (never shown to you)",
+   "glob": "png:tools/art-portrait/out/*-portrait.png",
+   "status": "review",
+   "skip": [
+    "-a-",
+    "-b-",
+    "-c-",
+    "-c.",
+    "-d-",
+    "-e-",
+    "pass1",
+    "mitula",
+    "eric",
+    "townsfolk",
+    "lyra",
+    "rooker",
+    "azrael",
+    "thump",
+    "vicas",
+    "tibbets",
+    "rowena",
+    "sombra",
+    "@"
+   ]
+  }
+ ]
 }
