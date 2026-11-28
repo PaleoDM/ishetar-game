@@ -161,6 +161,20 @@ NPCS = {
             "  lichen beard says elder, the bark says barkskin, the toadstool his village.",
         ],
     },
+    "kareth": {
+        "name": "Kareth Varn", "base": ("jaha", 2), "base_name": "Jaha (the plate knight), proportions only",
+        "note": "Kareth Varn, the Warden Unyielding, hanging from his pike: bare fists on the shaft above his head, arms raised in a Y, battered pauldrons, long grey hair, a gaunt face, a faded crimson gambeson with the oath's gold sigil where his breastplate was, feet clear of the ground. B frames sag 1 px; the pike stays planted.",
+        "sources": [
+            "npcs.json: the Warden Unyielding. A paladin hung on a pike by an oath no one",
+            "  could break.",
+            "c2-vale: \"Beyond the field, a man in ruined plate hangs from a pike. His eyes",
+            "  open.\" \"I swore an oath that no one could break. Not even a queen of devils.\"",
+            "c2-stream: they bring him the helm, the plate and the spear; \"He lets go of the",
+            "  pike.\" So he hangs without all three: no helm, no breastplate, no spear.",
+            "No portrait exists: a fresh design. He never walks, so the frames are an idle",
+            "  sway on the pike in four facings; the base gives proportions only.",
+        ],
+    },
 }
 
 

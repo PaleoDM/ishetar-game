@@ -512,3 +512,18 @@ Drawn the Chapter 1 way: an SF2 base body for pose, proportions and walk, everyt
 - **Staff:** a bark staff with a red toadstool head (spotted white, straw gills) in his right hand, the viewer's left in the front view, where Jaha carries his shield. Jaha's axe and shield are both gone; his left hand hangs empty. In profile the near arm and the staff are their own layer, held upright in front of him.
 
 **Measured:** silhouette IoU 0.62–0.74 and ink IoU 0.22–0.33 against Jaha r0, inside the range for two different SF2 characters (the side frames sit just under the silhouette p10, further from the base). Cluster 2.0 px, ink share 47%, 9 colours, highlight L 232. Opaque area 345 px, raised by the staff.
+
+### Kareth Varn (`npc_kareth.py`), the Warden Unyielding
+
+**Base:** Jaha, row 2 (the plate knight holding a long weapon upright), **for proportions only.** Kareth never walks: he hangs from his pike at Pike Field until he lets go and fades. So his frames aren't a walk. Each facing shows him hanging, and each pair's B frame is a sag: the body hangs 1 px lower while the planted pike stays put, so an idle A/B loop reads as a man swaying on the shaft.
+
+**Design sources:** `npcs.json` ("a paladin hung on a pike by an oath no one could break"), `c2-vale.json` ("a man in ruined plate hangs from a pike. His eyes open."), `c2-stream.json` (they bring him the helm, the plate and the spear; "He lets go of the pike").
+
+**Assumptions (no portrait):**
+- The pose: he grips the shaft above his head, arms raised in a Y, feet clear of the ground (a detached shadow).
+- He hangs without his three relics, since the party finds them elsewhere: no helm (bare head, long grey hair), no breastplate (a faded crimson gambeson shows where it was, with a small gold sigil for the oath), no spear.
+- What's left of his plate is battered steel: pauldrons, vambraces, tassets and greaves. His fists are bare.
+
+**Layers:** the pike is its own layer. From the front it stands behind him and shows above his fists and between his feet. From behind it stands between us and his back, so its shaft runs down over his hair and gambeson. In profile it's at his back, and the near arm is its own layer, raised past his hair.
+
+**Measured:** silhouette IoU 0.68–0.73 and ink IoU 0.24–0.31 against Jaha r2, inside the range for two different SF2 characters. 12 colours (the crimson's shade doubles as the rust's), cluster 1.7 px (SF2's median), ink share 48%. Opaque area 247 px and width 14–19: a hanging man is narrower than a standing one, and the side frames sit under the refs' minimum width.
