@@ -645,6 +645,15 @@
         "razr"
       ],
       "script": "ishetarChapter2Playthrough"
+    },
+    {
+      "id": "ishetar-chapter3-playthrough",
+      "description": "Chapter 3 on the default campaign, played as a phone player plays it (tap-to-walk and Enter, no teleports) from a seeded end-of-Chapter-2 town: Rowena and the bastions, the barracks armory and Jora, the library records, the south road to the Myreshade, Sombra at the bank, B6 on the river with Sombra as a guest, the satyrs, the Restful Lily's gate, five clues in a morning, and Sombra gone. A flow test, not a balance test. Any stall fails the case.",
+      "url": "/?scene=field&map=ishetar-town&spot=monument&seed=7",
+      "profiles": [
+        "razr"
+      ],
+      "script": "ishetarChapter3Playthrough"
     }
   ]
 }

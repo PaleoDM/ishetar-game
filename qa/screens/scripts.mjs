@@ -275,6 +275,12 @@ async function fightBattle(s, label, { menuShot, menuTolerance, cutShot, endShot
   if (endShot) await s.shot(endShot, endTolerance ? { tolerance: endTolerance } : undefined);
 }
 
+/** A walk across a map edge ends mid-transition: wait for the field on the expected map, and fail if it was something else. */
+async function arrived(s, map, result, what) {
+  if (result !== `map:${map}` && result !== 'map:null') throw new Error(`${what} did not lead to ${map} (${result})`);
+  await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === '${map}'`, { timeout: 15000, what: `${what}: the field on ${map}` });
+}
+
 export const scripts = {
   /** Field, the Sage, the pause menu, a walk into the ridge marker, the battle to victory, and back on the field. */
   async slicePlaythrough(s) {
@@ -570,6 +576,117 @@ export const scripts = {
     await s.shot('19-chapter-2-end');
     const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b4: !!m.session.flags.b4_done, b5: !!m.session.flags.b5_done, ch2: !!m.session.flags.ch2_done, guest: m.session.guest }))`);
     if (!done.b4 || !done.b5 || !done.ch2 || done.guest) throw new Error(`Chapter 2 did not finish cleanly: ${JSON.stringify(done)}`);
+  },
+
+  /**
+   * Chapter 3 as a player walks it, from a seeded end-of-Chapter-2 town (the flags the chapter's start needs; a jump, not a replay of
+   * Chapters 1 and 2): Rowena and the bastions, Hrothgar's new armory and Jora, the library and the records (Sombra and Meris), the south
+   * road to the Myreshade, Sombra at the bank and Water Walk, B6 on the river with Sombra as a guest, the satyrs on the switchbacks, the
+   * Restful Lily's gate, five clues in a morning, and Sombra gone. Tap-to-walk and Enter only. Any stall (a blocked path, a softlock, a
+   * silent person) throws.
+   */
+  async ishetarChapter3Playthrough(s) {
+    await s.until(`window.game.scene.isActive('Cutscene') || window.game.scene.isActive('Field')`, { timeout: 60000, what: 'the opening or the town' });
+    await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 60);
+    await s.advance(600);
+    await s.eval(`import('/src/engine/session.ts').then((m) => { Object.assign(m.session.flags, { gate_cleared: true, plea_heard: true, oracle_cleared: true, surgery_begun: true, surgery_done: true, ch1_done: true, alarm_sounded: true, send_off_seen: true, ch2_started: true, oath_sworn: true, pinto_stays: true, pike_done: true, skyrock: true, b4_done: true, b5_done: true, ch2_done: true }); ${FIELD}.refresh(); })`);
+    await s.advance(800);
+    await s.shot('01-town-after-chapter-2');
+    const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
+    const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
+    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
+
+    // ---- Rowena at the monument, and the bastions
+    need(await walk(s, { talk: [18, 14] }, { label: 'the walk to Rowena' }), ['talked', 'busy'], 'tapping Rowena did nothing');
+    await sawText("Rowena's welcome");
+    await s.shot('02-rowena-bastions');
+    await talkThrough(s, 'the bastions', { max: 160 });
+    await s.advance(600);
+    await s.shot('03-town-bastions-open');
+
+    // ---- the barracks armory and the quartermaster
+    need(await walkOn(s, { talk: [22, 21] }, { label: 'the walk to Hrothgar at the barracks', maxTaps: 60 }), ['talked', 'busy'], "Hrothgar's new post did nothing");
+    await sawText("Hrothgar's welcome");
+    await pressUntilText(s, 'needs fitting', 'the armory menu');
+    await s.advance(2500);
+    await s.key('Enter', { after: 1500 });
+    await s.shot('04-barracks-armory');
+    for (let k = 0; k < 8 && !(await fieldFree(s)); k++) await s.key('Escape', { after: 500 });
+    await s.advance(700);
+    if (!(await fieldFree(s))) throw new Error('the armory menu would not close with Escape (a softlock for a player)');
+    need(await walkOn(s, { talk: [25, 16] }, { label: 'the walk to Jora', maxTaps: 60 }), ['talked', 'busy'], 'Jora said nothing');
+    await sawText("Jora's counter", 4000);
+    await s.shot('05-jora');
+    await talkThrough(s, 'Jora');
+
+    // ---- the library: Sombra and Meris, the records, and the question before the road
+    need(await walkOn(s, { talk: [24, 8] }, { label: 'the walk to Sombra at the library', maxTaps: 80 }), ['talked', 'busy'], 'Sombra said nothing');
+    await sawText("Sombra's records");
+    await s.shot('06-the-records');
+    await pressUntilText(s, 'On our way', 'the question before the road');
+    await s.shot('07-road-question');
+    await s.key('ArrowDown', { after: 300 });
+    await s.key('Enter', { after: 400 }); // On our way
+    await talkThrough(s, 'the records');
+
+    // ---- the south road to the river
+    const south = await walkOn(s, { to: [15, 25] }, { label: 'the walk to the south road', maxTaps: 80 });
+    await arrived(s, 'myreshade', south, 'the south road');
+    await talkThrough(s, 'the river arrival');
+    await s.advance(600);
+    await s.shot('08-myreshade');
+    need(await walk(s, { talk: [9, 9] }, { label: 'the walk to Sombra at the bank', maxTaps: 40 }), ['talked', 'busy'], 'Sombra at the bank said nothing');
+    await sawText('the bridge or the ford');
+    await s.shot('09-bridge-or-ford');
+    await talkThrough(s, 'the bridge or the ford');
+
+    // ---- B6 with Sombra in the guest seat
+    const croc = await walk(s, { to: [12, 10] }, { label: 'the walk to the crocodiles', maxTaps: 40 });
+    need(croc, ['busy', 'arrived'], 'the walk to the crocodiles');
+    await sawText('the crocodiles', 3000);
+    await s.shot('10-crocodiles');
+    await pressThrough(s, 'the crocodiles', async () => await active(s, 'Battle'), 60);
+    await fightBattle(s, 'B6', { menuShot: '11-b6-hero-menu', menuTolerance: tolerant, endShot: '12-b6-end', endTolerance: tolerant });
+    await talkThrough(s, 'the river victory and the buddy system', { stopOnBattle: false, max: 200 });
+    await s.advance(800);
+    await s.shot('13-south-bank');
+
+    // ---- the satyrs on the switchbacks
+    const satyrA = await walk(s, { to: [18, 23] }, { label: 'the walk to the first satyr camp', maxTaps: 80 });
+    need(satyrA, ['busy', 'arrived'], 'the walk to the first satyrs');
+    await sawText('the satyrs', 3000);
+    await s.shot('14-satyrs');
+    await talkThrough(s, 'the first satyr camp');
+    const satyrB = await walk(s, { to: [6, 25] }, { label: 'the walk to the second satyr camp', maxTaps: 80 });
+    need(satyrB, ['busy', 'arrived'], 'the walk to the second satyrs');
+    await talkThrough(s, 'the second satyr camp');
+    const lily = await walkOn(s, { to: [12, 35] }, { label: 'the walk to the Lily', maxTaps: 120 });
+    await arrived(s, 'restful-lily', lily, 'the road south');
+    await talkThrough(s, 'the Lily arrival');
+    await s.advance(600);
+    await s.shot('15-restful-lily');
+
+    // ---- the gate, the night, and a morning of five clues
+    need(await walkOn(s, { talk: [12, 19] }, { label: 'the walk to the porter', maxTaps: 40 }), ['talked', 'busy'], 'the porter said nothing');
+    await sawText("Saeth's welcome");
+    await s.shot('16-saeth');
+    await talkThrough(s, 'the gate and the night', { max: 160 });
+    await s.advance(800);
+    await s.shot('17-morning');
+    for (const [who, at, shotName] of [['Azirsa', [16, 15], '18-azirsa'], ['Ambrosia', [4, 10], '19-ambrosia'], ['Cyrena', [20, 14], '20-cyrena'], ['Th0l', [24, 6], '21-th0l']]) {
+      need(await walkOn(s, { talk: at }, { label: `the walk to ${who}`, maxTaps: 80 }), ['talked', 'busy'], `${who} said nothing`);
+      await sawText(`${who}'s line`, 3500);
+      await s.shot(shotName);
+      await talkThrough(s, who);
+    }
+    need(await walkOn(s, { talk: [11, 10] }, { label: 'the walk to the portraits', maxTaps: 80 }), ['talked', 'busy'], 'the portraits said nothing');
+    await sawText('the portraits', 3500);
+    await s.shot('22-portraits');
+    await talkThrough(s, 'the portraits and Sombra missing', { stopOnBattle: false, max: 200 });
+    await s.advance(3500);
+    await s.shot('23-chapter-3-end');
+    const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b6: !!m.session.flags.b6_done, ch3: !!m.session.flags.ch3_done, missing: !!m.session.flags.sombra_missing, clues: m.session.vars.clues, guest: m.session.guest, map: m.session.position?.map }))`);
+    if (!done.b6 || !done.ch3 || !done.missing || done.clues !== 5 || done.guest) throw new Error(`Chapter 3 did not finish cleanly: ${JSON.stringify(done)}`);
   },
 
 };

@@ -1,0 +1,292 @@
+{
+  "title": "Chapter 3, The Myreshade",
+  "flags": {},
+  "scenes": [
+    {
+      "part": "Part 1. Ishetar grows"
+    },
+    {
+      "key": "return",
+      "title": "Back in town",
+      "when": "The first time the party walks back into Ishetar after Chapter 2. A nudge points at Lady Rowena by the monument.",
+      "items": [
+        "event:c3-town-return"
+      ]
+    },
+    {
+      "key": "bastions",
+      "title": "Rowena and the bastions",
+      "when": "Talk to Lady Rowena by the monument. The vegepygmies are welcomed, and the bastions open: the smithy, the barracks, the garden and tea table, the library and the maple's gardens.",
+      "items": [
+        "event:c3-rowena-bastions"
+      ]
+    },
+    {
+      "key": "rowena-chat",
+      "title": "Rowena, later",
+      "when": "Optional. Talk to Rowena again, before and after the library scene.",
+      "items": [
+        "event:c3-rowena-wait",
+        "event:c3-rowena-after"
+      ]
+    },
+    {
+      "key": "barracks",
+      "title": "The barracks armory",
+      "when": "Talk to Hrothgar at his new post by the barracks. The first time he welcomes the party, and the gear and rune menu opens each time.",
+      "items": [
+        "event:c3-hrothgar-first",
+        "event:c3-hrothgar-barracks"
+      ]
+    },
+    {
+      "key": "jora",
+      "title": "The quartermaster",
+      "when": "Optional. Talk to Jora at the counter by the smithy. The first time she hands out supplies.",
+      "items": [
+        "event:c3-jora-first",
+        "event:c3-jora-talk"
+      ]
+    },
+    {
+      "key": "signs",
+      "title": "The new signposts",
+      "when": "Optional. Read the signs by the barracks, the garden wall and the maple.",
+      "items": [
+        "event:c3-sign-barracks",
+        "event:c3-sign-garden",
+        "event:c3-sign-maple"
+      ]
+    },
+    {
+      "key": "sombra-early",
+      "title": "Sombra, too early",
+      "when": "Optional. Talk to Sombra at the library before Rowena has spoken to the party.",
+      "items": [
+        "event:c3-sombra-early"
+      ]
+    },
+    {
+      "key": "records",
+      "title": "The old records",
+      "when": "Talk to Sombra or Meris at the library after Rowena. They have found the Restful Lily. Afterwards a question offers the relearner before the road.",
+      "items": [
+        "event:c3-lily-records"
+      ]
+    },
+    {
+      "key": "meris",
+      "title": "Meris, later",
+      "when": "Optional. Talk to Meris at the library.",
+      "items": [
+        "event:c3-meris-wait",
+        "event:c3-meris-after"
+      ]
+    },
+    {
+      "key": "south-early",
+      "title": "The south road, too early",
+      "when": "Optional. Walk to the south end of town before the records are found. The party is told where to go.",
+      "items": [
+        "event:c3-south-early"
+      ]
+    },
+    {
+      "part": "Part 2. The Myreshade"
+    },
+    {
+      "key": "river-arrive",
+      "title": "Arriving at the river",
+      "when": "The first walk south of town. The broken bridge, and a nudge to Sombra at the bank.",
+      "items": [
+        "event:c3-south-road",
+        "event:c3-river-arrive"
+      ]
+    },
+    {
+      "key": "river-things",
+      "title": "The bank's marker and sign",
+      "when": "Optional. The roadside marker rests the party, and the old bridge's sign reads its warning.",
+      "items": [
+        "event:c3-offering-myreshade",
+        "event:c3-sign-bridge"
+      ]
+    },
+    {
+      "key": "ford-early",
+      "title": "The crocodiles, too early",
+      "when": "Optional. Walk up to the crocodiles in the river before talking to Sombra.",
+      "items": [
+        "event:c3-ford-early"
+      ]
+    },
+    {
+      "key": "debate",
+      "title": "Bridge or ford",
+      "when": "Talk to Sombra at the bank. Thump settles the debate with Water Walk, and Sombra joins the party as its guest.",
+      "items": [
+        "event:c3-bank-debate"
+      ]
+    },
+    {
+      "key": "b6-start",
+      "title": "Onto the river",
+      "when": "Walk up to the crocodiles in the river after Sombra has joined.",
+      "items": [
+        "event:c3-b6-start"
+      ]
+    },
+    {
+      "key": "b6-save",
+      "title": "Sombra saves Thump",
+      "when": "During B6, at the start of round 2.",
+      "items": [
+        "event:c3-b6-save"
+      ]
+    },
+    {
+      "key": "b6-defeat",
+      "title": "If the party falls in the river",
+      "when": "Only if the whole party is beaten in B6. They rise and the battle starts again.",
+      "items": [
+        "event:c3-b6-defeat"
+      ]
+    },
+    {
+      "key": "b6-after",
+      "title": "The buddy system",
+      "when": "Right after B6 is won. The party rests on the south bank.",
+      "items": [
+        "event:c3-b6-victory"
+      ]
+    },
+    {
+      "key": "satyrs-a",
+      "title": "The first satyr camp",
+      "when": "Walk up to the satyrs on the switchbacks. Vicas settles it.",
+      "items": [
+        "event:c3-satyrs-a"
+      ]
+    },
+    {
+      "key": "satyrs-b",
+      "title": "The second satyr camp",
+      "when": "Walk up to the second camp higher up the hill. Lyra settles it.",
+      "items": [
+        "event:c3-satyrs-b"
+      ]
+    },
+    {
+      "part": "Part 3. The Restful Lily"
+    },
+    {
+      "key": "lily-arrive",
+      "title": "Arriving at the Lily",
+      "when": "The first time the party walks through the Lily's front road. A nudge points at the porter.",
+      "items": [
+        "event:c3-to-lily",
+        "event:c3-lily-arrive"
+      ]
+    },
+    {
+      "key": "gate",
+      "title": "The porter at the gate",
+      "when": "Talk to Saeth at the gate. The first night is free, and a moon rune on the menu gives the glamour away. Then the night passes and the party rests.",
+      "items": [
+        "event:c3-saeth-first"
+      ]
+    },
+    {
+      "key": "lily-things",
+      "title": "The gate, the menu and the springs",
+      "when": "Optional. Saeth again, the menu board, the signpost and Cheeks the squirrel. The springs rest the party and offer a save.",
+      "items": [
+        "event:c3-saeth-again",
+        "event:c3-menu-board",
+        "event:c3-sign-lily",
+        "event:c3-cheeks",
+        "event:c3-springs"
+      ]
+    },
+    {
+      "key": "azirsa",
+      "title": "Azirsa's sun salutation",
+      "when": "Morning: talk to Azirsa on the lawn. One of five things to look into.",
+      "items": [
+        "event:c3-azirsa",
+        "event:c3-azirsa-again"
+      ]
+    },
+    {
+      "key": "ambrosia",
+      "title": "The Sun Tree's trials",
+      "when": "Morning: talk to Ambrosia in the grove. One of five.",
+      "items": [
+        "event:c3-ambrosia",
+        "event:c3-ambrosia-again"
+      ]
+    },
+    {
+      "key": "th0l",
+      "title": "Th0l at the baths",
+      "when": "Morning: talk to Th0l by the baths. One of five.",
+      "items": [
+        "event:c3-th0l",
+        "event:c3-th0l-again"
+      ]
+    },
+    {
+      "key": "cyrena",
+      "title": "Cyrena's warning",
+      "when": "Morning: talk to Cyrena at the springs. One of five.",
+      "items": [
+        "event:c3-cyrena",
+        "event:c3-cyrena-again"
+      ]
+    },
+    {
+      "key": "portraits",
+      "title": "The portraits",
+      "when": "Morning: look at the portraits on the porch. The fifth and last of the five.",
+      "items": [
+        "event:c3-portraits",
+        "event:c3-portraits-again"
+      ]
+    },
+    {
+      "key": "missing",
+      "title": "Sombra is missing",
+      "when": "Straight after the fifth clue. The guest seat empties, and the trail leads to the shrine door.",
+      "items": [
+        "event:c3-sombra-script"
+      ]
+    },
+    {
+      "key": "tracks",
+      "title": "The tracks",
+      "when": "Optional, and the way into Chapter 4. Read the tracks behind the house.",
+      "items": [
+        "event:c3-tracks"
+      ]
+    },
+    {
+      "part": "Part 4. The Shrine Cellar (built now, played in Chapter 4)"
+    },
+    {
+      "key": "b7-portrait",
+      "title": "The portrait is destroyed",
+      "when": "During B7, at the start of round 3. Chapter 4 starts this fight.",
+      "items": [
+        "event:c3-b7-portrait"
+      ]
+    },
+    {
+      "key": "b7-defeat",
+      "title": "If the party falls in the cellar",
+      "when": "Only if the whole party is beaten in B7. They rise and the battle starts again.",
+      "items": [
+        "event:c3-b7-defeat"
+      ]
+    }
+  ]
+}
