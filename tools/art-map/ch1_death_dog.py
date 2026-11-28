@@ -20,19 +20,19 @@ import mon_kit as K  # noqa: E402
 # claws.
 PAL = {
     "#": 0x000000,
-    "A": 0x7E776C,  # hide, lit (charcoal, kept a step off the ink)
-    "a": 0x504A43,  # hide
-    "d": 0x302B26,  # hide, shade
+    "A": 0x645C53,  # hide, lit (charcoal, kept a step off the ink)
+    "a": 0x443E38,  # hide
+    "d": 0x2A2622,  # hide, shade
     "O": 0xF07824,  # the cracks, smouldering
     "R": 0xA02C14,  # the cracks' red; the mouths
     "g": 0xD8F040,  # the eyes
-    "V": 0x8CD828,  # venom
+    "V": 0x9CF030,  # venom, bright
     "v": 0x447A14,  # venom, shade
     "T": 0xF0E8D0,  # fangs
     "Y": 0xD8A830,  # gold: the ornament, the claws
 }
 ORDER = K.ORDER
-SHADOW = {21: (3, 20), 22: (3, 20), 23: (4, 19)}
+SHADOW = {21: (2, 21), 22: (2, 21), 23: (3, 20)}
 E = K.E
 
 
@@ -45,154 +45,174 @@ def darker(rows):
     return ["".join({"A": "a", "a": "d", "g": "g"}.get(c, c) for c in r) for r in G.norm(rows)]
 
 
-# ---------------------------------------------------------------- right A (base: the cerberus's side, mirrored)
-# In profile, the stride: the near head low and in front, its ear up, its eye lit, the jaws open on the fangs with
-# venom dripping; the far head behind it, up and ahead, in shade; the long back and the deep chest cracked with
-# orange; the tail out behind and curling up; the near legs and the far legs apart.
-HEAD_SIDE = K.rows(5,
-    "...............Aa.......",
-    "..............AAaa......",
-    ".............AAAAaa.....",
-    ".............AAgAAaaa...",
-    ".............AAAAAAAAa..",
-    ".............aAAA#TT#T..",
-    "..............aaR#RRR#..",
-    "...............aaaaaaV..",
-    "...................V..V.",
-)
-BODY_SIDE = K.rows(8,
-    "...........aaa..........",
-    "....AAAAAAAAAAa.........",
-    "...AAAAaAAAAAAAa........",
-    "...AaaOaaAAaOaAAa.......",
-    "...aaOROaaaaaROaaa......",
-    "...aaaOaaaaaaOaaaa......",
-    "....daaaadddaaaad.......",
-)
-TAIL_SIDE = K.rows(3,
-    "Aa......................",
-    ".Aa.....................",
-    "..Aa....................",
-    "..aAa...................",
-    "...aAa..................",
-    "....aa..................",
-)
-LEGS_SIDE = K.rows(15,
-    "....aa.aa....aa.aa......",
-    "...aa...aa..aa...aa.....",
-    "...aa...aa..aa...aa.....",
-    "..aa.....aa.aa....aa....",
-    "..aa.....aa.aa....aa....",
-    ".Yad.....aYdYad...adY...",
-)
-# the pass: the legs gathered under it, the body 1 px higher
-LEGS_SIDE_B = K.rows(14,
-    "....aa.aa....aa.aa......",
-    ".....aa.aa..aa.aa.......",
-    ".....aa.aa..aa.aa.......",
-    ".....aa.aa..aa.aa.......",
-    ".....aa.aa..aa.aa.......",
-    ".....aa.aa..aa.aa.......",
-    "....Yad.YadYad.Yad......",
-)
-
-
 def sym(*half):
     """A front view from its left half and centre column (13 keys a row), mirrored about column 12."""
     return [h + h[:12][::-1][:11] for h in half]
-
-
-# down A: both heads side by side, ears up, eyes lit, the jaws open on the fangs, venom at the corners; the deep
-# chest between them with the gold ornament and a crack; the front legs; the hind legs behind in shade; the tail
-# out to its right side (the viewer's left).
-HEAD_DOWN = K.rows(2,
-    "...a....a...............",
-    "...Aa..aA...............",
-    "...AAAAAAa..............",
-    "...AgAAgAa..............",
-    "...aAAAAaa..............",
-    "...aA#A#Aa..............",
-    "...#TRRRT#..............",
-    "...VRRRRRV..............",
-    "...V.TTT.V..............",
-    "....V...V...............",
-)
-CHEST_DOWN = K.rows(8, *sym(
-    ".......aaAAAA",
-    ".......aAAAAA",
-    ".......aAaOYY",
-    "........aAaYY",
-    "........aaOaa",
-    "........aAaad",
-    "........aAa..",
-    ".....d..aAa..",
-    ".....dd.aAa..",
-    ".....dd.aAa..",
-    ".....dd.aAa..",
-    ".....dd.aAa..",
-    "....Ydd.YaaY.",
-))
-TAIL_DOWN = K.rows(9,
-    ".Aa.....................",
-    "..Aa....................",
-    "..aA....................",
-    "...aA...................",
-    "...aa...................",
-)
-# the high frame: its right forefoot lifts
-LEGS_DOWN_B = K.rows(18,
-    "........aAa.....aAa.....",
-    "........YaaY....aAa.....",
-    "................YaaY....",
-)
-
-# up A: from behind. The rump and its cracks, the tail raised over it, the hind legs; the backs of both heads with
-# their ears above the shoulders, in shade.
-HEAD_UP = darker(K.cut(G.paste(HEAD_DOWN, K.rows(5, "...AAAAAAa..............", "...AAAAAAa..............",
-                                                    "...AAAAAAa..............", "...aAAAAaa..............",
-                                                    "....aaaaa...............")), 10))
-RUMP_UP = K.rows(8, *sym(
-    ".......aaAAAA",
-    "......aAAAAAA",
-    "......aAaOAAA",
-    "......aAOROAA",
-    "......aAaOaAa",
-    "......aaAAAaa",
-    ".......aaaaad",
-    ".......aAa..d",
-    ".......aAa...",
-    ".......aAa...",
-    ".......aAa...",
-    ".......aAa...",
-    "......YaaY...",
-))
-TAIL_UP = K.rows(3,
-    "............Aa..........",
-    "...........Aa...........",
-    "...........aA...........",
-    "............aA..........",
-    "............aA..........",
-    "...........aA...........",
-)
 
 
 def up1(rows):
     return G.shift(G.norm(rows), 0, -1)
 
 
+def at(stamp, x, y):
+    """A small hand-drawn stamp (a head) placed with its top-left at x, y."""
+    return G.paste(["." * 24] * 24, stamp, x, y)
+
+
+# ---------------------------------------------------------------- right A (base: the cerberus's side, mirrored)
+# A hulking wolf in profile, filling the frame, the stride. The shoulders hump high over a deep chest; the thick
+# necks thrust forward and down to the two heads, held low: the near head in front, the far head behind it 2 px up
+# and ahead, a tone darker. Each head is long in the jaw, its ear laid back, its eye lit, the jaws wide on the
+# fangs with bright venom dripping. The back slopes to the hips, the belly tucks up behind the chest, the tail
+# hangs behind; the legs are sturdy, the near pair and the far pair apart.
+WOLF_SIDE = [
+    ".Aa.......",
+    "AAAa......",
+    "AAgAAAa...",
+    "AAAAAAAAd.",
+    "aaA#TTT#..",
+    ".aR#RRRR#.",
+    ".aaTTTTa..",
+    "..VaaaaV..",
+    "...V..V...",
+]
+BODY_SIDE = K.rows(3,
+    "..........aAAa..........",
+    "........aAAAAAAa........",
+    "......aAAAAAAAAAa.......",
+    "....aAAAAAAOAAAAAa......",
+    "...aAAAAAOROAAAAAAa.....",
+    "..aAAOAAAAOAAAAAAAAa....",
+    "..aAOROAAAAAAAAAAAAa....",
+    "..aaAOAAAaaaaAAAAAAa....",
+    "..aAAAAaa...aAAAOAAa....",
+    "..aAAAAa....aAAOROAa....",
+    "..aaAAAa....aaAAOAaa....",
+    "...aAAaa....aaAAAAa.....",
+)
+LEGS_SIDE = K.rows(15,
+    "...aAa.aa...aAa.aAa.....",
+    "..aAa...aa..aAa..aAa....",
+    "..aAa...aAa.aAa..aAa....",
+    ".aAa.....aAaaAa...aAa...",
+    ".aAa.....aAaaAa...aAa...",
+    "YaaY.....YaaYaY...YaaY..",
+)
+# the pass: the legs gathered under it, the body 1 px higher
+LEGS_SIDE_B = K.rows(14,
+    "...aAa.aa...aAa.aAa.....",
+    "...aAa.aAa..aAa.aAa.....",
+    "...aAa.aAa..aAaaAa......",
+    "...aAa.aAa..aAaaAa......",
+    "...aAa.aAa..aAaaAa......",
+    "...aAa.aAa..aAaaAa......",
+    "..YaaY.YaaYYaaYaaY......",
+)
+TAIL_SIDE = K.rows(8,
+    ".a......................",
+    "Aa......................",
+    "Aa......................",
+    "aA......................",
+    ".aA.....................",
+)
+
+# down A: both heads side by side in front of the shoulders' hump, jaws wide on their fangs, venom running; the deep
+# chest between and below them with the gold ornament and its cracks; the sturdy front legs; the hind legs behind
+# in shade.
+WOLF_DOWN = [
+    "a.......a.",
+    "Aa.....aA.",
+    ".AAAAAAAa.",
+    ".AgAAAgAa.",
+    "..aAAAAa..",
+    "...AdAa...",
+    "..#TTT#...",
+    "..#RRR#...",
+    "..#RRR#...",
+    "...TTT....",
+    "..VaaaV...",
+    "..V...V...",
+]
+CHEST_DOWN = K.rows(3, *sym(
+    "........aAAAA",
+    "......aAAAAAA",
+    ".....aAAAAAAA",
+    ".....aAAAAAAA",
+    ".....aAAAAAAA",
+    ".....aAAAAAAA",
+    "......aAAaOYY",
+    "......aAAAaYO",
+    "......aAAAAOa",
+    "......aAAOAAa",
+    "......aAAAAaa",
+    "......aAAAa..",
+    "...d..aAAAa..",
+    "...dd.aAAAa..",
+    "...dd.aAAAa..",
+    "...dd.aAAAa..",
+    "...dd.aAAAa..",
+    "..Ydd.YaaaY..",
+))
+# the high frame: its right forefoot lifts
+LEGS_DOWN_B = K.rows(18,
+    "......aAAAa...aAAAa.....",
+    "......YaaaY...aAAAa.....",
+    "..............YaaaY.....",
+)
+
+# up A: from behind. The rump and haunches with their cracks, the tail hanging between them, the sturdy hind legs;
+# the hump of the shoulders, and the backs of both heads with their ears either side of it, in shade.
+HEAD_UP = [
+    ".a....a...",
+    ".Aa..aA...",
+    ".AAAAAAa..",
+    ".AAAAAAa..",
+    ".aAAAAAa..",
+    "..aaaaa...",
+]
+RUMP_UP = K.rows(3, *sym(
+    "........aAAAA",
+    "......aAAAAAA",
+    ".....aAAAAAAA",
+    ".....aAAAAAAA",
+    ".....aAAAOAAA",
+    ".....aAAOROAA",
+    ".....aAAAOAaA",
+    "....aAAAAAAaA",
+    "....aAOAAAAaa",
+    "....aOROAAAa.",
+    "....aAOAAAAa.",
+    "....aAAAAAa..",
+    ".....aAAAa...",
+    ".....aAAAa...",
+    ".....aAAAa...",
+    ".....aAAAa...",
+    ".....aAAAa...",
+    ".....YaaaY...",
+))
+TAIL_UP = K.rows(10,
+    "............a...........",
+    "...........aA...........",
+    "...........aA...........",
+    "...........aA...........",
+    "............a...........",
+)
+
+
 def build():
-    far = darker(G.shift(HEAD_SIDE, 2, -2))
-    heads = G.paste(HEAD_DOWN, flip12(HEAD_DOWN))
-    heads_up = G.paste(HEAD_UP, flip12(HEAD_UP))
+    near = at(WOLF_SIDE, 14, 8)
+    far = darker(at(WOLF_SIDE, 15, 4))
+    heads = G.paste(at(WOLF_DOWN, 1, 1), flip12(at(WOLF_DOWN, 1, 1)))
+    heads_up = darker(G.paste(at(HEAD_UP, 1, 2), flip12(at(HEAD_UP, 1, 2))))
     chest_b = G.paste(K.cut(up1(CHEST_DOWN), 18), LEGS_DOWN_B)
     rump_b = G.paste(K.cut(up1(RUMP_UP), 18), flip12(LEGS_DOWN_B))
     fr = {
-        "down_a": K.stack(TAIL_DOWN, CHEST_DOWN, heads),
-        "down_b": K.stack(up1(TAIL_DOWN), chest_b, up1(heads)),
+        "down_a": K.stack(CHEST_DOWN, heads),
+        "down_b": K.stack(chest_b, up1(heads)),
         "up_a": K.stack(heads_up, RUMP_UP, TAIL_UP),
         "up_b": K.stack(up1(heads_up), rump_b, up1(TAIL_UP)),
-        "right_a": K.stack(TAIL_SIDE, far, G.paste(BODY_SIDE, LEGS_SIDE), HEAD_SIDE),
-        "right_b": K.stack(up1(TAIL_SIDE), up1(far), G.paste(up1(BODY_SIDE), LEGS_SIDE_B), up1(HEAD_SIDE)),
+        "right_a": K.stack(TAIL_SIDE, far, G.paste(BODY_SIDE, LEGS_SIDE), near),
+        "right_b": K.stack(up1(TAIL_SIDE), up1(far), G.paste(up1(BODY_SIDE), LEGS_SIDE_B), up1(near)),
     }
     return K.finish(fr, SHADOW)
 

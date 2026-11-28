@@ -102,9 +102,11 @@ CHARS = {
     "death-dog": {
         "name": "Death dog", "module": "ch1_death_dog", "orig": "Death Dog", "hero": "thump",
         "base": ("enemy", "cerberus", [2, 3, "4m", "5m", 4, 5, 0, 1]), "base_name": "the cerberus (enemies), map-size frames",
-        "note": "A two-headed hound of charcoal hide cracked with smouldering orange: yellow-green eyes, both mouths "
-                "open on their fangs and dripping green venom, a gold ornament on its chest, a long thin tail, tan "
-                "claws. In profile the far head rides behind the near one, a tone darker.",
+        "note": "A hulking two-headed wolf of charcoal hide cracked with smouldering orange, filling the frame: heavy "
+                "shoulders over a deep chest, thick necks, the heads held low and forward with long jaws open on their "
+                "fangs and dripping bright venom, yellow-green eyes, a gold ornament on its chest, a body tapering to "
+                "the hips, sturdy legs, a long thin tail. In profile the far head rides behind the near one, a tone "
+                "darker.",
     },
 }
 
