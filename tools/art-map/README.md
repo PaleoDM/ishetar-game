@@ -347,3 +347,19 @@ First drafts for the morning review, drawn the heroes' way: a base body from Shi
 - **Tail:** a black tail curls out from under the hem in the back and side views. The bust portrait can't show it, but tabaxi have one.
 
 **Measured:** silhouette IoU 0.67–0.77 and ink IoU 0.22–0.28 against Kazin r0, inside the range for two different SF2 characters. The side pass sits just under the ink p10 (0.24), which means further from the base. Cluster 2.6 px. 9 colours (she's mostly black fur and umber).
+
+### Keeper Vespa (`npc_vespa.py`)
+
+**Base:** Frayja, row 0 (the robed priest). All three pairs run high then low (f6/f7, f0/f1, f2/f3). The side pair is a pass (f2) and a stride (f3).
+
+**Design sources:** no portrait exists, so this is a fresh design. Canon-reference: Keeper Vespa, the temple of Pelor (the sun god) at the lighthouse. `npcs.json`: the shrine where the party rests and saves. `c1-services.json` has her lines. The sources don't give Vespa's sex. She is drawn as a woman, which is flagged for review.
+
+**Kept from the base:** a robed priest's proportions and the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** silver hair drawn up into a bun, and a gold circlet with Pelor's sun at her brow standing in for the fringe row, then Lyra A's eye rows. In profile the bun sits at the back of her head. Frayja's hood is gone.
+- **Body:** a sea-blue capelet mantle to the elbows over a narrow white robe with fold lines, and a gold stole with a sun disc down its front.
+- **Lantern:** lit, held low at arm's length in her left hand, with a white flame core in a gold glow on grey iron. In profile it's its own layer, held out ahead of her.
+- **Silhouette:** her first front frame sat too close to Frayja's (silhouette IoU 0.89, above the different-characters p90 of 0.86). It was reshaped: the mantle widened, the robe narrowed, and the lantern lowered to arm's length.
+
+**Measured:** silhouette IoU 0.64–0.83 and ink IoU 0.20–0.33 against Frayja r0, inside the range for two different SF2 characters. The back frames' ink IoU sits at the range's minimum (0.20), which means furthest from the base. Cluster 2.2 px. 11 colours.

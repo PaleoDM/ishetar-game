@@ -74,6 +74,21 @@ NPCS = {
             "The tail is mine: tabaxi have one, and the bust portrait can't show it.",
         ],
     },
+    "vespa": {
+        "name": "Keeper Vespa", "base": ("frayja", 0), "base_name": "Frayja (the priest)",
+        "note": "Keeper Vespa of the lighthouse temple of Pelor: silver hair in a bun, a gold circlet with the sun at her brow, a sea-blue capelet mantle over a white robe, a gold sun stole, a lit lantern held low at arm's length.",
+        "sources": [
+            "canon-reference: Keeper Vespa and Brother Tobias, the temple of Pelor at the",
+            "  lighthouse (S5). Pelor is the sun god.",
+            "npcs.json: keeper of the lighthouse and its temple of Pelor. The shrine where",
+            "  the party rests and saves.",
+            "c1-services: \"Welcome to the lighthouse. The light is low, but the temple is",
+            "  warm.\" / \"Rest here. Pelor keeps watch when the rest of us can't.\"",
+            "No portrait exists: a fresh design. The sun gold says Pelor, the sea blue",
+            "  and the lantern say the lighthouse. Vespa is drawn as a woman; the",
+            "  sources don't say, so that's flagged for review.",
+        ],
+    },
 }
 
 
