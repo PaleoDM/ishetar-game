@@ -242,3 +242,27 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.00, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces: his outline is the hair's own dark, not ink.
 - **Dark lines (L < 70):** 0.14, against 0.13-0.29.
 - **Density:** mean cluster 4.4 px, 319 one-pixel clusters. **Contrast:** the luminance spread is 51, under SF2's 65-81.
+
+## Provenance: Old Hrothgar, pass 1 (D-103, by hand; Chapter 1)
+
+**Base:** Shining Force II, Gyan, `art-reference/sf2/full/gyan.png`, **mirrored** so he turns toward the text box. No character art exists; the design follows the map sprite and the canon (a retired dwarf general, gruff and fair).
+
+**Kept from the base (construction only):**
+- a dwarf's broad head filling the frame, the crown cut by the top edge
+- small eyes under a heavy brow, a big nose in the middle
+- a wide beard filling the lower half to the frame's foot, the shoulders at the corners
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of his own, after the map sprite: ruddy skin, a white beard, the faded red coat, leather, brass. The skin's line is the leather and the tavern's firelit wood behind him; the coat's shadow is the backdrop's lower band.
+- **Head:** bald, the crown lit with a sheen on the upper left, age spots, an old scar in a pale line and three wrinkles across the forehead; a grey fringe at the temples, drawn as strands. Gyan wears a horned gold helmet.
+- **Face:** bushy white brows overhanging small, narrowed grey-blue eyes, the inner ends pulled low; a big ruddy bulbous nose; ruddy cheeks dithered in. Gyan's eyes are wide under a brown brow.
+- **Ears:** round dwarf ears half under the fringe, the far one in shadow.
+- **Beard and moustache:** white, in hand-typed locks (lit on the near side, greyer toward the foot) with a slow crimp, a bushy moustache sweeping out over it, and a brass ring round a braid at the foot. Gyan's beard is red-brown and tangled.
+- **Expressions:** the talking mouth (teeth under the moustache) and the closed eyes (lids under the brows, the lash a downward line) are new drawings.
+- **Below:** the faded red coat at both shoulders with brass buttons and the leather apron's straps.
+- **Backdrop:** firelit wood over the coat's dark red. Gyan's is a sky.
+
+**Measured** (`python3 -I measure.py out/hrothgar-portrait.png --base gyan:m`):
+- **Ink only (L < 30):** 0.06-0.07, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.08-0.09, against 0.13-0.29 (min 0.10): further from Gyan than any two SF2 faces are from each other, since his beard is white where Gyan's is dark.
+- **Density:** mean cluster 4.2 px, 308 one-pixel clusters.
