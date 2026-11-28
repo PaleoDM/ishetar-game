@@ -310,3 +310,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.06-0.07, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.12, against 0.13-0.29.
 - **Density:** mean cluster 5.3 px, 370 one-pixel clusters.
+
+## Provenance: Mickell, pass 1 (D-103, by hand; Chapter 1)
+
+**Base:** Shining Force II, Chester, `art-reference/sf2/full/chester.png`, not mirrored (he already turns toward the text box). No character art exists; the design follows the map sprite (a boy: shaggy dark-blond hair, freckles, an oatmeal tunic under a green vest, a leafy sprig) and the canon (he can feel the trees).
+
+**Kept from the base (construction only):**
+- a youth's round face turned toward the text box, big eyes (rows 26-33)
+- hair falling over the brow and out to both edges, the near ear at the side
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of his own, after the map sprite. The vest's greens are his irises, the sprig's leaves and the maple behind him; the hair's shadow is the sprig's twig.
+- **Hair:** shaggy and dark blond, its strands radiating from a whorl on the near side of the crown with a ripple, the far side in shade, the fringe falling in ragged tips over the brow. Chester's hair is green and swept back under a headband.
+- **Face:** a younger boy's: light brows raised at the inner ends, big green eyes, freckles across the nose and cheeks, a small nose, a small gentle smile. Chester has long elf ears and a grin.
+- **Ear:** a small human ear, half under the hair. Chester's is long and pointed.
+- **Expressions:** the talking mouth (teeth, a dark interior) and the closed eyes (lids, a crease, the lash a downward arc) are new drawings.
+- **Below the jaw:** the green vest at both shoulders over the oatmeal tunic's V neck, and the leafy sprig held up in his right hand at the lower left. Chester wears armour.
+- **Backdrop:** the maple's leaves, sunlit above, dark green below. Chester's is blue sky.
+
+**Measured** (`python3 -I measure.py out/mickell-portrait.png --base chester`):
+- **Ink only (L < 30):** 0.03-0.05, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.11, against 0.13-0.29.
+- **Density:** mean cluster 4.6 px, 423 one-pixel clusters.
