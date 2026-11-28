@@ -126,6 +126,17 @@ MONSTERS = {
             "  widest of the three: 24 px, arms and legs to the frame's edges.",
         ],
     },
+    "star-seer": {
+        "name": "Starspawn Seer", "study": "odd-eye",
+        "note": "An original starspawn caster: a tall bulb of a head covered in small eyes, one great glowing eye in the middle, veins between more eyes on its back, over a fringe of drifting tentacles with glowing tips. It hovers: each B frame rides 1 px higher and the tentacles sway.",
+        "sources": [
+            "monsters.json: a starspawn with too many eyes, watching from the back.",
+            "  Caster; Cold Gaze (a beam of starlight from range 3).",
+            "c2-hollow: the farmsteads shake with starspawn.",
+            "The great eye's glow is the grue's lure colour: the starlight it shoots.",
+            "  The tallest of the three starspawn and the narrowest at the foot.",
+        ],
+    },
 }
 
 

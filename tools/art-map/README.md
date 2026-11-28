@@ -636,3 +636,10 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **Light:** the first monster lit by `mon_kit.light()`, a system rather than hand dabs. Every chitin pixel whose right or lower neighbour is ink or empty takes the shade, every one whose left or upper neighbour is takes the light, and 1 px parts stay mid. So every banded part gets SF2's lit upper-left and dark lower-right.
 - **Walk:** the upper body bobs 1 px over the legs, and the legs ripple (the tips a row up in front, the row of legs shifted a column in profile).
 - **Measured:** 5–7 colours (it's all chitin). Ink share 51% and cluster 1.7 px, inside the heroes' p10–p90. 24 px wide, arms and legs to the frame's edges.
+
+### Starspawn seer (`mon_star_seer.py`)
+
+- **Design:** `monsters.json` ("a starspawn with too many eyes, watching from the back"; caster, Cold Gaze, a beam of starlight from range 3).
+- **The drawing:** a tall bulb of a head, 15 px across, with one great eye in the middle (white, a glowing iris either side of an ink pupil, ink lids above and below) and six small eyes round it, two of them bloodshot. From behind, more eyes and ink veins. Below the bulb hangs a fringe of five tentacles with glowing tips. In profile the great eye sits at the front of the bulb, looking ahead, and the tentacles trail back as it drifts.
+- **Hover:** each B frame rides 1 px higher and the tentacles sway to a new shape; the tips still touch the shadow.
+- **Measured:** 6–7 colours, ink share 47–55% and cluster 1.9 px, inside the heroes' p10–p90. Height 23–24, the tallest of the three starspawn.
