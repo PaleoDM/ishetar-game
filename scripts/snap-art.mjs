@@ -3,7 +3,8 @@
 // Writes .snaps/art/gallery.png (the whole page) and every pack texture at 1x and at [scale]x
 // (default 4), nearest-neighbour, as <key>.png and <key>@<scale>x.png. Then the current round's
 // review sheets (D-085) to .snaps/art/rounds/<id>.png, with the archive references beside them
-// (read here from Archive/, read-only, and handed to the page as data URLs).
+// (read here from Archive/, read-only, and handed to the page as data URLs). Earlier rounds'
+// sheets stay on disk; SHEETS lists the current round's.
 import { chromium } from 'playwright';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -17,12 +18,11 @@ mkdirSync(ROUNDS, { recursive: true });
 
 /** The round's sheets and the references each one carries. */
 const SHEETS = {
-  'r1-lyra': {
-    portrait: `${ARCHIVE}Character Portraits/Lyra Portrait.png`,
+  'r2-lyra': {
     sprite: `${ARCHIVE}Character Sprites/Lyra South.png`,
-    before: `${ROUNDS}r1-lyra-before@4x.png`,
+    r1: `${ROUNDS}r2-lyra-r1a@4x.png`,
   },
-  'r1-maple': { ref: `${ARCHIVE}Maps/Maple Tree.png` },
+  'r2-tibbets': { ref: `${ARCHIVE}Monster Portraits/Miss Tibbets.png` },
 };
 const dataUrl = (f) => `data:image/png;base64,${readFileSync(f).toString('base64')}`;
 

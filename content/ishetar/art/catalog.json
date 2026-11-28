@@ -2,8 +2,7 @@
   "tilesetKey": "tileset",
   "characters": {
     "miss-tibbets": {
-      "face": "face-miss-tibbets",
-      "portrait": "face-miss-tibbets-lg"
+      "portrait": "bust-miss-tibbets"
     }
   },
   "objects": {},
@@ -15,10 +14,7 @@
   "illustrations": {
     "title-logo": "title-logo",
     "title-backdrop": "title-backdrop",
-    "title-backdrop-a": "title-backdrop-a",
-    "title-backdrop-b": "title-backdrop-b",
     "title-leaves": "title-leaves",
-    "title-shimmer-a": "title-shimmer-a",
-    "title-shimmer-b": "title-shimmer-b"
+    "title-shimmer": "title-shimmer"
   }
 }

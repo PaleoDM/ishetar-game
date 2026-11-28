@@ -13,6 +13,7 @@ import { generateRefs as sliceRefs } from '../../slice/art/refs';
 import { CREDIT } from '../../../src/engine/scenes/menuText';
 import { generateArtPack } from './index';
 import { PortraitKey, TitleKey } from './keys';
+import { TIBBETS_VARIANTS } from './portraits';
 import { HEROES } from './refs';
 import type { HeroRef } from './refs/common';
 
@@ -167,14 +168,14 @@ function render(): void {
  * PRESS START on y 164 and the credit on y 206 (drawn here in a stand-in font), plus the light
  * motion: the water shimmer's frame and the falling leaves, shifted down and left by `t` pixels.
  */
-function titleMock(v: 'a' | 'b', t = 0, frame = 0, text = true): HTMLCanvasElement {
+function titleMock(t = 0, frame = 0, text = true): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = 256;
   c.height = 224;
   const ctx = c.getContext('2d')!;
   ctx.imageSmoothingEnabled = false;
-  const bg = pack.get(v === 'a' ? TitleKey.backdropA : TitleKey.backdropB);
-  const shimmer = pack.get(v === 'a' ? TitleKey.shimmerA : TitleKey.shimmerB);
+  const bg = pack.get(TitleKey.backdrop);
+  const shimmer = pack.get(TitleKey.shimmer);
   const leaves = pack.get(TitleKey.leaves);
   const logo = pack.get(TitleKey.logo);
   if (bg) ctx.drawImage(bg, 0, 0);
@@ -201,34 +202,29 @@ function titleMock(v: 'a' | 'b', t = 0, frame = 0, text = true): HTMLCanvasEleme
 
 function titleSection(): HTMLElement {
   const sec = el('section', { style: `background:${COL.panel2};border-radius:6px;padding:12px;margin:12px 0` });
-  sec.append(el('div', { style: `color:${COL.gold};font-size:16px;margin-bottom:6px` }, 'Title art, round 1 (D-085): the maple tree, A and B, with title-logo, the falling leaves and the water shimmer'));
+  sec.append(el('div', { style: `color:${COL.gold};font-size:16px;margin-bottom:6px` }, 'Title art (D-085): the maple tree, "under the maple" (approved, round 1), with title-logo, the falling leaves and the water shimmer'));
   const row = el('div', { style: 'display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end' });
-  const lives: HTMLCanvasElement[] = [];
-  for (const v of ['a', 'b'] as const) {
-    const live = view(titleMock(v), scale, '#000');
-    lives.push(live.querySelector('canvas')!);
-    row.append(figure(live, `${v.toUpperCase()}: title mock ${scale}x (PRESS START and the credit in a stand-in font)`));
-  }
-  sec.append(row);
-  const parts = el('div', { style: 'display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:12px' });
-  parts.append(figure(view(pack.get(TitleKey.backdropA), 1, '#000'), 'title-backdrop-a 1x'));
-  parts.append(figure(view(pack.get(TitleKey.backdropB), 1, '#000'), 'title-backdrop-b 1x'));
+  const live = view(titleMock(), scale, '#000');
+  row.append(figure(live, `title mock ${scale}x (PRESS START and the credit in a stand-in font; TitleScene wiring is Q-11)`));
+  const parts = el('div', { style: 'display:flex;flex-direction:column;gap:10px' });
+  parts.append(figure(view(pack.get(TitleKey.backdrop), 1, '#000'), 'title-backdrop 1x'));
   parts.append(figure(view(pack.get(TitleKey.leaves), 1, '#000'), 'title-leaves 1x (wraps)'));
-  parts.append(figure(view(pack.get(TitleKey.logo), 2, '#000'), 'title-logo 2x'));
   parts.append(figure(sourceImg('Maps/Maple Tree.png', 224), 'the reference (AI-made)'));
-  sec.append(parts);
-
+  row.append(parts);
+  sec.append(row);
   const t = el('div', { style: 'display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:12px' });
-  t.append(figure(view(pack.get(PortraitKey.missTibbetsLarge), 4), 'face-miss-tibbets-lg 4x (to be replaced by a bust, D-085)'));
-  t.append(figure(view(pack.get(PortraitKey.missTibbets), 4), 'face-miss-tibbets 4x'));
-  t.append(figure(sourceImg('Monster Portraits/Miss Tibbets.png', 128), 'her reference'));
+  t.append(figure(view(pack.get(PortraitKey.missTibbetsBust), scale), `bust-miss-tibbets ${scale}x`));
+  t.append(figure(view(pack.get(PortraitKey.missTibbetsBust), 1), '1x'));
+  for (const v of TIBBETS_VARIANTS) t.append(figure(view(pack.get(v.key), scale), v.label));
+  t.append(figure(sourceImg('Monster Portraits/Miss Tibbets.png', 96 * scale), 'her reference'));
   sec.append(t);
   // light motion: the leaves fall a pixel every 80 ms, the water shimmer swaps every 400 ms
   let tick = 0;
+  const cv = live.querySelector('canvas')!;
   window.clearInterval(motionTimer);
   motionTimer = window.setInterval(() => {
     tick++;
-    lives.forEach((cv, i) => cv.getContext('2d')!.drawImage(titleMock(i ? 'b' : 'a', tick, Math.floor(tick / 5) % 2), 0, 0));
+    cv.getContext('2d')!.drawImage(titleMock(tick, Math.floor(tick / 5) % 2), 0, 0);
   }, 80);
   return sec;
 }
@@ -264,81 +260,91 @@ async function roundSheet(id: string, src: Record<string, string>): Promise<stri
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(im, sx, sy, sw, sh, x, y, w, h);
   };
-  const smooth = (im: HTMLImageElement, x: number, y: number, w: number, h: number) => {
-    ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(im, x, y, w, h);
-    ctx.imageSmoothingEnabled = false;
-  };
-  if (id === 'r1-lyra') {
+  const crisp = (im: CanvasImageSource, x: number, y: number, s: number, sx: number, sy: number, sw: number, sh: number, bg = COL.panel) => tile(im, x, y, sw * s, sh * s, sx, sy, sw, sh, bg);
+  if (id === 'r2-lyra') {
     c.width = 1136;
-    c.height = 1000;
+    c.height = 1240;
     ctx.fillStyle = COL.bg;
     ctx.fillRect(0, 0, c.width, c.height);
-    label('ROUND 1 - LYRA: braids removed', 16, 12, 34, COL.white);
-    const a = pack.get('ref-lyra')!;
-    const b = pack.get('ref-lyra-b')!;
-    const ae = pack.get('ref-lyra-early')!;
-    const be = pack.get('ref-lyra-b-early')!;
+    label('ROUND 2 - LYRA: the face, slimmer pauldrons', 16, 12, 34, COL.white);
+    const f1 = pack.get('ref-lyra-face-1')!;
+    const f2 = pack.get('ref-lyra')!;
+    const f3 = pack.get('ref-lyra-face-3')!;
+    const e2 = pack.get('ref-lyra-early')!;
     const X = [16, 296, 576, 856];
-    label('A', X[0], 64, 40);
-    label('B', X[1], 64, 40);
-    label('PORTRAIT', X[2], 70, 26, COL.gray);
-    label('OLD SPRITE', X[3], 70, 26, COL.gray);
-    tile(a, X[0], 112, 256, 256, 0, 0, 64, 64);
-    tile(b, X[1], 112, 256, 256, 0, 0, 64, 64);
-    if (imgs.portrait) smooth(imgs.portrait, X[2], 112, 256, 256);
+    label('FACE 1', X[0], 64, 34);
+    label('FACE 2 *', X[1], 64, 34);
+    label('FACE 3', X[2], 64, 34);
+    label('ROUND 1 A', X[3], 70, 26, COL.gray);
+    [f1, f2, f3].forEach((im, i) => crisp(im, X[i], 108, 4, 0, 0, 64, 64));
+    if (imgs.r1) tile(imgs.r1, X[3], 108, 256, 256);
+    label('the head at 8x', 16, 384, 26, COL.white);
+    [f1, f2, f3].forEach((im, i) => crisp(im, X[i], 424, 8, 16, 6, 32, 32));
+    label('OLD SPRITE', X[3], 384, 26, COL.gray);
     if (imgs.sprite) {
       ctx.fillStyle = COL.panel;
-      ctx.fillRect(X[3], 112, 256, 256);
-      ctx.drawImage(imgs.sprite, 112, 56, 300, 330, X[3] + 8, 112, 233, 256);
+      ctx.fillRect(X[3], 424, 256, 256);
+      ctx.drawImage(imgs.sprite, 196, 84, 176, 176, X[3], 424, 256, 256);
     }
-    label('A, early', X[0], 390, 22);
-    label('B, early', X[1], 390, 22);
-    tile(ae, X[0], 424, 256, 256, 0, 0, 64, 64);
-    tile(be, X[1], 424, 256, 256, 0, 0, 64, 64);
-    if (imgs.before) {
-      label('BEFORE (braids), 4x', X[2], 390, 22, COL.gray);
-      tile(imgs.before, X[2], 424, 256, 256);
+    label('face 2, early', X[0], 704, 22);
+    crisp(e2, X[0], 738, 4, 0, 0, 64, 64);
+    label('old sprite, whole', X[1], 704, 22, COL.gray);
+    if (imgs.sprite) {
+      ctx.fillStyle = COL.panel;
+      ctx.fillRect(X[1], 738, 256, 256);
+      ctx.drawImage(imgs.sprite, 112, 56, 300, 330, X[1] + 12, 738, 233, 256);
     }
-    label('1x, as in the game', 16, 706, 26, COL.white);
-    [a, b, ae, be].forEach((im, i) => {
-      tile(im, 16 + i * 88, 744, 64, 64);
-      label(['A', 'B', 'A e', 'B e'][i], 16 + i * 88, 812, 20, COL.gray);
+    label('1x, as in the game', X[2], 704, 22, COL.white);
+    [f1, f2, f3, e2].forEach((im, i) => {
+      tile(im, X[2] + i * 72, 738, 64, 64);
+      label(['1', '2', '3', '2e'][i], X[2] + i * 72, 806, 20, COL.gray);
     });
-    label('2x', 380, 706, 26, COL.white);
-    [a, b].forEach((im, i) => tile(im, 380 + i * 144, 744, 128, 128, 0, 0, 64, 64));
-    label('A: jaw-length bob, curls under above the pauldrons', 16, 900, 22, COL.gray);
-    label('B: long hair falls behind the shoulders, as the old sprite', 16, 932, 22, COL.gray);
-    label('   (beside her right arm, and past the haft on her left)', 16, 960, 22, COL.gray);
-  } else if (id === 'r1-maple') {
-    c.width = 1088;
-    c.height = 1596;
+    label('2x', X[2], 846, 22, COL.white);
+    [f1, f2, f3].forEach((im, i) => crisp(im, X[2] + i * 136, 878, 2, 0, 0, 64, 64));
+    label('* recommended. Hair A, and everything but the face and', 16, 1024, 22, COL.gray);
+    label('  pauldrons, is round 1 pixel for pixel.', 16, 1052, 22, COL.gray);
+    label('1 light touch: tall eyes, lit-side catchlight, jaw shade  (7/10)', 16, 1092, 22, COL.gray);
+    label('2 + outer lashes, rosy freckles, a small smile          (7.5/10)', 16, 1120, 22, COL.gray);
+    label('3 toward the old sprite: higher fringe, bigger brighter', 16, 1148, 22, COL.gray);
+    label('  face, eyes set wide                                    (6.5/10)', 16, 1176, 22, COL.gray);
+  } else if (id === 'r2-tibbets') {
+    c.width = 1136;
+    c.height = 1040;
     ctx.fillStyle = COL.bg;
     ctx.fillRect(0, 0, c.width, c.height);
-    label('ROUND 1 - THE MAPLE TITLE', 16, 12, 34, COL.white);
-    const X = [16, 560];
-    label('A: under the maple', X[0], 64, 30);
-    label('B: across the pond', X[1], 64, 30);
-    tile(titleMock('a', 40, 0), X[0], 108, 512, 448, 0, 0, 256, 224);
-    tile(titleMock('b', 40, 0), X[1], 108, 512, 448, 0, 0, 256, 224);
-    label('title mock, 2x (stand-in text)', X[0], 562, 20, COL.gray);
-    label('4x detail', X[0], 596, 26, COL.white);
-    const ba = pack.get(TitleKey.backdropA)!;
-    const bb = pack.get(TitleKey.backdropB)!;
-    tile(ba, X[0], 636, 512, 448, 64, 80, 128, 112);
-    tile(bb, X[1], 636, 512, 448, 20, 80, 128, 112);
-    label('1x, as on the phone (native)', 16, 1104, 26, COL.white);
-    tile(ba, X[0], 1144, 256, 224);
-    tile(bb, X[0] + 272, 1144, 256, 224);
-    label('A', X[0], 1374, 22, COL.gray);
-    label('B', X[0] + 272, 1374, 22, COL.gray);
+    label('ROUND 2 - MISS TIBBETS: the bust (64x96)', 16, 12, 34, COL.white);
+    const a = pack.get(PortraitKey.missTibbetsBust)!;
+    const b = pack.get(TIBBETS_VARIANTS[0].key)!;
+    label('A', 16, 64, 40);
+    label('B (stars)', 296, 64, 34);
+    label('REFERENCE', 576, 70, 26, COL.gray);
+    crisp(a, 16, 112, 4, 0, 0, 64, 96);
+    crisp(b, 296, 112, 4, 0, 0, 64, 96);
     if (imgs.ref) {
-      label('REFERENCE (AI map)', X[1], 1104, 26, COL.gray);
-      smooth(imgs.ref, X[1], 1144, 512, 341);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(imgs.ref, 576, 112, 271, 384);
+      ctx.imageSmoothingEnabled = false;
     }
-    label('Motion: falling leaves (they wrap) and a two-frame water shimmer.', 16, 1500, 22, COL.gray);
-    label('Both: logo on dark canopy shade, PRESS START over open water,', 16, 1530, 22, COL.gray);
-    label('the credit on the dark near bank.', 16, 1560, 22, COL.gray);
+    label('1x', 880, 70, 26, COL.white);
+    tile(a, 880, 112, 64, 96);
+    tile(b, 960, 112, 64, 96);
+    label('2x', 880, 230, 26, COL.white);
+    crisp(a, 880, 268, 2, 0, 0, 64, 96);
+    label('in the save screen\'s left column (mock, 2x)', 16, 520, 26, COL.white);
+    for (const [i, im] of [a, b].entries()) {
+      const x = 16 + i * 280;
+      ctx.fillStyle = '#f8f8f8';
+      ctx.fillRect(x, 560, 152, 216);
+      ctx.fillStyle = '#2038a0';
+      ctx.fillRect(x + 4, 564, 144, 208);
+      crisp(im, x + 12, 572, 2, 0, 0, 64, 96, '#2038a0');
+    }
+    label('A: on the window\'s blue, like the other portraits   (6/10)', 16, 800, 22, COL.gray);
+    label('B: the same bust over her starry night               (6/10)', 16, 828, 22, COL.gray);
+    label('Kept: topknot and blue tie, the long up-swept ears, pale', 16, 868, 22, COL.gray);
+    label('blue eyes under straight brows, the lined face, the smile,', 16, 896, 22, COL.gray);
+    label('loose strands, violet wrap robe with pale lapels, red pin.', 16, 924, 22, COL.gray);
+    label('64 wide, not 80: the save column fits 64 at 1x (Q-11).', 16, 964, 22, COL.gray);
   }
   return c.toDataURL('image/png');
 }
@@ -356,8 +362,7 @@ window.__artExport = (s = 1) => {
   const out: Record<string, string> = {};
   for (const [k, c] of pack) out[k] = scaled(c, s).toDataURL('image/png');
   out['lineup'] = scaled(lineup(), s).toDataURL('image/png');
-  out['title-mock-a'] = scaled(titleMock('a', 40), s).toDataURL('image/png');
-  out['title-mock-b'] = scaled(titleMock('b', 40), s).toDataURL('image/png');
+  out['title-mock'] = scaled(titleMock(40), s).toDataURL('image/png');
   return out;
 };
 window.__roundSheet = roundSheet;

@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import type { Img, Palette } from '../../../src/art/pixel';
 import catalog from './catalog.json';
 import { PortraitKey, TitleKey } from './keys';
-import { PORTRAIT_IMGS, TIBBETS_PAL } from './portraits';
+import { BUST_H, BUST_W, TIBBETS_BUSTS, TIBBETS_PAL } from './portraits';
 import { HEROES } from './refs';
 import { GROUND, S } from './refs/common';
-import { MAPLE_BACKDROPS, MAPLE_PAL, MH, MW, mapleLeaves, mapleShimmer } from './maple';
+import { MAPLE_PAL, MH, MW, mapleBackdrop, mapleLeaves, mapleShimmer } from './maple';
 import { LOGO_PAL, logoImg } from './title';
 
 /** Every pixel is a palette letter or transparent. */
@@ -65,38 +65,39 @@ describe('ishetar title art and portraits', () => {
     for (const c of Object.values(LOGO_PAL)) expect(is15bit(c)).toBe(true);
   });
 
-  it('draws both maple compositions and their motion layers full screen, in one 15-bit palette', () => {
+  it('draws the maple backdrop and its motion layers full screen, in one 15-bit palette', () => {
     const colours = new Set(Object.values(MAPLE_PAL));
     expect(colours.size).toBeLessThanOrEqual(50);
     for (const c of colours) expect(is15bit(c), `#${c.toString(16)}`).toBe(true);
-    for (const v of ['a', 'b'] as const) {
-      const im = MAPLE_BACKDROPS[v]();
-      expect([im.w, im.h]).toEqual([MW, MH]);
-      expect([MW, MH]).toEqual([256, 224]);
-      expect(usesOnly(im, MAPLE_PAL)).toEqual([]);
-      // one complete frame: no transparent pixel anywhere
-      expect(im.px.includes('.')).toBe(false);
-      expect(MAPLE_BACKDROPS[v]().px).toEqual(im.px);
-      for (const f of [0, 1] as const) expect(usesOnly(mapleShimmer(v, f), MAPLE_PAL)).toEqual([]);
-    }
-    expect(MAPLE_BACKDROPS.a().px).not.toEqual(MAPLE_BACKDROPS.b().px);
+    const im = mapleBackdrop();
+    expect([im.w, im.h, MW, MH]).toEqual([256, 224, 256, 224]);
+    expect(usesOnly(im, MAPLE_PAL)).toEqual([]);
+    // one complete frame: no transparent pixel anywhere
+    expect(im.px.includes('.')).toBe(false);
+    expect(mapleBackdrop().px).toEqual(im.px);
+    for (const f of [0, 1] as const) expect(usesOnly(mapleShimmer(f), MAPLE_PAL)).toEqual([]);
+    expect(mapleShimmer(0).px).not.toEqual(mapleShimmer(1).px);
     expect(usesOnly(mapleLeaves(), MAPLE_PAL)).toEqual([]);
   });
 
-  it('draws Miss Tibbets at 32x32 and 16x16 in one 16-colour palette', () => {
-    const lg = PORTRAIT_IMGS.tibbetsLarge();
-    const mini = PORTRAIT_IMGS.tibbetsMini();
-    expect([lg.w, lg.h, mini.w, mini.h]).toEqual([32, 32, 16, 16]);
-    expect(usesOnly(lg, TIBBETS_PAL)).toEqual([]);
-    expect(usesOnly(mini, TIBBETS_PAL)).toEqual([]);
-    expect(new Set(Object.values(TIBBETS_PAL)).size).toBeLessThanOrEqual(16);
+  it('draws Miss Tibbets as a 64x96 bust in one 16-colour, 15-bit palette', () => {
+    expect([BUST_W, BUST_H]).toEqual([64, 96]);
+    for (const draw of Object.values(TIBBETS_BUSTS)) {
+      const im = draw();
+      expect([im.w, im.h]).toEqual([BUST_W, BUST_H]);
+      expect(usesOnly(im, TIBBETS_PAL)).toEqual([]);
+      expect(draw().px).toEqual(im.px);
+    }
+    const colours = new Set(Object.values(TIBBETS_PAL));
+    expect(colours.size).toBeLessThanOrEqual(16);
+    for (const c of colours) expect(is15bit(c), `#${c.toString(16)}`).toBe(true);
   });
 
   it('registers the ids the menus builder looks up, under the agreed texture keys', () => {
     expect(TitleKey).toMatchObject({ logo: 'title-logo', backdrop: 'title-backdrop' });
     expect(catalog.illustrations).toMatchObject({ 'title-logo': 'title-logo', 'title-backdrop': 'title-backdrop' });
-    expect(catalog.characters['miss-tibbets']).toEqual({ face: PortraitKey.missTibbets, portrait: PortraitKey.missTibbetsLarge });
-    expect([PortraitKey.missTibbets, PortraitKey.missTibbetsLarge]).toEqual(['face-miss-tibbets', 'face-miss-tibbets-lg']);
+    expect(catalog.characters['miss-tibbets']).toEqual({ portrait: PortraitKey.missTibbetsBust });
+    expect(PortraitKey.missTibbetsBust).toBe('bust-miss-tibbets');
   });
 
   it('names only textures this pack draws (the tileset comes with Chapter 1)', () => {

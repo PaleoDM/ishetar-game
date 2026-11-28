@@ -2,16 +2,15 @@ import Phaser from 'phaser';
 import { Canvas, Img, addSheet, blank, img, type Palette } from '../../../src/art/pixel';
 import { compose, poly, type Pt } from '../../../src/art/rig';
 import { TitleKey } from './keys';
-import { MAPLE_BACKDROPS, MAPLE_PAL, mapleLeaves, mapleShimmer } from './maple';
+import { MAPLE_PAL, mapleBackdrop, mapleLeaves, mapleShimmer } from './maple';
 
 /**
  * THE TITLE ART (D-080, D-081, D-085), drawn by code like everything else:
  *   title-logo        the "ISHETAR" wordmark, gold chrome with an extruded edge, over a star flourish
- *   title-backdrop    the great maple over its lily pond (maple.ts). Round 1 offers two compositions,
- *                     title-backdrop-a and title-backdrop-b; title-backdrop shows A until the user picks,
- *                     then keeps the chosen one and the candidates go
+ *   title-backdrop    the great maple over its lily pond (maple.ts), "under the maple" (approved, round 1)
  *   title-leaves      falling leaves: a 256x224 layer that wraps both ways (scroll it down and left)
- *   title-shimmer-a/b the water shimmer for each composition: two frames, swapped about every 400 ms
+ *   title-shimmer     the water shimmer and the waterfall: two frames, swapped about every 400 ms
+ * Wiring the motion into TitleScene is the front-door item Q-11.
  * The backdrop is one full 256x224 frame, so a scene can show it as a plain image; the motion layers
  * are extra and the picture is complete without them. (The sea-star monument is retired, D-085.)
  */
@@ -223,17 +222,10 @@ export function generateTitleArt(scene: Phaser.Scene): void {
   const lc = new Canvas(logo.w, logo.h);
   lc.put(logo, LOGO_PAL, 0, 0, TitleKey.logo);
   addSheet(scene, TitleKey.logo, lc, logo.w, logo.h, 1);
-  // round 1 (D-085): two maple compositions; `title-backdrop` shows A until the user picks
-  const a = MAPLE_BACKDROPS.a();
-  addSheet(scene, TitleKey.backdropA, mapleCanvas(a), W, H, 1);
-  addSheet(scene, TitleKey.backdropB, mapleCanvas(MAPLE_BACKDROPS.b()), W, H, 1);
-  addSheet(scene, TitleKey.backdrop, mapleCanvas(a), W, H, 1);
+  addSheet(scene, TitleKey.backdrop, mapleCanvas(mapleBackdrop()), W, H, 1);
   addSheet(scene, TitleKey.leaves, mapleCanvas(mapleLeaves()), W, H, 1);
-  for (const v of ['a', 'b'] as const) {
-    const key = v === 'a' ? TitleKey.shimmerA : TitleKey.shimmerB;
-    addSheet(scene, key, mapleCanvas(blank(1, 1), 2, (c) => {
-      c.put(mapleShimmer(v, 0), MAPLE_PAL, 0, 0, key);
-      c.put(mapleShimmer(v, 1), MAPLE_PAL, W, 0, key);
-    }), W, H, 2);
-  }
+  addSheet(scene, TitleKey.shimmer, mapleCanvas(blank(1, 1), 2, (c) => {
+    c.put(mapleShimmer(0), MAPLE_PAL, 0, 0, TitleKey.shimmer);
+    c.put(mapleShimmer(1), MAPLE_PAL, W, 0, TitleKey.shimmer);
+  }), W, H, 2);
 }

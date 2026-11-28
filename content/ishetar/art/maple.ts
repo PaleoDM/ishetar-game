@@ -12,9 +12,9 @@ import { poly, type Pt } from '../../../src/art/rig';
  * a time. Big flat masses (the water, the banks, the trunk's strands) are polygons whose vertices
  * are placed by hand. No noise and no random scatter.
  *
- * Two compositions for round 1 (`a` and `b`), both laid out as the title screen: the logo sits over
- * the canopy's dark underside (about y 46-90), PRESS START over open water (y 160-168) and the credit
- * line over the dark foreground bank (y 206). Light comes from the upper left (style guide §4).
+ * The approved composition (round 1's A, "under the maple") is laid out as the title screen: the logo
+ * sits over the canopy's dark underside (about y 46-90), PRESS START over open water (y 160-168) and
+ * the credit line over the dark foreground bank (y 206). Light comes from the upper left (§4).
  * Motion is separate layers: falling leaves (wraps both ways) and a two-frame water shimmer.
  */
 export const MW = 256;
@@ -434,7 +434,7 @@ function backdropA(): Img {
   put(im, MOSS_L, 146, 143);
   put(im, MOSS_L, 166, 140);
   // the waterfall between the roots
-  put(im, waterfall(0), FALL_A[0], FALL_A[1]);
+  put(im, waterfall(0), FALL[0], FALL[1]);
   // the pond
   const POND: Pt[] = [[24, 152], [60, 148], [100, 152], [128, 156], [158, 152], [196, 148], [232, 152], [244, 168], [232, 192], [190, 202], [128, 206], [66, 202], [24, 192], [12, 170]];
   fillPoly(im, POND, 'x');
@@ -517,133 +517,6 @@ function backdropA(): Img {
   return im;
 }
 
-// ============================================================================ composition B: across the pond
-
-/**
- * The canopy for B: the tree stands on the left bank, so its crown spreads from the upper left,
- * hangs low down the left side and lifts away to the right, opening the far bank and its cave.
- */
-const CANOPY_B: Pt[] = [
-  [0, 0], [256, 0], [256, 88], [246, 84], [238, 70], [228, 54], [208, 42], [176, 34], [140, 34], [108, 38],
-  [86, 44], [64, 54], [46, 70], [36, 94], [28, 118], [16, 134], [0, 140],
-];
-
-function backdropB(): Img {
-  const im = blank(MW, MH);
-  fillPoly(im, [[0, 0], [MW, 0], [MW, MH], [0, MH]], 'q');
-  // the far bank: a rock wall with the dark cave mouth, in shade
-  fillPoly(im, [[70, 132], [110, 124], [150, 108], [190, 98], [230, 94], [256, 96], [256, 156], [70, 156]], 'r');
-  fillPoly(im, [[70, 140], [120, 136], [180, 138], [256, 134], [256, 156], [70, 156]], 'g');
-  fillPoly(im, [[194, 138], [196, 120], [202, 110], [212, 106], [222, 110], [228, 120], [230, 138]], 'w');
-  runs(im, [[204, 109, 16, 'r'], [200, 112, 4, 'r'], [222, 112, 4, 'r'], [198, 116, 3, 'r'], [226, 116, 3, 'r']]);
-  rocks(im, [
-    ['L', 140, 106, true], ['M', 156, 102, true], ['L', 168, 98, true], ['M', 182, 96, true], ['L', 230, 94, true], ['M', 244, 96, true],
-    ['L', 124, 114, true], ['M', 144, 116, true], ['L', 158, 112, true], ['M', 176, 108, true], ['L', 238, 106, true],
-    ['L', 106, 124, true], ['M', 124, 126, true], ['L', 140, 124, true], ['M', 158, 122, true], ['L', 172, 120, true], ['M', 186, 118, true],
-    ['M', 232, 120, true], ['L', 240, 126, true], ['S', 92, 132, true], ['M', 150, 132, true], ['L', 166, 130, true], ['S', 186, 132, true], ['M', 230, 134, true],
-  ]);
-  put(im, MOSS_L, 140, 106);
-  put(im, MOSS_L, 176, 98);
-  put(im, MOSS_L, 232, 96);
-  put(im, MOSS_S, 160, 102);
-  put(im, MOSS_S, 120, 118);
-  put(im, MOSS_S, 240, 132);
-  put(im, MOSS_L, 194, 104);
-  // the great branch sweeps right under the crown
-  branch(im, [[78, 62], [96, 46], [124, 34], [160, 26], [196, 22], [226, 20], [226, 26], [196, 30], [162, 34], [128, 42], [102, 54], [86, 72]]);
-  // the twisting trunk on the left bank, leaning out over the water
-  strand(im, [[20, 50, 82], [60, 46, 84], [100, 40, 86], [124, 30, 92], [138, 18, 100], [148, 4, 116]], true);
-  strand(im, [[20, 52, 66], [60, 48, 64], [100, 42, 60], [124, 32, 52], [138, 20, 42], [148, 4, 30]]);
-  strand(im, [[20, 66, 82], [60, 68, 84], [100, 70, 86], [124, 74, 94], [138, 82, 104], [148, 94, 118]]);
-  strand(im, [[20, 50, 64], [44, 54, 68], [70, 62, 78], [96, 58, 74], [118, 48, 66], [134, 40, 60], [148, 34, 56]]);
-  strand(im, [[20, 66, 80], [44, 62, 76], [70, 52, 68], [96, 60, 76], [118, 66, 84], [134, 70, 90], [148, 70, 92]]);
-  bark(im, [
-    ['groove', 58, 70], ['short', 56, 86], ['knot', 46, 104], ['groove', 40, 118], ['short', 30, 134],
-    ['groove', 76, 74], ['short', 78, 92], ['groove', 82, 108], ['short', 90, 126], ['knot', 66, 90],
-    ['fleck', 54, 78], ['fleck', 50, 96], ['fleck', 62, 64], ['fleck', 70, 112], ['fleck', 42, 128], ['fleck', 84, 132],
-  ]);
-  put(im, MOSS_L, 8, 140);
-  put(im, MOSS_L, 30, 143);
-  put(im, MOSS_S, 54, 144);
-  put(im, MOSS_L, 74, 143);
-  put(im, MOSS_L, 96, 140);
-  put(im, waterfall(0), FALL_B[0], FALL_B[1]);
-  // the pond, wider: it runs from the roots across to the far bank
-  const POND: Pt[] = [[60, 150], [100, 152], [140, 150], [180, 150], [220, 152], [250, 158], [252, 182], [236, 198], [196, 204], [140, 206], [86, 204], [44, 196], [20, 180], [26, 160]];
-  fillPoly(im, POND, 'x');
-  runs(im, [
-    [64, 153, 182, 'W'], [80, 154, 150, 'W'], [30, 158, 30, 'W'],
-    // the trunk's and the cave's reflections
-    [34, 160, 60, 'w'], [38, 162, 52, 'w'], [44, 164, 40, 'w'], [50, 166, 28, 'w'], [196, 156, 32, 'w'], [200, 158, 24, 'w'], [204, 160, 16, 'w'],
-    // the canopy's reflection, warm dashes
-    [44, 170, 8, '3'], [30, 176, 10, '3'], [62, 174, 6, '2'], [112, 156, 10, '3'], [140, 157, 8, '2'],
-    // ripples
-    [100, 176, 12, 'X'], [36, 186, 14, 'X'], [64, 192, 16, 'X'], [100, 196, 20, 'X'], [150, 198, 18, 'X'], [196, 194, 14, 'X'],
-    [226, 184, 12, 'X'], [170, 180, 10, 'X'], [80, 182, 6, 'y'], [180, 188, 6, 'y'], [128, 192, 6, 'y'], [216, 176, 6, 'y'],
-    [100, 155, 18, 'Y'], [96, 156, 6, 'y'], [116, 156, 6, 'y'],
-  ]);
-  // lily pads and flowers, kept off PRESS START (x 92-164, y 158-170)
-  for (const [x, y] of [[40, 180], [62, 186], [28, 170], [170, 186], [226, 170], [236, 188], [120, 196]] as const) put(im, PAD_L, x, y);
-  for (const [x, y] of [[56, 178], [84, 192], [214, 186], [150, 190], [190, 196]] as const) put(im, PAD_S, x, y);
-  put(im, PAD_XL, 30, 188);
-  put(im, PAD_XL, 210, 176);
-  put(im, LILY, 64, 183);
-  put(im, LILY, 228, 167);
-  put(im, LILY, 172, 183);
-  put(im, LILY, 36, 186);
-  // the mossy stone island, right of the text
-  put(im, ROCK_L, 178, 160);
-  put(im, ROCK_M, 194, 166);
-  put(im, ROCK_S, 172, 168);
-  put(im, MOSS_L, 176, 158);
-  put(im, MOSS_S, 194, 164);
-  put(im, FLOWERS, 184, 155);
-  // the banks
-  fillPoly(im, [[0, 146], [60, 150], [26, 160], [20, 180], [44, 196], [86, 204], [140, 206], [196, 204], [236, 198], [252, 182], [250, 158], [256, 156], [256, MH], [0, MH]], 'm');
-  tint(im, [[0, 146], [60, 150], [26, 160], [20, 180], [8, 196], [0, 196]], { m: 'M' });
-  fillPoly(im, [[0, 206], [60, 208], [128, 212], [196, 208], [256, 206], [256, MH], [0, MH]], 'G');
-  fillPoly(im, [[0, 216], [80, 218], [176, 218], [256, 216], [256, MH], [0, MH]], 'g');
-  rocks(im, [
-    ['L', 0, 156], ['M', 8, 176], ['S', 24, 190], ['M', 36, 198], ['S', 238, 152], ['M', 244, 168], ['L', 240, 190], ['M', 222, 198],
-    ['T', 10, 204], ['S', 74, 200], ['S', 212, 202],
-  ]);
-  put(im, MOSS_S, 2, 154);
-  // the lantern on the near right bank, its warm light on the grass
-  put(im, GLOW, 224, 203);
-  put(im, LANTERN, 226, 190);
-  for (const [x, y] of [[6, 166], [2, 198], [40, 210], [212, 212], [250, 200]] as const) put(im, TUFT, x, y);
-  for (const [x, y] of [[14, 186], [30, 214], [222, 216]] as const) put(im, TUFT_S, x, y);
-  put(im, FLOWERS, 12, 194);
-  put(im, FLOWERS, 246, 208);
-  rocks(im, [['L', -6, 208], ['M', 12, 214], ['L', 244, 212]]);
-  // the crown: deep clumps, then the mid layer, then the sunlit front; the left side hangs low
-  // but leaves the trunk clear, the right side lifts away over the cave
-  fillPoly(im, CANOPY_B, '2');
-  leafRow(im, 26, 'L100/6 M116/2 L130/7 S146/3 M154/0 L168/5 M184/2 S198/6 L206/1 M222/6', 2);
-  leafRow(im, 40, 'M70/6 L76/0 S90/6 M214/2 L224/8 M236/14 L240/24', 2);
-  leafRow(im, 60, 'L44/0 M40/16 L28/30 M20/48', 2);
-  leafRow(im, 14, 'L-6/2/0 L7/-1/0 L21/3/0 L36/0/0 L52/4/0 L67/1/1 L83/5/1 L98/2/1 L112/6/1 L127/1/1 L143/5/1 L158/2/1 L174/6/1 L189/2/1 L205/5/2 L219/1/2 L236/4/2 L250/0/2');
-  leafRow(im, 26, 'M74/4 L86/-1 M102/3 L116/0 M132/4 L144/1 M160/3 L172/0 M188/4 L200/1 M216/5 L228/2 M242/8', 1);
-  leafRow(im, 36, 'L-4/0/0 M10/6/0 L22/0/0 M38/4/0 L50/0/1 M62/4/1 L230/6/2 M244/2/2 L246/14/2');
-  leafRow(im, 50, 'L-6/0/0 L9/5/0 M24/-2/0 L32/2/1 M44/6/1 L236/6/2 M248/14/2 L244/24/2');
-  leafRow(im, 66, 'L-4/0/0 M12/6/0 L20/-1/1 M32/4/1');
-  leafRow(im, 82, 'M-2/2/0 L6/0/0 L16/6/1 M26/2/1');
-  leafRow(im, 98, 'L-6/0/0 M6/4/0 L14/2/1 M24/4/1');
-  leafRow(im, 114, 'M-2/2/0 L2/8/0 M14/4/1');
-  leafRow(im, -2, 'L-6/0/-1 M9/-1/-1 L17/1/-1 M33/-2/-1 L42/2/-1 S57/4/-1 L63/-1/-1 M79/2/0 L88/-3/0 M104/1/0 L112/-2/0 S128/3/0 L134/0/0 M150/2/0 L158/-3/0 M174/1/0 L183/-1/0 S199/3/1 L205/0/1 M221/-2/1 L229/2/1 M245/-1/1 L250/3/1');
-  leafRow(im, 8, 'S2/1/-1 M22/3/-1 S44/0/-1 M62/2/-1 S86/4/0 M100/0/0 S120/2/0 M140/4/0 S166/1/0 M186/3/0 S210/0/1 M230/2/1');
-  leafRow(im, 20, 'H12/0/-1 H40/2/-1 H66/-1/0 H96/3/0 H124/0/0 H150/2/0 H178/-1/0 H206/3/1 H232/1/1');
-  leafRow(im, 30, 'H76/6/0 H104/2/0 S122/8/0 H180/2/0 S198/6/1 H218/8/1');
-  leafRow(im, 24, 'L-8/0/-1 M5/8/-1 L18/4/-1 M30/10/-1');
-  leafRow(im, 40, 'M-4/6/-1 L4/0/-1 L16/8/-1 H30/14/0 H52/10/0 H236/16/1 M246/22/1');
-  leafRow(im, 56, 'L-8/0/-1 H6/8/0 L14/2/0 S30/10/0 H40/14/0 H240/18/1 L248/8/1');
-  leafRow(im, 72, 'M-2/4/-1 L2/-2/0 S16/10/0 H24/12/0');
-  leafRow(im, 88, 'L-6/0/0 H6/6/0 S20/10/0');
-  leafRow(im, 104, 'H-2/0/0 M4/6/0 H14/12/0');
-  leafRow(im, 120, 'L-6/0/0 H2/6/0 S12/8/0');
-  return im;
-}
-
 // ============================================================================ the motion layers
 
 /** Falling leaves: a layer that wraps both ways, scrolled down and left by the scene. */
@@ -658,23 +531,17 @@ export function mapleLeaves(): Img {
 }
 
 /** The water shimmer: glints that trade places between two frames, plus the waterfall's streaks. */
-export function mapleShimmer(version: 'a' | 'b', frame: 0 | 1): Img {
+export function mapleShimmer(frame: 0 | 1): Img {
   const im = blank(MW, MH);
-  const glints = version === 'a' ? GLINTS_A : GLINTS_B;
-  runs(im, glints.filter((_, i) => i % 2 === frame));
-  const fall = version === 'a' ? FALL_A : FALL_B;
-  put(im, waterfall(frame + 1), fall[0], fall[1]);
+  runs(im, GLINTS.filter((_, i) => i % 2 === frame));
+  put(im, waterfall(frame + 1), FALL[0], FALL[1]);
   return im;
 }
-const GLINTS_A: readonly (readonly [number, number, number, string])[] = [
+const GLINTS: readonly (readonly [number, number, number, string])[] = [
   [34, 172, 3, 'Y'], [52, 182, 2, 'Y'], [92, 190, 3, 'Y'], [140, 198, 2, 'Y'], [180, 188, 3, 'Y'], [214, 180, 2, 'Y'],
   [28, 178, 2, 'Y'], [60, 168, 3, 'Y'], [110, 196, 2, 'Y'], [162, 194, 3, 'Y'], [200, 172, 2, 'Y'], [226, 174, 3, 'Y'],
 ];
-const GLINTS_B: readonly (readonly [number, number, number, string])[] = [
-  [40, 190, 3, 'Y'], [70, 196, 2, 'Y'], [110, 200, 3, 'Y'], [160, 202, 2, 'Y'], [206, 198, 3, 'Y'], [236, 178, 2, 'Y'],
-  [34, 182, 2, 'Y'], [92, 186, 3, 'Y'], [136, 200, 2, 'Y'], [186, 192, 3, 'Y'], [218, 182, 2, 'Y'], [242, 194, 3, 'Y'],
-];
-const FALL_A: Pt = [117, 135];
-const FALL_B: Pt = [91, 133];
+const FALL: Pt = [117, 135];
 
-export const MAPLE_BACKDROPS = { a: backdropA, b: backdropB } as const;
+/** The title backdrop: composition A, "under the maple", approved by the user as is (round 1). */
+export const mapleBackdrop = backdropA;

@@ -53,8 +53,9 @@ export const LYRA_JOINTS = {
   weaponHead: [45.5, 10] as Pt,
 };
 
-/** A: a jaw-length bob behind the head. It falls from under the ears along the face and curls under above the pauldrons. */
-const HAIR_A = st(
+/** The hair behind her head (round 1's A, approved): a jaw-length bob that falls from under the ears
+ * along the face and curls under above the pauldrons. */
+const HAIR = st(
   `
   ....HHHHHHHHHhhhhhhhhh...
   ....HHHHHHHHHhhhhhhhhh...
@@ -73,40 +74,6 @@ const HAIR_A = st(
   ...HhhhHHHHHHhhhhhhhhhh..
 `,
   13,
-  14,
-);
-/** B: the long wavy hair falls behind the shoulders and pauldrons. Over her right shoulder it shows beside the arm; on her left it falls behind the haft and shows past it. */
-const HAIR_B = st(
-  `
-  ........HHHHHHHHHhhhhhhhhh.........
-  ........HHHHHHHHHhhhhhhhhh.........
-  ........HHHHHHHHHhhhhhhhhh.........
-  ........HHHHHHHHHhhhhhhhhh.........
-  ........HHHHHHHHHhhhhhhhhh.........
-  ........HHHHHHHHHhhhhhhhhh.........
-  .....HHHHHHHHHHHHhhhhhhhhhhhh......
-  ....IHHHHHHHHHHHHhhhhhhhhhhhh......
-  ...IIHHHHHHHHHHHHhhhhhhhhhhhh......
-  ..IIHHhHHHHHHHHHHhhhhhhhhhhhh......
-  ..IHHhHHhHHHHHHHHhhhhhhhhhhhh......
-  .IIHhHHhhHHHHHHHHhhhhhhhhhhhh......
-  .IHHhHhhhhHHHHHHHhhhhhhhhhhhh......
-  .IHhHHhhhhhHHHHHHhhhhhhhhhhhh.....H
-  IHHhHHHHHHHHHHHHHhhhhhhhhhhhhhhhhHH
-  IHhHHHHHHHHHHHHHHhhhhhhhhhhhhhhhhHh
-  HhhHHHHHHHHHHHHHHhhhhhhhhhhhhhhhhhh
-  hhHHHHHHHHHHHHHHHhhhhhhhhhhhhhhhhhh
-  hHHHHHHHHHHHHHHHHhhhhhhhhhhhhhhhhHh
-  .hHHHHHHHHHHHHHHHhhhhhhhhhhhhhhhhhh
-  HIHHHHHHHHHHHHHHHhhhhhhhhhhhhhhhhhh
-  IIHHHHHHHHHHHHHHHhhhhhhhhhhhhhhhhh.
-  IHhHHHHHHHHHHHHHHhhhhhhhhhhhhhhhhh.
-  IHhHHHHHHHHHHHHHHhhhhhhhhhhhhhhhh..
-  .HhHHHHHHHHHHHHHHhhhhhhhhhhhhhhhh..
-  .hhHHHHHHHHHHHHHHhhhhhhhhhhhh......
-  ..h................................
-`,
-  17,
   14,
 );
 /** Mail thigh, hip to knee. */
@@ -337,37 +304,24 @@ const FOREARM_R = st(
   3,
   3,
 );
-/** Layered pauldron. */
+/**
+ * Slim layered pauldron (round 2): two lames, close to the body, lit from the upper left. The shape
+ * is symmetric and both domes take the same light, so the right one is the same grid on its own pivot.
+ */
 const PAULDRON_L = st(
   `
-  ..ZZZzzY..
-  .ZZZZzzzY.
-  .ZZZZzzYY.
-  zzzzzzYYYy
-  .zzZZzYYy.
-  .ZZZZzzYy.
-  .zzzzzYy..
-  .YYYYYyy..
-  ...yyy....
-`,
-  6,
-  3,
-);
-const PAULDRON_R = st(
-  `
-  ..ZZZzzY..
-  .ZZZZzzzY.
-  .ZZZZzzYY.
-  zzzzzzYYYy
-  .zzzZZzYy.
-  .YZZZZzzY.
-  ..zzzzzYy.
-  ..YYYYYyy.
-  ....yyy...
+  ..ZZzY..
+  .ZZZzzY.
+  ZZZzzzYy
+  zzzzzYYy
+  .zZZzYy.
+  .zzzzYy.
+  ..YYyy..
 `,
   4,
   3,
 );
+const PAULDRON_R: Stamp = { ...PAULDRON_L, px: 3 };
 /** Long elf ear. */
 const EAR_L = st(
   `
@@ -380,8 +334,16 @@ const EAR_L = st(
   4,
   4,
 );
-/** Face: fringe, freckles, eyes. */
-const FACE = st(
+/**
+ * Faces (round 2): fringe, eyes, freckles, mouth, one grid each, pinned at the neck. They vary how
+ * far they go toward the old sprite's face, whose life is its tall dark eyes against bright skin.
+ *   1  light touch: taller eyes with the catchlight on the lit side, a nose shadow, the cheek and
+ *      jaw shaded away from the light, the freckles moved below the eyes
+ *   2  further: face 1 plus an outer lash on each eye, rosy freckled cheeks and a small smile
+ *   3  furthest: the fringe parts higher so the face is bigger and brighter, tall eyes set wide,
+ *      the hair's shadow framing the cheeks, a small mouth
+ */
+const FACE_1 = st(
   `
   ....hhhhhhhh....
   ..hhHHIIHHHHhh..
@@ -393,17 +355,65 @@ const FACE = st(
   hHHHhsSSSSSsHHhh
   hHHhsSSSSSSSsHhh
   hHhsSKKSSSSKKShh
-  hHhsSKUSSSSUKShh
-  hhhsSSSSSSSsSShh
-  .hhsssSSssSSsSh.
-  .hhsSSSSSSSSSSh.
-  ..hhsSSSssSSSh..
-  ...hhsSSSSSSs...
+  hHhsSUKSSSSUKShh
+  hhhsSKKSSSSKKshh
+  .hhSsSSSSsSSssh.
+  .hhSSsSSSSSsSsh.
+  ..hhSSSSssSSsh..
+  ...hhSSSSSSss...
   .......ssss.....
 `,
   8,
   16,
 );
+const FACE_2 = st(
+  `
+  ....hhhhhhhh....
+  ..hhHHIIHHHHhh..
+  .hHHIIHHHHHHHHh.
+  hHHIIHHHhHHHHHHh
+  hHIHHHHhsHHHHHHh
+  hHHHHHhsSsHHHHhh
+  hHHHHhsSSSsHHHhh
+  hHHHhsSSSSSsHHhh
+  hHHhsSSSSSSSsHhh
+  hHhsKKKSSSSKKKhh
+  hHhsSUKSSSSUKShh
+  hhhsSKKSSSSKKshh
+  .hhSssSSSsSssSh.
+  .hhSSSSsSSsSSsh.
+  ..hhSSSSssSSsh..
+  ...hhSSSSSSss...
+  .......ssss.....
+`,
+  8,
+  16,
+);
+const FACE_3 = st(
+  `
+  ....hhhhhhhh....
+  ..hhHHIIHHHHhh..
+  .hHHIIHhHHHHHHh.
+  hHHIIHhsSHHHHHHh
+  hHIHHhsSSsHHHHHh
+  hHHHhsSSSSsHHHhh
+  hHHhsSSSSSSsHHhh
+  hHhsSSSSSSSSsHhh
+  hHhSSSSSSSSSShhh
+  hhsSKKSSSSKKShhh
+  hhsSUKSSSSUKSsh.
+  hhsSKKSSSSKKSsh.
+  .hsSSsSSSSSsSsh.
+  .hhSSSSSSSSSSsh.
+  ..hhSSSssSSSsh..
+  ...hhSSSSSSss...
+  .......ssss.....
+`,
+  8,
+  16,
+);
+export type LyraFace = 1 | 2 | 3;
+const FACES: Record<LyraFace, Stamp> = { 1: FACE_1, 2: FACE_2, 3: FACE_3 };
 /** The teacup. */
 const TEACUP = st(
   `
@@ -462,14 +472,11 @@ const MACE_HEAD = st(
   4,
 );
 
-export type LyraHair = 'a' | 'b';
-const HAIR: Record<LyraHair, Stamp> = { a: HAIR_A, b: HAIR_B };
-
-function lyraFront(weapon: 'sun' | 'plain', hair: LyraHair): Img {
+function lyraFront(weapon: 'sun' | 'plain', face: LyraFace): Img {
   const J = LYRA_JOINTS;
   const R = m; // the mirrored joint on her left (the viewer's right)
   return compose(S, S, [
-    layer(OUT, (l) => pin(l, HAIR[hair], J.neck)),
+    layer(OUT, (l) => pin(l, HAIR, J.neck)),
     layer(OUT, (l) => {
       pin(l, THIGH_L, J.hipL);
       pin(l, GREAVE_L, J.kneeL);
@@ -498,7 +505,7 @@ function lyraFront(weapon: 'sun' | 'plain', hair: LyraHair): Img {
       pin(l, EAR_L, J.earL);
       pin(l, flipStamp(EAR_L), R(J.earL));
     }),
-    layer(OUT, (l) => pin(l, FACE, J.neck)),
+    layer(OUT, (l) => pin(l, FACES[face], J.neck)),
     layer(OUT, (l) => pin(l, TEACUP, J.cupWrist)),
     layer(OUT, (l) => pin(l, HAND, J.cupWrist)),
     // the weapon: the haft (a straight line) with two gold bands, the head, the hand on the haft
@@ -519,11 +526,11 @@ export const LYRA: HeroRef = {
   role: 'Healer and support: long-reach heals, cleansing, group buffs, a divine burst.',
   palette: LYRA_PAL,
   joints: LYRA_JOINTS,
-  draw: () => lyraFront('sun', 'a'),
+  draw: () => lyraFront('sun', 2),
   variants: [
-    { id: 'early', label: 'A, before the sun morningstar', draw: () => lyraFront('plain', 'a') },
-    { id: 'b', label: 'B: long hair behind the shoulders', draw: () => lyraFront('sun', 'b') },
-    { id: 'b-early', label: 'B, before the sun morningstar', draw: () => lyraFront('plain', 'b') },
+    { id: 'early', label: 'face 2, before the sun morningstar', draw: () => lyraFront('plain', 2) },
+    { id: 'face-1', label: 'face 1 (light touch)', draw: () => lyraFront('sun', 1) },
+    { id: 'face-3', label: 'face 3 (toward the old sprite)', draw: () => lyraFront('sun', 3) },
   ],
   source: 'Character Portraits/Lyra Portrait.png',
   sprite: 'Character Sprites/Lyra South.png',
