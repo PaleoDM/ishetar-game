@@ -226,7 +226,7 @@ Azrael's B frames already ride 1 px higher, which is what a downstroke would do.
 
 ## Thump, set B (the A/B test: squatter, on Kiwi)
 
-The user called Thump A "very good but a more squat version would be a little better," and suggested Kiwi as a comp. **Set A** is pass 1 on Elric, unchanged, and builds pixel-identical. **Set B** is the same Thump on Kiwi's shorter, rounder body and walk. No pick yet.
+The user called Thump A "very good but a more squat version would be a little better," and suggested Kiwi as a comp. **Set A** is pass 1 on Elric, unchanged, and builds pixel-identical. **Set B** is the same Thump on Kiwi's shorter, rounder body and walk. **The user picked B** ("perfect except that in the Left view his feet are pointing the wrong way"): `SHIPPED = "B"` in `thump.py`, so `build()` and `out/thump-map.png` are B, and A is kept as a record (`out/thump-map-A.png`, `--a`).
 
 **Base:** Shining Force II, Kiwi, class row 0 (the small helmeted turtle), from `art-reference/sf2/map-sprites/kiwi.png`.
 
@@ -253,6 +253,8 @@ The user called Thump A "very good but a more squat version would be a little be
 - Thump B against Kiwi: silhouette IoU 0.59–0.67 and ink IoU 0.20–0.26. The down and up frames sit inside the range for two different SF2 characters. The side frames sit just under its p10 (0.63 and 0.24), which means further from Kiwi, not closer.
 - The top of his hair is 18 rows above the frame's bottom on average, against A's 21.
 - Opaque area 345 px on average (A: 357), raised by the staff and the squirrel. Cluster size 1.7 px, SF2's median.
+
+**The feet fix (after the pick):** the side frames' boot soles ran back from the leg (right B) or evenly either side (right A), so the toes read backwards, and the mirrored left frames pointed right while his head faced left. Each sole now runs forward of its leg: right A's bottom row moves one column forward, and right B's two soles two columns forward. Only the bottom rows of the four side frames change (4 px in A, 15 in B, mirrored); the up and down frames and set A are pixel-identical. Before and after: `.snaps/art/map/thump-b-feet-fix.png`.
 
 ## Provenance: Vicas, reskin pass 1 (D-103)
 

@@ -46,7 +46,7 @@ HEROES = {
         "note": "Repainted: spiky bright-blue hair, red eyes, pale skin, dark segmented armour with a gold buckle on a brown belt, a dark cloak with the hood down, a cyan psychic blade held low in the other hand. Wings come later (level 6, on Luke).",
     },
     "thump": {
-        "module": "thump", "base": ("elric", 0), "base_name": "Elric",
+        "module": "thump", "set": "A", "base": ("elric", 0), "base_name": "Elric",
         "ref": os.path.join(GAME, ".snaps", "art", "ref-thump.png"),
         "portrait": os.path.join(OLD, "Character Portraits", "Thump Portrait.png"),
         "sprites": [os.path.join(OLD, "Character Sprites", "Thump %s.png" % d) for d in ("South", "East", "North", "West")],

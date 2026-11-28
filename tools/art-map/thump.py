@@ -1,11 +1,12 @@
 """Thump's 24x24 map sprite: a reskin (D-103), drawn as keyed grids to the map-sprite grammar
 (planning/design/map-sprite-grammar.md), the face built the Lyra A way. Provenance: README.md.
 
-Set A is pass 1 on Shining Force II's Elric (the user: "very good"). Set B is the squatter Thump the user asked
-for, the same design on Kiwi's shorter, rounder body and walk. A builds pixel-identical to its pass 1 commit.
+Set A is pass 1 on Shining Force II's Elric (the user: "very good"), kept as a record. Set B, SHIPPED, is the squatter
+Thump the user asked for and approved, the same design on Kiwi's shorter, rounder body and walk. A builds
+pixel-identical to its pass 1 commit.
 
-    python3 -I thump.py            # writes out/thump-map.png (set A) and out/thump-map-B.png (set B)
-    python3 -I thump.py down_a     # ASCII of one frame (add --b for set B)
+    python3 -I thump.py            # writes out/thump-map.png (set B, shipped) and out/thump-map-A.png (set A)
+    python3 -I thump.py down_a     # ASCII of one frame (add --a for set A)
 """
 import os
 import sys
@@ -229,7 +230,8 @@ UP_B_B = G.paste(["." * 24] + G.shift(G.norm(UP_A_B), 0, -1)[1:21] + ["." * 24] 
     ".............wWWw.......",
 ], 0, 20)
 
-# right A (base: Kiwi r0 f3): the passing frame, high, the feet together under the round body
+# right A (base: Kiwi r0 f3): the passing frame, high, the feet together under the round body. The boots' toes
+# point the way he faces (the sole runs forward of the leg, not back), so the mirrored left frames point left.
 RIGHT_A_B = G.parse("""
 00 ........................
 01 ........................
@@ -253,21 +255,22 @@ RIGHT_A_B = G.parse("""
 19 ......#gGfGfgfgG#....W..
 20 .......#wWW#.........W..
 21 .......#wWW#.........w..
-22 .......wWWWw............
+22 ........wWWWw...........
 23 ........................
 """)
-# right B (base: Kiwi r0 f2): the stride, 1 px lower
+# right B (base: Kiwi r0 f2): the stride, 1 px lower; both soles run forward of their legs, toes to the right
 RIGHT_B_B = G.paste(G.shift(G.norm(RIGHT_A_B[:20] + ["." * 24] * 4), 0, 1), [
     "....#wW#.....#wW#",
-    "...wWWw.....wWWw.",
+    ".....wWWw.....wWWw",
 ], 0, 21)
 
 FRAMES_B = {"up_a": UP_A_B, "up_b": UP_B_B, "right_a": RIGHT_A_B, "right_b": RIGHT_B_B,
             "down_a": DOWN_A_B, "down_b": DOWN_B_B}
 SETS = {"A": (FRAMES, SHADOW), "B": (FRAMES_B, SHADOW_B)}
+SHIPPED = "B"  # the user approved Thump B ("perfect", once the side frames' feet pointed the way he faces)
 
 
-def build(which="A"):
+def build(which=SHIPPED):
     frames, spans = SETS[which]
     out = {k: G.shadow(G.outline(G.norm(v)), spans) for k, v in frames.items()}
     out["left_a"] = G.mirror(out["right_a"])
@@ -277,14 +280,15 @@ def build(which="A"):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    which = "B" if "--b" in args else "A"
-    args = [a for a in args if a != "--b"]
+    which = "A" if "--a" in args else SHIPPED
+    args = [a for a in args if a != "--a"]
     if args:
         fr = build(which)
         for k in args:
             print(G.ascii(fr[k], "%s (set %s)" % (k, which)))
         sys.exit()
     os.makedirs(OUT, exist_ok=True)
-    for w, name in (("A", "thump-map.png"), ("B", "thump-map-B.png")):
+    for w in ("B", "A"):
+        name = "thump-map.png" if w == SHIPPED else "thump-map-%s.png" % w
         G.strip([build(w)[k] for k in ORDER], PAL).save(os.path.join(OUT, name))
         print("wrote", os.path.join(OUT, name), "(set %s, SF2 order: %s)" % (w, ", ".join(ORDER)))
