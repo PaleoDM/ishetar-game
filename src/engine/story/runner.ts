@@ -54,6 +54,8 @@ export interface StoryHost {
   /** Story state changed: re-check entity and patch conditions, republish the panel. */
   refresh(): void;
   illustration(id: string): Promise<void>;
+  /** The end of the game: roll the credits and return to the title (D-129). Absent in headless hosts. */
+  ending?(): Promise<void>;
   field?: FieldHost;
   battle?: BattleHost;
 }
@@ -231,6 +233,9 @@ export class StoryRunner {
       case 'illustration':
         await h.illustration(a.id);
         return 'go';
+      case 'ending':
+        await h.ending?.();
+        return 'stop';
       case 'run': {
         const ev = c.events.find((e) => e.id === a.event);
         return ev ? this.runActions(ev.actions, depth + 1) : 'go';

@@ -7,6 +7,7 @@ export const SceneKey = {
   Battle: 'Battle',
   Cutaway: 'Cutaway',
   Cutscene: 'Cutscene',
+  Credits: 'Credits',
 } as const;
 export type SceneKeyName = (typeof SceneKey)[keyof typeof SceneKey];
 

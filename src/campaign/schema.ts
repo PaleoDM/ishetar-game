@@ -100,6 +100,8 @@ const manifestCommon = {
   panelTitle: z.string().default(''),
   /** Audio the engine plays by role (D-114): the title theme and the two jingles, by track id (content/<id>/audio/music/). */
   music: z.strictObject({ title: Id.optional(), victory: Id.optional(), levelUp: Id.optional() }).optional(),
+  /** The credits the `ending` story action rolls (D-129): blocks of an optional heading and plain lines, in order. Absent: the ending goes straight to the title. */
+  credits: z.array(z.strictObject({ heading: z.string().min(1).optional(), lines: z.array(z.string().min(1)).min(1) })).optional(),
 };
 
 const startSchema = z.strictObject({
@@ -477,6 +479,7 @@ export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
     z.strictObject({ do: z.literal('service'), service: z.enum(['rest', 'save', 'blacksmith', 'relearner']) }),
     z.strictObject({ do: z.literal('startBattle'), encounter: Id }),
     z.strictObject({ do: z.literal('illustration'), id: Id }),
+    z.strictObject({ do: z.literal('ending') }),
     z.strictObject({ do: z.literal('wait'), ms: z.number().int().positive().max(10000) }),
     z.strictObject({ do: z.literal('run'), event: Id }),
     z.strictObject({ do: z.literal('spawnWave'), wave: Id }),
