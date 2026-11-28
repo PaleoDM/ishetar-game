@@ -706,6 +706,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   private tallyXp(xp: { unitId: string; amount: number }[]): void {
     for (const a of xp) if (a.amount > 0) this.log.addXp(a.unitId, this.nameOf(a.unitId), a.amount);
+    this.publishHud(); // live XP (D-079): the panel's XP bars fill now, as the line is said; the box says nothing extra
   }
 
   // ------------------------------------------------------------------ resolving actions

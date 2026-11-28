@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { NATIVE_WIDTH } from '../config';
 import { StatBar, UiColor, addText, addWindow } from '../ui';
+import { planXpBar, type XpState } from './xpbar';
 import { PARTY_SLOTS, hudBus, type HudCondition, type HudPartyMember, type HudState, type HudTurnEntry } from './bus';
 
 /**
@@ -47,6 +48,10 @@ interface Hit {
 type Adder = <T extends Phaser.GameObjects.GameObject>(o: T) => T;
 
 export class HudScene extends Phaser.Scene {
+  /** What each party card's XP bar last showed (by unit id), so the next publish can animate from it. */
+  private xpShown = new Map<string, XpState>();
+  /** What the previous build showed: the bars animate from this. */
+  private xpPrev = new Map<string, XpState>();
   private objs: Phaser.GameObjects.GameObject[] = [];
   private pulsers: Phaser.GameObjects.GameObject[] = [];
   private hits: Hit[] = [];
@@ -126,6 +131,10 @@ export class HudScene extends Phaser.Scene {
     const gap = G + Math.floor(spare / 3);
     const top = M + headerH + gap;
 
+    // Remember what this build shows: the next one animates from it. Cleared outside battle, so a new battle never animates.
+    const before = this.xpShown;
+    this.xpShown = new Map(d.mode === 'battle' ? d.party.map((p) => [p.id, { level: p.level, xp: p.xp ?? 0 }] as const) : []);
+    this.xpPrev = before;
     for (let i = 0; i < PARTY_SLOTS; i++) {
       const col = i % COLS;
       const row = Math.floor(i / COLS);
@@ -262,10 +271,29 @@ export class HudScene extends Phaser.Scene {
     for (const r of rows) {
       add(addText(this, PAD, y, r.label, { color: UiColor.gray }));
       add(addText(this, right, y, r.text, { align: 'right', color: ko ? UiColor.dim : UiColor.white }));
-      add(new StatBar(this, PAD + 1, y + LINE + 3, inner - 2, r.cur, r.max, r.color));
+      if (r.label === 'XP') add(this.xpBar(PAD + 1, y + LINE + 3, inner - 2, m, r.max, r.color));
+      else add(new StatBar(this, PAD + 1, y + LINE + 3, inner - 2, r.cur, r.max, r.color));
       y += ROW;
     }
     return true;
+  }
+
+  /**
+   * The XP bar fills from what this card showed last time to what the hero has now (live XP, D-079); a level-up fills it
+   * to full, then restarts it. The numbers beside it are always the new ones, and nothing is added to the text box.
+   */
+  private xpBar(x: number, y: number, w: number, m: HudPartyMember, max: number, color: number): StatBar {
+    const plan = planXpBar(this.xpPrev.get(m.id), { level: m.level, xp: m.xp ?? 0 });
+    const bar = new StatBar(this, x, y, w, plan.from, max, color);
+    if (plan.levelUp) {
+      bar.setValue(max);
+      this.time.delayedCall(340, () => {
+        if (!bar.active) return;
+        bar.setValue(0, false);
+        bar.setValue(plan.to);
+      });
+    } else if (plan.to !== plan.from) bar.setValue(plan.to);
+    return bar;
   }
 
   private conditionChip(add: Adder, x: number, y: number, cond: HudCondition, turns: number): void {

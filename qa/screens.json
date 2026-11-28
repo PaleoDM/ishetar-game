@@ -191,6 +191,57 @@
       ]
     },
     {
+      "id": "battle-live-xp",
+      "description": "Live XP (D-079): Wren attacks an adjacent foe; after the cutaway her XP bar in the panel has moved (before shot: empty bar), and the text box says nothing extra.",
+      "url": "/?scene=battle&seed=7",
+      "steps": [
+        {
+          "waitFor": "scene:Battle"
+        },
+        {
+          "pressUntil": "battle:hero-menu"
+        },
+        {
+          "eval": "(() => { const b = window.__battle; const w = b.state.units.find((u) => u.id === 'wren'); const g = b.state.units.find((u) => u.side === 'enemy'); g.x = w.x + 1; g.y = w.y; b.syncAll(); })()"
+        },
+        {
+          "advance": 400
+        },
+        {
+          "shot": "before"
+        },
+        {
+          "eval": "window.__battle.onCommand('ability', 1)"
+        },
+        {
+          "advance": 400
+        },
+        {
+          "key": "Enter",
+          "after": 400
+        },
+        {
+          "eval": "(() => { const b = window.__battle; const g = b.state.units.find((u) => u.side === 'enemy'); b.setCursor(g.x, g.y); b.confirmCursor(); })()"
+        },
+        {
+          "waitFor": "window.game.scene.isActive('Cutaway')"
+        },
+        {
+          "advance": 1900
+        },
+        {
+          "pressUntil": "!window.game.scene.isActive('Cutaway')",
+          "max": 6
+        },
+        {
+          "advance": 700
+        },
+        {
+          "shot": "after"
+        }
+      ]
+    },
+    {
       "id": "cutscene-slice-dawn",
       "description": "A standalone illustrated cutscene.",
       "url": "/?scene=cutscene&id=slice-dawn",
