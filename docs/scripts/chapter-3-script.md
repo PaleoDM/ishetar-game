@@ -400,6 +400,18 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 **Tracks:** Cat-footed prints in the dew, ending at a locked shrine door behind the house. <!-- e:c3-tracks.1 -->
 
+*The player is asked:*
+
+**Shrine door:** Follow the prints down? <!-- e:c3-tracks.2 -->
+
+**Choice 1:** Yes <!-- e:c3-tracks.3 -->
+
+**Choice 2:** Not yet <!-- e:c3-tracks.4 -->
+
+*If the player picks choice 2:*
+
+**Tracks:** The prints will keep. The shrine door waits at the end of them. <!-- e:c3-tracks.5 -->
+
 # Part 4. The Shrine Cellar (built now, played in Chapter 4)
 
 ## 31. The portrait is destroyed <!-- scene:b7-portrait -->
