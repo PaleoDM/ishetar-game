@@ -356,6 +356,74 @@ export const scripts = {
     if (!gone) throw new Error('back on the field, but the ridge marker is still there (ridge_cleared flag not set)');
   },
   /**
+   * THE START (Q-22, D-134 to D-142): power-on, the title, Miss Tibbets's save screen, New Game, the hero choice with the hero named by the
+   * case (`c.hero`), the maple opening, then the town where you start. Checks that the picked hero leads and walks from the player's house
+   * (11,5) and that the other four stand at the well in the original's order. Keys only, as a phone's pad sends them.
+   */
+  async ishetarStartFlow(s, c) {
+    const hero = c.hero;
+    const order = ['azrael', 'lyra', 'rooker', 'thump', 'vicas'];
+    const at = order.indexOf(hero);
+    const SESSION = `import('/src/engine/session.ts')`;
+    await s.until(`window.game.scene.isActive('Title')`, { what: 'the title' });
+    await s.advance(2000);
+    await s.shot('01-title');
+    await s.key('Enter');
+    await s.until(`window.game.scene.isActive('Saves')`, { what: 'save select' });
+    // Miss Tibbets: three lines, then the question with the slots
+    await s.advance(1200);
+    await s.shot('02a-tibbets-intro', { tolerance: { maxDiffRatio: 0.006 } });
+    for (let i = 0; i < 3; i++) { await s.advance(3500); await s.key('Enter', { after: 500 }); }
+    await s.advance(3500);
+    await s.shot('02-saves');
+    await s.key('Enter', { after: 500 }); // the question is read
+    await s.key('Enter', { after: 700 }); // slot 1 is empty: New Game
+    await s.advance(3000);
+    await s.shot('02b-new-game-ask', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.key('Enter', { after: 500 }); // Begin
+    await s.until(`window.game.scene.isActive('Heroes')`, { what: 'the hero choice' });
+    await s.advance(3500);
+    await s.shot('03a-hero-question', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.key('Enter', { after: 500 });
+    if (at >= 3) await s.key('ArrowDown', { after: 300 });
+    for (let i = 0; i < at % 3; i++) await s.key('ArrowRight', { after: 300 });
+    await s.advance(500);
+    await s.shot('03-hero-choice');
+    await s.key('Enter', { after: 500 }); // the pick
+    await s.advance(3500);
+    await s.shot('03b-picked', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.key('Enter', { after: 500 });
+    // the opening: the maple, Miss Tibbets's four lines
+    await s.until(`window.game.scene.isActive('Cutscene')`, { what: 'the opening' });
+    await s.advance(3500);
+    await s.shot('04-opening', { tolerance: { maxDiffRatio: 0.006 } });
+    await pressThrough(s, 'the opening', async () => !(await active(s, 'Cutscene')), 12);
+    await s.until(`window.game.scene.isActive('Field')`, { what: 'the town' });
+    await pressThrough(s, 'the first moments in town', async () => !(await s.eval(`${FIELD}.ui === true`)), 6);
+    await s.advance(800);
+    await s.shot('05-town');
+    // the hero you picked leads and starts at the player's house; the other four are at the well
+    const st = await s.eval(`${SESSION}.then((m) => ({ leader: m.session.leader, first: m.session.party[0].id, x: m.session.position.x, y: m.session.position.y }))`);
+    if (st.leader !== hero || st.first !== hero) throw new Error(`picked ${hero} but the leader is ${st.leader} (party[0] ${st.first})`);
+    if (st.x !== 11 || st.y !== 5) throw new Error(`the walk should start at the player's house (11,5), not ${st.x},${st.y}`);
+    const key = await s.eval(`${FIELD}.heroKey`);
+    if (key !== `map-${hero}`) throw new Error(`the walker is ${key}, not map-${hero}`);
+    const well = await s.eval(`[...${FIELD}.entities.values()].filter((v) => v.obj && v.def.id.startsWith('hero-')).map((v) => ({ npc: v.def.npc, x: v.x, y: v.y })).sort((a, b) => a.y - b.y || a.x - b.x)`);
+    const want = ['vicas', 'azrael', 'lyra', 'thump', 'rooker'].filter((h) => h !== hero);
+    const spots = [[17, 10], [19, 10], [17, 12], [19, 12]];
+    want.forEach((h, i) => {
+      const f = well.find((w) => w.npc === `hero-${h}`);
+      if (!f || f.x !== spots[i][0] || f.y !== spots[i][1]) throw new Error(`${h} should stand at ${spots[i]} but is at ${JSON.stringify(f)}`);
+    });
+    if (well.some((w) => w.npc === `hero-${hero}`)) throw new Error(`${hero} is the player and also stands at the well`);
+    // and the walk works: two steps down from the house
+    for (let i = 0; i < 3; i++) await s.key('ArrowDown', { after: 400 }); // the first press only turns him round
+    await s.advance(600);
+    const moved = await s.eval(`${SESSION}.then((m) => m.session.position.y)`);
+    if (moved !== 7) throw new Error(`two steps down from (11,5) should reach y 7, not ${moved}`);
+  },
+
+  /**
    * The default campaign (Ishetar) from the bare URL, played the way a phone player plays it: the title, New Game, the opening, then
    * ALL of Chapter 1 by tap-to-walk and Enter, with no teleports: the South Gate alarm and B1, Meris's plea, the north gate and the shrine
    * road (offering markers, the ogre's toll choice), the Hellhound Den (B2) and the fae, Quetzi's boon, the Oracle's Shrine (B3), and

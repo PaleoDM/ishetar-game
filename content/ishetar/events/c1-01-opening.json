@@ -9,14 +9,6 @@
       {
         "do": "illustration",
         "id": "c1-opening"
-      },
-      {
-        "do": "say",
-        "lines": [
-          {
-            "text": "Morning in Ishetar. Around town, a few people are about their day."
-          }
-        ]
       }
     ]
   }

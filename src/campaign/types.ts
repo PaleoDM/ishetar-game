@@ -604,7 +604,7 @@ export interface NpcDef {
 }
 
 /** NPC services (D-047, D-053, D-055). Each is an engine building block with its own menu. */
-export type ServiceKind = 'rest' | 'save' | 'blacksmith' | 'relearner';
+export type ServiceKind = 'rest' | 'save' | 'blacksmith' | 'relearner' | 'party' | 'inventory' | 'guide' | 'guide-general' | 'guide-heroes';
 
 // ---------------------------------------------------------------------------------------------
 // Dialogue (dialogue/*.json) and illustrations (illustrations/*.json)
@@ -630,7 +630,7 @@ export interface IllustrationDef {
   id: string;
   /** Illustration art id (art catalog `illustrations`, or a backdrop id until the art exists). */
   art: string;
-  motion: 'none' | 'pan-left' | 'pan-right' | 'pan-up' | 'flicker';
+  motion: 'none' | 'pan-left' | 'pan-right' | 'pan-up' | 'flicker' | 'drift';
   narration: DialogueLine[];
 }
 
@@ -644,6 +644,8 @@ export type Condition =
   | { var: string; eq?: number; gte?: number; lte?: number }
   | { item: string; atLeast: number }
   | { inParty: string }
+  /** The hero the player chose at the start (`session.leader`). */
+  | { leader: string }
   | { all: Condition[] }
   | { any: Condition[] }
   | { not: Condition };
@@ -670,8 +672,8 @@ export type Trigger =
 export type StoryAction =
   /** Dialogue, always through the one text box (D-060). */
   | { do: 'say'; dialogue?: string; lines?: DialogueLine[] }
-  /** A question in the box with a choice menu; each choice runs its own actions. */
-  | { do: 'ask'; line: DialogueLine; choices: { label: string; then: StoryAction[] }[] }
+  /** A question in the box with a choice menu; each choice runs its own actions. With `loop`, the question is asked again after a choice runs, until a choice marked `leave` is picked (an NPC's menu: Hrothgar's, Sombra's). */
+  | { do: 'ask'; line: DialogueLine; choices: { label: string; then: StoryAction[]; leave?: boolean }[]; loop?: boolean }
   | { do: 'if'; cond: Condition; then: StoryAction[]; else?: StoryAction[] }
   | { do: 'setFlag'; flag: string; value?: boolean }
   | { do: 'clearFlag'; flag: string }
@@ -790,6 +792,10 @@ export interface Campaign {
   audio: AudioBank;
   /** In file order (files sorted by path). Triggers match in this order. */
   events: StoryEvent[];
+  /** `text.json`: player-facing strings by their story-script id (see TextSchema). Empty when a campaign has none. */
+  text?: Record<string, string | string[]>;
+  /** `guide.json`: the Combat Guide's general pages (see GuideSchema). */
+  guide?: import('./schema').GuideFile;
 }
 
 /**

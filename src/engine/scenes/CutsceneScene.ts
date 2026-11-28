@@ -8,7 +8,8 @@ import Phaser from 'phaser';
 import { NATIVE_HEIGHT, NATIVE_WIDTH } from '../../config';
 import { campaign } from '../../campaign';
 import { showDialogue } from '../../ui';
-import { illustrationKey } from '../art';
+import { illustrationKey, illustrationLayers } from '../art';
+import { addDrift } from './drift';
 import { resolveLines } from '../story/lines';
 import { CUTSCENE_DONE, SceneKey } from './keys';
 
@@ -53,6 +54,9 @@ export class CutsceneScene extends Phaser.Scene {
         break;
       case 'flicker':
         this.time.addEvent({ delay: 140, loop: true, callback: () => img.setAlpha(0.9 + Math.random() * 0.1) });
+        break;
+      case 'drift':
+        addDrift(this, illustrationLayers(ill.art));
         break;
       default:
         break;

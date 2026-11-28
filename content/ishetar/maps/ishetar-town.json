@@ -4,32 +4,30 @@
   "music": "ishetar-town",
   "kind": "hub",
   "rows": [
-    "TTTTT.TT.TT.RTT==TTRTTTRTTTTTT.T",
-    "TTRTTTT.R.TTTTT==.TTTTTTTTTTTTTT",
-    "TTTTTTTTTTTRTTT==..RTTTTTRTTTTTT",
-    "TTTWWWWWWWWWWWWDDWWWWWWWWWWWWTTT",
-    "TTTW..TTTT,....::...OOOOOOO.WT.T",
-    "T.TW.~~~~~~....::...OOOOOOO.WTRT",
-    ".T.W.~~~~~~....::...WWWWWWW.WTTT",
-    "TTRW.~~~~~~....::...WWWDWWW.WTTT",
-    "TTTW.hhhhhh::::::::::::::::.WRTR",
-    "TTTW.hhhhhh:...::...........WTRT",
-    "TTTW...,...::::::::::.......WTTT",
-    "TTTWOOOOOOO:sss::::::.OOOOOOW.RT",
-    "TTTWOOOOOOO:sss::::::.OOOOOOWTTT",
-    ".TTWWWWWWWW:hhh::::::.WWWWWWWTT.",
-    ".T.WWWWDWWW::::::::::.WWDWWWWTTT",
-    "TTTW,:::::::::::::::::::::::WRTT",
-    "RRRW......,::::::::::.......WTTT",
-    "TTTWOOOOO......::.....OOOOOOWRTT",
-    "TTTWOOOOO......::.....OOOOOOWTTR",
-    "TTTWWWWWW.TT...::..T..WWWWWWWRTT",
-    "TR.WWWDWW,TT...::..,..WWDWWWWTTT",
-    "TTTW,,..,,.....::.........T.WTTT",
-    "TTTWWWWWWWWWWWWDDWWWWWWWWWWWWTTT",
-    "TTT.TTTTTTTTTTT==.TTTTTTTTTTTTTT",
-    "TTTRTTTTTTTTTTR==TTTTRTTTTTTTTTT",
-    "TRT.TTTTTTTT.TT==TTTTTT.TTTTTTTT"
+    "~~~-;;........:.............TT.T",
+    "~~~-;;........:.............T.T.",
+    "~~-;;;########A############..T.T",
+    "~~-;;;#PPP.OOO:..LL.OOOOO.#...T.",
+    "~~~-;;#PPP.OOO:..LL.OOOOOf#....T",
+    "~~~~-;#MpM.IdI:..DW.WWWWW.#.....",
+    "~~+++;#=:::::::::::.WWDWW.#.....",
+    "~~~-;;#=......:...:.......#...,.",
+    "~~~-;;#=HH....:...:.......#.,...",
+    "~~--;;#=Jj....:.f.:.......#.....",
+    "~~--;;#=......:.1ooo2.....#.....",
+    "~~-;;;#=HHH...:.ooooo.....#.....",
+    "~~-;;;#=jJJ.f.::ooooo::::::.....",
+    "~++++;#=........ooooo.....#..,..",
+    "~~~-;;#=HH......3ooo4.FFFF#.....",
+    "~~~--;#=Jj..KKK...:...yyvv#.....",
+    "~~~--;#=....KKK...:...yyvv#.....",
+    "~~~-;;#=..OOWDW...::::vvyy#.....",
+    "~~~-;;#KKKOO:::::::..:vvyy#.....",
+    "~~~~-;#IdIId:........:vvyy#.T.Tf",
+    "~~~~-;#=:::::........:....#f.T.T",
+    "~~~-;;###############A#####.TffT",
+    "~~~-;;...............:.....f.TTT",
+    "~~~-;;...............:....fTTTTT"
   ],
   "entities": [
     {
@@ -37,43 +35,43 @@
       "kind": "object",
       "art": "shrine",
       "at": {
-        "x": 13,
-        "y": 11
+        "x": 8,
+        "y": 6
       }
     },
     {
       "id": "sign-gerty",
       "kind": "object",
-      "art": "sign",
+      "art": "sign-tavern",
       "at": {
-        "x": 9,
-        "y": 15
+        "x": 7,
+        "y": 19
       }
     },
     {
       "id": "sign-forge",
       "kind": "object",
-      "art": "sign",
+      "art": "sign-smithy",
       "at": {
-        "x": 22,
-        "y": 15
+        "x": 14,
+        "y": 17
       }
     },
     {
       "id": "sign-library",
       "kind": "object",
-      "art": "sign",
+      "art": "sign-library",
       "at": {
-        "x": 21,
-        "y": 8
+        "x": 18,
+        "y": 5
       }
     },
     {
       "id": "meris",
       "kind": "npc",
       "at": {
-        "x": 6,
-        "y": 15
+        "x": 7,
+        "y": 20
       },
       "facing": "right",
       "npc": "meris",
@@ -92,8 +90,8 @@
       "id": "hrothgar",
       "kind": "npc",
       "at": {
-        "x": 8,
-        "y": 15
+        "x": 14,
+        "y": 18
       },
       "facing": "left",
       "npc": "hrothgar",
@@ -105,8 +103,8 @@
       "id": "sombra-library",
       "kind": "npc",
       "at": {
-        "x": 24,
-        "y": 8
+        "x": 19,
+        "y": 4
       },
       "facing": "left",
       "npc": "sombra",
@@ -134,8 +132,8 @@
       "id": "sombra-maple",
       "kind": "npc",
       "at": {
-        "x": 7,
-        "y": 9
+        "x": 28,
+        "y": 8
       },
       "facing": "down",
       "npc": "sombra",
@@ -154,18 +152,21 @@
       "id": "vespa",
       "kind": "npc",
       "at": {
-        "x": 14,
-        "y": 12
+        "x": 9,
+        "y": 6
       },
       "facing": "left",
-      "npc": "vespa"
+      "npc": "vespa",
+      "when": {
+        "flag": "gate_cleared"
+      }
     },
     {
       "id": "quetzi",
       "kind": "npc",
       "at": {
-        "x": 8,
-        "y": 8
+        "x": 28,
+        "y": 7
       },
       "facing": "down",
       "npc": "quetzi",
@@ -177,8 +178,8 @@
       "id": "mickell",
       "kind": "npc",
       "at": {
-        "x": 11,
-        "y": 8
+        "x": 30,
+        "y": 6
       },
       "facing": "left",
       "npc": "mickell",
@@ -190,8 +191,8 @@
       "id": "rowena",
       "kind": "npc",
       "at": {
-        "x": 18,
-        "y": 14
+        "x": 22,
+        "y": 7
       },
       "facing": "left",
       "npc": "rowena",
@@ -212,7 +213,7 @@
       "npc": "pinto",
       "at": {
         "x": 19,
-        "y": 14
+        "y": 16
       },
       "facing": "left",
       "when": {
@@ -231,8 +232,8 @@
       "kind": "npc",
       "npc": "rowena",
       "at": {
-        "x": 18,
-        "y": 14
+        "x": 22,
+        "y": 7
       },
       "facing": "left",
       "when": {
@@ -251,8 +252,8 @@
       "kind": "npc",
       "npc": "sombra",
       "at": {
-        "x": 24,
-        "y": 8
+        "x": 19,
+        "y": 4
       },
       "facing": "left",
       "when": {
@@ -271,8 +272,8 @@
       "kind": "npc",
       "npc": "meris",
       "at": {
-        "x": 22,
-        "y": 8
+        "x": 18,
+        "y": 7
       },
       "facing": "right",
       "when": {
@@ -291,8 +292,8 @@
       "kind": "npc",
       "npc": "hrothgar",
       "at": {
-        "x": 22,
-        "y": 21
+        "x": 20,
+        "y": 18
       },
       "facing": "right",
       "when": {
@@ -311,7 +312,7 @@
       "kind": "npc",
       "npc": "jora",
       "at": {
-        "x": 25,
+        "x": 20,
         "y": 16
       },
       "facing": "left",
@@ -331,8 +332,8 @@
       "kind": "object",
       "art": "sign",
       "at": {
-        "x": 21,
-        "y": 20
+        "x": 19,
+        "y": 19
       },
       "when": {
         "flag": "bastions_open"
@@ -343,7 +344,7 @@
       "kind": "object",
       "art": "sign",
       "at": {
-        "x": 11,
+        "x": 9,
         "y": 17
       },
       "when": {
@@ -355,7 +356,7 @@
       "kind": "object",
       "art": "sign",
       "at": {
-        "x": 5,
+        "x": 27,
         "y": 10
       },
       "when": {
@@ -367,8 +368,8 @@
       "kind": "object",
       "art": "offering",
       "at": {
-        "x": 6,
-        "y": 10
+        "x": 27,
+        "y": 11
       },
       "when": {
         "flag": "rootlink"
@@ -379,8 +380,8 @@
       "kind": "npc",
       "npc": "sombra",
       "at": {
-        "x": 24,
-        "y": 8
+        "x": 19,
+        "y": 4
       },
       "facing": "left",
       "when": {
@@ -399,7 +400,7 @@
       "kind": "npc",
       "npc": "th0l",
       "at": {
-        "x": 9,
+        "x": 29,
         "y": 10
       },
       "facing": "right",
@@ -419,8 +420,8 @@
       "kind": "npc",
       "npc": "joy",
       "at": {
-        "x": 10,
-        "y": 10
+        "x": 29,
+        "y": 11
       },
       "facing": "left",
       "when": {
@@ -439,8 +440,8 @@
       "kind": "npc",
       "npc": "hrothgar",
       "at": {
-        "x": 22,
-        "y": 21
+        "x": 20,
+        "y": 18
       },
       "facing": "right",
       "when": {
@@ -459,7 +460,7 @@
       "kind": "npc",
       "npc": "jora",
       "at": {
-        "x": 25,
+        "x": 20,
         "y": 16
       },
       "facing": "left",
@@ -472,8 +473,8 @@
       "kind": "npc",
       "npc": "vero",
       "at": {
-        "x": 20,
-        "y": 21
+        "x": 19,
+        "y": 18
       },
       "facing": "right",
       "when": {
@@ -492,8 +493,8 @@
       "kind": "object",
       "art": "cave-mouth",
       "at": {
-        "x": 18,
-        "y": 21
+        "x": 16,
+        "y": 20
       },
       "when": {
         "flag": "c8_home"
@@ -504,7 +505,7 @@
       "kind": "npc",
       "npc": "th0l",
       "at": {
-        "x": 9,
+        "x": 10,
         "y": 16
       },
       "facing": "right",
@@ -517,8 +518,8 @@
       "kind": "npc",
       "npc": "babs",
       "at": {
-        "x": 22,
-        "y": 9
+        "x": 19,
+        "y": 6
       },
       "facing": "right",
       "when": {
@@ -531,7 +532,7 @@
       "npc": "amaq",
       "at": {
         "x": 17,
-        "y": 10
+        "y": 11
       },
       "facing": "left",
       "when": {
@@ -543,8 +544,8 @@
       "kind": "npc",
       "npc": "swift-quick",
       "at": {
-        "x": 13,
-        "y": 9
+        "x": 31,
+        "y": 8
       },
       "facing": "right",
       "when": {
@@ -556,7 +557,7 @@
       "kind": "npc",
       "npc": "blink-dogs",
       "at": {
-        "x": 14,
+        "x": 31,
         "y": 9
       },
       "facing": "left",
@@ -573,7 +574,7 @@
       "kind": "npc",
       "npc": "banshee",
       "at": {
-        "x": 6,
+        "x": 27,
         "y": 9
       },
       "facing": "right",
@@ -586,8 +587,8 @@
       "kind": "npc",
       "npc": "bucephalus",
       "at": {
-        "x": 14,
-        "y": 5
+        "x": 15,
+        "y": 7
       },
       "facing": "down",
       "when": {
@@ -599,8 +600,8 @@
       "kind": "npc",
       "npc": "dullahan",
       "at": {
-        "x": 17,
-        "y": 21
+        "x": 22,
+        "y": 22
       },
       "facing": "up",
       "when": {
@@ -612,8 +613,8 @@
       "kind": "object",
       "art": "offering",
       "at": {
-        "x": 8,
-        "y": 10
+        "x": 28,
+        "y": 11
       },
       "when": {
         "flag": "c8_home"
@@ -624,8 +625,8 @@
       "kind": "npc",
       "npc": "rowena",
       "at": {
-        "x": 18,
-        "y": 14
+        "x": 22,
+        "y": 7
       },
       "facing": "left",
       "when": {
@@ -637,8 +638,8 @@
       "kind": "npc",
       "npc": "meris",
       "at": {
-        "x": 22,
-        "y": 8
+        "x": 18,
+        "y": 7
       },
       "facing": "right",
       "when": {
@@ -651,7 +652,7 @@
       "npc": "drev",
       "at": {
         "x": 19,
-        "y": 13
+        "y": 14
       },
       "facing": "left",
       "when": {
@@ -663,8 +664,8 @@
       "kind": "npc",
       "npc": "hrothgar",
       "at": {
-        "x": 14,
-        "y": 21
+        "x": 22,
+        "y": 19
       },
       "facing": "right",
       "when": {
@@ -686,7 +687,7 @@
       "kind": "npc",
       "npc": "vero",
       "at": {
-        "x": 17,
+        "x": 16,
         "y": 5
       },
       "facing": "left",
@@ -706,7 +707,7 @@
       "kind": "npc",
       "npc": "sombra",
       "at": {
-        "x": 13,
+        "x": 15,
         "y": 5
       },
       "facing": "right",
@@ -726,8 +727,8 @@
       "kind": "npc",
       "npc": "militia",
       "at": {
-        "x": 26,
-        "y": 10
+        "x": 24,
+        "y": 13
       },
       "facing": "right",
       "when": {
@@ -746,8 +747,8 @@
       "kind": "object",
       "art": "offering",
       "at": {
-        "x": 27,
-        "y": 16
+        "x": 21,
+        "y": 14
       },
       "when": {
         "all": [
@@ -765,8 +766,8 @@
       "kind": "npc",
       "npc": "hrothgar",
       "at": {
-        "x": 22,
-        "y": 21
+        "x": 20,
+        "y": 18
       },
       "facing": "right",
       "when": {
@@ -778,8 +779,8 @@
       "kind": "npc",
       "npc": "vero",
       "at": {
-        "x": 20,
-        "y": 21
+        "x": 19,
+        "y": 18
       },
       "facing": "right",
       "when": {
@@ -791,8 +792,8 @@
       "kind": "npc",
       "npc": "sombra",
       "at": {
-        "x": 24,
-        "y": 8
+        "x": 19,
+        "y": 4
       },
       "facing": "left",
       "when": {
@@ -804,179 +805,581 @@
       "kind": "object",
       "art": "offering",
       "at": {
-        "x": 5,
-        "y": 9
+        "x": 27,
+        "y": 8
       },
       "when": {
         "flag": "c10_peace"
+      }
+    },
+    {
+      "id": "rowena-start",
+      "kind": "npc",
+      "npc": "rowena",
+      "at": {
+        "x": 22,
+        "y": 7
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "gate_cleared"
+      }
+    },
+    {
+      "id": "guard-north",
+      "kind": "npc",
+      "npc": "guard",
+      "at": {
+        "x": 14,
+        "y": 3
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "plea_heard"
+      }
+    },
+    {
+      "id": "guard-east",
+      "kind": "npc",
+      "npc": "guard",
+      "at": {
+        "x": 25,
+        "y": 12
+      },
+      "facing": "left",
+      "when": {
+        "notFlag": "gate_cleared"
+      }
+    },
+    {
+      "id": "baker",
+      "kind": "npc",
+      "npc": "baker",
+      "at": {
+        "x": 10,
+        "y": 9
+      },
+      "facing": "left",
+      "when": {
+        "notFlag": "gate_cleared"
+      }
+    },
+    {
+      "id": "gertrude-start",
+      "kind": "npc",
+      "npc": "gertrude",
+      "at": {
+        "x": 10,
+        "y": 15
+      },
+      "facing": "left",
+      "when": {
+        "notFlag": "gate_cleared"
+      }
+    },
+    {
+      "id": "young-boy",
+      "kind": "npc",
+      "npc": "young-boy",
+      "at": {
+        "x": 16,
+        "y": 19
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "gate_cleared"
+      }
+    },
+    {
+      "id": "young-girl",
+      "kind": "npc",
+      "npc": "young-girl",
+      "at": {
+        "x": 21,
+        "y": 15
+      },
+      "facing": "right",
+      "when": {
+        "notFlag": "gate_cleared"
+      }
+    },
+    {
+      "id": "hero-vicas-0",
+      "kind": "npc",
+      "npc": "hero-vicas",
+      "at": {
+        "x": 17,
+        "y": 11
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "leader": "azrael"
+              },
+              {
+                "leader": "lyra"
+              },
+              {
+                "leader": "thump"
+              },
+              {
+                "leader": "rooker"
+              }
+            ]
+          },
+          {
+            "notFlag": "gate_cleared"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hero-azrael-0",
+      "kind": "npc",
+      "npc": "hero-azrael",
+      "at": {
+        "x": 17,
+        "y": 11
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "leader": "vicas"
+              }
+            ]
+          },
+          {
+            "notFlag": "gate_cleared"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hero-azrael-1",
+      "kind": "npc",
+      "npc": "hero-azrael",
+      "at": {
+        "x": 19,
+        "y": 11
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "leader": "lyra"
+              },
+              {
+                "leader": "thump"
+              },
+              {
+                "leader": "rooker"
+              }
+            ]
+          },
+          {
+            "notFlag": "gate_cleared"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hero-lyra-1",
+      "kind": "npc",
+      "npc": "hero-lyra",
+      "at": {
+        "x": 19,
+        "y": 11
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "leader": "vicas"
+              },
+              {
+                "leader": "azrael"
+              }
+            ]
+          },
+          {
+            "notFlag": "gate_cleared"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hero-lyra-2",
+      "kind": "npc",
+      "npc": "hero-lyra",
+      "at": {
+        "x": 17,
+        "y": 13
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "leader": "thump"
+              },
+              {
+                "leader": "rooker"
+              }
+            ]
+          },
+          {
+            "notFlag": "gate_cleared"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hero-thump-2",
+      "kind": "npc",
+      "npc": "hero-thump",
+      "at": {
+        "x": 17,
+        "y": 13
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "leader": "vicas"
+              },
+              {
+                "leader": "azrael"
+              },
+              {
+                "leader": "lyra"
+              }
+            ]
+          },
+          {
+            "notFlag": "gate_cleared"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hero-thump-3",
+      "kind": "npc",
+      "npc": "hero-thump",
+      "at": {
+        "x": 19,
+        "y": 13
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "leader": "rooker"
+              }
+            ]
+          },
+          {
+            "notFlag": "gate_cleared"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hero-rooker-3",
+      "kind": "npc",
+      "npc": "hero-rooker",
+      "at": {
+        "x": 19,
+        "y": 13
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "leader": "vicas"
+              },
+              {
+                "leader": "azrael"
+              },
+              {
+                "leader": "lyra"
+              },
+              {
+                "leader": "thump"
+              }
+            ]
+          },
+          {
+            "notFlag": "gate_cleared"
+          }
+        ]
+      }
+    },
+    {
+      "id": "well",
+      "kind": "object",
+      "art": "well",
+      "at": {
+        "x": 18,
+        "y": 12
+      }
+    },
+    {
+      "id": "boat-1",
+      "kind": "object",
+      "art": "boat",
+      "at": {
+        "x": 1,
+        "y": 7
+      }
+    },
+    {
+      "id": "boat-2",
+      "kind": "object",
+      "art": "boat",
+      "at": {
+        "x": 1,
+        "y": 14
+      }
+    },
+    {
+      "id": "boat-3",
+      "kind": "object",
+      "art": "boat",
+      "at": {
+        "x": 1,
+        "y": 21
+      }
+    },
+    {
+      "id": "sign-bakery",
+      "kind": "object",
+      "art": "sign-bakery",
+      "at": {
+        "x": 8,
+        "y": 10
+      }
+    },
+    {
+      "id": "sun-emblem",
+      "kind": "object",
+      "art": "sun-emblem",
+      "at": {
+        "x": 8,
+        "y": 4
+      }
+    },
+    {
+      "id": "banner",
+      "kind": "object",
+      "art": "banner",
+      "at": {
+        "x": 22,
+        "y": 5
+      }
+    },
+    {
+      "id": "chimney",
+      "kind": "object",
+      "art": "chimney",
+      "at": {
+        "x": 13,
+        "y": 16
+      }
+    },
+    {
+      "id": "anvil",
+      "kind": "object",
+      "art": "anvil",
+      "at": {
+        "x": 11,
+        "y": 16
+      }
+    },
+    {
+      "id": "barrels",
+      "kind": "object",
+      "art": "barrels",
+      "at": {
+        "x": 9,
+        "y": 19
+      }
+    },
+    {
+      "id": "nets-1",
+      "kind": "object",
+      "art": "nets",
+      "at": {
+        "x": 11,
+        "y": 9
+      }
+    },
+    {
+      "id": "nets-2",
+      "kind": "object",
+      "art": "nets",
+      "at": {
+        "x": 11,
+        "y": 14
       }
     }
   ],
   "spots": {
     "start": {
-      "x": 15,
-      "y": 20,
+      "x": 12,
+      "y": 6,
+      "facing": "up"
+    },
+    "house-door": {
+      "x": 12,
+      "y": 6,
       "facing": "up"
     },
     "gate-inside": {
-      "x": 15,
+      "x": 21,
       "y": 21,
       "facing": "up"
     },
     "gate-outside": {
-      "x": 15,
-      "y": 23,
+      "x": 20,
+      "y": 22,
       "facing": "down"
     },
     "north-exit": {
-      "x": 15,
+      "x": 14,
       "y": 1,
       "facing": "up"
     },
     "north-gate": {
-      "x": 15,
+      "x": 14,
       "y": 4,
-      "facing": "up"
+      "facing": "down"
     },
     "square": {
-      "x": 15,
-      "y": 13,
+      "x": 17,
+      "y": 15,
       "facing": "down"
     },
     "monument": {
       "x": 18,
       "y": 13,
-      "facing": "down"
-    },
-    "shrine-front": {
-      "x": 13,
-      "y": 14,
       "facing": "up"
     },
-    "maple": {
+    "shrine-front": {
+      "x": 8,
+      "y": 7,
+      "facing": "up"
+    },
+    "library-door": {
+      "x": 17,
+      "y": 6,
+      "facing": "up"
+    },
+    "gerty-door": {
+      "x": 8,
+      "y": 20,
+      "facing": "up"
+    },
+    "hrothgar-gerty": {
+      "x": 9,
+      "y": 20,
+      "facing": "left"
+    },
+    "meris-gerty": {
       "x": 7,
+      "y": 20,
+      "facing": "right"
+    },
+    "forge-door": {
+      "x": 13,
+      "y": 18,
+      "facing": "up"
+    },
+    "hrothgar-forge": {
+      "x": 14,
+      "y": 18,
+      "facing": "left"
+    },
+    "vespa": {
+      "x": 9,
+      "y": 6,
+      "facing": "left"
+    },
+    "rowena": {
+      "x": 22,
+      "y": 7,
+      "facing": "down"
+    },
+    "south-road": {
+      "x": 21,
+      "y": 22,
+      "facing": "up"
+    },
+    "pit-door": {
+      "x": 16,
+      "y": 19,
+      "facing": "down"
+    },
+    "maple": {
+      "x": 28,
       "y": 10,
       "facing": "up"
     },
     "surgery-1": {
-      "x": 5,
-      "y": 9,
+      "x": 27,
+      "y": 8,
       "facing": "up"
     },
     "surgery-2": {
-      "x": 6,
+      "x": 27,
       "y": 9,
       "facing": "up"
     },
     "surgery-3": {
-      "x": 8,
+      "x": 28,
       "y": 9,
       "facing": "up"
     },
     "surgery-4": {
-      "x": 9,
-      "y": 9,
+      "x": 29,
+      "y": 8,
       "facing": "up"
     },
     "surgery-5": {
-      "x": 10,
+      "x": 29,
       "y": 9,
       "facing": "up"
     },
     "sombra": {
-      "x": 7,
-      "y": 9,
+      "x": 28,
+      "y": 8,
       "facing": "down"
     },
-    "library-door": {
-      "x": 23,
-      "y": 8,
-      "facing": "up"
-    },
-    "vignette-rooker": {
-      "x": 22,
-      "y": 8,
-      "facing": "right"
-    },
-    "vignette-sombra": {
-      "x": 24,
-      "y": 8,
-      "facing": "left"
-    },
-    "gerty-door": {
-      "x": 7,
-      "y": 15,
-      "facing": "up"
-    },
-    "hrothgar-gerty": {
-      "x": 8,
-      "y": 15,
-      "facing": "left"
-    },
-    "meris-gerty": {
-      "x": 6,
-      "y": 15,
-      "facing": "right"
-    },
-    "vignette-lyra": {
-      "x": 10,
-      "y": 16,
-      "facing": "left"
-    },
-    "forge-door": {
-      "x": 24,
-      "y": 15,
-      "facing": "up"
-    },
-    "hrothgar-forge": {
-      "x": 25,
-      "y": 15,
-      "facing": "left"
-    },
-    "vignette-vicas": {
-      "x": 6,
-      "y": 21,
-      "facing": "up"
-    },
-    "vignette-thump": {
-      "x": 9,
-      "y": 18,
-      "facing": "right"
-    },
-    "house-door": {
-      "x": 24,
-      "y": 21,
-      "facing": "up"
-    },
-    "vespa": {
-      "x": 14,
-      "y": 12,
-      "facing": "left"
-    },
-    "rowena": {
-      "x": 18,
-      "y": 14,
-      "facing": "left"
-    },
     "quetzi-bed": {
-      "x": 8,
-      "y": 8,
+      "x": 28,
+      "y": 7,
       "facing": "down"
     },
     "mickell": {
-      "x": 11,
-      "y": 8,
+      "x": 30,
+      "y": 6,
       "facing": "left"
-    },
-    "south-road": {
-      "x": 15,
-      "y": 24,
-      "facing": "up"
-    },
-    "pit-door": {
-      "x": 18,
-      "y": 20,
-      "facing": "down"
     }
   }
 }

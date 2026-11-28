@@ -171,7 +171,7 @@ describe('Chapter 8 plays start to finish', () => {
     expect(session.flags).toMatchObject({ b15_done: true, c8_home: true });
     expect(session.guest).toBeNull();
     expect(session.vars['stage:ishetar-town']).toBe(4);
-    expect(warps.at(-1)).toBe(`${T} 23,8`);
+    expect(warps.at(-1)).toBe(`${T} 17,6`);
     for (const id of ['banshee-hill', 'archais-hill', 'ritual-circle']) expect(shown(id, FT), id).toBe(false);
 
     // 4. winter in Ishetar: the town fills up, and the old stand-ins step aside
@@ -245,7 +245,7 @@ describe('Chapter 8 plays start to finish', () => {
     const pit = await fightNext(r, 'training-pit');
     expect([...pit.seen].sort()).toEqual(['construct-archer', 'construct-bomb', 'construct-puncher']);
     expect(session.guest).toBeNull();
-    expect(warps.at(-1)).toBe(`${T} 18,20`);
+    expect(warps.at(-1)).toBe(`${T} 16,19`);
     expect(session.flags.ch8_done).toBeUndefined(); // the pit does not end the chapter
 
     // 9. the war council, and the hand-off to Chapter 9
@@ -280,7 +280,7 @@ describe('Chapter 8 plays start to finish', () => {
     await new StoryRunner(host()).fire({ on: 'defeat', encounter: 'training-pit' });
     expect(session.party[1]).toMatchObject({ knockedOut: false, hp: session.party[1].maxHp });
     expect(battles).toEqual([]);
-    expect(warps.at(-1)).toBe(`${T} 18,20`);
+    expect(warps.at(-1)).toBe(`${T} 16,19`);
   });
 
   it('B15 and the pit are built to the normal tier at level 8, each with its guest; the constructs shrug off poison', () => {

@@ -21,7 +21,7 @@
   "learnset": [
     { "level": 1, "ability": "thorn-whip" },
     { "level": 1, "ability": "barkskin" },
-    { "level": 1, "ability": "sleep" },
+    { "level": 2, "ability": "sleep" },
     { "level": 2, "ability": "spike-growth" },
     { "level": 3, "ability": "entangle" },
     { "level": 4, "ability": "moonbeam" },

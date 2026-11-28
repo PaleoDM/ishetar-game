@@ -421,6 +421,7 @@ export const ConditionExpr: z.ZodType<Condition> = z.lazy(() =>
     z.strictObject({ var: FlagName, eq: z.number().optional(), gte: z.number().optional(), lte: z.number().optional() }),
     z.strictObject({ item: Id, atLeast: z.number().int().nonnegative() }),
     z.strictObject({ inParty: Id }),
+    z.strictObject({ leader: Id }),
     z.strictObject({ all: z.array(ConditionExpr).min(1) }),
     z.strictObject({ any: z.array(ConditionExpr).min(1) }),
     z.strictObject({ not: ConditionExpr }),
@@ -447,13 +448,17 @@ export const DialogueLineSchema = z.strictObject({
   text: z.string().min(1),
 });
 
+/** The NPC services (docs/architecture.md §3.8): rest, save, the blacksmith, the relearner, and the menus an NPC's own menu opens (party, inventory, the Combat Guide's halves). */
+export const SERVICE_KINDS = ['rest', 'save', 'blacksmith', 'relearner', 'party', 'inventory', 'guide', 'guide-general', 'guide-heroes'] as const;
+
 export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
   z.discriminatedUnion('do', [
     z.strictObject({ do: z.literal('say'), dialogue: Id.optional(), lines: z.array(DialogueLineSchema).min(1).optional() }),
     z.strictObject({
       do: z.literal('ask'),
       line: DialogueLineSchema,
-      choices: z.array(z.strictObject({ label: z.string().min(1), then: z.array(ActionSchema) })).min(2),
+      choices: z.array(z.strictObject({ label: z.string().min(1), then: z.array(ActionSchema), leave: z.boolean().optional() })).min(2),
+      loop: z.boolean().optional(),
     }),
     z.strictObject({ do: z.literal('if'), cond: ConditionExpr, then: z.array(ActionSchema), else: z.array(ActionSchema).optional() }),
     z.strictObject({ do: z.literal('setFlag'), flag: FlagName, value: z.boolean().optional() }),
@@ -476,7 +481,7 @@ export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
     z.strictObject({ do: z.literal('setStage'), map: Id, stage: z.number().int().nonnegative() }),
     z.strictObject({ do: z.literal('rest') }),
     z.strictObject({ do: z.literal('save'), slot: z.number().int().positive().optional() }),
-    z.strictObject({ do: z.literal('service'), service: z.enum(['rest', 'save', 'blacksmith', 'relearner']) }),
+    z.strictObject({ do: z.literal('service'), service: z.enum(SERVICE_KINDS) }),
     z.strictObject({ do: z.literal('startBattle'), encounter: Id }),
     z.strictObject({ do: z.literal('illustration'), id: Id }),
     z.strictObject({ do: z.literal('ending') }),
@@ -529,7 +534,7 @@ export const NpcSchema = z.strictObject({
   name: z.string().min(1),
   art: Id,
   portrait: Id.optional(),
-  services: z.array(z.enum(['rest', 'save', 'blacksmith', 'relearner'])).default([]),
+  services: z.array(z.enum(SERVICE_KINDS)).default([]),
   description: z.string().default(''),
 });
 
@@ -538,7 +543,7 @@ export const DialogueSchema = z.strictObject({ id: Id, lines: z.array(DialogueLi
 export const IllustrationSchema = z.strictObject({
   id: Id,
   art: Id,
-  motion: z.enum(['none', 'pan-left', 'pan-right', 'pan-up', 'flicker']).default('none'),
+  motion: z.enum(['none', 'pan-left', 'pan-right', 'pan-up', 'flicker', 'drift']).default('none'),
   narration: z.array(DialogueLineSchema).min(1),
 });
 
@@ -572,6 +577,8 @@ export const ArtCatalogSchema = z.strictObject({
   icons: z.record(Id, z.string().min(1)),
   overlays: z.record(Id, z.string().min(1)),
   illustrations: z.record(Id, z.string().min(1)).default({}),
+  /** Motion layers for an illustration with `motion: drift` (by illustration art id): falling leaves (a 256x224 layer that wraps) and a two-frame water shimmer. Both optional. */
+  illustrationLayers: z.record(Id, z.strictObject({ leaves: z.string().min(1).optional(), shimmer: z.string().min(1).optional() })).default({}),
 });
 export type ArtCatalog = z.infer<typeof ArtCatalogSchema>;
 
@@ -595,6 +602,38 @@ export const COLLECTIONS = {
   events: EventSchema,
 } as const;
 export type CollectionName = keyof typeof COLLECTIONS;
+
+/**
+ * `text.json` (optional): every player-facing string of the front door, keyed by its id in the story script
+ * (planning/story/ishetar-pre-battle-script.md): "tibbets.intro.1", "town.rowena.1", "title.prompt". A value is a string, or a
+ * list of strings for a menu's labels. Dialogue and narration lines may point at an entry with `@<id>` instead of holding the words,
+ * so a line is written once and the story script's round trip edits it here (src/engine/text.ts, scripts/story-script.mjs).
+ */
+export const TextSchema = z.record(z.string().min(1), z.union([z.string(), z.array(z.string())]));
+export type TextFile = z.infer<typeof TextSchema>;
+
+/**
+ * `guide.json` (optional): the Combat Guide's general pages (docs/architecture.md, "The Combat Guide"). A page is a list of screens
+ * (short lists of lines) whose text holds `{data.path}` tokens resolved against the campaign's own data at render time, so no number
+ * is typed by hand. `watch` lists the data paths the page draws on; `stamp` is the fingerprint of that data when the page was last
+ * reviewed (`npm run guide:stamp`), and `npm run verify` fails when the data moves under a stamped page.
+ */
+export const GuidePageSchema = z.strictObject({
+  id: Id,
+  title: z.string().min(1),
+  screens: z.array(z.array(z.string().min(1)).min(1)).min(1),
+  watch: z.array(z.string().min(1)).default([]),
+  stamp: z.string().default(''),
+});
+export const GuideSchema = z.strictObject({
+  general: z.array(GuidePageSchema).min(1),
+  /** The plain-words line for each hero trait kind; `{hero}` is the hero's name and `{n}` the trait's number. */
+  traits: z.record(z.string(), z.string()).default({}),
+  /** Fingerprint of the hero pages' data, stamped like a general page. */
+  heroStamp: z.string().default(''),
+});
+export type GuideFile = z.infer<typeof GuideSchema>;
+export type GuidePage = z.infer<typeof GuidePageSchema>;
 
 /** Singleton files at the campaign root. */
 export const SINGLETONS = {

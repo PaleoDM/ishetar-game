@@ -21,8 +21,8 @@
   "learnset": [
     { "level": 1, "ability": "psychic-blade" },
     { "level": 1, "ability": "hide" },
-    { "level": 1, "ability": "expose-weakness" },
     { "level": 2, "ability": "cunning-strike" },
+    { "level": 3, "ability": "expose-weakness" },
     { "level": 3, "ability": "blink-step" },
     { "level": 4, "ability": "psychic-volley" },
     { "level": 5, "ability": "hamstring" },

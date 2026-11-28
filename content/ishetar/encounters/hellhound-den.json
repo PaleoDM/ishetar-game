@@ -70,12 +70,6 @@
       "x": 10,
       "y": 4,
       "pack": "den"
-    },
-    {
-      "monster": "death-dog",
-      "x": 11,
-      "y": 8,
-      "pack": "den"
     }
   ],
   "waves": [
@@ -91,11 +85,6 @@
           "y": 5
         },
         {
-          "monster": "death-dog",
-          "x": 15,
-          "y": 8
-        },
-        {
           "monster": "hellhound",
           "x": 16,
           "y": 6
@@ -104,6 +93,11 @@
           "monster": "hellhound",
           "x": 16,
           "y": 7
+        },
+        {
+          "monster": "imp",
+          "x": 15,
+          "y": 8
         }
       ]
     }

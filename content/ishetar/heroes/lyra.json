@@ -21,7 +21,7 @@
   "learnset": [
     { "level": 1, "ability": "sacred-flame" },
     { "level": 1, "ability": "cure-wounds" },
-    { "level": 1, "ability": "healing-word" },
+    { "level": 2, "ability": "healing-word" },
     { "level": 2, "ability": "bless" },
     { "level": 3, "ability": "spirit-guardians" },
     { "level": 4, "ability": "lesser-restoration" },

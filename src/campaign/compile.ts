@@ -22,6 +22,8 @@ import {
   COLLECTIONS,
   SINGLETONS,
   ArtCatalogSchema,
+  TextSchema,
+  GuideSchema,
   BuildingManifestSchema,
   StubManifestSchema,
   type ArtCatalog,
@@ -89,6 +91,18 @@ type RawEntity = { id: string } & Record<string, unknown>;
 
 /** Battle-scoped triggers run inside the battle scene; everything else runs on the field. */
 const BATTLE_TRIGGERS = new Set<Trigger['on']>(['battleStart', 'round', 'unitDown']);
+/** Terrain ids of a building's roof, wall and door cells (the floating-wall rule in the map checks). */
+const BUILDING_ROOFS = ['roof', 'thatch', 'slate', 'shingle', 'roofHoly'];
+const BUILDING_WALLS = ['wall', 'timber', 'plank', 'marble'];
+const BUILDING_DOORS = ['door', 'doorTimber', 'doorPlank', 'doorHoly'];
+/**
+ * The cells the rule checks: the building walls and doors the town tiles added (timber, plank, marble and their doors). The older `wall` and
+ * `door` tiles are the generic stone of dozens of dungeon, castle and interior maps, where a wall row is meant to stand alone, so they are
+ * not checked (they still count as "something above"). A map that uses the building tiles is held to the rule.
+ */
+const FLOATING_CHECKED = new Set(['timber', 'plank', 'marble', 'doorTimber', 'doorPlank', 'doorHoly']);
+const BUILDING_CELLS = new Set([...BUILDING_ROOFS, ...BUILDING_WALLS, ...BUILDING_DOORS]);
+
 const BATTLE_ACTIONS = new Set<StoryAction['do']>(['say', 'ask', 'if', 'setFlag', 'clearFlag', 'setVar', 'addVar', 'giveItem', 'takeItem', 'spawnWave', 'defeatTag', 'applyCondition', 'reveal', 'wait', 'run']);
 const FIELD_ONLY_FORBIDDEN = new Set<StoryAction['do']>(['spawnWave', 'defeatTag', 'applyCondition', 'reveal']);
 
@@ -155,7 +169,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (path.startsWith('audio/')) continue; // the audio folder: checked below
     const seg = path.split('/');
     const top = seg[0].replace(/\.json$/, '');
-    if (seg.length === 1 && top in SINGLETONS) continue;
+    if (seg.length === 1 && (top in SINGLETONS || top === 'text' || top === 'guide')) continue; // text.json and guide.json are optional singletons, read below
     if (!(top in COLLECTIONS)) {
       err(path, `unknown file (collections: ${Object.keys(COLLECTIONS).join(', ')}; singletons: ${Object.keys(SINGLETONS).join(', ')})`);
       continue;
@@ -183,6 +197,20 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       if (prev) err(where, `duplicate ${coll} id "${e.id}" (also in ${prev.where})`);
       else table.set(e.id, { where, value: e });
     });
+  }
+
+  // ---- text.json and guide.json (optional singletons) ---------------------------------------
+  let text: Campaign['text'] = {};
+  if ('text.json' in files) {
+    const r = TextSchema.safeParse(files['text.json']);
+    if (r.success) text = r.data;
+    else for (const i of r.error.issues) err(`text.json ${i.path.join('.')}`, i.message);
+  }
+  let guide: Campaign['guide'];
+  if ('guide.json' in files) {
+    const r = GuideSchema.safeParse(files['guide.json']);
+    if (r.success) guide = r.data;
+    else for (const i of r.error.issues) err(`guide.json ${i.path.join('.')}`, i.message);
   }
 
   // ---- audio (content/<campaign>/audio/: music/<id>.json and sfx.json) -------------------------
@@ -450,6 +478,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (l.speaker && !has('npcs', l.speaker) && !has('heroes', l.speaker)) err(`${where} speaker`, `unknown speaker "${l.speaker}" (an npc or hero id; use "label" for a plain name)`);
     if (l.speaker && l.label) err(where, 'use speaker or label, not both');
     if (l.portrait) charArt(l.portrait, `${where} portrait`, ['portrait']);
+    if (l.text.startsWith('@') && typeof text[l.text.slice(1)] !== 'string') err(`${where} text`, `"${l.text}" points at no string in text.json`);
     return { ...l };
   };
   const dialogue: Campaign['dialogue'] = {};
@@ -516,6 +545,15 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     const tiles = grid(m.rows, m.legend, where);
     const height = tiles.length;
     const width = tiles[0]?.length ?? 0;
+    // A building's wall or door must sit under a roof, a wall or a door (the cell above it), never loose on the grass: a "floating wall"
+    // reads as a stray plaster square (Q-22). Roofs, walls and doors are the terrain ids below; the town wall (rampart) is not a building.
+    tiles.forEach((row, y) =>
+      row.forEach((t, x) => {
+        if (!FLOATING_CHECKED.has(t)) return;
+        const above = y > 0 ? tiles[y - 1][x] : '';
+        if (!BUILDING_CELLS.has(above)) err(`${where} tiles`, `floating wall: "${t}" at ${x},${y} has no roof, wall or door above it (put a roof over it, or make it open ground)`);
+      }),
+    );
     const entityIds = new Set<string>();
     const entities: MapEntity[] = m.entities.map((en, i) => {
       const w2 = `${where} entities[${i}] (${en.id})`;
@@ -561,6 +599,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   function cond(c: Condition, where: string): void {
     if ('item' in c) ref('items', c.item, `${where} item`, 'item');
     else if ('inParty' in c) ref('heroes', c.inParty, `${where} inParty`, 'hero');
+    else if ('leader' in c) ref('heroes', c.leader, `${where} leader`, 'hero');
     else if ('all' in c) c.all.forEach((x, i) => cond(x, `${where}.all[${i}]`));
     else if ('any' in c) c.any.forEach((x, i) => cond(x, `${where}.any[${i}]`));
     else if ('not' in c) cond(c.not, `${where}.not`);
@@ -767,6 +806,8 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     illustrations,
     audio,
     events,
+    text,
+    ...(guide ? { guide } : {}),
   };
   return { campaign, status, errors, warnings };
 }

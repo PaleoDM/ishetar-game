@@ -21,7 +21,7 @@
   "learnset": [
     { "level": 1, "ability": "strike" },
     { "level": 1, "ability": "healing-hands" },
-    { "level": 1, "ability": "flurry-of-blows" },
+    { "level": 2, "ability": "flurry-of-blows" },
     { "level": 2, "ability": "patient-defense" },
     { "level": 3, "ability": "stunning-strike" },
     { "level": 4, "ability": "wing-grapple" },

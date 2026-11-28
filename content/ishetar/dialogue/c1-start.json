@@ -1,0 +1,158 @@
+[
+  {
+    "id": "c1-start-rowena",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "@town.rowena.1"
+      },
+      {
+        "speaker": "rowena",
+        "text": "@town.rowena.2"
+      },
+      {
+        "speaker": "rowena",
+        "text": "@town.rowena.3"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-guard-north",
+    "lines": [
+      {
+        "speaker": "guard",
+        "text": "@town.guard-north.1"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-guard-east",
+    "lines": [
+      {
+        "speaker": "guard",
+        "text": "@town.guard-east.1"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-baker",
+    "lines": [
+      {
+        "speaker": "baker",
+        "text": "@town.baker.1"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-gertrude",
+    "lines": [
+      {
+        "speaker": "gertrude",
+        "text": "@town.gertrude.1"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-boy",
+    "lines": [
+      {
+        "speaker": "young-boy",
+        "text": "@town.boy.1"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-girl",
+    "lines": [
+      {
+        "speaker": "young-girl",
+        "text": "@town.girl.1"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-hrothgar-1",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "@town.hrothgar.1"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-hrothgar-bye",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "@town.hrothgar.bye"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-sombra",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "@town.sombra.1"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-hero-vicas",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "@town.hero.vicas"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-hero-azrael",
+    "lines": [
+      {
+        "speaker": "azrael",
+        "text": "@town.hero.azrael"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-hero-lyra",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "@town.hero.lyra"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-hero-thump",
+    "lines": [
+      {
+        "speaker": "thump",
+        "text": "@town.hero.thump"
+      }
+    ]
+  },
+  {
+    "id": "c1-start-hero-rooker",
+    "lines": [
+      {
+        "speaker": "rooker",
+        "text": "@town.hero.rooker"
+      }
+    ]
+  },
+  {
+    "id": "c1-sombra-rescue",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "A corrupted celestial? And they tried to kill Quetzi?"
+      },
+      {
+        "speaker": "sombra",
+        "text": "I don't like this one bit. I'll search our ancient tomes and see if I can help somehow..."
+      }
+    ]
+  }
+]

@@ -1,20 +1,28 @@
 [
   {
     "id": "c1-opening",
-    "art": "monument-sea-star",
-    "motion": "pan-up",
+    "art": "maple",
+    "motion": "drift",
     "narration": [
       {
-        "text": "Autumn, 1136 TA. Fifty-four years since a stubborn colony put down roots on the wild Ekkorai coast."
+        "label": "Miss Tibbets",
+        "portrait": "miss-tibbets",
+        "text": "@opening.1"
       },
       {
-        "text": "High above the misty cliffs, five heroes of granite stand locked against a sea star, and look down at what they started."
+        "label": "Miss Tibbets",
+        "portrait": "miss-tibbets",
+        "text": "@opening.2"
       },
       {
-        "text": "Ishetar has grown strong. Strong enough to dream of standing on its own."
+        "label": "Miss Tibbets",
+        "portrait": "miss-tibbets",
+        "text": "@opening.3"
       },
       {
-        "text": "But the Empire's princes have gone to war, and the supply ships have stopped coming."
+        "label": "Miss Tibbets",
+        "portrait": "miss-tibbets",
+        "text": "@opening.4"
       }
     ]
   },
@@ -36,7 +44,7 @@
   },
   {
     "id": "c10-spring-maple",
-    "art": "title-backdrop",
+    "art": "maple",
     "motion": "flicker",
     "narration": [
       {

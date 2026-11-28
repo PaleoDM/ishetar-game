@@ -30,6 +30,8 @@ export interface Session {
   campaign: string;
   /** The roster in order; party[0] leads on the field. */
   party: HeroProgress[];
+  /** The hero the player chose at the start (D-136): who you walk as, and who `{hero}` names in dialogue. Save format 5; older saves get party[0]. */
+  leader: string;
   /** The guest seat (storyboard §4.6): one guest at a time. */
   guest: HeroProgress | null;
   /** Shared party bag (D-053): item id -> count. */
@@ -59,6 +61,7 @@ export function blankSession(): Session {
   return {
     campaign: '',
     party: [],
+    leader: '',
     guest: null,
     bag: {},
     gear: [],
@@ -89,13 +92,18 @@ export function replaceSession(next: Session): void {
 }
 
 /** A new game from the manifest's start (campaign.json `start`). */
-export function newGameSession(c: Campaign = campaign()): Session {
+export function newGameSession(c: Campaign = campaign(), leader?: string): Session {
   const st = c.manifest.start;
   const spot = c.maps[st.map].spots[st.spot];
+  const party = st.party.map((p) => newHeroProgress(p.hero, p.level));
+  // The chosen hero leads: they go first in the roster (party[0] walks the field), the rest keep the manifest's order.
+  const lead = leader && party.some((h) => h.id === leader) ? leader : party[0]?.id ?? '';
+  party.sort((a, b) => Number(b.id === lead) - Number(a.id === lead));
   return {
     ...blankSession(),
     campaign: c.id,
-    party: st.party.map((p) => newHeroProgress(p.hero, p.level)),
+    leader: lead,
+    party,
     bag: { ...st.bag },
     flags: { ...st.flags },
     position: { map: st.map, x: spot.x, y: spot.y, facing: spot.facing },

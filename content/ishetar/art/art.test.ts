@@ -103,7 +103,7 @@ describe('ishetar title art and portraits', () => {
   it('registers the ids the menus builder looks up, under the agreed texture keys', () => {
     expect(TitleKey).toMatchObject({ logo: 'title-logo', backdrop: 'title-backdrop' });
     expect(catalog.illustrations).toMatchObject({ 'title-logo': 'title-logo', 'title-backdrop': 'title-backdrop' });
-    expect(catalog.characters['miss-tibbets']).toEqual({ portrait: PortraitKey.missTibbetsBust });
+    expect(catalog.characters['miss-tibbets']).toEqual({ portrait: PortraitKey.missTibbets }); // her approved 48x64 portrait (Q-21); the retired bust stays in the gallery
     expect(PortraitKey.missTibbetsBust).toBe('bust-miss-tibbets');
   });
 
@@ -203,7 +203,7 @@ describe('ishetar placeholder tiles, objects and monsters (Q-14, Q-15)', () => {
       const c = catalog.characters[n.art as keyof typeof catalog.characters] as Record<string, unknown>;
       expect(c, `${n.id} art ${n.art}`).toBeDefined();
       expect(c.map, n.id).toBeDefined();
-      expect(NPC_IDS, n.id).toContain(n.art);
+      if (!APPROVED_MAP_IDS.includes(n.art)) expect(NPC_IDS, n.id).toContain(n.art); // a hero standing in town wears the hero's own approved art
     }
     for (const id of NPC_IDS) {
       const pal = npcPalette(id);

@@ -125,7 +125,7 @@ describe('Chapter 3 plays start to finish', () => {
     expect(shown('hrothgar-barracks')).toBe(false);
     // the south road says it is not time yet, and Sombra sends the party to Rowena first
     warps.length = 0;
-    await r.fire({ on: 'step', map: 'ishetar-town', x: 15, y: 25 });
+    await r.fire({ on: 'step', map: 'ishetar-town', x: 20, y: 23 });
     expect(saidHas('Nothing down here has a name yet')).toBe(true);
     expect(warps).toEqual([]);
     await fireAt(r, 'ishetar-town', 'interact', 'sombra-c3');
@@ -147,7 +147,7 @@ describe('Chapter 3 plays start to finish', () => {
     await fireAt(r, 'ishetar-town', 'interact', 'hrothgar-barracks');
     expect(services.at(-1)).toBe('blacksmith');
     await fireAt(r, 'ishetar-town', 'interact', 'jora-c3');
-    expect(session.bag.potion).toBeGreaterThanOrEqual(5); // 3 from the start, and 2 from Jora
+    expect(session.bag.potion).toBeGreaterThanOrEqual(2); // the bag starts empty (D-148); 2 from Jora
     const stock = session.bag.potion;
     await fireAt(r, 'ishetar-town', 'interact', 'jora-c3'); // the stock is given once
     expect(session.bag.potion).toBe(stock);
@@ -170,7 +170,7 @@ describe('Chapter 3 plays start to finish', () => {
     expect(saidHas('bring the librarian back')).toBe(true);
 
     // 4. the south gate now leads to the river
-    await r.fire({ on: 'step', map: 'ishetar-town', x: 16, y: 25 });
+    await r.fire({ on: 'step', map: 'ishetar-town', x: 21, y: 23 });
     expect(warps.at(-1)).toBe('myreshade 12,2');
     said.length = 0;
     await r.fire({ on: 'enterMap', map: 'myreshade' });
@@ -265,7 +265,7 @@ describe('Chapter 3 plays start to finish', () => {
     await r.fire({ on: 'step', map: 'restful-lily', x: 14, y: 23 });
     expect(warps.at(-1)).toBe('myreshade 12,34');
     await r.fire({ on: 'step', map: 'myreshade', x: 11, y: 0 });
-    expect(warps.at(-1)).toBe('ishetar-town 15,24');
+    expect(warps.at(-1)).toBe('ishetar-town 21,22');
 
     // every battle dropped something (D-053)
     expect(drops).toHaveLength(1);

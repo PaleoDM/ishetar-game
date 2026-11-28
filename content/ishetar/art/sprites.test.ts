@@ -42,7 +42,7 @@ describe('ishetar approved map sprites (D-105, D-107, D-109, D-110, D-121, D-122
 
       it('is catalogued under map-<id> with only the map art final', () => {
         expect(chars[id].map).toBe(HeroKey.map(id));
-        expect(chars[id].placeholder).toEqual(['battle', 'face', 'portrait']); // the map art is final
+        expect(chars[id].placeholder).toEqual(['battle', 'face']); // the map art and the portrait are final
       });
     });
   }

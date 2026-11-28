@@ -23,7 +23,8 @@ import { evalCondition } from '../story/conditions';
 import type { UiLine } from '../story/lines';
 import { StoryRunner, findEvent, type FieldHost, type StoryHost, type TriggerEvent } from '../story/runner';
 import { openBlacksmith } from './blacksmithMenu';
-import { openPauseMenu, openSave } from './fieldMenu';
+import { openItems, openParty, openPauseMenu, openSave } from './fieldMenu';
+import { openGuide } from './guideMenu';
 import { openRelearner } from './relearnerMenu';
 import { CUTSCENE_DONE, SceneKey } from './keys';
 
@@ -645,6 +646,22 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     }
     await this.ready;
     if (!this.scene.isActive()) return;
+    // The NPC menus' own screens (Hrothgar's and Sombra's): the same Party and Inventory as the field menu, and the Combat Guide.
+    if (kind === 'party' || kind === 'inventory' || kind === 'guide' || kind === 'guide-general' || kind === 'guide-heroes') {
+      const mh = this.menuHost();
+      return this.lockUi(
+        () =>
+          new Promise<void>((res) => {
+            const back = () => {
+              mh.setModal(null);
+              res();
+            };
+            if (kind === 'party') openParty(mh, back);
+            else if (kind === 'inventory') openItems(mh, back);
+            else openGuide(mh, kind === 'guide-general' ? 'general' : kind === 'guide-heroes' ? 'heroes' : 'both', back);
+          }),
+      );
+    }
     const host = { scene: this as Phaser.Scene, npc: this.talkingTo };
     await this.lockUi(() => (kind === 'blacksmith' ? openBlacksmith(host) : openRelearner(host)));
   }

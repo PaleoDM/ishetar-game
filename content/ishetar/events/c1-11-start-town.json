@@ -1,0 +1,220 @@
+[
+  {
+    "id": "c1-talk-rowena-start",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "rowena-start"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "rowena-start",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-start-rowena"
+      }
+    ]
+  },
+  {
+    "id": "c1-talk-guard-north",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "guard-north"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-start-guard-north"
+      }
+    ]
+  },
+  {
+    "id": "c1-talk-guard-east",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "guard-east"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-start-guard-east"
+      }
+    ]
+  },
+  {
+    "id": "c1-talk-baker",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "baker"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "baker",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-start-baker"
+      }
+    ]
+  },
+  {
+    "id": "c1-talk-gertrude-start",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "gertrude-start"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "gertrude-start",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-start-gertrude"
+      }
+    ]
+  },
+  {
+    "id": "c1-talk-young-boy",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "young-boy"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "young-boy",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-start-boy"
+      }
+    ]
+  },
+  {
+    "id": "c1-talk-young-girl",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "young-girl"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "young-girl",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-start-girl"
+      }
+    ]
+  },
+  {
+    "id": "c1-talk-hero-vicas",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-vicas-0"
+      }
+    ],
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-start-hero-vicas"
+      }
+    ]
+  },
+  {
+    "id": "c1-talk-hero-azrael",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-azrael-0"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-azrael-1"
+      }
+    ],
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-start-hero-azrael"
+      }
+    ]
+  },
+  {
+    "id": "c1-talk-hero-lyra",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-lyra-1"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-lyra-2"
+      }
+    ],
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-start-hero-lyra"
+      }
+    ]
+  },
+  {
+    "id": "c1-talk-hero-thump",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-thump-2"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-thump-3"
+      }
+    ],
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-start-hero-thump"
+      }
+    ]
+  },
+  {
+    "id": "c1-talk-hero-rooker",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-rooker-3"
+      }
+    ],
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-start-hero-rooker"
+      }
+    ]
+  }
+]

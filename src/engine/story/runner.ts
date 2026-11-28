@@ -150,8 +150,12 @@ export class StoryRunner {
         return 'go';
       }
       case 'ask': {
-        const i = await h.ask(resolveLine(a.line), a.choices.map((ch) => ch.label));
-        return this.runActions(a.choices[i]?.then ?? [], depth + 1);
+        for (let round = 0; round < 50; round++) {
+          const i = await h.ask(resolveLine(a.line), a.choices.map((ch) => ch.label));
+          const r = await this.runActions(a.choices[i]?.then ?? [], depth + 1);
+          if (r !== 'go' || !a.loop || a.choices[i]?.leave || !a.choices[i]) return r;
+        }
+        return 'go';
       }
       case 'if':
         return this.runActions(evalCondition(a.cond, s) ? a.then : (a.else ?? []), depth + 1);

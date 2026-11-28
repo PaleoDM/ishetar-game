@@ -1,8 +1,8 @@
 /**
- * TITLE (D-080, D-081): the campaign art pack's `title-backdrop` full screen with `title-logo`
- * over it, a pulsing PRESS START and a credit line. Any confirm (A, Start, Enter) or a tap goes on
- * to save select. Until the art exists, a code-drawn fallback stands in: a dusk sky over the sea
- * and the word ISHETAR in the game font. Port of the original game's title flow, redrawn in code (D-007).
+ * TITLE (D-080, D-081, D-134): the campaign art pack's `title-backdrop` full screen (for Ishetar, the user's own
+ * "Defenders of Ishetar" art, with its logo in the picture), a pulsing PRESS START and a credit line. Any confirm
+ * (A, Start, Enter) or a tap goes on to save select. A pack with no backdrop gets a code-drawn fallback: a dusk sky
+ * over the sea and the word ISHETAR in the game font. The maple picture and its motion moved to the opening (D-138).
  */
 import Phaser from 'phaser';
 import { NATIVE_HEIGHT, NATIVE_WIDTH } from '../../config';
@@ -11,14 +11,11 @@ import { campaign } from '../../campaign';
 import { hudBus } from '../../hud/bus';
 import { input } from '../../platform/input';
 import { UiColor, addText } from '../../ui';
-import { CREDIT, GAME_TITLE } from './menuText';
+import { textOf } from '../text';
+import { GAME_TITLE } from './menuText';
 import { SceneKey } from './keys';
 
 export const TITLE_BACKDROP = 'title-backdrop';
-export const TITLE_LOGO = 'title-logo';
-/** The maple title's motion layers (D-085): falling leaves (256x224, wraps both ways) and a two-frame water shimmer. */
-export const TITLE_LEAVES = 'title-leaves';
-export const TITLE_SHIMMER = 'title-shimmer';
 
 const SKY: readonly number[] = [0x0c1038, 0x141a4c, 0x1e2460, 0x2c2c72, 0x403a82, 0x5a4a90, 0x7a5c98, 0xa070a0, 0xc88aa0, 0xe8a898, 0xf8c8a0];
 const lerp = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
@@ -66,21 +63,18 @@ export class TitleScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor(0x000000);
 
     if (this.textures.exists(TITLE_BACKDROP)) this.add.image(NATIVE_WIDTH / 2, NATIVE_HEIGHT / 2, TITLE_BACKDROP);
-    else drawFallbackBackdrop(this);
-    this.addMotion();
-
-    if (this.textures.exists(TITLE_LOGO)) {
-      this.add.image(NATIVE_WIDTH / 2, 68, TITLE_LOGO);
-    } else {
+    else {
+      drawFallbackBackdrop(this);
       // The name in the game font at 4x, whole-pixel steps so it stays crisp.
       const word = addText(this, 0, 0, GAME_TITLE, { color: UiColor.gold });
       const k = 4;
       word.setScale(k).setPosition(Math.floor((NATIVE_WIDTH - word.textWidth * k) / 2), 46);
     }
 
-    const start = addText(this, NATIVE_WIDTH / 2, 164, 'PRESS START', { align: 'center' });
+    // The picture is 171 px tall on a black field (y 26 to 197): the prompt and the credit sit in the black below it.
+    const start = addText(this, NATIVE_WIDTH / 2, 190, textOf('title.prompt').toUpperCase(), { align: 'center' });
     this.tweens.add({ targets: start, alpha: 0.3, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    addText(this, NATIVE_WIDTH / 2, 206, CREDIT, { align: 'center', color: UiColor.gray });
+    addText(this, NATIVE_WIDTH / 2, 208, textOf('title.credit'), { align: 'center', color: UiColor.gray });
 
     this.cameras.main.fadeIn(500, 0, 0, 0);
     const off = input.onPress((a) => (a === 'confirm' || a === 'menu') && this.next());
@@ -89,26 +83,6 @@ export class TitleScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       off();
       this.input.off('pointerdown', onTap);
-    });
-  }
-
-  /**
-   * The backdrop's light motion, when the pack draws it: the water shimmer swaps its two frames about every 400 ms, and the
-   * leaves fall (down and to the left) one pixel every 80 ms on a layer that wraps. Stepped by timers, so a paused clock
-   * (the screenshot gate) holds it still.
-   */
-  private addMotion(): void {
-    const shimmer = this.textures.exists(TITLE_SHIMMER) ? this.add.sprite(NATIVE_WIDTH / 2, NATIVE_HEIGHT / 2, TITLE_SHIMMER, 0) : null;
-    const leaves = this.textures.exists(TITLE_LEAVES) ? this.add.tileSprite(0, 0, NATIVE_WIDTH, NATIVE_HEIGHT, TITLE_LEAVES).setOrigin(0) : null;
-    let tick = 0;
-    this.time.addEvent({
-      delay: 80,
-      loop: true,
-      callback: () => {
-        tick++;
-        shimmer?.setFrame(Math.floor(tick / 5) % 2);
-        leaves?.setTilePosition(tick % NATIVE_WIDTH, -(tick % NATIVE_HEIGHT));
-      },
     });
   }
 

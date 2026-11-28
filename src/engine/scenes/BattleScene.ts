@@ -13,6 +13,7 @@ import { FONT_LINE_H } from '../../art/font';
 import { Menu, PixelText, UI_DEPTH, UiColor, UiWindow, addText, addWindow, askDialogue, fadeTo, showDialogue, type MenuItem, type MenuOptions } from '../../ui';
 import { hudBus } from '../../hud/bus';
 import { campaign, getAbility, getCondition, getItem, getZone, terrainOf, type AbilityDef } from '../../campaign';
+import { abilityInfoLine } from '../guide';
 import {
   checkOutcome,
   chooseAction,
@@ -1002,7 +1003,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         this.startAim(entries[i].def);
       },
       onCancel: () => this.openCommand(this.cmdIndex),
-      onHighlight: (i) => (entries[i].reason ? this.setHelp(entries[i].reason, UiColor.orange) : this.setHelp(entries[i].def.description)),
+      onHighlight: (i) => (entries[i].reason ? this.setHelp(entries[i].reason, UiColor.orange) : this.setHelp(abilityInfoLine(entries[i].def, campaign()))), // one line from the ability's data: its range and effect (D-147)
     });
   }
 

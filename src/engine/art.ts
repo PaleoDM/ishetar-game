@@ -105,6 +105,9 @@ export function illustrationKey(artId: string): string {
   return c.illustrations[artId] ?? c.backdrops[artId]?.key ?? artId;
 }
 
+/** The motion layers an illustration with `motion: drift` draws over its picture (falling leaves, water shimmer), if the pack has them. */
+export const illustrationLayers = (artId: string): { leaves?: string; shimmer?: string } => artCatalog().illustrationLayers?.[artId] ?? {};
+
 /** Condition display name in caps for the cutaway ("SLOWED"). */
 export const conditionLabel = (id: string): string => getCondition(id).name.toUpperCase();
 
@@ -119,6 +122,7 @@ export function catalogKeys(c: ArtCatalog = artCatalog()): string[] {
   }
   for (const f of Object.values(c.fx)) keys.add(f.key);
   for (const k of [...Object.values(c.icons), ...Object.values(c.overlays), ...Object.values(c.illustrations)]) keys.add(k);
+  for (const l of Object.values(c.illustrationLayers ?? {})) for (const k of [l.leaves, l.shimmer]) if (k) keys.add(k);
   return [...keys];
 }
 

@@ -18,10 +18,11 @@ import { Menu, UI_DEPTH, UiColor, UiWindow, addText, addWindow, askDialogue, ope
 import { portraitKey } from '../art';
 import { SAVE_SLOTS, browserStorage, deleteSave, loadSave, readSlotFile, storeSaveFile } from '../save';
 import { encodeSaveCode, importRefusal, importSaveText, saveFileName } from '../saveCode';
-import { activeSlot, newGameSession, replaceSession } from '../session';
+import { activeSlot, replaceSession } from '../session';
 import { brokenLabel, formatPlayTime, formatSavedAt, latestSlot, listSlots, type SlotView } from '../slots';
 import { SceneKey } from './keys';
-import { GAME_TITLE, HOST, HOST_LINES } from './menuText';
+import { listOf, textOf } from '../text';
+import { GAME_TITLE, HOST } from './menuText';
 import { openSettingsMenu } from './settingsMenu';
 
 const LEFT_X = 4;
@@ -47,9 +48,15 @@ export class SaveSelectScene extends Phaser.Scene {
   private cards: Phaser.GameObjects.GameObject[] = [];
   private frame: Phaser.GameObjects.Rectangle | null = null;
   private misc: Menu | null = null;
+  /** Back from the hero choice: she only repeats her question. */
+  private again = false;
 
   constructor() {
     super(SceneKey.Saves);
+  }
+
+  init(data?: { again?: boolean }): void {
+    this.again = !!data?.again;
   }
 
   create(): void {
@@ -97,8 +104,19 @@ export class SaveSelectScene extends Phaser.Scene {
       this.input.off('pointerdown', onTap);
     });
 
-    const hasSave = latestSlot(this.views) !== null;
-    this.time.delayedCall(400, () => void this.run(() => this.say(hasSave ? HOST_LINES.greetBack : HOST_LINES.greetNew)));
+    // Her words are the original game's (D-135): three lines, then the question, and the slots appear with that last line.
+    this.showCards(false);
+    this.time.delayedCall(400, () =>
+      void this.run(async () => {
+        if (!this.again) {
+          const intro: string[] = [];
+          for (let k = 1; campaign().text?.[`tibbets.intro.${k}`] !== undefined || (k === 1 && textOf('tibbets.intro.1') !== 'tibbets.intro.1'); k++) intro.push(textOf(`tibbets.intro.${k}`));
+          await showDialogue(this, intro.map((text) => ({ speaker: HOST.name, text })));
+        }
+        this.showCards(true);
+        await this.say(textOf('tibbets.ask'));
+      }),
+    );
   }
 
   // ------------------------------------------------------------------ drawing
@@ -237,15 +255,17 @@ export class SaveSelectScene extends Phaser.Scene {
   }
 
   private async slotMenu(v: Exclude<SlotView, { kind: 'empty' }>): Promise<void> {
-    const items = v.kind === 'filled' ? ['Continue', 'Export', 'Delete'] : ['Delete', 'Back'];
+    if (v.kind === 'filled') await this.say(textOf('tibbets.continue'));
+    const labels = listOf('tibbets.slot-menu');
+    const items = v.kind === 'filled' ? labels : [labels[2] ?? 'Delete', 'Back'];
     const h = items.length * Menu.ROW_H + UiWindow.PAD * 2;
     const y = Math.min(cardY(this.cursor) + 6, 158 - h);
     const choice = await this.pick(items, NATIVE_WIDTH - 4 - 84, y, 84);
     if (choice === null) return;
-    const what = items[choice];
-    if (what === 'Continue') await this.continueGame(v.slot);
-    else if (what === 'Export') await this.exportSlot(v.slot);
-    else if (what === 'Delete') await this.deleteSlot(v.slot);
+    const what = v.kind === 'filled' ? ['continue', 'export', 'delete'][choice] : choice === 0 ? 'delete' : 'back';
+    if (what === 'continue') await this.continueGame(v.slot);
+    else if (what === 'export') await this.exportSlot(v.slot);
+    else if (what === 'delete') await this.deleteSlot(v.slot);
   }
 
   private launch(newGame: boolean): void {
@@ -255,18 +275,19 @@ export class SaveSelectScene extends Phaser.Scene {
   }
 
   private async newGame(slot: number): Promise<void> {
-    if ((await this.ask(HOST_LINES.beginNew(slot), ['Begin', 'Not yet'], { cancel: 1 })) !== 0) return;
-    // The campaign's data decides what begins: its start in the manifest, then the `newGame` trigger on the field.
-    replaceSession(newGameSession(campaign()));
-    activeSlot.value = slot;
-    this.launch(true);
+    const [begin, notYet] = listOf('tibbets.new-ask.choices');
+    if ((await this.ask(textOf('tibbets.new-ask', { n: slot }), [begin ?? 'Begin', notYet ?? 'Not yet'], { cancel: 1 })) !== 0) return;
+    // An empty slot is New Game: on to the hero choice (D-136), which starts the game with the hero picked.
+    this.leaving = true;
+    this.cameras.main.fadeOut(250, 0, 0, 0);
+    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start(SceneKey.Heroes, { slot }));
   }
 
   private async continueGame(slot: number): Promise<void> {
     const r = loadSave(browserStorage(), campaign(), slot);
     if (!r.ok) {
       this.refresh();
-      return this.say(HOST_LINES.loadFail(r.reason === 'newer' ? 'It was saved by a newer version of the game.' : 'It is damaged.'));
+      return this.say(r.reason === 'newer' ? 'I can\'t open that slot. It was saved by a newer version of the game.' : textOf('tibbets.load-fail'));
     }
     for (const m of r.repairs) console.warn(`[ishetar] save: ${m}`);
     replaceSession(r.session);
@@ -275,16 +296,16 @@ export class SaveSelectScene extends Phaser.Scene {
   }
 
   private async deleteSlot(slot: number): Promise<void> {
-    if ((await this.ask(HOST_LINES.tearOut(slot), ['No', 'Yes, delete it'], { cancel: 0, start: 0 })) !== 1) return;
+    if ((await this.ask(textOf('tibbets.delete-ask', { n: slot }), ['No', 'Yes, delete it'], { cancel: 0, start: 0 })) !== 1) return;
     deleteSave(browserStorage(), campaign().id, slot);
     this.refresh();
-    await this.say(HOST_LINES.torn(slot));
+    await this.say(textOf('tibbets.deleted', { n: slot }));
   }
 
   private async exportSlot(slot: number): Promise<void> {
     const c = campaign();
     const r = readSlotFile(browserStorage(), c.id, slot);
-    if (!r.ok) return this.say(HOST_LINES.exportFail);
+    if (!r.ok) return this.say(textOf('tibbets.export-fail'));
     const code = await encodeSaveCode(r.file);
     await openExportOverlay({
       title: `Export slot ${slot}`,
@@ -301,7 +322,7 @@ export class SaveSelectScene extends Phaser.Scene {
     if (text === null) return;
     const r = await importSaveText(text, c);
     if (!r.ok) return this.say(importRefusal(r));
-    await this.say(HOST_LINES.importWhere);
+    await this.say(textOf('tibbets.import-where'));
     const storage = browserStorage();
     const details = this.views.map((v) => (v.kind === 'empty' ? 'Empty' : v.kind === 'broken' ? '(damaged)' : `Lv${v.summary.level} ${formatSavedAt(v.savedAt)}`));
     this.showCards(false);
@@ -309,12 +330,12 @@ export class SaveSelectScene extends Phaser.Scene {
     this.showCards(true);
     if (choice === null || choice >= this.views.length) return;
     const target = this.views[choice];
-    if (target.kind !== 'empty' && (await this.ask(HOST_LINES.importReplace(target.slot), ['No', 'Yes, replace it'], { cancel: 0 })) !== 1) return;
+    if (target.kind !== 'empty' && (await this.ask(textOf('tibbets.import-replace', { n: target.slot }), ['No', 'Yes, replace it'], { cancel: 0 })) !== 1) return;
     storeSaveFile(storage, c, target.slot, r.file);
     this.refresh();
     this.cursor = choice;
     this.drawFrame();
-    await this.say(HOST_LINES.imported(target.slot, r.repairs.length > 0));
+    await this.say(textOf('tibbets.imported', { n: target.slot }) + (r.repairs.length > 0 ? ' Some of it had changed in this version, so I tidied it.' : ''));
   }
 
   private settingsScreen(): Promise<void> {

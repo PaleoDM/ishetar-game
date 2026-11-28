@@ -507,5 +507,59 @@
     "name": "Militia Sergeant",
     "art": "militia",
     "description": "One of Hrothgar's militia, with a pike, a bandage and a post on the east wall."
+  },
+  {
+    "id": "baker",
+    "name": "Baker",
+    "art": "baker",
+    "description": "One of the fishermen's families by the shore, and the town's baker."
+  },
+  {
+    "id": "guard",
+    "name": "Town Guard",
+    "art": "guard",
+    "description": "A guard who keeps a gate of Ishetar."
+  },
+  {
+    "id": "young-boy",
+    "name": "Young Boy",
+    "art": "young-boy",
+    "description": "A boy of Ishetar who has heard the heroes can beat up demons."
+  },
+  {
+    "id": "young-girl",
+    "name": "Young Girl",
+    "art": "young-girl",
+    "description": "A girl of Ishetar from the farm fields, waiting for Gatekeeper's Remembrance Day."
+  },
+  {
+    "id": "hero-vicas",
+    "name": "Vicas",
+    "art": "vicas",
+    "description": "Vicas, a hero of Ishetar, standing at the well until the player's own hero joins them in the fight."
+  },
+  {
+    "id": "hero-azrael",
+    "name": "Azrael",
+    "art": "azrael",
+    "description": "Azrael, a hero of Ishetar, standing at the well until the player's own hero joins them in the fight."
+  },
+  {
+    "id": "hero-lyra",
+    "name": "Lyra",
+    "art": "lyra",
+    "description": "Lyra, a hero of Ishetar, standing at the well until the player's own hero joins them in the fight."
+  },
+  {
+    "id": "hero-thump",
+    "name": "Thump",
+    "art": "thump",
+    "description": "Thump, a hero of Ishetar, standing at the well until the player's own hero joins them in the fight."
+  },
+  {
+    "id": "hero-rooker",
+    "name": "Rooker",
+    "art": "rooker",
+    "description": "Rooker, a hero of Ishetar, standing at the well until the player's own hero joins them in the fight."
   }
 ]

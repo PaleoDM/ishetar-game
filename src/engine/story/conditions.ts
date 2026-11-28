@@ -2,7 +2,7 @@
 import type { Condition } from '../../campaign';
 import type { Session } from '../session';
 
-export function evalCondition(c: Condition, s: Pick<Session, 'flags' | 'vars' | 'bag' | 'party' | 'guest'>): boolean {
+export function evalCondition(c: Condition, s: Pick<Session, 'flags' | 'vars' | 'bag' | 'party' | 'guest'> & { leader?: string }): boolean {
   if ('flag' in c) return !!s.flags[c.flag];
   if ('notFlag' in c) return !s.flags[c.notFlag];
   if ('var' in c) {
@@ -14,6 +14,7 @@ export function evalCondition(c: Condition, s: Pick<Session, 'flags' | 'vars' | 
   }
   if ('item' in c) return (s.bag[c.item] ?? 0) >= c.atLeast;
   if ('inParty' in c) return s.party.some((h) => h.id === c.inParty) || s.guest?.id === c.inParty;
+  if ('leader' in c) return (s.leader || s.party[0]?.id) === c.leader;
   if ('all' in c) return c.all.every((x) => evalCondition(x, s));
   if ('any' in c) return c.any.some((x) => evalCondition(x, s));
   if ('not' in c) return !evalCondition(c.not, s);

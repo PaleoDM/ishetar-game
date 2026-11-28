@@ -306,7 +306,7 @@ describe('Chapter 9 plays start to finish', () => {
     await fireAt(r, HK, 'interact', 'drev-harsk');
     expect(saidHas('the south road is lit with campfires')).toBe(true);
     expect(session.flags).toMatchObject({ ch9_done: true, ch10_hook: true });
-    expect(warps.at(-1)).toBe(`${T} 23,8`);
+    expect(warps.at(-1)).toBe(`${T} 17,6`);
     expect(session.party.map((h) => h.id)).toEqual(['vicas', 'azrael', 'lyra', 'thump', 'rooker']);
     expect(session.guest).toBeNull();
     expect(session.runes).toContain('rune-of-the-ledger');

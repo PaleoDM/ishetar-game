@@ -1,0 +1,152 @@
+{
+  "general": [
+    {
+      "id": "stats",
+      "title": "Stats",
+      "watch": [
+        "manifest.partySize"
+      ],
+      "stamp": "00f098367404af",
+      "screens": [
+        [
+          "Every hero has seven numbers.",
+          "HP is how much a hero can take. At 0 HP a hero is knocked out.",
+          "Mana or Ki pays for abilities. The free attack costs nothing."
+        ],
+        [
+          "Attack is added to your d20 when you strike.",
+          "Defense is the number an attack must meet to hit you.",
+          "Magic is the number a target must meet to resist your spell.",
+          "Resilience is added to a target's d20 to resist.",
+          "Speed sets the turn order: a d20 plus Speed, highest first."
+        ],
+        [
+          "A party fights {manifest.partySize} heroes at a time.",
+          "Each hero carries up to {rules.abilitySlots} abilities into battle. The first is always the free attack. Sombra can swap the rest."
+        ]
+      ]
+    },
+    {
+      "id": "hit-and-save",
+      "title": "Hitting and Saving",
+      "watch": [],
+      "stamp": "1244362d7c1343",
+      "screens": [
+        [
+          "To hit: roll a d20 and add your Attack. Meet or beat the target's Defense and the attack lands.",
+          "A natural 1 always misses. A natural 20 always hits, and it is a critical: the dice count at full value and are rolled again."
+        ],
+        [
+          "To resist a spell: the target rolls a d20 and adds Resilience. If the total meets the caster's Magic, the target resists.",
+          "Resisting halves damage and shortens a harmful condition, or stops it."
+        ],
+        [
+          "Standing on good ground helps. Forest and rubble add {terrain.forest.defense} Defense. Holy ground adds {terrain.holy.resilience} Resilience.",
+          "Ground and zones never help by more than {rules.landEffectCap}."
+        ]
+      ]
+    },
+    {
+      "id": "tactics",
+      "title": "Tactics",
+      "watch": [],
+      "stamp": "0bdcb81aee8d83",
+      "screens": [
+        [
+          "On your turn you can move, then act. Some abilities only work if you did not move first.",
+          "Abilities aim at one target, or at an area: a cross, a diamond, a square, a line or a cone. The area is shown before you confirm.",
+          "Area attacks can hit your own side too."
+        ],
+        [
+          "Heroes who pull enemies, block a path or stand on good ground win fights that numbers would lose.",
+          "Put the sturdy in front, the fragile behind, and keep a healer in reach."
+        ]
+      ]
+    },
+    {
+      "id": "movement",
+      "title": "Movement and Terrain",
+      "watch": [
+        "move.kinds",
+        "terrain"
+      ],
+      "stamp": "0bf607a0c0b260",
+      "screens": [
+        [
+          "A hero walks up to {move.baseMove} points a turn. Open ground costs {move.cost.foot.open} each. Rough ground, such as forest and rubble, costs {move.cost.foot.rough}.",
+          "Deep water and walls cannot be crossed on foot."
+        ],
+        [
+          "Armored heroes pay {move.cost.armored.rough} for rough ground. Skirmishers pay {move.cost.skirmisher.rough}. Flyers pay {move.cost.flying.rough}, and cross water for {move.cost.flying.water}.",
+          "Each hero's page in Sombra's guide says how they move."
+        ]
+      ]
+    },
+    {
+      "id": "conditions",
+      "title": "Conditions",
+      "watch": [
+        "cond"
+      ],
+      "stamp": "0a80e0d678dcaa",
+      "screens": [
+        [
+          "Conditions last a number of turns. They help or hurt: a boost helps, a harm hurts.",
+          "A strong condition is cancelled by a passed save. A weak one lasts half as long.",
+          "A stat is never shifted by conditions by more than {rules.conditions.statShiftCap}."
+        ]
+      ]
+    },
+    {
+      "id": "experience",
+      "title": "Experience and Levels",
+      "watch": [
+        "rules.xp",
+        "manifest.levelCap"
+      ],
+      "stamp": "0e8e63d96d98e5",
+      "screens": [
+        [
+          "Heroes earn XP for what they do in a fight. {rules.xp.perLevel} XP is a level, up to level {manifest.levelCap}.",
+          "A hit earns {rules.xp.action.attackHit}, a critical {rules.xp.action.attackCrit}, even a miss earns {rules.xp.action.attackMiss}."
+        ],
+        [
+          "A spell that works earns more: {rules.xp.action.saveFailed} when the target fails its save, {rules.xp.action.savePassed} when it resists, {rules.xp.action.conditionLanded} more for a condition that lands.",
+          "A kill earns a bonus of {rules.xp.killBonus}.",
+          "Healing, boosts and cleansing earn XP too."
+        ],
+        [
+          "Stronger foes teach more: x{rules.xp.levelGap.0.multiplier} XP from a foe two or more levels above you. Foes well below you teach little or nothing."
+        ]
+      ]
+    },
+    {
+      "id": "hp",
+      "title": "HP, Healing and Knock-out",
+      "watch": [
+        "items.potion",
+        "items.ether"
+      ],
+      "stamp": "1a3bc163e74a20",
+      "screens": [
+        [
+          "At 0 HP a hero is knocked out and cannot act. A knocked-out hero can be healed or revived by an ally's ability or an item.",
+          "HP and Mana or Ki carry from one battle to the next."
+        ],
+        [
+          "Resting at Pelor's shrine restores the whole party: HP, Mana or Ki and every condition.",
+          "A {items.potion.name} restores {items.potion.heal} HP and revives the fallen. {items.ether.name} restores {items.ether.restoreMana} Mana or Ki."
+        ]
+      ]
+    }
+  ],
+  "traits": {
+    "extra-action-if-stationary": "If {hero} doesn't move, {hero} can act {n+1} times.",
+    "extra-turn": "{hero} takes {n} extra turn(s) each round.",
+    "immune": "{hero} cannot be afflicted by some conditions.",
+    "regenerate": "{hero} heals {n} HP each round.",
+    "move-cost": "Some ground costs {hero} less to cross.",
+    "crit-range": "{hero} scores a critical on a natural {n} or higher."
+  },
+  "heroStamp": "18e0f6e56a6d07"
+}

@@ -247,7 +247,7 @@ describe('validation errors', () => {
         expect(h.growth).toHaveLength(b.manifest.levelCap);
         expect(h.learnset).toHaveLength(abilityCount[h.id]);
         for (const l of h.learnset) expect(b.abilities[l.abilityId], `${h.id} learns ${l.abilityId}`).toBeDefined();
-        expect(h.learnset.filter((l) => l.level === 1).length).toBeGreaterThanOrEqual(3); // slot 1 and two more at level 1
+        expect(h.learnset.filter((l) => l.level === 1).length).toBeGreaterThanOrEqual(2); // slot 1 and one more at level 1 (the original's pairs, D-147)
         expect(b.abilities[h.learnset[0].abilityId].cost).toBe(0); // slot 1 is the free attack (D-048)
         for (let i = 1; i < h.growth.length; i++) expect(h.growth[i].maxHp).toBeGreaterThan(h.growth[i - 1].maxHp);
       }

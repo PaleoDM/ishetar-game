@@ -13,8 +13,9 @@ const FACINGS = ['up', 'down', 'left', 'right'];
  * 2: settings moved out of the session to the device-wide store (engine/settings.ts); see MIGRATIONS[1].
  * 3: `session.entities`, where story events left moved NPCs and objects (Q-4); see MIGRATIONS[2].
  * 4: `session.heroArt`, the art ids story events gave heroes (`setHeroArt`); see MIGRATIONS[3].
+ * 5: `session.leader`, the hero the player chose at the start (D-136); see MIGRATIONS[4].
  */
-export const SAVE_FORMAT = 4;
+export const SAVE_FORMAT = 5;
 export const SAVE_SLOTS = 3;
 
 export interface SaveStorage {
@@ -60,6 +61,12 @@ const MIGRATIONS: Record<number, (file: Record<string, unknown>) => Record<strin
   2: (file) => ({ ...file, session: { ...(file.session as Record<string, unknown>), entities: {} } }),
   // 3 -> 4: hero art overrides. An older save never changed anyone's art, so every hero wears the art in its own file.
   3: (file) => ({ ...file, session: { ...(file.session as Record<string, unknown>), heroArt: {} } }),
+  // 4 -> 5: the chosen hero. An older save never chose one, so the leader is whoever led the party: the first hero in it.
+  4: (file) => {
+    const session = { ...(file.session as Record<string, unknown>) };
+    const first = Array.isArray(session.party) ? (session.party[0] as { id?: string } | undefined)?.id : undefined;
+    return { ...file, session: { ...session, leader: typeof first === 'string' ? first : '' } };
+  },
 };
 
 /** The campaign's chapter name for this session, or null (no campaign has chapters yet; see SaveSummary.chapter). */
@@ -245,6 +252,12 @@ export function sanitizeSession(input: Session, c: Campaign): { session: Session
   if (!s.party.length) {
     repairs.push('party was empty; restored the starting party');
     s.party = c.manifest.start.party.map((p) => fixHero({ id: p.hero, level: p.level, xp: 0, hp: Infinity, maxHp: 0, mana: Infinity, maxMana: 0, conditions: [], knockedOut: false, equipped: [], gear: null, rune: null }, 'start')!);
+  }
+
+  // The chosen hero must be someone on the roster; otherwise the first hero leads (as it did before format 5).
+  if (!s.party.some((h) => h.id === s.leader)) {
+    if (s.leader) repairs.push(`leader "${s.leader}" is not on the roster; ${s.party[0].id} leads`);
+    s.leader = s.party[0].id;
   }
 
   for (const [id, n] of Object.entries(s.bag)) {

@@ -124,7 +124,7 @@ const endOfChapter9 = () => {
   });
   session.party.forEach((h) => (h.level = 9)); // what B16, B17 and the winter get the party to
   session.vars['stage:ishetar-town'] = 4;
-  session.position = { map: 'ishetar-town', x: 23, y: 8, facing: 'up' };
+  session.position = { map: 'ishetar-town', x: 17, y: 6, facing: 'up' };
 };
 
 const T = 'ishetar-town';
@@ -153,9 +153,9 @@ describe('Chapter 10 plays start to finish', () => {
     await fireAt(r, T, 'interact', 'hrothgar-gate');
     for (const t of ['creeper on the garden wall', 'Vero at the north gate', 'And Sombra beside her', 'militia on the east wall', 'And the Lady']) expect(saidHas(t), t).toBe(true);
     said.length = 0;
-    await r.fire({ on: 'step', map: T, x: 15, y: 22 });
+    await r.fire({ on: 'step', map: T, x: 21, y: 22 });
     expect(saidHas('The South Gate is shut')).toBe(true);
-    expect(warps.at(-1)).toBe(`${T} 15,21`);
+    expect(warps.at(-1)).toBe(`${T} 21,21`);
     expect(battles).toEqual([]);
 
     // 3. the five walk-ups, in any order: Thump's mind-link, Vero and Sombra at the North Gate, the militia in the East, Rowena
@@ -290,7 +290,7 @@ describe('Chapter 10 plays start to finish', () => {
       expect(saidHas(t), t).toBe(true);
     expect(session.flags).toMatchObject({ c10_peace: true });
     expect(session.vars['stage:ishetar-town']).toBe(6);
-    expect(warps.at(-1)).toBe(`${T} 7,10`);
+    expect(warps.at(-1)).toBe(`${T} 28,10`);
     for (const id of ['hrothgar-peace', 'vero-peace', 'sombra-peace', 'maple-spring']) expect(shown(id, T), id).toBe(true);
     for (const id of ['hrothgar-gate', 'vero-north', 'sombra-north', 'militia-east', 'creeper-wall']) expect(shown(id, T), id).toBe(false);
     for (const id of ['rowena-t10', 'meris-t10', 'drev-t10', 'hrothgar-peace', 'vero-peace', 'sombra-peace']) await fireAt(r, T, 'interact', id);

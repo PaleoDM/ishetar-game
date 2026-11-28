@@ -2,7 +2,7 @@
 // runs use it as the pass/fail. No human, no visible browser: headless Chromium on a fake clock, battles in Node.
 //
 //   npm run verify                         everything (static, balance, power-curve report, screenshots)
-//   npm run verify -- --quick              static only (typecheck, tests, validate-content)
+//   npm run verify -- --quick              static only (typecheck, tests, validate-content, the Combat Guide's staleness check)
 //   npm run verify -- --update-baselines   accept the current screenshots as the new baselines (also: npm run baselines)
 //   --head                                 run the gate against a clean copy of HEAD (a temporary git worktree), so other
 //                                          agents' uncommitted files cannot fail it. Use this for per-item checks. Also: npm run verify:head
@@ -64,12 +64,12 @@ async function timed(id, title, gated, fn) {
 // ---- 1. static --------------------------------------------------------------------------------------------------
 async function staticStep() {
   mkdirSync(LOGS, { recursive: true });
-  const names = ['typecheck', 'test', 'validate-content'];
+  const names = ['typecheck', 'test', 'validate-content', 'guide:check'];
   const subs = await Promise.all(names.map(async (name) => {
     const s = Date.now();
     const r = await sh('npm', ['run', '--silent', name]);
-    writeFileSync(join(LOGS, `${name}.log`), r.out);
-    return { name, ok: r.code === 0, ms: Date.now() - s, tail: r.out.trim().split('\n').slice(-25), log: `qa/out/logs/${name}.log` };
+    writeFileSync(join(LOGS, `${name.replace(':', '-')}.log`), r.out);
+    return { name, ok: r.code === 0, ms: Date.now() - s, tail: r.out.trim().split('\n').slice(-25), log: `qa/out/logs/${name.replace(':', '-')}.log` };
   }));
   const lines = subs.map((x) => `      ${x.ok ? 'ok  ' : 'FAIL'} ${x.name} (${fmt(x.ms)})${x.ok ? '' : ` log: ${x.log}`}`);
   for (const x of subs.filter((y) => !y.ok)) lines.push(...x.tail.slice(-8).map((l) => `        | ${l}`));

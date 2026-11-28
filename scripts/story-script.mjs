@@ -50,6 +50,7 @@ function loadChapter(campaign, chapter, contentRoot) {
 
   const speakerOf = (l) => (l.label ? l.label : l.speaker ? (names.get(l.speaker) ?? l.speaker) : 'Narration');
   const add = (id, kind, obj, key, label, file) => {
+    if (typeof obj[key] === 'string' && obj[key].startsWith('@')) return; // a line that points at text.json (\`@<id>\`): the words are the t: item
     if (items.has(id)) throw new Error(`duplicate line id ${id}`);
     if (/\n/.test(obj[key])) throw new Error(`${id}: the text contains a line break; the script format is one line per line of text`);
     items.set(id, { id, kind, obj, key, text: obj[key], label, file });
@@ -108,6 +109,20 @@ function loadChapter(campaign, chapter, contentRoot) {
       events.set(ev.id, meta);
     }
   }
+  // text.json (the front door's strings, keyed by their story-script id): t:<id>. A list value (a menu's labels) reads and writes as "a / b / c".
+  const textPath = join(dir, 'text.json');
+  if (Number(chapter) === 1 && existsSync(textPath)) {
+    const file = { path: textPath, data: readJson(textPath) };
+    files.push(file);
+    const labels = manifestLabels(campaign, chapter);
+    for (const [k, v] of Object.entries(file.data)) {
+      const label = Object.entries(labels).find(([pre]) => k.startsWith(pre))?.[1] ?? 'Text';
+      const holder = Array.isArray(v)
+        ? { get v() { return file.data[k].join(' / '); }, set v(x) { file.data[k] = x.split(' / ').map((s) => s.trim()); } }
+        : file.data;
+      add(`t:${k}`, 'line', holder, Array.isArray(v) ? 'v' : k, label, file);
+    }
+  }
   return { items, dialogues, illustrations, events, files, speakerOf };
 }
 
@@ -120,10 +135,17 @@ function describeCond(manifest, c) {
   if (c.var) return `${c.var} ${c.gte != null ? `at least ${c.gte}` : c.lte != null ? `at most ${c.lte}` : `is ${c.eq}`}`;
   if (c.item) return `the party has ${c.item}`;
   if (c.inParty) return `${c.inParty} is in the party`;
+  if (c.leader) return `${c.leader} is the hero you chose`;
   if (c.all) return c.all.map((x) => describeCond(manifest, x)).join(' and ');
   if (c.any) return c.any.map((x) => describeCond(manifest, x)).join(' or ');
   if (c.not) return `not (${describeCond(manifest, c.not)})`;
   return JSON.stringify(c);
+}
+
+/** Who says each kind of text.json entry (the scene list's `textLabels`: id prefix -> speaker or label). */
+function manifestLabels(campaign, chapter) {
+  const mp = join(HERE, 'story-scenes', `${campaign}-chapter-${chapter}.json`);
+  return existsSync(mp) ? (readJson(mp).textLabels ?? {}) : {};
 }
 
 const lineMd = (label, text, id) => `**${label}:** ${text} <!-- ${id} -->`;
@@ -142,7 +164,9 @@ function exportScript(campaign, chapter, { outDir, contentRoot }) {
   const emit = (s = '') => out.push(s);
   const place = (id) => { if (placed.has(id)) throw new Error(`line ${id} placed twice`); placed.add(id); };
 
-  const renderLines = (ids) => { for (const id of ids) { const it = ch.items.get(id); place(id); emit(lineMd(it.label, it.text, id)); emit(); } };
+  const renderLines = (ids) => { for (const id of ids) { const it = ch.items.get(id); if (!it) continue; place(id); emit(lineMd(it.label, it.text, id)); emit(); } };
+  // every text.json entry whose id starts with the prefix and is not placed yet, in the file's order
+  const renderText = (prefix) => { for (const id of ch.items.keys()) if (id.startsWith(`t:${prefix}`) && !placed.has(id)) renderLines([id]); };
   const renderDialogue = (did) => {
     const d = ch.dialogues.get(did);
     if (!d) throw new Error(`the scene list names dialogue "${did}", which does not exist`);
@@ -165,9 +189,9 @@ function exportScript(campaign, chapter, { outDir, contentRoot }) {
       else if (a.do === 'illustration') renderIllustration(a.id);
       else if (a.do === 'ask') {
         const { q, choices } = meta.tagged.get(a);
-        place(q); const qi = ch.items.get(q);
+        const qi = ch.items.get(q);
         emit(`*The player is asked:*`); emit();
-        emit(lineMd(qi.label, qi.text, q)); emit();
+        if (qi) { place(q); emit(lineMd(qi.label, qi.text, q)); emit(); }
         a.choices.forEach((c, i) => {
           place(choices[i]); const ci = ch.items.get(choices[i]);
           emit(lineMd(ci.label, ci.text, choices[i])); emit();
@@ -209,7 +233,8 @@ function exportScript(campaign, chapter, { outDir, contentRoot }) {
     for (const it of entry.items) {
       if (typeof it === 'string') {
         const [kind, id] = it.split(':');
-        if (kind === 'dialogue') renderDialogue(id);
+        if (kind === 'text') renderText(it.slice(5));
+        else if (kind === 'dialogue') renderDialogue(id);
         else if (kind === 'illustration') renderIllustration(id);
         else if (kind === 'event') {
           const meta = ch.events.get(id);
@@ -242,7 +267,7 @@ function exportScript(campaign, chapter, { outDir, contentRoot }) {
 // ---------------------------------------------------------------------------------------------------------- import
 
 const LINE_RE = /^\*\*(.+?):\*\*\s?(.*)$/;
-const ID_RE = /\s*<!--\s*((?:d|i|e):\S+?)\s*-->\s*$/;
+const ID_RE = /\s*<!--\s*((?:d|i|e|t):\S+?)\s*-->\s*$/;
 
 /** Parse one script line (after the id comment is removed): { label, text, cut } or null if it is not a `**Name:** text` line. */
 function parseLine(body) {

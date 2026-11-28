@@ -7,14 +7,17 @@
 /** Title art (D-080, D-081). The menus builder's title scene looks these keys up directly. */
 export const TitleKey = {
   logo: 'title-logo', // the ISHETAR wordmark (about 160x44)
-  backdrop: 'title-backdrop', // 256x224, one frame: the great maple over its pond (D-085)
-  leaves: 'title-leaves', // 256x224, wraps both ways: falling leaves
-  shimmer: 'title-shimmer', // 256x224, two frames: the water shimmer and the waterfall
+  backdrop: 'title-backdrop', // 256x224, one frame: the user's "Defenders of Ishetar" art, fitted with black bars (D-134)
+  maple: 'maple-backdrop', // 256x224, one frame: the great maple over its pond (D-085); the opening's picture (D-138)
+  leaves: 'maple-leaves', // 256x224, wraps both ways: falling leaves
+  shimmer: 'maple-shimmer', // 256x224, two frames: the water shimmer and the waterfall
 } as const;
 
 /** Portraits. Miss Tibbets hosts save select with a bust (D-085); her 16 and 32 px faces are retired. */
 export const PortraitKey = {
   missTibbetsBust: 'bust-miss-tibbets',
+  /** Her approved 48x64 portrait (D-128), neutral; `-talk` and `-blink` frames sit beside it. */
+  missTibbets: 'portrait-miss-tibbets',
 } as const;
 
 /**

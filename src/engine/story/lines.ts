@@ -4,7 +4,8 @@
  */
 import { campaign, type DialogueLine } from '../../campaign';
 import { portraitKey } from '../art';
-import { heroArtId } from '../session';
+import { heroArtId, session, type Session } from '../session';
+import { expandRef, fillVars, heroNameOf } from '../text';
 
 export interface UiLine {
   speaker?: string;
@@ -12,9 +13,17 @@ export interface UiLine {
   text: string;
 }
 
+/** The token that names the hero the player chose (D-136): "Oh {hero}, nice to see you!". Filled by engine/text.ts. */
+export const HERO_TOKEN = '{hero}';
+
+/** A line's words: an `@<id>` reference is read from text.json, then `{hero}` is filled (before a hero is chosen it reads "adventurer"). */
+export function fillTokens(text: string, s: Pick<Session, 'leader' | 'party'> = session): string {
+  return fillVars(expandRef(text), { hero: heroNameOf(s) });
+}
+
 export function resolveLine(l: DialogueLine): UiLine {
   const c = campaign();
-  const out: UiLine = { text: l.text };
+  const out: UiLine = { text: fillTokens(l.text) };
   if (l.speaker) {
     const npc = c.npcs[l.speaker];
     const hero = c.heroes[l.speaker];

@@ -81,6 +81,8 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
     box.add(more);
 
     let portrait: Phaser.GameObjects.Image | undefined;
+    let portraitKey: string | undefined;
+    let animTick = 0;
     type Page = { speaker?: string; portrait?: string; text: string };
     const pages: Page[] = [];
     for (const line of lines) {
@@ -127,6 +129,19 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
       menu.setDepth(UI_DEPTH + 25);
     };
 
+    // A portrait with `-talk` and `-blink` frames beside it (the approved 48x64 portraits, Q-21) moves its mouth while a line types and
+    // blinks now and then once the line is whole. Driven by the box's own tick, so a paused clock holds it still.
+    const animatePortrait = () => {
+      if (!portrait || !portraitKey) return;
+      animTick++;
+      const talk = `${portraitKey}-talk`;
+      const blinkKey = `${portraitKey}-blink`;
+      let want = portraitKey;
+      if (shown < full.length && scene.textures.exists(talk) && Math.floor(animTick / 3) % 2 === 1) want = talk;
+      else if (shown >= full.length && scene.textures.exists(blinkKey) && animTick % 150 < 5) want = blinkKey;
+      if (portrait.texture.key !== want) portrait.setTexture(want);
+    };
+
     const timer = scene.time.addEvent({
       delay: 22,
       loop: true,
@@ -145,6 +160,7 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
           body.setText(full.slice(0, shown));
           if (shown >= full.length && choices && onLastPage()) openChoices();
         }
+        animatePortrait();
         blink = (blink + 1) % 24;
         more.setVisible(shown >= full.length && blink < 14 && !(choices && onLastPage()));
       },
@@ -153,9 +169,12 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
       const page = pages[i];
       portrait?.destroy();
       portrait = undefined;
+      portraitKey = undefined;
+      animTick = 0;
       let tx = 8;
       if (page.portrait) {
         portrait = scene.add.image(PX + 2, PY + 2, page.portrait).setOrigin(0);
+        portraitKey = page.portrait;
         box.add(portrait);
       }
       pFrame.setVisible(!!page.portrait);

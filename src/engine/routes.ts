@@ -2,7 +2,7 @@
  * URL SHORTCUTS (D-056): jump straight to any scene, battle or illustration, for testing and for
  * agents checking their own work. See docs/architecture.md §6.5.
  */
-export type StartScene = 'title' | 'saves' | 'field' | 'battle' | 'cutaway' | 'cutscene';
+export type StartScene = 'title' | 'saves' | 'heroes' | 'field' | 'battle' | 'cutaway' | 'cutscene';
 
 export interface Route {
   /** ?campaign=<id>. null = the default campaign. */
@@ -39,7 +39,7 @@ export function readRoute(search: string = typeof window === 'undefined' ? '' : 
   // spot, encounter, id or slot but no scene) still goes straight to the field, exactly as it did.
   const legacyDirect = !!(map || spot || encounter || illustration || slotN);
   const start: StartScene =
-    scene === 'title' || scene === 'saves' || scene === 'field' || scene === 'battle' || scene === 'cutaway' || scene === 'cutscene'
+    scene === 'title' || scene === 'saves' || scene === 'heroes' || scene === 'field' || scene === 'battle' || scene === 'cutaway' || scene === 'cutscene'
       ? scene
       : scene
         ? 'field' // an unknown name fell back to the field before, and still does

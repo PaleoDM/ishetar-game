@@ -1,7 +1,13 @@
 import Phaser from 'phaser';
 import { Img, blit, img, sheetFromFrames, type Palette } from '../../../src/art/pixel';
 import { compose, rigLayer } from '../../../src/art/rig';
-import { PortraitKey } from './keys';
+import { HeroKey, PortraitKey } from './keys';
+import lyraPortrait from './sprites/lyra-portrait.json';
+import azraelPortrait from './sprites/azrael-portrait.json';
+import rookerPortrait from './sprites/rooker-portrait.json';
+import thumpPortrait from './sprites/thump-portrait.json';
+import vicasPortrait from './sprites/vicas-portrait.json';
+import tibbetsPortrait from './sprites/miss-tibbets-portrait.json';
 
 /**
  * PORTRAITS. MISS TIBBETS hosts save select (D-081) with a bust, not a sprite (D-085), sized for the
@@ -307,8 +313,40 @@ export const TIBBETS_BUSTS = { real: () => bust(HEAD_REAL), sf2: () => bust(HEAD
 /** Round 3: bust-miss-tibbets shows the stylized head until the user picks; the other is a candidate. */
 export const TIBBETS_VARIANTS = [{ key: 'bust-miss-tibbets-real', label: 'closer to the reference', draw: TIBBETS_BUSTS.real }] as const;
 
+/**
+ * THE APPROVED 48x64 PORTRAITS (Q-21, D-128): the six heroes and Miss Tibbets (D), drawn by tools/art-portrait and exported by
+ * tools/art-portrait/export.py into sprites/<id>-portrait.json. Each has three frames: neutral, talking (mouth only) and eyes
+ * closed. The catalog's `portrait` key holds the neutral frame; the dialogue box swaps to `<key>-talk` while a line types and to
+ * `<key>-blink` now and then (src/ui/dialogue.ts finds them by those suffixes).
+ */
+interface PortraitData {
+  id: string;
+  width: number;
+  height: number;
+  palette: Record<string, string>;
+  frames: { neutral: string[]; talking: string[]; closed: string[] };
+}
+const PORTRAITS: readonly PortraitData[] = [lyraPortrait, azraelPortrait, rookerPortrait, thumpPortrait, vicasPortrait, tibbetsPortrait];
+
+/** The art ids whose portrait is the approved one. */
+export const APPROVED_PORTRAIT_IDS: readonly string[] = PORTRAITS.map((p) => p.id);
+
+/** The texture key a character's approved portrait is drawn under (the catalog's `portrait`). */
+export const approvedPortraitKey = (id: string): string => (id === 'miss-tibbets' ? PortraitKey.missTibbets : HeroKey.portrait(id));
+
+export const TALK_SUFFIX = '-talk';
+export const BLINK_SUFFIX = '-blink';
+
 export function generatePortraits(scene: Phaser.Scene): void {
+  // The retired bust (D-085), kept for the review gallery only.
   sheetFromFrames(scene, PortraitKey.missTibbetsBust, [TIBBETS_BUSTS.sf2()], TIBBETS_PAL, BUST_W, BUST_H);
   for (const v of TIBBETS_VARIANTS) sheetFromFrames(scene, v.key, [v.draw()], TIBBETS_PAL, BUST_W, BUST_H);
-
+  for (const p of PORTRAITS) {
+    const pal: Palette = Object.fromEntries(Object.entries(p.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)]));
+    const frame = (rows: string[]) => new Img(p.width, p.height, [...rows.join('')]);
+    const key = approvedPortraitKey(p.id);
+    sheetFromFrames(scene, key, [frame(p.frames.neutral)], pal, p.width, p.height);
+    sheetFromFrames(scene, key + TALK_SUFFIX, [frame(p.frames.talking)], pal, p.width, p.height);
+    sheetFromFrames(scene, key + BLINK_SUFFIX, [frame(p.frames.closed)], pal, p.width, p.height);
+  }
 }

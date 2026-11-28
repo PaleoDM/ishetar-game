@@ -27,11 +27,11 @@ describe('equipAbility', () => {
     replaceSession(newGameSession(c));
     const az = session.party.find((h) => h.id === 'azrael')!;
     az.level = 6;
-    expect(heroSlots(c.heroes.azrael, az)).toEqual(['psychic-blade', 'hide', 'expose-weakness', 'cunning-strike']);
+    expect(heroSlots(c.heroes.azrael, az)).toEqual(['psychic-blade', 'hide', 'cunning-strike', 'expose-weakness']);
     await act('azrael', 'wings-of-dawn');
-    expect(az.equipped).toEqual(['psychic-blade', 'hide', 'expose-weakness', 'wings-of-dawn']);
+    expect(az.equipped).toEqual(['psychic-blade', 'hide', 'cunning-strike', 'wings-of-dawn']);
     await act('azrael', 'wings-of-dawn'); // already there: unchanged
-    expect(az.equipped).toEqual(['psychic-blade', 'hide', 'expose-weakness', 'wings-of-dawn']);
+    expect(az.equipped).toEqual(['psychic-blade', 'hide', 'cunning-strike', 'wings-of-dawn']);
   });
 
   it('does nothing for an ability not learned yet, for the free attack, or for a hero off the roster', async () => {

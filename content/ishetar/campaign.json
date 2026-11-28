@@ -7,7 +7,11 @@
   "levelCap": 10,
   "partySize": 5,
   "guestSeats": 1,
-  "music": { "title": "maple", "victory": "victory", "levelUp": "level-up" },
+  "music": {
+    "title": "maple",
+    "victory": "victory",
+    "levelUp": "level-up"
+  },
   "start": {
     "map": "ishetar-town",
     "spot": "start",
@@ -33,10 +37,7 @@
         "level": 1
       }
     ],
-    "bag": {
-      "potion": 3,
-      "ether": 1
-    },
+    "bag": {},
     "flags": {}
   },
   "defeatSpot": {

@@ -1,7 +1,7 @@
 [
   {
     "id": "potion",
-    "name": "Potion",
+    "name": "Healing Potion",
     "rarity": "common",
     "heal": "10",
     "revives": true,
@@ -9,7 +9,7 @@
   },
   {
     "id": "ether",
-    "name": "Ether",
+    "name": "Distilled Dendritium",
     "rarity": "common",
     "restoreMana": "5",
     "description": "Restores 5 Mana or Ki."

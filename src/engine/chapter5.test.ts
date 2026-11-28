@@ -296,7 +296,7 @@ describe('Chapter 5 plays start to finish', () => {
     // and Wings of Dawn is his level-6 ability, on his learnset
     expect(learnedAbilities(c.heroes.azrael, 5)).not.toContain('wings-of-dawn');
     expect(learnedAbilities(c.heroes.azrael, 6)).toContain('wings-of-dawn');
-    expect(az.equipped).toEqual(['psychic-blade', 'hide', 'expose-weakness', 'wings-of-dawn']); // P-24: slotted at his return, no relearner
+    expect(az.equipped).toEqual(['psychic-blade', 'hide', 'cunning-strike', 'wings-of-dawn']); // P-24: slotted at his return, no relearner
     expect(session.flags).toMatchObject({ b10_done: true, azrael_winged: true, ch5_done: true, ch6_hook: true });
     expect(session.bag['scroll-of-bless']).toBeGreaterThanOrEqual(2);
     expect(shown('elemental-warrior', 'goldwarren')).toBe(false);

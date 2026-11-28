@@ -20,8 +20,8 @@
   ],
   "learnset": [
     { "level": 1, "ability": "eldritch-blast" },
-    { "level": 1, "ability": "magic-missile" },
     { "level": 1, "ability": "hideous-laughter" },
+    { "level": 2, "ability": "magic-missile" },
     { "level": 2, "ability": "darkness" },
     { "level": 3, "ability": "shatter" },
     { "level": 4, "ability": "hunger-of-hadar" },

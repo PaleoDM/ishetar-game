@@ -241,7 +241,11 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 
 **`dialogue`**: `{ id, lines: [{ speaker?, label?, portrait?, text }] }`. `speaker` is an NPC or hero id (the box shows its name and portrait); `label` is a plain name ("Sign"); `portrait` (a character art id) overrides. Every line goes through the one text box (D-060).
 
-**`illustrations`** (D-075): `{ id, art, motion = none|pan-left|pan-right|pan-up|flicker, narration: [lines] }`. Full-screen 256×224 art with narration in the box.
+**`text.json`** (optional, Q-22): `{ "<story-script id>": "text" | ["label", ...] }`. Every player-facing string of the front door (the title, Miss Tibbets, the hero choice labels, the opening narration, the pre-battle town, Pelor's shrine, the field menu's labels) keyed by its id in `planning/story/ishetar-pre-battle-script.md`, so the user's edits apply by id. A dialogue, narration or inline line holds `@<id>` instead of words and reads the entry (`engine/text.ts`); validation fails on an `@` that points at nothing. `{hero}` in any line is the chosen hero's name (`session.leader`; "adventurer" before a choice) and `{n}` a slot number. `scripts/story-script.mjs export ishetar 1` lists every entry as a `t:<id>` line in the chapter script and writes edits back. A campaign with no `text.json` gets the small `FALLBACK` in `engine/text.ts`.
+
+**`guide.json`** (optional, Q-22; "The Combat Guide" below): the general guide's pages.
+
+**`illustrations`** (D-075): `{ id, art, motion = none|pan-left|pan-right|pan-up|flicker|drift, narration: [lines] }`. Full-screen 256×224 art with narration in the box. `drift` (Q-22) draws the pack's motion layers over the picture: the catalog's `illustrationLayers[<art id>] = { leaves?, shimmer? }` names a 256×224 leaf layer that wraps (it falls down and to the left) and a two-frame water shimmer; an art id with none draws the plain picture.
 
 **`events`**: story events, the subject of §7. `{ id, trigger | triggers, when?, once = false, actions }`.
 
@@ -285,6 +289,7 @@ The running game's state, one object, which is exactly what a save stores (§9):
 interface Session {
   campaign: string;
   party: HeroProgress[];          // the roster in order; party[0] leads on the field
+  leader: string;                 // the hero the player chose at the start (D-136; save format 5): who you walk as, and who `{hero}` names
   guest: HeroProgress | null;     // the guest seat
   bag: Record<string, number>;    // shared party bag (D-053)
   gear: string[]; runes: string[];// owned and not equipped
@@ -321,8 +326,9 @@ Validation checks content against the catalog; boot checks the catalog against t
 | Scene | Key | What it does |
 |---|---|---|
 | Boot | `Boot` | Generates textures, checks the catalog, routes to the first scene. |
-| Title | `Title` | The campaign's `title-backdrop` and `title-logo` (a code-drawn dusk sky and the word ISHETAR until they exist), a pulsing PRESS START and a credit line. Any confirm or a tap goes on. |
-| Save select | `Saves` | Hosted by Miss Tibbets (§9.4): three slot cards, New Game, Continue, Delete, Export, Import and Settings. Starts the field. |
+| Title | `Title` | The campaign's `title-backdrop` full screen (Ishetar: the user's own "Defenders of Ishetar" art, logo included; a code-drawn dusk sky and the word ISHETAR for a pack without one), a pulsing prompt and a credit line (`title.prompt`, `title.credit` in `text.json`). Any confirm or a tap goes on. |
+| Save select | `Saves` | Hosted by Miss Tibbets (§9.4): her intro lines, then the three slot cards, New Game, Continue, Delete, Export, Import and Settings. A filled slot continues; an empty one goes to the hero choice. |
+| Hero choice | `Heroes` | New Game's second screen (D-136): Miss Tibbets on the left, the five approved portraits on the right (three on top, two below), name and class under each, a yellow frame on the cursor. The pick becomes `session.leader` and the party's first hero; she names the choice and the field starts. B goes back. `?scene=heroes` opens it. |
 | Field | `Field` | Hubs and overland maps (D-055): walking (D-pad, keys, tap-to-walk), entities, story triggers, the pause menu (Status, Items, Save, Settings). Switches maps in place, so a story event can warp the party and keep running. |
 | Battle | `Battle` | The grid battle: the turn loop on the rules engine, the command menus, aiming with area previews, enemy turns, cutaways, battle story events, the end-of-battle sequence. |
 | Cutaway | `Cutaway` | Plays one already-resolved action (D-009). Launched over the battle by contract. |
@@ -330,7 +336,7 @@ Validation checks content against the catalog; boot checks the catalog against t
 | Credits | `Credits` | The `ending` action's credits roll (D-132), then the title. |
 | Companion panel | `HudBoot`, `Hud` (second Phaser game) | Party cards and the turn order, fed only through `hudBus` (D-063). On the title and save-select screens it shows a quiet idle card (`mode: 'other'`) and no party. |
 
-Flow: **Title → Saves → Field** (New Game starts the field with the `newGame` trigger, Continue loads the slot and runs `enterMap`; B on Saves goes back to the title). **Field → (startBattle) → Battle ⇄ Cutaway → Field** with the result, which runs the encounter's `victory` or `defeat` event. Cutscenes play on top of whatever is running and return to it.
+Flow: **Title → Saves → Heroes (New Game) → Field** (New Game starts the field with the `newGame` trigger, Continue loads the slot and runs `enterMap`; B on Saves goes back to the title). **Field → (startBattle) → Battle ⇄ Cutaway → Field** with the result, which runs the encounter's `victory` or `defeat` event. Cutscenes play on top of whatever is running and return to it.
 
 ### 6.2 Contracts between scenes
 
@@ -403,7 +409,7 @@ Story beats are data (D-055): which NPC says what, what a shrine asks, what star
 
 ### 7.3 Conditions
 
-`{ flag }`, `{ notFlag }`, `{ var, eq?, gte?, lte? }`, `{ item, atLeast }`, `{ inParty: hero }`, `{ all: [...] }`, `{ any: [...] }`, `{ not: {...} }`. Used by event `when`, `if` actions, entity `when` and map patches. An unset var is 0.
+`{ flag }`, `{ notFlag }`, `{ var, eq?, gte?, lte? }`, `{ item, atLeast }`, `{ inParty: hero }`, `{ leader: hero }` (the hero the player chose at the start, `session.leader`; the town's other four heroes use it to stand at the well), `{ all: [...] }`, `{ any: [...] }`, `{ not: {...} }`. Used by event `when`, `if` actions, entity `when` and map patches. An unset var is 0.
 
 ### 7.4 Actions
 
@@ -412,7 +418,7 @@ Run in order; each waits for the previous one (a `say` waits for the player's pr
 | Action | Effect | Where |
 |---|---|---|
 | `say` `{ dialogue }` or `{ lines }` | Lines through the one box (D-060). | both |
-| `ask` `{ line, choices: [{ label, then }] }` | A question in the box with a choice menu; runs the chosen branch. | both |
+| `ask` `{ line, choices: [{ label, then, leave? }], loop? }` | A question in the box with a choice menu; runs the chosen branch. With `loop`, the question is asked again after a branch runs, until a choice marked `leave` is picked: an NPC's menu (Hrothgar's and Sombra's: Party, Inventory, Guide, their own service, Close). | both |
 | `if` `{ cond, then, else? }` | Branch. | both |
 | `setFlag`, `clearFlag`, `setVar`, `addVar` | Story state. | both |
 | `giveItem`, `takeItem` `{ item, count = 1 }` | The party bag. | both |
@@ -426,7 +432,7 @@ Run in order; each waits for the previous one (a `say` waits for the player's pr
 | `setStage` `{ map, stage }` | Sets `stage:<map>` (hub stages). | field |
 | `rest` | Shrine rest: full HP and pool, conditions and knock-outs cleared (D-047). | field |
 | `save` `{ slot? }` | Saves to a slot, or opens the save menu. | field |
-| `service` `{ service }` | Opens an NPC service: `rest`, `save`, `blacksmith`, `relearner` (§3.6). When an NPC's own `interact` event runs it, that NPC speaks the service's lines; run from anywhere else, the lines have no speaker. To give a service its own voice, `say` first and then `service`. | field |
+| `service` `{ service }` | Opens an NPC service: `rest`, `save`, `blacksmith`, `relearner` (§3.6), or one of the menu screens an NPC's own menu offers: `party` and `inventory` (the field menu's screens), `guide-general`, `guide-heroes` and `guide` (both) (the Combat Guide, below). When an NPC's own `interact` event runs it, that NPC speaks the service's lines; run from anywhere else, the lines have no speaker. To give a service its own voice, `say` first and then `service`. | field |
 | `startBattle` `{ encounter }` | Ends the event and starts the battle; its `victory`/`defeat` events carry on. | field |
 | `illustration` `{ id }` | Plays an illustrated cutscene. | both |
 | `ending` | The end of the game (D-132): fades out, rolls the manifest's `credits` (`[{ heading?, lines }]`) in the Credits scene, then returns to the title. Ends the event; there is no end-of-game save. | field |
@@ -520,7 +526,7 @@ Start: build units from the session's party and guest, publish the panel, fire `
 
 ```ts
 interface SaveFile {
-  format: number;          // the save format version (SAVE_FORMAT, now 3)
+  format: number;          // the save format version (SAVE_FORMAT, now 5)
   campaign: string;        // campaign id; a save never loads into another campaign
   savedAt: string;         // ISO time
   summary: { level: number; map: string; mapName: string; playMs: number; chapter?: string };  // for the slot cards
@@ -530,7 +536,8 @@ interface SaveFile {
 
 - **Versioned with migrations.** `SAVE_FORMAT` is bumped whenever the session shape changes; `MIGRATIONS[n]` upgrades a format-n file to n+1, applied in order. A save from a newer format is refused, never guessed at. Format 2 removed `session.settings` (§9.3); `MIGRATIONS[1]` drops it. Format 3 added `session.entities`, where story events left moved NPCs and objects (§7.4); `MIGRATIONS[2]` gives an older save an empty one, so its entities stand where their maps put them.
 - **Sanitized against the content on load.** Content changes between versions (an item renamed, a map redrawn), so loading drops what no longer exists and repairs what can be repaired: unknown items, gear, runes and conditions are removed; unknown heroes leave the party; equipped abilities the hero no longer knows are dropped, and a chosen list that lost the free attack gets it back in slot 1; HP and pool are clamped to the hero's current maxima; a position on a missing map or a blocked tile moves to the manifest's start; a remembered entity move whose map or entity is gone, or whose tile is off the map or cannot be entered, is dropped (the entity returns to its map's own place), and the party's position is checked against entities where they now stand. Each repair is reported, so a save never crashes the game. A stray legacy `settings` field is stripped here too.
-- **Loadouts need no format change** (Q-6). What the blacksmith and the relearner write was already in the format: each roster hero's `gear`, `rune` and `equipped` (the chosen ability slots; `[]` = the default), and the session's `gear` and `runes` pool. `SAVE_FORMAT` stays 3. A save that never visited either NPC loads exactly as before, because an empty `equipped` still means "the first learned abilities in order".
+- **Format 5 (Q-22)** added `session.leader`, the hero chosen at the hero choice. `MIGRATIONS[4]` gives an older save the first hero in its party (who led it), and the sanitizer puts the first hero in if the leader is not on the roster. A new game puts the chosen hero first in the party (`newGameSession(c, leader)`).
+- **Loadouts need no format change** (Q-6). What the blacksmith and the relearner write was already in the format: each roster hero's `gear`, `rune` and `equipped` (the chosen ability slots; `[]` = the default), and the session's `gear` and `runes` pool. `SAVE_FORMAT` was 3 then; it is 5 now. A save that never visited either NPC loads exactly as before, because an empty `equipped` still means "the first learned abilities in order".
 - **Load results are explicit:** `{ ok: true, session, repairs }` or `{ ok: false, reason: 'empty' | 'corrupt' | 'newer' | 'other-campaign' }`, so the slot menu can tell "empty" from "broken" (the prototype could not).
 - **One judge for every save.** `parseSaveFile` (shape, migration, campaign) and `sanitizeSession` are used by slot loading and by import alike. The summary of an imported file is rebuilt from its sanitized session, never trusted.
 - **Phone storage** can be cleared by the browser (D-056), which is what export is for (§9.2).
@@ -563,6 +570,9 @@ interface Settings { skipCutaways: boolean; autoMessages: boolean; textSpeed: 's
 **Migration choice:** a save-format bump, not a documented legacy field. `SAVE_FORMAT` went 1 to 2; `MIGRATIONS[1]` removes `session.settings` from older files (on load and on import), and `sanitizeSession` strips it from any session object. Old per-save settings are not carried over to the device store (there were only two toggles, and the player sets them once more). Tests: `settings.test.ts`, `slots.test.ts` (migration), `saveCode.test.ts`.
 
 ### 9.4 Save select (Miss Tibbets)
+
+*(Q-22: her words are the original game's and live in `text.json` (§3.9), keyed by their story-script ids. The first start says `tibbets.intro.1-3` and then `tibbets.ask`, and the slots appear with that last line. An empty slot asks `tibbets.new-ask`, then goes to the hero choice; a filled one says `tibbets.continue` and opens the Continue, Export, Delete menu; the delete question is `tibbets.delete-ask`.)*
+
 
 `scenes/SaveSelectScene.ts`. Her large portrait is the catalog `portrait` of the art id `miss-tibbets` (`face-miss-tibbets-lg`); with no portrait the left column is just Settings and Import. Her words are in `scenes/menuText.ts` (interface lines, not story). An empty slot offers New Game (she asks first); a filled slot opens Continue, Export and Delete (she confirms, cancelling to "No"); a broken slot offers Delete. New Game starts whatever the campaign's data says: `newGameSession` from the manifest's `start`, then the field fires the `newGame` trigger (§7.2), so an opening narration over an illustration is content, not engine code.
 
@@ -622,3 +632,19 @@ A first draft, never heard by its author when it was written (headless Chromium 
 - **Settings** (§9.3): `musicVolume` and `sfxVolume`, off, low, medium (default) or high, in the settings menu. `levels.ts` maps them to bus gains.
 - **Listening:** `npm run dev`, then open `/audio.html`: every track and effect with a play button, and a Check button that renders offline and reports peak, loudness and silent share. `?campaign=<id>` picks the campaign.
 - **Tests:** `src/audio/audio.test.ts` (tokens, schema, sequencer timing and loops, the no-op engine, the Ishetar content).
+
+---
+
+## 13. The Combat Guide (D-144 to D-147)
+
+Two halves, both read by pressing through short screens (`scenes/guideMenu.ts`; the text comes from `engine/guide.ts`, pure and tested):
+
+- **General pages** (Hrothgar's Guide): `content/<campaign>/guide.json` holds the structure and voice of each page (`id`, `title`, `screens`: lists of short lines). **No number is typed by hand:** a line holds `{path}` tokens (`{rules.xp.perLevel}`, `{move.cost.foot.rough}`, `{terrain.forest.defense}`, `{items.potion.name}`; the roots are `rules`, `move`, `terrain`, `cond`, `items`, `heroes`, `abilities`, `manifest`) resolved against the campaign's own data when the page is shown and when the draft is exported. A token with no value throws, so a stale path can never reach the player. The `conditions` page appends one generated screen per two conditions.
+- **Hero pages** (Sombra's Guide): generated entirely from the heroes: role, pool, level-1 stats, special rules in plain words (`guide.json` `traits`: a sentence per trait kind), then every ability in the learnset with its learn level, cost, reach, area, roll, dice and effects. A learnset change needs no guide change.
+- **The staleness gate.** Each general page records `stamp`, the fingerprint of the data it draws on (its `watch` list and every token). The hero pages' `heroStamp` covers the heroes, their abilities, conditions and zones. `npm run guide:check` (a step of `npm run verify`, also under `--quick`) fails and names the page when the data moved since the stamp, or when a page was never stamped. After re-reading the page: `npm run guide:stamp -- <page|heroes|all>`. `npm run guide:draft` writes the whole text to `planning/story/combat-guide-draft.md` for the user's review.
+- **The battle line.** When the cursor rests on an ability in the battle's ability list, the help line shows `abilityInfoLine`: its range and shape, then its effect, from the same data.
+- **Where it opens:** Hrothgar's menu (general), Sombra's menu (heroes) and the field menu's Guide (both). The field menu is Party, Inventory, Guide, Settings, Close; saving is at Pelor's shrine only (the shrine's words are `town.shrine.*`).
+
+## 14. Maps: the floating-wall rule
+
+On any map, a building wall or door cell from the town tile set (`timber`, `plank`, `marble`, `doorTimber`, `doorPlank`, `doorHoly`) must have a roof, wall or door cell directly above it. Otherwise it reads as a loose plaster square, and `validate-content` fails with the cell's coordinates ("floating wall"). The older generic `wall` and `door` tiles (dungeons, castles and interiors, where a wall row stands alone) are not checked.

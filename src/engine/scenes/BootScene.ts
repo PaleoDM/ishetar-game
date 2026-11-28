@@ -53,6 +53,9 @@ export class BootScene extends Phaser.Scene {
       case 'saves':
         this.scene.start(SceneKey.Saves);
         break;
+      case 'heroes':
+        this.scene.start(SceneKey.Heroes, {});
+        break;
       case 'battle':
         this.scene.start(SceneKey.Battle, { encounterId: r.encounter ?? undefined });
         break;

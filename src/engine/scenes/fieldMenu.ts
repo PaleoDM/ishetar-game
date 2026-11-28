@@ -1,11 +1,13 @@
 /**
- * The field's pause menu (START): Status, Items, Save, Settings, Close. Promoted from the
- * prototype's overworld and generalised to a party. Every message goes through the one box (D-060).
+ * The field's pause menu (START): Party, Inventory, Guide, Settings, Close (the original's labels, plus Settings; saving is at Pelor's
+ * shrine only). Promoted from the prototype's overworld and generalised to a party. Every message goes through the one box (D-060).
  */
 import Phaser from 'phaser';
 import { campaign, type CleanseSpec, getCondition } from '../../campaign';
 import { createRng, rollDice, type HeroProgress } from '../../rules';
-import { Menu, StatBar, UiColor, UI_DEPTH, addText, addWindow, showDialogue } from '../../ui';
+import { Menu, StatBar, UiColor, UI_DEPTH, addText, addWindow, askDialogue, showDialogue } from '../../ui';
+import { heroNameOf, listOf, textOf } from '../text';
+import { openGuide } from './guideMenu';
 import { SAVE_SLOTS, browserStorage, slotInfo, writeSave } from '../save';
 import { activeSlot, partyMembers, session } from '../session';
 import { formatSavedAt } from '../slots';
@@ -43,16 +45,16 @@ export function openPauseMenu(host: FieldMenuHost, statusOf?: string): Promise<v
       menu?.setEnabled(true);
       host.setModal(hotkey);
     };
-    const items = ['Status', 'Items', 'Save', 'Settings', 'Close'];
+    const items = listOf('menu.field');
     menu = new Menu(scene, 164, 8, items.map((label) => ({ label })), {
       width: 84,
       onCancel: close,
       onSelect: (i) => {
         menu?.setEnabled(false);
         host.setModal(null);
-        if (i === 0) pickHero(host, (h) => openStatus(host, h, back), back);
+        if (i === 0) openParty(host, back);
         else if (i === 1) openItems(host, back);
-        else if (i === 2) openSave(host, back);
+        else if (i === 2) openGuide(host, 'both', back);
         else if (i === 3) openSettings(host, back);
         else close();
       },
@@ -67,6 +69,11 @@ export function openPauseMenu(host: FieldMenuHost, statusOf?: string): Promise<v
       }
     }
   });
+}
+
+/** Party: pick a hero, then their status. Shared by the field menu and the NPC menus (Hrothgar's and Sombra's). */
+export function openParty(host: FieldMenuHost, back: () => void): void {
+  pickHero(host, (h) => openStatus(host, h, back), back);
 }
 
 /** One hero: go straight on. Several: a small menu to choose. */
@@ -132,7 +139,8 @@ function cleanseHero(h: HeroProgress, spec: CleanseSpec): string[] {
   return take.map((x) => c.conditions[x.id].name);
 }
 
-function openItems(host: FieldMenuHost, back: () => void): void {
+/** Inventory: the party bag, used on a hero. Shared by the field menu and the NPC menus. */
+export function openItems(host: FieldMenuHost, back: () => void): void {
   const scene = host.scene;
   const c = campaign();
   const rng = createRng(Date.now());
@@ -213,7 +221,7 @@ function openItems(host: FieldMenuHost, back: () => void): void {
   build(0);
 }
 
-/** The save-slot menu (also used by the `save` story action with no slot). */
+/** The save-slot menu, at Pelor's shrine (the `save` story action with no slot). The words are the original's (text.json `town.shrine.*`). */
 export function openSave(host: FieldMenuHost, back: () => void): void {
   const scene = host.scene;
   const storage = browserStorage();
@@ -221,9 +229,10 @@ export function openSave(host: FieldMenuHost, back: () => void): void {
   const entries = Array.from({ length: SAVE_SLOTS }, (_, i) => {
     const s = slotInfo(storage, c.id, i + 1);
     const detail = !s ? 'Empty' : 'error' in s ? `(${s.error})` : `Lv${s.summary.level} ${formatSavedAt(s.savedAt)}`;
-    return { label: `Slot ${i + 1}`, detail };
+    return { label: `Slot ${i + 1}`, detail, filled: !!s && !('error' in s) };
   });
-  const menu = new Menu(scene, 8, 24, entries, {
+  const shrine = (text: string) => ({ label: 'Shrine', text });
+  const menu: Menu = new Menu(scene, 8, 24, entries, {
     width: 170,
     startIndex: activeSlot.value ? activeSlot.value - 1 : 0,
     onCancel: () => {
@@ -231,12 +240,28 @@ export function openSave(host: FieldMenuHost, back: () => void): void {
       back();
     },
     onSelect: (i) => {
-      menu.destroy();
-      host.syncPosition();
-      writeSave(storage, session, c, i + 1);
-      activeSlot.value = i + 1;
+      menu.setEnabled(false);
       host.setModal(null);
-      void showDialogue(scene, [{ text: `Progress saved to slot ${i + 1}.` }]).then(() => back());
+      void (async () => {
+        if (entries[i].filled) {
+          const yes = await askDialogue(scene, { speaker: 'Shrine', text: textOf('town.shrine.overwrite', { n: i + 1, hero: heroNameOf() }) }, ['Yes', 'No'], { cancel: 1, start: 1 });
+          if (yes !== 0) {
+            menu.setEnabled(true);
+            return;
+          }
+        }
+        menu.destroy();
+        let ok = true;
+        try {
+          host.syncPosition();
+          writeSave(storage, session, c, i + 1);
+          activeSlot.value = i + 1;
+        } catch {
+          ok = false;
+        }
+        await showDialogue(scene, [shrine(textOf(ok ? 'town.shrine.saved' : 'town.shrine.save-fail'))]);
+        back();
+      })();
     },
   });
   menu.setDepth(Z);

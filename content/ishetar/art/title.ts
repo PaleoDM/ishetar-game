@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { Canvas, Img, addSheet, blank, img, type Palette } from '../../../src/art/pixel';
+import { Canvas, Img, addSheet, blank, img, sheetFromFrames, type Palette } from '../../../src/art/pixel';
+import defenders from './sprites/title-defenders.json';
 import { compose, poly, type Pt } from '../../../src/art/rig';
 import { TitleKey } from './keys';
 import { MAPLE_PAL, mapleBackdrop, mapleLeaves, mapleShimmer } from './maple';
@@ -7,9 +8,10 @@ import { MAPLE_PAL, mapleBackdrop, mapleLeaves, mapleShimmer } from './maple';
 /**
  * THE TITLE ART (D-080, D-081, D-085), drawn by code like everything else:
  *   title-logo        the "ISHETAR" wordmark, gold chrome with an extruded edge, over a star flourish
- *   title-backdrop    the great maple over its lily pond (maple.ts), "under the maple" (approved, round 1)
- *   title-leaves      falling leaves: a 256x224 layer that wraps both ways (scroll it down and left)
- *   title-shimmer     the water shimmer and the waterfall: two frames, swapped about every 400 ms
+ *   title-backdrop    the user's own "Defenders of Ishetar" art, fitted to 256x224 (sprites/title-defenders.json, D-134)
+ *   maple-backdrop    the great maple over its lily pond (maple.ts), "under the maple" (approved, round 1): the opening's picture (D-138)
+ *   maple-leaves      falling leaves: a 256x224 layer that wraps both ways (scroll it down and left)
+ *   maple-shimmer     the water shimmer and the waterfall: two frames, swapped about every 400 ms
  * Wiring the motion into TitleScene is the front-door item Q-11.
  * The backdrop is one full 256x224 frame, so a scene can show it as a plain image; the motion layers
  * are extra and the picture is complete without them. (The sea-star monument is retired, D-085.)
@@ -222,7 +224,10 @@ export function generateTitleArt(scene: Phaser.Scene): void {
   const lc = new Canvas(logo.w, logo.h);
   lc.put(logo, LOGO_PAL, 0, 0, TitleKey.logo);
   addSheet(scene, TitleKey.logo, lc, logo.w, logo.h, 1);
-  addSheet(scene, TitleKey.backdrop, mapleCanvas(mapleBackdrop()), W, H, 1);
+  // The title is the user's own art (D-134), exported by tools/art-title/export.py; the maple moved to the opening (D-138).
+  const dp: Palette = Object.fromEntries(Object.entries(defenders.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)]));
+  sheetFromFrames(scene, TitleKey.backdrop, [new Img(W, H, [...defenders.rows.join('')])], dp, W, H);
+  addSheet(scene, TitleKey.maple, mapleCanvas(mapleBackdrop()), W, H, 1);
   addSheet(scene, TitleKey.leaves, mapleCanvas(mapleLeaves()), W, H, 1);
   addSheet(scene, TitleKey.shimmer, mapleCanvas(blank(1, 1), 2, (c) => {
     c.put(mapleShimmer(0), MAPLE_PAL, 0, 0, TitleKey.shimmer);

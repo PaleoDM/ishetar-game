@@ -717,6 +717,20 @@
         "razr"
       ],
       "script": "ishetarChapter10Playthrough"
+    },
+    {
+      "id": "ishetar-start-azrael",
+      "description": "Title, Miss Tibbets's save screen, New Game, the hero choice (azrael), the maple opening, then the town: azrael walks from the player's house and the other four stand at the well.",
+      "url": "/?seed=7",
+      "script": "ishetarStartFlow",
+      "hero": "azrael"
+    },
+    {
+      "id": "ishetar-start-vicas",
+      "description": "Title, Miss Tibbets's save screen, New Game, the hero choice (vicas), the maple opening, then the town: vicas walks from the player's house and the other four stand at the well.",
+      "url": "/?seed=7",
+      "script": "ishetarStartFlow",
+      "hero": "vicas"
     }
   ]
 }

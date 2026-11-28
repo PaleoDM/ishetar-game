@@ -27,6 +27,7 @@ import { CreditsScene } from './scenes/CreditsScene';
 import { FieldScene } from './scenes/FieldScene';
 import { SaveSelectScene } from './scenes/SaveSelectScene';
 import { TitleScene } from './scenes/TitleScene';
+import { HeroChoiceScene } from './scenes/HeroChoiceScene';
 
 /** Show boot errors where the game would be: a broken campaign is loud, never a blank screen. */
 function showErrors(title: string, lines: string[]): void {
@@ -97,7 +98,7 @@ export async function boot(): Promise<void> {
     roundPixels: true,
     scale: { mode: Phaser.Scale.NONE },
     input: { activePointers: 2 },
-    scene: [BootScene, TitleScene, SaveSelectScene, FieldScene, BattleScene, CutawayScene, CutsceneScene, CreditsScene],
+    scene: [BootScene, TitleScene, SaveSelectScene, HeroChoiceScene, FieldScene, BattleScene, CutawayScene, CutsceneScene, CreditsScene],
   });
 
   // The companion panel (party cards + turn order, src/hud/bus.ts) is a second small game at the

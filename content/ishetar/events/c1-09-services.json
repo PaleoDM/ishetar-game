@@ -1,23 +1,48 @@
 [
   {
-    "id": "c1-hrothgar-pre",
+    "id": "c1-shrine-pelor",
     "trigger": {
       "on": "interact",
       "map": "ishetar-town",
-      "entity": "hrothgar"
+      "entity": "shrine"
     },
     "when": {
       "notFlag": "gate_cleared"
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "hrothgar",
-        "facing": "player"
+        "do": "rest"
       },
       {
         "do": "say",
-        "dialogue": "c1-hrothgar-pre"
+        "lines": [
+          {
+            "label": "Shrine",
+            "text": "@town.shrine.rest"
+          }
+        ]
+      },
+      {
+        "do": "ask",
+        "line": {
+          "label": "Shrine",
+          "text": "@town.shrine.ask"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "service",
+                "service": "save"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
       }
     ]
   },
@@ -75,25 +100,6 @@
     }
   },
   {
-    "id": "c1-hrothgar-first",
-    "trigger": {
-      "on": "interact",
-      "map": "ishetar-town",
-      "entity": "hrothgar"
-    },
-    "once": true,
-    "actions": [
-      {
-        "do": "say",
-        "dialogue": "c1-hrothgar-intro"
-      },
-      {
-        "do": "service",
-        "service": "blacksmith"
-      }
-    ]
-  },
-  {
     "id": "c1-hrothgar",
     "trigger": {
       "on": "interact",
@@ -102,17 +108,147 @@
     },
     "actions": [
       {
-        "do": "say",
-        "dialogue": "c1-hrothgar-greet"
+        "do": "faceEntity",
+        "entity": "hrothgar",
+        "facing": "player"
       },
       {
-        "do": "service",
-        "service": "blacksmith"
+        "do": "say",
+        "dialogue": "c1-start-hrothgar-1"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "hrothgar",
+          "text": "@town.hrothgar.2"
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-general"
+              }
+            ]
+          },
+          {
+            "label": "Manage Equipment",
+            "then": [
+              {
+                "do": "service",
+                "service": "blacksmith"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c1-start-hrothgar-bye"
+              }
+            ]
+          }
+        ]
       }
     ]
   },
   {
-    "id": "c1-sombra-first",
+    "id": "c1-sombra-pre",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sombra-library"
+    },
+    "when": {
+      "notFlag": "surgery_done"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "sombra-library",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-start-sombra"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "sombra",
+          "text": "@town.sombra.2"
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-heroes"
+              }
+            ]
+          },
+          {
+            "label": "Relearn",
+            "then": [
+              {
+                "do": "service",
+                "service": "relearner"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-sombra-after",
     "trigger": {
       "on": "interact",
       "map": "ishetar-town",
@@ -121,36 +257,66 @@
     "when": {
       "flag": "surgery_done"
     },
-    "once": true,
     "actions": [
       {
-        "do": "say",
-        "dialogue": "c1-sombra-intro"
+        "do": "faceEntity",
+        "entity": "sombra-library",
+        "facing": "player"
       },
       {
-        "do": "service",
-        "service": "relearner"
-      }
-    ]
-  },
-  {
-    "id": "c1-sombra",
-    "trigger": {
-      "on": "interact",
-      "map": "ishetar-town",
-      "entity": "sombra-library"
-    },
-    "when": {
-      "flag": "surgery_done"
-    },
-    "actions": [
-      {
         "do": "say",
-        "dialogue": "c1-sombra-greet"
+        "dialogue": "c1-sombra-rescue"
       },
       {
-        "do": "service",
-        "service": "relearner"
+        "do": "ask",
+        "line": {
+          "speaker": "sombra",
+          "text": "@town.sombra.2"
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-heroes"
+              }
+            ]
+          },
+          {
+            "label": "Relearn",
+            "then": [
+              {
+                "do": "service",
+                "service": "relearner"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": []
+          }
+        ]
       }
     ]
   }

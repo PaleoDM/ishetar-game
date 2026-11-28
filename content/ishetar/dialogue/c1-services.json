@@ -20,49 +20,5 @@
         "text": "There. Warm light and a quiet hour. Your journey is written down."
       }
     ]
-  },
-  {
-    "id": "c1-hrothgar-intro",
-    "lines": [
-      {
-        "speaker": "hrothgar",
-        "text": "So you're the lot who shut the gate on devils. Sit down. Have a look at what you're carrying."
-      },
-      {
-        "speaker": "hrothgar",
-        "text": "I fit gear and runes. No coin, just a fair hand. Don't thank me, thank the metal."
-      }
-    ]
-  },
-  {
-    "id": "c1-hrothgar-greet",
-    "lines": [
-      {
-        "speaker": "hrothgar",
-        "text": "Back again. Show me what needs fitting."
-      }
-    ]
-  },
-  {
-    "id": "c1-sombra-intro",
-    "lines": [
-      {
-        "speaker": "sombra",
-        "text": "What you've learned doesn't leave you. It only goes quiet. I can wake it again."
-      },
-      {
-        "speaker": "sombra",
-        "text": "Choose which four stay in hand. The first one stays, always. It's your steadiest friend."
-      }
-    ]
-  },
-  {
-    "id": "c1-sombra-greet",
-    "lines": [
-      {
-        "speaker": "sombra",
-        "text": "Back so soon? Choose carefully. Books are cheaper than regret."
-      }
-    ]
   }
 ]

@@ -59,7 +59,7 @@ describe('setHeroArt', () => {
     st.setItem(slotKey('ishetar', 1), JSON.stringify(file));
     const old = loadSave(st, c, 1);
     expect(old.ok && old.session.heroArt).toEqual({});
-    expect(SAVE_FORMAT).toBe(4);
+    expect(SAVE_FORMAT).toBe(5);
     // an override for a hero the content no longer has is dropped with a repair note
     file.format = SAVE_FORMAT;
     file.session.heroArt = { azrael: 'azrael-winged', ghost: 'x' };
@@ -90,8 +90,8 @@ describe('placeholder art by part', () => {
     expect(placeholderParts({ ...all })).toEqual([]);
     // the approved heroes' map art is final in Ishetar's catalog; Vicas (a draft) is still a stand-in all over
     const { characterArt } = await import('./art');
-    expect(placeholderParts(characterArt('lyra'))).toEqual(['battle', 'face', 'portrait']);
+    expect(placeholderParts(characterArt('lyra'))).toEqual(['battle', 'face']); // the approved portraits are wired (Q-21)
     expect(placeholderParts(characterArt('azrael-winged'))).not.toContain('map');
-    expect(placeholderParts(characterArt('vicas'))).toEqual(['battle', 'face', 'portrait']); // Vicas's and Thump's map art is final too (D-121, D-122)
+    expect(placeholderParts(characterArt('vicas'))).toEqual(['battle', 'face']); // Vicas's and Thump's map art is final too (D-121, D-122)
   });
 });

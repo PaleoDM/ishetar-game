@@ -10,7 +10,8 @@
 import type Phaser from 'phaser';
 import { generatePortraits as slicePortraits } from '../../slice/art/portraits';
 import { generateRefs as sliceRefs } from '../../slice/art/refs';
-import { CREDIT } from '../../../src/engine/scenes/menuText';
+import texts from '../text.json';
+const CREDIT = texts['title.credit'];
 import { generateArtPack } from './index';
 import { TILE_SIZE } from '../../../src/art/keys';
 import { HeroKey, MonsterKey, PortraitKey, TitleKey } from './keys';
@@ -267,7 +268,7 @@ function titleMock(t = 0, frame = 0, text = true): HTMLCanvasElement {
   c.height = 224;
   const ctx = c.getContext('2d')!;
   ctx.imageSmoothingEnabled = false;
-  const bg = pack.get(TitleKey.backdrop);
+  const bg = pack.get(TitleKey.maple);
   const shimmer = pack.get(TitleKey.shimmer);
   const leaves = pack.get(TitleKey.leaves);
   const logo = pack.get(TitleKey.logo);
@@ -300,8 +301,8 @@ function titleSection(): HTMLElement {
   const live = view(titleMock(), scale, '#000');
   row.append(figure(live, `title mock ${scale}x (PRESS START and the credit in a stand-in font; TitleScene wiring is Q-11)`));
   const parts = el('div', { style: 'display:flex;flex-direction:column;gap:10px' });
-  parts.append(figure(view(pack.get(TitleKey.backdrop), 1, '#000'), 'title-backdrop 1x'));
-  parts.append(figure(view(pack.get(TitleKey.leaves), 1, '#000'), 'title-leaves 1x (wraps)'));
+  parts.append(figure(view(pack.get(TitleKey.maple), 1, '#000'), 'maple-backdrop 1x'));
+  parts.append(figure(view(pack.get(TitleKey.leaves), 1, '#000'), 'maple-leaves 1x (wraps)'));
   parts.append(figure(sourceImg('Maps/Maple Tree.png', 224), 'the reference (AI-made)'));
   row.append(parts);
   sec.append(row);

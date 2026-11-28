@@ -102,7 +102,12 @@ export function buildFixture(files, own, catalog) {
   out['conditions.json'] = own['conditions.json'].map((c) => (has('icons', c.icon) ? c : { ...c, icon: c.kind === 'buff' ? 'blessed' : 'exposed' }));
   // The borrowed terrain may use tiles the slice's tileset lacks (Ishetar's cobbles, walls, roofs): stand in a slice tile of the same kind.
   const STAND_IN = { open: 'grass', rough: 'forest', water: 'water0', blocked: 'rock' };
-  out['terrain.json'] = own['terrain.json'].map((t) => (has('tiles', t.tile) ? t : { ...t, tile: STAND_IN[t.kind] ?? 'grass' }));
+  const stand = (t) => STAND_IN[t.kind] ?? 'grass';
+  out['terrain.json'] = own['terrain.json'].map((t) => {
+    const tile = has('tiles', t.tile) ? t.tile : stand(t);
+    const animate = t.animate?.map((a) => (has('tiles', a) ? a : tile)); // an animation names tiles too (the shallows)
+    return { ...t, tile, ...(animate ? { animate } : {}) };
+  });
   out['zones.json'] = own['zones.json'].map((z) => (has('overlays', z.overlay) ? z : { ...z, overlay: 'thorns' }));
   for (const id of FIXTURE_HEROES) {
     const h = own[`heroes/${id}.json`];

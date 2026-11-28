@@ -2,7 +2,7 @@
   "tilesetKey": "tileset",
   "characters": {
     "miss-tibbets": {
-      "portrait": "bust-miss-tibbets"
+      "portrait": "portrait-miss-tibbets"
     },
     "vicas": {
       "map": "map-vicas",
@@ -16,8 +16,7 @@
       },
       "placeholder": [
         "battle",
-        "face",
-        "portrait"
+        "face"
       ]
     },
     "azrael": {
@@ -32,8 +31,7 @@
       },
       "placeholder": [
         "battle",
-        "face",
-        "portrait"
+        "face"
       ]
     },
     "azrael-winged": {
@@ -48,8 +46,7 @@
       },
       "placeholder": [
         "battle",
-        "face",
-        "portrait"
+        "face"
       ]
     },
     "lyra": {
@@ -64,8 +61,7 @@
       },
       "placeholder": [
         "battle",
-        "face",
-        "portrait"
+        "face"
       ]
     },
     "thump": {
@@ -80,8 +76,7 @@
       },
       "placeholder": [
         "battle",
-        "face",
-        "portrait"
+        "face"
       ]
     },
     "rooker": {
@@ -96,8 +91,7 @@
       },
       "placeholder": [
         "battle",
-        "face",
-        "portrait"
+        "face"
       ]
     },
     "lemure": {
@@ -1352,6 +1346,26 @@
       "map": "map-militia",
       "portrait": "face-militia-lg",
       "placeholder": true
+    },
+    "baker": {
+      "map": "map-baker",
+      "portrait": "face-baker-lg",
+      "placeholder": true
+    },
+    "guard": {
+      "map": "map-guard",
+      "portrait": "face-guard-lg",
+      "placeholder": true
+    },
+    "young-boy": {
+      "map": "map-young-boy",
+      "portrait": "face-young-boy-lg",
+      "placeholder": true
+    },
+    "young-girl": {
+      "map": "map-young-girl",
+      "portrait": "face-young-girl-lg",
+      "placeholder": true
     }
   },
   "objects": {
@@ -1534,9 +1548,14 @@
   "illustrations": {
     "title-logo": "title-logo",
     "title-backdrop": "title-backdrop",
-    "title-leaves": "title-leaves",
-    "title-shimmer": "title-shimmer",
     "monument-sea-star": "ill-monument-sea-star",
-    "harbor-meat-cart": "ill-harbor-meat-cart"
+    "harbor-meat-cart": "ill-harbor-meat-cart",
+    "maple": "maple-backdrop"
+  },
+  "illustrationLayers": {
+    "maple": {
+      "leaves": "maple-leaves",
+      "shimmer": "maple-shimmer"
+    }
   }
 }

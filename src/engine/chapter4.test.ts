@@ -230,7 +230,7 @@ describe('Chapter 4 plays start to finish', () => {
     // 6. the root link home, and the hand-off to Chapter 5: Rowena and the Duchess's letter
     answers = [0];
     await fireAt(r, 'restful-lily', 'interact', 'root-lily');
-    expect(warps.at(-1)).toBe('ishetar-town 7,10');
+    expect(warps.at(-1)).toBe('ishetar-town 28,10');
     said.length = 0;
     await r.fire({ on: 'enterMap', map: 'ishetar-town' });
     expect(saidHas('sealed letter')).toBe(true);
