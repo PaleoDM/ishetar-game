@@ -18,7 +18,7 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | `lyra_b.py`, `azrael_b.py` (version B) | The same three expressions drawn by the version-B method (below). `KEY` is `<name>-b`; `GUIDE` names the underlay's crop, `A_NOTE` and `B_NOTE` label the A/B sheet, `HEAD_CROP` picks a head detail when the head is small in the player's portrait. |
 | `guide.py` | The version-B underlay: `python3 -I guide.py lyra_b` downscales the player's portrait to the module's 48×64 crop and writes it at 1x and ruled at 9x to `out/`. It is checked against, never pasted. |
 | `lyra_c.py`, `azrael_c.py`, `miss_tibbets_c.py` (version C) | The middle ground (below). The heroes' C is A's grid and stamps changed by hand; Miss Tibbets's C is drawn in that style from her source portrait. `KEY` is `<name>-c`; `C_NOTE` labels the sheet. |
-| `miss_tibbets_d.py` (version D) | Miss Tibbets as a style-A reskin on a new base, SF2's Mitula (below). `KEY` is `miss-tibbets-d`; `D_NOTE` labels the sheet. |
+| `miss_tibbets_d.py`, `vicas_d.py` (version D) | A style-A reskin on a new base (below): Miss Tibbets on SF2's Mitula, Vicas on SF2's adult Kiwi. `KEY` is `<name>-d`; `D_NOTE` (and Vicas's `A_NOTE`) label the sheet. |
 | `ab.py` | The comparison sheet: `python3 -I ab.py lyra` writes `.snaps/art/portrait/lyra-portrait-AB.png` (outside git), `ab.py lyra abc` adds C (`-ABC.png`), `ab.py miss_tibbets ac` shows A and C only, `ab.py miss_tibbets acd` adds D, and `ab.py vicas ad` shows A and D. When the newest version is a D on its own base, the base's three portraits sit under the player's portrait. Each version's three expressions at 4x and 1x, the player's portrait, each dialogue mock (2x, cropped to the box) and a line of measure numbers. |
 
 ## Version B: drawn from the player's portrait (the method change)
@@ -114,6 +114,33 @@ The user's verdict on Miss Tibbets: A (on Jaro) "doesn't look like a person at a
 - **Detail:** mean cluster 7.6 px with 202 one-pixel details (the approved Lyra A: 5.5 and 312). The face's lit planes are left whole, as in A, rather than broken up.
 
 **The sheet:** `python3 -I ab.py miss_tibbets acd` writes `miss-tibbets-portrait-ACD.png`: A, C and D, each at 4x and 1x, her source, Mitula's three portraits and the three dialogue mocks.
+
+### Provenance: Vicas D (D-103, by hand)
+
+**Why:** the user, on Vicas A (on Lemon): "I'd love if we could make it read more like scales". A reads as a friendly cartoon lizard.
+
+**Base:** Shining Force II, Kiwi, `art-reference/sf2/full/kiwi.png`, the top row of portraits (the adult, promoted form; `sheet.locate` finds it at x 288, 338, 388, y 72), **not mirrored**: his head already turns three-quarters toward the text box, the frill behind the eye on the far left and the face running right under the helmet's brim.
+
+**Kept from the base (construction only):**
+- a big snouted head turned three-quarters toward the text box, filling the frame
+- a heavy diagonal mass across the top and the far side, from the upper left down to the right edge at row 46 (Kiwi's horned helmet): here the scaled skull, the crest and the heavy brow running into the snout's bridge
+- one eye under that mass on the near side (x 9-22), a frill behind it at the left edge (here the cheek frills), the mouth's line across the lower face, and a pale lower jaw at the frame's foot
+
+**Repainted or redrawn (all of it),** after his player portrait (`Archive/Ishetar Web Game/Art Assets/Character Portraits/Vicas Portrait.png`, read-only) and his approved map sprite (`tools/art-map/vicas.py`):
+- **Palette:** 15 colours: the map sprite's greens, pale chest, orange eyes and olive robe on the Genesis grid, a five-step scale ramp (deep, shadow, mid, lit, highlight) and a steel-blue backdrop with a pale band. The pale shade is also the throat plates' lines and the robe's lit edge; the scales' highlight is also the spikes' lit edge.
+- **Scales, so they read as scales:** imbricate plates, rows offset by half a scale, each lit on its upper left with a highlight and its lower rim in the darker tone, the tones stepped by the light on each plane (top-left light): the skull's crown and the snout's top plane lit, the snout's side and the cheek in the mid tones, the lower snout, the back of the head and the jaw in shadow. Bigger plates (4×4) on the skull and the snout, small scales (4×3) on the cheek and the jaw. Kiwi's skin is smooth.
+- **Crest and frills:** five spikes swept back over the skull and three cheek frills behind the jaw, each placed by hand (`pgrid.leaf`), lit on the upper edge, against a pale band in the backdrop. Kiwi wears a horned gold helmet.
+- **Face:** a heavy brow overhanging a narrow, level orange eye with a slit pupil, set in the socket's shadow: stern and calm. A long dragon snout running to the frame's edge, with a lit ridge, the far brow over the bridge and a nostril near the tip. A straight mouth down the snout with two fangs. Kiwi has a big round blue eye and an open grin.
+- **Below:** the pale jaw and the throat in plates, and the olive robe wrapped at the collar, left over right, with a lit inner edge.
+- **Expressions:** the talking frame drops the jaw a little on two rows of teeth; the closed eye brings the scaled lid down. Both are new drawings.
+- **How it was drawn:** a scratch draft laid out the masses as hand-placed polygons (skull, snout, cheek, jaw, neck, brow, socket, robe), filled them with the scale tiles toned per plane, and placed the spikes; the grid was pasted into `vicas_d.py` and the eye and mouth are stamps.
+
+**Measured** (`python3 -I measure.py out/vicas-d-portrait.png --base kiwi`):
+- **Ink only (L < 30):** 0.06-0.07, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.17-0.18, against 0.13-0.29.
+- **Detail:** mean cluster 4.4 px (A: 7.7) with 195 one-pixel details; contrast (L spread) 57.6, inside SF2's range but under its p10 (the head is mostly mid greens).
+
+**The sheet:** `python3 -I ab.py vicas ad` writes `vicas-portrait-AD.png`: A and D at 4x and 1x, his player portrait, adult Kiwi's three portraits and both dialogue mocks.
 
 ## Provenance: Lyra, pass 1 (D-103)
 
