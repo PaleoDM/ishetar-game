@@ -271,6 +271,31 @@
      "name": "Ogre (mage)",
      "png": "tools/art-battle/out/ch1-ogre-mage-battle.png",
      "status": "review"
+    },
+    {
+     "name": "Divine Wisp",
+     "png": "tools/art-battle/out/ch1-divine-wisp-battle.png",
+     "status": "review"
+    },
+    {
+     "name": "Divine Wisp, dark",
+     "png": "tools/art-battle/out/ch1-dark-wisp-battle.png",
+     "status": "review"
+    },
+    {
+     "name": "Death Dog",
+     "png": "tools/art-battle/out/ch1-death-dog-battle.png",
+     "status": "review"
+    },
+    {
+     "name": "Hell Hound",
+     "png": "tools/art-battle/out/ch1-hell-hound-battle.png",
+     "status": "review"
+    },
+    {
+     "name": "Vessan",
+     "png": "tools/art-battle/out/ch1-vessan-battle.png",
+     "status": "review"
     }
    ]
   },
