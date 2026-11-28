@@ -848,3 +848,11 @@ The two drawing fixes are shared, so the Chapter 1 NPC (`PAL`) changes too: same
 - **Colour:** air in three pale tones (lit and shade by `mon_kit.light()`), the deep blue and the eyes: nothing warm, so it reads as the garden showing through, and it's apart from the warm or violet monsters around it (the scorpions are violet and pink).
 - **Hover:** each B frame rides 1 px higher and the whirl's tip swings to the other side of the centre line.
 - **Measured:** 5–6 colours, ink share 40–49% (under SF2's p10 on average: a body of wind has few parts, and the swirl lines only partly make up for it), cluster 1.9 px, height 22–23.
+
+### Elemental warrior (`mon_elemental_warrior.py`), original
+
+- **Design:** `monsters.json` ("a soldier of flame and slag, called up in the deep to guard what the mine is hiding"; brute, Ember Blade, "a blade of living coals") and `c5-goldwarren.json` ("a figure of slag and flame holds a bound dwarf by the collar"; "the warrior folds into slag").
+- **The drawing:** a bulky soldier of black slag plates in three greys (lit by `mon_kit.light()`), split by glowing magma seams and pocked with ink cracks (`mottle()` on the A frames), heavy fists, thick legs. Its head is a fire in three tongues with white-hot eyes and no face. The blade is a broad bar of coals with a white-hot edge, its own layer, held low from its right fist and angled down and out; in profile it's held forward and down in front of its legs.
+- **Apart from Kareth's lieutenant,** the other burning swordsman: the lieutenant is a bone skeleton in a bronze helm and crimson, sword held upright; this is dark, bulky and faceless with the blade held low.
+- **Walk:** the front and back pairs bob 1 px with the legs swapped; the side pair is a stride and a pass.
+- **Measured:** 8 colours, ink share 41–49%, cluster 2.0 px, height 22–24.

@@ -292,6 +292,18 @@ MONSTERS = {
             "  Dark Smoke (right) for size.",
         ],
     },
+    "elemental-warrior": {
+        "name": "Elemental Warrior", "study": "golem",
+        "note": "An original soldier of flame and slag: a head of fire with white-hot eyes and no face, broad black slag plates split by glowing magma seams, heavy fists, thick legs, a broad blade of coals held low and angled out from its right fist.",
+        "sources": [
+            "monsters.json: a soldier of flame and slag, called up in the deep to",
+            "  guard what the mine is hiding. Brute; Ember Blade (living coals, burns).",
+            "c5-goldwarren: a figure of slag and flame holds a bound dwarf by the",
+            "  collar. / The warrior folds into slag, and the cavern is darker for it.",
+            "Apart from Kareth's lieutenant (bone, bronze, a sword held upright): dark,",
+            "  bulky and faceless, the blade held low. SF2's Golem (right) for size.",
+        ],
+    },
 }
 
 
