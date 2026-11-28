@@ -47,6 +47,10 @@ MONSTERS = {
                     "A spark of Vessan's rotten divinity floating over a detached shadow: light banded inward from Vessan's blue at the rim through tarnished and pale gold "
                     "to a flickering white core with two dark eyes, tongues of flame off its rim, the rot clinging to its lower edge in crust and drips, motes. "
                     "Attack (divine-wisp-touch): a comet darting at the heroes, eyes narrowed. Cast (divine-wisp-mend): it flares in spokes of light, eyes closed, motes rising."),
+    "ogre": ("ogre", "mon-ogre-map.png", None, "Branded ogre",
+             "A hunched brute in olive-tan hide: the small head thrust forward low on huge shoulders, a heavy lit brow over small hard eyes, tusks, a topknot; "
+             "the gold celestial brand (a sunburst) on its near shoulder and the red infernal sigil on its far one; a hide loincloth with a ragged hem and a rope belt; "
+             "a knotted club. Attack (ogre-club): the two-handed swing brought down at the heroes, the body twisted into it."),
 }
 
 

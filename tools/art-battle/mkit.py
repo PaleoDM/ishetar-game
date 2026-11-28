@@ -170,7 +170,7 @@ def sk(pts, L, y0, y1):
 def ink(part, path, k="#", where=None):
     """A line of ink (or any key) through the points of path."""
     for (ax, ay), (bx, by) in zip(path, path[1:]):
-        B.line(part, ax, ay, bx, by, k, where)
+        B.line(part, int(round(ax)), int(round(ay)), int(round(bx)), int(round(by)), k, where)
     return part
 
 

@@ -376,3 +376,15 @@ Further from Luke than most pairs of different characters, as expected, since on
 - **Body:** a shape of light, an orb with tongues of flame off its rim, banded inward by each pixel's depth from its own edge (`light`), so every tongue has a blue rim and a gold heart; checkered between the bands, the white core flickering with gold. Two dark eyes in the core, turned toward the heroes. The rot clings to its lower edge as mossy crust and three uneven drips. Motes round it; a small detached shadow.
 - **Attack (divine-wisp-touch):** stretched into a comet darting at the heroes, its light streaming back in tongues, the eyes narrowed to slits.
 - **Cast (divine-wisp-mend):** it flares, eight spokes of light round it (long and short in turn), motes rising, the eyes closed.
+
+### Branded ogre, pass 1
+
+**Map sprite:** `tools/art-map/mon_ogre.py`. **Size reference:** SF2's cyclops (idle 0, attack 4), the nearest brute.
+
+- **Palette:** 12 colours: the skin in four steps, the topknot's black, bone, the hide and wood in two (sharing the skin's deep step), the celestial gold, and the infernal red with its dark burn.
+- **Body:** a gut under a broad chest and huge shoulders, each lit on its crest, the hide pitted with warts (a dark dab with its lit side above); thick arms with big fists (the fingers parted in ink, bone nails), short thick legs, broad bare feet with nails.
+- **Head:** small, thrust forward low on the shoulders: a heavy brow lit on its ridge with ink under it, small hard eyes in dark sockets, a broad nose, the jutting lower jaw with two tusks past the lip, a small ear, the topknot tied up on the crown.
+- **Brands:** the celestial brand, a gold sunburst with a pale scar ring, on its right shoulder (the near one); the infernal brand, a red horned sigil with its burn, on its left (the far one), as on the map sprite.
+- **Loincloth:** hide, a ragged hem, folds from the belt, a rope belt.
+- **Club:** a tapered, knotted log lit along its top. At idle it hangs from the near fist with its head on the ground behind.
+- **Attack (ogre-club):** the two-handed swing brought down at the heroes, the body twisted into it, the near foot thrown back and the far one planted forward.
