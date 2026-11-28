@@ -4,6 +4,8 @@
 //   npm run verify                         everything (static, balance, power-curve report, screenshots)
 //   npm run verify -- --quick              static only (typecheck, tests, validate-content)
 //   npm run verify -- --update-baselines   accept the current screenshots as the new baselines (also: npm run baselines)
+//   --head                                 run the gate against a clean copy of HEAD (a temporary git worktree), so other
+//                                          agents' uncommitted files cannot fail it. Use this for per-item checks. Also: npm run verify:head
 //   --only static|balance|powercurve|screens   run just those steps (comma list)
 //   --campaign <id>                        balance: one campaign folder only
 // Exit code 1 on any gated failure: static, balance targets, screenshots. The power-curve report never fails the
@@ -16,6 +18,11 @@ import { acquire } from './lib/lock.mjs';
 import { BattlePool } from './lib/pool.mjs';
 
 const argv = process.argv.slice(2);
+if (argv.includes('--head')) {
+  if (argv.includes('--update-baselines')) { console.error('verify --head: baselines are updated from the working tree, not from HEAD (run it without --head)'); process.exit(2); }
+  const { runInHeadCopy } = await import('./lib/headcopy.mjs');
+  process.exit(await runInHeadCopy(argv.filter((a) => a !== '--head')));
+}
 const flag = (k) => argv.includes(k);
 const arg = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
 const quick = flag('--quick');
@@ -99,8 +106,8 @@ async function screensStep() {
 // ---- run ---------------------------------------------------------------------------------------------------------
 const release = await acquire(log);
 let head = '', dirty = 0;
-try { head = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT }).toString().trim(); dirty = execFileSync('git', ['status', '--porcelain'], { cwd: ROOT }).toString().split('\n').filter(Boolean).length; } catch { /* not a repo */ }
-log(`verify${quick ? ' --quick' : ''}${update ? ' --update-baselines' : ''}  (HEAD ${head || '?'}, ${dirty} uncommitted file${dirty === 1 ? '' : 's'})`);
+try { head = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT }).toString().trim(); dirty = execFileSync('git', ['status', '--porcelain'], { cwd: ROOT }).toString().split('\n').filter((l) => l && !/ node_modules\/?$/.test(l)).length; } catch { /* not a repo */ }
+log(`verify${quick ? ' --quick' : ''}${update ? ' --update-baselines' : ''}  (HEAD ${head || '?'}, ${process.env.VERIFY_HEAD_COPY ? 'a clean copy' : `${dirty} uncommitted file${dirty === 1 ? '' : 's'}`})`);
 mkdirSync(OUT, { recursive: true });
 try {
   if (want('static')) await timed('static', 'Static: typecheck, test, validate-content', true, staticStep);

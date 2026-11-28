@@ -13,6 +13,7 @@
     "validate-content": "node scripts/validate-content.mjs",
     "verify": "node qa/verify.mjs",
     "verify:quick": "node qa/verify.mjs --quick",
+    "verify:head": "node qa/verify.mjs --head",
     "baselines": "node qa/verify.mjs --update-baselines --only screens",
     "balance": "node qa/balance/run.mjs",
     "powercurve": "node qa/balance/powercurve.mjs"
