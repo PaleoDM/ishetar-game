@@ -1142,6 +1142,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Divine wisp, and its dark twin | `ch1_divine_wisp.py` (`PAL`, `DARK_PAL`) | the gizmo (`enemies/gizmo.png`, map-size frames) | SF2's floating cloud spirit, its tendrils hanging | 0.43-0.65 / 0.14-0.18 | 7-8 |
 | Death dog | `ch1_death_dog.py` | the cerberus (`enemies/cerberus.png`, map-size frames) | SF2's hound on all fours | 0.58-0.65 / 0.17-0.28 | 7-10 |
 | Hell hound | `ch1_hell_hound.py` | the hell hound (`enemies/hell-hound.png`), via the death dog's body | the same hound with one head | 0.60-0.66 / 0.25-0.29 | 8-9 |
+| Vessan | `ch1_vessan.py` | Chaz row 0 (the robed wizard), as pass 1 | a robed caster's proportions, the robe to the feet | 0.71-0.80 / 0.24-0.32 | 11-12 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1222,4 +1223,12 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 - **Design source:** `Hell Hound *.png`: a black hound with lava glowing through the cracks in its hide, ember eyes, a collar of gold spikes with a glowing pendant at its throat, its tail burning at the tip, fire on its breath.
 - **Shared with the death dog:** the hulking body, the legs and the walk (imported from `ch1_death_dog.py`), so the two read as kin. SF2's hell hound and cerberus are one sprite in two palettes, so both bases agree.
 - **Drawn by hand for it:** one head (the death dog's wolf head redrawn with ember eyes, no venom, and fire spilling from its jaws in profile), the spiked collar and its pendant, more lava down the chest, forelegs and flank, and the burning tail (raised behind it, up over the rump from behind). The death dog's venom keys are cleared and its eye key becomes the fire (`NO_VENOM`).
+
+### Vessan (`ch1_vessan.py`; pass 1, the PM's guess, is `npc_vessan.py`, kept as a record)
+
+- **Design source:** `Vessan *.png`: a ring of icy thorns floating over his head, long silver-white hair swept back and falling past his shoulders, long pointed ears, dead blue-grey skin, small eyes of white light, a ragged charcoal robe with a deep cowl, a rope belt, bare blue hands and feet.
+- **What the user's sprite changed from pass 1:** the hair is silver-white, not dark; the halo is a whole ring of thorns, not two broken arcs; both hands hang at his sides, so there is no raised glowing hand; there's a rope belt instead of a gold collar, and no moss.
+- **Kept from the base:** a robed caster's proportions, the robe to the feet, the walk's timing.
+- **Drawn by hand:** the halo (a ring seen edge-on, thorns up and down), the gaunt face with its two white eyes (the grammar's ink-eye rule broken on purpose, as in pass 1), the long ears, the hair at the sides and down his back, the cowl, the robe's folds, the rope belt with its knot and hanging end, the bare hands, the tattered hem and the bare feet. The skin is a step darker than the hair, so the face parts from it at 1x.
+- **The walk:** the body bobs 1 px and the feet swap under the hem; the halo floats and holds still.
 

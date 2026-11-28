@@ -116,6 +116,14 @@ CHARS = {
                 "ember eyes, a collar of gold spikes with a glowing pendant at its throat, its tail burning at the tip, "
                 "fire spilling from its jaws in profile.",
     },
+    "vessan": {
+        "name": "Vessan", "module": "ch1_vessan", "orig": "Vessan", "hero": "azrael",
+        "base": ("map", "chaz", 0), "base_name": "Chaz (the robed wizard), row 0",
+        "note": "The celestial champion who rotted alone at the Oracle's Shrine: a ring of icy thorns floating over his "
+                "head, long silver-white hair swept back, long pointed ears, dead blue-grey skin, eyes of white light; "
+                "a ragged charcoal robe with a deep cowl, a rope belt, bare blue hands and feet. The halo floats and "
+                "holds still through the walk. Pass 1 (npc_vessan.py) was the PM's guess and is kept as a record.",
+    },
 }
 
 
