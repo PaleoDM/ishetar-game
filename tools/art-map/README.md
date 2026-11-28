@@ -726,4 +726,14 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **The drawing:** a crouching grotesque in three stone greys. Its wings stay folded up behind its shoulders to two points, an ornament's pose, with ink ribs. Horns, a heavy ink brow over amber eyes (the eyes it opens), fangs, forearms planted in front with pale claws, haunches drawn up either side, clawed feet. Ink cracks and moss dabs on the stone. From behind the folded wings cover its back between the head and a short tail; in profile the head is thrust forward, a horn swept back, the wing rising behind.
 - **Apart from the Chapter 1 devils:** grey stone and folded wings, against the imp's red spread wings and the spined devil's quill mantle.
 - **Walk:** it creeps in its crouch: each B frame sinks 1 px (rises in profile) and shifts a foot.
-- **Measured:** 6–7 colours, ink share 41–51%, cluster 2.0 px.
+- **Measured:** 6–7 colours, ink share 41–51%, cluster 2.3 px.
+
+### Hag-hyena (`mon_hyena.py`)
+
+- **Design:** `monsters.json` ("what a fallen hag becomes when the coven gives out. It is still laughing"; skirmisher, Cackling Bite) and `c4-lily.json` (Greensong's curse-laugh turns into a hyena's; Azirsa drops to all fours and cackles).
+- **The drawing:** a spotted hyena in tawny fur. In profile its back slopes from high, maned shoulders down to a low rump, the head forward with its jaws open on a red mouth and teeth, a yellow eye, round ears, long forelegs and short hind legs. From the front the round-eared head laughs between the maned shoulders and forelegs; from behind the back slopes down toward you to the rump and the tail's dark tuft.
+- **The hag in it:** yellow hag's eyes, and a rag of Greensong's plum dress caught round its neck.
+- **Apart from the hounds:** tawny, spotted and sloped, against the hellhound, the death dog and Morty, which are dark and level-backed.
+- **Coat:** a `mottle()` pass adds spots and shade dabs to the lit fur.
+- **Walk:** the side pair is a stride and a gather (1 px higher, the legs under it); the front and back pairs sink 1 px with a foot lifted.
+- **Measured:** 6–9 colours, ink share 40–45% and cluster 2.7 px, lighter on ink than SF2's heroes (broad tawny areas).

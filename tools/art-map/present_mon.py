@@ -254,6 +254,18 @@ MONSTERS = {
             "  wings and the spined devil's quills; SF2's Gargoyle (right) spreads its.",
         ],
     },
+    "hyena": {
+        "name": "Hag-Hyena", "study": "evil-beast",
+        "note": "An original spotted hyena, what a fallen hag becomes: its back sloping from high, maned shoulders to a low rump, round ears, yellow hag's eyes, jaws thrown open in a laugh, a rag of plum dress still caught round its neck.",
+        "sources": [
+            "monsters.json: what a fallen hag becomes when the coven gives out. It is",
+            "  still laughing. Skirmisher; Cackling Bite (the laugh is the worse part).",
+            "c4-lily: Greensong crumples, and her curse-laugh turns into a hyena's.",
+            "  Azirsa's glow gutters. She drops to all fours and cackles.",
+            "The plum rag is Greensong's dress. Tawny, spotted and sloped, apart from",
+            "  the dark, level-backed hounds (hellhound, death dog, Morty).",
+        ],
+    },
 }
 
 
