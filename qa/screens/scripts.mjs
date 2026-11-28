@@ -253,7 +253,8 @@ export const scripts = {
     const end = await battleInfo(s);
     if (end.outcome !== 'victory') throw new Error(`B1 ended as "${end.outcome}", not victory (round ${end.round}, ${turns} hero turns)`);
     await s.advance(800);
-    await s.shot('08-battle-end');
+    // the closing cutaway's last frame still has a fade running when the outcome flips: a wide tolerance, not a mask
+    await s.shot('08-battle-end', { tolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
 
     // ---- victory: the aftermath at the gate, then Dirty Gerty's and Meris's plea, back on the free field
     await pressThrough(s, 'the victory and the plea', async () => (await active(s, 'Field')) && !(await active(s, 'Battle')) && !(await s.eval(`${FIELD}.ui === true`)), 200);
