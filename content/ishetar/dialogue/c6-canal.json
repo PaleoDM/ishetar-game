@@ -1,0 +1,261 @@
+[
+  {
+    "id": "c6-academy-arrive",
+    "lines": [
+      {
+        "text": "The Anis Academy is a cloister of moon-grey stone, and far too quiet for a school. No students, no cats. Only a shutter banging."
+      },
+      {
+        "speaker": "thump",
+        "text": "No birds. I do not like it."
+      }
+    ]
+  },
+  {
+    "id": "c6-xona-found",
+    "lines": [
+      {
+        "text": "In the court, a figure hangs from the cloister beam, wound in spider silk. Seven moon-phases are burned around her collar, new to old."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Xona."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Moonweaver on the robes. Spider silk on the neck. She served somebody else."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Silenced. Her own goddess's web, or one she traded for."
+      },
+      {
+        "text": "Lyra cuts her down. The silk that held her comes free in one coil, and Lyra keeps it."
+      }
+    ]
+  },
+  {
+    "id": "c6-magic-mouth",
+    "lines": [
+      {
+        "text": "A painted mouth on the cloister wall opens as the party turns."
+      },
+      {
+        "label": "Magic Mouth",
+        "text": "Seven eyes have seen your faces. Walk away from the Duchess, and keep your own."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Rude."
+      },
+      {
+        "speaker": "rooker",
+        "text": "It said faces like it was counting them."
+      }
+    ]
+  },
+  {
+    "id": "c6-xona-again",
+    "lines": [
+      {
+        "text": "The cloister beam is empty. The mouth on the wall is only paint."
+      }
+    ]
+  },
+  {
+    "id": "c6-papers",
+    "lines": [
+      {
+        "text": "Xona's desk is tidy to the point of confession. A satchel is tied in moon-grey ribbon."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Sermons. A courier's route. Receipts for mercury from the Goldwarren."
+      },
+      {
+        "speaker": "lyra",
+        "text": "The Seven Eyes?"
+      },
+      {
+        "speaker": "vicas",
+        "text": "Half of it. The rest names Assam: every sermon, every receipt, the route to a canal shrine."
+      },
+      {
+        "speaker": "rooker",
+        "text": "She was watching him, or helping him. The paper cannot say which."
+      },
+      {
+        "speaker": "vicas",
+        "text": "The Seven Eyes did not wait to ask. Neither will I."
+      }
+    ]
+  },
+  {
+    "id": "c6-papers-again",
+    "lines": [
+      {
+        "text": "The desk is bare but for a ribbon. The satchel is in Lyra's pack."
+      }
+    ]
+  },
+  {
+    "id": "c6-oneeye-academy",
+    "lines": [
+      {
+        "text": "One-Eye sits on the gatepost, his single eye bright."
+      },
+      {
+        "speaker": "one-eye",
+        "text": "Sulfur. Strong now. It runs down to the water. Follow."
+      }
+    ]
+  },
+  {
+    "id": "c6-oneeye-wait",
+    "lines": [
+      {
+        "speaker": "one-eye",
+        "text": "I will be here. Cats do not hurry. Cats arrive."
+      }
+    ]
+  },
+  {
+    "id": "c6-canal-arrive",
+    "lines": [
+      {
+        "text": "One-Eye pads ahead along the quiet canal. Lamplight shakes on the water."
+      },
+      {
+        "text": "At the shrine door a priest stands with his back to them, and the air above him smells of a struck match."
+      }
+    ]
+  },
+  {
+    "id": "c6-sign-canal",
+    "lines": [
+      {
+        "text": "Sign: The Canal Shrine of the Dawnfather. Lamp lit at all hours."
+      }
+    ]
+  },
+  {
+    "id": "c6-assam-meets",
+    "lines": [
+      {
+        "speaker": "assam",
+        "text": "Dawn finds everyone. I hoped it would find you a little later."
+      },
+      {
+        "speaker": "vicas",
+        "text": "You poured the mercury."
+      },
+      {
+        "speaker": "assam",
+        "text": "For a year, a slow cup. The Duchess went soft on the Empire's war, and Emberspost was a good house, built wrong."
+      },
+      {
+        "speaker": "assam",
+        "text": "A puppet duke, a loud mouth, a war to wake the Dawnfather's people. All of it free will. Write that down."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Assam, put it down. Whatever you called up."
+      },
+      {
+        "text": "The censer drops from his hand. Behind him the shrine lamp goes red, and something answers."
+      }
+    ]
+  },
+  {
+    "id": "c6-assam-turns",
+    "lines": [
+      {
+        "text": "Horns push through his hood. His shadow stands up without him, and four devils climb off its edges."
+      },
+      {
+        "speaker": "assam",
+        "text": "The sun is a furnace. I serve a better one!"
+      }
+    ]
+  },
+  {
+    "id": "c6-assam-wait",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "A moment. We should be ready."
+      },
+      {
+        "speaker": "assam",
+        "text": "I will wait. I have always been very good at waiting."
+      }
+    ]
+  },
+  {
+    "id": "c6-b12-start",
+    "lines": [
+      {
+        "speaker": "rooker",
+        "text": "A sermon with fire. Lovely."
+      },
+      {
+        "speaker": "thump",
+        "text": "The devils are his. The man is the one to stop."
+      }
+    ]
+  },
+  {
+    "id": "c6-b12-laugh",
+    "lines": [
+      {
+        "text": "Rooker lets out a laugh that crawls up the shrine wall and into the devils' ears. The minions curl up in fits."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Hideous Laughter. I have been saving it."
+      }
+    ]
+  },
+  {
+    "id": "c6-b12-down",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "Sunlight is for everyone. Even you."
+      },
+      {
+        "text": "Lyra lifts her symbol. The shrine lamp turns gold, and the red goes out of Assam like a drawn thread."
+      }
+    ]
+  },
+  {
+    "id": "c6-b12-defeat",
+    "lines": [
+      {
+        "text": "The canal swallows the sound, and the shrine lamp goes red again. The party gets up anyway. Again!"
+      }
+    ]
+  },
+  {
+    "id": "c6-b12-after",
+    "lines": [
+      {
+        "text": "Assam lies in the lamplight, and the horns are only a priest's grey hair again."
+      },
+      {
+        "speaker": "vicas",
+        "text": "I will take him to the palace. He will be heard properly."
+      },
+      {
+        "speaker": "assam",
+        "text": "...Free will. Mine."
+      },
+      {
+        "text": "Vicas unfolds his wings and carries him off over the roofs, a heavy parcel with a bad conscience."
+      },
+      {
+        "text": "Lyra lifts the censer from the stones. The fire in it has gone out, and it keeps nothing but its weight."
+      }
+    ]
+  }
+]

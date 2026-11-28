@@ -1,0 +1,440 @@
+[
+  {
+    "id": "c6-academy-arrive",
+    "trigger": {
+      "on": "enterMap",
+      "map": "anis-academy"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "academy_known"
+        },
+        {
+          "notFlag": "academy_seen"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-academy-arrive"
+      },
+      {
+        "do": "setFlag",
+        "flag": "academy_seen"
+      }
+    ]
+  },
+  {
+    "id": "c6-xona-first",
+    "trigger": {
+      "on": "interact",
+      "map": "anis-academy",
+      "entity": "xona-body"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-xona-found"
+      },
+      {
+        "do": "giveGear",
+        "gear": "moonweavers-cord"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-magic-mouth"
+      },
+      {
+        "do": "setFlag",
+        "flag": "mouth_heard"
+      }
+    ],
+    "when": {
+      "notFlag": "mouth_heard"
+    }
+  },
+  {
+    "id": "c6-xona-again",
+    "trigger": {
+      "on": "interact",
+      "map": "anis-academy",
+      "entity": "xona-body"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-xona-again"
+      }
+    ]
+  },
+  {
+    "id": "c6-papers-first",
+    "trigger": {
+      "on": "interact",
+      "map": "anis-academy",
+      "entity": "papers"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-papers"
+      },
+      {
+        "do": "giveItem",
+        "item": "xonas-papers"
+      },
+      {
+        "do": "setFlag",
+        "flag": "assam_named"
+      }
+    ],
+    "when": {
+      "notFlag": "assam_named"
+    }
+  },
+  {
+    "id": "c6-papers-again",
+    "trigger": {
+      "on": "interact",
+      "map": "anis-academy",
+      "entity": "papers"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-papers-again"
+      }
+    ]
+  },
+  {
+    "id": "c6-oneeye-academy",
+    "trigger": {
+      "on": "interact",
+      "map": "anis-academy",
+      "entity": "one-eye-academy"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "one-eye-academy",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-oneeye-academy"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "one-eye",
+          "text": "Follow the tressym to the canal?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "setFlag",
+                "flag": "canal_known"
+              },
+              {
+                "do": "warp",
+                "map": "emberspost-canal",
+                "spot": "arrive"
+              },
+              {
+                "do": "say",
+                "dialogue": "c6-canal-arrive"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c6-oneeye-wait"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c6-offering-academy",
+    "trigger": {
+      "on": "interact",
+      "map": "anis-academy",
+      "entity": "offering-academy"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "A servants' marker by the cloister wall, warm under the hand. The party rests."
+          }
+        ]
+      },
+      {
+        "do": "rest"
+      }
+    ]
+  },
+  {
+    "id": "c6-sign-academy",
+    "trigger": {
+      "on": "interact",
+      "map": "anis-academy",
+      "entity": "sign-academy"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Sign",
+            "text": "The Anis Academy. Students admitted by the Vicar. Visitors admitted by nobody."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c6-academy-exit",
+    "trigger": {
+      "on": "step",
+      "map": "anis-academy",
+      "tiles": [
+        {
+          "x": 11,
+          "y": 14
+        },
+        {
+          "x": 12,
+          "y": 14
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "majilis-lobby",
+        "spot": "arrive"
+      }
+    ]
+  },
+  {
+    "id": "c6-offering-canal",
+    "trigger": {
+      "on": "interact",
+      "map": "emberspost-canal",
+      "entity": "offering-canal"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "A weathered marker at the canal's edge. The party rests."
+          }
+        ]
+      },
+      {
+        "do": "rest"
+      }
+    ]
+  },
+  {
+    "id": "c6-sign-canal",
+    "trigger": {
+      "on": "interact",
+      "map": "emberspost-canal",
+      "entity": "sign-canal"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-sign-canal"
+      }
+    ]
+  },
+  {
+    "id": "c6-assam-meets",
+    "trigger": {
+      "on": "interact",
+      "map": "emberspost-canal",
+      "entity": "assam-canal"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "assam-canal",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-assam-meets"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "lyra",
+          "text": "Stop him?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c6-assam-turns"
+              },
+              {
+                "do": "startBattle",
+                "encounter": "canal-shrine"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c6-assam-wait"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c6-canal-exit",
+    "trigger": {
+      "on": "step",
+      "map": "emberspost-canal",
+      "tiles": [
+        {
+          "x": 10,
+          "y": 18
+        },
+        {
+          "x": 11,
+          "y": 18
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "majilis-lobby",
+        "spot": "arrive"
+      }
+    ]
+  },
+  {
+    "id": "c6-b12-start",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "canal-shrine"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-b12-start"
+      }
+    ]
+  },
+  {
+    "id": "c6-b12-laugh",
+    "trigger": {
+      "on": "round",
+      "encounter": "canal-shrine",
+      "round": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-b12-laugh"
+      },
+      {
+        "do": "applyCondition",
+        "tag": "minion",
+        "condition": "asleep",
+        "turns": 3
+      }
+    ]
+  },
+  {
+    "id": "c6-b12-down",
+    "trigger": {
+      "on": "unitDown",
+      "encounter": "canal-shrine",
+      "tag": "assam"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-b12-down"
+      }
+    ]
+  },
+  {
+    "id": "c6-b12-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "canal-shrine"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-b12-defeat"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "canal-shrine"
+      }
+    ]
+  },
+  {
+    "id": "c6-b12-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "canal-shrine"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "b12_done"
+      },
+      {
+        "do": "giveGear",
+        "gear": "assams-censer"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-b12-after"
+      },
+      {
+        "do": "setFlag",
+        "flag": "duchess_back"
+      },
+      {
+        "do": "warp",
+        "map": "emberspost-palace",
+        "spot": "hall-door"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-duchess-back"
+      }
+    ]
+  }
+]

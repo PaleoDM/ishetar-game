@@ -1,0 +1,489 @@
+[
+  {
+    "id": "c6-arrive",
+    "trigger": {
+      "on": "enterMap",
+      "map": "emberspost-palace"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "ch6_hook"
+        },
+        {
+          "notFlag": "c6_arrived"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-arrive"
+      },
+      {
+        "do": "setFlag",
+        "flag": "c6_arrived"
+      }
+    ]
+  },
+  {
+    "id": "c6-flagstone-first",
+    "trigger": {
+      "on": "interact",
+      "map": "emberspost-palace",
+      "entity": "flagstone"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-fall"
+      },
+      {
+        "do": "setFlag",
+        "flag": "passages_open"
+      },
+      {
+        "do": "warp",
+        "map": "palace-passages",
+        "spot": "from-town"
+      }
+    ],
+    "when": {
+      "notFlag": "passages_open"
+    }
+  },
+  {
+    "id": "c6-flagstone-again",
+    "trigger": {
+      "on": "interact",
+      "map": "emberspost-palace",
+      "entity": "flagstone"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-fall-again"
+      },
+      {
+        "do": "warp",
+        "map": "palace-passages",
+        "spot": "from-town"
+      }
+    ]
+  },
+  {
+    "id": "c6-augury",
+    "trigger": {
+      "on": "interact",
+      "map": "emberspost-palace",
+      "entity": "augury-bowl"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "hiccup",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-augury-first"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "lyra",
+          "text": "Ride for the Mushin Majilis?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c6-augury-go"
+              },
+              {
+                "do": "setFlag",
+                "flag": "augury_done"
+              },
+              {
+                "do": "warp",
+                "map": "majilis-lobby",
+                "spot": "arrive"
+              },
+              {
+                "do": "say",
+                "dialogue": "c6-lobby-arrive"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c6-augury-wait"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c6-carriage",
+    "trigger": {
+      "on": "interact",
+      "map": "emberspost-palace",
+      "entity": "carriage"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-carriage"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "lyra",
+          "text": "Ride to the Mushin Majilis?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "warp",
+                "map": "majilis-lobby",
+                "spot": "arrive"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c6-handmaiden",
+    "trigger": {
+      "on": "interact",
+      "map": "emberspost-palace",
+      "entity": "handmaiden"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "handmaiden",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-handmaiden"
+      }
+    ]
+  },
+  {
+    "id": "c6-duchess-first",
+    "trigger": {
+      "on": "interact",
+      "map": "emberspost-palace",
+      "entity": "duchess-c6"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "duchess-c6",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-duchess"
+      },
+      {
+        "do": "setFlag",
+        "flag": "duchess_spoke"
+      }
+    ],
+    "when": {
+      "notFlag": "duchess_spoke"
+    }
+  },
+  {
+    "id": "c6-duchess-again",
+    "trigger": {
+      "on": "interact",
+      "map": "emberspost-palace",
+      "entity": "duchess-c6"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "duchess-c6",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-duchess-again"
+      }
+    ]
+  },
+  {
+    "id": "c6-alba-early",
+    "trigger": {
+      "on": "interact",
+      "map": "emberspost-palace",
+      "entity": "alba"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "alba",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-alba-early"
+      }
+    ],
+    "when": {
+      "notFlag": "duchess_spoke"
+    }
+  },
+  {
+    "id": "c6-alba-board",
+    "trigger": {
+      "on": "interact",
+      "map": "emberspost-palace",
+      "entity": "alba"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "alba",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-alba"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "alba",
+          "text": "Board the Shooting Star?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c6-board"
+              },
+              {
+                "do": "setFlag",
+                "flag": "ch6_done"
+              },
+              {
+                "do": "setFlag",
+                "flag": "ch7_hook"
+              },
+              {
+                "do": "warp",
+                "map": "emberspost-palace",
+                "spot": "gate-inside"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c6-board-no"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c6-sign-passages",
+    "trigger": {
+      "on": "interact",
+      "map": "palace-passages",
+      "entity": "sign-passages"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Sign",
+            "text": "Servants' passage. Do not whistle."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c6-grinder-first",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "palace-passages",
+        "entity": "grinder"
+      },
+      {
+        "on": "interact",
+        "map": "palace-passages",
+        "entity": "grinder-b"
+      }
+    ],
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-grinder"
+      },
+      {
+        "do": "setFlag",
+        "flag": "grinder_seen"
+      }
+    ],
+    "when": {
+      "notFlag": "grinder_seen"
+    }
+  },
+  {
+    "id": "c6-grinder-again",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "palace-passages",
+        "entity": "grinder"
+      },
+      {
+        "on": "interact",
+        "map": "palace-passages",
+        "entity": "grinder-b"
+      }
+    ],
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-grinder-again"
+      }
+    ]
+  },
+  {
+    "id": "c6-scarab-first",
+    "trigger": {
+      "on": "interact",
+      "map": "palace-passages",
+      "entity": "scarab"
+    },
+    "actions": [
+      {
+        "do": "giveItem",
+        "item": "golden-scarab"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-scarab"
+      },
+      {
+        "do": "setFlag",
+        "flag": "scarab_found"
+      },
+      {
+        "do": "setFlag",
+        "flag": "vicas_confessed"
+      }
+    ],
+    "when": {
+      "notFlag": "scarab_found"
+    }
+  },
+  {
+    "id": "c6-scarab-again",
+    "trigger": {
+      "on": "interact",
+      "map": "palace-passages",
+      "entity": "scarab"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-scarab-again"
+      }
+    ]
+  },
+  {
+    "id": "c6-alcove-first",
+    "trigger": {
+      "on": "interact",
+      "map": "palace-passages",
+      "entity": "alcove"
+    },
+    "actions": [
+      {
+        "do": "giveRune",
+        "rune": "rune-of-the-passages"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-alcove"
+      },
+      {
+        "do": "setFlag",
+        "flag": "r5_found"
+      }
+    ],
+    "when": {
+      "notFlag": "r5_found"
+    }
+  },
+  {
+    "id": "c6-alcove-again",
+    "trigger": {
+      "on": "interact",
+      "map": "palace-passages",
+      "entity": "alcove"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-alcove-again"
+      }
+    ]
+  },
+  {
+    "id": "c6-passages-up",
+    "trigger": {
+      "on": "step",
+      "map": "palace-passages",
+      "tiles": [
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "emberspost-palace",
+        "spot": "temple"
+      }
+    ]
+  }
+]

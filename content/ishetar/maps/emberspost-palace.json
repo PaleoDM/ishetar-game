@@ -341,6 +341,25 @@
           }
         ]
       }
+    },
+    {
+      "id": "carriage",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 16,
+        "y": 21
+      },
+      "when": {
+        "all": [
+          {
+            "flag": "augury_done"
+          },
+          {
+            "notFlag": "b12_done"
+          }
+        ]
+      }
     }
   ],
   "spots": {

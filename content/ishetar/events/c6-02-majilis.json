@@ -1,0 +1,416 @@
+[
+  {
+    "id": "c6-rowena-go",
+    "trigger": {
+      "on": "interact",
+      "map": "majilis-lobby",
+      "entity": "rowena-c6"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "rowena-c6",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-rowena-lobby"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "rowena",
+          "text": "Open the chamber doors?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c6-assassins"
+              },
+              {
+                "do": "guestJoin",
+                "hero": "lady-rowena",
+                "level": 6
+              },
+              {
+                "do": "startBattle",
+                "encounter": "mushin-majilis"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c6-rowena-wait"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c6-simbon-after",
+    "trigger": {
+      "on": "interact",
+      "map": "majilis-lobby",
+      "entity": "simbon-lobby"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "simbon-lobby",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-simbon-after"
+      }
+    ],
+    "when": {
+      "flag": "b11_done"
+    }
+  },
+  {
+    "id": "c6-simbon-lobby",
+    "trigger": {
+      "on": "interact",
+      "map": "majilis-lobby",
+      "entity": "simbon-lobby"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "simbon-lobby",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-simbon-lobby"
+      }
+    ]
+  },
+  {
+    "id": "c6-kirin-after",
+    "trigger": {
+      "on": "interact",
+      "map": "majilis-lobby",
+      "entity": "kirin-lobby"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "kirin-lobby",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-kirin-after"
+      }
+    ],
+    "when": {
+      "flag": "b11_done"
+    }
+  },
+  {
+    "id": "c6-kirin-lobby",
+    "trigger": {
+      "on": "interact",
+      "map": "majilis-lobby",
+      "entity": "kirin-lobby"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "kirin-lobby",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-kirin-lobby"
+      }
+    ]
+  },
+  {
+    "id": "c6-noblewoman-after",
+    "trigger": {
+      "on": "interact",
+      "map": "majilis-lobby",
+      "entity": "noblewoman"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "noblewoman",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-noblewoman-after"
+      }
+    ],
+    "when": {
+      "flag": "b11_done"
+    }
+  },
+  {
+    "id": "c6-noblewoman-lobby",
+    "trigger": {
+      "on": "interact",
+      "map": "majilis-lobby",
+      "entity": "noblewoman"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "noblewoman",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-noblewoman-lobby"
+      }
+    ]
+  },
+  {
+    "id": "c6-hearth",
+    "trigger": {
+      "on": "interact",
+      "map": "majilis-lobby",
+      "entity": "hearth"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "A servants' hearth, banked for the night. The party rests."
+          }
+        ]
+      },
+      {
+        "do": "rest"
+      }
+    ]
+  },
+  {
+    "id": "c6-sign-lobby",
+    "trigger": {
+      "on": "interact",
+      "map": "majilis-lobby",
+      "entity": "sign-lobby"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Sign",
+            "text": "The Mushin Majilis. Hats off in session. Dukes on at all times."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c6-door-before",
+    "trigger": {
+      "on": "step",
+      "map": "majilis-lobby",
+      "tiles": [
+        {
+          "x": 9,
+          "y": 12
+        },
+        {
+          "x": 10,
+          "y": 12
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-door-closed"
+      },
+      {
+        "do": "warp",
+        "map": "majilis-lobby",
+        "spot": "arrive"
+      }
+    ],
+    "when": {
+      "notFlag": "b11_done"
+    }
+  },
+  {
+    "id": "c6-door-after",
+    "trigger": {
+      "on": "step",
+      "map": "majilis-lobby",
+      "tiles": [
+        {
+          "x": 9,
+          "y": 12
+        },
+        {
+          "x": 10,
+          "y": 12
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "lyra",
+          "text": "Where to?"
+        },
+        "choices": [
+          {
+            "label": "Anis Academy",
+            "then": [
+              {
+                "do": "warp",
+                "map": "anis-academy",
+                "spot": "from-town"
+              }
+            ]
+          },
+          {
+            "label": "Back to the palace",
+            "then": [
+              {
+                "do": "warp",
+                "map": "emberspost-palace",
+                "spot": "gate-inside"
+              }
+            ]
+          },
+          {
+            "label": "Stay",
+            "then": [
+              {
+                "do": "warp",
+                "map": "majilis-lobby",
+                "spot": "arrive"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "when": {
+      "flag": "b11_done"
+    }
+  },
+  {
+    "id": "c6-b11-start",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "mushin-majilis"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-b11-start"
+      }
+    ]
+  },
+  {
+    "id": "c6-b11-shield",
+    "trigger": {
+      "on": "round",
+      "encounter": "mushin-majilis",
+      "round": 2
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-b11-shield"
+      }
+    ]
+  },
+  {
+    "id": "c6-b11-heal",
+    "trigger": {
+      "on": "round",
+      "encounter": "mushin-majilis",
+      "round": 4
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-b11-heal"
+      }
+    ]
+  },
+  {
+    "id": "c6-b11-hexer",
+    "trigger": {
+      "on": "unitDown",
+      "encounter": "mushin-majilis",
+      "tag": "hexer"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c6-b11-hexer"
+      }
+    ]
+  },
+  {
+    "id": "c6-b11-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "mushin-majilis"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-b11-defeat"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "mushin-majilis"
+      }
+    ]
+  },
+  {
+    "id": "c6-b11-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "mushin-majilis"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "b11_done"
+      },
+      {
+        "do": "setFlag",
+        "flag": "academy_known"
+      },
+      {
+        "do": "guestLeave"
+      },
+      {
+        "do": "warp",
+        "map": "majilis-lobby",
+        "spot": "dais"
+      },
+      {
+        "do": "say",
+        "dialogue": "c6-b11-after"
+      }
+    ]
+  }
+]
