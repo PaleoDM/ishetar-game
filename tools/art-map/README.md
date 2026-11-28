@@ -1144,6 +1144,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Hell hound | `ch1_hell_hound.py` | the hell hound (`enemies/hell-hound.png`), via the death dog's body | the same hound with one head | 0.60-0.66 / 0.25-0.29 | 8-9 |
 | Vessan | `ch1_vessan.py` | Chaz row 0 (the robed wizard), as pass 1 | a robed caster's proportions, the robe to the feet | 0.68-0.79 / 0.16-0.30 | 11-12 |
 | Meris | `ch1_meris.py` | town folk row 3 (the young woman), as pass 1 | a slim young woman in a long dress | 0.70-0.84 / 0.24-0.28 | 11 |
+| Quetzi | `ch1_quetzi.py` | the hydra (`enemies/hydra.png`, map-size frames) | SF2's serpent coiled on the ground, its neck raised | 0.63-0.72 / 0.18-0.28 | 9 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1240,4 +1241,11 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 - **What the user's sprite changed from pass 1:** her hair is up in a bun, not long and loose; the cream blouse replaces the teal shawl; the dress is brown, not rust; and she wears a white apron.
 - **Kept from the base:** the civilian proportions, the long dress, the walk (front and back don't bob; the feet swap under the hem; in profile, a pass and a stride).
 - **Drawn by hand:** the head the way Gertrude's approved one is built (a round skull 13 px wide with the cheeks showing, the bun its own small knot with its own ink, the fringe's ink underside and brow pairs, Lyra A's eyes either side of the nose), a loose strand at each cheek, the puffed sleeves, the baby across her chest with its face at her right arm, her hands round it, the bodice, the apron, and from behind the bun, the apron's bow and its ties.
+
+### Quetzi (`ch1_quetzi.py`)
+
+- **Design source:** `Quetzi *.png`: a feathered serpent, teal scales coiled on the ground, a cream belly up the front of its rising body, a slim dragon's head with a crest of small gold horns and yellow eyes, small hands at its chest, and great golden wings of feathers spread behind it, yellow fading to orange and red at the tips. No sprite of it was drawn before this.
+- **Kept from the base:** the serpent heaped in coils on the ground with its neck raised, and the sway's timing.
+- **Drawn by hand:** the head and its crest, the neck with its cream belly and small hands, the coils as three loops, each its own layer so ink parts them, set off-centre so they read as winding, not stacked (a lit top, a shaded underside, the belly showing beneath), the tail's tip curling up beside them, and the wings in rows of feathers with a fringe of red-orange tips. The wings are a left half mirrored about column 12; in profile, the near wing spreads back with the far wing's tips above it.
+- **The sway:** the neck, head and wings rise 1 px while the coils stay on the ground.
 

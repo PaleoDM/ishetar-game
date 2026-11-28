@@ -132,6 +132,14 @@ CHARS = {
                 "back, brown shoes; the baby in white swaddling cradled in her arms. Pass 1 (npc_meris.py) was the "
                 "PM's guess and is kept as a record.",
     },
+    "quetzi": {
+        "name": "Quetzi", "module": "ch1_quetzi", "orig": "Quetzi", "hero": "lyra",
+        "base": ("enemy", "hydra", [2, 3, "4m", "5m", 4, 5, 0, 1]), "base_name": "the hydra (enemies), map-size frames",
+        "note": "A feathered serpent: teal scales coiled on the ground in three loops with the tail curling up, a cream "
+                "belly up the front of its rising neck, a slim dragon's head with a crest of small gold horns and "
+                "yellow eyes, and great golden wings of feathers spread behind it, yellow fading to orange and red at "
+                "the tips. The sway: the neck, head and wings rise 1 px while the coils stay on the ground.",
+    },
 }
 
 
