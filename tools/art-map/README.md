@@ -1136,7 +1136,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Lemure | `ch1_lemure.py` | the mud man (`enemies/mud-man.png`, map-size frames) | SF2's mud monster: a lumpy brown body, arms hanging clear of it (the golem's sprite in another palette) | 0.66-0.79 / 0.17-0.23 | 6 |
 | Imp | `ch1_imp.py` | the fairy (NPC sheet, band 4, x 195-224, y 350-430) | SF2's small winged flyer: the hover, the dangling legs, wings spread from the back | 0.21-0.30 / 0.10-0.14 | 6-8 |
 | Spined devil | `ch1_spined_devil.py` | the lesser demon (`enemies/lesser-demon.png`, map-size frames) | SF2's winged red demon in a crouch, its wings spread behind it | 0.69-0.81 / 0.23-0.26 | 8-9 |
-| Ogre (club) | `ch1_ogre_club.py` | the cyclops (`enemies/cyclops.png`, map-size frames) | SF2's bald brute: a big head, broad shoulders, short thick legs | 0.71-0.81 / 0.20-0.28 | 8-9 |
+| Ogre (club) | `ch1_ogre_club.py` | the cyclops (`enemies/cyclops.png`, map-size frames) | SF2's bald brute: a big head, broad shoulders, short thick legs | 0.58-0.78 / 0.15-0.30 | 8-9 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1172,9 +1172,10 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 ### Ogre with the club (`ch1_ogre_club.py`)
 
 - **Design source:** `Ogre Club *.png`: a hulking olive-green ogre, a big bald head with small pointed ears, a heavy brow over small eyes, a broad nose, an underbite with two tusks; leather pads on both shoulders and a strap across the bare chest; a belt with a buckle, a leather kilt, bracers, bare feet; a great wooden club over its shoulder.
-- **Kept from the base:** the bald brute's build (a big head on broad shoulders, short thick legs), the side frame's hunch, the walk's timing.
+- **Kept from the base:** the bald brute's build (broad shoulders, short thick legs), the side frame's hunch, the walk's timing.
 - **Drawn by hand:** the head (the brow as an ink bar over each eye, the eyes under its inner end, the broad nose, the tusks out of the underbite), the pads, the strap, the belt and buckle, the kilt's panels, the legs and toenails, the hanging arm with its bracer and fist, the club arm with its fist at the shoulder, and the club behind the head. The head is a left half mirrored about column 12.
 - **The back** mirrors the front's gear about column 12 (`flip12()`), so the club arm and the strap change sides as they would from behind, with the head and the belt repainted from behind; the club crosses the back of the neck in front of the head.
 - **The walk:** front and back, the body bobs 1 px, the left foot steps and the hanging arm swings; in profile, a stride and a pass, the pass 1 px higher.
+- **The PM's note on the first draft** (it read as a hero-sized goblin): redrawn as a hulk as broad as the frame, 23-24 px wide. The leather pads reach the frame's edges, the head sits sunk between the shoulders, a big chest stands over a bigger gut, the arms are like trunks with 5 px fists, and the legs are short and planted wide. The club now lies across the back of the neck above the head, its big end out past the right shoulder and its handle in the raised fist. The side frame's hunch and forward-thrust head take it under the two-character p10 for silhouette (0.58).
 - **This body is shared** by the crossbow ogre and the ogre mage, which import it.
 

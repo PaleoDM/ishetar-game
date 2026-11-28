@@ -32,72 +32,12 @@ PAL = {
     "W": 0xC48C50,  # the club, lit
 }
 ORDER = K.ORDER
-SHADOW = {21: (4, 20), 22: (4, 20), 23: (5, 19)}
+SHADOW = {21: (3, 21), 22: (3, 21), 23: (4, 20)}
 E = K.E
 
-# ---------------------------------------------------------------- down A (base: the cyclops's down)
-# The head: a bald dome, the ears small and pointed, the brow an ink bar over each eye, the eyes single ink pixels
-# under its inner end, the broad nose, the mouth's ink line with the tusks rising out of the underbite. The leather
-# pads, the strap from its left shoulder to its right hip, the belt and buckle, the kilt in panels, thick legs,
-# bare feet. Its right arm hangs with the fist at the kilt; its left is raised, the hand at the shoulder holding
-# the club, which rests behind its head.
 def sym(*half):
     """A front view from its left half and centre column (13 keys a row), mirrored about column 12."""
     return [h + h[:12][::-1][:11] for h in half]
-
-
-HEAD_DOWN = K.rows(1, *sym(
-    "..........SSS",
-    ".........SSSS",
-    "........SSSSS",
-    ".......SS###k",
-    ".......sSS#SS",
-    "........SSSkS",
-    "........s#T##",
-    ".........sksk",
-))
-BODY_DOWN = K.rows(9,
-    ".....LLLLsSsssskLLLL....",
-    "....LLLLlSSsssslLLLlL...",
-    "....LlllSSsssslksLlll...",
-    "....lll#SsSssslsk#lll...",
-    "....Ss#sSsSsslssk#......",
-    "....Ss#ssSsslsssk#......",
-    "....ll#llllllGlllll#....",
-)
-KILT_DOWN = K.rows(16,
-    ".......LLlLLlLLlLLl.....",
-    ".......LLlLLlLLlLLl.....",
-    ".......lLlLllLlllLl.....",
-)
-ARM_HANG = K.rows(13,
-    "....Ss..................",
-    "....Ss..................",
-    "...lllL.................",
-    "...SSss.................",
-    "...sssk.................",
-)
-# its left forearm angles up from the elbow, out at its side, to the fist at the shoulder
-ARM_CLUB = K.rows(8,
-    "................SSs.....",
-    "...............SSssk....",
-    "................lllS....",
-    "..................lSs...",
-    "..................sSsk..",
-    "...................ssk..",
-)
-CLUB_DOWN = K.rows(0,
-    "...LWWW.................",
-    "..LWWWWL................",
-    "..lWWWLLL...............",
-    "..llWWLLLl..............",
-    "....llLWWLl.............",
-    "......llLWWL............",
-    "........llLWL...........",
-    "..........llLW..........",
-    "............llLW........",
-    "..............lL........",
-)
 
 
 def flip12(rows):
@@ -110,92 +50,184 @@ def close_top(rows):
     return ["".join("#" if c not in ".#" else c for c in rows[0])] + list(rows[1:])
 
 
-# up A: from behind. The bald dome and the ears, the nape's folds; the pads, the strap across the back, the belt and
-# the kilt from behind. The club arm is now on the viewer's left, the club across the back of its neck to the upper
-# right, in front of the head.
-HEAD_UP = K.rows(1, *sym(
-    "..........SSS",
-    ".........SSSS",
-    "........SSSSS",
-    ".......SSSSSS",
-    ".......sSSSSs",
-    "........sSSSs",
-    "........ssSss",
-    ".........kkkk",
+# ---------------------------------------------------------------- down A (base: the cyclops's down)
+# A hulk as broad as the frame: the head sunk low between huge shoulders, the leather pads out to the frame's
+# edges, a big chest over a bigger gut, arms like trunks with big fists, short thick legs planted wide. The head:
+# a bald dome, small ears, the brow an ink bar over each eye, the eyes under its inner end, the broad nose, the
+# mouth's ink line with the tusks rising out of the underbite. The strap from its left shoulder to its right hip,
+# the belt and its iron buckle, the kilt in panels, bare feet. Its right arm hangs with the fist at the kilt; its
+# left is raised, the fist on its shoulder gripping the club, which lies over the shoulder and behind its head.
+BODY_DOWN = K.rows(4, *sym(
+    ".......kkSSSS",
+    ".....LLkkSSSS",
+    "....LLLLkSSSS",
+    "...LLLLLksSSS",
+    "..LLLLlLsSSSS",
+    "..LLlllLSSsSS",
+    "..lllll#sSSSs",
+    ".......#sSsss",
+    ".......sSSsss",
+    ".......sSssss",
+    ".......sSsssS",
+    "......lllllll",
+    ".......LLlLLl",
+    ".......LLlLLl",
+    ".......lLllLl",
 ))
-BODY_UP = G.paste(flip12(BODY_DOWN), K.rows(13,
-    "........sSsSssssk.......",
-    "........sssSssssk.......",
-    "........llllllllll......",
-))
+STRAP_DOWN = K.rows(8,
+    "...............Ll.......",
+    "..............Ll........",
+    ".............Ll.........",
+    "............Ll..........",
+    "...........Ll...........",
+    "..........Ll............",
+    ".........Ll.............",
+    "...........GGG..........",
+)
 LEGS_DOWN = K.rows(19,
-    "........sSk...sSk.......",
-    "........sSk...sSk.......",
-    ".......TsSkT.TsSkT......",
+    ".......sSSk...sSSk......",
+    ".......sSSk...sSSk......",
+    "......TsSSkT.TsSSkT.....",
 )
 # the high frame: the left foot steps
 LEGS_DOWN_B = K.rows(19,
-    "........sSk...sSk.......",
-    ".......TsSkT..sSk.......",
-    "..............sSk.......",
+    ".......sSSk...sSSk......",
+    "......TsSSkT..sSSk......",
+    ".............TsSSkT.....",
+)
+HEAD_DOWN = K.rows(4, *sym(
+    ".........SSSS",
+    "........SSSSS",
+    "........S###k",
+    ".......sSS#Sk",
+    "........SSSkS",
+    "........s#T##",
+    ".........sksk",
+    "..........kkk",
+))
+ARM_HANG = K.rows(11,
+    "..sSSs..................",
+    "..sSSk..................",
+    ".sSSsk..................",
+    ".llLll..................",
+    ".lLlll..................",
+    ".SSSsk..................",
+    ".SSssk..................",
+    "..sskk..................",
+)
+ARM_CLUB = K.rows(1,
+    "...............SSs......",
+    "..............SSSssk....",
+    "..............sSsssk....",
+    "...............ssskk....",
+    ".................lLll...",
+    ".................lLll...",
+    "..................sSsk..",
+    "..................sSsk..",
+    "..................sSsk..",
+    "..................ssSsk.",
+    "..................kssk..",
+)
+# the club across the back of its neck, above the sunk head: the big end out past its right shoulder, the
+# handle in the raised fist
+CLUB_DOWN = K.rows(1,
+    ".lWWWLlllllll...........",
+    ".LWWWWWWWWWWWWWl........",
+    ".lLLWWLLLLLLLLLll.......",
+    "..llLLl.................",
 )
 
-# right A: three-quarter, facing right, the stride. The dome, the ear behind the cheek, the brow and one eye, the
-# broad nose at the front, the underbite with its tusk; the near pad, the chest, the strap, the belt, the kilt; the
-# near arm bent, its fist at the front of the shoulder holding the club, which rests on the shoulder and runs back
-# and up behind the head.
-HEAD_SIDE = K.rows(1,
-    "..........SSSS..........",
-    ".........SSSSSss........",
-    "........SSSSSSSsk.......",
-    "........SSSS###Ss.......",
-    ".......kSSkSSS#SSs......",
-    "........SSSSSSkSSS......",
-    "........sSSSS#T##.......",
-    ".........sssskssk.......",
+# up A: from behind. The back of the head sunk between the shoulders, the nape's fold; the pads, the strap across
+# the back, the spine, the belt and the kilt. The club arm is on the viewer's left now, the club over that shoulder
+# and up past the head.
+HEAD_UP = K.rows(4, *sym(
+    ".........SSSS",
+    "........SSSSS",
+    "........SSSSS",
+    ".......sSSSSS",
+    "........sSSSs",
+    "........sssSs",
+    ".........kkkk",
+    "..........kkk",
+))
+BODY_UP = G.paste(BODY_DOWN, K.rows(11,
+    "............k...........",
+    "............k...........",
+    "...........sks..........",
+    "............k...........",
+))
+STRAP_UP = flip12(K.cut(STRAP_DOWN, 15))
+
+# right A: three-quarter, facing right, the stride. The hunched back and the near pad, the head thrust forward
+# and low: the dome, the ear, the brow and one eye, the broad nose, the underbite with its tusk; the chest and the
+# gut out in front, the belt, the kilt; the near arm raised, its fist on the shoulder gripping the club, which
+# lies back over the hunch; the far arm hanging past the gut, its fist below it.
+BODY_SIDE = K.rows(4,
+    "........kSSS............",
+    "....LLLLkSSSS...........",
+    "...LLLLLLkSSSS..........",
+    "..LLLLLLLksSSSS.........",
+    "..LLLLlLLsSSSSSs........",
+    "..LlllllLSSSSsssk.......",
+    "..llllll#sSSSsssk.......",
+    "...ksss##sSSsssssk......",
+    "...kssssssSSssssssk.....",
+    "...ksssssssSsssssssk....",
+    "...ksssssssSssssssk.....",
+    "...lllllllllllGllll.....",
+    "....LLlLLlLLlLLlLL......",
+    "....LLlLLlLLlLLlLL......",
+    "....lLlLllLllLlLll......",
 )
-BODY_SIDE = K.rows(9,
-    ".....LLLLLsSSSSsk.......",
-    "....LLLLLlSSSSsssk......",
-    "....LlllllsSSssssk......",
-    ".....lllllsSsslsssk.....",
-    "......kssSSssslsssk.....",
-    "......ksssssssslssk.....",
-    "......lllllllGllll......",
-    "......LLlLLlLLlLL.......",
-    "......LLlLLlLLlLL.......",
-    "......lLlLllLllLl.......",
+HEAD_SIDE = K.rows(3,
+    "...........SSSS.........",
+    "..........SSSSSSs.......",
+    "..........SSSS##Ss......",
+    "..........kSSSS#SSS.....",
+    "..........SSSSSSkSSs....",
+    "..........sSSSS#T##k....",
+    "...........sssskssk.....",
+    "............kkkkk.......",
 )
 LEGS_SIDE = K.rows(19,
-    ".....sSSk....sSSk.......",
-    "....sSSk......sSSk......",
-    "...TsSSkT....TsSSkT.....",
+    ".....sSSk.....sSSk......",
+    "....sSSk.......sSSk.....",
+    "...TsSSkT.....TsSSkT....",
 )
 # the pass: the feet together under it, the body 1 px higher
 LEGS_SIDE_B = K.rows(18,
-    ".......sSSksSSk.........",
-    ".......sSSksSSk.........",
-    ".......sSSksSSk.........",
-    "......TsSSTsSSkT........",
+    "........sSSksSSk........",
+    "........sSSksSSk........",
+    "........sSSksSSk........",
+    ".......TsSSTsSSkT.......",
 )
-ARM_SIDE = K.rows(9,
-    "............SSSs........",
-    "...........SSsssk.......",
-    "..........lllSs.........",
-    ".........llls...........",
-    "........sSsk............",
-    "........sssk............",
-    ".........kk.............",
+ARM_SIDE = K.rows(2,
+    "........SSSs............",
+    ".......SSSssk...........",
+    ".......sSsssk...........",
+    "......lLll..............",
+    "......lLll..............",
+    ".....sSsk...............",
+    ".....sSsk...............",
+    "....ssSsk...............",
+    "....kssk................",
+)
+FAR_ARM_SIDE = K.rows(11,
+    "..................sSs...",
+    "..................sSsk..",
+    "...................sSsk.",
+    "..................lLll..",
+    "..................lLll..",
+    ".................SSSsk..",
+    ".................SSssk..",
+    "..................sskk..",
 )
 CLUB_SIDE = K.rows(0,
-    "...LWWW.................",
-    "..LWWWWL................",
-    "..lWWWLLL...............",
-    "..llWWLLLl..............",
-    "....llLWWLl.............",
-    "......llLWWL............",
-    "........llLWL...........",
-    "..........llL...........",
+    ".lWWWL..................",
+    ".LWWWWLLl...............",
+    ".lLLWWWLLll.............",
+    "...llLLWWLl.............",
+    ".......llL..............",
 )
 
 
@@ -204,19 +236,20 @@ def lift(*layers):
 
 
 def build():
-    body_down = G.paste(G.paste(BODY_DOWN, KILT_DOWN), LEGS_DOWN)
-    body_up = G.paste(G.paste(BODY_UP, flip12(KILT_DOWN)), flip12(LEGS_DOWN))
+    body_down = G.paste(G.paste(BODY_DOWN, STRAP_DOWN), LEGS_DOWN)
+    body_up = G.paste(G.paste(BODY_UP, STRAP_UP), LEGS_DOWN)
+    body_side = G.paste(BODY_SIDE, LEGS_SIDE)
     fr = {
         "down_a": K.stack(CLUB_DOWN, body_down, HEAD_DOWN, ARM_HANG, ARM_CLUB),
-        "up_a": K.stack(body_up, HEAD_UP, flip12(ARM_HANG), flip12(CLUB_DOWN), flip12(ARM_CLUB)),
-        "right_a": K.stack(CLUB_SIDE, G.paste(BODY_SIDE, LEGS_SIDE), HEAD_SIDE, ARM_SIDE),
+        "up_a": K.stack(flip12(CLUB_DOWN), body_up, HEAD_UP, flip12(ARM_HANG), flip12(ARM_CLUB)),
+        "right_a": K.stack(CLUB_SIDE, FAR_ARM_SIDE, body_side, HEAD_SIDE, ARM_SIDE),
     }
     c, bd, h, ah, ac = lift(CLUB_DOWN, K.cut(body_down, 19), HEAD_DOWN, ARM_HANG, ARM_CLUB)
     fr["down_b"] = close_top(K.stack(c, G.paste(bd, LEGS_DOWN_B), h, G.shift(ah, 0, -1), ac))
-    bu, hu, ahu, cu, acu = lift(K.cut(body_up, 19), HEAD_UP, flip12(ARM_HANG), flip12(CLUB_DOWN), flip12(ARM_CLUB))
-    fr["up_b"] = close_top(K.stack(G.paste(bu, flip12(LEGS_DOWN_B)), hu, G.shift(ahu, 0, -1), cu, acu))
-    cs, bs, hs, as_ = lift(CLUB_SIDE, K.cut(BODY_SIDE, 19), HEAD_SIDE, ARM_SIDE)
-    fr["right_b"] = close_top(K.stack(cs, G.paste(bs, LEGS_SIDE_B), hs, as_))
+    cu, bu, hu, ahu, acu = lift(flip12(CLUB_DOWN), K.cut(body_up, 19), HEAD_UP, flip12(ARM_HANG), flip12(ARM_CLUB))
+    fr["up_b"] = close_top(K.stack(cu, G.paste(bu, flip12(LEGS_DOWN_B)), hu, G.shift(ahu, 0, -1), acu))
+    cs, fs, bs, hs, as_ = lift(CLUB_SIDE, FAR_ARM_SIDE, K.cut(body_side, 18), HEAD_SIDE, ARM_SIDE)
+    fr["right_b"] = close_top(K.stack(cs, fs, G.paste(bs, LEGS_SIDE_B), hs, as_))
     return K.finish(fr, SHADOW)
 
 
