@@ -17,7 +17,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker`, `thump-map-AB.png` with `thump` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with what changed. Thump's also shows both bases. |
 | `npc_<id>.py` | The characters' 8 frames as keyed grids, one file each (`npc_meris.py`, ...; Chapters 2 and 3 from `npc_sprigg.py` on). Each writes `out/npc-<id>-map.png`; add a frame name to print it. |
 | `present_npc.py` | Their review sheets (`python3 -I present_npc.py meris` writes `.snaps/art/map/npc-meris-pass1.png`; `--all` writes every one; an entry can name another module, palette or `mon` prefix for a variant): sprite and base at 8x, 4x and 1x, grass, the old portrait where one exists, the canon and dialogue lines it was designed from, and the measure table. |
-| `mon_<id>.py` | The Chapter 1 monsters' 8 frames as keyed grids, one file each (original designs, not reskins). Each writes `out/mon-<id>-map.png`. |
+| `mon_<id>.py` | The monsters' 8 frames as keyed grids, one file each. Chapter 1's are original designs; the cursed founders (`mon_cursed_sylvari.py`, `mon_cursed_solara.py`) are reskins on Taya, presented by `present_npc.py` with the base check. Each writes `out/mon-<id>-map.png`. |
 | `present_mon.py` | Their review sheets (`python3 -I present_mon.py hellhound` writes `.snaps/art/map/mon-hellhound-pass1.png`): sprite at 8x, 4x and 1x, grass, design lines, the measure table, and an SF2 enemy's map-size frames beside it for size study only. |
 | `present_upfix.py` | The winged up-view fix sheet (`azrael-winged-up-fix.png`): old against new up A and up B. |
 | `cmp.py` | Scratch check while drawing: base and Lyra frames side by side at 8x, 3x and 1x. |
@@ -580,3 +580,37 @@ Sombra joins as Chapter 3's guest (`heroes/sombra.json`, art id `sombra-guest`; 
 - **Ledger:** cream pages in a leather cover, held at her left hip.
 
 **Measured:** silhouette IoU 0.72–0.76 and ink IoU 0.27–0.32 against Sheela r0, inside the range for two different SF2 characters. 10 colours, cluster 2.6 px (SF2's p90), ink share 46%, just under SF2's p10.
+
+### The cursed founders: Sylvari and Solara (`mon_cursed_sylvari.py`, `mon_cursed_solara.py`)
+
+The brief lists them with Chapter 3. The storyboard fights them in Chapter 4's B7, the shrine cellar. They're monsters in `monsters.json` (`cursed-sylvari`, `cursed-solara`), so their sheets carry the `mon-` prefix, but both are reskins with a base, so they're presented by `present_npc.py` with the overlap check.
+
+**Base:** Taya, row 0 (the woman with long hair to the floor and a long dress), for both. The down pair runs low (f6) then high (f7), the up pair high (f0) then low (f1), and the side pair low (f2) then high (f3). Sharing a base makes the sisters read as a pair.
+
+**Design sources:** `monsters.json` (Sylvari: "her gaze turns the living to stone, and her hair has a mind of its own"; Solara: "she was kind once, and some of that still shows"), `c4-cellar.json` ("a medusa and a lamia turn their heads"; "scales flake away like old paint"), and the freed founders in `npcs.json` (elves again: Sylvari keeps the shrine and the books).
+
+**Assumptions (no portrait):**
+- **Sylvari** is a legged medusa (as in D&D), in her old shrine-keeper's robe, faded. Her eyes glow: the gaze is drawn as light pixels, as Vessan's are.
+- **Solara** is a serpent-bodied lamia (the cellar's "scales"), not D&D's lion-bodied one.
+- The Lily is a sun-and-moon shrine (the mosaic, R4). So Sylvari carries silver (the moon) and Solara a faded sunset orange (the sun).
+- The palettes start from the stand-ins: stone grey with green eyes for the medusa, tarnished gold for the lamia.
+
+**Sylvari, repainted or redrawn:**
+- Taya's floor-length hair becomes snakes: two rear from her crown, the rest are locks split by ink that end in two more heads at her shoulders, and from behind, two at her shoulder blades. Each head has a red eye.
+- A grey-green stone face with two glowing eyes over ink hollows.
+- The faded sea-blue robe with a silver collar and cord, scaled stone arms with claws, a ragged hem, scaled toes. Taya's pink hair and dress and her staff are gone.
+
+**Solara, repainted or redrawn:**
+- **Upper body:** copper hair parted in the middle, Lyra A's face with ink eyes (the kindness that still shows), a sunset wrap, and gold-scaled arms.
+- **Serpent body (original):** below the waist, tarnished gold with dark diamonds and a cream belly. From the front it comes down, a back loop shows behind her, the coil crosses the ground, and the tail tip curls up. In profile it curves back from her waist and lies in a wave behind her.
+- **Slither:** in each B frame her upper body rides 1 px higher and the coil swings to the other side. In the down and up views the coil is mirrored about column 12, so her waist stays put.
+- **Overlap fix:** her first front frames sat at 0.86–0.88 silhouette IoU against Taya, at and over the p90: a wide coil on the ground is the long dress's shape. Widening the coil and moving the tail tip out past the dress brought them to 0.80–0.82.
+
+**Measured** (`--base taya:0`):
+
+| | Silhouette IoU | Ink IoU | Colours | Cluster | Ink share |
+|---|---|---|---|---|---|
+| Sylvari | 0.69–0.84 | 0.24–0.32 | 10 | 1.5 px | 46% |
+| Solara | 0.61–0.82 | 0.24–0.34 | 10 | 1.9 px | 48% |
+
+Both sit inside the range for two different SF2 characters. Solara's side frames sit just under the silhouette p10: further from the base.
