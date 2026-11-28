@@ -279,6 +279,19 @@ MONSTERS = {
             "SF2 has no scorpion; its Huge Rat (right) is shown for size only.",
         ],
     },
+    "invisible-stalker": {
+        "name": "Invisible Stalker", "study": "dark-smoke",
+        "note": "An original air hunter as the shimmer that shows when it is seen: a small head with pale eyes sunk into broad shoulders of wind, ink swirls winding across it, arms of gust ending in heavy fists, the lower body a whirlwind that never touches the ground. It starts hidden.",
+        "sources": [
+            "monsters.json: a hunter of air. Nobody has ever seen one. Nobody has",
+            "  needed to twice. Hunter, flying; Unseen Blow (a blow from empty air).",
+            "c5-garden: something larger moves through the topiary, and the leaves",
+            "  bend where it steps. / The stalker's shimmer goes out like a lamp.",
+            "palace-garden: hidden until an ability, damage or adjacency shows it.",
+            "Pale, cool and swirled so it reads as the garden showing through; SF2's",
+            "  Dark Smoke (right) for size.",
+        ],
+    },
 }
 
 

@@ -840,3 +840,11 @@ The two drawing fixes are shared, so the Chapter 1 NPC (`PAL`) changes too: same
 - **Half in another world:** `phase()` scatters cyan glints over the chitin with `mottle()`, thicker toward the top of the frame (the tail and rear), so it reads as fading out at one end. The outline stays pure black.
 - **Walk:** it scuttles: the body and tail ride 1 px up over the legs and claws (front and back); in profile the body rises and the legs ripple a column.
 - **Measured:** 6–7 colours (all one chitin), ink share 49–64% and cluster 1.6 px, inside SF2's range: the legs and joints give the ink plenty to separate. Height 19–23 (low in profile), width 22–23.
+
+### Invisible stalker (`mon_invisible_stalker.py`), original
+
+- **Design:** `monsters.json` ("a hunter of air. Nobody has ever seen one. Nobody has needed to twice"; hunter, flying, Unseen Blow) and `c5-garden.json` ("the leaves bend where it steps"; "the stalker's shimmer goes out like a lamp"). In `palace-garden` it starts hidden until an ability, damage or adjacency shows it, so the sprite is what shows when it's seen: the shimmer.
+- **The drawing:** a hunched shape of wind: a small head with pale yellow eyes sunk between broad shoulders, ink swirls winding across its chest and back (wavy `mon_kit.streaks()` lines and hand-drawn arcs, with a deep blue inside them), arms of gust ending in heavy fists (Unseen Blow), and the lower body narrowing into a whirlwind that ends above the ground, over a small detached shadow. In profile it hunches forward with the near fist thrust ahead and the whirl streaming back and down.
+- **Colour:** air in three pale tones (lit and shade by `mon_kit.light()`), the deep blue and the eyes: nothing warm, so it reads as the garden showing through, and it's apart from the warm or violet monsters around it (the scorpions are violet and pink).
+- **Hover:** each B frame rides 1 px higher and the whirl's tip swings to the other side of the centre line.
+- **Measured:** 5–6 colours, ink share 40–49% (under SF2's p10 on average: a body of wind has few parts, and the swirl lines only partly make up for it), cluster 1.9 px, height 22–23.
