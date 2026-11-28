@@ -1,3 +1,4 @@
+// @ts-nocheck -- a Node-only test (child processes and files); the project has no @types/node
 /**
  * The story script tool (scripts/story-script.mjs): export a chapter to an editable script, import the edits back.
  * Runs the real CLI against a temp copy of the Ishetar content, so the real files are never touched.
