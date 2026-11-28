@@ -43,6 +43,22 @@ NPCS = {
             "  shawl, a rust dress, a sling, the baby held at her chest.",
         ],
     },
+    "hrothgar": {
+        "name": "Hrothgar", "base": ("randolf", 0), "base_name": "Randolf (the dwarf)",
+        "note": "Old Hrothgar, the dwarf who founded Ishetar: bald, a huge white beard with a brass ring, bushy brows, his old general's coat in faded red with brass buttons, a smith's leather apron, a hammer for fitting gear and runes.",
+        "sources": [
+            "canon-reference: Old Hrothgar, dwarf founder of Ishetar, a retired general;",
+            "  drillmaster at the barracks, and the hero of the pit trap (S9).",
+            "npcs.json: a retired dwarf general, founder of Ishetar, a fixture at Dirty",
+            "  Gerty's. He fits gear and runes (D-053 calls him the blacksmith).",
+            "storyboard: gear and runes at Dirty Gerty's in Ch1-2, the barracks armory",
+            "  from Ch3. Voice: gruff and fair.",
+            "c1-services: \"I fit gear and runes. No coin, just a fair hand. Don't thank",
+            "  me, thank the metal.\"",
+            "No portrait exists: a fresh design. The general's coat says the soldier,",
+            "  the apron and hammer say the gear service.",
+        ],
+    },
 }
 
 

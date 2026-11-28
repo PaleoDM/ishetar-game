@@ -314,3 +314,19 @@ First drafts for the morning review, drawn the heroes' way: a base body from Shi
 - The base's blue dress, green collar and swinging arms are gone: her arms hold the baby.
 
 **Measured:** silhouette IoU 0.74–0.84 and ink IoU 0.27–0.32 against town folk r3, inside the range for two different SF2 characters. The silhouette sits in its upper half, because a walking woman in a long dress is the base's shape. Cluster 2.3 px. 12 colours.
+
+### Hrothgar (`npc_hrothgar.py`)
+
+**Base:** Randolf, row 0 (the dwarf with the axe). The down pair runs low (f6) then high (f7), the up pair low then high, and the side pair is a pass (f2, high) and a stride (f3, low). The feet step as Randolf's do.
+
+**Design sources:** no portrait exists, so this is a fresh design. Canon-reference: Old Hrothgar, the dwarf who founded Ishetar, a retired general and drillmaster. `npcs.json`: a fixture at Dirty Gerty's who fits gear and runes (D-053 calls him the blacksmith). The storyboard gives his voice as gruff and fair, and `c1-services.json` has his lines.
+
+**Kept from the base:** the dwarf's proportions (a big head and a wide, short body on short legs), the arms out from the body, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** bald with a lit crown and a shine pixel, grey hair at the temples, bushy white brows, Lyra A's eye row and a big nose. Randolf's red-and-white helmet is gone.
+- **Beard:** huge and white with grey strands, down to his belt, ending in a brass ring. In profile it's its own layer, jutting forward over the chest.
+- **Body:** his old general's coat in faded red with brass buttons, with a smith's leather apron over it, leather bracers and boots.
+- **Hammer:** a smith's hammer, hanging head-down in his right hand. Randolf holds his axe up, so the weapon's shape and place both change. In profile the near arm and the hammer hang behind the beard.
+
+**Measured:** silhouette IoU 0.70–0.81 and ink IoU 0.26–0.31 against Randolf r0, inside the range for two different SF2 characters. Cluster 2.5 px. Ink share 42%, and one front frame (36.9%) sits just under SF2's minimum (37.3%): his front is a wide coat and apron. 11 colours.
