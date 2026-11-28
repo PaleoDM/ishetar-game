@@ -353,6 +353,23 @@
    ]
   },
   {
+   "name": "Chapter 1 characters (drawn by hand, D-188)",
+   "items": [
+    {
+     "name": "Meris",
+     "png": "tools/art-portrait/out/meris-portrait.png",
+     "status": "review",
+     "note": "base turns her head; yours is frontal"
+    },
+    {
+     "name": "Vessan",
+     "png": "tools/art-portrait/out/vessan-portrait.png",
+     "status": "review",
+     "note": "silver hair (sprite) vs dark (painting)"
+    }
+   ]
+  },
+  {
    "name": "Night-run drafts (never shown to you)",
    "glob": "png:tools/art-portrait/out/*-portrait.png",
    "status": "review",
@@ -375,7 +392,10 @@
     "tibbets",
     "rowena",
     "sombra",
-    "@"
+    "@",
+    "night",
+    "meris",
+    "vessan"
    ]
   }
  ]
