@@ -1,0 +1,152 @@
+"""Review sheet for a Chapter 1 monster's map sprite (pass 1). The monsters are original drawings, not reskins,
+so there is no base row: beside the sprite sit the map-size frames of an SF2 enemy of the same kind, for size
+and craft only. The sheet shows the sprite at 8x, 4x and 1x, on the grass patch, the design lines it was drawn
+from, and the measure.py table (its ranges are the heroes'; a beast that is lower or simpler shows up there).
+
+    python3 -I present_mon.py hellhound    ->  ishetar/.snaps/art/map/mon-hellhound-pass1.png
+
+The SF2 frames are read from the local enemy sheet at run time and only shown; the sheet lives in .snaps/.
+"""
+import contextlib
+import importlib
+import io
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.dont_write_bytecode = True
+sys.path.insert(0, HERE)
+from PIL import Image, ImageDraw  # noqa: E402
+
+import grid as G  # noqa: E402
+import measure as M  # noqa: E402
+from present import BG, DIM, F, FM, FS, INK, LABELS, mono, patch, strip_of  # noqa: E402
+
+GAME = os.path.abspath(os.path.join(HERE, "..", ".."))
+ROOT = os.path.abspath(os.path.join(GAME, ".."))
+ENEMIES = os.path.join(ROOT, "art-reference", "sf2", "enemies")
+
+MONSTERS = {
+    "hellhound": {
+        "name": "Hellhound", "study": "hell-hound",
+        "note": "An original black hound with a furnace in its throat: fire in its open jaws, ember-red eyes, embers smoking off its spine, bone claws. Walks as a quadruped: a stride and a gather.",
+        "sources": [
+            "monsters.json: a black hound with a furnace in its throat. Vessan's",
+            "  favourite. Bite and fire breath; immune to burning.",
+            "storyboard: Vessan's hellhounds guard the shrine road (B2, the den); their",
+            "  hearts become the divine fire for Quetzi's soul surgery.",
+            "SF2's Hell Hound (right) is three-headed; this one has one head, so it can",
+            "  stand apart from the death dog's two.",
+        ],
+    },
+}
+
+
+def enemy_frames(name):
+    """The small (map-size) sprites on an SF2 enemy sheet: 8-connected blobs, not the sheet's background
+    colour, whose box fits 26x26; each pasted bottom-centred into a 24x24 cell (oversized ones cropped)."""
+    im = Image.open(os.path.join(ENEMIES, name + ".png")).convert("RGB")
+    W, H = im.size
+    px = im.load()
+    bg = px[0, 0]
+    seen, boxes = set(), []
+    for y in range(H):
+        for x in range(W):
+            if (x, y) in seen or px[x, y] == bg:
+                continue
+            st, pts = [(x, y)], []
+            seen.add((x, y))
+            while st:
+                a, b = st.pop()
+                pts.append((a, b))
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        p = (a + dx, b + dy)
+                        if 0 <= p[0] < W and 0 <= p[1] < H and p not in seen and px[p] != bg:
+                            seen.add(p)
+                            st.append(p)
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            w, h = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
+            if 8 <= w <= 26 and 8 <= h <= 26 and len(pts) > 60:
+                boxes.append((min(ys), min(xs), w, h))
+    out = []
+    for y, x, w, h in sorted(boxes):
+        cell = Image.new("RGBA", (24, 24))
+        src = im.crop((x, y, x + w, y + h)).convert("RGBA")
+        sp = src.load()
+        for j in range(src.height):
+            for i in range(src.width):
+                if sp[i, j][:3] == bg:
+                    sp[i, j] = (0, 0, 0, 0)
+        cell.alpha_composite(src.crop((0, 0, min(24, w), min(24, h))), (max(0, (24 - w) // 2), max(0, 24 - h)))
+        out.append(cell)
+    return out
+
+
+def main(mon):
+    h = MONSTERS[mon]
+    mod = importlib.import_module("mon_" + mon.replace("-", "_"))
+    fr = mod.build()
+    frames = [G.to_image(fr[k], mod.PAL) for k in mod.ORDER]
+    hs = strip_of(frames)
+    study = enemy_frames(h["study"])
+    ss = strip_of(study) if study else Image.new("RGBA", (24, 24))
+    tmp = os.path.join(HERE, "out", "mon-%s-map.png" % mon)
+    os.makedirs(os.path.dirname(tmp), exist_ok=True)
+    hs.save(tmp)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        M.report([tmp])
+    table = buf.getvalue().rstrip().split("\n")
+
+    W, H = 1660, 1300
+    sheet = Image.new("RGBA", (W, H), BG)
+    d = ImageDraw.Draw(sheet)
+    x0 = 32
+    d.text((x0, 14), "%s map sprite, pass 1 (24x24, SF2 order). An original design: no SF2 base" % h["name"], fill=INK, font=F)
+    d.text((x0, 38), h["note"], fill=DIM, font=FS)
+    y = 66
+    d.text((x0, y), "%s, pass 1: 8x" % h["name"], fill=INK, font=FS)
+    y += 18
+    sheet.alpha_composite(G.preview(hs, 8), (x0, y))
+    for i, lab in enumerate(LABELS):
+        d.text((x0 + i * 192 + 4, y + 194), lab, fill=DIM, font=FM)
+    y += 192 + 22
+    d.text((x0, y), "4x and 1x", fill=INK, font=FS)
+    y += 18
+    sheet.alpha_composite(G.preview(hs, 4, grid=False), (x0, y))
+    sheet.alpha_composite(G.preview(hs, 1, grid=False), (x0 + 768 + 24, y + 36))
+    y += 96 + 16
+    d.text((x0, y), "Size and craft study only (SEGA, not a base, not shipped): SF2's %s, its map-size frames at 4x and 1x" % h["study"], fill=DIM, font=FS)
+    y += 18
+    sheet.alpha_composite(G.preview(ss, 4, grid=False), (x0, y))
+    sheet.alpha_composite(G.preview(ss, 1, grid=False), (x0 + ss.width * 4 + 24, y + 36))
+    y += 96 + 16
+
+    top = y
+    d.text((x0, y), "On 3x3 grass: down A at 1x and 4x, right A at 1x", fill=INK, font=FS)
+    p = patch(frames[6])
+    sheet.alpha_composite(p, (x0, y + 22))
+    sheet.alpha_composite(p.resize((288, 288), Image.NEAREST), (x0 + 90, y + 22))
+    sheet.alpha_composite(patch(frames[2]), (x0, y + 102))
+    dx = x0 + 420
+    d.text((dx, y), "Design sources", fill=INK, font=FS)
+    mf = mono()
+    for i, line in enumerate(h["sources"]):
+        d.text((dx, y + 22 + i * 15), line, fill=INK, font=mf)
+    ty = y + 22 + len(h["sources"]) * 15 + 20
+    d.text((dx, ty), "measure.py (a check, not a score; the ranges are SF2's heroes)", fill=INK, font=FS)
+    lines = table[2:]
+    for i, line in enumerate(lines):
+        d.text((dx, ty + 20 + i * 15), line, fill=INK, font=mf)
+    bottom = max(top + 330, ty + 20 + len(lines) * 15 + 20)
+    sheet = sheet.crop((0, 0, W, min(H, bottom)))
+    out = os.path.join(GAME, ".snaps", "art", "map", "mon-%s-pass1.png" % mon)
+    sheet.save(out)
+    print("wrote", out, sheet.size)
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:] or ["hellhound"]
+    for mon in (list(MONSTERS) if args == ["--all"] else args):
+        main(mon)

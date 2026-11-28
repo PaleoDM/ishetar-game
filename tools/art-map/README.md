@@ -17,6 +17,8 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker`, `thump-map-AB.png` with `thump` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with what changed. Thump's also shows both bases. |
 | `npc_<id>.py` | The Chapter 1 characters' 8 frames as keyed grids, one file each (`npc_meris.py`, ...). Each writes `out/npc-<id>-map.png`; add a frame name to print it. |
 | `present_npc.py` | Their review sheets (`python3 -I present_npc.py meris` writes `.snaps/art/map/npc-meris-pass1.png`; `--all` writes every one): sprite and base at 8x, 4x and 1x, grass, the old portrait where one exists, the canon and dialogue lines it was designed from, and the measure table. |
+| `mon_<id>.py` | The Chapter 1 monsters' 8 frames as keyed grids, one file each (original designs, not reskins). Each writes `out/mon-<id>-map.png`. |
+| `present_mon.py` | Their review sheets (`python3 -I present_mon.py hellhound` writes `.snaps/art/map/mon-hellhound-pass1.png`): sprite at 8x, 4x and 1x, grass, design lines, the measure table, and an SF2 enemy's map-size frames beside it for size study only. |
 | `present_upfix.py` | The winged up-view fix sheet (`azrael-winged-up-fix.png`): old against new up A and up B. |
 | `cmp.py` | Scratch check while drawing: base and Lyra frames side by side at 8x, 3x and 1x. |
 
@@ -429,3 +431,15 @@ First drafts for the morning review, drawn the heroes' way: a base body from Shi
 - **Halo:** broken, two tarnished arcs whose middle has rotted away. It's laid behind him with its own ink, at row 1 in every frame: it floats and doesn't bob with the walk.
 
 **Measured:** silhouette IoU 0.72–0.76 and ink IoU 0.22–0.35 against Chaz r0, inside the range for two different SF2 characters. The back frames sit just under the ink p10, which means further from the base. Cluster 2.7 px and ink share 42%, a little under SF2's density. 11 colours.
+
+## Chapter 1 monsters, pass 1 (original designs)
+
+The monsters are drawn from scratch, not reskinned. The enemy sheets' 24×24 frames sit in irregular blocks and have no 8-frame rows for `measure.py --base`. The brief allows either way, and an original needs no overlap check. Each sheet shows the map-size frames of an SF2 enemy of the same kind beside the sprite, found on the sheet by `present_mon.py`, for size and craft only. The measure table's ranges are SF2's heroes', so a beast that's lower or uses fewer colours shows up there as such.
+
+### Hellhound (`mon_hellhound.py`)
+
+- **Design:** from `monsters.json` ("a black hound with a furnace in its throat. Vessan's favourite"; bite and fire breath, immune to burning) and the storyboard (the hounds guard the shrine road, and their hearts become the surgery's divine fire).
+- **The drawing:** a black hound in two fur tones, with fire in its open jaws, ember-red eyes, embers smoking off its spine and bone claws.
+- **Heads:** one. SF2's Hell Hound has three, and the death dog has two, so each of the three reads apart.
+- **Walk:** a quadruped's. The side pair is a stride (legs reaching) and a gather (legs under it, 1 px higher). The front and back pairs bob 1 px and swap legs. The front view's near paws reach a row lower than the far ones, for depth.
+- **Measured:** 7 colours (under the heroes' 8–12: a black dog is mostly two fur tones). Height 18–20, lower than a standing hero. Cluster 2.7 px. One frame's ink share sits just under the heroes' minimum. The highlight is the furnace light, L 219.
