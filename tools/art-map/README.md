@@ -557,3 +557,26 @@ Sombra joins as Chapter 3's guest (`heroes/sombra.json`, art id `sombra-guest`; 
 **The fix is palette-only.** `GUEST_PAL` lifts her two fur tones, `k` from `#383044` to `#544C6C` and `K` from `#6C6484` to `#9C94BC`: a slate fur with a cool sheen, as SF2 draws its dark characters in greys. The pixels are the Chapter 1 sprite's, untouched, and the Chapter 1 palette and build are unchanged. The sheet is `npc-sombra-guest-pass1.png`.
 
 **Open question, not drawn:** as a guest she "strikes true" with a blade (`heroes/sombra.json`, `c3-river.json`), but the sprite still carries the librarian's orb staff and scroll. Giving her a blade means redrawing her hands and the staff layer.
+
+### Jora (`npc_jora.py`)
+
+**Base:** Sheela, row 0 (the lean monk with a ponytail). The down and up pairs run low (f6, f0) then high (f7, f1). The side pair is a stride (f2, low) and a pass (f3, high), kept in Sheela's order.
+
+**Design sources:** canon-reference (a captive Caldrow who later runs the armory and the quartermaster's store), `npcs.json` (shadows Azrael with a machete), `c1-shrine.json` ("Is that the soul-blade? ... Can you teach me?"), `c3-town.json` (the machete on the smithy wall; "Sign for it, or I will know").
+
+**Assumptions (no portrait):**
+- A teal headscarf knotted at the nape. It's practical, it's not Sheela's ponytail, and a bright scarf keeps her near-black hair from sinking into the outline.
+- Warm brown skin, after the stand-in palette.
+- A leather jerkin over a cream shirt with rolled sleeves.
+- The machete always in hand: Azrael's shadow.
+- A ledger at her hip: the counter.
+
+**Kept from the base:** the lean build, the arms held out from the body, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** the scarf with folds, its knot and two tails at the back (they trail behind her in profile), dark hair at her temples and nape, and Lyra A's face. In profile an ink line parts her hair from her face. Sheela's ponytail and blonde hair are gone.
+- **Body:** a leather jerkin laced up the front over the cream shirt, a belt, teal trousers, leather boots. Sheela's green top and blue trousers are gone.
+- **Machete:** hanging blade-down in her right hand (the viewer's left in the front view): a cream edge on grey steel. In profile the near arm and the machete are their own layer.
+- **Ledger:** cream pages in a leather cover, held at her left hip.
+
+**Measured:** silhouette IoU 0.72–0.76 and ink IoU 0.27–0.32 against Sheela r0, inside the range for two different SF2 characters. 10 colours, cluster 2.6 px (SF2's p90), ink share 46%, just under SF2's p10.

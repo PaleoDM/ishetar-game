@@ -189,6 +189,20 @@ NPCS = {
             "  mop; the mouth is one flat ink line; the box's hum is one pixel of glow.",
         ],
     },
+    "jora": {
+        "name": "Jora", "base": ("sheela", 0), "base_name": "Sheela (the monk)",
+        "note": "Jora, the Caldrow quartermaster who shadows Azrael: a teal headscarf knotted at the nape over dark hair, a leather jerkin laced over a cream shirt with rolled sleeves, a machete hanging blade-down in her right hand, the ledger at her left hip, teal trousers, leather boots.",
+        "sources": [
+            "canon-reference: a captive Caldrow (S2) who later runs the armory and the",
+            "  quartermaster's store.",
+            "npcs.json: later shadows Azrael with a machete and runs the quartermaster's store.",
+            "c1-shrine: \"Is that the soul-blade? The one who struck first? ...Can you teach me?\"",
+            "c3-town: \"Jora has already hung a machete on the wall.\" / \"Sign for it, or I",
+            "  will know. I always know.\"",
+            "No portrait exists: a fresh design. The machete says Azrael's shadow, the ledger",
+            "  the counter; the bright scarf keeps her dark hair from sinking into the ink.",
+        ],
+    },
     "sombra-guest": {
         "name": "Sombra (guest)", "module": "npc_sombra", "pal": "GUEST_PAL",
         "base": ("kazin", 0), "base_name": "Kazin (the hooded mage)",
