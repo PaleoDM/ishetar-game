@@ -193,78 +193,197 @@ def finish(g, name):
 
 # ------------------------------------------------------------------ frames
 
+# ------------------------------------------------------------------ pass 2 parts (the user: "the hands come
+# out of the wrong direction of the shoulders"): the upper body is drawn new on joints that follow Gerhalt's
+# arm layout; only the legs keep the base's outline.
+
+# The dragon head, pass 2 (patch 25 x 16): a shorter, defined snout (brow ridge, nostril, mouth line, pale
+# jaw) and a 2 x 2 orange eye at its root.
+HEAD2 = """
+..........######.........
+........##GGGGgg##.......
+.......#GGGGGgggggv#.....
+......#GGGgggggggggvv#...
+.....#G####ggggggggvvv#..
+...###Goo#gggggggggvvvv#.
+..#GGG#oo#ggggggggvvvvv#.
+.#GGGGG##ggggggggvvvvvv#.
+#GGG#GGGggggggggvvvvvv#..
+#GGGGGGGgggggggvvvvvvv#..
+#c######ggggggvvvvvvvv#..
+.#ccccc#gggggvvvvvvvv#...
+..#####ccgggvvvvvvvv#....
+.......#ccggvvvvvv##.....
+........#ccgvvvv##.......
+.........########........
+"""
+
+# A clawed fist raised in guard: pale claws over the knuckles, green fist, the bandaged wrist below.
+FIST_UP = """
+.c.c.c.
+#c#c#c#
+#GGGGg#
+#GGggv#
+#Ggvvv#
+#WwWwW#
+.#####.
+"""
+
+# The punching fist, knuckles forward (left): pale claws at the front, the bandaged wrist behind.
+FIST_PUNCH = """
+.######.
+#cGGGg#W
+c#GGgv#w
+#cGggv#W
+c#Ggvv#w
+#cvvvv#W
+.######.
+"""
+
+
+def head2(g, x, y):
+    """The pass-2 head at patch origin (x, y): two ivory horns swept back, the skull and snout, and a
+    crest of spikes down the back of the neck, each laid with its own ink ring."""
+    B.layer(g, horn(x + 13, y + 2, x + 19, y - 6, 2))
+    B.layer(g, horn(x + 16, y + 3, x + 25, y - 4, 2))
+    spikes = B.new()
+    for sx, sy, ln in ((x + 22, y + 5, 4), (x + 22, y + 9, 4), (x + 20, y + 13, 3)):
+        for i in range(ln):
+            for d in range(-(ln - i) // 2, (ln - i) // 2 + 1):
+                if B.inside(sx + i, sy + d):
+                    spikes[sy + d][sx + i] = "v" if d >= 0 else "G"
+    B.layer(g, spikes)
+    return B.paste(g, HEAD2, x, y)
+
+
+def sleeve(x0, y0, x1, y1, keys="qqRRRrr"):
+    """An olive robe sleeve from the shoulder to the elbow, its own shape, with a rolled cuff."""
+    part = B.segment(x0, y0, x1, y1, keys)
+    for x, y in B.line_pts(int(x1), int(y1), int(x1), int(y1)):
+        pass
+    n = max(abs(x1 - x0), abs(y1 - y0))
+    for i in range(2):
+        t = 1 - i / max(1, n)
+        cx, cy = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+        for d in range(-4, 5):
+            for ax, ay in ((int(round(cx + d)), int(round(cy))), (int(round(cx)), int(round(cy + d)))):
+                if B.inside(ax, ay) and part[ay][ax] in "qRr":
+                    part[ay][ax] = "q" if i == 0 else part[ay][ax]
+    return part
+
+
+def forearm(x0, y0, x1, y1):
+    """A bandaged forearm from the elbow to the wrist: light and shade bands slanting across it."""
+    part = B.segment(x0, y0, x1, y1, "WWww")
+    for y in range(B.N):
+        for x in range(B.N):
+            if part[y][x] in "Ww":
+                part[y][x] = "W" if (x + 2 * y) % 4 < 2 else "w"
+    return part
+
+
+def torso_robe(g, shape, folds, belt, strap_line, satchel_at):
+    """The wrap robe's body, drawn new over a broad frame: shoulders lit on their top rows, my own
+    folds, the rope belt, the satchel's strap, and the satchel."""
+    part = B.new()
+    B.fill(part, shape, "R")
+    robe(part, shape, folds)
+    tops = {}
+    for x, y in shape:
+        tops[x] = min(tops.get(x, 99), y)
+    for x, y in shape:
+        if y <= tops[x] + 1 and part[y][x] in "Rr":
+            part[y][x] = "q"
+    rope(part, belt, min(x for x, y in shape if y == belt), max(x for x, y in shape if y == belt))
+    strap(part, *strap_line, shape)
+    B.layer(g, part)
+    B.paste(g, SATCHEL, *satchel_at)
+    return g
+
+
+def legs(g, ox, oy, trousers, shins, feet, ankles=None, limit=None):
+    hands(g, feet)
+    if ankles:
+        bandage(g, ankles)
+    trousers = B.grow(g, trousers, 2, "r", limit=limit)
+    shaded(g, trousers, "r", "R", "r")
+    scales(g, shins - trousers)
+    scales(g, {(x, y) for x, y in feet if g[y][x] in "gGv"})
+    return g
+
+
+def arm(g, shoulder, elbow, wrist, fist_patch, fist_at, sleeve_keys="qqRRRrr"):
+    B.layer(g, sleeve(*shoulder, *elbow, sleeve_keys))
+    B.layer(g, forearm(*elbow, *wrist))
+    return B.paste(g, fist_patch, *fist_at)
+
+
+# Joints, frame coordinates, for the overlay check (ours) and in the base sprite's own coordinates (base).
+JOINTS = {
+    "idle": {
+        "base": {"near": [(12, 14), (12, 34), (7, 21)], "far": [(30, 15), (31, 31), (19, 21)],
+                 "near leg": [(22, 38), (10, 47), (9, 62)], "far leg": [(22, 38), (30, 48), (35, 62)]},
+        "ours": {"near": [(51, 40), (49, 53), (43, 42)], "far": [(73, 40), (73, 53), (59, 43)],
+                 "near leg": [(62, 59), (50, 68), (49, 83)], "far leg": [(62, 59), (70, 69), (75, 83)]},
+    },
+    "attack": {
+        "base": {"near": [(24, 15), (14, 15), (2, 17)], "far": [(38, 14), (46, 10), (41, 3)],
+                 "near leg": [(38, 32), (30, 44), (30, 56)], "far leg": [(38, 32), (56, 34), (70, 32)]},
+        "ours": {"near": [(44, 47), (33, 49), (19, 50)], "far": [(61, 44), (69, 40), (72, 28)],
+                 "near leg": [(58, 61), (54, 75), (57, 86)], "far leg": [(58, 61), (77, 62), (92, 60)]},
+    },
+}
+
+
 def idle():
     ox, oy = BASE_AT["idle"]
     g = B.from_base("gerhalt", 0, BASE_KEYS, ox, oy)
-    B.erase(g, {(x + ox, y + oy) for x in range(12, 31) for y in range(0, 12)})
-    fore = P(ox, oy, (4, 15), (12, 15), (12, 25), (4, 25))
-    hand = P(ox, oy, (5, 24), (14, 24), (14, 37), (5, 37))
-    back_fore = P(ox, oy, (27, 26), (40, 26), (40, 31), (27, 31))
-    back_hand = P(ox, oy, (19, 29), (27, 29), (27, 38), (19, 38))
-    torso = P(ox, oy, (9, 11), (40, 11), (40, 26), (38, 38), (12, 38), (12, 26), (9, 15))
-    trousers = P(ox, oy, (6, 37), (38, 37), (38, 50), (4, 50))
-    shins = P(ox, oy, (4, 49), (38, 49), (38, 62), (4, 62))
-    ankles = P(ox, oy, (3, 62), (40, 62), (40, 65), (3, 65))
-    feet = P(ox, oy, (0, 64), (44, 64), (44, 71), (0, 71))
-    low = {(x, y) for x in range(B.N) for y in range(84, 92) if g[y][x] == "#" and not any(
-        B.inside(x + a, y + b) and g[y + b][x + a] not in ".#" for a, b in B.NB4)}
-    B.erase(g, low)
-    hands(g, hand | back_hand | feet)
-    bandage(g, fore | back_fore | ankles)
-    # the wrap robe and the trousers hang looser than the wolfman's vest and breeches: Vicas is broad
-    torso = B.grow(g, torso - hand - back_hand - fore - back_fore, 3, "R",
-                   limit=P(ox, oy, (6, 10), (44, 10), (44, 40), (8, 40)))
-    trousers = B.grow(g, trousers, 2, "r", limit=P(ox, oy, (2, 37), (42, 37), (42, 52), (0, 52)))
-    robe(g, torso,
-         [((54, 33), (64, 58)), ((60, 33), (70, 50)), ((66, 34), (74, 46)), ((52, 40), (56, 56))])
-    shaded(g, trousers, "r", "R", "r")
-    scales(g, shins)
-    scales(g, {(x, y) for x, y in feet if g[y][x] in "gGv"})
-    rope(g, oy + 36, ox + 10, ox + 38)
-    strap(g, 52, 34, 74, 56, torso)
+    B.erase(g, {(x, y) for x in range(30, 96) for y in range(0, 59)})
+    B.erase(g, {(x, y) for x in range(B.N) for y in range(84, 92) if g[y][x] == "#" and not any(
+        B.inside(x + a, y + b) and g[y + b][x + a] not in ".#" for a, b in B.NB4)})
+    legs(g, ox, oy, P(ox, oy, (6, 37), (38, 37), (38, 50), (4, 50)), P(ox, oy, (4, 49), (38, 49), (38, 62), (4, 62)),
+         P(ox, oy, (0, 64), (44, 64), (44, 71), (0, 71)), P(ox, oy, (3, 62), (40, 62), (40, 65), (3, 65)),
+         limit=P(ox, oy, (2, 37), (42, 37), (42, 52), (0, 52)))
     B.outline(g, colour_only=True)
     B.shadow(g, 88, [(44, 84), (40, 88), (42, 86), (50, 78)])
-    B.paste(g, SATCHEL, 74, 54)
-    head(g, 44, 22)
+    # the far arm first: its sleeve at the far shoulder, the bandaged forearm crossing to a raised fist
+    B.layer(g, sleeve(73, 40, 73, 53, "qRRRrrr"))
+    shape = B.poly_pts([(50, 38), (57, 36), (68, 36), (75, 38), (78, 43), (77, 58), (74, 62), (51, 62),
+                        (48, 58), (47, 43)])
+    torso_robe(g, shape, [((55, 40), (71, 58)), ((60, 38), (74, 50)), ((66, 38), (76, 46)), ((52, 46), (55, 60))],
+               57, (56, 38, 75, 55), (74, 54))
+    B.layer(g, forearm(73, 53, 62, 47))
+    B.paste(g, FIST_UP, 56, 40)
+    # the near arm: the sleeve at the near shoulder, the forearm rising to the guard fist
+    arm(g, (51, 40), (49, 53), (45, 46), FIST_UP, (40, 39))
+    head2(g, 47, 22)
     return finish(g, "idle")
 
 
 def attack():
     ox, oy = BASE_AT["attack"]
     g = B.from_base("gerhalt", 3, BASE_KEYS, ox, oy)
-    B.erase(g, {(x + ox, y + oy) for x in range(15, 34) for y in range(0, 20)})
-    fist = P(ox, oy, (0, 12), (8, 12), (8, 24), (0, 24))
-    fore = P(ox, oy, (8, 12), (18, 12), (18, 24), (8, 24))
-    up_fist = P(ox, oy, (34, 0), (48, 0), (48, 7), (34, 7))
-    up_fore = P(ox, oy, (34, 6), (46, 6), (46, 13), (34, 13))
-    torso = P(ox, oy, (18, 10), (50, 6), (50, 34), (28, 36), (18, 22))
-    trousers = P(ox, oy, (26, 30), (60, 26), (62, 40), (44, 44), (28, 46))
-    shins = P(ox, oy, (26, 44), (46, 44), (46, 58), (26, 58)) | P(ox, oy, (58, 24), (76, 24), (76, 42), (58, 42))
-    feet = P(ox, oy, (24, 56), (48, 56), (48, 63), (24, 63))
-    low = {(x, y) for x in range(B.N) for y in range(84, 92) if g[y][x] == "#" and not any(
-        B.inside(x + a, y + b) and g[y + b][x + a] not in ".#" for a, b in B.NB4)}
-    B.erase(g, low)
-    hands(g, fist | up_fist | feet)
-    bandage(g, fore | up_fore)
-    torso = B.grow(g, torso - fist - fore - up_fist - up_fore, 3, "R",
-                   limit=P(ox, oy, (16, 6), (54, 2), (54, 38), (26, 40), (16, 24)))
-    trousers = B.grow(g, trousers - torso, 2, "r", limit=P(ox, oy, (22, 26), (64, 22), (66, 44), (44, 48), (24, 50)))
-    robe(g, torso,
-         [((42, 40), (52, 62)), ((48, 38), (60, 54)), ((54, 37), (66, 48)), ((40, 46), (44, 60))])
-    shaded(g, trousers - torso, "r", "R", "r")
-    scales(g, shins - trousers - torso)
-    B.shadow(g, 88, [(42, 80), (38, 84), (40, 82), (48, 74)])
-    scales(g, {(x, y) for x, y in feet if g[y][x] in "gGv"})
-    rope(g, oy + 33, ox + 26, ox + 52)
-    strap(g, 46, 38, 66, 62, torso)
+    B.erase(g, {(x, y) for x in range(0, 68) for y in range(0, 59)})
+    B.erase(g, {(x, y) for x in range(68, 96) for y in range(0, 52)})
+    B.erase(g, {(x, y) for x in range(B.N) for y in range(84, 92) if g[y][x] == "#" and not any(
+        B.inside(x + a, y + b) and g[y + b][x + a] not in ".#" for a, b in B.NB4)})
+    legs(g, ox, oy, P(ox, oy, (26, 30), (60, 26), (62, 40), (44, 44), (28, 46)),
+         P(ox, oy, (26, 44), (46, 44), (46, 58), (26, 58)) | P(ox, oy, (58, 24), (76, 24), (76, 42), (58, 42)),
+         P(ox, oy, (24, 56), (48, 56), (48, 63), (24, 63)),
+         limit=P(ox, oy, (22, 26), (64, 22), (66, 44), (44, 48), (24, 50)))
     B.outline(g, colour_only=True)
-    B.paste(g, SATCHEL, 63, 60)
-    head(g, 29, 31)
-    # Vicas's own lunge (the D-103 overlap fix): the body leans 7 px further into the punch, and the
-    # kicked leg swings 5 px further back
-    g = B.lean(g, 62, 30, -7)
-    g = B.shear(g, 60, 91, 5, 60, 95)
+    g = B.shear(g, 54, 74, 5, 66, 95)  # the kicked leg swings further back (the front foot stays whole)
     B.reshadow(g, [(42, 80), (38, 84), (40, 82), (48, 74)])
+    # the rear arm, cocked high behind the head: its root covered by the torso
+    B.layer(g, sleeve(61, 44, 69, 40, "qRRRrr"))
+    B.layer(g, forearm(69, 40, 72, 32))
+    B.paste(g, FIST_UP, 69, 25)
+    shape = B.poly_pts([(38, 46), (46, 42), (58, 40), (65, 44), (67, 57), (63, 62), (43, 62), (38, 55)])
+    torso_robe(g, shape, [((45, 46), (60, 61)), ((51, 43), (64, 55)), ((57, 42), (66, 50)), ((41, 50), (44, 60))],
+               58, (47, 44, 63, 60), (61, 57))
+    # the punching arm: out of the near shoulder, under the snout, the fist the furthest point forward
+    arm(g, (44, 47), (33, 49), (25, 50), FIST_PUNCH, (16, 47), "qqRRRr")
+    head2(g, 38, 27)
     return finish(g, "attack")
 
 

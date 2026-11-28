@@ -406,3 +406,27 @@ Further from Luke than most pairs of different characters, as expected, since on
 - **Cast (vessan-judgment and vessan-nova):** both arms raised in a V with the sleeves fallen back, light gathering in both hands, the halo blazing with rays round it, the eyes glaring.
 
 **Measured** (`python3 -I measure.py vessan`): against the necromancer, silhouette 0.43–0.53, ink 0.09–0.10. 87 px tall with the halo, over SF2's p90 for heroes (81): he's the boss.
+
+## Vicas, pass 2 (the user: "the hands come out of the wrong direction of the shoulders")
+
+Pass 1's arms had no shoulder-elbow-fist line: the punch fist sat at the snout's tip, the rear fist read as part of the crest, and the idle guard was swallowed by the robe. Pass 2 draws the whole upper body new, on joints that follow Gerhalt's arm layout. Only the legs keep the base's outline.
+
+- **Arms:** each is a robe sleeve from the shoulder to the elbow (its own shape, with a rolled cuff), a bandaged forearm, and a clawed fist with a bandaged wrist. Each is laid with its own ink ring.
+  - **Idle:** the raised two-fist monk guard. Both forearms rise out of the sleeves to fists at chin height. The far forearm crosses in front.
+  - **Attack:** the punching arm runs from the near shoulder under the snout, and its fist is the furthest point forward. The rear fist is cocked high behind the head, right of the horns, and its arm's root is covered by the torso.
+- **Head:** a shorter, defined snout (brow ridge, nostril, mouth line, pale jaw) and a 2×2 orange eye that reads at 1x.
+- **Robe:** the wrap robe drawn over a broad frame, its shoulders lit on their top rows. My own folds, the rope belt, and the satchel on its strap. The sleeves are separate shapes.
+- **Frames:** idle and attack only. Melee heroes have no cast.
+
+**Joints** (`python3 -I joints.py vicas`): every arm and leg is connected, 100% of each line on the figure.
+
+| Frame | Near arm: shoulder, elbow, fist | Far arm: shoulder, elbow, fist |
+|---|---|---|
+| idle | (51,40), (49,53), (43,42) | (73,40), (73,53), (59,43) |
+| attack | (44,47), (33,49), (19,50) | (61,44), (69,40), (72,28) |
+
+**Measured:**
+- idle against Gerhalt 0: silhouette 0.66, ink 0.21
+- attack against Gerhalt 3: silhouette 0.54, ink 0.14
+
+Both are inside the range for an SF2 character's closest other character in a similar pose.

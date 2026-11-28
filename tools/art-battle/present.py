@@ -79,7 +79,7 @@ def main(hero, title, note, map_frames=(0, 6, 4)):
     y += 28
     d.text((x0, y), note, fill=DIM, font=FS)
     y += 26
-    d.text((x0, y), "%s, pass 1, 4x: %s (96x96 frames; the feet stand on row 92)" % (hero.capitalize(), ", ".join(names)), fill=INK, font=FS)
+    d.text((x0, y), "%s, %s, 4x: %s (96x96 frames; the feet stand on row 92)" % (hero.capitalize(), PASS.get(hero, "pass 1").replace("pass", "pass "), ", ".join(names)), fill=INK, font=FS)
     y += 20
     sheet.alpha_composite(framed(ims, 4), (x0, y))
     y += 384 + 14
@@ -133,11 +133,21 @@ def main(hero, title, note, map_frames=(0, 6, 4)):
         sheet.alpha_composite(Image.open(por).convert("RGBA").resize((300, 300), Image.LANCZOS), (dx, dy + 18))
         dy += 300 + 30
     sheet = sheet.crop((0, 0, W, max(bottom, dy)))
-    out = os.path.join(GAME, ".snaps", "art", "battle", "%s-battle-pass1.png" % hero)
+    # the joint overlay panel (required on every sheet): base and ours with their joints, one line per arm
+    import joints as J
+    jp, _ = J.panel(m, fr)
+    if jp:
+        full = Image.new("RGBA", (max(W, jp.width), sheet.height + jp.height + 10), BG)
+        full.alpha_composite(sheet, (0, 0))
+        full.alpha_composite(jp, (0, sheet.height + 10))
+        sheet = full
+    out = os.path.join(GAME, ".snaps", "art", "battle", "%s-battle-%s.png" % (hero, PASS.get(hero, "pass1")))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     sheet.save(out)
     print("wrote", out, sheet.size)
 
+
+PASS = {"vicas": "pass2", "lyra": "pass2"}  # which sheet name a hero's current pass writes
 
 HEROES = {
     "lyra": ("Lyra attack-scene sprite, reskin pass 1 (96x96, facing left, three-quarters from behind). "
@@ -162,10 +172,10 @@ HEROES = {
               "Base body: Shining Force II Jaha, warrior row (pose and the squat proportions only; Thump B)",
               "Repainted: a curly orange mop where Jaha's helmet was (no beard), a pointed ear, the red squirrel on his far shoulder, the layered leaf mantle, "
               "a green tunic, striped arm wraps, brown trousers and boots, the leafy branch staff. Cast: the idle body with the front arm redrawn, the staff raised, green sparks."),
-    "vicas": ("Vicas attack-scene sprite, reskin pass 1 (96x96, facing left, three-quarters from behind). "
-              "Base body: Shining Force II Gerhalt, wolfman row (pose and proportions only)",
-              "Repainted: a dragon head with the snout reaching past the skull, the orange eye, ivory horns swept back and a spiked neck crest (Gerhalt's bandana and wolf ears are gone), "
-              "the olive wrap robe with new folds, a rope belt, the satchel on its strap, bandaged forearms, bare green clawed hands, olive trousers, scaled shins and clawed feet."),
+    "vicas": ("Vicas attack-scene sprite, reskin pass 2 (96x96, facing left, three-quarters from behind). "
+              "Base body: Shining Force II Gerhalt, wolfman row (pose, arm layout and proportions only)",
+              "Pass 2: the upper body drawn new on joints that follow Gerhalt's arms: a raised two-fist guard at idle; a straight punch from the near shoulder under a shorter snout, "
+              "the fist the furthest point forward, the rear fist cocked high behind the head. Broad wrap robe with its own shoulders and sleeves, rope belt, satchel; bandaged forearms, clawed fists."),
     "sprigg": ("Elder Sprigg attack-scene sprite, reskin pass 1 (96x96, facing left, three-quarters from behind). "
                "Base body: Shining Force II Jaha, gladiator row (pose and the squat proportions only)",
                "Repainted after his map sprite: a crest of four lichen-tipped fronds and a mossy sage head where the plumed helmet was, white lichen beard strands past the cheek, "

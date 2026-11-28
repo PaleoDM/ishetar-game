@@ -539,3 +539,36 @@ def trim_front(g, y0, y1, xa, xb):
         for x in range(0, e):
             g[y][x] = "."
     return outline(g, colour_only=True)
+
+
+def segment(x0, y0, x1, y1, keys):
+    """A limb segment from (x0, y0) to (x1, y1) on a new part, as wide as `keys` (one key per step
+    across, lit side first). Layer it so its ink ring parts it from what it crosses."""
+    import math
+    part = new()
+    n = max(1, int(math.ceil(max(abs(x1 - x0), abs(y1 - y0)))))
+    dx, dy = x1 - x0, y1 - y0
+    ln = math.hypot(dx, dy) or 1
+    px, py = -dy / ln, dx / ln  # across the limb
+    if px > 0 or (px == 0 and py > 0):
+        px, py = -px, -py  # the lit side faces up/left
+    half = (len(keys) - 1) / 2
+    for i in range(n * 2 + 1):
+        t = i / (n * 2)
+        cx, cy = x0 + dx * t, y0 + dy * t
+        for j, k in enumerate(keys):
+            o = j - half
+            x, y = int(round(cx + px * o)), int(round(cy + py * o))
+            if inside(x, y):
+                part[y][x] = k
+    return part
+
+
+def connected(g, chain, need=0.9):
+    """Does a joint chain (shoulder, elbow, ..., fist) run through the figure? Each segment is sampled
+    pixel by pixel; it counts as connected if at least `need` of the samples are opaque."""
+    pts = []
+    for (ax, ay), (bx, by) in zip(chain, chain[1:]):
+        pts += line_pts(int(ax), int(ay), int(bx), int(by))
+    hit = sum(1 for x, y in pts if inside(x, y) and g[y][x] != ".")
+    return hit / max(1, len(pts)) >= need, hit / max(1, len(pts))
