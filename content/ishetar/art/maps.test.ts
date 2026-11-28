@@ -12,6 +12,7 @@ interface Layout {
   rows: string[];
   entities?: { id: string; kind: string; art?: string; at: { x: number; y: number }; when?: unknown }[];
   spots?: Record<string, { x: number; y: number }>;
+  patches?: { at: { x: number; y: number }; rows: string[] }[];
   heroStarts?: { x: number; y: number }[];
   enemies?: { monster: string; x: number; y: number }[];
   waves?: { enemies: { monster: string; x: number; y: number }[] }[];
@@ -36,12 +37,19 @@ function reach(l: Layout, from: { x: number; y: number }, blocked: ReadonlySet<s
   return seen;
 }
 
+/** The map with its story patches applied (a patch is the river turned to Water Walk: its `when` is a story beat, done by the end). */
+const patched = (l: Layout): Layout => {
+  const rows = l.rows.map((r) => r.split(''));
+  for (const p of l.patches ?? []) p.rows.forEach((pr, dy) => [...pr].forEach((ch, dx) => (rows[p.at.y + dy][p.at.x + dx] = ch)));
+  return { ...l, rows: rows.map((r) => r.join('')) };
+};
+
 const maps = Object.values(import.meta.glob('../maps/*.json', { eager: true, import: 'default' }) as Record<string, Layout>);
 const encounters = Object.values(import.meta.glob('../encounters/*.json', { eager: true, import: 'default' }) as Record<string, Layout>);
 
 describe('ishetar maps and battle layouts', () => {
-  it('has the Chapter 1 and 2 field maps', () => {
-    expect(maps.map((m) => m.id).sort()).toEqual(['ishetar-town', 'red-vale', 'shrine-road', 'vegepygmy-village']);
+  it('has the Chapter 1 to 3 field maps', () => {
+    expect(maps.map((m) => m.id).sort()).toEqual(['ishetar-town', 'myreshade', 'red-vale', 'restful-lily', 'shrine-road', 'vegepygmy-village']);
   });
 
   for (const l of [...maps, ...encounters]) {
@@ -63,8 +71,9 @@ describe('ishetar maps and battle layouts', () => {
     for (const m of maps) {
       const start = m.id === 'ishetar-town' ? m.spots!.start : m.spots!['from-town'];
       // story gates (a marker with a `when`) are open once their beat is done; the Red Vale's own test holds them shut
-      const solid = new Set((m.entities ?? []).filter((e) => e.kind !== 'npc' && !(m.id === 'red-vale' && e.when)).map((e) => `${e.at.x},${e.at.y}`));
-      const r = reach(m, start, solid);
+      const gated = m.id === 'red-vale' || m.id === 'myreshade'; // the Myreshade's gates hold in their own test below
+      const solid = new Set((m.entities ?? []).filter((e) => e.kind !== 'npc' && !(gated && e.when)).map((e) => `${e.at.x},${e.at.y}`));
+      const r = reach(patched(m), start, solid);
       for (const [id, p] of Object.entries(m.spots!)) {
         if (solid.has(`${p.x},${p.y}`)) continue; // an entity stands on it (the ogre toll's own spot)
         expect(r.has(`${p.x},${p.y}`), `${m.id} spot ${id} at ${p.x},${p.y}`).toBe(true);
@@ -114,5 +123,24 @@ describe('ishetar maps and battle layouts', () => {
     open = new Set(held);
     open.delete(`${ent('banner-dead').x},${ent('banner-dead').y}`);
     expect(reach(m, m.spots!['from-town'], open).has(`${village.x},${village.y}`)).toBe(true);
+  });
+
+  it('the Myreshade: the river needs Water Walk, and the satyrs hold the switchbacks until both camps are dealt with', () => {
+    const m = maps.find((x) => x.id === 'myreshade')!;
+    const ent = (id: string) => m.entities!.find((e) => e.id === id)!.at;
+    const key = (p: { x: number; y: number }) => `${p.x},${p.y}`;
+    const at = (id: string) => key(m.spots![id]);
+    // without Water Walk the south bank is out of reach (the broken bridge has a gap)
+    const dry = reach(m, m.spots!['from-town']);
+    expect(dry.has(at('south-bank'))).toBe(false);
+    // with it, the south bank opens, but the satyrs stand across the hillside road
+    const wet = patched(m);
+    const held = new Set([key(ent('satyrs-a')), key(ent('satyrs-b'))]);
+    const shut = reach(wet, m.spots!['from-town'], held);
+    expect(shut.has(at('south-bank'))).toBe(true);
+    expect(shut.has(at('from-lily'))).toBe(false);
+    // each camp alone still holds the road; with both gone it is open
+    for (const one of ['satyrs-a', 'satyrs-b']) expect(reach(wet, m.spots!['from-town'], new Set([key(ent(one))])).has(at('from-lily')), one).toBe(false);
+    expect(reach(wet, m.spots!['from-town']).has(at('from-lily'))).toBe(true);
   });
 });

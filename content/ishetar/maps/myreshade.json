@@ -1,0 +1,167 @@
+{
+  "id": "myreshade",
+  "name": "The Myreshade",
+  "kind": "overland",
+  "rows": [
+    "TTTTTTTTTTT==TTTTTTTTTTT",
+    "T..........==..........T",
+    "T.f.....,..==.......,..T",
+    "T..,.......==..........T",
+    "T..........==..,.......T",
+    "T.....,....==......f...T",
+    "T..........==..........T",
+    "T..........==.....,....T",
+    "T...,......==........f.T",
+    "T..........==...,......T",
+    "T..........==..........T",
+    "T~~~~~~~~~~bb~~~~~~~~~~T",
+    "T~~~~~~~~~~~~~~~~~~~~~~T",
+    "T~~~~~~~~~~~~~~~~~~~~~~T",
+    "T~~~~~~~~~~bb~~~~~~~~~~T",
+    "T..........==..........T",
+    "T...,......==.,.....f..T",
+    "T..........==...,......T",
+    "T......,...==..........T",
+    "T.f........==......,...T",
+    "T..........==..........T",
+    "TTTTTTTTTTT==TTTTTTTTTTT",
+    "TTTTTTTTTTT========TTTTT",
+    "TTTTTTTTTTTTTTTTTT=TTTTT",
+    "TTTTTTTTTTTTTTTTTT=TTTTT",
+    "TTTTTT=============TTTTT",
+    "TTTTTT=TTTTTTTTTTTTTTTTT",
+    "TTTTTT=========TTTTTTTTT",
+    "TTTTTTTTTTTTTT=TTTTTTTTT",
+    "TTTTTTTTTTTTTT=TTTTTTTTT",
+    "TTTTTTTTTTT====TTTTTTTTT",
+    "TTTTTTTTTTT==TTTTTTTTTTT",
+    "TTTTTTTTTTT==TTTTTTTTTTT",
+    "TTTTTTTTTTT==TTTTTTTTTTT",
+    "TTTTTTTTTTT==TTTTTTTTTTT",
+    "TTTTTTTTTTT==TTTTTTTTTTT"
+  ],
+  "patches": [
+    {
+      "when": {
+        "flag": "ford_ready"
+      },
+      "at": {
+        "x": 1,
+        "y": 11
+      },
+      "rows": [
+        "wwwwwwwwwwwwwwwwwwwwww",
+        "wwwwwwwwwwwwwwwwwwwwww",
+        "wwwwwwwwwwwwwwwwwwwwww",
+        "wwwwwwwwwwwwwwwwwwwwww"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "sign-bridge",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 10,
+        "y": 10
+      }
+    },
+    {
+      "id": "offering-myreshade",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 13,
+        "y": 8
+      }
+    },
+    {
+      "id": "sombra-bank",
+      "kind": "npc",
+      "npc": "sombra",
+      "at": {
+        "x": 9,
+        "y": 9
+      },
+      "facing": "right",
+      "when": {
+        "notFlag": "ford_ready"
+      }
+    },
+    {
+      "id": "croc-pack",
+      "kind": "marker",
+      "art": "giant-crocodile",
+      "at": {
+        "x": 12,
+        "y": 11
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "b6_done"
+      }
+    },
+    {
+      "id": "snake-pack",
+      "kind": "marker",
+      "art": "giant-snake",
+      "at": {
+        "x": 8,
+        "y": 11
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "b6_done"
+      }
+    },
+    {
+      "id": "satyrs-a",
+      "kind": "marker",
+      "art": "satyr",
+      "at": {
+        "x": 18,
+        "y": 24
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "satyrs_a_done"
+      }
+    },
+    {
+      "id": "satyrs-b",
+      "kind": "marker",
+      "art": "satyr",
+      "at": {
+        "x": 6,
+        "y": 26
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "satyrs_b_done"
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 12,
+      "y": 2,
+      "facing": "down"
+    },
+    "bank-north": {
+      "x": 12,
+      "y": 10,
+      "facing": "down"
+    },
+    "south-bank": {
+      "x": 12,
+      "y": 16,
+      "facing": "down"
+    },
+    "from-lily": {
+      "x": 12,
+      "y": 34,
+      "facing": "up"
+    }
+  }
+}

@@ -77,7 +77,14 @@
       "facing": "right",
       "npc": "meris",
       "when": {
-        "flag": "gate_cleared"
+        "all": [
+          {
+            "flag": "gate_cleared"
+          },
+          {
+            "notFlag": "ch2_done"
+          }
+        ]
       }
     },
     {
@@ -88,7 +95,10 @@
         "y": 15
       },
       "facing": "left",
-      "npc": "hrothgar"
+      "npc": "hrothgar",
+      "when": {
+        "notFlag": "bastions_open"
+      }
     },
     {
       "id": "sombra-library",
@@ -100,16 +110,23 @@
       "facing": "left",
       "npc": "sombra",
       "when": {
-        "not": {
-          "all": [
-            {
-              "flag": "surgery_begun"
-            },
-            {
-              "notFlag": "surgery_done"
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "flag": "surgery_begun"
+                },
+                {
+                  "notFlag": "surgery_done"
+                }
+              ]
             }
-          ]
-        }
+          },
+          {
+            "notFlag": "ch2_done"
+          }
+        ]
       }
     },
     {
@@ -178,7 +195,14 @@
       "facing": "left",
       "npc": "rowena",
       "when": {
-        "flag": "surgery_done"
+        "all": [
+          {
+            "flag": "surgery_done"
+          },
+          {
+            "notFlag": "ch2_done"
+          }
+        ]
       }
     },
     {
@@ -199,6 +223,114 @@
             "notFlag": "pinto_stays"
           }
         ]
+      }
+    },
+    {
+      "id": "rowena-c3",
+      "kind": "npc",
+      "npc": "rowena",
+      "at": {
+        "x": 18,
+        "y": 14
+      },
+      "facing": "left",
+      "when": {
+        "flag": "ch2_done"
+      }
+    },
+    {
+      "id": "sombra-c3",
+      "kind": "npc",
+      "npc": "sombra",
+      "at": {
+        "x": 24,
+        "y": 8
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "ch2_done"
+          },
+          {
+            "notFlag": "ford_ready"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meris-c3",
+      "kind": "npc",
+      "npc": "meris",
+      "at": {
+        "x": 22,
+        "y": 8
+      },
+      "facing": "right",
+      "when": {
+        "flag": "ch2_done"
+      }
+    },
+    {
+      "id": "hrothgar-barracks",
+      "kind": "npc",
+      "npc": "hrothgar",
+      "at": {
+        "x": 22,
+        "y": 21
+      },
+      "facing": "right",
+      "when": {
+        "flag": "bastions_open"
+      }
+    },
+    {
+      "id": "jora-c3",
+      "kind": "npc",
+      "npc": "jora",
+      "at": {
+        "x": 25,
+        "y": 16
+      },
+      "facing": "left",
+      "when": {
+        "flag": "bastions_open"
+      }
+    },
+    {
+      "id": "sign-barracks",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 21,
+        "y": 20
+      },
+      "when": {
+        "flag": "bastions_open"
+      }
+    },
+    {
+      "id": "sign-garden",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 11,
+        "y": 17
+      },
+      "when": {
+        "flag": "bastions_open"
+      }
+    },
+    {
+      "id": "sign-maple",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 5,
+        "y": 10
+      },
+      "when": {
+        "flag": "bastions_open"
       }
     }
   ],
@@ -357,6 +489,11 @@
       "x": 11,
       "y": 8,
       "facing": "left"
+    },
+    "south-road": {
+      "x": 15,
+      "y": 24,
+      "facing": "up"
     }
   }
 }

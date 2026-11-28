@@ -1,0 +1,170 @@
+{
+  "id": "restful-lily",
+  "name": "The Restful Lily",
+  "kind": "hub",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "Tf........................fT",
+    "T.......OOOOOOOOOOOO..OOOOOT",
+    "T.......OOOOOOOOOOOO..OOOOOT",
+    "T.......OOOOOOOOOOOO..OOOOOT",
+    "T......,OOOOOOOOOOOO..WWDWWT",
+    "T.......OOOOOOOOOOOO.......T",
+    "T.......OOOOOOOOOOOO.......T",
+    "T.......WWWWWWWWWWWW.......T",
+    "T.fffff.WWWWWDDWWWWW.......T",
+    "T.fffff......==............T",
+    "T.f...f......==............T",
+    "T.f...f...,..==..,...hhhhh.T",
+    "T.f...f......==......h~~~h.T",
+    "T.fffff......==......h~~~h.T",
+    "T.fffff....,.==......h~~~h.T",
+    "T............==.,....hhhhh.T",
+    "T........,...==............T",
+    "T............==...,........T",
+    "Tf...........==...........fT",
+    "TWWWWWWWWWWWWDDWWWWWWWWWWWWT",
+    "T............==............T",
+    "TTTTTTTTTTTTT==TTTTTTTTTTTTT",
+    "TTTTTTTTTTTTT==TTTTTTTTTTTTT"
+  ],
+  "entities": [
+    {
+      "id": "saeth",
+      "kind": "npc",
+      "npc": "saeth",
+      "at": {
+        "x": 12,
+        "y": 19
+      },
+      "facing": "right"
+    },
+    {
+      "id": "cheeks",
+      "kind": "npc",
+      "npc": "cheeks",
+      "at": {
+        "x": 15,
+        "y": 11
+      },
+      "facing": "down"
+    },
+    {
+      "id": "azirsa",
+      "kind": "npc",
+      "npc": "azirsa",
+      "at": {
+        "x": 16,
+        "y": 15
+      },
+      "facing": "left",
+      "when": {
+        "flag": "gate_done"
+      }
+    },
+    {
+      "id": "ambrosia",
+      "kind": "npc",
+      "npc": "ambrosia",
+      "at": {
+        "x": 4,
+        "y": 10
+      },
+      "facing": "down",
+      "when": {
+        "flag": "gate_done"
+      }
+    },
+    {
+      "id": "th0l",
+      "kind": "npc",
+      "npc": "th0l",
+      "at": {
+        "x": 24,
+        "y": 6
+      },
+      "facing": "down",
+      "when": {
+        "flag": "gate_done"
+      }
+    },
+    {
+      "id": "cyrena",
+      "kind": "npc",
+      "npc": "cyrena",
+      "at": {
+        "x": 20,
+        "y": 14
+      },
+      "facing": "right",
+      "when": {
+        "flag": "gate_done"
+      }
+    },
+    {
+      "id": "portraits",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 11,
+        "y": 10
+      }
+    },
+    {
+      "id": "menu-board",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 15,
+        "y": 19
+      }
+    },
+    {
+      "id": "springs",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 22,
+        "y": 17
+      }
+    },
+    {
+      "id": "sign-lily",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 12,
+        "y": 21
+      }
+    },
+    {
+      "id": "tracks",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 7,
+        "y": 10
+      },
+      "when": {
+        "flag": "ch3_done"
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 13,
+      "y": 22,
+      "facing": "up"
+    },
+    "porch": {
+      "x": 13,
+      "y": 11,
+      "facing": "down"
+    },
+    "lawn": {
+      "x": 14,
+      "y": 14,
+      "facing": "down"
+    }
+  }
+}

@@ -7,6 +7,7 @@
   {"id": "holy", "kind": "open", "resilience": 1, "label": "Holy ground", "tile": "holy", "char": "h"},
   {"id": "water0", "kind": "water", "label": "Water", "tile": "water0", "animate": ["water0", "water1"], "char": "~"},
   {"id": "water1", "kind": "water", "label": "Water", "tile": "water1", "animate": ["water1", "water0"]},
+  {"id": "waterWalk", "kind": "open", "label": "Water Walk", "tile": "water0", "animate": ["water0", "water1"], "char": "w"},
   {"id": "tree", "kind": "blocked", "label": "Trees", "tile": "tree", "char": "T"},
   {"id": "rock", "kind": "blocked", "label": "Rock", "tile": "rock", "char": "R"},
   {"id": "bridge", "kind": "open", "label": "Bridge", "tile": "bridge", "char": "b"},

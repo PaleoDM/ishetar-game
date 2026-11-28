@@ -1,0 +1,110 @@
+{
+  "id": "myreshade-river",
+  "name": "The Myreshade River",
+  "backdrop": "forest",
+  "rows": [
+    "TTTTTTTTTTTTTTTT",
+    "T..,..wwwwww...T",
+    "...f.wwwwwwww...",
+    "..r..wwwR~wwww..",
+    "...,.wwwwwwwww.f",
+    ".f...wwww~wwwww.",
+    "..,..wwwwwwwwww.",
+    "...f.wwwwwwwww..",
+    "..r..wwR~wwww...",
+    "...,.wwwwwwww.f.",
+    "T..,..wwwwww..,T",
+    "TTTTTTTTTTTTTTTT"
+  ],
+  "heroStarts": [
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 7
+    }
+  ],
+  "difficulty": "normal",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 3
+    },
+    {
+      "hero": "azrael",
+      "level": 3
+    },
+    {
+      "hero": "lyra",
+      "level": 3
+    },
+    {
+      "hero": "thump",
+      "level": 3
+    },
+    {
+      "hero": "rooker",
+      "level": 3
+    },
+    {
+      "hero": "sombra",
+      "level": 3
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "giant-crocodile",
+      "x": 8,
+      "y": 2,
+      "awake": true
+    },
+    {
+      "monster": "giant-crocodile",
+      "x": 8,
+      "y": 7,
+      "awake": true
+    },
+    {
+      "monster": "giant-crocodile",
+      "x": 10,
+      "y": 5,
+      "awake": true
+    },
+    {
+      "monster": "giant-snake",
+      "x": 11,
+      "y": 2,
+      "awake": true
+    },
+    {
+      "monster": "giant-snake",
+      "x": 12,
+      "y": 5,
+      "awake": true
+    },
+    {
+      "monster": "giant-snake",
+      "x": 11,
+      "y": 8,
+      "awake": true
+    }
+  ]
+}
