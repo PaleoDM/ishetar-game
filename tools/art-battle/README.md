@@ -129,3 +129,37 @@ Both sit inside the range for an SF2 character's closest other character in a si
 - attack: 0.35 and 0.09
 
 Further from Luke than most pairs of different characters, as expected, since only the wing poses come from him.
+
+## Provenance: Thump, pass 1 (D-103)
+
+**Base:** Shining Force II, Jaha, the warrior row (`art-reference/sf2/full/jaha.png`). It follows Thump B, the squatter Thump.
+
+| Thump frame | Base sprite |
+|---|---|
+| idle | Jaha 0 (the dwarf's wide stance) |
+| attack (key) | Jaha 4 (the twisting swing, the leading fist low and forward) |
+| cast | Jaha 0's body, with the front arm redrawn raised and holding the staff up |
+
+**Why Jaha over Elric:** Elric is a tall elf archer (71 px). Jaha is 52 px tall and as wide as a human, the squat ratio a halfling needs, and the closest battle body to Thump B on Kiwi.
+
+**Kept from the base:** the squat proportions, the stance and the swing, the legs' outline.
+
+**Repainted or drawn new:**
+- **Palette:** 12 colours after his map sprite, on the Mega Drive's 8 levels. The hair's oranges are the squirrel, the leaf darks are the tunic, and the wood browns are the staff, belt, wraps, trousers and boots. Only the ink is shared with the base.
+- **Head:** a curly orange mop, code-drawn. It's a round mass with a bumpy edge of curls, each lit upper-left and shaded under. It replaces Jaha's winged helmet, and the beard is gone. A pointed ear, drawn new, sits at the front.
+- **Squirrel:** the red squirrel sits on his far shoulder, its tail curled up, drawn new.
+- **Leaf mantle:** rows of overlapping leaves, code-drawn, each pointing down with a lit tip, a leaf green and a dark vein, jittered. It's wider and lower than the dwarf's shoulders, so its leafy fringe stands outside the base's outline.
+- **Clothes:** a green tunic, re-lit (lit left, dithered shadow). Striped arm wraps replace the blue sleeves, with the base's inner lines removed. Brown trousers and boots: each leg flat-filled and re-lit, with a boot under an ink cuff line.
+- **Shadow:** new.
+- **Staff:** the leafy branch staff, a code-drawn part: a knotted, lit wood shaft with sprigs of leaves at the top. It's held upright at idle, swung down toward the enemy in the attack, and raised overhead with green sparks in the cast.
+
+**Measured** (`python3 -I measure.py thump`):
+
+| Frame | Silhouette IoU vs base | Ink IoU vs base |
+|---|---|---|
+| idle (Jaha 0) | 0.66 | 0.21 |
+| attack (Jaha 4) | 0.67 | 0.23 |
+| cast (Jaha 0) | 0.62 | 0.20 |
+
+- **Idle and cast:** inside the range for an SF2 character's closest other character in a similar pose.
+- **Attack:** silhouette at that range's maximum (0.67), and ink above it (0.18). The swing's legs and arms keep Jaha's outline. That's the weakest point.

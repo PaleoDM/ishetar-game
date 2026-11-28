@@ -150,6 +150,10 @@ HEROES = {
                       "Wings: posed after Shining Force II's Luke (and Peter's spread)",
                       "Pale-cyan feathered wings from his shoulder blades in his shared tones (the blade's core lights the leading edge): flight feathers fanning short to long, "
                       "two rows of scalloped coverts, each feather parted by ink. Raised and spread at idle, swept out behind the lunge."),
+    "thump": ("Thump attack-scene sprite, reskin pass 1 (96x96, facing left, three-quarters from behind). "
+              "Base body: Shining Force II Jaha, warrior row (pose and the squat proportions only; Thump B)",
+              "Repainted: a curly orange mop where Jaha's helmet was (no beard), a pointed ear, the red squirrel on his far shoulder, the layered leaf mantle, "
+              "a green tunic, striped arm wraps, brown trousers and boots, the leafy branch staff. Cast: the idle body with the front arm redrawn, the staff raised, green sparks."),
 }
 
 if __name__ == "__main__":
