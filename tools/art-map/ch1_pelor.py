@@ -30,22 +30,22 @@ PAL = {
     "D": 0x5C4224,  # sandstone, deep shade (the plinth's foot)
 }
 ORDER = K.ORDER
-SHADOW = {22: (3, 21), 23: (4, 20)}  # the plinth stands on row 22; its shadow shows 1 px past it
+SHADOW = {22: (4, 20), 23: (5, 19)}  # the plinth stands on row 22; its shadow shows 1 px past it
 E = K.E
 
 # ---------------------------------------------------------------- the fire (two flickers), shared by every view
 # Three tongues out of the bowl's mouth: white at the root, yellow, orange, red at the tips.
 FIRE_A = K.rows(1,
     "...........R............",
-    "..........ROR...R.......",
-    "........R.OYO..RO.......",
-    "........OROYWYOROR......",
+    "..........RYR...........",
+    ".........ROYOR.R........",
+    "........ROYWYOROR.......",
 )
 FIRE_B = K.rows(1,
     "............R...........",
-    "........R..RO...........",
-    "........RO.OYOR.R.......",
-    "........OROYWYOYOR......",
+    "...........RYR..........",
+    "........R.ROYOR.........",
+    "........RORYWYOYR.......",
 )
 
 
@@ -60,67 +60,64 @@ def sym(*half):
 # overhang, the basin in shade down to a short neck. Rounded pauldrons with a gold sun each, wider than the arms;
 # the breast's gold sun; the belt; the tabard down the front; the arms straight down, the fists at the hips.
 BOWL = K.rows(5,
-    "......d#ROOYYYOOR#d.....",
-    "......SSSSSSSSSSSSs.....",
-    ".......#Sssssssss#......",
+    ".......#ROOYYYOOR#......",
+    "......SSsssssssssd......",
+    "......#sddddddddd#......",
+    "........#ddddddd#.......",
 )
 PLINTH = K.rows(19,
-    ".....SSSSSSSSSSSSSSs....",
-    ".....SsssssssssssssS....",
-    ".....ssdssssssdsssds....",
-    ".....dsDddddddDdddDd....",
+    "......SSSSSSSSSSSSs.....",
+    "......SssssssssssSs.....",
+    "......ssdsssssdssds.....",
+    "......dsDdddddDddDd.....",
 )
-DOWN_BODY = K.rows(8, *sym(
-    "......SS..#dd",
+DOWN_BODY = K.rows(9, *sym(
+    "......SS..#Ss",
     ".....SYYs#sSS",
-    "....SSOYs#sOY",
-    "....sssdd#sYW",
-    ".....sdd#ssOY",
+    ".....SOYs#sOY",
+    ".....ssdd#sYW",
+    "......sd#ssOY",
     "......Ss#dddd",
     "......Ss#sdSS",
     ".....SSs#sdSs",
     ".....sdd#sdSS",
-    "........#sdSs",
     ".......#sddSd",
 ))
 
 # up A: from behind, the same brazier and plinth; the pauldrons' suns, Pelor's four-point star between the
 # shoulder blades, the robe's back in long cracked folds, the arms at the sides.
-UP_BODY = K.rows(8, *sym(
-    "......SS..#dd",
+UP_BODY = K.rows(9, *sym(
+    "......SS..#Ss",
     ".....SYYs#sSS",
-    "....SSOYs#ssY",
-    "....sssdd#sYW",
+    ".....SOYs#ssY",
+    ".....ssdd#sYW",
     ".....sdd#sssY",
     "......Ss#dddd",
     "......Ss#sSss",
     ".....SSs#sSds",
     ".....sdd#sSsd",
-    "........#sSss",
     ".......#sdsSd",
 ))
 
 # right A: three-quarter, facing right. The near pauldron and arm are their own layer in front; the breast's sun
 # sits in the front half; the tabard hangs at the front; the far pauldron peeks past the chest.
-SIDE_BODY = K.rows(8,
-    "..........#ddd#.SS......",
+SIDE_BODY = K.rows(9,
+    "..........#Sss#.SS......",
     "........SSSsOYO#SYs.....",
     "........SSsYWYs#OYs.....",
     "........sdsOYOd#dds.....",
     "......sdsdssssd#........",
     "......ddddddddd.........",
     "......sdssssdSSs........",
-    "......sdsdssdSSd........",
     "......sdssssdSdS........",
     "......sddsssdSSs........",
-    ".....dsddssdSSdds.......",
+    "......sddssdSSdds.......",
 )
-SIDE_NEAR = K.rows(8,
+SIDE_NEAR = K.rows(9,
     "........SSs.............",
     ".......SSYYs............",
     ".......SYOOs............",
     ".......sssdd............",
-    ".........Ssd............",
     ".........Ssd............",
     ".........Ssd............",
     "........SSsd............",

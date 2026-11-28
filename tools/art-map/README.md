@@ -1132,13 +1132,14 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 
 | Character | File | Base | Why this base | Silhouette / ink IoU | Colours |
 |---|---|---|---|---|---|
-| Pelor's statue | `ch1_pelor.py` | the golem (`enemies/golem.png`, map-size frames) | SF2's stone man: a stocky body, arms hanging at its sides | 0.77-0.81 / 0.19-0.23 | 9 |
+| Pelor's statue | `ch1_pelor.py` | the golem (`enemies/golem.png`, map-size frames) | SF2's stone man: a stocky body, arms hanging at its sides | 0.79-0.80 / 0.18-0.23 | 9 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
 - **Design source:** `Pelor *.png`: a sandstone figure with no head, a stone brazier on its shoulders full of fire, gold suns on both pauldrons and the breast, a four-point gold star on the back, a tabard down the front, fists at its sides, a square plinth, the stone cracked all over.
 - **Kept from the base:** only the stocky standing build and the arms hanging clear of the body. It is narrower than the golem, as the user drew it.
-- **Drawn by hand:** the brazier (the fire's mouth, the lit lip with an ink shadow under its overhang, the basin in shade), the fire in three tongues, the domed pauldrons with their suns, the breast's sun, the belt, the tabard, the robe's cracked folds, the back's star, the plinth's lit top and shaded front. Front and back are drawn as a left half mirrored about column 12; the side frame's near pauldron and arm are their own layer.
+- **Drawn by hand:** the brazier (the fire's mouth, a two-row rim, the basin in shade on a lit neck between the shoulders), one tall flame with a side lick, the domed pauldrons with their suns, the breast's sun, the belt, the tabard, the robe's cracked folds, the back's star, the plinth's lit top and shaded front. Front and back are drawn as a left half mirrored about column 12; the side frame's near pauldron and arm are their own layer.
 - **A statue doesn't walk:** frame B of each pair is the fire's second flicker, and the stone holds still. The plinth stands on row 22, with the shadow 1 px past it.
-- **Ink IoU sits just under the two-character range (0.19-0.23):** the statue's lines are nothing like the golem's.
+- **The PM's note on the first draft** (taller, one tall flame, the bowl's neck): the fire, brazier and neck now take the top 10 rows, the body 10 and the plinth 4, the user's 40/40/20; the figure is 2 px narrower.
+- **Ink IoU sits just under the two-character range (0.18-0.23):** the statue's lines are nothing like the golem's.
 
