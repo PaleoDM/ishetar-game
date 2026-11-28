@@ -1143,6 +1143,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Death dog | `ch1_death_dog.py` | the cerberus (`enemies/cerberus.png`, map-size frames) | SF2's hound on all fours | 0.58-0.65 / 0.17-0.28 | 7-10 |
 | Hell hound | `ch1_hell_hound.py` | the hell hound (`enemies/hell-hound.png`), via the death dog's body | the same hound with one head | 0.60-0.66 / 0.25-0.29 | 8-9 |
 | Vessan | `ch1_vessan.py` | Chaz row 0 (the robed wizard), as pass 1 | a robed caster's proportions, the robe to the feet | 0.68-0.79 / 0.16-0.30 | 11-12 |
+| Meris | `ch1_meris.py` | town folk row 3 (the young woman), as pass 1 | a slim young woman in a long dress | 0.70-0.84 / 0.24-0.28 | 11 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1232,4 +1233,11 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 - **Drawn by hand:** the halo, the gaunt face with its two white eyes (the grammar's ink-eye rule broken on purpose, as in pass 1), the long ears, the hair at the sides and down his back, the cowl, the robe's folds, the rope belt with its knot and hanging end, the bare hands, the tattered hem. The skin is a step darker than the hair, so the face parts from it at 1x.
 - **The PM's note on the first draft** (short and squat, the halo a flat bar): redrawn tall and gaunt over all 24 rows, with a long narrow face, a narrow robe dragging on the ground, and arms hanging thin at its sides. The halo is now an open ring round the top of his head: thorns along its back, its sides out past his crown with the air showing between (a 3-row inside, so the outline leaves the middle row open), and its front passing behind his face. The ears sit below it.
 - **The walk:** the body bobs 1 px and the ragged hem, still on the ground, swings; the halo floats and holds still.
+
+### Meris (`ch1_meris.py`; pass 1, the PM's guess, is `npc_meris.py`, kept as a record)
+
+- **Design source:** `Meris *.png`: a young mother with brown hair pinned up in a bun and loose strands at her cheeks, a cream blouse with puffed sleeves, a brown dress and bodice, a white apron tied at the back, brown shoes, the baby in white swaddling cradled in her arms.
+- **What the user's sprite changed from pass 1:** her hair is up in a bun, not long and loose; the cream blouse replaces the teal shawl; the dress is brown, not rust; and she wears a white apron.
+- **Kept from the base:** the civilian proportions, the long dress, the walk (front and back don't bob; the feet swap under the hem; in profile, a pass and a stride).
+- **Drawn by hand:** the head the way Gertrude's approved one is built (a round skull 13 px wide with the cheeks showing, the bun its own small knot with its own ink, the fringe's ink underside and brow pairs, Lyra A's eyes either side of the nose), a loose strand at each cheek, the puffed sleeves, the baby across her chest with its face at her right arm, her hands round it, the bodice, the apron, and from behind the bun, the apron's bow and its ties.
 

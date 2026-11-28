@@ -124,6 +124,14 @@ CHARS = {
                 "a ragged charcoal robe with a deep cowl, a rope belt, bare blue hands and feet. The halo floats and "
                 "holds still through the walk. Pass 1 (npc_vessan.py) was the PM's guess and is kept as a record.",
     },
+    "meris": {
+        "name": "Meris", "module": "ch1_meris", "orig": "Meris", "hero": "lyra",
+        "base": ("map", "town-folk", 3), "base_name": "town folk (the young woman), row 3",
+        "note": "A young Caldrow mother carrying her infant Ellie: brown hair pinned up in a bun with a loose strand at "
+                "each cheek, a cream blouse with puffed sleeves, a brown dress and bodice, a white apron tied at the "
+                "back, brown shoes; the baby in white swaddling cradled in her arms. Pass 1 (npc_meris.py) was the "
+                "PM's guess and is kept as a record.",
+    },
 }
 
 
