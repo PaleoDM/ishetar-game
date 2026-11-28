@@ -1,0 +1,268 @@
+[
+  {
+    "id": "c1-oracle-go",
+    "trigger": {
+      "on": "step",
+      "map": "shrine-road",
+      "tiles": [
+        {
+          "x": 11,
+          "y": 5
+        },
+        {
+          "x": 12,
+          "y": 5
+        }
+      ]
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "den_cleared"
+        },
+        {
+          "flag": "quetzi_boon"
+        },
+        {
+          "notFlag": "oracle_cleared"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-shrine-arrival"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "oracles-shrine"
+      }
+    ]
+  },
+  {
+    "id": "c1-oracle-not-den",
+    "trigger": {
+      "on": "step",
+      "map": "shrine-road",
+      "tiles": [
+        {
+          "x": 11,
+          "y": 5
+        },
+        {
+          "x": 12,
+          "y": 5
+        }
+      ]
+    },
+    "when": {
+      "all": [
+        {
+          "notFlag": "den_cleared"
+        },
+        {
+          "notFlag": "oracle_cleared"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Road",
+            "text": "Howls carry from a cave east of the road. The shrine can wait a moment longer."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-oracle-not-boon",
+    "trigger": {
+      "on": "step",
+      "map": "shrine-road",
+      "tiles": [
+        {
+          "x": 11,
+          "y": 5
+        },
+        {
+          "x": 12,
+          "y": 5
+        }
+      ]
+    },
+    "when": {
+      "all": [
+        {
+          "notFlag": "quetzi_boon"
+        },
+        {
+          "notFlag": "oracle_cleared"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Road",
+            "text": "A weathered marker stands beside the road below. Something about it is calling."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-b3-phase2",
+    "trigger": {
+      "on": "round",
+      "encounter": "oracles-shrine",
+      "round": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-vessan-phase2"
+      }
+    ]
+  },
+  {
+    "id": "c1-b3-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "oracles-shrine"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "oracle_cleared"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-vessan-defeat"
+      },
+      {
+        "do": "giveRune",
+        "rune": "rune-of-resolve"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-shrine-after"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-explains"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-mickell-trees"
+      },
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "They carry Quetzi and the Caldrows home, to the maple in Thump's grove."
+          }
+        ]
+      },
+      {
+        "do": "setFlag",
+        "flag": "surgery_begun"
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "maple"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-surgery-plan"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-surgery-start"
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "surgery-1"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-surgery-1"
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "surgery-2"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-surgery-2"
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "surgery-3"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-surgery-3"
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "surgery-4"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-surgery-4"
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "surgery-5"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-surgery-5"
+      },
+      {
+        "do": "takeItem",
+        "item": "hound-heart",
+        "count": 2
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-surgery-done"
+      },
+      {
+        "do": "rest"
+      },
+      {
+        "do": "setFlag",
+        "flag": "surgery_done"
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "monument"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-rowena-briefing"
+      },
+      {
+        "do": "illustration",
+        "id": "c1-rowena-harbor"
+      },
+      {
+        "do": "setFlag",
+        "flag": "ch1_done"
+      }
+    ]
+  }
+]

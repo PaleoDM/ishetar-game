@@ -66,6 +66,123 @@
         "x": 21,
         "y": 8
       }
+    },
+    {
+      "id": "meris",
+      "kind": "npc",
+      "at": {
+        "x": 6,
+        "y": 15
+      },
+      "facing": "right",
+      "npc": "meris",
+      "when": {
+        "flag": "gate_cleared"
+      }
+    },
+    {
+      "id": "hrothgar",
+      "kind": "npc",
+      "at": {
+        "x": 8,
+        "y": 15
+      },
+      "facing": "left",
+      "npc": "hrothgar",
+      "when": {
+        "flag": "gate_cleared"
+      }
+    },
+    {
+      "id": "sombra-library",
+      "kind": "npc",
+      "at": {
+        "x": 24,
+        "y": 8
+      },
+      "facing": "left",
+      "npc": "sombra",
+      "when": {
+        "not": {
+          "all": [
+            {
+              "flag": "surgery_begun"
+            },
+            {
+              "notFlag": "surgery_done"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sombra-maple",
+      "kind": "npc",
+      "at": {
+        "x": 7,
+        "y": 9
+      },
+      "facing": "down",
+      "npc": "sombra",
+      "when": {
+        "all": [
+          {
+            "flag": "surgery_begun"
+          },
+          {
+            "notFlag": "surgery_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vespa",
+      "kind": "npc",
+      "at": {
+        "x": 14,
+        "y": 12
+      },
+      "facing": "left",
+      "npc": "vespa"
+    },
+    {
+      "id": "quetzi",
+      "kind": "npc",
+      "at": {
+        "x": 8,
+        "y": 8
+      },
+      "facing": "down",
+      "npc": "quetzi",
+      "when": {
+        "flag": "surgery_begun"
+      }
+    },
+    {
+      "id": "mickell",
+      "kind": "npc",
+      "at": {
+        "x": 11,
+        "y": 8
+      },
+      "facing": "left",
+      "npc": "mickell",
+      "when": {
+        "flag": "surgery_begun"
+      }
+    },
+    {
+      "id": "rowena",
+      "kind": "npc",
+      "at": {
+        "x": 18,
+        "y": 14
+      },
+      "facing": "left",
+      "npc": "rowena",
+      "when": {
+        "flag": "surgery_done"
+      }
     }
   ],
   "spots": {

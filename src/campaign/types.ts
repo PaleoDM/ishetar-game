@@ -728,8 +728,8 @@ export interface CampaignManifest {
   panelTitle: string;
 }
 
-/** The manifest of a campaign that is still being built: no start state yet (architecture 3.2). */
-export type BuildingManifest = Omit<CampaignManifest, 'start' | 'defeatSpot'> & { notes: string };
+/** The manifest of a campaign that is still being built: no start state yet, or one that is ready to be flipped to playable (architecture 3.2). */
+export type BuildingManifest = Omit<CampaignManifest, 'start' | 'defeatSpot'> & { notes: string; start?: CampaignManifest['start']; defeatSpot?: CampaignManifest['defeatSpot'] };
 
 export interface Campaign {
   id: string;

@@ -668,8 +668,12 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   }
 
   // ---- manifest ------------------------------------------------------------------------------
-  // A building campaign has no start state to check (it has none yet); a playable one must.
-  if (!building) {
+  // A playable campaign must have a start state. A building one may not have one yet; once it has, it is checked the same way.
+  if (!building || manifest.start || manifest.defeatSpot) {
+    if (!manifest.start) err('campaign.json start', 'a defeatSpot needs a start');
+    if (!manifest.defeatSpot) err('campaign.json defeatSpot', 'a start needs a defeatSpot');
+  }
+  if (manifest.start && manifest.defeatSpot) {
     const startMap = maps[manifest.start.map];
     if (!startMap) err('campaign.json start.map', `unknown map "${manifest.start.map}"`);
     else if (!startMap.spots[manifest.start.spot]) err('campaign.json start.spot', `no spot "${manifest.start.spot}" on map "${manifest.start.map}"`);
@@ -690,7 +694,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     const m = manifest as unknown as BuildingCampaign['manifest'];
     const gaps = [...new Set(artGaps)];
     if (gaps.length) warnings.push(`building campaign: ${gaps.length} art id${gaps.length === 1 ? '' : 's'} not drawn yet (${gaps.join('; ')})`);
-    const bm: BuildingCampaign['manifest'] = { id: m.id, name: m.name, formatVersion: m.formatVersion, artPack: m.artPack, levelCap: m.levelCap, partySize: m.partySize, guestSeats: m.guestSeats, panelTitle: m.panelTitle, notes: m.notes };
+    const bm: BuildingCampaign['manifest'] = { id: m.id, name: m.name, formatVersion: m.formatVersion, artPack: m.artPack, levelCap: m.levelCap, partySize: m.partySize, guestSeats: m.guestSeats, panelTitle: m.panelTitle, notes: m.notes, ...(m.start ? { start: { ...m.start } } : {}), ...(m.defeatSpot ? { defeatSpot: { ...m.defeatSpot } } : {}) };
     const built: BuildingCampaign = { id: m.id, manifest: bm, tuning: rules, movement, terrain, conditions, zones, abilities, items, gear, runes, heroes, monsters, dropTables, encounters, maps, npcs, dialogue, illustrations, events };
     return { campaign: null, status, building: built, errors, warnings: [...warnings, 'building campaign: validated and compiled, not playable'] };
   }

@@ -1,0 +1,195 @@
+[
+  {
+    "id": "c1-paths-start",
+    "trigger": {
+      "on": "enterMap",
+      "map": "shrine-road"
+    },
+    "once": true,
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-paths-start"
+      }
+    ]
+  },
+  {
+    "id": "c1-leave-road",
+    "trigger": {
+      "on": "step",
+      "map": "shrine-road",
+      "tiles": [
+        {
+          "x": 11,
+          "y": 43
+        },
+        {
+          "x": 12,
+          "y": 43
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "north-gate",
+        "facing": "down"
+      }
+    ]
+  },
+  {
+    "id": "c1-sign-fork",
+    "trigger": {
+      "on": "interact",
+      "map": "shrine-road",
+      "entity": "sign-fork"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Sign",
+            "text": "The toll road runs north. A narrow path loops west around it."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-sign-den",
+    "trigger": {
+      "on": "interact",
+      "map": "shrine-road",
+      "entity": "sign-den"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Sign",
+            "text": "Hounds in the den to the east. Keep to the road."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-ogre-toll",
+    "triggers": [
+      {
+        "on": "approach",
+        "map": "shrine-road",
+        "entity": "ogre-toll"
+      },
+      {
+        "on": "interact",
+        "map": "shrine-road",
+        "entity": "ogre-toll"
+      }
+    ],
+    "when": {
+      "notFlag": "o1_cleared"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-ogre-toll"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "ogre-toll"
+      }
+    ]
+  },
+  {
+    "id": "c1-o1-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "ogre-toll"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "o1_cleared"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-ogre-after"
+      }
+    ]
+  },
+  {
+    "id": "c1-offering-1",
+    "trigger": {
+      "on": "interact",
+      "map": "shrine-road",
+      "entity": "offering-1"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-marker-rest"
+      },
+      {
+        "do": "rest"
+      }
+    ]
+  },
+  {
+    "id": "c1-offering-2-first",
+    "trigger": {
+      "on": "interact",
+      "map": "shrine-road",
+      "entity": "offering-2"
+    },
+    "when": {
+      "flag": "den_cleared"
+    },
+    "once": true,
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-offering-flower"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-offering-quetzi"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-offering-boon"
+      },
+      {
+        "do": "giveItem",
+        "item": "quetzi-boon"
+      },
+      {
+        "do": "setFlag",
+        "flag": "quetzi_boon"
+      },
+      {
+        "do": "rest"
+      }
+    ]
+  },
+  {
+    "id": "c1-offering-2",
+    "trigger": {
+      "on": "interact",
+      "map": "shrine-road",
+      "entity": "offering-2"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-marker-rest"
+      },
+      {
+        "do": "rest"
+      }
+    ]
+  }
+]

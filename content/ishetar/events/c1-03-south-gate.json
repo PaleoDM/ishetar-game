@@ -1,0 +1,88 @@
+[
+  {
+    "id": "c1-b1-burst",
+    "trigger": {
+      "on": "unitDown",
+      "encounter": "south-gate",
+      "tag": "spined-devil"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "The spined devil bursts apart into a crawling mass of lemures!"
+          }
+        ]
+      },
+      {
+        "do": "spawnWave",
+        "wave": "burst"
+      }
+    ]
+  },
+  {
+    "id": "c1-b1-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "south-gate"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "gate_cleared"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-gate-after"
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "gerty-door",
+        "facing": "up"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-gerty-meris"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-gerty-agree"
+      },
+      {
+        "do": "setFlag",
+        "flag": "plea_heard"
+      }
+    ]
+  },
+  {
+    "id": "c1-b1-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "south-gate"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "gate-outside"
+      },
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "The devils are still coming. The party gets back up and holds the gate!"
+          }
+        ]
+      },
+      {
+        "do": "startBattle",
+        "encounter": "south-gate"
+      }
+    ]
+  }
+]

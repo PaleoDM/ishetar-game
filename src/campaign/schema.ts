@@ -99,29 +99,35 @@ const manifestCommon = {
   panelTitle: z.string().default(''),
 };
 
+const startSchema = z.strictObject({
+  map: Id,
+  spot: Id,
+  party: z.array(z.strictObject({ hero: Id, level: z.number().int().positive() })).min(1),
+  bag: z.record(Id, z.number().int().nonnegative()).default({}),
+  flags: z.record(FlagName, z.boolean()).default({}),
+});
+const defeatSpotSchema = z.strictObject({ map: Id, spot: Id });
+
 export const ManifestSchema = z.strictObject({
   status: z.literal('playable').default('playable'),
   ...manifestCommon,
-  start: z.strictObject({
-    map: Id,
-    spot: Id,
-    party: z.array(z.strictObject({ hero: Id, level: z.number().int().positive() })).min(1),
-    bag: z.record(Id, z.number().int().nonnegative()).default({}),
-    flags: z.record(FlagName, z.boolean()).default({}),
-  }),
-  defeatSpot: z.strictObject({ map: Id, spot: Id }),
+  start: startSchema,
+  defeatSpot: defeatSpotSchema,
 });
 
 /**
  * A campaign folder that is being built (architecture 3.2): whatever content exists is fully validated
  * and compiled, but the folder is never booted as the default campaign and never counts as playable.
- * It has no `start` or `defeatSpot` (nowhere to start yet); art ids it points at may not be drawn yet.
+ * It may have no `start` or `defeatSpot` yet (nowhere to start); when it has them they are checked like a playable one's, and
+ * they are what turns it playable. Art ids it points at may not be drawn yet.
  * Setting the status to "playable" turns every one of those allowances into an error.
  */
 export const BuildingManifestSchema = z.strictObject({
   status: z.literal('building'),
   ...manifestCommon,
   notes: z.string().default(''),
+  start: startSchema.optional(),
+  defeatSpot: defeatSpotSchema.optional(),
 });
 
 /** Every campaign status, in the order a folder moves through them. */
@@ -533,8 +539,8 @@ export const ArtCatalogSchema = z.strictObject({
       portrait: z.string().optional(),
       /** True while this character's art is a stand-in (D-092). validate-content lists them in one warning line. */
       placeholder: z.boolean().optional(),
-      /** Body centre and head top inside the 64x64 battle frame (cutaway FX anchors). */
-      body: z.strictObject({ x: z.number().int(), y: z.number().int(), top: z.number().int() }).default({ x: 32, y: 38, top: 10 }),
+      /** Body centre and head top inside the 96x96 battle frame (cutaway FX anchors). */
+      body: z.strictObject({ x: z.number().int(), y: z.number().int(), top: z.number().int() }).default({ x: 48, y: 70, top: 42 }),
     }),
   ),
   objects: z.record(Id, z.strictObject({ key: z.string().min(1), width: z.number().int().positive(), height: z.number().int().positive() })),

@@ -13,15 +13,6 @@
     ]
   },
   {
-    "id": "c1-vespa-rest-ask",
-    "lines": [
-      {
-        "speaker": "vespa",
-        "text": "Will you rest, and have your progress recorded?"
-      }
-    ]
-  },
-  {
     "id": "c1-vespa-rest-done",
     "lines": [
       {

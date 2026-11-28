@@ -1,0 +1,132 @@
+[
+  {
+    "id": "c1-vespa-rest",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "vespa"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "shrine"
+      }
+    ],
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-vespa-greet"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "vespa",
+          "text": "Will you rest, and have your progress recorded?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "rest"
+              },
+              {
+                "do": "service",
+                "service": "save"
+              },
+              {
+                "do": "say",
+                "dialogue": "c1-vespa-rest-done"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-hrothgar-first",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "hrothgar"
+    },
+    "once": true,
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-hrothgar-intro"
+      },
+      {
+        "do": "service",
+        "service": "blacksmith"
+      }
+    ]
+  },
+  {
+    "id": "c1-hrothgar",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "hrothgar"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-hrothgar-greet"
+      },
+      {
+        "do": "service",
+        "service": "blacksmith"
+      }
+    ]
+  },
+  {
+    "id": "c1-sombra-first",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sombra-library"
+    },
+    "when": {
+      "flag": "surgery_done"
+    },
+    "once": true,
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-sombra-intro"
+      },
+      {
+        "do": "service",
+        "service": "relearner"
+      }
+    ]
+  },
+  {
+    "id": "c1-sombra",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sombra-library"
+    },
+    "when": {
+      "flag": "surgery_done"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-sombra-greet"
+      },
+      {
+        "do": "service",
+        "service": "relearner"
+      }
+    ]
+  }
+]

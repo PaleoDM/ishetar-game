@@ -1,0 +1,54 @@
+[
+  {
+    "id": "c1-den-enter",
+    "trigger": {
+      "on": "step",
+      "map": "shrine-road",
+      "tiles": [
+        {
+          "x": 19,
+          "y": 20
+        }
+      ]
+    },
+    "when": {
+      "notFlag": "den_cleared"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-den-before"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "hellhound-den"
+      }
+    ]
+  },
+  {
+    "id": "c1-b2-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "hellhound-den"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-den-fae"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-den-harvest"
+      },
+      {
+        "do": "giveItem",
+        "item": "hound-heart",
+        "count": 2
+      },
+      {
+        "do": "setFlag",
+        "flag": "den_cleared"
+      }
+    ]
+  }
+]
