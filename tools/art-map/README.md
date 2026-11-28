@@ -718,4 +718,12 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **Body:** the Chapter 1 hellhound's grids (`mon_hellhound.py`, imported), edited with `touch`, and its B-frame legs; the hellhound itself still builds pixel-identical. He's a hellhound, so the kinship is the point; what sets him apart is what Greensong gave him.
 - **What makes him Morty:** a pink frilled collar in Greensong's apron pink, with a gold tag; his tongue lolling pink out of the furnace mouth; a tail held up and wagging with an ember at its tip (from behind it rises over his rump as its own outlined layer, swinging between A and B; in profile it curls up off his rump; from the front it pokes up behind his shoulder); and fur a step lighter than the hellhound's, the Chapter 1 fix for dark heads lost in the outline (as Sombra's guest look).
 - **Not wired:** `monsters.json` gives Morty the art id `hellhound`, so the game shows the Chapter 1 hellhound for him. Using this sheet would need his art id changed to `morty` (not done: content is outside this tool's lane).
-- **Measured:** 8–10 colours, ink share 37–44% and cluster 2.4 px, the hellhound's figures (it was light on ink too).
+- **Measured:** 8–10 colours, ink share 40–46% and cluster 2.5 px, close to the hellhound's figures (it was light on ink too).
+
+### Gargoyle (`mon_gargoyle.py`)
+
+- **Design:** `monsters.json` ("a parlor ornament that was never ornamental. It does not move until you do"; guard, Stone Claws; immune to poison) and `c4-lily.json` ("on the mantel, a stone gargoyle opens its eyes").
+- **The drawing:** a crouching grotesque in three stone greys. Its wings stay folded up behind its shoulders to two points, an ornament's pose, with ink ribs. Horns, a heavy ink brow over amber eyes (the eyes it opens), fangs, forearms planted in front with pale claws, haunches drawn up either side, clawed feet. Ink cracks and moss dabs on the stone. From behind the folded wings cover its back between the head and a short tail; in profile the head is thrust forward, a horn swept back, the wing rising behind.
+- **Apart from the Chapter 1 devils:** grey stone and folded wings, against the imp's red spread wings and the spined devil's quill mantle.
+- **Walk:** it creeps in its crouch: each B frame sinks 1 px (rises in profile) and shifts a foot.
+- **Measured:** 6–7 colours, ink share 41–51%, cluster 2.0 px.

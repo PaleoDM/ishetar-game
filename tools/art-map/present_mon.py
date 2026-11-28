@@ -243,6 +243,17 @@ MONSTERS = {
             "The body and walk are mon_hellhound.py's, which still builds unchanged.",
         ],
     },
+    "gargoyle": {
+        "name": "Gargoyle", "study": "gargoyle",
+        "note": "An original crouching stone grotesque: wings folded up behind its shoulders to two points, horns, a heavy brow over amber eyes, fangs, forearms planted with claws, haunches drawn up, cracks and moss on the stone. It creeps in its crouch.",
+        "sources": [
+            "monsters.json: a parlor ornament that was never ornamental. It does not",
+            "  move until you do. Guard; Stone Claws (granite talons); immune to poison.",
+            "c4-lily: on the mantel, a stone gargoyle opens its eyes.",
+            "The wings stay folded (an ornament's pose), apart from the imp's spread",
+            "  wings and the spined devil's quills; SF2's Gargoyle (right) spreads its.",
+        ],
+    },
 }
 
 
