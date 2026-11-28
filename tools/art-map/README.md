@@ -9,6 +9,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `measure.py` | Colours, edge ink, ink share, cluster size, orphans, contrast and size, each beside the references' range. `--base karna:0` adds the reskin overlap check. `--refs` and `--study` print the reference numbers. |
 | `base.py` | Reads an SF2 sheet's frames as keyed text, for study and for this provenance record. It reads the local reference at run time and stores no SEGA pixels. |
 | `present.py` | The review sheet, written to `.snaps/art/map/lyra-map-reskin-pass1.png` (outside git). |
+| `present_ab.py` | The A/B sheet (`.snaps/art/map/lyra-map-AB.png`): set A against set B at 8x, 4x and 1x, on grass, with an exact pixel-change count. |
 | `cmp.py` | Scratch check while drawing: base and Lyra frames side by side at 8x, 3x and 1x. |
 
 The rules these follow are in `planning/design/map-sprite-grammar.md`.
@@ -48,3 +49,15 @@ The rules these follow are in `planning/design/map-sprite-grammar.md`.
 - Lyra against Karna: silhouette IoU 0.69–0.77, ink-line IoU 0.25–0.36.
 - Two *different* SF2 characters (45 pairs × 8 frames): p10–p90 of 0.63–0.86 and 0.24–0.39.
 - So Lyra is no closer to Karna than one SF2 character is to another.
+
+## Lyra, set B (the A/B test)
+
+Set A is pass 1, unchanged: `lyra.py` builds it pixel-identical to the pass 1 commit. Set B is A plus exactly two fixes. It's defined in `lyra.py` as patches over A's grids, and `python3 -I lyra.py --b down_a` prints a B frame.
+
+1. **Clean faces.** In the down frames, the ink pillars and brow bars in rows 6–9 are gone, and the parting ink in rows 4–5 becomes dark copper. The face is skin with 1×2 eyes at x=9 and x=13. In the side frames, the one pillar running from the eye into the cheek is cut back to a 1×2 eye (1 px).
+2. **A separate skin shade:** `e` = `#E0A070`. Every skin pixel drawn in `o` (cheeks, chin, ear roots, hands) becomes `e`, so `o` is the copper's light only. B has 12 colours.
+
+**102 pixels differ** across the 8 frames:
+- down A and down B: 27 each (16 ink out, 6 face pixels redrawn, 5 skin shade)
+- side frames: 9 each (1 ink, 8 skin shade)
+- up frames: 6 each (skin shade)
