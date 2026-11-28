@@ -291,6 +291,19 @@ NPCS = {
             "  mine; the vest and rolled cuffs say a working foreman.",
         ],
     },
+    "vero": {
+        "name": "Vero", "base": ("kazin", 1), "base_name": "Kazin (the slim robed mage)",
+        "note": "Vero, the Goldwarren's accountant and alchemist: short copper hair, a cream shirt with rolled sleeves under a leather work apron with a stitched pocket, the green ledger held at the hip, dark green trousers, boots.",
+        "sources": [
+            "npcs.json: the mine's accountant and, when asked, its alchemist. Vero's",
+            "  bench fits gear and runes (the blacksmith service).",
+            "c5-goldwarren: \"Vero. Accounts. I also solder and brew, if asked nicely.\"",
+            "  / \"The ledger says mercury leaves the mine for a cleric of the Dawnfather.\"",
+            "No portrait exists, and the sources give no sex or race: a fresh design,",
+            "  drawn human and kept neutral (short hair, apron). The ledger is the",
+            "  signature; the apron says the bench.",
+        ],
+    },
     "sombra-guest": {
         "name": "Sombra (guest)", "module": "npc_sombra", "pal": "GUEST_PAL",
         "base": ("kazin", 0), "base_name": "Kazin (the hooded mage)",

@@ -815,3 +815,20 @@ The two drawing fixes are shared, so the Chapter 1 NPC (`PAL`) changes too: same
 - **Pick:** resting on his left shoulder, the viewer's right from the front, his hand closing over the haft as its own layer; from behind on the viewer's left; in profile its head shows over his shoulder behind him and the near hand holds the haft at his hip. Randolf's shield is gone.
 
 **Measured:** silhouette IoU 0.62–0.72 and ink IoU 0.26–0.33 against Randolf r1, inside the range for two different SF2 characters (the side frames sit just under the p10, further from the base). 11 colours, ink share 47%, cluster 3.1 px (over SF2's p90: the helmet, vest and beard are broad areas, and `mottle()` only reaches pixels with four same-material neighbours, few in 3 px wide parts).
+
+### Vero (`npc_vero.py`), the Goldwarren's bench
+
+**Base:** Kazin, row 1 (the slim robed mage). The down and up pairs run low then high; the side pair is a stride then a pass.
+
+**Design sources:** `npcs.json` ("The mine's accountant and, when asked, its alchemist. Vero's bench fits gear and runes"; the blacksmith service), `c5-goldwarren.json` ("Vero. Accounts. I also solder and brew, if asked nicely."; the ledger that tracks mercury to a Dawnfather cleric), the session digest (the elementals come to seize the ledger and silence Vero; Vero later becomes the party's assistant).
+
+**Assumptions (no portrait):** the sources give no sex or race, so Vero is drawn human and kept neutral: short hair, a work apron, trousers. Flagged for review. The ledger is the signature (the plot turns on it); the leather apron says the bench. Copper hair, so the head reads off the ink.
+
+**Kept from the base:** the slim, upright build and the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** short copper hair split into locks (with `mottle()` darks), Lyra A's face. Kazin's hood and hair are gone.
+- **Body:** a cream shirt with rolled sleeves under a leather work apron with a stitched pocket; from behind, the apron's straps cross over the shirt and tie at the waist. Dark green trousers, boots. Kazin's robe is gone.
+- **The ledger:** green with a dark spine and cream page edges, held against the left hip (the viewer's right from the front, the left from behind), the hand under it; in profile it's tucked under the near arm, which is its own layer. Kazin's staff is gone.
+
+**Measured:** silhouette IoU 0.70–0.79 and ink IoU 0.21–0.31 against Kazin r1, inside the range for two different SF2 characters. 10 colours, ink share 46% (the back 39%), cluster 3.7 px (over SF2's p90: the hair and apron are broad), width 13–18 (the profile is narrower than the refs' minimum: a slim figure with nothing held out).
