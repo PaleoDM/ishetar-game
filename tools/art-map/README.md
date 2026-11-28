@@ -932,3 +932,10 @@ The Duchess's two other healers, who carry from Chapter 5 into Chapter 6, and Ch
 - **The drawing:** `mon_lemure.py`'s frames (the slumped lump, eye pits, drooping mouth, the base melting into a puddle), its keys kept and its palette turned to an ash crust in three tones with burning orange cracks and a sulphur-white hottest crack, after the game's placeholder for it (ash browns and a sulphur glow). `crust()` breaks sulphur crystals over the lit crust with `mon_kit.mottle()`; three small flame tongues lick off its head (pasted before the lemure's 2 px drop, so the B frame's squash carries them).
 - **Apart from the Chapter 1 lemure:** ash and sulphur with a flame crown, against its molten orange.
 - **Measured:** 7 colours, ink share 30% (the Chapter 1 lemure's weakness: a blob has few parts for ink to separate), cluster 2.7 px.
+
+### Pit imp (`mon_pit_imp.py`), on the Chapter 1 imp
+
+- **Design:** `monsters.json` ("A cinder with wings and a sting. It is the one that laughs."; skirmisher, flying, Pit Sting); the other two of Assam's devils at B12; Rooker's Hideous Laughter curls them up (`c6-canal.json`).
+- **The drawing:** `mon_imp.py`'s frames, its keys kept: a charcoal hide in two tones cracked with embers (`mon_kit.mottle()`), the wing membrane a glowing ember red, the horns, claws, teeth and stinger a burning pale, yellow eyes; the front's fanged mouth opens into a full row of teeth for the laugh. The placeholder's crimson is kept only in the wings.
+- **Apart from the Chapter 1 imp and the fire mephit:** charcoal body with ember wings, against the imp's red body and crimson wings and the mephit's orange body and charcoal wings.
+- **Measured:** 5–7 colours, ink share 50%, cluster 2.6 px.

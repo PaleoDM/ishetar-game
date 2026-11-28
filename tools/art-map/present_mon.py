@@ -352,6 +352,18 @@ MONSTERS = {
             "  so it reads apart from Chapter 1's orange lemure. SF2's Mud Man for size.",
         ],
     },
+    "pit-imp": {
+        "name": "Pit Imp", "study": "lesser-demon",
+        "note": "An original design on Chapter 1's imp: a charcoal hide cracked with embers, bat wings of glowing ember membrane, horns, claws and stinger burning pale, and the fanged mouth opened into a full row of teeth: the one that laughs.",
+        "sources": [
+            "monsters.json: a cinder with wings and a sting. It is the one that laughs.",
+            "  Skirmisher, flying; Pit Sting. Two of Assam's four devils at B12.",
+            "c6-canal: Rooker's Hideous Laughter curls the minions up in fits.",
+            "On mon_imp.py's frames: charcoal and ember, apart from Chapter 1's imp (red",
+            "  body, crimson wings) and the mephit (orange body, charcoal wings).",
+            "  The placeholder's crimson is left for the wings. SF2's Lesser Demon for size.",
+        ],
+    },
 }
 
 
