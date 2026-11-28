@@ -40,7 +40,11 @@ def stats(mod):
 
 
 def build(key, which="ab"):
-    A = importlib.import_module(key)
+    # A is the character's own module, or <key>_a when another version has shipped under the character's key
+    try:
+        A = importlib.import_module("%s_a" % key)
+    except ModuleNotFoundError:
+        A = importlib.import_module(key)
     A = getattr(A, "PORTRAIT", A)
     mods = {"a": A}
     for v in which[1:]:
@@ -113,7 +117,7 @@ def build(key, which="ab"):
     used_w = max(rx + im.width + 20, 20 + len(which) * 540)
     sh = sh.crop((0, 0, min(W, used_w), y2 + 292))
     os.makedirs(SNAPS, exist_ok=True)
-    out = os.path.join(SNAPS, "%s-portrait-%s.png" % (A.KEY, which.upper()))
+    out = os.path.join(SNAPS, "%s-portrait-%s.png" % (A.KEY[:-2] if A.KEY.endswith("-a") else A.KEY, which.upper()))
     sh.save(out)
     print(out, sh.size)
     return out

@@ -18,6 +18,7 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | `lyra_b.py`, `azrael_b.py` (version B) | The same three expressions drawn by the version-B method (below). `KEY` is `<name>-b`; `GUIDE` names the underlay's crop, `A_NOTE` and `B_NOTE` label the A/B sheet, `HEAD_CROP` picks a head detail when the head is small in the player's portrait. |
 | `guide.py` | The version-B underlay: `python3 -I guide.py lyra_b` downscales the player's portrait to the module's 48×64 crop and writes it at 1x and ruled at 9x to `out/`. It is checked against, never pasted. |
 | `lyra_c.py`, `azrael_c.py`, `miss_tibbets_c.py` (version C) | The middle ground (below). The heroes' C is A's grid and stamps changed by hand; Miss Tibbets's C is drawn in that style from her source portrait. `KEY` is `<name>-c`; `C_NOTE` labels the sheet. |
+| `miss_tibbets.py` (shipped) | Names Miss Tibbets's shipped version and writes it under her own key (`out/miss-tibbets-portrait.png`): D, approved for now. Her A is `miss_tibbets_a.py`, a record; `ab.py` takes `<key>_a` as A when it exists. |
 | `miss_tibbets_d.py`, `vicas_d.py` (version D) | A style-A reskin on a new base (below): Miss Tibbets on SF2's Mitula, Vicas on SF2's adult Kiwi. `KEY` is `<name>-d`; `D_NOTE` (and Vicas's `A_NOTE`) label the sheet. |
 | `ab.py` | The comparison sheet: `python3 -I ab.py lyra` writes `.snaps/art/portrait/lyra-portrait-AB.png` (outside git), `ab.py lyra abc` adds C (`-ABC.png`), `ab.py miss_tibbets ac` shows A and C only, `ab.py miss_tibbets acd` adds D, and `ab.py vicas ad` shows A and D. When the newest version is a D on its own base, the base's three portraits sit under the player's portrait. Each version's three expressions at 4x and 1x, the player's portrait, each dialogue mock (2x, cropped to the box) and a line of measure numbers. |
 
@@ -114,6 +115,8 @@ The user's verdict on Miss Tibbets: A (on Jaro) "doesn't look like a person at a
 - **Detail:** mean cluster 7.6 px with 202 one-pixel details (the approved Lyra A: 5.5 and 312). The face's lit planes are left whole, as in A, rather than broken up.
 
 **The sheet:** `python3 -I ab.py miss_tibbets acd` writes `miss-tibbets-portrait-ACD.png`: A, C and D, each at 4x and 1x, her source, Mitula's three portraits and the three dialogue mocks.
+
+**Shipped:** the user approved D for now ("definitely best so far"). `miss_tibbets.py` now ships D under her key; A (`miss_tibbets_a.py`) and C (`miss_tibbets_c.py`) are kept as records. The game still shows the 64×96 bust on the save screen (`content/ishetar/art/portraits.ts`); wiring the 48×64 portrait in is the art pack's change, outside this folder.
 
 ### Provenance: Vicas D (D-103, by hand)
 
@@ -263,6 +266,8 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 
 ## Provenance: Miss Tibbets, pass 1 (D-103, by hand; the save screen)
 
+*Version A, now `miss_tibbets_a.py` (key `miss-tibbets-a`), kept as a record: the user turned it down. Her shipped portrait is D (below the Version D heading).*
+
 **Base:** Shining Force II, Jaro, `art-reference/sf2/full/jaro.png`, **mirrored** so she turns toward the text box. Jaro is SF2's strongest three-quarter head with side light and a long pointed ear, which is what the save screen asked for. It replaces the 64×96 busts, which were frontal and flat.
 
 **Kept from the base (construction only):**
@@ -279,7 +284,7 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Below the jaw:** a purple robe with a crossed collar, a lit edge, and an orange flower at the far side, after the source portrait.
 - **Backdrop:** night with a few stars, after the source's starfield.
 
-**Measured** (`python3 -I measure.py out/miss-tibbets-portrait.png --base jaro:m`):
+**Measured** (`python3 -I measure.py out/miss-tibbets-a-portrait.png --base jaro:m`):
 - **Ink only (L < 30):** 0.00, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.20, against 0.13-0.29.
 
