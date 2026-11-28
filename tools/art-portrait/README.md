@@ -288,3 +288,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.03-0.04, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.25-0.26, against 0.13-0.29: high in the range, as the frontal head and chin row are shared and the dark wall falls under the cut where Karna's hair outline does.
 - **Density:** mean cluster 5.1 px, 343 one-pixel clusters (SF2: 2.3-5.3 px, 296-667).
+
+## Provenance: Gertrude, pass 1 (D-103, by hand; Chapter 1)
+
+**Base:** Shining Force II, Randolf, `art-reference/sf2/full/randolf.png`, **mirrored** so she turns toward the text box. No character art exists; the design follows the map sprite (auburn hair under a mustard kerchief, ruddy cheeks, a green dress, a cream chemise) and her one line of welcome.
+
+**Kept from the base (construction only):**
+- a broad, full face filling the frame, the chin low (row 54)
+- a head-wrap over the crown, down to the brow and over the ears, knotted at the back
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of her own, after the map sprite. The skin's line and shadow are the tavern's planks and the hair's dark their seams; the dress's green is her irises; the cream is the eye whites and the kerchief's print.
+- **Kerchief:** mustard with a cream polka-dot print, folds drawn by hand radiating from the knot at the back of her head, a rolled hem, its two tails hanging behind the ear. Randolf wears a red bandana over a purple hood.
+- **Hair:** an auburn fringe of curls under the hem, dipping onto the brow, auburn at the temples, the bun peeking over the top.
+- **Face:** round and hearty, the jowls and a soft double chin, ruddy cheeks dithered in, freckles, merry green eyes with the lower lid pushed up, auburn brows, a round button nose, a wide warm smile with dimples. Randolf scowls, with a hooked nose and a heavy frown.
+- **Expressions:** the talking frame opens the smile to a laugh (teeth, tongue); the closed eyes are happy arcs, curving up like the smile. Both are new drawings.
+- **Below the jaw:** the green dress's shoulders, a cream chemise at the square neckline, and the bodice's lacing. Randolf wears a white scarf.
+- **Backdrop:** the tavern's plank wall with dark seams and nail heads.
+
+**Measured** (`python3 -I measure.py out/gertrude-portrait.png --base randolf:m`):
+- **Ink only (L < 30):** 0.06-0.07, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.12, against 0.13-0.29.
+- **Density:** mean cluster 5.3 px, 370 one-pixel clusters.
