@@ -5,14 +5,14 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | File | What it does |
 |---|---|
 | `lyra.py` (one per character) | The portrait: a palette, `BASE` (hair, face, ears, neck, clothes as a 64-row grid) and feature stamps (brows, eyes, nose, mouth, freckles) pasted per expression. Writes `out/<key>-portrait.png` (neutral, talking, eyes closed). `python3 -I lyra.py neutral` prints one expression as ruled ASCII. |
-| `pgrid.py` | Grids to pixels: parse, stamps, patches, the banded backdrop with dithered seams, previews, ruled ASCII. |
+| `pgrid.py` | Grids to pixels: parse, stamps, patches, the banded backdrop with dithered seams, previews, ruled ASCII, and `fill_cols`: hair and beard strands drawn one column at a time into a placeholder mass. |
 | `sheet.py` | Finds and reads the three portraits on a full SF2 sheet (`art-reference/sf2/full/`), as keyed grids or images. It reads the local reference at run time and stores no SEGA pixels. |
 | `study.py` | The measurements behind the grammar doc. `study.py masks` draws the hand labels for checking. |
 | `measure.py` | Colours, contrast, dark share, cluster size, single-pixel count and the expression diffs, each beside the range of SF2's 23 faces. `--base sarah:m` adds the dark-line overlap with the base (`:m` = mirrored), beside the overlap of two different SF2 faces. |
-| `kit.py` | The kit used from Rooker on: parts as polygons and ellipses, one cel-shading rule (light from the top-left), outlines against whatever is behind, and a shared stamp library (eyes in six kinds, closed eyes). A character module (`rooker.py`) builds a `Portrait` and exposes it as `PORTRAIT`. |
+| `kit.py` | A fast kit, tried on the first Rooker and set aside: its cel-shaded polygons came out far below SF2's detail. Not used for heroes. Its parts are polygons and ellipses, one cel-shading rule (light from the top-left), outlines against whatever is behind, and a shared stamp library (eyes in six kinds, closed eyes). |
 | `draft.py` | Lays out Lyra's large masses (hair, face, ears) as a first grid. It's the starting block that was pasted into `lyra.py` and then edited by hand. |
 | `snes.py` | A stand-in dialogue box for review sheets. It uses the real layout from `src/ui/dialogue.ts`, the window frame and fill rules, and the game font parsed from `src/art/font.ts`, all read at run time. |
-| `present.py` | The review sheet: `python3 -I present.py lyra` writes `.snaps/art/portrait/lyra-portrait-pass1.png` (outside git). |
+| `present.py` | The review sheet: `python3 -I present.py lyra` writes `.snaps/art/portrait/lyra-portrait-pass1.png` (outside git), with the measure table and the base-overlap check. |
 | `cmp.py` | Scratch check while drawing: the base beside ours at 8x and 2x. |
 
 ## Provenance: Lyra, pass 1 (D-103)
@@ -41,24 +41,26 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 - **Ink only (L < 30):** Lyra is at 0.09–0.11, against 0.02–0.15 (median 0.10) for two different faces.
 - Lyra sits in the upper half of the first range, as expected when the face's construction is shared, but she is no closer to Sarah than one SF2 character is to another.
 
-## Provenance: Rooker, pass 1 (D-103, kit.py)
+## Provenance: Rooker, pass 1 (D-103, by hand)
 
-**Base:** Shining Force II, Tyrin, `art-reference/sf2/full/tyrin.png`, not mirrored.
+The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of 20.6 px). This one replaces it, built by hand as Lyra was. The kit stays in the folder but isn't used for heroes.
+
+**Base:** Shining Force II, Tyrin, `art-reference/sf2/full/tyrin.png`, **mirrored** so the face turns toward the text box.
 
 **Kept from the base (construction only):**
-- a brim over the brow
-- the eye line at rows 23–31
+- a brim across the brow, with the eye line just under it (rows 27-33)
 - a long nose down the middle
-- a beard filling the lower half
+- a beard filling the lower half, the head filling the frame
 
-**Drawn new:**
-- **Palette:** 14 colours of his own. The hat's and the robe's blues are shared, and the hair's greys are also his irises.
-- **Hat:** a floppy blue hat whose tip folds over, with gold stars and a drooping brim that shades his brow. Tyrin has a twisted hood.
-- **Hair and beard:** long grey hair to the frame's foot, and a long white beard and moustache with strand lines. Tyrin's beard is short and brown.
-- **Face:** a gaunt, pale face. The eyes are wide and staring, with pale irises and violet bags, and the brows are grey. Tyrin's eyes are narrowed and yellow.
-- **Shoulders:** a navy robe with gold stars.
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of his own. The hair greys are also the skin's cool shadows, the eye bags and the irises; the hat's darkest blue is the robe's fold and the backdrop's lower band. Warm pale skin, violet-grey shadows.
+- **Hat:** a floppy blue wizard's hat with two creases across the crown, its tip folding over to the right, a wide brim that droops at the sides, and gold stars. Tyrin has a twisted brown hood.
+- **Hair and beard:** long, stringy grey hair hanging to the frame's foot, drawn as strands one column at a time (`pgrid.fill_cols`), lit on the left and in shadow on the far side; a long grey beard in six locks with a parting, and a drooping moustache. Tyrin's beard is short and green-brown.
+- **Face:** narrow and gaunt, with sunken temples, cheekbones and hollow cheeks. Round, staring eyes, white all round a small grey iris, sunk in shadowed sockets, with heavy bags. Bushy grey brows, raised at the inner ends. A long thin nose. Tyrin's eyes are narrowed and yellow under a scowl.
+- **Expressions:** the talking mouth (crooked teeth under the moustache) and the closed eyes (a heavy lid, the lash a downward arc, the bags kept) are new drawings.
+- **Shoulders:** a navy robe with gold stars at the corners.
 - **Backdrop:** violet over navy.
 
-**Measured** (`--base tyrin`):
-- **Ink only:** 0.10–0.12, inside the range for two different faces (0.02–0.15).
-- **Dark lines (L < 70):** 0.40–0.41. That number is inflated: Rooker's navy backdrop and robe (L about 40) and Tyrin's dark browns both fall under the cut, so it measures dark areas, not drawing. The ink-only number is the one that speaks to tracing here.
+**Measured** (`python3 -I measure.py out/rooker-portrait.png --base tyrin:m`):
+- **Ink only (L < 30):** 0.07 in all three expressions, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.27-0.28, against 0.13-0.29. High in the range, as expected with the brim and beard construction shared, and inflated by the navy hat and robe falling under the cut.

@@ -123,3 +123,19 @@ def ruled(rows, label=""):
 
 def diff_count(a, b):
     return sum(1 for ra, rb in zip(a, b) for ca, cb in zip(ra, rb) if ca != cb)
+
+
+def fill_cols(rows, key, cols, y0):
+    """Hand-drawn strands for hair and beards, which run down the frame: `cols` maps x to a column string
+    whose first character is row y0. Every pixel keyed `key` in `rows` takes its column's tone; a '|' in a
+    column string is a reading aid and is dropped, and a string may run past the frame's foot."""
+    g = [list(r) for r in rows]
+    cs = {x: s.replace("|", "") for x, s in cols.items()}
+    for y, r in enumerate(g):
+        for x, ch in enumerate(r):
+            if ch == key:
+                s = cs.get(x)
+                if s is None or not (0 <= y - y0 < len(s)):
+                    raise ValueError("no strand tone for %r at %d,%d" % (key, x, y))
+                r[x] = s[y - y0]
+    return ["".join(r) for r in g]

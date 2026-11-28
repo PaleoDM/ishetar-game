@@ -66,6 +66,16 @@ def load_ref(path, how):
     return flat
 
 
+def overlap_lines(strip_path, name, mirror):
+    """The reskin check (D-103) for the sheet: ours against the base, dark lines and ink only, beside the
+    range for two different SF2 faces (measure.base_overlap prints the same numbers)."""
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()) as buf:
+        measure.base_overlap(strip_path, name, mirror)
+    return [l.strip() for l in buf.getvalue().splitlines()]
+
+
 def build(mod_name):
     mod = importlib.import_module(mod_name)
     mod = getattr(mod, "PORTRAIT", mod)
@@ -146,7 +156,9 @@ def build(mod_name):
         d.text((lx, ly + im.height + 3), label, fill=DIM, font=f12)
         ly += im.height + 26
         rx = max(rx, lx + im.width + 10)
-    notes = getattr(mod, "SHEET_NOTES", [])
+    notes = list(getattr(mod, "SHEET_NOTES", []))
+    if mod.BASE_SHEET:
+        notes = overlap_lines(strip_path, mod.BASE_SHEET, mod.BASE_MIRROR) + notes
     ty += 10
     for n in notes:
         d.text((mx, ty), n, fill=DIM, font=f12)
