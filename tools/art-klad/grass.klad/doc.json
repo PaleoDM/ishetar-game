@@ -1,0 +1,49 @@
+{
+  "format": "klad/9",
+  "canvas": {
+    "width": 24,
+    "height": 24,
+    "wrap": true
+  },
+  "timeline": {
+    "fps": 12,
+    "frames": 1
+  },
+  "palette": [
+    {
+      "color": "#3c6a30",
+      "name": "grass1",
+      "id": "p5",
+      "ramp": "grass"
+    },
+    {
+      "color": "#4e8038",
+      "name": "grass2",
+      "id": "p3",
+      "ramp": "grass"
+    },
+    {
+      "color": "#64943e",
+      "name": "grass3",
+      "id": "p4",
+      "ramp": "grass"
+    }
+  ],
+  "layers": [
+    {
+      "id": "l1",
+      "name": "pixel 1",
+      "kind": "paint",
+      "cels": [
+        {
+          "id": "c2",
+          "frame": 0
+        }
+      ],
+      "pixel": true,
+      "opacity": 1.0,
+      "blend": "normal",
+      "visible": true
+    }
+  ]
+}

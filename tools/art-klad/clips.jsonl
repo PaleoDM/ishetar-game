@@ -1,0 +1,5 @@
+// The frame order of SEGA's map sheets: up, right, left, down, two walk poses each
+{"op":"clip","add":"walk-up","from":0,"to":1,"loop":true}
+{"op":"clip","add":"walk-right","from":2,"to":3,"loop":true}
+{"op":"clip","add":"walk-left","from":4,"to":5,"loop":true}
+{"op":"clip","add":"walk-down","from":6,"to":7,"loop":true}

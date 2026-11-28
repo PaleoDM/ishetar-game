@@ -1,0 +1,19 @@
+// Lyra's map palette: 14 colours, 3-4 steps per material, light from the upper left
+{"op":"palette","add":"#180c10","name":"ink"}
+{"op":"palette","add":"#7c2410","name":"hair1"}
+{"op":"palette","add":"#c84c1c","name":"hair2"}
+{"op":"palette","add":"#f88438","name":"hair3"}
+{"op":"palette","add":"#c87450","name":"skin1"}
+{"op":"palette","add":"#f8c8a0","name":"skin2"}
+{"op":"palette","add":"#5c2c18","name":"gold1"}
+{"op":"palette","add":"#a46828","name":"gold2"}
+{"op":"palette","add":"#e8ac3c","name":"gold3"}
+{"op":"palette","add":"#f8e8a0","name":"gold4"}
+{"op":"palette","add":"#4c4860","name":"mail"}
+{"op":"palette","add":"#9088a0","name":"grey"}
+{"op":"palette","add":"#e8e4d8","name":"cloth"}
+{"op":"palette","add":"#fcfcf4","name":"white"}
+{"op":"palette","ramp":"hair","of":["hair1","hair2","hair3"]}
+{"op":"palette","ramp":"skin","of":["skin1","skin2"]}
+{"op":"palette","ramp":"gold","of":["gold1","gold2","gold3","gold4"]}
+{"op":"palette","ramp":"cloth","of":["mail","grey","cloth","white"]}

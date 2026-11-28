@@ -1,0 +1,8 @@
+// A quiet grass tile for judging the sprite on the ground: three greens, a few tufts, wraps at every edge
+{"op":"palette","add":"#3c6a30","name":"grass1"}
+{"op":"palette","add":"#4e8038","name":"grass2"}
+{"op":"palette","add":"#64943e","name":"grass3"}
+{"op":"palette","ramp":"grass","of":["grass1","grass2","grass3"]}
+{"op":"pixel","layer":"l1","color":"grass2","rect":[0,0,24,24],"filled":true}
+{"op":"pixel","layer":"l1","color":"grass3","cells":[[3,2],[4,1],[5,2],[15,5],[16,4],[17,5],[9,12],[10,11],[11,12],[20,15],[21,14],[22,15],[2,18],[3,17],[4,18],[13,20],[14,19],[15,20],[7,7],[19,10]]}
+{"op":"pixel","layer":"l1","color":"grass1","cells":[[3,3],[5,3],[15,6],[17,6],[9,13],[11,13],[20,16],[22,16],[2,19],[4,19],[13,21],[15,21],[8,7],[20,10],[11,4],[22,1],[6,15],[17,22]]}

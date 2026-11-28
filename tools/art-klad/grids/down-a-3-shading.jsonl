@@ -1,0 +1,17 @@
+// Stage 3, shading on the flats with klad's ramps: --shade 1 steps a pixel up its own ramp, -1 down. Light from the upper left.
+// hair: a sheen on the upper left of the crown, the right side and the bob's ends in shadow
+{"op":"pixel","layer":"l1","frame":6,"shade":1,"cells":[[10,2],[11,2],[9,3],[10,3],[8,4],[9,4]]}
+{"op":"pixel","layer":"l1","frame":6,"shade":-1,"cells":[[13,3],[13,4],[14,4],[14,5],[14,6],[14,7],[14,8],[14,9],[13,10],[7,9],[8,10]]}
+// skin: the right of the face, the chin, the far ear
+{"op":"pixel","layer":"l1","frame":6,"shade":-1,"cells":[[13,7],[13,8],[13,9],[12,10],[15,7],[16,7]]}
+// gold: each dome lit at its upper left, dark at its lower right
+{"op":"pixel","layer":"l1","frame":6,"shade":1,"cells":[[5,11],[4,12],[14,11],[9,11],[10,13],[18,2],[17,3],[4,15]]}
+{"op":"pixel","layer":"l1","frame":6,"shade":-1,"cells":[[7,12],[6,13],[7,13],[17,12],[16,13],[17,13],[12,11],[11,14],[20,3],[21,3],[19,4],[20,4],[6,15],[17,15]]}
+// the surcoat: lit down its left, in shadow on the right and under the collar
+{"op":"pixel","layer":"l1","frame":6,"shade":1,"cells":[[8,12],[8,13],[8,14],[8,15],[9,17],[9,18],[9,19]]}
+{"op":"pixel","layer":"l1","frame":6,"shade":-1,"cells":[[13,12],[13,13],[13,14],[13,15],[12,17],[12,18],[12,19],[11,12],[12,12]]}
+// mail: the far side of each arm and the right half of the skirt and legs
+{"op":"pixel","layer":"l1","frame":6,"shade":-1,"cells":[[6,14],[16,14],[17,14],[13,17],[14,17],[13,18],[14,18],[13,19],[14,19],[9,20],[13,20],[14,20]]}
+// boots: lit toe caps, dark soles and the far boot's side
+{"op":"pixel","layer":"l1","frame":6,"shade":1,"cells":[[7,21],[12,21]]}
+{"op":"pixel","layer":"l1","frame":6,"shade":-1,"cells":[[9,21],[7,22],[8,22],[9,22],[14,21],[12,22],[13,22],[14,22]]}
