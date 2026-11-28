@@ -1,0 +1,15 @@
+[
+  {"id":"lemure-fist","name":"Clammy Fist","verb":"damage","shape":"single","range":1,"cost":0,"roll":"attack","target":"enemy","friendlyFire":"enemies","fx":"slash","damage":"1d4","description":"A slow, heavy slap from a mindless devil."},
+  {"id":"imp-sting","name":"Tail Sting","verb":"damage","shape":"single","range":1,"cost":0,"roll":"attack","target":"enemy","friendlyFire":"enemies","fx":"slash","damage":"1+1d4","description":"A quick jab with a barbed tail."},
+  {"id":"spined-devil-claw","name":"Claw","verb":"damage","shape":"single","range":1,"cost":0,"roll":"attack","target":"enemy","friendlyFire":"enemies","fx":"slash","damage":"1+1d4","description":"A raking claw."},
+  {"id":"spined-devil-volley","name":"Spine Volley","verb":"damage","shape":"single","range":3,"cost":0,"roll":"attack","target":"enemy","friendlyFire":"enemies","fx":"bolt","damage":"1d4","description":"Flings a barbed spine from range 3."},
+  {"id":"death-dog-bite","name":"Septic Bite","verb":"damage","shape":"single","range":1,"cost":0,"roll":"attack","target":"enemy","friendlyFire":"enemies","fx":"slash","damage":"1d4","description":"A foul bite. Poisons for 2 turns.","condition":{"id":"poisoned","turns":2}},
+  {"id":"hellhound-bite","name":"Searing Bite","verb":"damage","shape":"single","range":1,"cost":0,"roll":"attack","target":"enemy","friendlyFire":"enemies","fx":"slash","damage":"2+1d4","description":"A bite hot enough to scorch."},
+  {"id":"hellhound-breath","name":"Fire Breath","verb":"damage","shape":"cone","range":3,"cost":3,"roll":"save","target":"direction","friendlyFire":"enemies","fx":"burst","damage":"2+1d4","description":"A cone of flame. Failed save: Burning 2 turns.","condition":{"id":"burning","turns":2}},
+  {"id":"divine-wisp-touch","name":"Searing Touch","verb":"damage","shape":"single","range":1,"cost":0,"roll":"attack","target":"enemy","friendlyFire":"enemies","fx":"slash","damage":"2+1d4","description":"A shock of hot light."},
+  {"id":"divine-wisp-mend","name":"Mending Spark","verb":"heal","shape":"single","range":3,"cost":2,"roll":"none","target":"ally","friendlyFire":"allies","fx":"none","heal":"3+1d4","description":"Heals an ally at range 3."},
+  {"id":"vessan-strike","name":"Rotted Halberd","verb":"damage","shape":"single","range":1,"cost":0,"roll":"attack","target":"enemy","friendlyFire":"enemies","fx":"slash","damage":"1+1d4","description":"A swing of corrupted radiance."},
+  {"id":"vessan-judgment","name":"Judgment","verb":"damage","shape":"cone","range":3,"cost":4,"roll":"save","target":"direction","friendlyFire":"enemies","fx":"burst","damage":"2+1d4","description":"A cone of rancid light."},
+  {"id":"vessan-nova","name":"Gleaming Rot","verb":"damage","shape":"self","range":0,"cost":5,"roll":"save","target":"self","friendlyFire":"enemies","fx":"burst","damage":"2+1d4","description":"A burst around himself."},
+  {"id":"ogre-club","name":"Branded Club","verb":"damage","shape":"single","range":1,"cost":0,"roll":"attack","target":"enemy","friendlyFire":"enemies","fx":"slash","damage":"3+1d6","description":"A massive swing. Hits hard."}
+]

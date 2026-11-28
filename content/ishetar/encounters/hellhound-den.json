@@ -1,0 +1,110 @@
+{
+  "id": "hellhound-den",
+  "name": "The Hellhound Den",
+  "backdrop": "forest",
+  "rows": [
+    "XXXXXXXXXXXXXXXXXX",
+    "XXccXXXXXXXXXXXXXX",
+    "XXccXXXXXXXXXXcccX",
+    "XcccccXXcccccXcccX",
+    "XcccrcXXcrcccccrcX",
+    "XcccccXXccXccccccX",
+    "XcccccccccccrXrccX",
+    "XccccccccrcccXcccX",
+    "XcccccXXccXccXcccX",
+    "XcccrcXXcccrcccrcX",
+    "XcccccXXcccccccccX",
+    "XccXXXXXXXXXXXcccX",
+    "XccXXXXXXXXXXXXXXX",
+    "XXXXXXXXXXXXXXXXXX"
+  ],
+  "heroStarts": [
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 8
+    }
+  ],
+  "difficulty": "hard",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 1
+    },
+    {
+      "hero": "azrael",
+      "level": 1
+    },
+    {
+      "hero": "lyra",
+      "level": 1
+    },
+    {
+      "hero": "thump",
+      "level": 1
+    },
+    {
+      "hero": "rooker",
+      "level": 1
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "death-dog",
+      "x": 10,
+      "y": 4,
+      "pack": "den"
+    },
+    {
+      "monster": "death-dog",
+      "x": 11,
+      "y": 8,
+      "pack": "den"
+    }
+  ],
+  "waves": [
+    {
+      "id": "lair",
+      "trigger": {
+        "type": "cleared"
+      },
+      "enemies": [
+        {
+          "monster": "death-dog",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "monster": "death-dog",
+          "x": 15,
+          "y": 8
+        },
+        {
+          "monster": "hellhound",
+          "x": 16,
+          "y": 6
+        },
+        {
+          "monster": "hellhound",
+          "x": 16,
+          "y": 7
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "oracles-shrine",
+  "name": "The Oracle's Shrine",
+  "backdrop": "field",
+  "rows": [
+    "RRRRRRRRRRRRRRRRRR",
+    "RRTRRRRTRRRRRTRRRR",
+    ".......f.,...,....",
+    "...,.f...rssssssr.",
+    ",......==ssssssss.",
+    "=========ssshhsss.",
+    "=========ssshhsss.",
+    ".......==ssssssss.",
+    ".....f...rssssssr.",
+    "......,f..........",
+    "RRRRTRRRRRTRRRRTRR",
+    "RRRRRRRRRRRRRRRRRR"
+  ],
+  "heroStarts": [
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 5
+    }
+  ],
+  "difficulty": "boss",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 2
+    },
+    {
+      "hero": "azrael",
+      "level": 2
+    },
+    {
+      "hero": "lyra",
+      "level": 2
+    },
+    {
+      "hero": "thump",
+      "level": 2
+    },
+    {
+      "hero": "rooker",
+      "level": 2
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "vessan",
+      "x": 13,
+      "y": 6,
+      "awake": true,
+      "tag": "vessan"
+    },
+    {
+      "monster": "divine-wisp",
+      "x": 12,
+      "y": 4,
+      "awake": true
+    },
+    {
+      "monster": "divine-wisp",
+      "x": 12,
+      "y": 8,
+      "awake": true
+    }
+  ],
+  "waves": [
+    {
+      "id": "sparks",
+      "trigger": {
+        "type": "round",
+        "round": 3
+      },
+      "enemies": [
+        {
+          "monster": "divine-wisp",
+          "x": 15,
+          "y": 4
+        },
+        {
+          "monster": "divine-wisp",
+          "x": 15,
+          "y": 8
+        }
+      ]
+    }
+  ]
+}

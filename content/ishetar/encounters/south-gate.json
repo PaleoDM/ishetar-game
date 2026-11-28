@@ -1,0 +1,146 @@
+{
+  "id": "south-gate",
+  "name": "The South Gate",
+  "backdrop": "field",
+  "rows": [
+    "WWTTTTTTTTTTTTTTTTTT",
+    "WWT.TTTTT.TTTT.TTTTT",
+    "WW............ff.,..",
+    "WW....rr....r.f..fR.",
+    "WW::::::::===..,..,.",
+    "DD::::::::==========",
+    "DD::::::::==========",
+    "WW::::::::===..,....",
+    "WW......r..,r..f.R..",
+    "WW............ff....",
+    "WWTTT.TTTTT.TTTTT.TT",
+    "WWTTTTTTTTTTTTTTTTTT"
+  ],
+  "heroStarts": [
+    {
+      "x": 4,
+      "y": 6
+    },
+    {
+      "x": 4,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 5
+    }
+  ],
+  "difficulty": "normal",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 1
+    },
+    {
+      "hero": "azrael",
+      "level": 1
+    },
+    {
+      "hero": "lyra",
+      "level": 1
+    },
+    {
+      "hero": "thump",
+      "level": 1
+    },
+    {
+      "hero": "rooker",
+      "level": 1
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "lemure",
+      "x": 10,
+      "y": 4,
+      "awake": true
+    },
+    {
+      "monster": "lemure",
+      "x": 10,
+      "y": 7,
+      "awake": true
+    },
+    {
+      "monster": "lemure",
+      "x": 11,
+      "y": 5,
+      "awake": true
+    },
+    {
+      "monster": "lemure",
+      "x": 11,
+      "y": 6,
+      "awake": true
+    },
+    {
+      "monster": "lemure",
+      "x": 12,
+      "y": 6,
+      "awake": true
+    },
+    {
+      "monster": "imp",
+      "x": 13,
+      "y": 3,
+      "awake": true
+    },
+    {
+      "monster": "imp",
+      "x": 13,
+      "y": 8,
+      "awake": true
+    },
+    {
+      "monster": "imp",
+      "x": 14,
+      "y": 5,
+      "awake": true
+    },
+    {
+      "monster": "spined-devil",
+      "x": 15,
+      "y": 6,
+      "awake": true,
+      "tag": "spined-devil"
+    }
+  ],
+  "waves": [
+    {
+      "id": "burst",
+      "trigger": {
+        "type": "event"
+      },
+      "enemies": [
+        {
+          "monster": "lemure",
+          "x": 16,
+          "y": 5
+        },
+        {
+          "monster": "lemure",
+          "x": 16,
+          "y": 6
+        },
+        {
+          "monster": "lemure",
+          "x": 16,
+          "y": 7
+        }
+      ]
+    }
+  ]
+}
