@@ -103,6 +103,18 @@ MONSTERS = {
             "The two brands sit one on each shoulder, so both read from front and back.",
         ],
     },
+    "grue": {
+        "name": "Starspawn Grue", "study": "ooze",
+        "note": "An original bloated starspawn that is mostly mouth: no eyes, brow creases over a grin of teeth, a glowing lure on a stalk, glowing specks on a violet hide, four stubby clawed legs. In profile the lure arcs forward over the open jaws.",
+        "sources": [
+            "monsters.json: a small, bloated thing from the skyrock. It darts out of the",
+            "  dark and bites. Skirmisher; Gnash (a frantic bite).",
+            "c2-hollow: the farmsteads shake with starspawn, under a bruised dusk.",
+            "The lure is mine: a thing that darts from the dark, drawn as an anglerfish.",
+            "The three starspawn share one violet-and-glow palette and differ in shape:",
+            "  the grue a ball, the mangler wide arms on long legs, the seer a tall bulb.",
+        ],
+    },
 }
 
 

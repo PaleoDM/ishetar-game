@@ -614,3 +614,17 @@ The brief lists them with Chapter 3. The storyboard fights them in Chapter 4's B
 | Solara | 0.61–0.82 | 0.24–0.34 | 10 | 1.9 px | 48% |
 
 Both sit inside the range for two different SF2 characters. Solara's side frames sit just under the silhouette p10: further from the base.
+
+## Chapters 2 to 4 monsters, pass 1 (original designs)
+
+Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overlap check, each sheet showing an SF2 enemy's map-size frames for size only. What's new is `mon_kit.py`, which gathers the helpers the Chapter 1 files each copied (`rows`, `stack`, `touch`, the B-frame `legs`, `finish`, the command line) and adds `mottle()`: a fixed-hash scatter that breaks a flat material into dabs of its shade, its light or ink, only on interior pixels so the outline stays whole. Each monster is textured on its A frames before the B frames are derived, so the texture rides the bob and doesn't shimmer. Left frames mirror right ones.
+
+**Aimed at from the start,** after the Chapter 1 review: more ink (inner lines between every part), heads that stay lighter than the outline, two tones and dabs on every material, and silhouettes that differ within each fight.
+
+### Starspawn grue (`mon_grue.py`)
+
+- **Design:** `monsters.json` ("a small, bloated thing from the skyrock. It darts out of the dark and bites"; skirmisher, Gnash) and `c2-hollow.json` (the farmsteads shake with starspawn under a bruised dusk).
+- **The drawing:** a bloated violet ball that is mostly mouth: no eyes, two brow creases over a grin of interlocking teeth, glowing specks on the hide, four stubby clawed legs. The glowing lure on a stalk is mine (a thing that darts from the dark, drawn as an anglerfish). In profile the lure arcs forward over the open jaws.
+- **The starspawn family:** the grue, mangler and seer share one palette (violet in three tones, the glow, bone, the maw's reds) and differ in shape: a ball, wide arms on long legs, a tall bulb.
+- **Walk:** each B frame rides 1 px higher with the legs under the body (side) or the outer pair lifted (front and back).
+- **Measured:** 8 colours. Ink share 42% and cluster 3.5 px, both lighter on ink than SF2's heroes: the round hide has few parts to separate, and the creases, dabs and pores only partly make up for it. Height 21–22.
