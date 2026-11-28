@@ -77,11 +77,16 @@ for (const id of ids.sort()) {
         `${count(c.items)} items · ${count(c.encounters)} encounters · ${count(c.maps)} maps · ${c.events.length} events`,
     );
   }
-  // Stand-in art (D-092): one line listing every character the pack still marks `placeholder: true`.
-  const placeholders = Object.entries(packFiles['art/catalog.json']?.characters ?? {})
-    .filter(([, c]) => c.placeholder)
-    .map(([k]) => k);
-  if (placeholders.length) console.log(`    warning: placeholder art remaining for ${placeholders.length} character${placeholders.length === 1 ? '' : 's'} (${placeholders.join(', ')})`);
+  // Stand-in art (D-092): one line counting the parts (map, battle, face, portrait) still marked as stand-ins.
+  // `placeholder: true` marks every sprite a character has; a list marks only those parts.
+  const PARTS = ['map', 'battle', 'face', 'portrait'];
+  const byPart = Object.fromEntries(PARTS.map((p) => [p, []]));
+  for (const [k, c] of Object.entries(packFiles['art/catalog.json']?.characters ?? {})) {
+    if (!c.placeholder) continue;
+    for (const p of PARTS) if (c[p] && (c.placeholder === true || c.placeholder.includes(p))) byPart[p].push(k);
+  }
+  const counts = PARTS.filter((p) => byPart[p].length).map((p) => `${p} ${byPart[p].length}`);
+  if (counts.length) console.log(`    warning: placeholder art remaining by part: ${counts.join(', ')}`);
   for (const w of result.warnings.filter((w) => !w.startsWith('stub campaign') && w !== 'building campaign: validated and compiled, not playable')) console.log(`    warning: ${w}`);
 }
 process.exit(failed ? 1 : 0);

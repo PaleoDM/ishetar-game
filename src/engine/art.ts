@@ -21,7 +21,8 @@ export interface CharacterArt {
   battle?: string;
   face?: string;
   portrait?: string;
-  placeholder?: boolean;
+  /** `true`: every sprite is a stand-in; a list: just those parts (D-092). See `placeholderParts`. */
+  placeholder?: boolean | ('map' | 'battle' | 'face' | 'portrait')[];
   body: { x: number; y: number; top: number };
 }
 
@@ -29,6 +30,13 @@ export function characterArt(artId: string): CharacterArt {
   const c = artCatalog().characters[artId];
   if (!c) throw new Error(`unknown character art "${artId}"`);
   return c;
+}
+
+/** The stand-in parts of a character's art: the sprites it has that are still placeholders (`placeholder: true` = all of them). */
+export function placeholderParts(c: CharacterArt): ('map' | 'battle' | 'face' | 'portrait')[] {
+  const has = (['map', 'battle', 'face', 'portrait'] as const).filter((p) => !!c[p]);
+  if (!c.placeholder) return [];
+  return c.placeholder === true ? has : has.filter((p) => (c.placeholder as string[]).includes(p));
 }
 
 const needKey = (key: string | undefined, what: string, id: string): string => {

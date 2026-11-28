@@ -538,8 +538,11 @@ export const ArtCatalogSchema = z.strictObject({
       battle: z.string().optional(),
       face: z.string().optional(),
       portrait: z.string().optional(),
-      /** True while this character's art is a stand-in (D-092). validate-content lists them in one warning line. */
-      placeholder: z.boolean().optional(),
+      /**
+       * Stand-in art (D-092). `true`: every sprite this character has is a stand-in. A list names just the parts that are
+       * (`["battle", "face", "portrait"]`: the map sprite is final). Absent: all final. validate-content counts by part.
+       */
+      placeholder: z.union([z.boolean(), z.array(z.enum(['map', 'battle', 'face', 'portrait'])).min(1)]).optional(),
       /** Body centre and head top inside the 96x96 battle frame (cutaway FX anchors). */
       body: z.strictObject({ x: z.number().int(), y: z.number().int(), top: z.number().int() }).default({ x: 48, y: 70, top: 42 }),
     }),

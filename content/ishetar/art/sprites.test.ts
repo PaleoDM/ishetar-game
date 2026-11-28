@@ -5,7 +5,7 @@ import catalog from './catalog.json';
 import { HeroKey } from './keys';
 import { APPROVED_MAP_IDS, mapSpriteFrames, mapSpritePalette } from './sprites';
 
-type Entry = { map?: string; battle?: string; placeholder?: boolean };
+type Entry = { map?: string; battle?: string; placeholder?: boolean | string[] };
 const chars = catalog.characters as Record<string, Entry>;
 
 describe('ishetar approved map sprites (D-105, D-107, D-109, D-110)', () => {
@@ -38,9 +38,9 @@ describe('ishetar approved map sprites (D-105, D-107, D-109, D-110)', () => {
         expect(at('right0').px).not.toEqual(at('right1').px);
       });
 
-      it('is catalogued under map-<id> with the stand-in battle art still flagged', () => {
+      it('is catalogued under map-<id> with only the map art final', () => {
         expect(chars[id].map).toBe(HeroKey.map(id));
-        expect(chars[id].placeholder).toBe(true);
+        expect(chars[id].placeholder).toEqual(['battle', 'face', 'portrait']); // the map art is final
       });
     });
   }

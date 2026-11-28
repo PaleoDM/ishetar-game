@@ -79,3 +79,19 @@ describe('setHeroArt', () => {
     expect(bad({ do: 'setHeroArt', hero: 'azrael', art: 'azrael-winged' })).toBe('');
   });
 });
+
+describe('placeholder art by part', () => {
+  it('true means every sprite the character has; a list means just those parts', async () => {
+    const { placeholderParts } = await import('./art');
+    const all = { map: 'a', battle: 'b', face: 'c', portrait: 'd', body: { x: 0, y: 0, top: 0 } };
+    expect(placeholderParts({ ...all, placeholder: true })).toEqual(['map', 'battle', 'face', 'portrait']);
+    expect(placeholderParts({ ...all, placeholder: ['battle', 'face'] })).toEqual(['battle', 'face']);
+    expect(placeholderParts({ map: 'a', body: all.body, placeholder: true })).toEqual(['map']);
+    expect(placeholderParts({ ...all })).toEqual([]);
+    // the approved heroes' map art is final in Ishetar's catalog; Vicas (a draft) is still a stand-in all over
+    const { characterArt } = await import('./art');
+    expect(placeholderParts(characterArt('lyra'))).toEqual(['battle', 'face', 'portrait']);
+    expect(placeholderParts(characterArt('azrael-winged'))).not.toContain('map');
+    expect(placeholderParts(characterArt('vicas'))).toContain('map');
+  });
+});

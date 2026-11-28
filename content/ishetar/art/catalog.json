@@ -26,7 +26,11 @@
         "y": 68,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face",
+        "portrait"
+      ]
     },
     "azrael-winged": {
       "map": "map-azrael-winged",
@@ -38,7 +42,11 @@
         "y": 68,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face",
+        "portrait"
+      ]
     },
     "lyra": {
       "map": "map-lyra",
@@ -50,7 +58,11 @@
         "y": 68,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face",
+        "portrait"
+      ]
     },
     "thump": {
       "map": "map-thump",
@@ -74,7 +86,11 @@
         "y": 68,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face",
+        "portrait"
+      ]
     },
     "lemure": {
       "map": "map-lemure",

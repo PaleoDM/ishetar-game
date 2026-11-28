@@ -148,7 +148,7 @@ describe('ishetar placeholder hero art (D-092)', () => {
     it(`${h.name} is catalogued as a placeholder with a palette for every pixel`, () => {
       const c = catalog.characters[h.id as keyof typeof catalog.characters] as Record<string, unknown>;
       expect(c, h.id).toBeDefined();
-      expect(c.placeholder).toBe(true);
+      expect(c.placeholder === true || (Array.isArray(c.placeholder) && !c.placeholder.includes('map'))).toBe(true); // a hero with approved map art lists its other parts
       expect(c).toMatchObject(heroPlaceholderKeys(h.id));
       const pal = placeholderPalettes(h.id);
       for (const im of [...frames.map, frames.face, frames.portrait]) expect(usesOnly(im, pal.map)).toEqual([]);
