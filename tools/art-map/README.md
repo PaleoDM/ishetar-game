@@ -4,6 +4,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 
 | File | What it does |
 |---|---|
+| `azrael.py` | Azrael's 8 frames as keyed grids, no wings. Writes `out/azrael-map.png`. |
 | `rooker.py` | Rooker's 8 frames as keyed grids. Writes `out/rooker-map.png`. |
 | `lyra.py` | Lyra's 8 frames as keyed grids. Writes `out/lyra-map.png` (192×24, SF2 order). `python3 -I lyra.py down_a` prints one frame as ruled ASCII. |
 | `grid.py` | Grids to pixels: SF2-style 4-connected outline, drop shadow, mirror, shift, paste, ruled ASCII, upscaled previews. |
@@ -101,6 +102,8 @@ Set A is pass 1, unchanged: `lyra.py` builds it pixel-identical to the pass 1 co
 
 ## Rooker, set B (the A/B test: skinnier)
 
+**The user picked B.** Set B is the shipped Rooker (`SHIPPED = "B"` in `rooker.py`); A stays only as a record.
+
 The user pictures Rooker gaunt, like the man in his portrait. **Set A** is pass 1, unchanged, and builds pixel-identical. **Set B** changes only his width.
 
 How: `narrow()` in `rooker.py` cuts a few plain robe columns per row band, and the edges close in toward the centre. Because the bands are chosen per row group, the casting hand stays on its sleeve and the feet move in under the hem. The hat style, face, beard, colours, hand and walk are all A's.
@@ -116,4 +119,40 @@ How: `narrow()` in `rooker.py` cuts a few plain robe columns per row band, and t
 | B | 347 px (341–353) | 19.5 |
 | SF2 references | median 293 (p10–p90 239–353) | median 19 |
 
-`python3 -I rooker.py --b down_a` prints a B frame.
+`python3 -I rooker.py down_a` prints a shipped (B) frame; add `--a` for the A record.
+
+## Provenance: Azrael, reskin pass 1, no wings (D-103)
+
+**Base:** Shining Force II, Bowie, class row 0 (the young swordsman), from `art-reference/sf2/map-sprites/bowie.png`.
+
+| Azrael frame | Base frame |
+|---|---|
+| up A, up B | Bowie r0 f0, f1. Up B is up A, 1 px lower, with the legs swapped. |
+| right A, right B | Bowie r0 f2, f3. Right A is right B, 1 px lower, with the stride legs. |
+| left A, left B | Azrael's right frames mirrored |
+| down A, down B | Bowie r0 f6, f7. Down B is down A, 1 px higher, with the other foot forward. |
+
+**Design sources:**
+- the player's portrait (`Archive/.../Character Portraits/Azrael Portrait.png`)
+- the old game's sprites (`Archive/.../Character Sprites/Azrael *.png`)
+- `content/ishetar/art/refs/azrael.ts`
+
+He has no wings: they're a later variant from level 6, drawn on Luke.
+
+**Kept from the base:**
+- Bowie's lean build and proportions: the head on rows 1–10, feet on row 22
+- the walk timing: a 1 px bob, the legs swapping in the down and up pairs, a stride and a pass from the side
+- a cape hanging from the shoulders
+
+**Repainted or redrawn:**
+- **Palette:** 12 colours of his own. The blade's cyan is also the hair's light, and the belt's brown is also the boots. The only colour shared with the base is the pure-black outline.
+- **Hair:** spiky and bright blue, with tall spikes, swept back in the side view.
+- **Face:** Lyra A's construction (the brow run, then the striped eye row and cheek row). His red eyes sit over an ink lower lid, on pale skin.
+- **Body:** dark segmented armour (bands of plate split by ink rows), a brown belt with a gold buckle, armoured legs and brown boots, kept lean (a 7 px torso).
+- **Cloak:** dark, with the hood bunched at the neck. It hangs behind him with fold lines (the base has a green cape).
+- **Weapon:** a cyan psychic blade with a white-hot core, held low in the other hand from Bowie's sword (the viewer's left in the front view), angled down and out.
+
+**Measured** (`python3 -I measure.py out/azrael-map.png --base bowie:0`):
+- Azrael against Bowie: silhouette IoU 0.68–0.78, inside the range for two different SF2 characters (p10–p90 0.63–0.86).
+- Ink-line IoU 0.23–0.37, inside that range's min–max (0.20–0.53). Two frames sit just under its p10 (0.24).
+- Opaque area 296 px on average, against the SF2 median of 293.

@@ -36,6 +36,14 @@ HEROES = {
         "title": "Rooker map sprite, reskin pass 1 (24x24, SF2 order). Base body: Shining Force II Sir Astral, class row 0 (pose, proportions, walk timing only)",
         "note": "Repainted: floppy light-blue star hat with its tip drooping the other way, long grey hair and beard, white staring eyes over grey bags, navy star robe, bony casting hands with gold nails and a ring; the staff is gone.",
     },
+    "azrael": {
+        "module": "azrael", "base": ("bowie", 0), "base_name": "Bowie",
+        "ref": os.path.join(GAME, ".snaps", "art", "ref-azrael.png"),
+        "portrait": os.path.join(OLD, "Character Portraits", "Azrael Portrait.png"),
+        "sprites": [os.path.join(OLD, "Character Sprites", "Azrael %s.png" % d) for d in ("South", "East", "North", "West")],
+        "title": "Azrael map sprite, reskin pass 1, no wings (24x24, SF2 order). Base body: Shining Force II Bowie, class row 0 (pose, proportions, walk timing only)",
+        "note": "Repainted: spiky bright-blue hair, red eyes, pale skin, dark segmented armour with a gold buckle on a brown belt, a dark cloak with the hood down, a cyan psychic blade held low in the other hand. Wings come later (level 6, on Luke).",
+    },
 }
 
 

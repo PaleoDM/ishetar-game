@@ -1,8 +1,8 @@
 """Rooker's 24x24 map sprite, pass 1: a reskin of Shining Force II's Sir Astral (D-103), drawn as keyed grids
 to the map-sprite grammar (planning/design/map-sprite-grammar.md). Provenance: README.md.
 
-    python3 -I rooker.py            # writes out/rooker-map.png (set A) and out/rooker-map-B.png (set B, skinnier)
-    python3 -I rooker.py down_a     # ASCII of one frame (add --b for set B)
+    python3 -I rooker.py            # writes out/rooker-map.png (set B, shipped) and out/rooker-map-A.png (the A record)
+    python3 -I rooker.py down_a     # ASCII of one frame (add --a for the A record)
 """
 import os
 import sys
@@ -239,7 +239,8 @@ RIGHT_A = touch(RIGHT_A, ink=vline(15, 16, 20) + vline(10, 18, 21))
 FRAMES = {"up_a": UP_A, "up_b": UP_B, "right_a": RIGHT_A, "right_b": RIGHT_B, "down_a": DOWN_A, "down_b": DOWN_B}
 
 
-# ================================================================ set B (A/B test): a skinnier Rooker
+# ================================================================ set B: the skinnier Rooker, SHIPPED (the user's pick)
+# Set A (pass 1, the wider robe) is kept only as a record of the A/B test.
 # The user pictures him gaunt, like his portrait. B is A with only the width changed: per row band, a few
 # plain robe columns are cut on each side and the edges close in toward the centre, so the face, beard,
 # hat style, casting hand, colours and walk all stay as drawn. Bands are (first row, last row,
@@ -280,9 +281,10 @@ def set_b():
 
 
 SETS = {"A": FRAMES, "B": set_b()}
+SHIPPED = "B"  # the user: "def Rooker B"
 
 
-def build(which="A"):
+def build(which=SHIPPED):
     out = {k: finish(G.norm(v)) for k, v in SETS[which].items()}
     out["left_a"] = G.mirror(out["right_a"])
     out["left_b"] = G.mirror(out["right_b"])
@@ -291,15 +293,15 @@ def build(which="A"):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    which = "B" if "--b" in args else "A"
-    args = [a for a in args if a != "--b"]
+    which = "A" if "--a" in args else SHIPPED
+    args = [a for a in args if a != "--a"]
     if args:
         fr = build(which)
         for k in args:
             print(G.ascii(fr[k], "%s (set %s)" % (k, which)))
         sys.exit()
     os.makedirs(OUT, exist_ok=True)
-    for w in ("A", "B"):
-        name = "rooker-map.png" if w == "A" else "rooker-map-B.png"
+    for w in ("B", "A"):
+        name = "rooker-map.png" if w == SHIPPED else "rooker-map-%s.png" % w
         G.strip([build(w)[k] for k in ORDER], PAL).save(os.path.join(OUT, name))
         print("wrote", os.path.join(OUT, name), "(set %s, SF2 order: %s)" % (w, ", ".join(ORDER)))
