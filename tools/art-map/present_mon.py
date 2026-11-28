@@ -378,6 +378,19 @@ MONSTERS = {
             "  large-monster support to use it. SF2's White Dragon for size.",
         ],
     },
+    "peryton": {
+        "name": "Peryton", "study": "griffin",
+        "note": "An original design: a stag's head and antlers, red eyes, a buff muzzle and chest, the deer's forelegs and hooves, on a great bird's body with tawny feathered wings, a tail fan and tucked talons. It hovers over its shadow; the walk is a wingbeat.",
+        "sources": [
+            "monsters.json: a stag with a bird's wings and a man's shadow. It takes",
+            "  hearts, and it does not care whose. Hunter, flying; Peryton Gore. Flees.",
+            "c7-siege: \"The peryton drops out of the dark, and it is not looking at the",
+            "  party. It rakes the master across the back.\"",
+            "Tawny, buff and bone after the game's placeholder; the red eyes are mine.",
+            "  The man's shadow isn't drawn (the shadow is SF2's flat lozenge). SF2's",
+            "  Griffin for size.",
+        ],
+    },
 }
 
 

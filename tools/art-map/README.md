@@ -1052,3 +1052,10 @@ The Firewatch island: the guest hero, the sky-ship's triton guards and captain, 
 - **The walk:** the profile is a pass (high, feet together, the far leg dark behind) and a stride (low, legs wide); the upper body rides a 1 px bob over planted feet. The front and back pairs lift one foot 2 px, then the other.
 - **Measured** (at 48x48, so SF2's 24x24 ranges don't apply): 8–9 colours, ink share 34% (29–37), cluster 3.7 px, height 44–47, width 37–47. Big parts at twice the size carry less ink for their area.
 - **Review sheet:** `present_mon.py` draws a 48x48 entry its own way (4x, 2x, 1x, a 4x4 grass patch beside Lyra for scale); SF2's White Dragon for size.
+
+### Peryton (`mon_peryton.py`), original
+
+- **Design:** `monsters.json` ("A stag with a bird's wings and a man's shadow. It takes hearts, and it does not care whose."; hunter, flying, Peryton Gore, flees at zero), `c7-siege.json` (it drops out of the dark at B14 and rakes the drowned master; Lyra's mending light sends it off).
+- **The drawing:** a stag's head with branching bone antlers, ears out under them, red eyes and a long face narrowing to a buff muzzle with two nostrils; the deer's forelegs hanging to small dark hooves; a great bird's body with a buff chest, tawny feathered wings (a lit leading edge, ink between the coverts and the long primaries), a fan of tail feathers and tucked bone talons (in profile). Tawny, buff and bone after the game's placeholder; the red eyes are mine. The man's shadow isn't drawn: the shadow is SF2's flat lozenge.
+- **Flying:** it hovers, its hooves 2 rows clear of its shadow. The walk is a wingbeat: A has the wings up and out, B swept down with the body 1 px higher. Every layer is drawn a row lower than its grid and the wings stop at columns 2 and 22, so the antler tips and wing tips keep their ink inside the frame.
+- **Measured:** 7–9 colours, ink share 54% (51–57), cluster 1.9 px, width 19–23; SF2's Griffin for size.
