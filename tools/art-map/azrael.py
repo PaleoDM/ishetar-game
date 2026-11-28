@@ -202,11 +202,23 @@ WINGS = {  # frame -> wing layer, by Luke's frame (A raised, B down)
 }
 
 
+# The up view (the user's fix): we see his back, so the wings sprout from his shoulder blades and lie IN FRONT
+# of the cloak and the sides of his hair, roots on the upper back either side of the spine, as Luke's up frames
+# attach at the back. Left wing, mirrored around column 12; drawn over the body.
+BACK_UP = {1: (2, "j"), 2: (2, "jG"), 3: (2, "jGH"), 4: (3, "jGH"), 5: (2, "jjGH"), 6: (3, "jGGH"),
+           7: (4, "jjGH"), 8: (5, "jGGH"), 9: (6, "jjGH"), 10: (7, "jGGH"), 11: (8, "jGHH"), 12: (9, "GH")}
+BACK_DOWN = {11: (9, "jG"), 12: (7, "jjGH"), 13: (5, "jjGGH"), 14: (4, "jGG#H"), 15: (3, "jG#GH"),
+             16: (2, "jG#H"), 17: (2, "G#H"), 18: (3, "GH"), 19: (3, "H")}
+WINGS["up_a"] = wings(BACK_UP, 0)
+WINGS["up_b"] = wings(BACK_DOWN, 1)
+WINGS_OVER = {"up_a", "up_b"}  # the back view: the wings lie over the body
+
+
 def build_winged():
     out = {}
     for k, body in FRAMES.items():
-        layer = G.outline(WINGS[k])
-        out[k] = G.shadow(G.paste(layer, G.outline(G.norm(body))), SHADOW)
+        layer, fig = G.outline(WINGS[k]), G.outline(G.norm(body))
+        out[k] = G.shadow(G.paste(fig, layer) if k in WINGS_OVER else G.paste(layer, fig), SHADOW)
     out["left_a"] = G.mirror(out["right_a"])
     out["left_b"] = G.mirror(out["right_b"])
     return {k: out[k] for k in ORDER}

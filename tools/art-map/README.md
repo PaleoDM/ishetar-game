@@ -13,6 +13,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `present.py` | The review sheet, written to `.snaps/art/map/lyra-map-reskin-pass1.png` (outside git). |
 | `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`; `azrael-winged` writes the winged sheet). |
 | `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with an exact pixel-change count. |
+| `present_upfix.py` | The winged up-view fix sheet (`azrael-winged-up-fix.png`): old against new up A and up B. |
 | `cmp.py` | Scratch check while drawing: base and Lyra frames side by side at 8x, 3x and 1x. |
 
 The rules these follow are in `planning/design/map-sprite-grammar.md`.
@@ -173,7 +174,7 @@ Azrael's B frames already ride 1 px higher, which is what a downstroke would do.
 **Drawn:**
 - **Shape:** broad feathered fans in his shared tones (no new colour): `j` (the blade's pale core) for the lit leading edge, `G` (cyan) for the feathers, `H` (the hair's blue) for the feather shadow.
 - **Feathers:** a serrated outer edge (a notch every third row marks a feather tip), with ink between the feather rows.
-- **Layering:** the wings sit behind the body in every view. Wings and body are outlined separately and stacked, so a line of ink always parts them, and they read against grass.
+- **Layering:** in the front and side views the wings sit behind the body. In the up (back) view they sprout from his shoulder blades and lie over his cloak and the sides of his hair, roots on the upper back either side of the spine, as Luke's up frames attach at the back (the user's fix). Wings and body are outlined separately and stacked, so a line of ink always parts them, and they read against grass.
 - **Size:** everything stays inside 24×24 with its outline.
 
 **Measured** (`python3 -I measure.py out/azrael-winged-map.png --base luke:0`, then `--base bowie:0`):
