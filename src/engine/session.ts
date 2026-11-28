@@ -16,13 +16,6 @@ export interface Position {
   facing: Facing;
 }
 
-export interface Settings {
-  /** Battle animations off (D-010, D-061: the map's box then carries full results). */
-  skipCutaways: boolean;
-  /** Messages close by themselves instead of waiting for a press (D-060 default: off). */
-  autoMessages: boolean;
-}
-
 export interface Session {
   campaign: string;
   /** The roster in order; party[0] leads on the field. */
@@ -41,7 +34,7 @@ export interface Session {
   vars: Record<string, number>;
   /** Bad-luck protection carried between battles (D-053). */
   dropPity: number;
-  settings: Settings;
+  /** Seconds of play, in ms. Settings are not here: they are device-wide (engine/settings.ts, §9.3). */
   playMs: number;
 }
 
@@ -57,12 +50,19 @@ export function blankSession(): Session {
     flags: {},
     vars: {},
     dropPity: 0,
-    settings: { skipCutaways: false, autoMessages: false },
     playMs: 0,
   };
 }
 
 export const session: Session = blankSession();
+
+/** Which save slot this run belongs to (set by Continue, or New Game on an empty slot); not saved. The pause menu's Save starts on it. */
+export const activeSlot: { value: number | null } = { value: null };
+
+/** Add play time. Scenes that run the game clock (field, battle) call this from update(). */
+export function addPlayTime(deltaMs: number): void {
+  session.playMs += deltaMs;
+}
 
 export function replaceSession(next: Session): void {
   for (const k of Object.keys(session)) delete (session as unknown as Record<string, unknown>)[k];

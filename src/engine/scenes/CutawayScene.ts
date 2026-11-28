@@ -6,7 +6,7 @@ import { CUT_SHADOW_KEY } from '../../art/backdrops';
 import { FX_AURA_KEY } from '../../art/fx';
 import { PixelText, StatBar, UiColor, UiWindow, addText } from '../../ui';
 import { demoCutaways } from '../battle/cutawayBridge';
-import { session } from '../session';
+import { settings } from '../settings';
 import { CUTAWAY_DONE, type CutawayCombatant, type CutawayRequest } from './cutawayContract';
 import { SceneKey } from './keys';
 
@@ -17,7 +17,7 @@ import { SceneKey } from './keys';
  * No floating or popping text over the playfield (D-060); flashes, shakes and FX are not text.
  * Never changes game state. Emits CUTAWAY_DONE on game.events and stops itself.
  * Once the result is up it WAITS (blinking down-arrow) for A, B or a tap, unless
- * session.settings.autoMessages is set, in which case it closes about 1.2 s later.
+ * the autoMessages setting is on, in which case it closes about 1.2 s later.
  * Promoted from the prototype (D-063); every texture key and name now arrives in the request.
  *   During the animation: B or a tap fast-forwards to the result (then still waits); A plays at 2x.
  * Launched without a request (?scene=cutaway) it plays a demo playlist built from the active
@@ -147,7 +147,7 @@ export class CutawayScene extends Phaser.Scene {
     this.ended = true;
     this.setSpeed(1);
     this.skipping = false;
-    if (session.settings.autoMessages) {
+    if (settings.get().autoMessages) {
       this.time.delayedCall(AUTO_CLOSE_MS, () => this.close());
       return;
     }

@@ -7,12 +7,15 @@ import type { Campaign } from '../campaign';
 import { learnedAbilities, statRowAt, type HeroProgress } from '../rules';
 import { blankSession, type Session } from './session';
 
-export const SAVE_FORMAT = 1;
+/** 2: settings moved out of the session to the device-wide store (engine/settings.ts); see MIGRATIONS[1]. */
+export const SAVE_FORMAT = 2;
 export const SAVE_SLOTS = 3;
 
 export interface SaveStorage {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
+  /** Optional: a storage without it clears a slot by writing an empty string (read back as empty). */
+  removeItem?(key: string): void;
 }
 
 export interface SaveSummary {
@@ -20,6 +23,12 @@ export interface SaveSummary {
   map: string;
   mapName: string;
   playMs: number;
+  /**
+   * The chapter label for the slot card. SEAM: the campaign format has no chapters yet, so
+   * chapterLabel() returns null and this is never written. When campaigns gain chapters, fill
+   * chapterLabel() and the save-select card shows it; nothing else changes.
+   */
+  chapter?: string;
 }
 
 export interface SaveFile {
@@ -34,12 +43,31 @@ export type LoadFailure = { ok: false; reason: 'empty' | 'corrupt' | 'newer' | '
 export type LoadResult = { ok: true; file: SaveFile; session: Session; repairs: string[] } | LoadFailure;
 
 /** MIGRATIONS[n] upgrades a format-n file to format n+1. Add one whenever SAVE_FORMAT goes up. */
-const MIGRATIONS: Record<number, (file: Record<string, unknown>) => Record<string, unknown>> = {};
+const MIGRATIONS: Record<number, (file: Record<string, unknown>) => Record<string, unknown>> = {
+  // 1 -> 2: settings left the session (they are device preferences now), so a save no longer carries them.
+  1: (file) => {
+    const session = { ...(file.session as Record<string, unknown>) };
+    delete session.settings;
+    return { ...file, session };
+  },
+};
+
+/** The campaign's chapter name for this session, or null (no campaign has chapters yet; see SaveSummary.chapter). */
+export function chapterLabel(_c: Campaign, _s: Session): string | null {
+  return null;
+}
 
 export const slotKey = (campaignId: string, slot: number): string => `ishetar:${campaignId}:slot${slot}`;
 
 /** The browser's localStorage, or an in-memory stand-in where it's unavailable (private mode). */
+let storageCache: SaveStorage | null = null;
 export function browserStorage(): SaveStorage {
+  if (storageCache) return storageCache;
+  storageCache = openBrowserStorage();
+  return storageCache;
+}
+
+function openBrowserStorage(): SaveStorage {
   try {
     const ls = window.localStorage;
     const probe = '__ishetar_probe';
@@ -48,38 +76,43 @@ export function browserStorage(): SaveStorage {
     return ls;
   } catch {
     const mem = new Map<string, string>();
-    return { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => void mem.set(k, v) };
+    return { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => void mem.set(k, v), removeItem: (k) => void mem.delete(k) };
   }
 }
 
-export function writeSave(storage: SaveStorage, s: Session, c: Campaign, slot: number, now: Date = new Date()): SaveFile {
-  const file: SaveFile = {
-    format: SAVE_FORMAT,
-    campaign: c.id,
-    savedAt: now.toISOString(),
-    summary: {
-      level: Math.max(0, ...s.party.map((h) => h.level)),
-      map: s.position.map,
-      mapName: c.maps[s.position.map]?.name ?? s.position.map,
-      playMs: s.playMs,
-    },
-    session: structuredClone(s),
+/** A save file for a session: the summary is derived here, never trusted from outside. */
+export function buildSaveFile(s: Session, c: Campaign, savedAt: string): SaveFile {
+  const summary: SaveSummary = {
+    level: Math.max(0, ...s.party.map((h) => h.level)),
+    map: s.position.map,
+    mapName: c.maps[s.position.map]?.name ?? s.position.map,
+    playMs: s.playMs,
   };
+  const chapter = chapterLabel(c, s);
+  if (chapter) summary.chapter = chapter;
+  return { format: SAVE_FORMAT, campaign: c.id, savedAt, summary, session: structuredClone(s) };
+}
+
+export function writeSave(storage: SaveStorage, s: Session, c: Campaign, slot: number, now: Date = new Date()): SaveFile {
+  const file = buildSaveFile(s, c, now.toISOString());
   storage.setItem(slotKey(c.id, slot), JSON.stringify(file));
   return file;
 }
 
-/** Parse and migrate a slot without touching content. */
-function readFile(storage: SaveStorage, campaignId: string, slot: number): LoadFailure | { ok: 'raw'; file: SaveFile } {
-  const raw = storage.getItem(slotKey(campaignId, slot));
-  if (raw === null) return { ok: false, reason: 'empty' };
-  let file: Record<string, unknown>;
-  try {
-    file = JSON.parse(raw) as Record<string, unknown>;
-  } catch {
-    return { ok: false, reason: 'corrupt', detail: 'not JSON' };
-  }
-  if (typeof file !== 'object' || file === null || typeof file.format !== 'number' || typeof file.session !== 'object') {
+/** Empty a slot. */
+export function deleteSave(storage: SaveStorage, campaignId: string, slot: number): void {
+  if (storage.removeItem) storage.removeItem(slotKey(campaignId, slot));
+  else storage.setItem(slotKey(campaignId, slot), '');
+}
+
+/**
+ * Check and migrate one decoded save file. Shared by slot loading and by import, so a file that
+ * arrives from outside is judged by exactly the rules a stored one is.
+ */
+export function parseSaveFile(value: unknown, campaignId: string): LoadFailure | { ok: 'raw'; file: SaveFile } {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return { ok: false, reason: 'corrupt', detail: 'not a save file' };
+  let file = value as Record<string, unknown>;
+  if (typeof file.format !== 'number' || !Number.isInteger(file.format) || file.format < 1 || typeof file.session !== 'object' || file.session === null) {
     return { ok: false, reason: 'corrupt', detail: 'not a save file' };
   }
   if (file.format > SAVE_FORMAT) return { ok: false, reason: 'newer', detail: `format ${file.format}, this build reads ${SAVE_FORMAT}` };
@@ -89,7 +122,29 @@ function readFile(storage: SaveStorage, campaignId: string, slot: number): LoadF
     file = { ...step(file), format: (file.format as number) + 1 };
   }
   if (file.campaign !== campaignId) return { ok: false, reason: 'other-campaign', detail: String(file.campaign) };
+  if (typeof file.savedAt !== 'string' || Number.isNaN(Date.parse(file.savedAt)) || typeof file.summary !== 'object' || file.summary === null) {
+    return { ok: false, reason: 'corrupt', detail: 'missing save details' };
+  }
   return { ok: 'raw', file: file as unknown as SaveFile };
+}
+
+/** Parse and migrate a slot without touching content. */
+function readFile(storage: SaveStorage, campaignId: string, slot: number): LoadFailure | { ok: 'raw'; file: SaveFile } {
+  const raw = storage.getItem(slotKey(campaignId, slot));
+  if (raw === null || raw === '') return { ok: false, reason: 'empty' };
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return { ok: false, reason: 'corrupt', detail: 'not JSON' };
+  }
+  return parseSaveFile(parsed, campaignId);
+}
+
+/** A slot's migrated save file as stored (not sanitized), for export. */
+export function readSlotFile(storage: SaveStorage, campaignId: string, slot: number): { ok: true; file: SaveFile } | LoadFailure {
+  const r = readFile(storage, campaignId, slot);
+  return r.ok === 'raw' ? { ok: true, file: r.file } : r;
 }
 
 /** The slot menu's line: a summary, null for an empty slot, or the reason it can't load. */
@@ -98,6 +153,22 @@ export function slotInfo(storage: SaveStorage, campaignId: string, slot: number)
   if (r.ok === 'raw') return { savedAt: r.file.savedAt, summary: r.file.summary };
   if (r.reason === 'empty') return null;
   return { error: r.reason };
+}
+
+/**
+ * Judge a save file that came from outside (an import): decode rules, then the same sanitizer a
+ * load uses. The result is a file ready to store: sanitized session, summary derived from it.
+ */
+export function acceptSaveFile(value: unknown, c: Campaign): { ok: true; file: SaveFile; repairs: string[] } | LoadFailure {
+  const r = parseSaveFile(value, c.id);
+  if (r.ok !== 'raw') return r;
+  const { session, repairs } = sanitizeSession(r.file.session, c);
+  return { ok: true, file: buildSaveFile(session, c, new Date(r.file.savedAt).toISOString()), repairs };
+}
+
+/** Store an accepted file in a slot. */
+export function storeSaveFile(storage: SaveStorage, c: Campaign, slot: number, file: SaveFile): void {
+  storage.setItem(slotKey(c.id, slot), JSON.stringify(file));
 }
 
 export function loadSave(storage: SaveStorage, c: Campaign, slot: number): LoadResult {
@@ -113,7 +184,8 @@ export function loadSave(storage: SaveStorage, c: Campaign, slot: number): LoadR
  */
 export function sanitizeSession(input: Session, c: Campaign): { session: Session; repairs: string[] } {
   const repairs: string[] = [];
-  const s: Session = { ...blankSession(), ...structuredClone(input), settings: { ...blankSession().settings, ...(input.settings ?? {}) } };
+  const s: Session = { ...blankSession(), ...structuredClone(input) };
+  delete (s as unknown as Record<string, unknown>).settings; // a legacy format-1 field; settings live in engine/settings.ts
   s.campaign = c.id;
 
   const fixHero = (h: HeroProgress, where: string): HeroProgress | null => {

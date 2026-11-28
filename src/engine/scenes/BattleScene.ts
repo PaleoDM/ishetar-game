@@ -44,7 +44,8 @@ import { battleParams, type BattleParams } from '../battle/params';
 import { cutawayFor, playCutaway } from '../battle/cutawayBridge';
 import { BattleLog } from '../battle/log';
 import { fit, levelUpLines, messagesFor, targetLines, wrapLines, xpLines } from '../battle/messages';
-import { applyHeroProgress, battleParty, session } from '../session';
+import { addPlayTime, applyHeroProgress, battleParty, session } from '../session';
+import { CHARS_PER_TICK, settings } from '../settings';
 import type { UiLine } from '../story/lines';
 import { StoryRunner, type StoryHost, type TriggerEvent } from '../story/runner';
 import { CUTSCENE_DONE, SceneKey } from './keys';
@@ -205,7 +206,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     void this.runBattle();
   }
 
-  update(): void {
+  update(_time: number, delta: number): void {
+    addPlayTime(delta);
     this.drawHpBars();
   }
 
@@ -496,7 +498,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   }
 
   private get autoMessages(): boolean {
-    return session.settings.autoMessages;
+    return settings.get().autoMessages;
   }
 
   private blinkArrow(x: number, y: number, depth: number): { arrow: Phaser.GameObjects.Graphics; timer: Phaser.Time.TimerEvent } {
@@ -542,6 +544,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       arrow.setVisible(false);
       blink.paused = true;
       let shown = 0;
+      let typeBudget = 0;
       let typed = false;
       let done = false;
       const complete = () => {
@@ -558,7 +561,15 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         delay: 16,
         loop: true,
         callback: () => {
-          shown = Math.min(full.length, shown + 2);
+          // 2 characters per tick at the normal text speed (the setting scales it; instant shows it all).
+          const rate = CHARS_PER_TICK[settings.get().textSpeed];
+          if (!Number.isFinite(rate)) shown = full.length;
+          else {
+            typeBudget += 2 * rate;
+            const n = Math.floor(typeBudget);
+            typeBudget -= n;
+            shown = Math.min(full.length, shown + n);
+          }
           t.setText(full.slice(0, shown));
           if (shown >= full.length) complete();
         },
@@ -698,7 +709,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   // ------------------------------------------------------------------ resolving actions
 
   private get cutawaysOn(): boolean {
-    return this.params.cutaways && !session.settings.skipCutaways;
+    return this.params.cutaways && !settings.get().skipCutaways;
   }
 
   /** Resolve with the rules engine, then show it. Returns the result (ok:false means nothing happened). */
