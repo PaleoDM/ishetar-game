@@ -142,16 +142,21 @@ def base_overlap(path, name, mirror):
     faces = [n for n in sheet.names() if n not in study.NONHUMAN and study.expressions(n)[2] is not None]
     masks = {n: _line_mask(study.grid(n, 0)) for n in faces}
     pairs = [_jac(masks[a], masks[b]) for i, a in enumerate(faces) for b in faces[i + 1:]]
+    inks = {n: _line_mask(study.grid(n, 0), 30) for n in faces}
+    pairs30 = [_jac(inks[a], inks[b]) for i, a in enumerate(faces) for b in faces[i + 1:]]
     # also against the base's own mirror image, the closest an honest flip could be
     print("Base overlap: %s against %s%s (dark-line IoU; 1.00 = the same drawing)" % (
         os.path.basename(path), name, " (mirrored)" if mirror else ""))
     print("  two different SF2 faces, %d pairs: p10-p90 %.2f-%.2f, min-max %.2f-%.2f, median %.2f" % (
         len(pairs), pct(pairs, 10), pct(pairs, 90), min(pairs), max(pairs), median(pairs)))
+    print("  ink only (L < 30), %d pairs: p10-p90 %.2f-%.2f, min-max %.2f-%.2f, median %.2f" % (
+        len(pairs30), pct(pairs30, 10), pct(pairs30, 90), min(pairs30), max(pairs30), median(pairs30)))
     out = []
     for e, a, b in zip(("neutral", "talking", "closed"), ours, base):
         v = _jac(_line_mask(a), _line_mask(b))
+        v30 = _jac(_line_mask(a, 30), _line_mask(b, 30))
         out.append(v)
-        print("  %-8s %.2f" % (e, v))
+        print("  %-8s %.2f   ink only %.2f" % (e, v, v30))
     return out, (pct(pairs, 10), pct(pairs, 90))
 
 

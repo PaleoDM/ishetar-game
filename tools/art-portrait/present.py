@@ -68,6 +68,7 @@ def load_ref(path, how):
 
 def build(mod_name):
     mod = importlib.import_module(mod_name)
+    mod = getattr(mod, "PORTRAIT", mod)
     mod.main()
     ims = mod.images()
     ours = [ims[e] for e in mod.EXPRS]
