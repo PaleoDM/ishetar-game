@@ -1145,6 +1145,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Vessan | `ch1_vessan.py` | Chaz row 0 (the robed wizard), as pass 1 | a robed caster's proportions, the robe to the feet | 0.68-0.79 / 0.16-0.30 | 11-12 |
 | Meris | `ch1_meris.py` | town folk row 3 (the young woman), as pass 1 | a slim young woman in a long dress | 0.70-0.84 / 0.24-0.28 | 11 |
 | Quetzi | `ch1_quetzi.py` | the hydra (`enemies/hydra.png`, map-size frames) | SF2's serpent coiled on the ground, its neck raised | 0.63-0.72 / 0.18-0.28 | 9 |
+| Treasure chest | `ch1_treasure_chest.py` | none: no SF2 chest is among the references | drawn at the frame's scale, as broad as a hero's shadow | (no base) | 7-8 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1248,4 +1249,11 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 - **Kept from the base:** the serpent heaped in coils on the ground with its neck raised, and the sway's timing.
 - **Drawn by hand:** the head and its crest, the neck with its cream belly and small hands, the coils as three loops, each its own layer so ink parts them, set off-centre so they read as winding, not stacked (a lit top, a shaded underside, the belly showing beneath), the tail's tip curling up beside them, and the wings in rows of feathers with a fringe of red-orange tips. The wings are a left half mirrored about column 12; in profile, the near wing spreads back with the far wing's tips above it.
 - **The sway:** the neck, head and wings rise 1 px while the coils stay on the ground.
+
+### Treasure chest (`ch1_treasure_chest.py`)
+
+- **Design source:** `Treasure Chest *.png`: a wooden chest with a domed lid and grained planks, bound in iron: straps over its corners and lid, a band at the lid's seam and one round its foot, an iron lock plate with a keyhole on the front, hinge plates at the back.
+- **No base:** `art-reference/sf2/` holds the hero, enemy and NPC sheets and two tile sheets, and none of them has a chest. It's drawn at the frame's scale instead: 19 px wide, about a hero's shadow, and 17 rows tall, so it sits under a hero's head.
+- **Drawn by hand:** the domed lid's planks and grain, the iron straps, the seam band, the lock plate and keyhole, the foot band, the hinge plates from behind, and from the end, the lid's arch framed in iron with the front's edge and the lock at the viewer's right. Front and back are drawn as a left half mirrored about column 12.
+- **A chest doesn't walk:** frame B of each pair is the same chest with a 1 px glint on its iron.
 

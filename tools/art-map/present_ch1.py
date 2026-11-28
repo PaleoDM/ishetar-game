@@ -8,7 +8,8 @@ the game's grass and cobble at 1x and 3x, the user's four views, the measure tab
 
 Bases are read at run time from the local reference sheets (art-reference/sf2/, outside git) and only shown for
 comparison. A base on an SF2 enemy sheet is its map-size frames (present_mon.enemy_frames), put in SF2 order by
-the entry's `order`: indices into those frames, with "m" for a mirrored one. An entry's `pal` names another
+the entry's `order`: indices into those frames, with "m" for a mirrored one; an entry with no SF2 base (the chest)
+has `base` None. An entry's `pal` names another
 palette in its module (a variant on the same pixels). Everything else comes from present_townsfolk.py (read only).
 """
 import contextlib
@@ -140,10 +141,19 @@ CHARS = {
                 "yellow eyes, and great golden wings of feathers spread behind it, yellow fading to orange and red at "
                 "the tips. The sway: the neck, head and wings rise 1 px while the coils stay on the ground.",
     },
+    "treasure-chest": {
+        "name": "Treasure chest", "module": "ch1_treasure_chest", "orig": "Treasure Chest", "hero": "vicas",
+        "base": None, "base_name": "no SF2 chest is among the references; drawn at the frame's scale",
+        "note": "A wooden chest with a domed lid, its planks grained, bound in iron: straps over its corners and lid, a "
+                "band along the lid's seam and one round its foot, an iron lock plate with a keyhole on the front, "
+                "hinge plates at the back. It doesn't walk: frame B is the same chest with a glint on its iron.",
+    },
 }
 
 
 def base_images(spec):
+    if spec is None:
+        return []
     if spec[0] != "enemy":
         return PT.base_images(spec)
     fs = PM.enemy_frames(spec[1])
@@ -169,8 +179,10 @@ def build_sheet(cid):
     im = Image.new("RGBA", (W, 1700), BG)
     d = ImageDraw.Draw(im)
     y = 14
-    d.text((16, y), "%s map sprite, Q-27 (24x24, the heroes' frame order), drawn to the user's own sprite. Base: "
-                    "Shining Force II %s (pose, proportions and walk only)" % (c["name"], c["base_name"]), font=PT.F, fill=INK)
+    based = ("Base: Shining Force II %s (pose, proportions and walk only)" % c["base_name"]) if c["base"] else \
+        ("No base: %s" % c["base_name"])
+    d.text((16, y), "%s map sprite, Q-27 (24x24, the heroes' frame order), drawn to the user's own sprite. %s"
+           % (c["name"], based), font=PT.F, fill=INK)
     y += 26
     line = ""
     for w in c["note"].split():
@@ -198,10 +210,14 @@ def build_sheet(cid):
     d.text((x1, y + 98), "(and 2x)", font=PT.FS, fill=DIM)
     y += 24 * k + 30
 
-    d.text((16, y), "Base: %s (SEGA, reference only, never shipped): 4x" % c["base_name"], font=PT.FS, fill=INK)
-    y += 18
-    labelled(PT.on(BG, PT.strip(base, k, 12)), 16, y, k)
-    y += 24 * k + 30
+    if base:
+        d.text((16, y), "Base: %s (SEGA, reference only, never shipped): 4x" % c["base_name"], font=PT.FS, fill=INK)
+        y += 18
+        labelled(PT.on(BG, PT.strip(base, k, 12)), 16, y, k)
+        y += 24 * k + 30
+    else:
+        d.text((16, y), "Base: none (%s)" % c["base_name"], font=PT.FS, fill=INK)
+        y += 30
 
     sc = PT.scene(me, hr)
     d.text((16, y), "Beside %s (approved), on the game's grass and cobble: 1x, and 3x (about the phone's 2.6x)"
@@ -230,7 +246,9 @@ def build_sheet(cid):
         with contextlib.redirect_stdout(buf):
             PT.M.report([path])
     lines = [l for l in buf.getvalue().split("\n")[2:] if l.strip()]
-    lines = ["measure.py (a check, not a score)"] + lines + [""] + PT.overlap_lines([me[o] for o in ORDER], base)
+    lines = ["measure.py (a check, not a score)"] + lines
+    if base:
+        lines += [""] + PT.overlap_lines([me[o] for o in ORDER], base)
     for line in lines:
         d.text((16, y), line, font=mfont, fill=INK)
         y += 15
