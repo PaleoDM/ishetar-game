@@ -376,3 +376,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.04-0.05, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.11-0.12, against 0.13-0.29 (min 0.10).
 - **Density:** mean cluster 3.8 px, 484 one-pixel clusters. **Contrast:** the luminance spread is 62.8, under SF2's p10 (64.8) and inside its range.
+
+## Provenance: Pinto Gambino, pass 1 (D-103, by hand; Chapter 2)
+
+**Base:** Shining Force II, Janet, `art-reference/sf2/full/janet.png`, not mirrored. No character art exists; the design follows the map sprite (a mustard felt hat with a dark band, dark curls, a brown tweed coat over a red waistcoat, a cream collar, the humming iron box held at his chest) and the canon (a hapless halfling merchant sworn to silence about the box: "his lips press shut, as though sewn").
+
+**Kept from the base (construction only):**
+- a wide hat brim across the top of the frame, over the brow
+- hair out at both sides beneath the brim, the face set low, the chin at row 51
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of his own, after the map sprite. The curls' dark is the hat's band and the coat's shade; the coat is the curls' mid and his irises; the skin's line is the curls' sheen; cream is the hat's sheen, the collar, the eye whites and the box's glints; the sky is the sweat drop.
+- **Hat:** a floppy mustard felt hat: a crown pinched down its middle with a sheen streak, a dark band, and a wide brim drooping at the sides, lit on top from the left, its underside in shade, its shadow across his brow. Janet's is a pink witch's hat with a turned-up brim.
+- **Curls:** dark brown, a mass of small curls placed by hand on a loose staggered pattern, each lit on its upper left; a few dip onto the brow under the brim. Janet's hair is long, straight and teal.
+- **Face:** a halfling's, round and soft: small pointed ears out of the curls, worried brows raised at the inner ends, wide eyes white all round a brown iris, a round button nose, puffed cheeks, the lips pressed into a flat line, and a nervous sweat drop at the far temple. Janet has big green almond eyes and a smile.
+- **Expressions:** he can't open his mouth, so the talking frame is the pressed lips working ("Mm! Mm-mm."), the line wobbling and bunching to one side; the closed eyes (lids in skin, the lash a downward arc) are for his relief. Both are new drawings.
+- **Below:** the cream collar points, the tweed coat at both shoulders, the red waistcoat with gold buttons, and the grey iron box hugged at his chest with his fingers round its corners, rivets and a seam that hums green. Janet wears a pink collar.
+- **Backdrop:** the road out of Ishetar: sky over dust. Janet's is a teal gradient.
+
+**Measured** (`python3 -I measure.py out/pinto-portrait.png --base janet`):
+- **Ink only (L < 30):** 0.08-0.09, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.13-0.14, against 0.13-0.29.
+- **Density:** mean cluster 4.3 px, 467 one-pixel clusters. **Contrast:** the luminance spread is 67.6.
