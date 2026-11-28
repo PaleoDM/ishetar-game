@@ -266,3 +266,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.06-0.07, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.08-0.09, against 0.13-0.29 (min 0.10): further from Gyan than any two SF2 faces are from each other, since his beard is white where Gyan's is dark.
 - **Density:** mean cluster 4.2 px, 308 one-pixel clusters.
+
+## Provenance: Keeper Vespa, pass 1 (D-103, by hand; Chapter 1)
+
+**Base:** Shining Force II, Karna, `art-reference/sf2/full/karna.png`, not mirrored (frontal). No character art exists; the design follows the map sprite (a woman, silver hair in a bun, a gold sun circlet, the sea-blue mantle over a white robe, a gold stole).
+
+**Kept from the base (construction only):**
+- a frontal woman's head, a band across the crown with hair framing the face down to the ears
+- big eyes low in the frame (rows 28-34) and a chin low (row 52)
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of her own, after the map sprite. The mantle's blues are her irises and the stone behind her; the hair's darkest is the mortar; white is the hair's sheen, the robe and the eye whites.
+- **Hair:** silver, swept up off the face into a bun with a gold pin. Each strand's line fans up toward the bun, with a ripple and sheen dither, the far side in shade. Karna's hair is long, loose and purple under a jester's headdress.
+- **Face:** an older woman's, kind: a gold circlet with Pelor's sun at the brow, soft arched brows, blue eyes under a full lid, crow's feet, the smile's folds, a warm dither on the cheeks, a soft smile. Karna is a girl with round red eyes and blush spots.
+- **Ears:** human, half under the hair.
+- **Expressions:** the talking mouth (teeth, a dark interior, the tongue) and the closed eyes (lids, a crease, the lash a downward arc) are new drawings.
+- **Below the jaw:** the sea-blue capelet mantle with a lit fold, a white robe with a V neck, the gold stole down both sides of it and a sun disc where they meet. Karna wears a green collar.
+- **Backdrop:** the lighthouse temple's dark stone courses in grey mortar. Karna's is a lilac field.
+
+**Measured** (`python3 -I measure.py out/vespa-portrait.png --base karna`):
+- **Ink only (L < 30):** 0.03-0.04, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.25-0.26, against 0.13-0.29: high in the range, as the frontal head and chin row are shared and the dark wall falls under the cut where Karna's hair outline does.
+- **Density:** mean cluster 5.1 px, 343 one-pixel clusters (SF2: 2.3-5.3 px, 296-667).
