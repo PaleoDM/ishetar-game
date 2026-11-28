@@ -1,0 +1,144 @@
+"""Review sheet for a hero's attack-scene sprite: the hero's frames and the SF2 base frames at 4x, 2x and
+1x, the design sources (the approved map sprite, the first-pass reference, the player's portrait), and
+measure.py's table with the base-overlap check.
+
+    python3 -I present.py lyra     ->  ishetar/.snaps/art/battle/lyra-battle-pass1.png
+
+The base frames and the design sources are read at run time and only shown for comparison; the sheet
+lives in .snaps/ (outside git).
+"""
+import importlib
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.dont_write_bytecode = True
+sys.path.insert(0, HERE)
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
+
+import bgrid as B  # noqa: E402
+import measure as M  # noqa: E402
+import sheets as S  # noqa: E402
+
+GAME = os.path.abspath(os.path.join(HERE, "..", ".."))
+ROOT = os.path.abspath(os.path.join(GAME, ".."))
+OLD = os.path.join(ROOT, "Archive", "Ishetar Web Game", "Art Assets", "Character Portraits")
+MAP = os.path.join(GAME, "tools", "art-map", "out")
+BG, INK, DIM = (88, 94, 102, 255), (240, 240, 240, 255), (190, 196, 204, 255)
+
+
+def font(size, mono=False):
+    names = ["/System/Library/Fonts/Menlo.ttc"] if mono else ["/System/Library/Fonts/Supplemental/Arial.ttf", "/System/Library/Fonts/Helvetica.ttc"]
+    for n in names:
+        try:
+            return ImageFont.truetype(n, size)
+        except OSError:
+            pass
+    return ImageFont.load_default()
+
+
+def base_frame(sheet, i, at):
+    f = Image.new("RGBA", (B.N, B.N), (0, 0, 0, 0))
+    f.alpha_composite(S.sprite_image(sheet, i), at)
+    return f
+
+
+def framed(ims, k, bg=(72, 78, 86, 255)):
+    """Frames side by side at k, each on a slightly darker cell so the 96x96 frame shows."""
+    gap = 8
+    out = Image.new("RGBA", (len(ims) * (B.N * k + gap) - gap, B.N * k), (0, 0, 0, 0))
+    for i, im in enumerate(ims):
+        out.alpha_composite(B.preview(im, k, bg=bg), (i * (B.N * k + gap), 0))
+    return out
+
+
+def main(hero, title, note, map_frames=(0, 6, 4)):
+    m = importlib.import_module(hero)
+    fr = m.frames()
+    names = list(fr)
+    ims = [B.to_image(fr[k], m.PAL) for k in names]
+    bases = [base_frame(*m.BASE_FRAMES[k], m.BASE_AT[k]) for k in names]
+    lines = M.report(hero)
+    out_png = os.path.join(HERE, "out", "%s-battle.png" % hero)
+    B.strip(ims).save(out_png)
+
+    F, FS, FM = font(20), font(14), font(12, mono=True)
+    W, H = 1900, 1700
+    sheet = Image.new("RGBA", (W, H), BG)
+    d = ImageDraw.Draw(sheet)
+    x0, y = 24, 12
+    d.text((x0, y), title, fill=INK, font=F)
+    y += 28
+    d.text((x0, y), note, fill=DIM, font=FS)
+    y += 26
+    d.text((x0, y), "%s, pass 1, 4x: %s (96x96 frames; the feet stand on row 92)" % (hero.capitalize(), ", ".join(names)), fill=INK, font=FS)
+    y += 20
+    sheet.alpha_composite(framed(ims, 4), (x0, y))
+    y += 384 + 14
+    d.text((x0, y), "Base, 4x (SEGA, reference only, not shipped): " + ", ".join(
+        "%s %s %d" % (k, *m.BASE_FRAMES[k]) for k in names), fill=INK, font=FS)
+    y += 20
+    sheet.alpha_composite(framed(bases, 4), (x0, y))
+    y += 384 + 14
+    d.text((x0, y), "2x: %s (left), base (right)" % hero.capitalize(), fill=INK, font=FS)
+    y += 20
+    h2 = framed(ims, 2)
+    sheet.alpha_composite(h2, (x0, y))
+    sheet.alpha_composite(framed(bases, 2), (x0 + h2.width + 40, y))
+    y += 192 + 14
+    d.text((x0, y), "1x: %s, base; %s on dark and light grounds" % (hero.capitalize(), hero.capitalize()), fill=INK, font=FS)
+    y += 20
+    h1 = framed(ims, 1)
+    sheet.alpha_composite(h1, (x0, y))
+    sheet.alpha_composite(framed(bases, 1), (x0 + h1.width + 30, y))
+    sheet.alpha_composite(framed(ims, 1, bg=(24, 28, 48, 255)), (x0 + 2 * (h1.width + 30), y))
+    sheet.alpha_composite(framed(ims, 1, bg=(176, 184, 150, 255)), (x0 + 3 * (h1.width + 30), y))
+    y += 96 + 18
+    d.text((x0, y), "measure.py (a check, not a score)", fill=INK, font=FS)
+    y += 20
+    for i, line in enumerate(lines[1:]):
+        d.text((x0, y + i * 15), line, fill=INK, font=FM)
+    bottom = y + len(lines) * 15 + 16
+
+    dx, dy = x0 + 1152 + 60, 66
+    d.text((dx, dy), "Design sources", fill=INK, font=FS)
+    dy += 22
+    mp = os.path.join(MAP, "%s-map.png" % hero)
+    if os.path.exists(mp):
+        strip = Image.open(mp).convert("RGBA")
+        cells = [strip.crop((f * 24, 0, f * 24 + 24, 24)) for f in map_frames]
+        row = Image.new("RGBA", (len(cells) * 104, 96), (0, 0, 0, 0))
+        for i, c in enumerate(cells):
+            row.alpha_composite(B.preview(c, 4, bg=(72, 78, 86, 255)), (i * 104, 0))
+        d.text((dx, dy), "approved map sprite (up, down, side), 4x", fill=DIM, font=FS)
+        sheet.alpha_composite(row, (dx, dy + 18))
+        dy += 96 + 30
+    ref = os.path.join(GAME, ".snaps", "art", "ref-%s.png" % hero.split("-")[0])
+    if os.path.exists(ref):
+        r = Image.open(ref).convert("RGBA")
+        d.text((dx, dy), "first-pass reference (ref-%s), 4x" % hero.split("-")[0], fill=DIM, font=FS)
+        sheet.alpha_composite(B.preview(r, 4, bg=(200, 204, 210, 255)), (dx, dy + 18))
+        dy += r.height * 4 + 30
+    por = os.path.join(OLD, "%s Portrait.png" % hero.split("-")[0].capitalize())
+    if os.path.exists(por):
+        d.text((dx, dy), "the player's portrait", fill=DIM, font=FS)
+        sheet.alpha_composite(Image.open(por).convert("RGBA").resize((300, 300), Image.LANCZOS), (dx, dy + 18))
+        dy += 300 + 30
+    sheet = sheet.crop((0, 0, W, max(bottom, dy)))
+    out = os.path.join(GAME, ".snaps", "art", "battle", "%s-battle-pass1.png" % hero)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    sheet.save(out)
+    print("wrote", out, sheet.size)
+
+
+HEROES = {
+    "lyra": ("Lyra attack-scene sprite, reskin pass 1 (96x96, facing left, three-quarters from behind). "
+             "Base body: Shining Force II Sarah, monk row (pose and proportions only)",
+             "Repainted: a copper bob with the elf ear up and out, a cheek sliver, the slim gold pauldron, grey mail, "
+             "the white surcoat with the gold sun on its back, cut at the knee, folds and trim, brown boots with gold cuffs, the sun morningstar. "
+             "Cast: the idle body with the arm redrawn raised."),
+}
+
+if __name__ == "__main__":
+    h = sys.argv[1] if len(sys.argv) > 1 else "lyra"
+    main(h, *HEROES[h])

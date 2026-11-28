@@ -206,8 +206,9 @@ def region(g, x0, y0, x1, y1):
 
 # ------------------------------------------------------------------ SF2 finishing passes
 
-def outline(g, ink="#"):
-    """SF2's 1 px black ring: every transparent pixel 4-adjacent to an opaque one becomes ink."""
+def outline(g, ink="#", colour_only=False):
+    """SF2's 1 px black ring: every transparent pixel 4-adjacent to an opaque one becomes ink.
+    colour_only rings only colour (not ink), so an existing outline is not doubled."""
     add = []
     for y in range(N):
         for x in range(N):
@@ -215,7 +216,7 @@ def outline(g, ink="#"):
                 continue
             for dx, dy in NB4:
                 a, b = x + dx, y + dy
-                if inside(a, b) and g[b][a] != ".":
+                if inside(a, b) and g[b][a] != "." and not (colour_only and g[b][a] == ink):
                     add.append((x, y))
                     break
     for x, y in add:
@@ -353,3 +354,62 @@ def bbox(g):
     xs = [p[0] for p in pts]
     ys = [p[1] for p in pts]
     return min(xs), min(ys), max(xs), max(ys)
+
+
+def is_edge_ink(g, x, y):
+    if g[y][x] != "#":
+        return False
+    return any(not inside(x + a, y + b) or g[y + b][x + a] == "." for a, b in NB4)
+
+
+def flat(g, pts, k):
+    """Fill a region with one key, inner ink included; the silhouette's own ink ring stays."""
+    for x, y in pts:
+        if inside(x, y) and g[y][x] != "." and not is_edge_ink(g, x, y):
+            g[y][x] = k
+    return g
+
+
+def layer(g, part, ring=True):
+    """Lay a separately drawn part (a full 96x96 grid) over g, with its own 1 px ink ring so a line of
+    ink always parts it from what is behind (SF2 draws its weapons as separate sprites)."""
+    if ring:
+        part = outline(copy(part))
+    for y in range(N):
+        for x in range(N):
+            if part[y][x] != ".":
+                g[y][x] = part[y][x]
+    return g
+
+
+def rod(g, x0, y0, x1, y1, body, lit, side=-1):
+    """A 2 px shaft: the body tone along the line, the lit tone beside it on the lit side (side=-1
+    puts it left/up). Outline it with layer()."""
+    for x, y in line_pts(x0, y0, x1, y1):
+        if inside(x, y):
+            g[y][x] = body
+    steep = abs(y1 - y0) >= abs(x1 - x0)
+    for x, y in line_pts(x0, y0, x1, y1):
+        a, b = (x + side, y) if steep else (x, y + side)
+        if inside(a, b):
+            g[b][a] = lit
+    return g
+
+
+def mail_key(t, x, y):
+    """Mail rings for tone t (1 light, 2 mid, 3 dark): 2x2 cells, offset every other ring row."""
+    r = y % 2
+    c = (x + (y // 2) % 2) % 2
+    if t == 1:
+        return ("W" if c == 0 else "v") if r == 0 else ("v" if c == 0 else "m")
+    if t == 2:
+        return ("v" if c == 0 else "m") if r == 0 else ("m" if c == 0 else "M")
+    return ("m" if c == 0 else "M") if r == 0 else "M"
+
+
+def tones_to_mail(g, keys=("1", "2", "3")):
+    for y in range(N):
+        for x in range(N):
+            if g[y][x] in keys:
+                g[y][x] = mail_key(keys.index(g[y][x]) + 1, x, y)
+    return g
