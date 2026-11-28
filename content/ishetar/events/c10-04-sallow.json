@@ -1,0 +1,257 @@
+[
+  {
+    "id": "c10-b20-start",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "sallow"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c10-b20-start"
+      }
+    ]
+  },
+  {
+    "id": "c10-b20-spore",
+    "trigger": {
+      "on": "round",
+      "encounter": "sallow",
+      "round": 1
+    },
+    "actions": [
+      {
+        "do": "if",
+        "cond": {
+          "flag": "c10_spore"
+        },
+        "then": [
+          {
+            "do": "say",
+            "dialogue": "c10-b20-spore"
+          },
+          {
+            "do": "applyCondition",
+            "tag": "sallow",
+            "condition": "slowed",
+            "turns": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c10-b20-burst",
+    "trigger": {
+      "on": "round",
+      "encounter": "sallow",
+      "round": 2
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c10-b20-burst"
+      }
+    ]
+  },
+  {
+    "id": "c10-b20-thorns",
+    "trigger": {
+      "on": "round",
+      "encounter": "sallow",
+      "round": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c10-b20-thorns"
+      }
+    ]
+  },
+  {
+    "id": "c10-b20-chain",
+    "trigger": {
+      "on": "round",
+      "encounter": "sallow",
+      "round": 5
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c10-b20-chain"
+      }
+    ]
+  },
+  {
+    "id": "c10-b20-down",
+    "trigger": {
+      "on": "unitDown",
+      "encounter": "sallow",
+      "tag": "sallow"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c10-b20-down"
+      }
+    ]
+  },
+  {
+    "id": "c10-b20-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "sallow"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "say",
+        "dialogue": "c10-b20-defeat"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "sallow"
+      }
+    ]
+  },
+  {
+    "id": "c10-b20-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "sallow"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "b20_done"
+      },
+      {
+        "do": "say",
+        "dialogue": "c10-b20-fall"
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "library-door",
+        "facing": "up"
+      },
+      {
+        "do": "say",
+        "dialogue": "c10-ellie"
+      },
+      {
+        "do": "say",
+        "dialogue": "c10-town-epi"
+      },
+      {
+        "do": "say",
+        "dialogue": "c10-epi-thump"
+      },
+      {
+        "do": "say",
+        "dialogue": "c10-epi-lyra"
+      },
+      {
+        "do": "say",
+        "dialogue": "c10-epi-rooker"
+      },
+      {
+        "do": "say",
+        "dialogue": "c10-epi-azrael"
+      },
+      {
+        "do": "say",
+        "dialogue": "c10-epi-vicas"
+      },
+      {
+        "do": "setFlag",
+        "flag": "c10_peace"
+      },
+      {
+        "do": "setStage",
+        "map": "ishetar-town",
+        "stage": 6
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "maple",
+        "facing": "up"
+      },
+      {
+        "do": "say",
+        "dialogue": "c10-spring-walk"
+      }
+    ]
+  },
+  {
+    "id": "c10-maple-wait",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "maple-spring"
+    },
+    "when": {
+      "notFlag": "c10_peace"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c10-maple-wait"
+      }
+    ]
+  },
+  {
+    "id": "c10-maple",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "maple-spring"
+    },
+    "when": {
+      "flag": "c10_peace"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c10-maple-ask"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "vicas",
+          "text": "Sit under the maple?"
+        },
+        "choices": [
+          {
+            "label": "Sit a while",
+            "then": [
+              {
+                "do": "illustration",
+                "id": "c10-spring-maple"
+              },
+              {
+                "do": "setFlag",
+                "flag": "ch10_done"
+              },
+              {
+                "do": "ending"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c10-maple-wait"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

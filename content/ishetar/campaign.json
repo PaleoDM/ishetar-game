@@ -42,5 +42,52 @@
   "defeatSpot": {
     "map": "ishetar-town",
     "spot": "shrine-front"
-  }
+  },
+  "credits": [
+    {
+      "heading": "ISHETAR",
+      "lines": [
+        "A story of five heroes and one town"
+      ]
+    },
+    {
+      "heading": "The Heroes",
+      "lines": [
+        "Vicas",
+        "Azrael",
+        "Lyra",
+        "Thump",
+        "Rooker"
+      ]
+    },
+    {
+      "heading": "The Town",
+      "lines": [
+        "Lady Rowena",
+        "Hrothgar",
+        "Sombra",
+        "Vero",
+        "Meris and Ellie"
+      ]
+    },
+    {
+      "heading": "Made by",
+      "lines": [
+        "Carlos Mauricio Peredo"
+      ]
+    },
+    {
+      "heading": "Built with",
+      "lines": [
+        "Phaser, TypeScript and Vite",
+        "Every picture and every note drawn by code"
+      ]
+    },
+    {
+      "lines": [
+        "Thank you for playing",
+        "Spring under the maple"
+      ]
+    }
+  ]
 }

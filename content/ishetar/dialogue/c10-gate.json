@@ -1,0 +1,202 @@
+[
+  {
+    "id": "c10-b18-start",
+    "lines": [
+      {
+        "text": "The soldiers of the Trust come up the road in ranks, with beasts on chains behind them."
+      },
+      {
+        "speaker": "hrothgar",
+        "text": "Same road. Same gate. Last time it was devils. I liked the devils better: they had no quartermaster."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Break their captain and the ranks will break with him. Thump, the beasts are afraid, not cruel."
+      },
+      {
+        "speaker": "thump",
+        "text": "I know. I can hear them."
+      }
+    ]
+  },
+  {
+    "id": "c10-b18-beasts",
+    "lines": [
+      {
+        "text": "The chains come off. A corrupted bear lumbers in front and wolves run in its shadow, all of them wrong about the eyes."
+      },
+      {
+        "speaker": "thump",
+        "text": "They are not fighting for him. They are fighting what he put in their heads."
+      }
+    ]
+  },
+  {
+    "id": "c10-b18-reserve",
+    "lines": [
+      {
+        "text": "Fresh sellswords come up through the smoke, paid by the day and counting the days."
+      },
+      {
+        "speaker": "hrothgar",
+        "text": "Hold the line. The line is the whole point."
+      }
+    ]
+  },
+  {
+    "id": "c10-b18-captain",
+    "lines": [
+      {
+        "text": "The Trust's captain goes down in the road. For a breath, no one on the field moves."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Calm. All of you. Calm."
+      },
+      {
+        "text": "Lyra's Calm Emotions rolls out across the road like cool water. Swords drop to the ground."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Gentlemen. Your captain is down, his purse is in his coat, and I am the nicest wizard you will meet today."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Walk away."
+      },
+      {
+        "text": "They look at one another. Then the soldiers of the Trust turn and go, and the road is suddenly wide."
+      }
+    ]
+  },
+  {
+    "id": "c10-b18-alpha",
+    "lines": [
+      {
+        "text": "The great bear stops in the middle of the road and sits down."
+      },
+      {
+        "speaker": "thump",
+        "text": "Home. Go home, old one. This is not your fight."
+      },
+      {
+        "text": "The wolves watch the bear turn and shamble off the way it came. They follow it, one by one, into the trees."
+      }
+    ]
+  },
+  {
+    "id": "c10-b18-rise",
+    "lines": [
+      {
+        "text": "It is quiet for the length of a breath. Then the ground begins to shake."
+      },
+      {
+        "text": "Behind the trees something stands up: a hill with a hundred legs and a tower grown on its back like an oak. Sallow's juggernaut."
+      },
+      {
+        "speaker": "hrothgar",
+        "text": "There she is. Everyone off the road. I have a hole to show her."
+      },
+      {
+        "speaker": "azrael",
+        "text": "A hole."
+      },
+      {
+        "speaker": "hrothgar",
+        "text": "I dug it in the spring. Do not ask. Run when I say run, and not before."
+      },
+      {
+        "text": "He plants the butt of his pike, nods once, and walks out onto the road alone. The juggernaut's shadow falls across him, and the earth takes him."
+      }
+    ]
+  },
+  {
+    "id": "c10-b18-dash",
+    "lines": [
+      {
+        "text": "Boulders come over the trees, each the size of a cart. The party runs."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Left."
+      },
+      {
+        "speaker": "thump",
+        "text": "Left!"
+      },
+      {
+        "text": "A stone lands behind Vicas and another in front of him. Azrael is overhead with his wings out, calling the shots, and Lyra's blessing sits on the back of everyone's neck."
+      },
+      {
+        "speaker": "rooker",
+        "text": "If anyone is counting, I would like it noted that I am running!"
+      },
+      {
+        "text": "They reach the lip of Hrothgar's pit as the dust comes down."
+      }
+    ]
+  },
+  {
+    "id": "c10-b18-defeat",
+    "lines": [
+      {
+        "text": "The gate holds because someone gets up. The party gets to its feet, and the road is still full of Trust soldiers."
+      }
+    ]
+  },
+  {
+    "id": "c10-field-arrive",
+    "lines": [
+      {
+        "text": "The pit is a raw wound in the field, ringed with broken roots. Something is breathing at the bottom of it."
+      },
+      {
+        "speaker": "azrael",
+        "text": "That is the sound of a very large thing holding a very old man down."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Then we get him up."
+      }
+    ]
+  },
+  {
+    "id": "c10-pit-hrothgar-pre",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Do not come down yet. The roots are awake, and they are not friendly."
+      },
+      {
+        "speaker": "hrothgar",
+        "text": "I am fine. I have a pike through its foot and a root across my chest, and I have been worse."
+      }
+    ]
+  },
+  {
+    "id": "c10-trees-ask",
+    "lines": [
+      {
+        "speaker": "thump",
+        "text": "Those trees are awake. Whatever woke them hurt them first. Are we going down?"
+      }
+    ]
+  },
+  {
+    "id": "c10-trees-go",
+    "lines": [
+      {
+        "text": "The party goes over the lip of the pit and down into the dark. The roots are already moving."
+      }
+    ]
+  },
+  {
+    "id": "c10-trees-no",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "One moment. We take what we need and then we go."
+      }
+    ]
+  }
+]

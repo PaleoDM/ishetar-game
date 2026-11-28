@@ -33,5 +33,24 @@
         "text": "Ishetar will have to make its own friends before winter."
       }
     ]
+  },
+  {
+    "id": "c10-spring-maple",
+    "art": "title-backdrop",
+    "motion": "flicker",
+    "narration": [
+      {
+        "text": "Spring, 1137 TA. Fifty-five years since a stubborn colony put down roots on the wild Ekkorai coast."
+      },
+      {
+        "text": "The maple has put out its leaves, and the leaves are the colour of the first morning."
+      },
+      {
+        "text": "Ishetar has grown strong. Strong enough to stand on its own."
+      },
+      {
+        "text": "And in the green light under the tree, the five who started it all sit a while, and look down at what they built."
+      }
+    ]
   }
 ]

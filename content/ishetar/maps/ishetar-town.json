@@ -674,6 +674,9 @@
           },
           {
             "notFlag": "c10_peace"
+          },
+          {
+            "notFlag": "b18_done"
           }
         ]
       }

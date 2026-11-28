@@ -1,0 +1,387 @@
+[
+  {
+    "id": "c10-arrive",
+    "lines": [
+      {
+        "text": "The circle gutters out on the library floor. Through the window the whole south road is campfires, a hundred of them, and the wall is busy with lanterns."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Home. I would apologise for the timing, but I did not pick it."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Ellie. Sallow is coming for Ellie, and he has had two days' start on us."
+      },
+      {
+        "speaker": "thump",
+        "text": "Three gates and one of him. We split the work, or we lose the town."
+      },
+      {
+        "text": "Smoke stands on three horizons and horns sound on the fourth. Lady Rowena holds the square. The walls need a look before the South Gate does: the north, the east, and a creeper on the garden wall that was not there yesterday."
+      }
+    ]
+  },
+  {
+    "id": "c10-rowena-council",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "You are back. Good. I have run out of other people to say it to."
+      },
+      {
+        "speaker": "rowena",
+        "text": "Vero and Sombra hold the North Gate with every bolt in the mine. Hrothgar's militia has the East. The South is the road to the maple, and the road is the one that matters."
+      },
+      {
+        "speaker": "lyra",
+        "text": "And Ellie?"
+      },
+      {
+        "speaker": "rowena",
+        "text": "At the library, with Meris, behind four locked doors and Rooker's wards. Whatever reaches her has to cross all of you first."
+      },
+      {
+        "speaker": "vicas",
+        "text": "We will not let it."
+      },
+      {
+        "speaker": "rowena",
+        "text": "I know. That is why I am only afraid."
+      }
+    ]
+  },
+  {
+    "id": "c10-rowena-again",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "Walk the wall, then the gate. I will be here, counting horns."
+      }
+    ]
+  },
+  {
+    "id": "c10-rowena-peace",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "The wall is mended and the horns are in a drawer. I did not think I would like the quiet so much."
+      },
+      {
+        "speaker": "rowena",
+        "text": "Ishetar is still a colony of a dying Empire. It is also still standing. We will build something out of both."
+      }
+    ]
+  },
+  {
+    "id": "c10-meris-siege",
+    "lines": [
+      {
+        "speaker": "meris",
+        "text": "She is asleep. She sleeps through everything. Please do not wake her by losing."
+      },
+      {
+        "speaker": "lyra",
+        "text": "We will not lose."
+      },
+      {
+        "speaker": "meris",
+        "text": "I know. I am saying it so I can stop saying it to myself."
+      }
+    ]
+  },
+  {
+    "id": "c10-meris-peace",
+    "lines": [
+      {
+        "speaker": "meris",
+        "text": "She woke up once in the middle of it, looked at the ceiling as though it owed her money, and went back to sleep."
+      },
+      {
+        "speaker": "meris",
+        "text": "She is going to be a handful. I am going to love every minute of it."
+      }
+    ]
+  },
+  {
+    "id": "c10-drev-siege",
+    "lines": [
+      {
+        "speaker": "drev",
+        "text": "I know the Trust's horn calls, its captains, and which of them hates the cold. I will call their moves from the wall."
+      },
+      {
+        "speaker": "drev",
+        "text": "My family is safe because of you. I mean to be useful in return, not grateful. Grateful does not hold a pike."
+      }
+    ]
+  },
+  {
+    "id": "c10-drev-peace",
+    "lines": [
+      {
+        "speaker": "drev",
+        "text": "The Trust has no one left who knows what I know. I am going to be very dull and very safe, and my children will be bored."
+      }
+    ]
+  },
+  {
+    "id": "c10-creeper",
+    "lines": [
+      {
+        "text": "A creeper has come over the wall in the night, thick as a wrist. It is warm. Thump lays a palm on it and asks the one question he always asks: where else is this alive?"
+      },
+      {
+        "text": "Something answers. A mind like a hedge cut square, and cold. A man who loves the wild the way a collector loves a pinned thing."
+      },
+      {
+        "speaker": "thump",
+        "text": "You are Sallow. I can feel you counting the trees as yours."
+      },
+      {
+        "speaker": "sallow-talk",
+        "text": "I am the forest's answer, boy. Everything you pity is a symptom."
+      },
+      {
+        "speaker": "thump",
+        "text": "The wolf lives because the deer does. Balance is not winning. It is everything staying."
+      },
+      {
+        "speaker": "sallow-talk",
+        "text": "The deer are the disease."
+      },
+      {
+        "speaker": "thump",
+        "text": "You have never watched a meadow in the fourth year after a fire."
+      },
+      {
+        "text": "The link snaps shut. The creeper is only a creeper again. Thump is grey in the face."
+      },
+      {
+        "speaker": "thump",
+        "text": "He is not mad. That is what is wrong. Everything he says follows from something he believes."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Then we do not argue him out of it. We stop him."
+      }
+    ]
+  },
+  {
+    "id": "c10-creeper-again",
+    "lines": [
+      {
+        "text": "The creeper has gone slack and brown, as though it had said all it had to say."
+      }
+    ]
+  },
+  {
+    "id": "c10-vero-north",
+    "lines": [
+      {
+        "speaker": "vero",
+        "text": "My bench is a barricade and my bolts are the ammunition. The north is quiet. Quiet is when they are counting."
+      },
+      {
+        "speaker": "vero",
+        "text": "If it goes wrong up here, I have a very expensive lever. Do not ask what it does."
+      }
+    ]
+  },
+  {
+    "id": "c10-vero-again",
+    "lines": [
+      {
+        "speaker": "vero",
+        "text": "Still quiet. I hate it."
+      }
+    ]
+  },
+  {
+    "id": "c10-sombra-north",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "Rooker, I have nine spells, a sense of humour and your overdue library books. We hold."
+      },
+      {
+        "speaker": "rooker",
+        "text": "The books were not overdue. They were on long loan."
+      },
+      {
+        "speaker": "sombra",
+        "text": "Everything is on long loan until it is a fine."
+      }
+    ]
+  },
+  {
+    "id": "c10-sombra-again",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "Go. The gate wants you more than I do."
+      }
+    ]
+  },
+  {
+    "id": "c10-sombra-peace",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "Headmistress. Say it. I will wait."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Headmistress."
+      },
+      {
+        "speaker": "sombra",
+        "text": "Again, but with feeling."
+      }
+    ]
+  },
+  {
+    "id": "c10-east",
+    "lines": [
+      {
+        "speaker": "militia",
+        "text": "East wall is pikes, boiling water and spite. The ranks out there are Empire conscripts who were told this was a tax collection."
+      },
+      {
+        "speaker": "militia",
+        "text": "The general sends word: when the moon is up, nobody sleeps. When the juggernaut shows, nobody stays on the road."
+      }
+    ]
+  },
+  {
+    "id": "c10-east-again",
+    "lines": [
+      {
+        "speaker": "militia",
+        "text": "Hold the wall, they say. We are holding the wall."
+      }
+    ]
+  },
+  {
+    "id": "c10-gate-wait-top",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Not yet. The gate stays shut until the town is ready behind it."
+      }
+    ]
+  },
+  {
+    "id": "c10-wait-mind",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "There is a creeper on the garden wall. Somebody should talk to it before it talks to us."
+      }
+    ]
+  },
+  {
+    "id": "c10-wait-vero",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Vero at the north gate. I want to know the bolts are holding."
+      }
+    ]
+  },
+  {
+    "id": "c10-wait-sombra",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "And Sombra beside her, for the same."
+      }
+    ]
+  },
+  {
+    "id": "c10-wait-east",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "My militia on the east wall. They like to be seen."
+      }
+    ]
+  },
+  {
+    "id": "c10-wait-rowena",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "And the Lady. She will want her say before the gate opens."
+      }
+    ]
+  },
+  {
+    "id": "c10-gate-step",
+    "lines": [
+      {
+        "text": "The South Gate is shut and a dozen faces watch from the wall. Not yet."
+      }
+    ]
+  },
+  {
+    "id": "c10-gate-ready",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "The wall is walked and the town is ready. That leaves the road."
+      },
+      {
+        "speaker": "hrothgar",
+        "text": "I held this gate once before. I will hold it with you, and I will tell you when to run."
+      }
+    ]
+  },
+  {
+    "id": "c10-gate-go",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Open the gate! Open it and stand clear!"
+      },
+      {
+        "text": "The bars come off. Hrothgar steps out onto the road at the party's side, with a pike older than most of the wall."
+      }
+    ]
+  },
+  {
+    "id": "c10-gate-not-yet",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Take your time. The Trust has more of it than we do, but not much."
+      }
+    ]
+  },
+  {
+    "id": "c10-hrothgar-peace",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "I still do not know where I left the pit's good shovel. The pit has its own opinions now."
+      },
+      {
+        "speaker": "hrothgar",
+        "text": "Drill is at dawn. You are excused, once."
+      }
+    ]
+  },
+  {
+    "id": "c10-vero-peace",
+    "lines": [
+      {
+        "speaker": "vero",
+        "text": "The lever did exactly what I said it would. Do not ask what that was."
+      },
+      {
+        "speaker": "vero",
+        "text": "I have a new bench order from every house on the wall. People who were afraid want bolts, apparently."
+      }
+    ]
+  }
+]
