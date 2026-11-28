@@ -1228,7 +1228,7 @@ export const scripts = {
     await talkThrough(s, 'the hive falls and Janore\'s miracle', { stopOnBattle: false, max: 200 });
     await onMap('shooting-star', 'the deck at dawn');
     await talkThrough(s, 'the dawn', { max: 40 });
-    await s.shot('25-dawn-deck');
+    await s.shot('25-dawn-deck', { tolerance: { maxDiffRatio: 0.006 } }); // the deck's animated objects flicker by timing under load (0.47% on one run)
 
     // ---- the dawn: the crystal and its letter, Deft, Archais, Speak with Dead, home
     await talkTo('Janore\'s crystal', [9, 5], '26-crystal');
