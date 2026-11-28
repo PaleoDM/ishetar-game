@@ -88,6 +88,7 @@ export function costToEnter(s: BattleState, moveType: MoveType, x: number, y: nu
  * lowers a cost, and never lets a unit onto a tile its movement type cannot enter.
  */
 export function stepCost(s: BattleState, unit: Unit, x: number, y: number): number {
+  if (s.props.some((p) => p.x === x && p.y === y)) return Infinity;
   const kind = terrainAt(s, x, y).kind;
   let c = tileCost(unitMoveType(unit), kind);
   if (!Number.isFinite(c)) return c;

@@ -382,6 +382,13 @@ const EncounterEnemySchema = z.strictObject({
   hidden: z.array(z.enum(['ability', 'damage', 'adjacent'])).min(1).optional(),
 });
 
+/** Scenery lying on a battle map (Q-26b): a character's map sprite, laid on its side. It never acts, can't be targeted, and its tile can't be entered. */
+const EncounterPropSchema = z.strictObject({
+  art: Id,
+  x: z.number().int().nonnegative(),
+  y: z.number().int().nonnegative(),
+});
+
 export const EncounterSchema = z.strictObject({
   id: Id,
   name: z.string().min(1),
@@ -397,6 +404,8 @@ export const EncounterSchema = z.strictObject({
   /** QA: the party (heroes and levels) this encounter is tuned for. Absent = the campaign's start party. */
   party: z.array(z.strictObject({ hero: Id, level: z.number().int().positive() })).min(1).optional(),
   enemies: z.array(EncounterEnemySchema).min(1),
+  /** Scenery on the map (Meris lying at the gate, Quetzi at the shrine): drawn, never fought, its tile blocked. */
+  props: z.array(EncounterPropSchema).default([]),
   waves: z
     .array(
       z.strictObject({

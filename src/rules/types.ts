@@ -1,4 +1,4 @@
-import type { AiProfileId, AiTier, EncounterEnemy, MoveType, Point, RevealWay, Side, TraitDef, WaveTrigger } from '../campaign';
+import type { AiProfileId, AiTier, EncounterEnemy, EncounterProp, MoveType, Point, RevealWay, Side, TraitDef, WaveTrigger } from '../campaign';
 
 export type { Point, Side };
 
@@ -194,6 +194,8 @@ export interface BattleState {
   assists: Assist[];
   /** Reinforcement waves, spawned or not. */
   waves: WaveState[];
+  /** Scenery lying on the map (Q-26b): drawn, never acted on, its tiles can't be entered. */
+  props: EncounterProp[];
   /** Waves that spawned and have not been reported yet (drain with `takeWaveReports`). */
   waveReports: WaveReport[];
   /** Terrain zones in play. */

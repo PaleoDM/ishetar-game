@@ -8,7 +8,7 @@
     "moveType": "foot",
     "art": "lemure",
     "stats": {
-      "maxHp": 10,
+      "maxHp": 7,
       "maxMana": 0,
       "attack": 4,
       "defense": 11,
@@ -31,7 +31,7 @@
     "moveType": "flying",
     "art": "imp",
     "stats": {
-      "maxHp": 9,
+      "maxHp": 7,
       "maxMana": 0,
       "attack": 5,
       "defense": 12,
@@ -40,7 +40,8 @@
       "speed": 4
     },
     "abilities": [
-      "imp-sting"
+      "imp-scratch",
+      "imp-fire-spit"
     ],
     "drops": "imp-drops",
     "description": "A small flying devil. Darts in, stings, and flits away."
@@ -54,67 +55,68 @@
     "moveType": "foot",
     "art": "spined-devil",
     "stats": {
-      "maxHp": 11,
+      "maxHp": 12,
       "maxMana": 0,
       "attack": 5,
-      "defense": 10,
+      "defense": 11,
       "magic": 14,
       "resilience": 1,
       "speed": 3
     },
     "abilities": [
-      "spined-devil-claw",
+      "spined-devil-tail",
       "spined-devil-volley"
     ],
     "drops": "spined-devil-drops",
-    "description": "A bristling devil that throws its spines. When it goes down it bursts, and lemures crawl out of the husk."
+    "description": "A bristling devil that flings its spines from a distance and lashes with its tail."
   },
   {
     "id": "death-dog",
     "name": "Death Dog",
-    "level": 1,
+    "level": 2,
     "profile": "brute",
     "tier": "instinct",
     "moveType": "foot",
     "art": "death-dog",
     "stats": {
-      "maxHp": 20,
-      "maxMana": 0,
-      "attack": 4,
-      "defense": 11,
+      "maxHp": 24,
+      "maxMana": 6,
+      "attack": 5,
+      "defense": 12,
       "magic": 11,
       "resilience": 0,
       "speed": 2
     },
     "abilities": [
-      "death-dog-bite"
+      "death-dog-bite",
+      "poison-spit"
     ],
     "immune": [
       "poisoned"
     ],
     "drops": "death-dog-drops",
-    "description": "A two-headed hunting hound. Its bite festers."
+    "description": "A two-headed hunting hound. Its bite is savage and its spit festers."
   },
   {
     "id": "hellhound",
     "name": "Hellhound",
-    "level": 1,
+    "level": 2,
     "profile": "brute",
     "tier": "instinct",
     "moveType": "foot",
     "art": "hellhound",
     "stats": {
-      "maxHp": 18,
+      "maxHp": 32,
       "maxMana": 9,
-      "attack": 4,
-      "defense": 11,
+      "attack": 6,
+      "defense": 12,
       "magic": 14,
       "resilience": 0,
-      "speed": 2
+      "speed": 3
     },
     "abilities": [
       "hellhound-bite",
-      "hellhound-breath"
+      "hellhound-fire-breath"
     ],
     "immune": [
       "burning"
@@ -140,11 +142,36 @@
       "speed": 2
     },
     "abilities": [
-      "divine-wisp-touch",
+      "wisp-sacred-flame",
       "divine-wisp-mend"
     ],
     "drops": "divine-wisp-drops",
-    "description": "A spark of Vessan's rotten divinity. It mends its master, and hunts anything that threatens him."
+    "description": "A spark of Vessan's rotten divinity. It burns what threatens him, and mends its fellows."
+  },
+  {
+    "id": "divine-wisp-dark",
+    "name": "Shadow Wisp",
+    "level": 3,
+    "profile": "caster",
+    "tier": "cunning",
+    "moveType": "flying",
+    "art": "divine-wisp-dark",
+    "stats": {
+      "maxHp": 36,
+      "maxMana": 14,
+      "attack": 3,
+      "defense": 11,
+      "magic": 14,
+      "resilience": 3,
+      "speed": 3
+    },
+    "abilities": [
+      "arcane-bolt",
+      "hold",
+      "poison-spit"
+    ],
+    "drops": "divine-wisp-drops",
+    "description": "What clung to Quetzi: a wisp of her own corrupted divinity. It bolts, holds and spits poison."
   },
   {
     "id": "vessan",
@@ -155,7 +182,7 @@
     "moveType": "foot",
     "art": "vessan",
     "stats": {
-      "maxHp": 90,
+      "maxHp": 36,
       "maxMana": 20,
       "attack": 6,
       "defense": 13,
@@ -164,9 +191,9 @@
       "speed": 4
     },
     "abilities": [
-      "vessan-strike",
-      "vessan-judgment",
-      "vessan-nova"
+      "arcane-bolt",
+      "hold",
+      "celestial-storm"
     ],
     "boss": true,
     "traits": [
@@ -180,72 +207,74 @@
   },
   {
     "id": "ogre",
-    "name": "Branded Ogre",
+    "name": "Ogre Brute",
     "level": 1,
     "profile": "brute",
     "tier": "instinct",
     "moveType": "foot",
     "art": "ogre",
     "stats": {
-      "maxHp": 26,
+      "maxHp": 9,
       "maxMana": 0,
       "attack": 4,
-      "defense": 10,
-      "magic": 11,
-      "resilience": 0,
+      "defense": 11,
+      "magic": 8,
+      "resilience": 1,
       "speed": 0
     },
     "abilities": [
-      "ogre-club"
+      "club-smash"
     ],
     "drops": "ogre-drops",
-    "description": "A hunting-path ogre branded with a celestial and an infernal mark. Hits hard and talks big."
+    "description": "A hunting-path ogre with a massive club. Hits hard."
   },
   {
     "id": "ogre-crossbow",
-    "name": "Branded Ogre Crossbowman",
+    "name": "Ogre Hunter",
     "level": 1,
-    "profile": "brute",
-    "tier": "instinct",
+    "profile": "hunter",
+    "tier": "cunning",
     "moveType": "foot",
     "art": "ogre-crossbow",
     "stats": {
-      "maxHp": 26,
+      "maxHp": 8,
       "maxMana": 0,
       "attack": 4,
-      "defense": 10,
-      "magic": 11,
-      "resilience": 0,
-      "speed": 0
+      "defense": 12,
+      "magic": 8,
+      "resilience": 1,
+      "speed": 1
     },
     "abilities": [
-      "ogre-club"
+      "crossbow-bolt"
     ],
     "drops": "ogre-drops",
-    "description": "A hunting-path ogre branded with a celestial and an infernal mark. Hits hard and talks big."
+    "description": "A hunting-path ogre with a crude crossbow. Hits from range 3."
   },
   {
     "id": "ogre-mage",
-    "name": "Branded Ogre Mage",
+    "name": "Ogre Shaman",
     "level": 1,
-    "profile": "brute",
-    "tier": "instinct",
+    "profile": "caster",
+    "tier": "cunning",
     "moveType": "foot",
     "art": "ogre-mage",
     "stats": {
-      "maxHp": 26,
-      "maxMana": 0,
-      "attack": 4,
+      "maxHp": 7,
+      "maxMana": 5,
+      "attack": 3,
       "defense": 10,
-      "magic": 11,
-      "resilience": 0,
-      "speed": 0
+      "magic": 12,
+      "resilience": 3,
+      "speed": 2
     },
     "abilities": [
-      "ogre-club"
+      "arcane-bolt",
+      "hold",
+      "ogre-shatter"
     ],
     "drops": "ogre-drops",
-    "description": "A hunting-path ogre branded with a celestial and an infernal mark. Hits hard and talks big."
+    "description": "A hunting-path ogre who mutters arcane words: bolts, holds and thunderous bursts."
   },
   {
     "id": "grue",

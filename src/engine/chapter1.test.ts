@@ -411,6 +411,60 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(said).toEqual([]);
   });
 
+  it("the five battles are the original's: size, start squares, roster, props and tier (Q-26b, D-174 to D-185)", () => {
+    const count = (id: string) => {
+      const out: Record<string, number> = {};
+      for (const e of c.encounters[id].enemies) out[e.monster] = (out[e.monster] ?? 0) + 1;
+      return out;
+    };
+    const at = (id: string, monster: string) => c.encounters[id].enemies.filter((e) => e.monster === monster).map((e) => `${e.x},${e.y}`);
+    const size = (id: string) => [c.encounters[id].width, c.encounters[id].height];
+
+    // the South Gate: 32x32, the gate at the top (an arch in the wall line), the party above the wall, the devils coming up the road
+    expect(size('south-gate')).toEqual([32, 32]);
+    expect(count('south-gate')).toEqual({ lemure: 4, imp: 4, 'spined-devil': 1 });
+    expect(c.encounters['south-gate'].waves).toEqual([]); // no burst
+    expect(c.encounters['south-gate'].heroStarts.map((p) => `${p.x},${p.y}`)).toEqual(['15,9', '13,10', '17,10', '12,11', '19,11']);
+    expect(at('south-gate', 'spined-devil')).toEqual(['16,29']);
+    expect(c.encounters['south-gate'].props).toEqual([{ art: 'meris', x: 15, y: 14 }]);
+    expect(c.encounters['south-gate'].tiles[15].slice(13, 19)).toEqual(['gateArch', 'gateArch', 'gateArch', 'gateArch', 'gateArch', 'gateArch']);
+    expect(c.encounters['south-gate'].difficulty).toBe('normal');
+
+    // the Hunting Paths: a long forest path, 2 club, 2 crossbow and 2 mage ogres with the original's abilities
+    expect(size('ogre-toll')).toEqual([32, 32]);
+    expect(count('ogre-toll')).toEqual({ ogre: 2, 'ogre-crossbow': 2, 'ogre-mage': 2 });
+    expect(c.encounters['ogre-toll'].heroStarts.map((p) => p.y)).toEqual([28, 28, 28, 28, 28]);
+    expect(c.monsters.ogre.abilities).toEqual(['club-smash']);
+    expect(c.monsters['ogre-crossbow'].abilities).toEqual(['crossbow-bolt']);
+    expect(c.monsters['ogre-mage'].abilities).toEqual(['arcane-bolt', 'hold', 'ogre-shatter']);
+    expect(c.abilities['club-smash'].damage).toEqual({ fixed: 0, count: 2, sides: 4 });
+    expect(c.abilities['crossbow-bolt']).toMatchObject({ range: 3, damage: { fixed: 0, count: 1, sides: 8 } });
+    expect(c.encounters['ogre-toll'].difficulty).toBe('normal');
+
+    // Quetzi's Shrine: 24x16, the heroes west, Vessan plus 4 wisps from round 1, Quetzi, Dalrick and Mickell lying there
+    expect(size('oracles-shrine')).toEqual([24, 16]);
+    expect(count('oracles-shrine')).toEqual({ vessan: 1, 'divine-wisp': 4 });
+    expect(c.encounters['oracles-shrine'].waves).toEqual([]); // no elk phase, no second wave
+    expect(c.encounters['oracles-shrine'].enemies.every((e) => e.awake)).toBe(true);
+    expect(at('oracles-shrine', 'vessan')).toEqual(['11,8']);
+    expect(c.encounters['oracles-shrine'].props?.map((p) => `${p.art} ${p.x},${p.y}`)).toEqual(['quetzi 12,8', 'dalrick 14,7', 'mickell 14,9']);
+    expect(c.monsters.vessan.abilities).toEqual(['arcane-bolt', 'hold', 'celestial-storm']);
+    expect(c.encounters['oracles-shrine'].difficulty).toBe('boss');
+
+    // the Hellhound Den: 16x16 cave running north, 1 hellhound deep inside and 4 death dogs along the sides
+    expect(size('hellhound-den')).toEqual([16, 16]);
+    expect(count('hellhound-den')).toEqual({ hellhound: 1, 'death-dog': 4 });
+    expect(at('hellhound-den', 'hellhound')).toEqual(['7,5']);
+    expect(c.encounters['hellhound-den'].difficulty).toBe('hard');
+
+    // the Old Maple Tree: 24x16 clearing, 4 divine and 4 dark wisps, Quetzi lying at the roots
+    expect(size('maple-tree')).toEqual([24, 16]);
+    expect(count('maple-tree')).toEqual({ 'divine-wisp': 4, 'divine-wisp-dark': 4 });
+    expect(c.monsters['divine-wisp-dark']).toMatchObject({ art: 'divine-wisp-dark', abilities: ['arcane-bolt', 'hold', 'poison-spit'] });
+    expect(c.encounters['maple-tree'].props).toEqual([{ art: 'quetzi', x: 11, y: 9 }]);
+    expect(c.encounters['maple-tree'].difficulty).toBe('hard');
+  });
+
   it('every Chapter 1 dialogue and illustration is used by some event', () => {
     const used = new Set<string>();
     const walk = (acts: StoryAction[]) => {

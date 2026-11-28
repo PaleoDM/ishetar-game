@@ -4,39 +4,59 @@
   "music": "battle",
   "backdrop": "field",
   "rows": [
-    "WWTTTTTTTTTTTTTTTTTT",
-    "WWT.TTTTT.TTTT.TTTTT",
-    "WW............ff.,..",
-    "WW....rr....r.f..fR.",
-    "WW::::::::===..,..,.",
-    "DD::::::::==========",
-    "DD::::::::==========",
-    "WW::::::::===..,....",
-    "WW......r..,r..f.R..",
-    "WW............ff....",
-    "WWTTT.TTTTT.TTTTT.TT",
-    "WWTTTTTTTTTTTTTTTTTT"
+    "K:KKKKKKKKKK::::::::KKKKK:::::::",
+    "K:KKKKKKKKKK::::::::KKKKK::KKKKK",
+    "::::::::::::::::::::KKKK:::KKKKK",
+    "::::::KKKK::::::::::KKKKK::KKKKK",
+    ":rrrr:KKKKKKK::::::KKKKKK::KKKKK",
+    ":rrrr:KKKK:KK::::::KKKKKK::KKKKK",
+    "KKKKK:KKKK:KK::::::KKKKKK:::::::",
+    "KKKKK:KKKKKKK::::::KKKKKKrr::KKK",
+    "KKKKK::KKKKKK::::::KKKKKKrr::KKK",
+    "KKKKK::KKKKKK::::::::KKKKrr::KKK",
+    "KKKKK::::::::::::::::::::rr:KKKK",
+    ":::::::::::::::::::::::::::KKKKK",
+    "::::::#######::::::#######:#####",
+    "::::::#######::::::#######:#####",
+    "::::::#######::::::#######:#####",
+    "#############AAAAAA#############",
+    "#############AAAAAA#############",
+    "::::::#######::==::#######::::##",
+    ":##:::#######::==::#######:##:##",
+    ":##:::#######::==::#######:###:#",
+    ".ff.ff.........==..........ffff.",
+    "...fff.........==..ff.....fff.ff",
+    "...fff....fff...==.ff.....ff..ff",
+    "..........ffff..==ffff........ff",
+    "ff..ff....ffff..==.fff.........f",
+    "ff..fff...ff....==...........fff",
+    "ff..fff...ff....==...........fff",
+    "..........ff....==....fff....ff.",
+    "fff.............==....f.f..ffff.",
+    "fff.............==f...fff..f.ff.",
+    ".ff..ff.........==f........fff.f",
+    ".....ff...ff....==..ff......ff.f"
   ],
   "heroStarts": [
     {
-      "x": 4,
-      "y": 6
+      "x": 15,
+      "y": 9
     },
     {
-      "x": 4,
-      "y": 5
+      "x": 13,
+      "y": 10
     },
     {
-      "x": 3,
-      "y": 5
+      "x": 17,
+      "y": 10
     },
     {
-      "x": 3,
-      "y": 6
+      "x": 12,
+      "y": 11
     },
     {
-      "x": 2,
-      "y": 5
+      "x": 19,
+      "y": 11
     }
   ],
   "difficulty": "normal",
@@ -65,83 +85,65 @@
   "enemies": [
     {
       "monster": "lemure",
-      "x": 10,
-      "y": 4,
-      "awake": true
-    },
-    {
-      "monster": "lemure",
-      "x": 10,
-      "y": 7,
-      "awake": true
-    },
-    {
-      "monster": "lemure",
-      "x": 11,
-      "y": 5,
-      "awake": true
-    },
-    {
-      "monster": "lemure",
-      "x": 11,
-      "y": 6,
-      "awake": true
-    },
-    {
-      "monster": "lemure",
       "x": 12,
-      "y": 6,
+      "y": 21,
       "awake": true
     },
     {
-      "monster": "imp",
-      "x": 13,
-      "y": 3,
-      "awake": true
-    },
-    {
-      "monster": "imp",
-      "x": 13,
-      "y": 8,
-      "awake": true
-    },
-    {
-      "monster": "imp",
+      "monster": "lemure",
       "x": 14,
-      "y": 5,
+      "y": 19,
+      "awake": true
+    },
+    {
+      "monster": "lemure",
+      "x": 18,
+      "y": 19,
+      "awake": true
+    },
+    {
+      "monster": "lemure",
+      "x": 19,
+      "y": 22,
+      "awake": true
+    },
+    {
+      "monster": "imp",
+      "x": 10,
+      "y": 21,
+      "awake": true
+    },
+    {
+      "monster": "imp",
+      "x": 10,
+      "y": 25,
+      "awake": true
+    },
+    {
+      "monster": "imp",
+      "x": 20,
+      "y": 25,
+      "awake": true
+    },
+    {
+      "monster": "imp",
+      "x": 22,
+      "y": 22,
       "awake": true
     },
     {
       "monster": "spined-devil",
-      "x": 15,
-      "y": 6,
+      "x": 16,
+      "y": 29,
       "awake": true,
       "tag": "spined-devil"
     }
   ],
-  "waves": [
+  "props": [
     {
-      "id": "burst",
-      "trigger": {
-        "type": "event"
-      },
-      "enemies": [
-        {
-          "monster": "lemure",
-          "x": 16,
-          "y": 5
-        },
-        {
-          "monster": "lemure",
-          "x": 16,
-          "y": 6
-        },
-        {
-          "monster": "lemure",
-          "x": 16,
-          "y": 7
-        }
-      ]
+      "art": "meris",
+      "x": 15,
+      "y": 14
     }
   ]
 }

@@ -59,6 +59,17 @@ describe('validation errors', () => {
     expect(r.errors.join('\n')).toContain('unknown ability "frost-lanse"');
   });
 
+  it('carries an encounter\'s scenery props, and checks them (Q-26b)', () => {
+    const ok = compileWith((f) => (f['encounters/ridge.json'].props = [{ art: 'wren', x: 8, y: 2 }]));
+    expect(ok.errors).toEqual([]);
+    expect(ok.campaign?.encounters.ridge.props).toEqual([{ art: 'wren', x: 8, y: 2 }]);
+    expect(ok.campaign?.encounters['test-waves'].props).toEqual([]); // optional: none by default
+    expect(compileWith((f) => (f['encounters/ridge.json'].props = [{ art: 'nobody', x: 8, y: 2 }])).errors.join('\n')).toContain('unknown character art "nobody"');
+    const e = compileWith((f) => (f['encounters/ridge.json'].props = [{ art: 'wren', x: f['encounters/ridge.json'].enemies[0].x, y: f['encounters/ridge.json'].enemies[0].y }]));
+    expect(e.errors.join('\n')).toContain('shares a tile');
+    expect(compileWith((f) => (f['encounters/ridge.json'].props = [{ art: 'wren', x: 99, y: 2 }])).errors.join('\n')).toContain('outside');
+  });
+
   it('reports an unknown key (typo protection)', () => {
     const r = compileWith((f) => (f['monsters.json'][0].immmune = ['burning']));
     expect(r.errors.join('\n')).toMatch(/monsters\.json\[0\].*immmune/i);

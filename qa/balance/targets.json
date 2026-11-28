@@ -77,6 +77,10 @@
         "n": 200,
         "note": "Q-17: gated at n=200 for a tighter interval. The band is the encounter's own difficulty tier (power-curve 11.2); the party is its own `party`."
       },
+      "maple-tree": {
+        "n": 200,
+        "note": "Q-26b: the Chapter 1 finale (the original's 4 divine and 4 dark wisps), the hard tier. Gated at n=200 for a tighter interval. The band is the encounter's own difficulty tier (power-curve 11.2); the party is its own `party`."
+      },
       "ogre-toll": {
         "n": 200,
         "note": "Q-17: gated at n=200 for a tighter interval. The band is the encounter's own difficulty tier (power-curve 11.2); the party is its own `party`."

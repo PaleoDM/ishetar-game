@@ -4,102 +4,93 @@
   "music": "battle",
   "backdrop": "forest",
   "rows": [
-    "XXXXXXXXXXXXXXXXXX",
-    "XXccXXXXXXXXXXXXXX",
-    "XXccXXXXXXXXXXcccX",
-    "XcccccXXcccccXcccX",
-    "XcccrcXXcrcccccrcX",
-    "XcccccXXccXccccccX",
-    "XcccccccccccrXrccX",
-    "XccccccccrcccXcccX",
-    "XcccccXXccXccXcccX",
-    "XcccrcXXcccrcccrcX",
-    "XcccccXXcccccccccX",
-    "XccXXXXXXXXXXXcccX",
-    "XccXXXXXXXXXXXXXXX",
-    "XXXXXXXXXXXXXXXXXX"
+    "XXXXXXXXXXXXXXXX",
+    "XXXXXXXXXXXXXXXX",
+    "XXXrrXXXXXXrrXXX",
+    "XXXrrrXXXXrrrXXX",
+    "XXXrrrccccrrrXXX",
+    "XXXrrrccccccrXXX",
+    "XXXrrrccccccrXXX",
+    "XXXrccrcccrcrXXX",
+    "XXXrccrccccrrXXX",
+    "XXXrccccccccrXXX",
+    "XXXrcccccccrrXXX",
+    "XXXXrrcccccrXXXX",
+    "XXXXXXccccXXXXXX",
+    "XXXXXXccccXXXXXX",
+    "XXXXXXccccXXXXXX",
+    "XXXXXXccccXXXXXX"
   ],
   "heroStarts": [
     {
-      "x": 3,
-      "y": 6
+      "x": 7,
+      "y": 14
     },
     {
-      "x": 3,
-      "y": 7
+      "x": 8,
+      "y": 14
     },
     {
-      "x": 2,
-      "y": 6
+      "x": 7,
+      "y": 15
     },
     {
-      "x": 2,
-      "y": 7
+      "x": 8,
+      "y": 15
     },
     {
-      "x": 2,
-      "y": 8
+      "x": 6,
+      "y": 15
     }
   ],
   "difficulty": "hard",
   "party": [
     {
       "hero": "vicas",
-      "level": 1
+      "level": 2
     },
     {
       "hero": "azrael",
-      "level": 1
+      "level": 2
     },
     {
       "hero": "lyra",
-      "level": 1
+      "level": 2
     },
     {
       "hero": "thump",
-      "level": 1
+      "level": 2
     },
     {
       "hero": "rooker",
-      "level": 1
+      "level": 2
     }
   ],
   "enemies": [
     {
+      "monster": "hellhound",
+      "x": 7,
+      "y": 5
+    },
+    {
+      "monster": "death-dog",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "monster": "death-dog",
+      "x": 5,
+      "y": 7
+    },
+    {
+      "monster": "death-dog",
+      "x": 9,
+      "y": 7
+    },
+    {
       "monster": "death-dog",
       "x": 10,
-      "y": 4,
-      "pack": "den"
-    }
-  ],
-  "waves": [
-    {
-      "id": "lair",
-      "trigger": {
-        "type": "cleared"
-      },
-      "enemies": [
-        {
-          "monster": "death-dog",
-          "x": 15,
-          "y": 5
-        },
-        {
-          "monster": "hellhound",
-          "x": 16,
-          "y": 6
-        },
-        {
-          "monster": "hellhound",
-          "x": 16,
-          "y": 7
-        },
-        {
-          "monster": "imp",
-          "x": 15,
-          "y": 8
-        }
-      ]
+      "y": 9
     }
   ]
 }

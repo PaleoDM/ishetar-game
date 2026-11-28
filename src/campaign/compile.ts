@@ -519,6 +519,11 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       else if (p.level > h.value.growth.length) err(`${where} party[${i}]`, `level ${p.level} is past ${p.hero}'s growth table`);
     });
     if (e.party && e.party.length > e.heroStarts.length) warn(`${where} party`, `${e.party.length} heroes but only ${e.heroStarts.length} hero start tile(s): the extra heroes are cut`);
+    e.props.forEach((p, i) => {
+      if (!(p.art in art.characters)) artErr(`${where} props[${i}] art`, `unknown character art "${p.art}"`);
+      else if (!art.characters[p.art].map) artErr(`${where} props[${i}] art`, `character art "${p.art}" has no map sprite`);
+      place(p, `prop ${p.art}`, `${where} props[${i}]`);
+    });
     const waveIds = new Set<string>();
     const def: EncounterDef = {
       id, name: e.name, width, height, backdrop: e.backdrop, tiles, heroStarts: e.heroStarts.map((p) => ({ ...p })),
@@ -527,6 +532,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       ...(e.party ? { party: e.party.map((p) => ({ ...p })) } : {}),
       ...(e.guestStart ? { guestStart: { ...e.guestStart } } : {}),
       enemies: e.enemies.map((en, i) => enemy(en, `${where} enemies[${i}]`)),
+      props: e.props.map((p) => ({ ...p })),
       waves: e.waves.map((w, wi) => {
         if (waveIds.has(w.id)) err(`${where} waves[${wi}]`, `duplicate wave id "${w.id}"`);
         waveIds.add(w.id);

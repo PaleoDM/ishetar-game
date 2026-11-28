@@ -178,6 +178,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.overlay = this.add.graphics().setDepth(5);
     this.hpGfx = this.add.graphics().setDepth(900);
     for (const u of this.state.units) this.buildView(u);
+    this.drawProps();
     this.buildHud();
 
     const first = this.state.units.find((u) => u.side === 'hero') as Unit;
@@ -233,6 +234,17 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       const key = overlayKey(getZone(z.zoneId).overlay);
       if (!key) continue;
       for (const t of z.tiles) this.zoneGfx.push(this.add.image(tilePx(t.x), tilePy(t.y), key).setOrigin(0).setDepth(3));
+    }
+  }
+
+  /** Scenery (Q-26b): a character's map sprite lying on its side (not greyed: it is not a fallen fighter), under the standing units. Never acted on. */
+  private drawProps(): void {
+    for (const p of this.state.props) {
+      this.add
+        .sprite(tilePx(p.x) + HALF, tilePy(p.y) + HALF + 1, mapKey(p.art), mapFrameIndex('down0'))
+        .setOrigin(0.5, 0.5)
+        .setAngle(90)
+        .setDepth(tilePy(p.y) + 1);
     }
   }
 

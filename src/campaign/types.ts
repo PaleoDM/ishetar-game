@@ -519,6 +519,14 @@ export interface WaveDef {
   enemies: EncounterEnemy[];
 }
 
+/** Scenery on a battle map: a character's map sprite lying on its side. Its tile can't be entered. */
+export interface EncounterProp {
+  /** Character art id (art catalog `characters`) whose map sprite is drawn. */
+  art: string;
+  x: number;
+  y: number;
+}
+
 export interface EncounterDef {
   id: string;
   name: string;
@@ -539,6 +547,8 @@ export interface EncounterDef {
   party?: PartyStart[];
   /** The first wave, on the field at the start. */
   enemies: EncounterEnemy[];
+  /** Scenery lying on the map (Q-26b). Absent: none. */
+  props?: EncounterProp[];
   /** Later waves (storyboard: "two waves", "in waves"). */
   waves: WaveDef[];
 }

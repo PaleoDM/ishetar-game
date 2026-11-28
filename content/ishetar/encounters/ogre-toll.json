@@ -1,42 +1,62 @@
 {
   "id": "ogre-toll",
-  "name": "The Ogre Toll",
+  "name": "The Hunting Paths",
   "music": "battle",
   "backdrop": "forest",
   "rows": [
-    "TTTTTTTTTTTTTTTT",
-    "TT....T......fTT",
-    "..f............,",
-    "....f....f.....f",
-    "..ff....rr......",
-    "================",
-    "================",
-    "fff.....rr.,f..,",
-    ".........,...,..",
-    "..,..f.........f",
-    "TT.......T,..fTT",
-    "TTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTT.==.TTTTTTTTTTTTTT",
+    "T.TTTTTTTTTTTT.==.TTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTT.==.TTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTff.==.fffTTTTTTTTTTT",
+    "TTTTTTTTTTfff..==..ffTTTTTTTTTTT",
+    "TTTTTTffffff...==...ffffffTTTTTT",
+    "TTTfffffff.....==..RR...fffTTTTT",
+    "TTTfff~~~~f....==..RRR...ffTTTTT",
+    "TTTff~~~~~~....==..RRRR...fTTTTT",
+    "TTTff~~~~~~....==..RRRRf.ffTTTTT",
+    "TTTffTTTTTf....==....ffffffTTTTT",
+    "TTTTTTf........==...ff.fffTTTTTT",
+    "TTTTTT...fff...==..ffffffTTTTTTT",
+    "TTTTTTTfffff...==.fTTTTTTTTTTTTT",
+    "TTTTTTTTfffff..==.fTTTTTTTTTTTTT",
+    "TTTTTTTTTTTff..==.fTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTT..==.fffTTTTTTTTTTT",
+    "TTTTTTTTTTTTTf.==..fffTTTTTTTTTT",
+    "TTTTTTTTTTTTff==...RRfffTTTTTTTT",
+    "TTTTTTTTffffff==...RRRffffTTTTTT",
+    "TTTTTfffffffff==...RRRffffffTTTT",
+    "TTTTfffff.fff.==...RR..ffffffTTT",
+    "TTTffff....TTT==...RR..ff.fffTTT",
+    "TTTff......TTT==......fff.fffTTT",
+    "TTTff.TTf.....==.....fff..fffTTT",
+    "TTTTffTfff.....==........ffffTTT",
+    "TTTTTfffffff...==.fffffffffTTTTT",
+    "TTTTTTffTTTf...==.fffTTTTTTTTTTT",
+    "TTTTTTTTTTTfff.==.ffTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTf.==.fTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTf.==.fTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTf.==.fTTTTTTTTTTTTT"
   ],
   "heroStarts": [
     {
-      "x": 2,
-      "y": 5
+      "x": 14,
+      "y": 28
     },
     {
-      "x": 2,
-      "y": 6
+      "x": 15,
+      "y": 28
     },
     {
-      "x": 1,
-      "y": 5
+      "x": 16,
+      "y": 28
     },
     {
-      "x": 1,
-      "y": 6
+      "x": 17,
+      "y": 28
     },
     {
-      "x": 3,
-      "y": 6
+      "x": 18,
+      "y": 28
     }
   ],
   "difficulty": "normal",
@@ -65,21 +85,33 @@
   "enemies": [
     {
       "monster": "ogre",
-      "x": 11,
-      "y": 5,
-      "awake": true
+      "x": 13,
+      "y": 18
+    },
+    {
+      "monster": "ogre",
+      "x": 19,
+      "y": 17
     },
     {
       "monster": "ogre-crossbow",
       "x": 11,
-      "y": 6,
-      "awake": true
+      "y": 14
+    },
+    {
+      "monster": "ogre-crossbow",
+      "x": 18,
+      "y": 13
     },
     {
       "monster": "ogre-mage",
-      "x": 12,
-      "y": 5,
-      "awake": true
+      "x": 10,
+      "y": 11
+    },
+    {
+      "monster": "ogre-mage",
+      "x": 18,
+      "y": 10
     }
   ]
 }

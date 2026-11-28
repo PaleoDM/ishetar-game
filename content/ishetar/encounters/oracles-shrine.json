@@ -1,42 +1,46 @@
 {
   "id": "oracles-shrine",
-  "name": "The Oracle's Shrine",
-  "music": "vessan",
+  "name": "Quetzi's Shrine",
+  "music": "battle",
   "backdrop": "field",
   "rows": [
-    "RRRRRRRRRRRRRRRRRR",
-    "RRTRRRRTRRRRRTRRRR",
-    ".......f.,...,....",
-    "...,.f...rssssssr.",
-    ",......==ssssssss.",
-    "=========ssshhsss.",
-    "=========ssshhsss.",
-    ".......==ssssssss.",
-    ".....f...rssssssr.",
-    "......,f..........",
-    "RRRRTRRRRRTRRRRTRR",
-    "RRRRRRRRRRRRRRRRRR"
+    "RR~~~~~~~~~~~~~~RRRRRRRR",
+    "RR~~~~~~~~rrr~~~........",
+    "RRRRRRRRRRrrr........R..",
+    ".R...................R..",
+    ".R........rrr.........r.",
+    ".R........rsss........r.",
+    ".R........sssss.........",
+    ".rsss..rrsssssss...sss..",
+    ".rsss..rrsssssss...sss..",
+    ".rsss..rrsssssss...ssR..",
+    ".R........sssss......RR.",
+    ".R.....R..rsss.R.....RR.",
+    ".R.....RR.....RR.....RR.",
+    "RR...................RRR",
+    "RRR........rr.......RRRR",
+    "RRR........rr..RRRRRRRRR"
   ],
   "heroStarts": [
     {
       "x": 2,
-      "y": 5
+      "y": 8
     },
     {
       "x": 2,
-      "y": 6
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 9
     },
     {
       "x": 1,
-      "y": 5
+      "y": 7
     },
     {
       "x": 1,
-      "y": 6
-    },
-    {
-      "x": 3,
-      "y": 5
+      "y": 9
     }
   ],
   "difficulty": "boss",
@@ -65,43 +69,50 @@
   "enemies": [
     {
       "monster": "vessan",
-      "x": 13,
-      "y": 6,
-      "awake": true,
-      "tag": "vessan"
-    },
-    {
-      "monster": "divine-wisp",
-      "x": 12,
-      "y": 4,
+      "x": 11,
+      "y": 8,
       "awake": true
     },
     {
       "monster": "divine-wisp",
-      "x": 12,
-      "y": 8,
+      "x": 10,
+      "y": 7,
+      "awake": true
+    },
+    {
+      "monster": "divine-wisp",
+      "x": 10,
+      "y": 9,
+      "awake": true
+    },
+    {
+      "monster": "divine-wisp",
+      "x": 13,
+      "y": 7,
+      "awake": true
+    },
+    {
+      "monster": "divine-wisp",
+      "x": 13,
+      "y": 9,
       "awake": true
     }
   ],
-  "waves": [
+  "props": [
     {
-      "id": "sparks",
-      "trigger": {
-        "type": "round",
-        "round": 3
-      },
-      "enemies": [
-        {
-          "monster": "divine-wisp",
-          "x": 15,
-          "y": 4
-        },
-        {
-          "monster": "divine-wisp",
-          "x": 15,
-          "y": 8
-        }
-      ]
+      "art": "quetzi",
+      "x": 12,
+      "y": 8
+    },
+    {
+      "art": "dalrick",
+      "x": 14,
+      "y": 7
+    },
+    {
+      "art": "mickell",
+      "x": 14,
+      "y": 9
     }
   ]
 }

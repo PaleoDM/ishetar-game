@@ -1,4 +1,4 @@
-import { type EncounterDef, type Point, getCondition, getEncounter, tuning } from '../campaign';
+import { type EncounterDef, type EncounterProp, type Point, getCondition, getEncounter, tuning } from '../campaign';
 import { findPath, getUnit, livingUnits, manhattan, stepCost } from './grid';
 import { type Rng, createRng } from './rng';
 import type { BattleOutcome, BattleState, HeroProgress, InitiativeEntry, LevelUpInfo, MemoryKind, TargetResult, TurnEvent, Unit, WaveReport, WaveState, XpAward } from './types';
@@ -27,7 +27,7 @@ export function createBattle(encounter: string | EncounterDef, heroes: HeroProgr
     if (counts[e.monster] > 1) unit.name = `${unit.name} ${String.fromCharCode(64 + n)}`;
     units.push(unit);
   }
-  return createBattleFromUnits({ width: enc.width, height: enc.height, tiles: enc.tiles.map((r) => [...r]), units, bag: { ...bag }, encounterId: enc.id, backdrop: enc.backdrop, waves });
+  return createBattleFromUnits({ width: enc.width, height: enc.height, tiles: enc.tiles.map((r) => [...r]), units, bag: { ...bag }, encounterId: enc.id, backdrop: enc.backdrop, waves, props: (enc.props ?? []).map((p) => ({ ...p })) });
 }
 
 export interface BattleParts {
@@ -42,6 +42,8 @@ export interface BattleParts {
   /** Cutaway backdrop art id. */
   backdrop?: string;
   waves?: WaveState[];
+  /** Scenery lying on the map; its tiles can't be entered. */
+  props?: EncounterProp[];
 }
 
 /** Build a battle from raw parts (tests, the combat tester). Open grass unless tiles are given. */
@@ -64,6 +66,7 @@ export function createBattleFromUnits(p: BattleParts): BattleState {
     contributors: {},
     assists: [],
     waves: p.waves ?? [],
+    props: p.props ?? [],
     waveReports: [],
     zones: [],
     zoneSeq: 0,

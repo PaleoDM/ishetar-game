@@ -36,6 +36,10 @@ Only one verify runs at a time per working tree (agents share it): a second one 
 
 `--quick` runs step 1 only. A step that crashes fails the run even when it is report-only: a broken gate must never look green.
 
+## Review shots of the Chapter 1 battles
+
+`node qa/snap-battles.mjs [encounter-id ...]` (Q-26b) writes each Chapter 1 battle's opening board on the Razr profile, plus a whole-map overview, to `.snaps/q26b/<id>-razr.png` and `<id>-razr-map.png`. Headless, on its own Vite server and a fake clock; it is a review aid, not a gate, and compares nothing.
+
 ## Reading the result
 
 - Console: one PASS/FAIL line per step with its time, and the detail of anything that failed.

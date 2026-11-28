@@ -4,82 +4,115 @@
   "music": "battle",
   "backdrop": "forest",
   "rows": [
-    "TTTTTTTTTTTTTTTT",
-    "TT....T......fTT",
-    "..f............,",
-    "....f....f.....f",
-    "..ff....rr......",
-    "================",
-    "================",
-    "fff.....rr.,f..,",
-    ".........,...,..",
-    "..,..f.........f",
-    "TT.......T,..fTT",
-    "TTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTT",
+    "RRRRRR..,,,,,,,,.....RRR",
+    "rrrrrr..................",
+    "rrrrrr.............rrrrr",
+    "rrrrrr...wwwwww....rrrrr",
+    "rrrrrr.www....www..rrrrr",
+    "rrrrrrwwww....wwww.rrrrr",
+    "rrrrrwwwww....wwwwwrrrrr",
+    "......wwwwwwwwwwww.rrrrr",
+    ".......wwwwwwwwww..rrrrr",
+    "...,....,wwwwww...,....,",
+    "....,....,....,....,....",
+    ",....,....,....,....,..."
   ],
   "heroStarts": [
     {
-      "x": 2,
-      "y": 5
+      "x": 12,
+      "y": 9
     },
     {
-      "x": 2,
-      "y": 6
+      "x": 13,
+      "y": 10
     },
     {
-      "x": 1,
-      "y": 5
+      "x": 13,
+      "y": 8
     },
     {
-      "x": 1,
-      "y": 6
+      "x": 10,
+      "y": 8
     },
     {
-      "x": 3,
-      "y": 6
+      "x": 10,
+      "y": 10
     }
   ],
-  "difficulty": "normal",
+  "difficulty": "hard",
   "party": [
     {
       "hero": "vicas",
-      "level": 1
+      "level": 3
     },
     {
       "hero": "azrael",
-      "level": 1
+      "level": 3
     },
     {
       "hero": "lyra",
-      "level": 1
+      "level": 3
     },
     {
       "hero": "thump",
-      "level": 1
+      "level": 3
     },
     {
       "hero": "rooker",
-      "level": 1
+      "level": 3
     }
   ],
   "enemies": [
     {
-      "monster": "ogre",
+      "monster": "divine-wisp",
       "x": 11,
-      "y": 5,
-      "awake": true
+      "y": 4
     },
     {
-      "monster": "ogre-crossbow",
-      "x": 11,
-      "y": 6,
-      "awake": true
+      "monster": "divine-wisp",
+      "x": 17,
+      "y": 9
     },
     {
-      "monster": "ogre-mage",
-      "x": 12,
-      "y": 5,
-      "awake": true
+      "monster": "divine-wisp",
+      "x": 7,
+      "y": 9
+    },
+    {
+      "monster": "divine-wisp",
+      "x": 11,
+      "y": 13
+    },
+    {
+      "monster": "divine-wisp-dark",
+      "x": 6,
+      "y": 13
+    },
+    {
+      "monster": "divine-wisp-dark",
+      "x": 17,
+      "y": 13
+    },
+    {
+      "monster": "divine-wisp-dark",
+      "x": 6,
+      "y": 5
+    },
+    {
+      "monster": "divine-wisp-dark",
+      "x": 17,
+      "y": 5
+    }
+  ],
+  "props": [
+    {
+      "art": "quetzi",
+      "x": 11,
+      "y": 9
     }
   ]
 }
