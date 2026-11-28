@@ -4,6 +4,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 
 | File | What it does |
 |---|---|
+| `thump.py` | Thump's 8 frames as keyed grids. Writes `out/thump-map.png`. |
 | `azrael.py` | Azrael's 8 frames as keyed grids: wingless (approved) and the Wings of Dawn set (`build_winged()`). Writes `out/azrael-map.png` and `out/azrael-winged-map.png`. |
 | `rooker.py` | Rooker's 8 frames as keyed grids. Writes `out/rooker-map.png`. |
 | `lyra.py` | Lyra's 8 frames as keyed grids. Writes `out/lyra-map.png` (192×24, SF2 order). `python3 -I lyra.py down_a` prints one frame as ruled ASCII. |
@@ -181,3 +182,37 @@ Azrael's B frames already ride 1 px higher, which is what a downstroke would do.
 - Against Luke: silhouette IoU 0.49–0.67, ink IoU 0.10–0.19. Further apart than most pairs of different SF2 characters, as expected, since only the wing poses come from him.
 - Against Bowie: silhouette IoU 0.62–0.70, ink IoU 0.20–0.35. Inside the range for different characters.
 - Opaque area 365 px on average (327–420) and width 22.5. Wider than the wingless 296 px and 19.2 because of the wingspan, within the references' min–max.
+
+## Provenance: Thump, reskin pass 1 (D-103)
+
+**Base:** Shining Force II, Elric, class row 0 (the small archer), from `art-reference/sf2/map-sprites/elric.png`.
+
+| Thump frame | Base frame |
+|---|---|
+| up A, up B | Elric r0 f0, f1. Up B is up A, 1 px higher, with the other foot forward. |
+| right A, right B | Elric r0 f2 (the pass, high), f3 (the stride, low). Right B is right A, 1 px lower, with stride legs. |
+| left A, left B | Thump's right frames mirrored |
+| down A, down B | Elric r0 f6, f7. Down B is down A, 1 px higher, with the other foot forward. |
+
+**Design sources:**
+- the player's portrait (`Archive/.../Character Portraits/Thump Portrait.png`)
+- the old game's sprites (`Archive/.../Character Sprites/Thump *.png`)
+- `content/ishetar/art/refs/thump.ts`
+
+**Kept from the base:**
+- Elric's small, lean body and its proportions below the head
+- the elf-ear position, beside the brow row
+- the walk timing: a 1 px bob, the legs swapping front and back, the pass higher than the stride
+
+**Repainted or redrawn:**
+- **Palette:** 11 colours of his own. The hair's oranges are also the squirrel, the rosy cheek is also the skin's shade, the leaf darks are also the tunic, and the wood browns are also the belt, wraps and boots. The skin is light enough to be the sprite's highlight (L 215), as every SF2 sprite has one. The only colour shared with the base is the pure-black outline.
+- **Head:** a curly orange mop with light curls and dark gaps where Elric's tall hat was. With no hat, Thump stands shorter, which suits a halfling. He has pointed ears.
+- **Face:** Lyra A's construction (the brow run, then the striped eye row and cheek row), with rosy cheeks in the cheek row and a grin (an ink mouth) in the chin row.
+- **Body:** a layered leaf mantle (lit tips over dark veins) over a green tunic, a brown belt, striped arm wraps, and brown trousers and boots (after the old sprites).
+- **Staff:** a leafy branch staff, taller than he is, held in the other hand from Elric's bow (the viewer's left in the front view).
+- **Squirrel:** the red squirrel on his shoulder, with a few pixels for its body and a curled tail. In the side views only its tail shows, peeking over his far shoulder.
+
+**Measured** (`python3 -I measure.py out/thump-map.png --base elric:0`):
+- Thump against Elric: silhouette IoU 0.60–0.70 and ink-line IoU 0.24–0.32, both inside the range for two different SF2 characters.
+- Cluster size 1.8 px, right at SF2's median of 1.7.
+- Opaque area 357 px on average, raised by the staff and the squirrel; his body itself is lean.

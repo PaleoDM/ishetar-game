@@ -45,6 +45,14 @@ HEROES = {
         "title": "Azrael map sprite, reskin pass 1, no wings (24x24, SF2 order). Base body: Shining Force II Bowie, class row 0 (pose, proportions, walk timing only)",
         "note": "Repainted: spiky bright-blue hair, red eyes, pale skin, dark segmented armour with a gold buckle on a brown belt, a dark cloak with the hood down, a cyan psychic blade held low in the other hand. Wings come later (level 6, on Luke).",
     },
+    "thump": {
+        "module": "thump", "base": ("elric", 0), "base_name": "Elric",
+        "ref": os.path.join(GAME, ".snaps", "art", "ref-thump.png"),
+        "portrait": os.path.join(OLD, "Character Portraits", "Thump Portrait.png"),
+        "sprites": [os.path.join(OLD, "Character Sprites", "Thump %s.png" % d) for d in ("South", "East", "North", "West")],
+        "title": "Thump map sprite, reskin pass 1 (24x24, SF2 order). Base body: Shining Force II Elric, class row 0 (pose, proportions, walk timing only)",
+        "note": "Repainted: a curly orange mop where Elric's hat was, pointed ears, rosy cheeks and a grin, a leaf mantle over a green tunic, striped arm wraps, a leafy branch staff in the other hand, the red squirrel on his shoulder.",
+    },
 }
 
 
