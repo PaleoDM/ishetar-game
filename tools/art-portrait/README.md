@@ -87,3 +87,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 **Measured** (`python3 -I measure.py out/azrael-portrait.png --base bowie:m`):
 - **Ink only (L < 30):** 0.04-0.06, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.14-0.15, against 0.13-0.29.
+
+## Provenance: Thump, pass 1 (D-103, by hand)
+
+**Base:** Shining Force II, Jaha, `art-reference/sf2/full/jaha.png`, not mirrored (his face already turns toward the text box).
+
+**Kept from the base (construction only):**
+- a round face with wide cheeks filling the frame
+- ears out at the sides at eye level
+- the eye line and the low chin
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of his own. The copper hair is also the squirrel; the leaf greens are also his irises.
+- **Hair:** a curly copper mop, built from curls placed by hand (small stamps, lit on the upper left with a sheen dab, dark underneath), round at the top corners, with curls dipping onto the forehead. Jaha wears a white head-cloth.
+- **Ears:** long and pointed, up and out (halfling), the near one large and the far one small, set behind the cheeks. Jaha's are round.
+- **Face:** round and full, rosy cheeks dithered into the skin, freckles, merry green eyes with the lower lid pushed up, raised copper brows, a button nose with a sheen, and a broad grin with teeth. Jaha has a big red nose and a closed smile.
+- **Expressions:** the talking frame opens the grin to a laugh (teeth, tongue); the closed eyes are happy arcs, curving up like the grin (Bowie's closed frame smiles too). Both are new drawings.
+- **Below the jaw:** a mantle of layered leaves, and his squirrel on his shoulder, nose to his cheek, tail curling up behind. Jaha wears a yellow collar.
+- **Backdrop:** garden greens, light over darker, with a dithered seam.
+
+**Measured** (`python3 -I measure.py out/thump-portrait.png --base jaha`):
+- **Ink only (L < 30):** 0.07 in all three, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.16, against 0.13-0.29.
