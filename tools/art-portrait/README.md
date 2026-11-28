@@ -421,3 +421,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.06-0.07, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.14-0.15, against 0.13-0.29.
 - **Density:** mean cluster 5.1 px, 378 one-pixel clusters. **Contrast:** the luminance spread is 61.8, under SF2's p10 (64.8) and inside its range.
+
+## Provenance: Morgana, pass 1 (D-103, by hand; Chapter 4)
+
+**Base:** Shining Force II, May, `art-reference/sf2/full/may.png`, not mirrored. No character art and no map sprite exist; the design follows the stand-in palette (`morgana-npc`: plum-black hair, a rose smock, gold trim) and the canon: the coven's youngest hag in her glamour as the Lily's portraitist, vain and clever ("A sitter! The tall one, yes. Chin up. Perfect."; "I have diplomatic immunity!").
+
+**Kept from the base (construction only):**
+- a young woman's face set low in the frame under a great mass of curls that fills the top and both sides
+- the eyes low (rows 28-35), the chin at row 51 over a short neck
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of her own, after the stand-in. The hair's mid is the skin's line; the hair's sheen is her eyeshadow; the rose is the beret, the smock, the lips and the paint on her brush and cheek; the gold is her eyes, the trim and the brush's handle. The skin's shadow is a cool mauve: the glamour's one wrong note.
+- **Hair:** plum-black ringlets, centres on a loose staggered lattice with a fixed jitter, the hair the union of their discs so its edge is bumpy; each ringlet has a lilac sheen crescent on its upper left and a dark crescent on its lower right, the far side a step darker; a fringe of ringlets dips onto the brow. May's hair is a blonde mane in big waves.
+- **Face:** lovely, smug and a little wrong: thin arched brows with the far one raised, half-lidded gold eyes with slit pupils under long lashes and lilac eyeshadow, a small nose, a sly smile lifted at the far corner in rose lips, a beauty mark, a dab of rose paint on the near cheek. May has round green eyes, blush spots and an open grin.
+- **Expressions:** the talking mouth shows teeth a little too pointed; the closed eyes keep the eyeshadow over lids in skin, the lash a downward arc. Both are new drawings.
+- **Painter's things:** a rose beret tilted over the far side of the crown, and a brush tucked behind her ear (a gold handle, a pale ferrule, a wet rose tip).
+- **Below:** a rose smock with a scooped gold-trimmed neckline, spattered with paint. May wears a brown collar.
+- **Backdrop:** the Lily's parlor wallpaper, dark green with a small diamond pattern. May's is a flat coral.
+
+**Measured** (`python3 -I measure.py out/morgana-portrait.png --base may`):
+- **Ink only (L < 30):** 0.01, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces: her outline is mostly the hair's own dark.
+- **Dark lines (L < 70):** 0.17-0.18, against 0.13-0.29.
+- **Density:** mean cluster 4.2 px, 462 one-pixel clusters. **Contrast:** the luminance spread is 61.9, under SF2's p10 (64.8) and inside its range.
