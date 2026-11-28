@@ -28,6 +28,18 @@
       },
       "placeholder": true
     },
+    "azrael-winged": {
+      "map": "map-azrael-winged",
+      "battle": "bat-azrael",
+      "face": "face-azrael",
+      "portrait": "face-azrael-lg",
+      "body": {
+        "x": 47,
+        "y": 68,
+        "top": 42
+      },
+      "placeholder": true
+    },
     "lyra": {
       "map": "map-lyra",
       "battle": "bat-lyra",

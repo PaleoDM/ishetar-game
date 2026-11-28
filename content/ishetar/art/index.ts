@@ -7,6 +7,7 @@ import { generateIllustrations } from './illustrations';
 import { generateOverlays } from './overlays';
 import { generatePlaceholderNpcs } from './npcs';
 import { generatePlaceholderHeroes } from './placeholders';
+import { generateMapSprites } from './sprites';
 import { generatePortraits } from './portraits';
 import { generateRefs } from './refs';
 import { generateTiles } from './tiles';
@@ -25,6 +26,7 @@ import { generateTitleArt } from './title';
  *   icons.ts / overlays.ts / illustrations.ts  PLACEHOLDER condition icons, zone overlays and the two Chapter 1 cutscene pictures (Q-17)
  *   npcs.ts      PLACEHOLDER NPC art: the slice's Sage recoloured, one palette per NPC (Q-18)
  *   placeholders.ts  PLACEHOLDER hero art (D-092): Wren's pixels from the slice, recoloured per hero
+ *   sprites.ts   the APPROVED map sprites (Lyra, Rooker, Azrael, winged Azrael) from sprites/*.json, exported by tools/art-map/export.py
  *   portraits.ts dialogue portraits and turn-strip faces (Miss Tibbets so far)
  *   art.test.ts  palettes (16 colours, 15-bit), sizes, the shared floor, the catalog's keys
  *   review.ts    the dev-only review page behind /gallery.html (not part of the game)
@@ -37,6 +39,7 @@ export function generateArtPack(scene: Phaser.Scene): void {
   generateBackdrops(scene);
   generateObjects(scene);
   generatePlaceholderHeroes(scene);
+  generateMapSprites(scene); // the approved map sprites (sprites.ts) replace the stand-in map sheets
   generatePlaceholderMonsters(scene);
   generatePlaceholderNpcs(scene);
   generateIcons(scene);

@@ -8,6 +8,7 @@ import { NPC_IDS, NPC_WALKERS, npcFrames, npcPalette } from './npcs';
 import { tileImg } from './tiles';
 import { MONSTER_IDS, MONSTER_PALETTES, monsterFrames } from './monsters';
 import { BUST_H, BUST_W, TIBBETS_BUSTS, TIBBETS_PAL } from './portraits';
+import { APPROVED_MAP_IDS } from './sprites';
 import { heroPlaceholderKeys, placeholderFrames, placeholderPalettes } from './placeholders';
 import { HEROES } from './refs';
 import { GROUND, S } from './refs/common';
@@ -111,6 +112,7 @@ describe('ishetar title art and portraits', () => {
       ...Object.values(TitleKey),
       ...Object.values(PortraitKey),
       ...HEROES.flatMap((h) => Object.values(heroPlaceholderKeys(h.id))),
+      ...APPROVED_MAP_IDS.map((id) => HeroKey.map(id)),
       TILESET_KEY,
       ...Object.values(IllustrationKey),
       ...Object.values(IconKey),

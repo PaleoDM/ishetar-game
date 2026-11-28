@@ -4,6 +4,7 @@ import { Img, blank, blit, crop, img, mirrorH, outline, place, resample, sheetFr
 import { capsule, compose, pin, poly, type Pt, type RigLayer, type Stamp } from '../../../src/art/rig';
 import { HeroKey } from './keys';
 import { HEROES } from './refs';
+import { APPROVED_MAP_IDS } from './sprites';
 
 /**
  * PLACEHOLDER HERO ART (D-092). Every Ishetar hero is drawn here as the slice's approved Wren,
@@ -738,7 +739,7 @@ export function generatePlaceholderHeroes(scene: Phaser.Scene): void {
   for (const h of HEROES) {
     const k = heroPlaceholderKeys(h.id);
     const pal = placeholderPalettes(h.id);
-    sheetFromFrames(scene, k.map, frames.map, pal.map, MAP_SPRITE_W, MAP_SPRITE_H);
+    if (!APPROVED_MAP_IDS.includes(h.id)) sheetFromFrames(scene, k.map, frames.map, pal.map, MAP_SPRITE_W, MAP_SPRITE_H);
     sheetFromFrames(scene, k.battle, frames.battle, pal.battle, BATTLE_SPRITE_SIZE, BATTLE_SPRITE_SIZE);
     sheetFromFrames(scene, k.face, [frames.face], pal.map, 16, 16);
     sheetFromFrames(scene, k.portrait, [frames.portrait], pal.map, PORTRAIT_W, PORTRAIT_H);
