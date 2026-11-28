@@ -1,0 +1,133 @@
+"""Review sheet for a Chapter 1 character's map sprite (pass 1): the sprite and its SF2 base at 8x, 4x and 1x,
+the sprite on the grass patch, its design sources (the old portrait where one exists, and the canon and
+dialogue lines it was designed from), and the measure.py table with the base-overlap check.
+
+    python3 -I present_npc.py meris        ->  ishetar/.snaps/art/map/npc-meris-pass1.png
+    python3 -I present_npc.py --all        ->  every entry in NPCS
+
+Each character is one entry in NPCS. The base frames and the portraits are read at run time and only shown
+for comparison; the sheet lives in .snaps/ (outside git).
+"""
+import contextlib
+import importlib
+import io
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.dont_write_bytecode = True
+sys.path.insert(0, HERE)
+from PIL import Image, ImageDraw  # noqa: E402
+
+import base as B  # noqa: E402
+import grid as G  # noqa: E402
+import measure as M  # noqa: E402
+from present import BG, DIM, F, FM, FS, INK, LABELS, mono, patch, strip_of  # noqa: E402
+
+GAME = os.path.abspath(os.path.join(HERE, "..", ".."))
+ROOT = os.path.abspath(os.path.join(GAME, ".."))
+PORTRAITS = os.path.join(ROOT, "Archive", "Ishetar Web Game", "Art Assets", "Monster Portraits")
+
+NPCS = {
+    "meris": {
+        "name": "Meris", "base": ("town-folk", 3), "base_name": "town folk (the young woman)",
+        "portrait": os.path.join(PORTRAITS, "Meris Portrait.png"),
+        "note": "A young Caldrow mother carrying her infant aasimar, Ellie: long wavy brown hair, a teal shawl, a rust dress, the swaddled baby in her arms with one gold pixel for Ellie's birthmark.",
+        "sources": [
+            "canon-reference: the Caldrow women and children (S1); Ellie is the infant aasimar.",
+            "npcs.json: a Caldrow mother and a quick, curious mind. Her family went north",
+            "  for a cure and did not come back. She later learns magic from Rooker.",
+            "c1-gate: \"My husband's kin went north, to a shrine. A hooded stranger swore it",
+            "  could cure Ellie's marks.\"",
+            "The old portrait (Monster Portraits/Meris Portrait.png): brown wavy hair, a teal",
+            "  shawl, a rust dress, a sling, the baby held at her chest.",
+        ],
+    },
+}
+
+
+def main(npc):
+    h = NPCS[npc]
+    mod = importlib.import_module("npc_" + npc.replace("-", "_"))
+    fr = mod.build()
+    frames = [G.to_image(fr[k], mod.PAL) for k in mod.ORDER]
+    name, row = h["base"]
+    base = [B.base_image(name, row, f) for f in range(8)]
+    hs, bs = strip_of(frames), strip_of(base)
+    tmp = os.path.join(HERE, "out", "npc-%s-map.png" % npc)
+    os.makedirs(os.path.dirname(tmp), exist_ok=True)
+    hs.save(tmp)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        M.report([tmp])
+        M.base_overlap(tmp, name, row)
+    table = buf.getvalue().rstrip().split("\n")
+
+    W, H = 1660, 1700
+    sheet = Image.new("RGBA", (W, H), BG)
+    d = ImageDraw.Draw(sheet)
+    x0 = 32
+    d.text((x0, 14), "%s map sprite, pass 1 (24x24, SF2 order). Base body: Shining Force II %s, row %d (pose, proportions, walk timing only)"
+           % (h["name"], h["base_name"], row), fill=INK, font=F)
+    d.text((x0, 38), h["note"], fill=DIM, font=FS)
+    y = 66
+    for title, im in (("%s, pass 1: 8x" % h["name"], hs),
+                      ("Base: %s r%d (SEGA, reference only, not shipped): 8x" % (name, row), bs)):
+        d.text((x0, y), title, fill=INK, font=FS)
+        y += 18
+        sheet.alpha_composite(G.preview(im, 8), (x0, y))
+        for i, lab in enumerate(LABELS):
+            d.text((x0 + i * 192 + 4, y + 194), lab, fill=DIM, font=FM)
+        y += 192 + 22
+    d.text((x0, y), "4x: %s (left), base (right)" % h["name"], fill=INK, font=FS)
+    y += 18
+    sheet.alpha_composite(G.preview(hs, 4, grid=False), (x0, y))
+    sheet.alpha_composite(G.preview(bs, 4, grid=False), (x0 + 768 + 32, y))
+    y += 96 + 16
+
+    top = y
+    d.text((x0, y), "1x: %s, base" % h["name"], fill=INK, font=FS)
+    sheet.alpha_composite(G.preview(hs, 1, grid=False), (x0, y + 22))
+    sheet.alpha_composite(G.preview(bs, 1, grid=False), (x0 + 200, y + 22))
+    d.text((x0, y + 60), "On 3x3 grass (an original stand-in tile): 1x and 4x", fill=INK, font=FS)
+    p = patch(frames[6])
+    sheet.alpha_composite(p, (x0, y + 82))
+    sheet.alpha_composite(p.resize((288, 288), Image.NEAREST), (x0 + 90, y + 82))
+    sheet.alpha_composite(patch(frames[3]), (x0, y + 162))
+    d.text((x0, y + 238), "right B, 1x", fill=DIM, font=FM)
+
+    dx = x0 + 420
+    d.text((dx, y), "Design sources", fill=INK, font=FS)
+    sy = y + 22
+    if h.get("portrait"):
+        por = Image.open(h["portrait"]).convert("RGBA").resize((300, 300), Image.LANCZOS)
+        sheet.alpha_composite(por, (dx, sy))
+        d.text((dx, sy + 304), "the old game's portrait (Archive, read-only)", fill=DIM, font=FM)
+        tx = dx + 320
+    else:
+        tx = dx
+    sheet.alpha_composite(G.preview(frames[6], 4, grid=False), (tx, sy))
+    sheet.alpha_composite(G.preview(frames[2], 4, grid=False), (tx + 104, sy))
+    sheet.alpha_composite(G.preview(frames[0], 4, grid=False), (tx + 208, sy))
+    d.text((tx, sy + 100), "%s down A, right A, up A at 4x" % h["name"], fill=DIM, font=FM)
+    mf = mono()
+    for i, line in enumerate(h["sources"]):
+        d.text((tx, sy + 126 + i * 15), line, fill=INK, font=mf)
+
+    ty = top + 400
+    d.text((x0, ty), "measure.py (a check, not a score)", fill=INK, font=FS)
+    lines = table[2:]
+    for i, line in enumerate(lines):
+        d.text((x0, ty + 20 + i * 15), line, fill=INK, font=mf)
+    bottom = max(ty + 20 + len(lines) * 15 + 20, sy + 330, sy + 126 + len(h["sources"]) * 15 + 20)
+    sheet = sheet.crop((0, 0, W, min(H, bottom)))
+    out = os.path.join(GAME, ".snaps", "art", "map", "npc-%s-pass1.png" % npc)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    sheet.save(out)
+    print("wrote", out, sheet.size)
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:] or ["meris"]
+    for npc in (list(NPCS) if args == ["--all"] else args):
+        main(npc)

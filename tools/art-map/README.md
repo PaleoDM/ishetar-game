@@ -15,6 +15,8 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `present.py` | The review sheet, written to `.snaps/art/map/lyra-map-reskin-pass1.png` (outside git). |
 | `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`; `azrael-winged` writes the winged sheet; `thump-b` writes Thump B's sheet on Kiwi). |
 | `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker`, `thump-map-AB.png` with `thump` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with what changed. Thump's also shows both bases. |
+| `npc_<id>.py` | The Chapter 1 characters' 8 frames as keyed grids, one file each (`npc_meris.py`, ...). Each writes `out/npc-<id>-map.png`; add a frame name to print it. |
+| `present_npc.py` | Their review sheets (`python3 -I present_npc.py meris` writes `.snaps/art/map/npc-meris-pass1.png`; `--all` writes every one): sprite and base at 8x, 4x and 1x, grass, the old portrait where one exists, the canon and dialogue lines it was designed from, and the measure table. |
 | `present_upfix.py` | The winged up-view fix sheet (`azrael-winged-up-fix.png`): old against new up A and up B. |
 | `cmp.py` | Scratch check while drawing: base and Lyra frames side by side at 8x, 3x and 1x. |
 
@@ -282,3 +284,33 @@ The user called Thump A "very good but a more squat version would be a little be
 - Vicas against Gerhalt: silhouette IoU 0.63–0.70 and ink IoU 0.22–0.31, both inside the range for two different SF2 characters. One up frame sits just under the ink p10 (0.24), which means further from the base.
 - Opaque area 303 px on average (Azrael 296, SF2 median 293). His body is the broadest of the five (shoulders 15 px across). The others' widths are raised by staffs and weapons.
 - Ink share 44%, under SF2's p10 of 47%, like Thump. His colour areas are a little larger than SF2's (cluster 2.4 px against the median 1.7).
+
+## Chapter 1 characters, pass 1 (D-103)
+
+First drafts for the morning review, drawn the heroes' way: a base body from Shining Force II for pose, proportions and walk, and everything that makes the character repainted. Townsfolk sit on the NPC sheet's rows (`map-sprites/town-folk.png`, the town folk rip, with its own palette). `base.py` keys that sheet's colours as digits by luminance so its frames can be studied. Every sprite uses its own palette and shares only the pure-black outline with its base. Left frames mirror right ones.
+
+**Lesson from the first one, used from then on:** the measure's cluster size caught Meris's first pass at 3.8 px, above SF2's whole range (large flat areas of hair and dress). SF2 breaks every material with strand lines, ink folds and single-pixel dabs. Each later character is drawn with them from the start, and the target is SF2's p10–p90 (1.4–2.6 px).
+
+### Meris (`npc_meris.py`)
+
+**Base:** town folk, row 3 (the young woman). That row doesn't bob front-on: the down and up pairs keep the head still and swap the legs. The side pair is a pass (f2, high) and a stride (f3, low).
+
+| Meris frame | Base frame |
+|---|---|
+| up A, up B | town folk r3 f0, f1 (legs swapped, same height) |
+| right A, right B | r3 f2 (the pass, high), f3 (the stride, low) |
+| down A, down B | r3 f6, f7 (legs swapped, same height) |
+
+**Design sources:** the old portrait (`Monster Portraits/Meris Portrait.png`), canon-reference (the Caldrow women and children; Ellie the infant aasimar), `npcs.json`, and the plea in `c1-gate.json` ("Ellie's marks").
+
+**Kept from the base:** the civilian proportions (a 9-row head, a dress to the ankle, small feet), the walk timing.
+
+**Repainted or redrawn:**
+- long wavy brown hair in dabbed locks (the base has a short bob)
+- Lyra A's face construction
+- a teal shawl over both shoulders, its point down her back
+- a rust dress with folds
+- Ellie swaddled in cream, held at her chest, with one gold pixel for her birthmark. In the back view the swaddling peeks out at Meris's side, her only light tone from behind.
+- The base's blue dress, green collar and swinging arms are gone: her arms hold the baby.
+
+**Measured:** silhouette IoU 0.74–0.84 and ink IoU 0.27–0.32 against town folk r3, inside the range for two different SF2 characters. The silhouette sits in its upper half, because a walking woman in a long dress is the base's shape. Cluster 2.3 px. 12 colours.

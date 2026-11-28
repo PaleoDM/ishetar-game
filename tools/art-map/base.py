@@ -25,10 +25,20 @@ SF2_KEYS = {
 }
 
 
+def _fallback_keys(im):
+    """Sheets ripped with their own palette (the town folk): any colour outside the shared 15 gets a digit,
+    0 the darkest, by luminance, so its frames still read as shapes and tones."""
+    cols = sorted({c for c in im.getdata() if c not in SF2_KEYS},
+                  key=lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2])
+    return {c: "0123456789abcdefghijklmnopqrstuvwxyz"[i] for i, c in enumerate(cols[:36])}
+
+
 def base_frame(name, row, f):
     im = Image.open(os.path.join(REF, name + ".png")).convert("RGB")
     px = im.load()
-    return ["".join(SF2_KEYS.get(px[f * 24 + x, row * 24 + y], "?") for x in range(24)) for y in range(24)]
+    keys = dict(SF2_KEYS)
+    keys.update(_fallback_keys(im))
+    return ["".join(keys.get(px[f * 24 + x, row * 24 + y], "?") for x in range(24)) for y in range(24)]
 
 
 def base_image(name, row, f):
