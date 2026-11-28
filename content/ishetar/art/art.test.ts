@@ -5,6 +5,7 @@ import { PortraitKey, TitleKey } from './keys';
 import { PORTRAIT_IMGS, TIBBETS_PAL } from './portraits';
 import { HEROES } from './refs';
 import { GROUND, S } from './refs/common';
+import { MAPLE_BACKDROPS, MAPLE_PAL, MH, MW, mapleLeaves, mapleShimmer } from './maple';
 import { LOGO_PAL, logoImg } from './title';
 
 /** Every pixel is a palette letter or transparent. */
@@ -62,6 +63,24 @@ describe('ishetar title art and portraits', () => {
     expect(logo.h).toBeLessThanOrEqual(64);
     expect(usesOnly(logo, LOGO_PAL)).toEqual([]);
     for (const c of Object.values(LOGO_PAL)) expect(is15bit(c)).toBe(true);
+  });
+
+  it('draws both maple compositions and their motion layers full screen, in one 15-bit palette', () => {
+    const colours = new Set(Object.values(MAPLE_PAL));
+    expect(colours.size).toBeLessThanOrEqual(50);
+    for (const c of colours) expect(is15bit(c), `#${c.toString(16)}`).toBe(true);
+    for (const v of ['a', 'b'] as const) {
+      const im = MAPLE_BACKDROPS[v]();
+      expect([im.w, im.h]).toEqual([MW, MH]);
+      expect([MW, MH]).toEqual([256, 224]);
+      expect(usesOnly(im, MAPLE_PAL)).toEqual([]);
+      // one complete frame: no transparent pixel anywhere
+      expect(im.px.includes('.')).toBe(false);
+      expect(MAPLE_BACKDROPS[v]().px).toEqual(im.px);
+      for (const f of [0, 1] as const) expect(usesOnly(mapleShimmer(v, f), MAPLE_PAL)).toEqual([]);
+    }
+    expect(MAPLE_BACKDROPS.a().px).not.toEqual(MAPLE_BACKDROPS.b().px);
+    expect(usesOnly(mapleLeaves(), MAPLE_PAL)).toEqual([]);
   });
 
   it('draws Miss Tibbets at 32x32 and 16x16 in one 16-colour palette', () => {

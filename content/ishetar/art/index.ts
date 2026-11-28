@@ -9,7 +9,8 @@ import { generateTitleArt } from './title';
  * uses are the ones in catalog.json. Same layout as the slice pack (content/slice/art/):
  *   refs/        the five hero front references (64x64 model sheets, awaiting approval), one file
  *                per hero with its 16-colour palette, joints, parts and translation notes
- *   title.ts     the title logo, the title backdrop and its mist layer (D-080, D-081)
+ *   title.ts     the title logo, the title backdrop and its motion layers (D-080, D-081, D-085)
+ *   maple.ts     the maple-tree title backdrop: authored stamps placed by hand, two compositions
  *   portraits.ts dialogue portraits and turn-strip faces (Miss Tibbets so far)
  *   art.test.ts  palettes (16 colours, 15-bit), sizes, the shared floor, the catalog's keys
  *   review.ts    the dev-only review page behind /gallery.html (not part of the game)
