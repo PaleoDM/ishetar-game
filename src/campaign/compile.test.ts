@@ -106,4 +106,12 @@ describe('validation errors', () => {
     const r = compileCampaign('ishetar', testCampaignFiles('ishetar'), undefined);
     expect(r).toMatchObject({ campaign: null, errors: [], stub: true });
   });
+
+  it('lets a stub carry its art pack, checking only the catalog shape', () => {
+    const files = { ...testCampaignFiles('ishetar') };
+    expect(files['art/catalog.json']).toBeDefined();
+    expect(compileCampaign('ishetar', files, undefined).errors).toEqual([]);
+    expect(compileCampaign('ishetar', { ...files, 'art/catalog.json': { tilesetKey: '' } }, undefined).errors.join('\n')).toContain('art/catalog.json');
+    expect(compileCampaign('ishetar', { ...files, 'heroes.json': [] }, undefined).errors.join('\n')).toContain('a stub campaign holds only campaign.json and its art pack');
+  });
 });

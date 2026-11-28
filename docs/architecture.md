@@ -103,7 +103,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 - **Dice** are strings: `"1d8"`, `"4+1d4"`, `"2d6+3"`, or a whole number (`10`).
 - **Stat rows** are an object (`{ "maxHp": 26, "maxMana": 12, "attack": 5, "defense": 14, "magic": 13, "resilience": 3, "speed": 2 }`) or the array `[HP, Pool, Attack, Defense, Magic, Resilience, Speed]`. Attack, Resilience and Speed are modifiers; Defense and Magic are target numbers (D-043).
 - **Map rows** are strings, one character per tile, read through a legend. Every terrain may declare a default `char`; a map's `legend` adds or overrides characters.
-- A **stub** campaign (`"status": "stub"` in `campaign.json`, and nothing else in the folder) is checked but not compiled or played.
+- A **stub** campaign (`"status": "stub"` in `campaign.json`, and nothing else in the folder but its art pack) is checked but not compiled or played. Its art pack may come first (designs awaiting approval, title art); with no content to check it against, its `art/catalog.json` is checked for shape only.
 
 ### 3.2 `campaign.json` (manifest)
 

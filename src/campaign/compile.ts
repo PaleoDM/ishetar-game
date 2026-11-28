@@ -91,7 +91,14 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     const r = StubManifestSchema.safeParse(head);
     if (!r.success) for (const i of r.error.issues) err(`campaign.json ${i.path.join('.')}`, i.message);
     else if (r.data.id !== folderId) err('campaign.json id', `"${r.data.id}" must match the folder name "${folderId}"`);
-    for (const path of Object.keys(files)) if (path !== 'campaign.json') err(path, 'a stub campaign holds only campaign.json; set status "playable" to build it');
+    for (const path of Object.keys(files))
+      if (path !== 'campaign.json' && !path.startsWith('art/')) err(path, 'a stub campaign holds only campaign.json and its art pack (art/); set status "playable" to build it');
+    // A stub may carry its art pack ahead of its content (designs awaiting approval, title art).
+    // There is no content to check the catalog against yet, so only its shape is checked.
+    if (files['art/catalog.json'] !== undefined) {
+      const cat = ArtCatalogSchema.safeParse(files['art/catalog.json']);
+      if (!cat.success) for (const i of cat.error.issues) err(`art/catalog.json ${i.path.join('.')}`, i.message);
+    }
     return { campaign: null, errors, warnings: errors.length ? warnings : [...warnings, 'stub campaign: checked, not compiled'], stub: true };
   }
 

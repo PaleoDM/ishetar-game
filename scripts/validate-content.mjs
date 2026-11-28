@@ -61,7 +61,7 @@ for (const id of ids.sort()) {
     console.error(`✗ ${id}: ${errors.length} error${errors.length === 1 ? '' : 's'} in ${n} files`);
     for (const e of errors) console.error(`    ${e}`);
   } else if (result.stub) {
-    console.log(`○ ${id}: stub (only campaign.json; not compiled)`);
+    console.log(`○ ${id}: stub (campaign.json and its art pack; not compiled)`);
   } else {
     const c = result.campaign;
     const count = (o) => Object.keys(o).length;
