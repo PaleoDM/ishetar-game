@@ -130,3 +130,15 @@ def paste_rows(grid, y0, layer):
     g = G.norm(grid)
     lay = G.norm(layer)
     return g[:y0] + lay[y0:]
+
+
+def streaks(grid, key, cols, y0, y1, to="#", step=1, wave=0):
+    """Fold or strand lines: pixels of `key` in the given columns, rows y0..y1-1 (every `step`th row), become `to`.
+    With `wave`, each line steps a column aside every `wave` rows, so hair waves instead of ruling straight."""
+    g = [list(r) for r in G.norm(grid)]
+    for y in range(y0, y1, step):
+        for x in cols:
+            x = x + ((y - y0) // wave) % 2 if wave else x
+            if 0 <= x < 24 and g[y][x] == key:
+                g[y][x] = to
+    return ["".join(r) for r in g]

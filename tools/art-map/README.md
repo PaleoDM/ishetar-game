@@ -685,3 +685,12 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **Colour:** teal rather than grass green, so it reads on the grass tile at 1x (a first green pass blended into it). It shares only a coil with Solara the lamia, who has a woman's torso and a gold tail with dark diamonds.
 - **Sway:** it doesn't walk; each B frame sways the head and neck a column to the side (and back and up in profile) with the tongue drawn in.
 - **Measured:** 6–8 colours, ink share 41–44% (lighter on ink than SF2's heroes: the coils are broad), cluster 2.5 px.
+
+### Greensong (`mon_greensong.py`), boss
+
+- **Design:** `monsters.json` ("the eldest 'sister' and the cook: a night hag in a lovely apron. Morty is her dog"; boss, Hag's Claws and Cruel Whisper), `npcs.json` ("her apron is always clean") and `c4-cellar.json` ("Greensong cooks. Azirsa hosts. Morgana paints"). No portrait exists for her, so this is a fresh design.
+- **Assumptions:** a night hag drawn blue-skinned with small horns and red eyes, after the D&D night hag; a wild white mane so her head stays lighter than the outline; the ladle for the cook.
+- **The drawing:** stout, in a bell of plum skirt. A long nose between red eyes, a toothy grin, horns through the mane. A white apron with a pink bib edge, band and frill, one fist on her hip, the other raising a steel ladle beside her head. From behind, the mane falls to her waist and the apron's band ties at her back. In profile the hooked nose leads, the apron runs down her front and the ladle is raised forward over her head.
+- **Folds:** `mon_kit.streaks()` lays ink fold lines down the skirt, wavy strand lines through the mane (`wave=3` steps each line a column every 3 rows) and scallops along the frill, before the light pass, so each fold gets a lit and a shaded side.
+- **Walk:** each B frame bobs 1 px (down from the front and behind, up in profile) and the ladle rides with it.
+- **Measured:** 11–12 colours. Ink share 36–48% and cluster 3.1 px: the apron and skirt are broad areas, lighter on ink than SF2's heroes even with the folds.

@@ -194,6 +194,18 @@ MONSTERS = {
             "  Solara's dark diamonds, and no torso: only a coil is shared with her.",
         ],
     },
+    "greensong": {
+        "name": "Greensong", "study": "witch",
+        "note": "An original stout night hag, the coven's eldest and cook: blue skin, small horns through a wild white mane, red eyes either side of a long nose, a grin, a plum dress under a lovely white apron with pink frills, one fist on her hip and a ladle raised. The widest of the three hags.",
+        "sources": [
+            "monsters.json: the eldest 'sister' and the cook: a night hag in a lovely",
+            "  apron. Morty is her dog. Boss; Hag's Claws, Cruel Whisper.",
+            "npcs.json: the Lily's cook, and a hag. Her apron is always clean.",
+            "c4-cellar: Greensong cooks. Azirsa hosts. Morgana paints.",
+            "Three hags, three shapes: Greensong a wide bell with a ladle, Azirsa tall",
+            "  with her arms raised to the sun, Morgana small and hunched with a brush.",
+        ],
+    },
 }
 
 
