@@ -141,6 +141,25 @@ def main(hero, title, note, map_frames=(0, 6, 4)):
         full.alpha_composite(sheet, (0, 0))
         full.alpha_composite(jp, (0, sheet.height + 10))
         sheet = full
+    # before and after, when the previous pass's frames were kept (out/<hero>-<frame>-pass1.png)
+    before = [os.path.join(HERE, "out", "%s-%s-pass1.png" % (hero, k)) for k in names]
+    if PASS.get(hero) == "pass2" and all(os.path.exists(b) for b in before):
+        olds = [Image.open(b).convert("RGBA") for b in before]
+        ba = Image.new("RGBA", (W, 20 + 2 * (384 + 34) + 96 + 60), BG)
+        db = ImageDraw.Draw(ba)
+        db.text((x0, 6), "Before (pass 1) and after (pass 2), 4x and 1x", fill=INK, font=F)
+        yy = 36
+        for label, row in (("Before, pass 1 (4x)", olds), ("After, pass 2 (4x)", ims)):
+            db.text((x0, yy), label, fill=DIM, font=FS)
+            ba.alpha_composite(framed(row, 4), (x0, yy + 18))
+            yy += 384 + 34
+        db.text((x0, yy), "1x: before, after", fill=DIM, font=FS)
+        ba.alpha_composite(framed(olds, 1), (x0, yy + 18))
+        ba.alpha_composite(framed(ims, 1), (x0 + 330, yy + 18))
+        full = Image.new("RGBA", (max(W, sheet.width), ba.height + sheet.height), BG)
+        full.alpha_composite(ba, (0, 0))
+        full.alpha_composite(sheet, (0, ba.height))
+        sheet = full
     out = os.path.join(GAME, ".snaps", "art", "battle", "%s-battle-%s.png" % (hero, PASS.get(hero, "pass1")))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     sheet.save(out)
@@ -150,11 +169,10 @@ def main(hero, title, note, map_frames=(0, 6, 4)):
 PASS = {"vicas": "pass2", "lyra": "pass2"}  # which sheet name a hero's current pass writes
 
 HEROES = {
-    "lyra": ("Lyra attack-scene sprite, reskin pass 1 (96x96, facing left, three-quarters from behind). "
+    "lyra": ("Lyra attack-scene sprite, reskin pass 2 (96x96, facing left, three-quarters from behind). "
              "Base body: Shining Force II Sarah, monk row (pose and proportions only)",
-             "Repainted: a copper bob with the elf ear up and out, a cheek sliver, the slim gold pauldron, grey mail, "
-             "the white surcoat with the gold sun on its back, cut at the knee, folds and trim, brown boots with gold cuffs, the sun morningstar. "
-             "Cast: the idle body with the arm redrawn raised."),
+             "Pass 2: her mace held like a sword (pommel, wrapped grip in a sword hand, gold collar, straight 2 px haft, round 9 px head; 33 px long, Bowie's sword is about 32). "
+             "Idle: in guard, head up and forward. Attack: arm and mace in one line, the head leading. Cast: raised to the sky, a soft halo. Arms: mail upper arm, elbow cop, gold vambrace."),
     "rooker": ("Rooker attack-scene sprite, reskin pass 1 (96x96, facing left, three-quarters from behind). "
                "Base body: Shining Force II Kazin, mage row (pose and proportions only)",
                "Repainted: the floppy light-blue star hat with its tip flopping back, long grey hair in locks, the beard's edge under the brim, "

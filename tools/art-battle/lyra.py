@@ -278,11 +278,12 @@ def surcoat(g, top, belt, hem_rows, folds):
 
 
 def idle():
+    """Pass 2: the mace held like a sword in guard, the fist at the waist, the head up and forward of her."""
     g = idle_body()
-    part = B.new()
-    morningstar(part, 47, 58, 40, 17)
-    B.layer(g, part)
-    return arm(g)
+    sword_arm(g, (53, 43), (50, 52), (45, 55))
+    B.layer(g, mace(42, 54, 0, -1, (41, 59)))
+    B.paste(g, FIST_V, 39, 50)
+    return g
 
 
 FIST_UP = """
@@ -319,37 +320,19 @@ def band(part, x0, y0, x1, y1, keys):
 
 
 def cast():
-    """The idle body with the near arm raised and bent, the morningstar held up to the sun (drawn new).
-    The arm reads as an arm (the user's review: it read as a second blade): a mail upper arm, a mail
-    elbow cop where it bends, a gold vambrace on the forearm, a skin fist; each piece outlined apart,
-    and the haft leaving the fist at another angle, so no long blade shape runs beside it."""
+    """Pass 2: the mace raised high like a sword to the sky, the arm in one clean line from the
+    shoulder (mail upper arm, elbow cop, gold vambrace, fist), a soft halo round the head."""
+    import math
     g = idle_body()
-    sx, sy, ex, ey, wx, wy = 51, 41, 43, 35, 40, 25  # shoulder, elbow, wrist
-    upper = band(B.new(), sx, sy, ex, ey, "1223")
-    B.tones_to_mail(upper)
-    B.layer(g, upper)
-    fore = band(B.new(), ex, ey - 1, wx, wy, "YzzL")
-    for y in range(wy, ey):
-        for x in range(B.N):
-            if fore[y][x] != "." and (y - wy) % 3 == 2:
-                fore[y][x] = "L" if fore[y][x] != "Y" else "z"
-    fore[wy + 1][wx - 1] = "W"
-    B.layer(g, fore)
-    elbow = B.new()
-    B.fill(elbow, B.ellipse_pts(ex + 0.5, ey + 0.5, 2.6, 2.4), "v")
-    elbow[ey + 1][ex + 1] = "m"
-    elbow[ey + 1][ex] = "m"
-    elbow[ey - 1][ex - 1] = "W"
-    B.layer(g, elbow)
-    B.paste(g, BACK, 47, 38)
-    weapon = B.new()
-    morningstar(weapon, 42, 24, 30, 8)
-    weapon[8][30] = "W"
-    B.layer(g, weapon)
-    B.paste(g, FIST_GRIP, 36, 17)
-    for x, y in ((21, 3), (38, 2), (19, 12), (40, 12), (30, 0), (24, 7), (36, 9)):
-        if g[y][x] == ".":
-            g[y][x] = "W" if (x + y) % 2 else "Y"
+    sword_arm(g, (53, 43), (50, 37), (47, 33))
+    B.layer(g, mace(46, 30, 0, -1, (44, 35)))
+    B.paste(g, FIST_V, 43, 26)
+    hx, hy = 46.0, 30 - (4 + HAFT + HEAD_R)
+    for i in range(0, 16, 2):
+        a = math.radians(i * 22.5)
+        x, y = int(round(hx + 7.4 * math.cos(a))), int(round(hy + 7.4 * math.sin(a)))
+        if B.inside(x, y) and g[y][x] == ".":
+            g[y][x] = "Y" if i % 4 == 0 else "W"
     return g
 
 
@@ -443,6 +426,7 @@ def attack():
     legs = P(ox, oy, (0, 31), (62, 31), (62, 49), (0, 49))
     boots = P(ox, oy, (0, 48), (62, 48), (62, 64), (0, 64))
     B.erase(g, {(x, y) for x, y in fist})
+    B.erase(g, {(x, y) for x, y in arm if x - ox < 20})  # the arm is drawn new after the pose changes
     B.flat(g, torso | skirt, "W")
     tone = {"E": "3", "4": "3", "K": "2", "5": "2", "0": "1", "6": "1"}
     B.recolor(g, tone, arm)
@@ -463,21 +447,132 @@ def attack():
     B.paste(g, SUN, 61, 44)
     B.paste(g, HEAD, ox + 9, oy + 1)
     B.paste(g, PAULDRON_FWD, ox + 18, oy + 12)
-    part = B.new()
-    morningstar(part, ox + 11, oy + 17, 14, 57)
-    B.layer(g, part)
-    B.paste(g, FIST_FWD, ox + 1, oy + 16)
     # Lyra's own strike (the D-103 overlap fix): a longer lunge, the trailing leg swung 5 px further
     # back, and the whole upper body leaning 5 px further into the blow
     g = B.shift(g, -5, 0)  # room for the longer stride inside the frame
     g = B.shear(g, 64, 91, 5, 55, 95)
     g = B.lean(g, 62, 30, -5)
+    # a leftover scrap of the base's boot under the back thigh goes
+    B.erase(g, [(x, y) for x in range(62, 77) for y in range(75, 80) if g[y][x] in "LN"])
+    clear_ink(g, {(x, y) for x in range(60, 80) for y in range(74, 82)})
+    B.outline(g, colour_only=True)
     B.reshadow(g, [(39, 93), (35, 95), (39, 91), (47, 85)])
+    # pass 2: the arm extends from the shoulder and the mace continues its line like a blade, the round
+    # head leading (drawn after the pose changes so every line stays straight)
+    sword_arm(g, (46, 45), (38, 49), (31, 52))
+    B.layer(g, mace(28, 53, -2, 1, (32, 55)))
+    B.paste(g, FIST_H, 24, 50)
     return g
+
+
+# ------------------------------------------------------------------ pass 2: the mace (the user: "She carries a
+# mace. It should look like a sword in her hand but with a circular bit.")
+# Held like a sword: a pommel below the fist, a short wrapped grip in it, a gold collar just above it,
+# a straight 2 px haft rising the way a blade would, and a round head 9 px across. From the collar to the
+# far edge of the head it is 24 px, and the whole weapon about 33: Bowie's sword (hilt and blade) in his
+# attack frames measures about 32 (sheets.py: bowie 9 minus bowie 3).
+HAFT, HEAD_R = 15, 4.5
+
+# The sword hand, grip upright (idle, cast): the back of the hand toward us, the thumb wrapped over the
+# grip at the top, three finger lines running in from the knuckle side, the gold cuff below.
+FIST_V = """
+.####..
+#WWss#.
+#sssse#
+##Wsse#
+#sssee#
+##Wsee#
+.#seee#
+..#zYz#
+"""
+
+# The sword hand, grip level (attack): knuckles along the top, the fingers parted by short lines running
+# down, the thumb under the grip at the front, the cuff at the wrist.
+FIST_H = """
+.##.##.#.
+#W#W#Ws#z
+#s#s#se#Y
+#ssssee#z
+#WWsee##.
+.#####...
+"""
+
+
+def mace(cx, cy, dx, dy, pommel):
+    """The mace on a new part: from the fist centre (cx, cy) along the step (dx, dy) (one of (0, -1),
+    (-2, 1)): the gold collar, the straight haft, the round head; and the pommel at `pommel`."""
+    import math
+    part = B.new()
+    n = math.hypot(dx, dy)
+    ux, uy = dx / n, dy / n
+    lx, ly = (-1, 0) if dx == 0 else (0, -1)  # the haft's lit side
+    start = 4.0  # the collar sits just past the fist
+    step = 1 / max(abs(ux), abs(uy))
+    pts, t = [], start
+    while t <= start + HAFT:
+        pts.append((int(round(cx + ux * t)), int(round(cy + uy * t))))
+        t += step
+    for x, y in pts:
+        part[y][x] = "L"
+        part[y + ly][x + lx] = "z"
+    for x, y in pts[:2]:  # the gold collar, wider than the haft
+        for d in (-1, 0, 1, 2):
+            a, b = (x + d - 1, y) if dx == 0 else (x, y + d - 1)
+            part[b][a] = "Y" if d <= 0 else "z"
+    hx, hy = cx + ux * (start + HAFT + HEAD_R), cy + uy * (start + HAFT + HEAD_R)
+    for x, y in B.ellipse_pts(hx, hy, HEAD_R, HEAD_R):
+        r = (x + 0.5 - hx) + (y + 0.5 - hy)
+        part[y][x] = "W" if r < -4.6 else "Y" if r < -1.2 else "z" if r < 2.6 else "L"
+    sx, sy = int(hx), int(hy)  # a small sun at the centre
+    for a, b in ((sx, sy - 1), (sx - 1, sy), (sx + 1, sy), (sx, sy + 1)):
+        part[b][a] = "Y"
+    part[sy][sx] = "L"
+    px, py = pommel
+    for a, b in ((px, py), (px + 1, py), (px, py + 1), (px + 1, py + 1)):
+        part[b][a] = "Y" if (a, b) == (px, py) else "z"
+    return part
+
+
+def sword_arm(g, shoulder, elbow, wrist):
+    """Her arm, shoulder to wrist: the mail upper arm, a mail elbow cop at the bend, the gold vambrace
+    on the forearm; each piece outlined apart."""
+    upper = band(B.new(), *shoulder, *elbow, "1223")
+    B.tones_to_mail(upper)
+    B.layer(g, upper)
+    fore = band(B.new(), *elbow, *wrist, "YzzL")
+    for y in range(B.N):
+        for x in range(B.N):
+            if fore[y][x] != "." and (x + y) % 4 == 0:
+                fore[y][x] = "L" if fore[y][x] != "Y" else "z"
+    B.layer(g, fore)
+    cop = B.new()
+    ex, ey = elbow
+    B.fill(cop, B.ellipse_pts(ex + 0.5, ey + 0.5, 2.2, 2.2), "v")
+    cop[ey - 1][ex - 1] = "W"
+    cop[ey + 1][ex + 1] = "m"
+    B.layer(g, cop)
+    return g
+
+
+JOINTS = {
+    "idle": {"base": {"near": [(11, 15), (12, 26), (4, 20)], "far": [(24, 14), (13, 18), (9, 11)],
+                      "near leg": [(22, 34), (10, 46), (8, 60)], "far leg": [(22, 34), (30, 48), (32, 62)]},
+             "ours": {"near": [(53, 43), (50, 52), (42, 54)], "near leg": [(62, 58), (50, 70), (47, 84)],
+                      "far leg": [(62, 58), (67, 72), (69, 84)]}},
+    "attack": {"base": {"near": [(24, 15), (14, 18), (4, 19)], "far": [(30, 12), (34, 12), (34, 16)],
+                        "near leg": [(28, 34), (14, 42), (13, 56)], "far leg": [(28, 34), (40, 44), (56, 60)]},
+               "ours": {"near": [(46, 45), (38, 49), (28, 53)], "near leg": [(56, 63), (44, 70), (43, 84)],
+                        "far leg": [(58, 64), (74, 73), (88, 86)]}},
+    "cast": {"base": {"near": [(11, 15), (12, 26), (4, 20)], "far": [(24, 14), (13, 18), (9, 11)],
+                      "near leg": [(22, 34), (10, 46), (8, 60)], "far leg": [(22, 34), (30, 48), (32, 62)]},
+             "ours": {"near": [(53, 43), (50, 37), (46, 30)], "near leg": [(62, 58), (50, 70), (47, 84)],
+                      "far leg": [(62, 58), (67, 72), (69, 84)]}},
+}
 
 
 def frames():
     return {"idle": idle(), "attack": attack(), "cast": cast()}
+
 
 
 PREVIEW = {  # the intermediate keys in the base's own colours, to inspect the underpainting

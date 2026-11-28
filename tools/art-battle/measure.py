@@ -125,7 +125,9 @@ def report(modname):
     cache = {}
     for k, g in fr.items():
         sheet, i = bases[k]
-        kind = "idle" if k.startswith("idle") else "attack"
+        # the range matches the kind of the base frame (a cast drawn on an idle body is an idle frame)
+        idles = {(n, i) for n, _, idle, *_ in T.ROWS for i in idle}
+        kind = "idle" if (sheet, i) in idles else "attack"
         if kind not in cache:
             cache[kind] = pair_ranges(kind)
         sil, ink, near = cache[kind]

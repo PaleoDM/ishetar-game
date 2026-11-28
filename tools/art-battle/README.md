@@ -430,3 +430,34 @@ Pass 1's arms had no shoulder-elbow-fist line: the punch fist sat at the snout's
 - attack against Gerhalt 3: silhouette 0.54, ink 0.14
 
 Both are inside the range for an SF2 character's closest other character in a similar pose.
+
+## Lyra, pass 2 (the user: "She carries a mace. It should look like a sword in her hand but with a circular bit.")
+
+The sun morningstar on a long pole read as a staff, and her hands read as squares. Pass 2 redraws her weapon, hands and weapon arm in all three frames. Everything else is unchanged: the bob, ear, pauldron, mail, surcoat, sun and boots.
+
+- **The mace,** a code-drawn part, held like a sword:
+  - a 2×2 gold pommel below the fist, the wrapped grip inside it, and a 4 px gold collar just above it
+  - a straight haft 2 px wide (brown with a lit gold edge), vertical or at a clean 1:2 slope, drawn after any pose change so it never bends
+  - a round gold head 9 px across, lit top-left and shaded bottom-right, with a small sun at its centre and no spikes
+- **Length:** 24 px from the collar to the head's far edge, about 33 px for the whole weapon. Bowie's sword (hilt and blade) in his attack frames measures about 32 (`sheets.py`: Bowie 9 minus Bowie 3).
+- **The sword hand,** built the way SF2 builds one (studied on Bowie's sword frames, construction only): the back of the hand toward us, the thumb over the grip, knuckle highlights with the finger lines running in from the knuckle side, and the gold cuff at the wrist. The grip shows above and below. There's an upright version (idle, cast) and a level one (attack).
+- **The arm:** a mail upper arm, a mail elbow cop at the bend and a gold vambrace on the forearm, each outlined apart.
+- **The frames:**
+  - **Idle:** in guard, the fist at the waist, the head up and forward of her.
+  - **Attack:** the arm extends from the shoulder and the mace continues its line like a blade, the round head leading. Also, a leftover scrap of the base's boot under the back thigh is removed.
+  - **Cast:** raised high like a sword to the sky, in one line from the shoulder, with a soft dotted halo round the head (no rays).
+
+**Joints** (`python3 -I joints.py lyra`): every arm and leg is connected (91–100% of each line on the figure). The far arm is hidden behind her body in all three frames, as in the base.
+
+| Frame | Near arm: shoulder, elbow, fist |
+|---|---|
+| idle | (53,43), (50,52), (42,54) |
+| attack | (46,45), (38,49), (28,53) |
+| cast | (53,43), (50,37), (46,30) |
+
+**Measured:**
+- idle against Sarah 8: silhouette 0.65, ink 0.22
+- attack against Sarah 12: silhouette 0.47, ink 0.12
+- cast against Sarah 8: silhouette 0.65, ink 0.23
+
+All are inside the range for an SF2 character's closest other character in a similar pose. `measure.py` now compares each frame with the range for its base frame's kind, so a cast drawn on an idle body is checked against idle frames.
