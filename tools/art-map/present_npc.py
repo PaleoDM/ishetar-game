@@ -175,6 +175,19 @@ NPCS = {
             "  sway on the pike in four facings; the base gives proportions only.",
         ],
     },
+    "pinto": {
+        "name": "Pinto Gambino", "base": ("rohde", 0), "base_name": "Rohde (the stout inventor)",
+        "note": "Pinto Gambino, the hapless halfling merchant: a floppy mustard felt hat, dark curls, brows raised over wide eyes, lips pressed shut (the oath), a brown tweed coat over a red waistcoat, the humming iron box hugged to his chest, a pack and bedroll on his back, big bare feet.",
+        "sources": [
+            "npcs.json: a hapless halfling merchant and the party's punching bag. He carries",
+            "  a box he cannot speak about, and stays with the vegepygmies.",
+            "c2-departure: \"a small iron box, humming faintly.\" \"That is salt. Special salt.\"",
+            "  \"Pinto's lips press shut, as though sewn.\"",
+            "c2-village: \"Pinto sets his iron box down beside the fire.\" / \"Mm! Mm-mm.\"",
+            "No portrait exists: a fresh design. The hat sets him apart from Thump's bare",
+            "  mop; the mouth is one flat ink line; the box's hum is one pixel of glow.",
+        ],
+    },
 }
 
 

@@ -527,3 +527,25 @@ Drawn the Chapter 1 way: an SF2 base body for pose, proportions and walk, everyt
 **Layers:** the pike is its own layer. From the front it stands behind him and shows above his fists and between his feet. From behind it stands between us and his back, so its shaft runs down over his hair and gambeson. In profile it's at his back, and the near arm is its own layer, raised past his hair.
 
 **Measured:** silhouette IoU 0.68–0.73 and ink IoU 0.24–0.31 against Jaha r2, inside the range for two different SF2 characters. 12 colours (the crimson's shade doubles as the rust's), cluster 1.7 px (SF2's median), ink share 48%. Opaque area 247 px and width 14–19: a hanging man is narrower than a standing one, and the side frames sit under the refs' minimum width.
+
+### Pinto Gambino (`npc_pinto.py`)
+
+**Base:** Rohde, row 0 (the short, stout inventor in goggles and a dome cap). All three pairs run high then low (f6/f7, f0/f1, f2/f3); the side pair is a pass (f2) and a stride (f3). The feet step as Rohde's do.
+
+**Design sources:** `npcs.json` (a hapless halfling merchant, the party's punching bag, carrying a box he cannot speak about), `c2-departure.json` ("a small iron box, humming faintly"; "Pinto's lips press shut, as though sewn"), `c2-village.json` (he sets the box down by the fire; "Mm! Mm-mm.").
+
+**Assumptions (no portrait):**
+- A floppy felt hat, to set him apart from Thump's bare curly mop.
+- His lips pressed shut drawn as one flat ink line. His raised brows over wide eyes say "nervous".
+- The box hugged to his chest in both arms, with one pixel of glow for its hum.
+- A merchant's pack and bedroll on his back. Big bare halfling feet.
+
+**Kept from the base:** the short, stout build with a big head, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** a mustard felt hat with a dark band and a wide brim, dark curls split into locks by ink, Lyra A's face with the brows a row above the eyes, the flat mouth line. In profile an ink line parts his curls from his face. Rohde's dome cap, goggles and beard are gone.
+- **Body:** a brown tweed coat (light and dark dabs) over a red waistcoat with a gold button line, a cream collar. Rohde's blue coat is gone.
+- **Box:** grey iron with rivets and one glowing pixel, held at his chest. In front it's its own layer with his hands at its lower corners. In profile it's held out in front of him with the near arm wrapped round it (each its own layer). From behind, the pack and bedroll are their own layer.
+- **Feet:** big and bare.
+
+**Measured:** silhouette IoU 0.77–0.84 and ink IoU 0.29–0.37 against Rohde r0, inside the range for two different SF2 characters (the upper half: a short stout man is the base's shape). 8–11 colours per frame (12 in all), cluster 2.6 px (SF2's p90), ink share 45%, a little under SF2's p10.
