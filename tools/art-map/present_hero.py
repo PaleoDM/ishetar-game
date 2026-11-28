@@ -53,6 +53,14 @@ HEROES = {
         "title": "Thump map sprite, reskin pass 1 (24x24, SF2 order). Base body: Shining Force II Elric, class row 0 (pose, proportions, walk timing only)",
         "note": "Repainted: a curly orange mop where Elric's hat was, pointed ears, rosy cheeks and a grin, a leaf mantle over a green tunic, striped arm wraps, a leafy branch staff in the other hand, the red squirrel on his shoulder.",
     },
+    "vicas": {
+        "module": "vicas", "base": ("gerhalt", 0), "base_name": "Gerhalt",
+        "ref": os.path.join(GAME, ".snaps", "art", "ref-vicas.png"),
+        "portrait": os.path.join(OLD, "Character Portraits", "Vicas Portrait.png"),
+        "sprites": [os.path.join(OLD, "Character Sprites", "Vicas %s.png" % d) for d in ("South", "East", "North", "West")],
+        "title": "Vicas map sprite, reskin pass 1 (24x24, SF2 order). Base body: Shining Force II Gerhalt, class row 0 (pose, proportions, walk timing only)",
+        "note": "Repainted: a green dragon head (spiked crest, orange eyes, long muzzle), pale chest and jaw, an olive wrap robe, strap and satchel, rope belt, bandaged forearms, bare clawed hands and feet. No weapon.",
+    },
     "thump-b": {
         "module": "thump", "set": "B", "label": "Thump B", "base": ("kiwi", 0), "base_name": "Kiwi",
         "ref": os.path.join(GAME, ".snaps", "art", "ref-thump.png"),

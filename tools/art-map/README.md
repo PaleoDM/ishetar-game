@@ -6,6 +6,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 |---|---|
 | `thump.py` | Thump's 8 frames as keyed grids: set A (on Elric) and set B (squatter, on Kiwi). Writes `out/thump-map.png` (A) and `out/thump-map-B.png`. `python3 -I thump.py --b down_a` prints a B frame. |
 | `azrael.py` | Azrael's 8 frames as keyed grids: wingless (approved) and the Wings of Dawn set (`build_winged()`). Writes `out/azrael-map.png` and `out/azrael-winged-map.png`. |
+| `vicas.py` | Vicas's 8 frames as keyed grids; the side frames stack the near arm and the satchel as their own outlined layers. Writes `out/vicas-map.png`. |
 | `rooker.py` | Rooker's 8 frames as keyed grids. Writes `out/rooker-map.png`. |
 | `lyra.py` | Lyra's 8 frames as keyed grids. Writes `out/lyra-map.png` (192×24, SF2 order). `python3 -I lyra.py down_a` prints one frame as ruled ASCII. |
 | `grid.py` | Grids to pixels: SF2-style 4-connected outline, drop shadow, mirror, shift, paste, ruled ASCII, upscaled previews. |
@@ -246,3 +247,38 @@ The user called Thump A "very good but a more squat version would be a little be
 - Thump B against Kiwi: silhouette IoU 0.59–0.67 and ink IoU 0.20–0.26. The down and up frames sit inside the range for two different SF2 characters. The side frames sit just under its p10 (0.63 and 0.24), which means further from Kiwi, not closer.
 - The top of his hair is 18 rows above the frame's bottom on average, against A's 21.
 - Opaque area 345 px on average (A: 357), raised by the staff and the squirrel. Cluster size 1.7 px, SF2's median.
+
+## Provenance: Vicas, reskin pass 1 (D-103)
+
+**Base:** Shining Force II, Gerhalt, class row 0 (the beast-man), from `art-reference/sf2/map-sprites/gerhalt.png`.
+
+| Vicas frame | Base frame |
+|---|---|
+| up A, up B | Gerhalt r0 f0 (low), f1 (high). Up A is up B, 1 px lower, with the other foot forward. |
+| right A, right B | Gerhalt r0 f2 (the pass, high), f3 (the stride, low). Right B is right A, 1 px lower, with stride legs. |
+| left A, left B | Vicas's right frames mirrored |
+| down A, down B | Gerhalt r0 f6 (high), f7 (low). Down B is down A, 1 px lower, with the other foot forward. |
+
+**Design sources:**
+- the player's portrait (`Archive/.../Character Portraits/Vicas Portrait.png`)
+- the old game's sprites (`Archive/.../Character Sprites/Vicas *.png`)
+- `content/ishetar/art/refs/vicas.ts` and its render (`.snaps/art/ref-vicas.png`)
+
+**Kept from the base:**
+- Gerhalt's broad build: wide shoulders, the arms hanging at his sides with the hands out by the hips, a beast head on a martial body
+- the head's height (crest included) and the top of the figure at row 0 or 1
+- the walk timing: the down and side pairs run high then low, the up pair low then high, a 1 px bob, the feet stepping as Gerhalt's do
+
+**Repainted or redrawn:**
+- **Palette:** 11 colours of his own. The pale chest is also the muzzle's lit tip, and the bandage light is also the claws and the rope's light (the sprite's highlight, L 223). The bandage shade is also the rope's shade and the satchel's flap. The only colour shared with the base is the pure-black outline.
+- **Head:** a green dragon head, about 9 px wide. The crest has a centre spike, two corner spikes and two cheek spikes. Gerhalt's helmet, plume and fur ruff are gone.
+- **Face (front):** Lyra A's construction, adapted. A heavy ink brow runs over 1 px orange eyes, and a lit muzzle has two ink nostrils and a dark jaw. In profile the muzzle runs 6 px forward, with a nostril and a long ink mouth line over a pale jaw. That is where the snout reads best at 24×24, as SF2's lizardmen show.
+- **Back of the head:** a smooth dome lit from the upper left, with the crest and cheek spikes. There's no face.
+- **Body:** an olive wrap robe with the pale chest in its V and fold lines in the skirt. The strap runs from his right shoulder to the satchel on his left hip, and a twisted rope belt crosses his waist. Bandaged forearms (light and shade bands), bare green clawed hands and bare clawed feet. No weapon.
+- **Side view:** the near arm and the satchel are separate layers, each with its own outline, stacked over the body (as the winged Azrael's wings are). The satchel peeks out behind his far hip.
+- **No tail:** neither the ref nor the portrait shows one. The old game's side sprites had one.
+
+**Measured** (`python3 -I measure.py out/vicas-map.png --base gerhalt:0`):
+- Vicas against Gerhalt: silhouette IoU 0.63–0.70 and ink IoU 0.22–0.31, both inside the range for two different SF2 characters. One up frame sits just under the ink p10 (0.24), which means further from the base.
+- Opaque area 303 px on average (Azrael 296, SF2 median 293). His body is the broadest of the five (shoulders 15 px across). The others' widths are raised by staffs and weapons.
+- Ink share 44%, under SF2's p10 of 47%, like Thump. His colour areas are a little larger than SF2's (cluster 2.4 px against the median 1.7).
