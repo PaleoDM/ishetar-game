@@ -381,5 +381,113 @@
     "name": "A Dullahan",
     "art": "dullahan",
     "description": "A headless rider of the banshee's dirge, on patrol. It does not sleep and it does not take bribes."
+  },
+  {
+    "id": "oakum",
+    "name": "Oakum",
+    "art": "oakum",
+    "description": "Thump's tressym: a tabby cat with a small pair of wings, and a firm opinion of anything that spies on him."
+  },
+  {
+    "id": "trust-guard",
+    "name": "Trust Guard",
+    "art": "trust-guard",
+    "description": "A Trust sentry at the compound gate, in a coat the color of a wet pine. He has been told to take names and nothing else."
+  },
+  {
+    "id": "midwife",
+    "name": "The Midwife",
+    "art": "midwife",
+    "description": "The camp's midwife and bone-setter. She has delivered half the children in the camp and she counts the nights by who has stopped coming to the tent."
+  },
+  {
+    "id": "ekkorai-logger",
+    "name": "Ekkorai Logger",
+    "art": "ekkorai-logger",
+    "description": "A logger born in the Ekkorai woods, who joined the Trust to cut the forest she grew up in and has doubts about the cutting."
+  },
+  {
+    "id": "empire-loyalist",
+    "name": "Empire Loyalist",
+    "art": "empire-loyalist",
+    "description": "A Trust officer from the old Empire garrison, who keeps his boots shined and his opinions about the Ekkorai to himself, mostly."
+  },
+  {
+    "id": "tolvane",
+    "name": "Brenna Tolvane",
+    "art": "tolvane",
+    "description": "The Timbermaster of the Turquoise Timber Trust. She pours tea like a woman signing a contract, and she signs them the same way."
+  },
+  {
+    "id": "verlaine",
+    "name": "Verlaine",
+    "art": "verlaine",
+    "description": "A calm, courteous agent of the Order of the Celestial Seed, with a blade that drinks. She speaks to Azrael as one speaks to a runaway who is already forgiven."
+  },
+  {
+    "id": "malaki",
+    "name": "Malaki",
+    "art": "malaki",
+    "description": "A tiefling medic of the camp, kept below and bled for the machines. He thanks people by telling them exactly what they have missed."
+  },
+  {
+    "id": "drev",
+    "name": "Castellan Drev",
+    "art": "drev",
+    "description": "The Trust's castellan, an officer with a ledger for a conscience. He has been told to take a hostage, and he has a family."
+  },
+  {
+    "id": "kess",
+    "name": "Captain Kess",
+    "art": "kess",
+    "description": "The Trust's captain of the guard, with a crossbow slung on her back and a job she is no longer sure she wants."
+  },
+  {
+    "id": "udo",
+    "name": "Udo",
+    "art": "udo",
+    "description": "A steward of Manor Harsk with a crossbow, and a loyalty that does not stop to ask whom it is aimed at."
+  },
+  {
+    "id": "isla",
+    "name": "Isla",
+    "art": "isla",
+    "description": "Drev's wife, a woman who has sat through too many dinners with the Guildmasters' wives to be impressed by a fire."
+  },
+  {
+    "id": "lisel",
+    "name": "Lisel",
+    "art": "lisel",
+    "description": "Drev and Isla's daughter, a child who looks at everything as if she will be asked about it later."
+  },
+  {
+    "id": "haven",
+    "name": "Haven",
+    "art": "haven",
+    "description": "Drev's son, a boy of ten with his father's way of watching a door."
+  },
+  {
+    "id": "rekka",
+    "name": "Rekka",
+    "art": "rekka",
+    "description": "A Harsk household lecturer, who has a theory about everyone's duty and a very small audience."
+  },
+  {
+    "id": "feldunost",
+    "name": "A Farmhand",
+    "art": "feldunost",
+    "description": "A very large farmhand in a very small smock. He has been told to look like an ordinary man, and it is not going well."
+  },
+  {
+    "id": "callista",
+    "name": "Lady Callista Vohn",
+    "art": "callista",
+    "description": "A goliath noble who acts for the Guildmasters, and who is used to the room rearranging itself around her."
+  },
+  {
+    "id": "kato-acolyte",
+    "name": "Kato's Acolyte",
+    "art": "kato-acolyte",
+    "description": "A young priest of the Dawnfather, sent by a man who does not forgive. He has the zeal of someone who has not yet been asked a hard question."
   }
 ]

@@ -1,0 +1,232 @@
+{
+  "id": "ttt-compound",
+  "name": "The Timber Trust Compound",
+  "music": "overland",
+  "kind": "hub",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TWWWWWWWWWWWWWWWWWWWWWWWWWWWWT",
+    "TW.WWWWWWWW.OOOOOO..WWWWWWWWWT",
+    "TW.W______W.OOOOOO..W______WWT",
+    "TW.W______W.OOOOOO..W______WWT",
+    "TW.W______W.WWDWWW..W______WWT",
+    "TW.WWWDWWWW..::::...WWWDWWWWWT",
+    "TW...........::::...........WT",
+    "TW::::==========::::::::::::WT",
+    "TW::::::::::::==::::::::::::WT",
+    "TW::::::::::::==::::::::R:::WT",
+    "TW:OO:::::::::==::::rr:::r::WT",
+    "TW:OO::::::,::==::::::r:::r:WT",
+    "TW::::::::::::==:,:::::::::RWT",
+    "TW::::::::::::==:::R::::::::WT",
+    "TW:OO:::::::::==::::::::::::WT",
+    "TW:OO:::::::::==::::::::::::WT",
+    "TW::::::OO::,:==::::::::::r:WT",
+    "TW::::::OO::::==::::rr:::r::WT",
+    "TW::::::::::::==::::::::::R:WT",
+    "TW............==............WT",
+    "TWWWWWWWWWWWWWDDWWWWWWWWWWWWWT",
+    "T.............==.............T",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "entities": [
+    {
+      "id": "midwife",
+      "kind": "npc",
+      "npc": "midwife",
+      "at": {
+        "x": 6,
+        "y": 13
+      },
+      "facing": "right"
+    },
+    {
+      "id": "ekkorai-logger",
+      "kind": "npc",
+      "npc": "ekkorai-logger",
+      "at": {
+        "x": 11,
+        "y": 10
+      },
+      "facing": "right",
+      "when": {
+        "notFlag": "b16_done"
+      }
+    },
+    {
+      "id": "empire-loyalist",
+      "kind": "npc",
+      "npc": "empire-loyalist",
+      "at": {
+        "x": 18,
+        "y": 10
+      },
+      "facing": "left",
+      "when": {
+        "notFlag": "b16_done"
+      }
+    },
+    {
+      "id": "tolvane",
+      "kind": "npc",
+      "npc": "tolvane",
+      "at": {
+        "x": 23,
+        "y": 8
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "c9_flee"
+      }
+    },
+    {
+      "id": "verlaine",
+      "kind": "npc",
+      "npc": "verlaine",
+      "at": {
+        "x": 7,
+        "y": 9
+      },
+      "facing": "right",
+      "when": {
+        "notFlag": "c9_flee"
+      }
+    },
+    {
+      "id": "tea-table",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 12,
+        "y": 14
+      },
+      "when": {
+        "notFlag": "b16_done"
+      }
+    },
+    {
+      "id": "cellar-door",
+      "kind": "object",
+      "art": "cave-mouth",
+      "at": {
+        "x": 14,
+        "y": 5
+      }
+    },
+    {
+      "id": "camp-fire",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 6,
+        "y": 14
+      }
+    },
+    {
+      "id": "logging-machine",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 24,
+        "y": 15
+      }
+    },
+    {
+      "id": "sign-compound",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 13,
+        "y": 19
+      }
+    },
+    {
+      "id": "malaki",
+      "kind": "npc",
+      "npc": "malaki",
+      "at": {
+        "x": 8,
+        "y": 14
+      },
+      "facing": "left",
+      "when": {
+        "flag": "b16_done"
+      }
+    },
+    {
+      "id": "drev",
+      "kind": "npc",
+      "npc": "drev",
+      "at": {
+        "x": 16,
+        "y": 10
+      },
+      "facing": "left",
+      "when": {
+        "flag": "b16_done"
+      }
+    },
+    {
+      "id": "kess",
+      "kind": "npc",
+      "npc": "kess",
+      "at": {
+        "x": 17,
+        "y": 11
+      },
+      "facing": "left",
+      "when": {
+        "flag": "b16_done"
+      }
+    },
+    {
+      "id": "tolvane-desk",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 24,
+        "y": 3
+      },
+      "when": {
+        "flag": "b16_done"
+      }
+    }
+  ],
+  "spots": {
+    "gate-inside": {
+      "x": 14,
+      "y": 20,
+      "facing": "up"
+    },
+    "cellar-front": {
+      "x": 14,
+      "y": 7,
+      "facing": "up"
+    },
+    "pavilion": {
+      "x": 6,
+      "y": 7,
+      "facing": "down"
+    },
+    "office": {
+      "x": 23,
+      "y": 7,
+      "facing": "up"
+    },
+    "machine": {
+      "x": 23,
+      "y": 15,
+      "facing": "right"
+    },
+    "fire": {
+      "x": 7,
+      "y": 15,
+      "facing": "left"
+    },
+    "from-road": {
+      "x": 14,
+      "y": 20,
+      "facing": "up"
+    }
+  }
+}

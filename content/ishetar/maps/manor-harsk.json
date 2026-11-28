@@ -1,0 +1,195 @@
+{
+  "id": "manor-harsk",
+  "name": "Manor Harsk",
+  "music": "overland",
+  "kind": "hub",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "T..........................T",
+    "T.......OOOOOOOOOOOO.......T",
+    "T..f....OOOOOOOOOOOO....f..T",
+    "T.......OOOOOOOOOOOO.......T",
+    "T.......WWWWWDWWWWWW.......T",
+    "T.....,......==......,.....T",
+    "T............==............T",
+    "T.ffffffffff.==.ffffffffff.T",
+    "T.f..........==..........f.T",
+    "T.f.....,....==....,.....f.T",
+    "T............==............T",
+    "T.....================.....T",
+    "T............==............T",
+    "T............==............T",
+    "T...ff.....,.==.,.....ff...T",
+    "T............==............T",
+    "T........f...==...f........T",
+    "T.R..........==..........R.T",
+    "T............==............T",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "patches": [
+    {
+      "when": {
+        "flag": "b17_done"
+      },
+      "at": {
+        "x": 8,
+        "y": 2
+      },
+      "rows": [
+        "rrrrrrrrrrrr",
+        "rrrrrrrrrrrr",
+        "rrrrrrrrrrrr"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "udo",
+      "kind": "npc",
+      "npc": "udo",
+      "at": {
+        "x": 12,
+        "y": 10
+      },
+      "facing": "down"
+    },
+    {
+      "id": "bessa-pike",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 15,
+        "y": 10
+      }
+    },
+    {
+      "id": "rekka",
+      "kind": "npc",
+      "npc": "rekka",
+      "at": {
+        "x": 4,
+        "y": 12
+      },
+      "facing": "right",
+      "when": {
+        "notFlag": "c9_town"
+      }
+    },
+    {
+      "id": "feldunost",
+      "kind": "npc",
+      "npc": "feldunost",
+      "at": {
+        "x": 23,
+        "y": 12
+      },
+      "facing": "left",
+      "when": {
+        "notFlag": "c9_fields"
+      }
+    },
+    {
+      "id": "manor-door",
+      "kind": "object",
+      "art": "cave-mouth",
+      "at": {
+        "x": 13,
+        "y": 5
+      },
+      "when": {
+        "notFlag": "b17_done"
+      }
+    },
+    {
+      "id": "isla",
+      "kind": "npc",
+      "npc": "isla",
+      "at": {
+        "x": 11,
+        "y": 6
+      },
+      "facing": "down",
+      "when": {
+        "flag": "b17_done"
+      }
+    },
+    {
+      "id": "lisel",
+      "kind": "npc",
+      "npc": "lisel",
+      "at": {
+        "x": 16,
+        "y": 6
+      },
+      "facing": "down",
+      "when": {
+        "flag": "b17_done"
+      }
+    },
+    {
+      "id": "haven",
+      "kind": "npc",
+      "npc": "haven",
+      "at": {
+        "x": 6,
+        "y": 17
+      },
+      "facing": "right",
+      "when": {
+        "flag": "b17_done"
+      }
+    },
+    {
+      "id": "drev-harsk",
+      "kind": "npc",
+      "npc": "drev",
+      "at": {
+        "x": 13,
+        "y": 14
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "flag": "b17_done"
+          },
+          {
+            "notFlag": "ch9_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sign-harsk",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 12,
+        "y": 18
+      }
+    }
+  ],
+  "spots": {
+    "arrive": {
+      "x": 13,
+      "y": 17,
+      "facing": "up"
+    },
+    "manor-front": {
+      "x": 13,
+      "y": 6,
+      "facing": "up"
+    },
+    "town-road": {
+      "x": 5,
+      "y": 12,
+      "facing": "left"
+    },
+    "field-gate": {
+      "x": 22,
+      "y": 12,
+      "facing": "right"
+    }
+  }
+}

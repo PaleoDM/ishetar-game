@@ -211,6 +211,18 @@
       "when": {
         "flag": "rootlink"
       }
+    },
+    {
+      "id": "sign-logging",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 26,
+        "y": 9
+      },
+      "when": {
+        "flag": "ch9_hook"
+      }
     }
   ],
   "spots": {
@@ -238,6 +250,25 @@
       "x": 4,
       "y": 13,
       "facing": "up"
+    },
+    "east-gate": {
+      "x": 26,
+      "y": 10,
+      "facing": "left"
     }
-  }
+  },
+  "patches": [
+    {
+      "when": {
+        "flag": "ch9_hook"
+      },
+      "at": {
+        "x": 27,
+        "y": 10
+      },
+      "rows": [
+        "="
+      ]
+    }
+  ]
 }

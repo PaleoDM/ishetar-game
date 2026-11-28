@@ -1093,6 +1093,195 @@
         "face",
         "portrait"
       ]
+    },
+    "oakum": {
+      "map": "map-oakum",
+      "portrait": "face-oakum-lg",
+      "placeholder": true
+    },
+    "trust-guard": {
+      "map": "map-trust-guard",
+      "portrait": "face-trust-guard-lg",
+      "placeholder": true
+    },
+    "midwife": {
+      "map": "map-midwife",
+      "portrait": "face-midwife-lg",
+      "placeholder": true
+    },
+    "ekkorai-logger": {
+      "map": "map-ekkorai-logger",
+      "portrait": "face-ekkorai-logger-lg",
+      "placeholder": true
+    },
+    "empire-loyalist": {
+      "map": "map-empire-loyalist",
+      "portrait": "face-empire-loyalist-lg",
+      "placeholder": true
+    },
+    "tolvane": {
+      "map": "map-tolvane",
+      "portrait": "face-tolvane-lg",
+      "placeholder": true
+    },
+    "verlaine": {
+      "map": "map-verlaine",
+      "portrait": "face-verlaine-lg",
+      "placeholder": true
+    },
+    "malaki": {
+      "map": "map-malaki",
+      "portrait": "face-malaki-lg",
+      "placeholder": true
+    },
+    "drev": {
+      "map": "map-drev",
+      "portrait": "face-drev-lg",
+      "placeholder": true
+    },
+    "kess": {
+      "map": "map-kess",
+      "portrait": "face-kess-lg",
+      "placeholder": true
+    },
+    "udo": {
+      "map": "map-udo",
+      "portrait": "face-udo-lg",
+      "placeholder": true
+    },
+    "isla": {
+      "map": "map-isla",
+      "portrait": "face-isla-lg",
+      "placeholder": true
+    },
+    "lisel": {
+      "map": "map-lisel",
+      "portrait": "face-lisel-lg",
+      "placeholder": true
+    },
+    "haven": {
+      "map": "map-haven",
+      "portrait": "face-haven-lg",
+      "placeholder": true
+    },
+    "rekka": {
+      "map": "map-rekka",
+      "portrait": "face-rekka-lg",
+      "placeholder": true
+    },
+    "feldunost": {
+      "map": "map-feldunost",
+      "portrait": "face-feldunost-lg",
+      "placeholder": true
+    },
+    "callista": {
+      "map": "map-callista",
+      "portrait": "face-callista-lg",
+      "placeholder": true
+    },
+    "kato-acolyte": {
+      "map": "map-kato-acolyte",
+      "portrait": "face-kato-acolyte-lg",
+      "placeholder": true
+    },
+    "drev-guest": {
+      "map": "map-drev-guest",
+      "battle": "bat-drev-guest",
+      "face": "face-drev-guest",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "druid-shaman": {
+      "map": "map-druid-shaman",
+      "battle": "bat-druid-shaman",
+      "face": "face-druid-shaman",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "chain-devil": {
+      "map": "map-chain-devil",
+      "battle": "bat-chain-devil",
+      "face": "face-chain-devil",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "trust-sellsword": {
+      "map": "map-trust-sellsword",
+      "battle": "bat-trust-sellsword",
+      "face": "face-trust-sellsword",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "goliath-soldier": {
+      "map": "map-goliath-soldier",
+      "battle": "bat-goliath-soldier",
+      "face": "face-goliath-soldier",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "callista-vohn": {
+      "map": "map-callista-vohn",
+      "battle": "bat-callista-vohn",
+      "face": "face-callista-vohn",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "corrupted-wolf": {
+      "map": "map-corrupted-wolf",
+      "battle": "bat-corrupted-wolf",
+      "face": "face-corrupted-wolf",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "corrupted-boar": {
+      "map": "map-corrupted-boar",
+      "battle": "bat-corrupted-boar",
+      "face": "face-corrupted-boar",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "corrupted-bear": {
+      "map": "map-corrupted-bear",
+      "battle": "bat-corrupted-bear",
+      "face": "face-corrupted-bear",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
     }
   },
   "objects": {

@@ -1,0 +1,115 @@
+{
+  "id": "logging-road",
+  "name": "The Logging Road",
+  "music": "overland",
+  "kind": "overland",
+  "rows": [
+    "TTTTTTTTTT==TTTTTTTTTT",
+    "T.........==.........T",
+    "T..ff.....==.........T",
+    "T.......,.==.....f...T",
+    "T.........==.........T",
+    "T..,......==......,..T",
+    "T.........==.ff......T",
+    "T...rr....==.........T",
+    "T.........==....rr...T",
+    "T........===.........T",
+    "T.ff.....===.........T",
+    "T.ff.....===.........T",
+    "T.........==.........T",
+    "T.....R...==...ff....T",
+    "T.........==.........T",
+    "T......,..==.........T",
+    "T.........==.....R...T",
+    "T.........==.........T",
+    "T...rr....==.........T",
+    "T.........==.....ff..T",
+    "T.........==.........T",
+    "T.....ff..==..,......T",
+    "T..r......==......r..T",
+    "T.........==.........T",
+    "TWWWWWWWWWDDWWWWWWWWWT",
+    "TTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "entities": [
+    {
+      "id": "sign-road",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 9,
+        "y": 2
+      }
+    },
+    {
+      "id": "oakum",
+      "kind": "npc",
+      "npc": "oakum",
+      "at": {
+        "x": 12,
+        "y": 9
+      },
+      "facing": "left"
+    },
+    {
+      "id": "beast-pack",
+      "kind": "marker",
+      "art": "corrupted-wolf",
+      "at": {
+        "x": 6,
+        "y": 16
+      },
+      "facing": "right"
+    },
+    {
+      "id": "offering-road",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 13,
+        "y": 3
+      }
+    },
+    {
+      "id": "gate-guard",
+      "kind": "npc",
+      "npc": "trust-guard",
+      "at": {
+        "x": 10,
+        "y": 24
+      },
+      "facing": "up"
+    },
+    {
+      "id": "gate-bar",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 11,
+        "y": 24
+      }
+    }
+  ],
+  "spots": {
+    "from-lily": {
+      "x": 10,
+      "y": 1,
+      "facing": "down"
+    },
+    "gate": {
+      "x": 10,
+      "y": 23,
+      "facing": "up"
+    },
+    "from-compound": {
+      "x": 11,
+      "y": 23,
+      "facing": "down"
+    },
+    "beasts": {
+      "x": 7,
+      "y": 16,
+      "facing": "left"
+    }
+  }
+}
