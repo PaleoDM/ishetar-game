@@ -8,8 +8,8 @@ the game's grass and cobble at 1x and 3x, the user's four views, the measure tab
 
 Bases are read at run time from the local reference sheets (art-reference/sf2/, outside git) and only shown for
 comparison. A base on an SF2 enemy sheet is its map-size frames (present_mon.enemy_frames), put in SF2 order by
-the entry's `order`: indices into those frames, with "m" for a mirrored one. Everything else comes from
-present_townsfolk.py (read only).
+the entry's `order`: indices into those frames, with "m" for a mirrored one. An entry's `pal` names another
+palette in its module (a variant on the same pixels). Everything else comes from present_townsfolk.py (read only).
 """
 import contextlib
 import importlib
@@ -86,6 +86,19 @@ CHARS = {
                 "dark grey skirt in tatters with a leather flap, bare feet; a tall wooden staff with a gold claw "
                 "holding a glowing pale blue orb.",
     },
+    "divine-wisp": {
+        "name": "Divine wisp", "module": "ch1_divine_wisp", "orig": "Divine Wisp", "hero": "lyra",
+        "base": ("enemy", "gizmo", [1, 2, "3m", "4m", 3, 4, 5, 6]), "base_name": "the gizmo (enemies), map-size frames",
+        "note": "A floating spirit of light: a glowing round core with two small eyes, flames curling up from its crown "
+                "and out at its sides, long tendrils trailing below, white and gold fading to a pale blue-grey; its "
+                "shadow lies apart on the ground. The drift: it bobs 1 px, its flames flicker and its tendrils sway.",
+    },
+    "divine-wisp-dark": {
+        "name": "Divine wisp, dark", "module": "ch1_divine_wisp", "pal": "DARK_PAL", "orig": "Divine Wisp Dark",
+        "hero": "lyra", "base": ("enemy", "gizmo", [1, 2, "3m", "4m", 3, 4, 5, 6]),
+        "base_name": "the gizmo (enemies), map-size frames",
+        "note": "The divine wisp's dark twin: the same pixels in cold blue and slate, its eyes lit.",
+    },
 }
 
 
@@ -106,7 +119,8 @@ def build_sheet(cid):
     c = CHARS[cid]
     mod = importlib.import_module(c["module"])
     fr = mod.build()
-    me = {k: G.to_image(fr[k], mod.PAL) for k in ORDER}
+    pal = getattr(mod, c.get("pal", "PAL"))
+    me = {k: G.to_image(fr[k], pal) for k in ORDER}
     base = base_images(c["base"])
     hr = PT.hero(c["hero"])
     mfont = PT.mono()
@@ -170,7 +184,7 @@ def build_sheet(cid):
 
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "%s-map.png" % c["module"].replace("_", "-"))
-        G.strip([fr[o] for o in ORDER], mod.PAL).save(path)
+        G.strip([fr[o] for o in ORDER], pal).save(path)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             PT.M.report([path])

@@ -1139,6 +1139,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Ogre (club) | `ch1_ogre_club.py` | the cyclops (`enemies/cyclops.png`, map-size frames) | SF2's bald brute: a big head, broad shoulders, short thick legs | 0.58-0.78 / 0.15-0.30 | 8-9 |
 | Ogre (crossbow) | `ch1_ogre_crossbow.py` | the club ogre's body (on the cyclops) | the same ogre in other gear | 0.60-0.83 / 0.16-0.32 | 9-11 |
 | Ogre mage | `ch1_ogre_mage.py` | the club ogre's body (on the cyclops) | the same ogre in a mage's colours and gear | 0.55-0.75 / 0.16-0.25 | 12 |
+| Divine wisp, and its dark twin | `ch1_divine_wisp.py` (`PAL`, `DARK_PAL`) | the gizmo (`enemies/gizmo.png`, map-size frames) | SF2's floating cloud spirit, its tendrils hanging | see the sheets | 7-8 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1195,4 +1196,13 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 - **Drawn by hand for it:** the longer ears (their own layer, so they part from the head in ink), the chest's skin repainted as quilted leather over the same pixels (`recolor()`), split down the middle, the scarf with its fangs, the belt with its pouches and gold buckle, the skirt with its flap and tattered hem, the leather sleeves, the staff with its gold claw and orb (on the viewer's left in front, the viewer's right from behind, held out in front in profile).
 - **The walk:** the body bobs 1 px and the feet swap under the hem; in profile, the feet come together for the pass.
 - **12 colours,** at the top of SF2's p10-p90.
+
+### Divine wisp and its dark twin (`ch1_divine_wisp.py`)
+
+- **Design sources:** `Divine Wisp *.png`: a floating spirit of light, tall: flames curling up from its crown, a glowing core with a small dark-eyed face, long wavy tendrils trailing below, white and gold fading to a pale grey-blue, its shadow apart on the ground. `Divine Wisp Dark *.png`: the same spirit in cold blue and slate, its eyes lit.
+- **Kept from the base:** the float (the shadow apart, nothing on the ground), the tendrils hanging from the underside, and the drift's timing.
+- **Drawn by hand:** the flame tongues (a tall centre tongue, side tongues curling out), the core's glow inside its cream rim, the two eyes, five wavy tendrils with cream roots fading to blue-grey tips, the profile streaming back as it drifts. Front and back are drawn as a left half mirrored about column 12.
+- **The dark twin** is the same pixels in `DARK_PAL` (`present_ch1.py`'s `pal`); its eye key is lit instead of ink.
+- **The drift:** it bobs 1 px, its flames flicker and its tendrils sway the other way.
+- **The silhouette overlap with the gizmo dips under the two-character range in profile** (a tall flame against the gizmo's squat cloud), which is the drawing being its own.
 
