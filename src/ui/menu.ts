@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { input, type Action } from '../platform/input';
 import { UiKey } from '../art/keys';
+import { audio } from '../audio';
 import { C } from '../art/palette';
 import { PixelText, UI_DEPTH, UiColor } from './text';
 import { UiWindow } from './window';
@@ -122,11 +123,18 @@ export class Menu extends Phaser.GameObjects.Container {
   private handle(a: Action, repeat = false) {
     if (!this.enabled || !this.visible) return;
     if ((a === 'left' || a === 'right') && !repeat) this.opts.onSide?.(this.index, a === 'left' ? -1 : 1);
-    else if (a === 'up') this.moveCursor(-1);
-    else if (a === 'down') this.moveCursor(1);
-    else if (a === 'confirm') {
-      if (!this.items[this.index].disabled) this.opts.onSelect(this.index);
-    } else if (a === 'cancel') this.opts.onCancel?.();
+    else if (a === 'up' || a === 'down') {
+      if (this.items.length > 1) audio.playSfx('menuMove');
+      this.moveCursor(a === 'up' ? -1 : 1);
+    } else if (a === 'confirm') {
+      if (!this.items[this.index].disabled) {
+        audio.playSfx('confirm');
+        this.opts.onSelect(this.index);
+      }
+    } else if (a === 'cancel' && this.opts.onCancel) {
+      audio.playSfx('cancel');
+      this.opts.onCancel();
+    }
   }
 
   private moveCursor(delta: number) {

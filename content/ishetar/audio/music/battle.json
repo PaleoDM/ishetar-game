@@ -1,0 +1,94 @@
+{
+  "id": "battle",
+  "name": "Steel and ember (battle)",
+  "tempo": 160,
+  "rowsPerBeat": 2,
+  "patternRows": 16,
+  "channels": [
+    {
+      "id": "lead",
+      "voice": "pulse",
+      "duty": 0.125,
+      "volume": 0.36,
+      "gate": 0.78,
+      "envelope": {
+        "a": 0.003,
+        "d": 0.08,
+        "s": 0.75,
+        "r": 0.05
+      },
+      "vibrato": {
+        "rate": 6.5,
+        "depth": 10,
+        "delay": 0.12
+      }
+    },
+    {
+      "id": "bass",
+      "voice": "fm",
+      "ratio": 1,
+      "index": 3,
+      "volume": 0.42,
+      "gate": 0.6
+    },
+    {
+      "id": "arp",
+      "voice": "pulse",
+      "duty": 0.5,
+      "volume": 0.14,
+      "gate": 0.5
+    },
+    {
+      "id": "drums",
+      "voice": "noise",
+      "volume": 0.55
+    },
+    {
+      "id": "hats",
+      "voice": "noise",
+      "volume": 0.18
+    }
+  ],
+  "patterns": {
+    "A": {
+      "lead": "E5 E5 G5 . B5 . A5 G5 | F#5 . E5 . D5 . B4 .",
+      "bass": "E2 E2 E3 E2 E2 E3 E2 B2 | E2 E2 E3 E2 E2 E3 E2 B2",
+      "arp": "E4 G4 B4 G4 E4 G4 B4 G4 | E4 G4 B4 G4 E4 G4 B4 G4",
+      "drums": "k . s . k k s . | k . s . k . s k",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    },
+    "B": {
+      "lead": "G5 . E5 . C5 . E5 G5 | A5 . F#5 . D5 . F#5 A5",
+      "bass": "C3 C3 C4 C3 C3 C4 C3 G3 | D3 D3 D4 D3 D3 D4 D3 A3",
+      "arp": "C4 E4 G4 E4 C4 E4 G4 E4 | D4 F#4 A4 F#4 D4 F#4 A4 F#4",
+      "drums": "k . s . k k s . | k . s . k . s k",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    },
+    "C": {
+      "lead": "B5 . G5 . E5 . G5 B5 | C6 . G5 . E5 . G5 C6",
+      "bass": "E2 E2 E3 E2 E2 E3 E2 B2 | C3 C3 C4 C3 C3 C4 C3 G3",
+      "arp": "E4 G4 B4 G4 E4 G4 B4 G4 | C4 E4 G4 E4 C4 E4 G4 E4",
+      "drums": "k . s . k k s . | k . s . k . s k",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    },
+    "D": {
+      "lead": "A5 . F#5 . D5 . A4 D5 | D#5 . F#5 . B5 . A5 F#5",
+      "bass": "D3 D3 D4 D3 D3 D4 D3 A3 | B2 B2 B3 B2 B2 B3 B2 F#3",
+      "arp": "D4 F#4 A4 F#4 D4 F#4 A4 F#4 | B3 D#4 F#4 D#4 B3 D#4 F#4 A4",
+      "drums": "k . s . k k s . | k s k s t t s s",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    }
+  },
+  "order": [
+    "A",
+    "B",
+    "A",
+    "B",
+    "C",
+    "D",
+    "C",
+    "D"
+  ],
+  "loopStart": 0,
+  "loop": true
+}

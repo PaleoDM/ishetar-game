@@ -1,6 +1,7 @@
 {
   "id": "hellhound-den",
   "name": "The Hellhound Den",
+  "music": "battle",
   "backdrop": "forest",
   "rows": [
     "XXXXXXXXXXXXXXXXXX",

@@ -14,6 +14,8 @@
 // Basics
 // ---------------------------------------------------------------------------------------------
 
+import type { AudioBank } from '../audio/schema';
+
 export interface Point {
   x: number;
   y: number;
@@ -520,6 +522,8 @@ export interface EncounterDef {
   guestStart?: Point;
   /** The tier this encounter is tuned as (power-curve 11.2); the QA balance runner judges it against that tier's bands. */
   difficulty?: 'normal' | 'hard' | 'boss';
+  /** Music track id that starts with the battle (absent: the music carries on). */
+  music?: string;
   /** The party this encounter is tuned for (QA only; the game uses the real party). */
   party?: PartyStart[];
   /** The first wave, on the field at the start. */
@@ -564,6 +568,8 @@ export interface MapDef {
   id: string;
   name: string;
   kind: 'hub' | 'overland';
+  /** Music track id that starts on this map (absent: the music carries on). */
+  music?: string;
   width: number;
   height: number;
   /** tiles[y][x] = terrain id. */
@@ -732,6 +738,8 @@ export interface CampaignManifest {
   defeatSpot: { map: string; spot: string };
   /** Title shown in the companion panel when there's no better one. */
   panelTitle: string;
+  /** Music track ids by role: the title theme and the victory and level-up jingles (all optional). */
+  music?: { title?: string; victory?: string; levelUp?: string };
 }
 
 /** The manifest of a campaign that is still being built: no start state yet, or one that is ready to be flipped to playable (architecture 3.2). */
@@ -757,6 +765,8 @@ export interface Campaign {
   npcs: Record<string, NpcDef>;
   dialogue: Record<string, DialogueDef>;
   illustrations: Record<string, IllustrationDef>;
+  /** The campaign's audio folder (src/audio): tracks and sound effects, validated. */
+  audio: AudioBank;
   /** In file order (files sorted by path). Triggers match in this order. */
   events: StoryEvent[];
 }

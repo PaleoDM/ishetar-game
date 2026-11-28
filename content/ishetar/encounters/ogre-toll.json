@@ -1,6 +1,7 @@
 {
   "id": "ogre-toll",
   "name": "The Ogre Toll",
+  "music": "battle",
   "backdrop": "forest",
   "rows": [
     "TTTTTTTTTTTTTTTT",

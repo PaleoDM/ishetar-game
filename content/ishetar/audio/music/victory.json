@@ -1,0 +1,52 @@
+{
+  "id": "victory",
+  "name": "Victory fanfare",
+  "tempo": 140,
+  "rowsPerBeat": 2,
+  "patternRows": 16,
+  "channels": [
+    {
+      "id": "lead",
+      "voice": "pulse",
+      "duty": 0.25,
+      "volume": 0.5,
+      "gate": 0.9,
+      "vibrato": {
+        "rate": 6,
+        "depth": 14,
+        "delay": 0.5
+      }
+    },
+    {
+      "id": "harm",
+      "voice": "pulse",
+      "duty": 0.5,
+      "volume": 0.26,
+      "gate": 0.9
+    },
+    {
+      "id": "bass",
+      "voice": "triangle",
+      "volume": 0.6,
+      "gate": 0.9
+    },
+    {
+      "id": "crash",
+      "voice": "noise",
+      "volume": 0.35
+    }
+  ],
+  "patterns": {
+    "A": {
+      "lead": "G4 . G4 G4 C5 . E5 . | G5 . . . . . . .",
+      "harm": "E4 . E4 E4 G4 . C5 . | E5 . . . . . . .",
+      "bass": "C3 . C3 C3 C3 . C3 . | C3 . . . . . . .",
+      "crash": ". . . . . . . . | o . . . . . . ."
+    }
+  },
+  "order": [
+    "A"
+  ],
+  "loopStart": 0,
+  "loop": false
+}

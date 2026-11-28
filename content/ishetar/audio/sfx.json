@@ -1,0 +1,73 @@
+{
+  "sfx": {
+    "menuMove": {
+      "note": "Cursor tick: one short high pulse.",
+      "parts": [{ "wave": "pulse", "duty": 0.125, "from": "A5", "dur": 0.04, "volume": 0.3 }]
+    },
+    "confirm": {
+      "note": "Two quick notes up (E5 then B5).",
+      "parts": [
+        { "wave": "pulse", "duty": 0.5, "from": "E5", "dur": 0.06, "volume": 0.35 },
+        { "wave": "pulse", "duty": 0.5, "from": "B5", "at": 0.055, "dur": 0.1, "volume": 0.35 }
+      ]
+    },
+    "cancel": {
+      "note": "Two quick notes down (B4 then E4).",
+      "parts": [
+        { "wave": "pulse", "duty": 0.5, "from": "B4", "dur": 0.06, "volume": 0.32 },
+        { "wave": "pulse", "duty": 0.5, "from": "E4", "at": 0.055, "dur": 0.11, "volume": 0.32 }
+      ]
+    },
+    "hit": {
+      "note": "A thump and a burst of noise.",
+      "parts": [
+        { "wave": "noise", "lowpass": 3200, "dur": 0.13, "volume": 0.6 },
+        { "wave": "pulse", "duty": 0.5, "from": "A3", "to": "A2", "dur": 0.12, "volume": 0.5 }
+      ]
+    },
+    "miss": {
+      "note": "A soft whoosh of air.",
+      "parts": [{ "wave": "noise", "highpass": 2200, "lowpass": 7000, "attack": 0.07, "dur": 0.2, "volume": 0.22 }]
+    },
+    "crit": {
+      "note": "A harder hit with a bright ring on top.",
+      "parts": [
+        { "wave": "noise", "lowpass": 5500, "dur": 0.18, "volume": 0.7 },
+        { "wave": "pulse", "duty": 0.25, "from": "A4", "to": "A2", "dur": 0.16, "volume": 0.55 },
+        { "wave": "pulse", "duty": 0.125, "from": "E6", "at": 0.03, "dur": 0.22, "volume": 0.28 },
+        { "wave": "pulse", "duty": 0.125, "from": "B6", "at": 0.08, "dur": 0.2, "volume": 0.2 }
+      ]
+    },
+    "heal": {
+      "note": "A rising arpeggio, soft.",
+      "parts": [
+        { "wave": "triangle", "from": "C5", "at": 0, "dur": 0.09, "volume": 0.5 },
+        { "wave": "triangle", "from": "E5", "at": 0.08, "dur": 0.09, "volume": 0.5 },
+        { "wave": "triangle", "from": "G5", "at": 0.16, "dur": 0.09, "volume": 0.5 },
+        { "wave": "triangle", "from": "C6", "at": 0.24, "dur": 0.26, "volume": 0.5 },
+        { "wave": "pulse", "duty": 0.125, "from": "C7", "at": 0.24, "dur": 0.2, "volume": 0.1 }
+      ]
+    },
+    "levelUp": {
+      "note": "A short chime, used when a level-up jingle is not named.",
+      "parts": [
+        { "wave": "pulse", "duty": 0.25, "from": "D5", "at": 0, "dur": 0.08, "volume": 0.4 },
+        { "wave": "pulse", "duty": 0.25, "from": "F#5", "at": 0.08, "dur": 0.08, "volume": 0.4 },
+        { "wave": "pulse", "duty": 0.25, "from": "A5", "at": 0.16, "dur": 0.08, "volume": 0.4 },
+        { "wave": "pulse", "duty": 0.25, "from": "D6", "at": 0.24, "dur": 0.3, "volume": 0.4 }
+      ]
+    },
+    "door": {
+      "note": "A creak and a low thud.",
+      "parts": [
+        { "wave": "noise", "lowpass": 700, "dur": 0.08, "volume": 0.45 },
+        { "wave": "saw", "from": "D3", "to": "A2", "at": 0.02, "dur": 0.18, "volume": 0.16 },
+        { "wave": "triangle", "from": "G2", "to": "C2", "at": 0.13, "dur": 0.16, "volume": 0.6 }
+      ]
+    },
+    "blip": {
+      "note": "Text box tick: very short and quiet.",
+      "parts": [{ "wave": "pulse", "duty": 0.5, "from": "E5", "dur": 0.025, "volume": 0.14 }]
+    }
+  }
+}

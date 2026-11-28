@@ -98,6 +98,8 @@ const manifestCommon = {
   partySize: z.number().int().min(1).max(8),
   guestSeats: z.number().int().min(0).max(2),
   panelTitle: z.string().default(''),
+  /** Audio the engine plays by role (D-114): the title theme and the two jingles, by track id (content/<id>/audio/music/). */
+  music: z.strictObject({ title: Id.optional(), victory: Id.optional(), levelUp: Id.optional() }).optional(),
 };
 
 const startSchema = z.strictObject({
@@ -386,6 +388,8 @@ export const EncounterSchema = z.strictObject({
   guestStart: PointSchema.optional(),
   /** QA: the tier this encounter is tuned as (power-curve 11.2). Absent = measure-only. */
   difficulty: z.enum(['normal', 'hard', 'boss']).optional(),
+  /** Music track id (audio/music/) that starts with this battle. Absent: whatever is playing carries on. */
+  music: Id.optional(),
   /** QA: the party (heroes and levels) this encounter is tuned for. Absent = the campaign's start party. */
   party: z.array(z.strictObject({ hero: Id, level: z.number().int().positive() })).min(1).optional(),
   enemies: z.array(EncounterEnemySchema).min(1),
@@ -503,6 +507,8 @@ export const MapSchema = z.strictObject({
   id: Id,
   name: z.string().min(1),
   kind: z.enum(['hub', 'overland']),
+  /** Music track id (audio/music/) that starts when the party is on this map. Absent: whatever is playing carries on. */
+  music: Id.optional(),
   legend: LegendSchema.default({}),
   rows: RowsSchema,
   patches: z.array(z.strictObject({ when: ConditionExpr, at: PointSchema, rows: RowsSchema })).default([]),

@@ -1,0 +1,110 @@
+{
+  "id": "vessan",
+  "name": "The Hollow Prophet (Vessan)",
+  "tempo": 112,
+  "rowsPerBeat": 2,
+  "patternRows": 16,
+  "channels": [
+    {
+      "id": "bass",
+      "voice": "saw",
+      "volume": 0.36,
+      "gate": 0.7
+    },
+    {
+      "id": "lead",
+      "voice": "pulse",
+      "duty": 0.25,
+      "volume": 0.3,
+      "gate": 0.95,
+      "envelope": {
+        "a": 0.05,
+        "d": 0.2,
+        "s": 0.7,
+        "r": 0.3
+      },
+      "vibrato": {
+        "rate": 6,
+        "depth": 28,
+        "delay": 0.15
+      }
+    },
+    {
+      "id": "stab",
+      "voice": "pulse",
+      "duty": 0.125,
+      "volume": 0.2,
+      "gate": 0.35
+    },
+    {
+      "id": "pad",
+      "voice": "fm",
+      "ratio": 1.5,
+      "index": 1.5,
+      "volume": 0.14,
+      "gate": 1,
+      "envelope": {
+        "a": 0.6,
+        "d": 0.3,
+        "s": 0.8,
+        "r": 0.6
+      }
+    },
+    {
+      "id": "drums",
+      "voice": "noise",
+      "volume": 0.5
+    },
+    {
+      "id": "hats",
+      "voice": "noise",
+      "volume": 0.16
+    }
+  ],
+  "patterns": {
+    "A": {
+      "bass": "E2 . E2 E2 . F2 . E2 | E2 . E2 E2 . G2 F2 E2",
+      "lead": "B4 . . . . . Bb4 . | A4 . . . . . . .",
+      "stab": "E5 . . E5 . . E5 . | . E5 . . E5 . . .",
+      "pad": "E3 . . . . . . . | F3 . . . . . . .",
+      "drums": "k . . . . . s . | k . . k . . s .",
+      "hats": ". . h . . . h . | . . h . . . h ."
+    },
+    "B": {
+      "bass": "C3 . C3 C3 . D3 . C3 | B2 . B2 B2 . C3 B2 B2",
+      "lead": "G4 . . Ab4 . . G4 . | F#4 . . . E4 . . .",
+      "stab": "C5 . . C5 . . C5 . | B4 . . B4 . . B4 .",
+      "pad": "C3 . . . . . . . | B2 . . . . . . .",
+      "drums": "k . . k . . s . | k . k k . . s s",
+      "hats": ". . h . . . h . | . . h . . . h ."
+    },
+    "C": {
+      "bass": "E2 E2 E2 E2 F2 F2 E2 E2 | E2 E2 G2 G2 F2 F2 E2 E2",
+      "lead": "B4 . Bb4 . B4 . E5 . | F5 . E5 . Bb4 . B4 .",
+      "stab": "E5 E5 E5 E5 E5 E5 E5 E5 | F5 F5 F5 F5 E5 E5 E5 E5",
+      "pad": "E3 . . . . . . . | F3 . . . . . . .",
+      "drums": "k . s . k . s . | k . s . k s s s",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    },
+    "D": {
+      "bass": "B2 . B2 B2 . C3 . B2 | B2 . B2 B2 . C3 B2 B2",
+      "lead": "D#5 . . . F#5 . . . | B4 . . . . . . .",
+      "stab": "B4 . . B4 . . B4 . | B4 B4 B4 B4 B4 B4 B4 B4",
+      "pad": "B2 . . . . . . . | B2 . . . . . . .",
+      "drums": "k . . . k . . . | k . k . k k s s",
+      "hats": ". . h . . . h . | . . h . . . h ."
+    }
+  },
+  "order": [
+    "A",
+    "B",
+    "A",
+    "B",
+    "C",
+    "D",
+    "C",
+    "D"
+  ],
+  "loopStart": 0,
+  "loop": true
+}

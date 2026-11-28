@@ -3,6 +3,7 @@
  * One storage key (`ishetar:settings`) shared by every campaign and slot, read by the scenes and
  * edited by the settings menu and the field's pause menu. Pure: storage is passed in.
  */
+import { isVolumeLevel, type VolumeLevel } from '../audio/levels';
 import type { SaveStorage } from './save';
 
 export const SETTINGS_KEY = 'ishetar:settings';
@@ -18,9 +19,12 @@ export interface Settings {
   autoMessages: boolean;
   /** How fast the text box types. */
   textSpeed: TextSpeed;
+  /** Music and sound-effect volume (D-114): off, low, medium or high. */
+  musicVolume: VolumeLevel;
+  sfxVolume: VolumeLevel;
 }
 
-export const DEFAULT_SETTINGS: Readonly<Settings> = { skipCutaways: false, autoMessages: false, textSpeed: 'normal' };
+export const DEFAULT_SETTINGS: Readonly<Settings> = { skipCutaways: false, autoMessages: false, textSpeed: 'normal', musicVolume: 'medium', sfxVolume: 'medium' };
 
 /** Characters the text box reveals per 22 ms tick. `Infinity` shows the whole page at once. */
 export const CHARS_PER_TICK: Readonly<Record<TextSpeed, number>> = { slow: 0.5, normal: 1, fast: 2.5, instant: Infinity };
@@ -33,6 +37,8 @@ export function normalizeSettings(raw: unknown): Settings {
     skipCutaways: typeof r.skipCutaways === 'boolean' ? r.skipCutaways : DEFAULT_SETTINGS.skipCutaways,
     autoMessages: typeof r.autoMessages === 'boolean' ? r.autoMessages : DEFAULT_SETTINGS.autoMessages,
     textSpeed: speed,
+    musicVolume: isVolumeLevel(r.musicVolume) ? r.musicVolume : DEFAULT_SETTINGS.musicVolume,
+    sfxVolume: isVolumeLevel(r.sfxVolume) ? r.sfxVolume : DEFAULT_SETTINGS.sfxVolume,
   };
 }
 

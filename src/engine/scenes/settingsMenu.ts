@@ -1,9 +1,10 @@
 /**
- * The settings list (D-081): battle animations, auto-advance messages, text speed. One builder for
+ * The settings list (D-081): battle animations, auto-advance messages, text speed, music and sound volume. One builder for
  * the save-select screen and the field's pause menu, so both edit the same device-wide store
  * (engine/settings.ts). Confirm or right changes the highlighted value, left steps a speed back.
  */
 import type Phaser from 'phaser';
+import { cycleVolume } from '../../audio';
 import { Menu, UI_DEPTH } from '../../ui';
 import { cycleTextSpeed, settings } from '../settings';
 
@@ -22,6 +23,8 @@ export function openSettingsMenu(scene: Phaser.Scene, x: number, y: number, onCl
     if (i === 0) settings.set({ skipCutaways: !s.skipCutaways });
     else if (i === 1) settings.set({ autoMessages: !s.autoMessages });
     else if (i === 2) settings.set({ textSpeed: cycleTextSpeed(s.textSpeed, step) });
+    else if (i === 3) settings.set({ musicVolume: cycleVolume(s.musicVolume, step) });
+    else if (i === 4) settings.set({ sfxVolume: cycleVolume(s.sfxVolume, step) });
     else return close();
     build(i);
   };
@@ -36,6 +39,8 @@ export function openSettingsMenu(scene: Phaser.Scene, x: number, y: number, onCl
         { label: 'Battle animations', detail: onOff(!s.skipCutaways) },
         { label: 'Auto-advance text', detail: onOff(s.autoMessages) },
         { label: 'Text speed', detail: s.textSpeed.toUpperCase() },
+        { label: 'Music volume', detail: s.musicVolume.toUpperCase() },
+        { label: 'Sound volume', detail: s.sfxVolume.toUpperCase() },
         { label: 'Back' },
       ],
       {
@@ -43,7 +48,7 @@ export function openSettingsMenu(scene: Phaser.Scene, x: number, y: number, onCl
         startIndex: start,
         onCancel: close,
         onSelect: (i) => change(i, 1),
-        onSide: (i, d) => i < 3 && change(i, d),
+        onSide: (i, d) => i < 5 && change(i, d),
       },
     );
     menu.setDepth(depth);

@@ -1,6 +1,7 @@
 {
   "id": "shrine-road",
   "name": "The Shrine Road",
+  "music": "overland",
   "kind": "overland",
   "rows": [
     "TTTTTTTTTTTTTTTTTTTTTTTT",

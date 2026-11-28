@@ -7,6 +7,7 @@
  * Maps switch in place (warp), so a story event keeps running across a map change.
  */
 import Phaser from 'phaser';
+import { audio } from '../../audio';
 import { NATIVE_HEIGHT, NATIVE_WIDTH, TILE } from '../../config';
 import { campaign, getMap, type Facing, type MapDef, type MapEntity, type Point, type ServiceKind } from '../../campaign';
 import { input, type Action, type Direction } from '../../platform/input';
@@ -215,6 +216,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   /** Build (or rebuild, for a warp) the map, its entities and the hero. */
   private loadMap(mapId: string, x: number, y: number, facing: Facing): void {
     this.map = getMap(mapId);
+    if (this.map.music) audio.playMusic(this.map.music);
     session.position = { map: mapId, x, y, facing };
     this.grid = this.effectiveTiles();
     this.layer?.destroy();
@@ -606,6 +608,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     });
     if (sameMap) this.placeHero(x, y, f);
     else {
+      audio.playSfx('door');
       this.loadMap(mapId, x, y, f);
       this.pendingEnter = mapId;
     }

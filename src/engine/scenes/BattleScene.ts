@@ -5,6 +5,7 @@
  * the map and waves from the encounter, art through the catalog, story beats from battle events.
  */
 import Phaser from 'phaser';
+import { audio } from '../../audio';
 import { NATIVE_HEIGHT, NATIVE_WIDTH, TILE } from '../../config';
 import { input, type Action as InputAction, type Direction } from '../../platform/input';
 import { UiKey, mapFrameIndex, type MapFrame } from '../../art/keys';
@@ -43,7 +44,7 @@ import { conditionIconKey, faceKey, mapKey, overlayKey, terrainFrames, terrainTi
 import { battleParams, type BattleParams } from '../battle/params';
 import { cutawayFor, playCutaway } from '../battle/cutawayBridge';
 import { BattleLog } from '../battle/log';
-import { fit, levelUpLines, messagesFor, targetLines, wrapLines, xpLines } from '../battle/messages';
+import { fit, levelUpLines as levelUpText, messagesFor, targetLines, wrapLines, xpLines } from '../battle/messages';
 import { addPlayTime, applyHeroProgress, battleParty, session } from '../session';
 import { CHARS_PER_TICK, settings } from '../settings';
 import type { UiLine } from '../story/lines';
@@ -165,6 +166,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.alive = true;
     input.releaseAll();
 
+    const song = campaign().encounters[this.encounterId].music;
+    if (song) audio.playMusic(song);
     this.state = createBattle(this.encounterId, battleParty(), session.bag);
     this.buildMap();
     this.overlay = this.add.graphics().setDepth(5);
@@ -571,6 +574,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       blink.paused = true;
       let shown = 0;
       let typeBudget = 0;
+      let lastShown = 0;
       let typed = false;
       let done = false;
       const complete = () => {
@@ -596,6 +600,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
             typeBudget -= n;
             shown = Math.min(full.length, shown + n);
           }
+          if (shown > lastShown && Number.isFinite(rate)) audio.playSfx('blip');
+          lastShown = shown;
           t.setText(full.slice(0, shown));
           if (shown >= full.length) complete();
         },
@@ -695,7 +701,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
             this.tallyXp(e.xp);
             this.log.levelUps.push(...e.levelUps);
             for (const l of xpLines(e.xp, this.nameOf)) await this.sayText(l);
-            for (const l of levelUpLines(e)) await this.sayText(l);
+            for (const l of this.levelUpLines(e)) await this.sayText(l);
             if (e.knockedOut) await this.unitsDown([view.unit.id]);
           }
           break;
@@ -709,7 +715,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
             this.tallyXp(e.xp);
             this.log.levelUps.push(...e.levelUps);
             for (const l of xpLines(e.xp, this.nameOf)) await this.sayText(l);
-            for (const l of levelUpLines(e)) await this.sayText(l);
+            for (const l of this.levelUpLines(e)) await this.sayText(l);
             if (e.result.knockedOut) await this.unitsDown([view.unit.id]);
           }
           break;
@@ -801,10 +807,29 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     await this.sayAll(messagesFor(r, this.nameOf, shown, last >= 0));
   }
 
+  /** The level-up messages for a result; a level gained plays the campaign's level-up jingle (or the chime). */
+  private levelUpLines(r: Parameters<typeof levelUpText>[0]): string[] {
+    if (r.levelUps.length) {
+      const jingle = campaign().manifest.music?.levelUp;
+      if (jingle) audio.playJingle(jingle);
+      else audio.playSfx('levelUp');
+    }
+    return levelUpText(r);
+  }
+
+  /** Sound for one target's result (the hit, miss and heal effects of D-114). */
+  private targetSound(t: TargetResult): void {
+    if (t.outcome === 'crit') audio.playSfx('crit');
+    else if (t.outcome === 'miss' || t.outcome === 'saved' || t.outcome === 'fail') audio.playSfx('miss');
+    else if (t.healed > 0 || t.outcome === 'heal') audio.playSfx('heal');
+    else if (t.damage > 0) audio.playSfx('hit');
+  }
+
   /** Non-text feedback only: hit flash and the HP bar. Numbers and words come through the message box. */
   private applyTarget(t: TargetResult): void {
     const v = this.views.get(t.unitId);
     if (!v) return;
+    this.targetSound(t);
     if (t.damage > 0) this.tweens.add({ targets: v.sprite, alpha: 0.3, yoyo: true, repeat: 2, duration: 60, onComplete: () => v.sprite.setAlpha(v.unit.knockedOut ? 0.85 : 1) });
     v.hp = t.hpAfter;
     this.sync(v);
@@ -859,7 +884,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.tallyXp(m.xp);
     this.log.levelUps.push(...m.levelUps);
     for (const l of xpLines(m.xp, this.nameOf)) await this.sayText(l);
-    for (const l of levelUpLines(m)) await this.sayText(l);
+    for (const l of this.levelUpLines(m)) await this.sayText(l);
     if (m.waves.length) {
       this.syncAll();
       await this.sayText('Reinforcements arrive!');
@@ -1192,6 +1217,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
     const heroes = s.units.filter((u) => u.side === 'hero').map((u) => u.name);
     const partyName = heroes.length <= 2 ? heroes.join(' and ') : 'The party';
+    if (outcome === 'victory') {
+      audio.stopMusic();
+      const fanfare = campaign().manifest.music?.victory;
+      if (fanfare) audio.playJingle(fanfare);
+    }
     const lines = this.log.resultLines(outcome, partyName, c.drops, (id) => getItem(id).name);
     await this.sayAll(lines);
     const back: FieldData = { battle: { encounterId: this.encounterId, outcome } };

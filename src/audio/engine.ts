@@ -1,0 +1,249 @@
+/**
+ * THE AUDIO ENGINE: one small service the scenes and the UI call (`audio.playMusic(id)`, `audio.playSfx('confirm')`).
+ *
+ * - **Safe everywhere.** Where WebAudio is missing (Node, old browsers) or switched off (automation such as the
+ *   headless screenshot gate, which sets `navigator.webdriver`), every call is a quiet no-op, so nothing else has to check.
+ * - **After a gesture.** Browsers start an AudioContext suspended until the player touches the page. `installAutoUnlock`
+ *   listens for the first press or key and resumes; music asked for before then starts the moment it can.
+ * - **Timing by the audio clock.** A 40 ms timer tops up a short lookahead window with `scheduleWindow` (sequencer.ts);
+ *   the notes themselves are timed by the audio clock, so a busy frame never makes the music stutter.
+ */
+import { MUSIC_GAIN, SFX_GAIN, type VolumeLevel } from './levels';
+import { compileTrack, scheduleWindow, startCursor, trackSeconds, type CompiledTrack, type Cursor } from './sequencer';
+import type { AudioBank } from './schema';
+import { playDrum, playNote, playSfxPart } from './synth';
+
+const LOOKAHEAD = 0.35;
+const TICK_MS = 40;
+const FADE = 0.35;
+/** Effects that fire in rapid runs (the text box) are thinned to this gap, in seconds; the rest to 30 ms. */
+const MIN_GAP: Record<string, number> = { blip: 0.07 };
+
+type CtxCtor = new () => AudioContext;
+
+/** The AudioContext constructor if WebAudio may be used here, else null. */
+export function webAudioCtor(g: Record<string, unknown> = globalThis as unknown as Record<string, unknown>): CtxCtor | null {
+  const ctor = (g.AudioContext ?? g.webkitAudioContext) as CtxCtor | undefined;
+  if (!ctor) return null;
+  const nav = g.navigator as { webdriver?: boolean } | undefined;
+  const search = typeof g.location === 'object' && g.location ? String((g.location as { search?: string }).search ?? '') : '';
+  // Automated browsers (the screenshot gate) stay silent and deterministic, unless a page asks with ?audio=1.
+  if (nav?.webdriver && !/[?&]audio=1\b/.test(search)) return null;
+  return ctor;
+}
+
+interface Player {
+  track: CompiledTrack;
+  cursor: Cursor;
+  out: GainNode;
+  /** Set when the player has been replaced or has finished: it schedules nothing more. */
+  done: boolean;
+  jingle: boolean;
+}
+
+export class AudioEngine {
+  private ctor: CtxCtor | null;
+  private ctx: AudioContext | null = null;
+  private musicBus: GainNode | null = null;
+  private sfxBus: GainNode | null = null;
+  private bank: AudioBank = { music: {}, sfx: {} };
+  private compiled = new Map<string, CompiledTrack>();
+  private music: Player | null = null;
+  private jingle: Player | null = null;
+  private timer: ReturnType<typeof setInterval> | null = null;
+  private unlocked = false;
+  private wantedMusic: string | null = null;
+  private musicLevel: VolumeLevel = 'medium';
+  private sfxLevel: VolumeLevel = 'medium';
+  private lastSfx = new Map<string, number>();
+
+  constructor(ctor: CtxCtor | null = webAudioCtor()) {
+    this.ctor = ctor;
+  }
+
+  /** True when WebAudio is available here at all. */
+  get supported(): boolean {
+    return this.ctor !== null;
+  }
+
+  /** The track the game last asked for (null for none), whether or not it is audible yet. */
+  get currentMusic(): string | null {
+    return this.wantedMusic;
+  }
+
+  load(bank: AudioBank): void {
+    this.bank = bank;
+    this.compiled.clear();
+  }
+
+  setLevels(music: VolumeLevel, sfx: VolumeLevel): void {
+    this.musicLevel = music;
+    this.sfxLevel = sfx;
+    if (this.musicBus && this.ctx) this.musicBus.gain.setTargetAtTime(MUSIC_GAIN[music], this.ctx.currentTime, 0.03);
+    if (this.sfxBus && this.ctx) this.sfxBus.gain.setTargetAtTime(SFX_GAIN[sfx], this.ctx.currentTime, 0.03);
+    this.reconcile();
+  }
+
+  /** Call from a user gesture (a press, a key). Creates the context on first use and resumes it. */
+  unlock(): void {
+    if (!this.ctor) return;
+    this.unlocked = true;
+    if (!this.ctx) this.build();
+    void this.ctx?.resume().then(() => this.reconcile(), () => undefined);
+    this.reconcile();
+  }
+
+  /** Unlock on the page's first gesture, wherever it lands. */
+  installAutoUnlock(target: Pick<Window, 'addEventListener' | 'removeEventListener'> = window): void {
+    if (!this.ctor) return;
+    const events = ['pointerdown', 'touchend', 'keydown'] as const;
+    const go = () => {
+      this.unlock();
+      for (const e of events) target.removeEventListener(e, go, true);
+    };
+    for (const e of events) target.addEventListener(e, go, true);
+  }
+
+  /** Switch the background music. The same track already playing is left alone; null stops it. */
+  playMusic(id: string | null): void {
+    if (id === null) return this.stopMusic();
+    if (id === this.wantedMusic && this.music && !this.music.done) return;
+    this.wantedMusic = id;
+    this.reconcile();
+  }
+
+  stopMusic(): void {
+    this.wantedMusic = null;
+    this.reconcile();
+  }
+
+  /** A one-shot (victory, level up): the music dips under it and comes back after. */
+  playJingle(id: string): void {
+    const ctx = this.ctx;
+    const track = this.track(id);
+    if (!ctx || !this.musicBus || !track || this.musicLevel === 'off' || !this.audible()) return;
+    if (this.jingle) this.retire(this.jingle, 0.05);
+    const out = ctx.createGain();
+    out.connect(this.musicBus);
+    this.jingle = { track, cursor: startCursor(ctx.currentTime + 0.03), out, done: false, jingle: true };
+    this.duck(trackSeconds(track) + 0.3);
+    this.ensureTimer();
+  }
+
+  playSfx(id: string): void {
+    const ctx = this.ctx;
+    const def = this.bank.sfx[id];
+    if (!ctx || !this.sfxBus || !def || this.sfxLevel === 'off' || !this.audible()) return;
+    const now = ctx.currentTime;
+    if (now - (this.lastSfx.get(id) ?? -1) < (MIN_GAP[id] ?? 0.03)) return;
+    this.lastSfx.set(id, now);
+    for (const p of def.parts) playSfxPart(ctx, this.sfxBus, p, now + 0.005);
+  }
+
+  // ------------------------------------------------------------------ internals
+
+  private audible(): boolean {
+    return !!this.ctx && this.ctx.state === 'running';
+  }
+
+  private build(): void {
+    if (!this.ctor) return;
+    try {
+      const ctx = new this.ctor();
+      const master = ctx.createDynamicsCompressor();
+      master.threshold.value = -14;
+      master.ratio.value = 4;
+      master.connect(ctx.destination);
+      const musicBus = ctx.createGain();
+      musicBus.gain.value = MUSIC_GAIN[this.musicLevel];
+      musicBus.connect(master);
+      const sfxBus = ctx.createGain();
+      sfxBus.gain.value = SFX_GAIN[this.sfxLevel];
+      sfxBus.connect(master);
+      Object.assign(this, { ctx, musicBus, sfxBus });
+    } catch {
+      this.ctor = null; // WebAudio refused: stay silent for good
+    }
+  }
+
+  private track(id: string): CompiledTrack | null {
+    let t = this.compiled.get(id);
+    if (!t) {
+      const m = this.bank.music[id];
+      if (!m) return null;
+      this.compiled.set(id, (t = compileTrack(m)));
+    }
+    return t;
+  }
+
+  /** Make what is playing match what the game wants (the wanted track, audible only when unlocked and not off). */
+  private reconcile(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.musicBus || !this.unlocked) return;
+    const want = this.musicLevel === 'off' || !this.audible() ? null : this.wantedMusic;
+    const cur = this.music && !this.music.done ? this.music : null;
+    if (cur && cur.track.id === want) return;
+    if (cur) this.retire(cur, FADE);
+    this.music = null;
+    const track = want ? this.track(want) : null;
+    if (!track) return;
+    const out = ctx.createGain();
+    out.gain.setValueAtTime(0, ctx.currentTime);
+    out.gain.linearRampToValueAtTime(1, ctx.currentTime + 0.1);
+    out.connect(this.musicBus);
+    this.music = { track, cursor: startCursor(ctx.currentTime + 0.05), out, done: false, jingle: false };
+    this.ensureTimer();
+  }
+
+  private retire(p: Player, fade: number): void {
+    p.done = true;
+    const ctx = this.ctx;
+    if (!ctx) return;
+    p.out.gain.cancelScheduledValues(ctx.currentTime);
+    p.out.gain.setValueAtTime(p.out.gain.value, ctx.currentTime);
+    p.out.gain.linearRampToValueAtTime(0, ctx.currentTime + fade);
+    setTimeout(() => p.out.disconnect(), (fade + 1.5) * 1000);
+  }
+
+  /** Dip the music under a jingle for `seconds`. */
+  private duck(seconds: number): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.music) return;
+    const g = this.music.out.gain;
+    const now = ctx.currentTime;
+    g.cancelScheduledValues(now);
+    g.setValueAtTime(g.value, now);
+    g.linearRampToValueAtTime(0.12, now + 0.08);
+    g.setValueAtTime(0.12, now + seconds);
+    g.linearRampToValueAtTime(1, now + seconds + 0.6);
+  }
+
+  private ensureTimer(): void {
+    if (this.timer) return;
+    this.timer = setInterval(() => this.pump(), TICK_MS);
+    this.pump();
+  }
+
+  private pump(): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    for (const p of [this.music, this.jingle]) {
+      if (!p || p.done) continue;
+      const { notes, cursor } = scheduleWindow(p.track, p.cursor, ctx.currentTime + LOOKAHEAD);
+      p.cursor = cursor;
+      for (const n of notes) {
+        const ch = p.track.channels[n.channel].def;
+        if (n.event.drum) playDrum(ctx, p.out, n.event.drum, n.time, ch.volume);
+        else if (n.event.midi !== undefined) playNote(ctx, p.out, ch, n.event.midi, n.time, n.seconds);
+      }
+      if (cursor.row === null && cursor.time < ctx.currentTime) p.done = true; // a one-shot that has finished
+    }
+    if (!(this.music && !this.music.done) && !(this.jingle && !this.jingle.done)) {
+      if (this.timer) clearInterval(this.timer);
+      this.timer = null;
+    }
+  }
+}
+
+/** The running game's audio. */
+export const audio = new AudioEngine();

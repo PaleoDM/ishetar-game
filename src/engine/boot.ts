@@ -6,6 +6,7 @@ import Phaser from 'phaser';
 import { HUD_HEIGHT, NATIVE_HEIGHT, NATIVE_WIDTH } from '../config';
 import { campaign, setActiveCampaign } from '../campaign';
 import { campaignIds, loadCampaign } from '../campaign/load';
+import { audio } from '../audio';
 import { setTypingSpeed } from '../ui';
 import { HudBootScene } from '../hud/HudBootScene';
 import { HudScene } from '../hud/HudScene';
@@ -59,6 +60,11 @@ export async function boot(): Promise<void> {
   for (const w of loaded.warnings) console.warn(`[ishetar] content: ${w}`);
   setActiveCampaign(loaded.campaign);
   setArtCatalog(loaded.catalog);
+  // Audio (D-114): the campaign's tracks and effects, the device's volumes, and the first-gesture unlock (browsers keep sound off until a touch).
+  audio.load(loaded.campaign.audio);
+  audio.setLevels(settings.get().musicVolume, settings.get().sfxVolume);
+  settings.subscribe((s) => audio.setLevels(s.musicVolume, s.sfxVolume));
+  audio.installAutoUnlock();
 
   let fromSave = false;
   if (route.slot) {

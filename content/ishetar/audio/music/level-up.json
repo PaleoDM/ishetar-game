@@ -1,0 +1,41 @@
+{
+  "id": "level-up",
+  "name": "Level up",
+  "tempo": 150,
+  "rowsPerBeat": 2,
+  "patternRows": 8,
+  "channels": [
+    {
+      "id": "lead",
+      "voice": "pulse",
+      "duty": 0.25,
+      "volume": 0.45,
+      "gate": 0.9
+    },
+    {
+      "id": "harm",
+      "voice": "pulse",
+      "duty": 0.5,
+      "volume": 0.22,
+      "gate": 0.9
+    },
+    {
+      "id": "bass",
+      "voice": "triangle",
+      "volume": 0.55,
+      "gate": 0.9
+    }
+  ],
+  "patterns": {
+    "A": {
+      "lead": "G4 C5 E5 G5 . C6 . .",
+      "harm": "E4 G4 C5 E5 . G5 . .",
+      "bass": "C3 . . . C3 . . ."
+    }
+  },
+  "order": [
+    "A"
+  ],
+  "loopStart": 0,
+  "loop": false
+}

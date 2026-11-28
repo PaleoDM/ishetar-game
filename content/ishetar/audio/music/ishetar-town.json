@@ -1,0 +1,89 @@
+{
+  "id": "ishetar-town",
+  "name": "Ishetar (town)",
+  "tempo": 96,
+  "rowsPerBeat": 2,
+  "patternRows": 12,
+  "channels": [
+    {
+      "id": "lead",
+      "voice": "pulse",
+      "duty": 0.5,
+      "volume": 0.4,
+      "gate": 0.9,
+      "envelope": {
+        "a": 0.01,
+        "d": 0.12,
+        "s": 0.7,
+        "r": 0.12
+      },
+      "vibrato": {
+        "rate": 5,
+        "depth": 10,
+        "delay": 0.35
+      }
+    },
+    {
+      "id": "chord",
+      "voice": "pulse",
+      "duty": 0.25,
+      "volume": 0.22,
+      "gate": 0.4,
+      "envelope": {
+        "a": 0.003,
+        "d": 0.1,
+        "s": 0.3,
+        "r": 0.05
+      }
+    },
+    {
+      "id": "bass",
+      "voice": "triangle",
+      "volume": 0.6,
+      "gate": 0.85
+    },
+    {
+      "id": "shaker",
+      "voice": "noise",
+      "volume": 0.22
+    }
+  ],
+  "patterns": {
+    "A": {
+      "lead": "E5 . G5 . E5 C5 | D5 . B4 . G4 .",
+      "chord": ". . E4 . G4 . | . . B3 . D4 .",
+      "bass": "C3 . . . . . | G2 . . . . .",
+      "shaker": ". . h . h . | . . h . h ."
+    },
+    "B": {
+      "lead": "C5 . E5 . D5 C5 | C5 . A4 . F4 .",
+      "chord": ". . C4 . E4 . | . . A3 . C4 .",
+      "bass": "A2 . . . . . | F2 . . . . .",
+      "shaker": ". . h . h . | . . h . h ."
+    },
+    "C": {
+      "lead": "F5 . E5 . D5 C5 | B4 . D5 . G5 .",
+      "chord": ". . A3 . C4 . | . . B3 . D4 .",
+      "bass": "F2 . . . . . | G2 . . . . .",
+      "shaker": ". . h . h . | . . h . h ."
+    },
+    "D": {
+      "lead": "G5 . F5 . D5 B4 | C5 . . . . .",
+      "chord": ". . B3 . D4 . | . . E4 . G4 .",
+      "bass": "G2 . . . . . | C3 . . . . .",
+      "shaker": ". . h . h . | . . h . h ."
+    }
+  },
+  "order": [
+    "A",
+    "B",
+    "A",
+    "C",
+    "A",
+    "B",
+    "A",
+    "D"
+  ],
+  "loopStart": 0,
+  "loop": true
+}

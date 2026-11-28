@@ -1,6 +1,7 @@
 {
   "id": "vegepygmy-village",
   "name": "Vegepygmy Village",
+  "music": "overland",
   "kind": "hub",
   "rows": [
     "TTTTTTTTTTTTTTTTTTTTTT",

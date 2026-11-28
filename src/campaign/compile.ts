@@ -16,6 +16,7 @@
  *  - story actions are legal where they appear (battle-only actions only in battle events).
  */
 import type { z } from 'zod';
+import { MusicSchema, SfxFileSchema, type AudioBank } from '../audio/schema';
 import { parseDice } from './dice';
 import {
   COLLECTIONS,
@@ -151,6 +152,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   const paths = Object.keys(files).sort();
   for (const path of paths) {
     if (path.startsWith('art/')) continue; // the art pack: catalog passed separately, code loaded by the engine
+    if (path.startsWith('audio/')) continue; // the audio folder: checked below
     const seg = path.split('/');
     const top = seg[0].replace(/\.json$/, '');
     if (seg.length === 1 && top in SINGLETONS) continue;
@@ -182,6 +184,28 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       else table.set(e.id, { where, value: e });
     });
   }
+
+  // ---- audio (content/<campaign>/audio/: music/<id>.json and sfx.json) -------------------------
+  const audio: AudioBank = { music: {}, sfx: {} };
+  for (const path of paths) {
+    if (!path.startsWith('audio/')) continue;
+    const show = (i: { path: PropertyKey[]; message: string }) => `${path} ${i.path.map(String).join('.')}`.trimEnd() + ': ' + i.message;
+    const music = /^audio\/music\/([^/]+)\.json$/.exec(path);
+    if (path === 'audio/sfx.json') {
+      const r = SfxFileSchema.safeParse(files[path]);
+      if (r.success) audio.sfx = r.data.sfx;
+      else for (const i of r.error.issues) errors.push(show(i));
+    } else if (music) {
+      const r = MusicSchema.safeParse(files[path]);
+      if (!r.success) for (const i of r.error.issues) errors.push(show(i));
+      else if (r.data.id !== music[1]) err(path, `id "${r.data.id}" must match the file name`);
+      else audio.music[r.data.id] = r.data;
+    } else err(path, 'unknown audio file (audio/music/<id>.json and audio/sfx.json only)');
+  }
+  const music = (id: string | undefined, where: string) => {
+    if (id !== undefined && !(id in audio.music)) err(where, `unknown music track "${id}" (audio/music/${id}.json)`);
+  };
+  if (manifest?.music) for (const [role, id] of Object.entries(manifest.music)) music(id, `campaign.json music.${role}`);
 
   if (!manifest || !rules || !movementRaw || !catalog) return { campaign: null, status, errors, warnings };
   if (manifest.id !== folderId) err('campaign.json id', `"${manifest.id}" must match the folder name "${folderId}"`);
@@ -438,6 +462,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   // ---- encounters ----------------------------------------------------------------------------
   const encounters: Campaign['encounters'] = {};
   for (const [id, { where, value: e }] of raw.encounters as Map<string, { where: string; value: Raw<typeof EncounterSchema> }>) {
+    music(e.music, `${where} music`);
     if (!(e.backdrop in art.backdrops)) artErr(`${where} backdrop`, `unknown backdrop art "${e.backdrop}"`);
     const tiles = grid(e.rows, e.legend, where);
     const height = tiles.length;
@@ -467,6 +492,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     const waveIds = new Set<string>();
     const def: EncounterDef = {
       id, name: e.name, width, height, backdrop: e.backdrop, tiles, heroStarts: e.heroStarts.map((p) => ({ ...p })),
+      ...(e.music ? { music: e.music } : {}),
       ...(e.difficulty ? { difficulty: e.difficulty } : {}),
       ...(e.party ? { party: e.party.map((p) => ({ ...p })) } : {}),
       ...(e.guestStart ? { guestStart: { ...e.guestStart } } : {}),
@@ -485,6 +511,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   // ---- maps ----------------------------------------------------------------------------------
   const maps: Campaign['maps'] = {};
   for (const [id, { where, value: m }] of raw.maps as Map<string, { where: string; value: Raw<typeof MapSchema> }>) {
+    music(m.music, `${where} music`);
     const tiles = grid(m.rows, m.legend, where);
     const height = tiles.length;
     const width = tiles[0]?.length ?? 0;
@@ -526,7 +553,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       }
       spots[sid] = { x: s.x, y: s.y, facing: s.facing };
     }
-    maps[id] = { id, name: m.name, kind: m.kind, width, height, tiles, patches, entities, spots };
+    maps[id] = { id, name: m.name, kind: m.kind, ...(m.music ? { music: m.music } : {}), width, height, tiles, patches, entities, spots };
   }
 
   // ---- conditions (story) ---------------------------------------------------------------------
@@ -699,8 +726,8 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     const m = manifest as unknown as BuildingCampaign['manifest'];
     const gaps = [...new Set(artGaps)];
     if (gaps.length) warnings.push(`building campaign: ${gaps.length} art id${gaps.length === 1 ? '' : 's'} not drawn yet (${gaps.join('; ')})`);
-    const bm: BuildingCampaign['manifest'] = { id: m.id, name: m.name, formatVersion: m.formatVersion, artPack: m.artPack, levelCap: m.levelCap, partySize: m.partySize, guestSeats: m.guestSeats, panelTitle: m.panelTitle, notes: m.notes, ...(m.start ? { start: { ...m.start } } : {}), ...(m.defeatSpot ? { defeatSpot: { ...m.defeatSpot } } : {}) };
-    const built: BuildingCampaign = { id: m.id, manifest: bm, tuning: rules, movement, terrain, conditions, zones, abilities, items, gear, runes, heroes, monsters, dropTables, encounters, maps, npcs, dialogue, illustrations, events };
+    const bm: BuildingCampaign['manifest'] = { id: m.id, name: m.name, formatVersion: m.formatVersion, artPack: m.artPack, levelCap: m.levelCap, partySize: m.partySize, guestSeats: m.guestSeats, panelTitle: m.panelTitle, ...(m.music ? { music: m.music } : {}), notes: m.notes, ...(m.start ? { start: { ...m.start } } : {}), ...(m.defeatSpot ? { defeatSpot: { ...m.defeatSpot } } : {}) };
+    const built: BuildingCampaign = { id: m.id, manifest: bm, tuning: rules, movement, terrain, conditions, zones, abilities, items, gear, runes, heroes, monsters, dropTables, encounters, maps, npcs, dialogue, illustrations, audio, events };
     return { campaign: null, status, building: built, errors, warnings: [...warnings, 'building campaign: validated and compiled, not playable'] };
   }
   const campaign: Campaign = {
@@ -723,6 +750,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     npcs,
     dialogue,
     illustrations,
+    audio,
     events,
   };
   return { campaign, status, errors, warnings };

@@ -1,6 +1,7 @@
 {
   "id": "myreshade",
   "name": "The Myreshade",
+  "music": "overland",
   "kind": "overland",
   "rows": [
     "TTTTTTTTTTT==TTTTTTTTTTT",

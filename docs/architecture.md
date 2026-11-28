@@ -38,11 +38,12 @@ Three layers (D-005):
 
 ```
 src/config.ts   constants only (screen size, tile size, panel sizes)
-src/campaign    zod + its own files            content types, schemas, compiler, registry, loader
+src/campaign    zod + its own files, audio/schema  content types, schemas, compiler, registry, loader
 src/rules       src/campaign                   pure rules engine (no Phaser, no art)
 src/platform    Phaser, config                 input hub, integer scaling
+src/audio       zod; WebAudio (engine, synth)  music and sound-effect formats, sequencer, chiptune synth, the audio service
 src/art         Phaser, config                 the art toolkit and generators
-src/ui          Phaser, art, platform          text, windows, menus, the dialogue box
+src/ui          Phaser, art, audio, platform   text, windows, menus, the dialogue box
 src/hud         Phaser, art, ui                the companion panel (its own Phaser game)
 src/engine      everything above               boot, session, saves, story events, scenes, battle glue
 ```
@@ -122,6 +123,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 | `partySize`, `guestSeats` | Five heroes and one guest seat for Ishetar (storyboard §4.6). |
 | `panelTitle = ""` | Companion-panel title when nothing better applies. |
 | `start` | `{ map, spot, party: [{ hero, level }], bag: { item: count }, flags }`: the new-game state. Playable only. |
+| `music` | Optional `{ title?, victory?, levelUp? }`: track ids (§12) for the title theme and the two jingles. |
 | `defeatSpot` | `{ map, spot }`: where the party wakes after a defeat if no defeat event moves it. Playable only. |
 | `notes = ""` | Free text. Stub and building only. |
 
@@ -217,7 +219,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 
 ### 3.7 Encounters (battle maps and waves)
 
-`encounters` (one file each): `{ id, name, backdrop, legend = {}, rows, heroStarts, guestStart?, difficulty?, party?, enemies, waves = [] }`.
+`encounters` (one file each): `{ id, name, backdrop, music?, legend = {}, rows, heroStarts, guestStart?, difficulty?, party?, enemies, waves = [] }`. `music` is a track id (§12) that starts with the battle.
 - `backdrop` is the cutaway's backdrop art id.
 - `heroStarts` are taken in party order; the guest uses `guestStart` or the next free start.
 - `difficulty` (`normal`, `hard` or `boss`; optional) is the tier the encounter is tuned as (power-curve §11.2). `party` (`[{ hero, level }]`; optional) is the party it is tuned for. Both are QA data: the game ignores them, and the real party fights. The balance runner (`qa/README.md`) judges an encounter against its tier's bands with its `party` (default: the campaign's start party, cut to the number of `heroStarts`); with no `difficulty` it only measures. `party` heroes must exist and the levels must be inside their growth tables.
@@ -226,7 +228,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 
 ### 3.8 Field maps: hubs and overland (D-055)
 
-`maps` (one file each): `{ id, name, kind: hub|overland, legend = {}, rows, patches = [], entities = [], spots = {} }`.
+`maps` (one file each): `{ id, name, kind: hub|overland, music?, legend = {}, rows, patches = [], entities = [], spots = {} }`. `music` is a track id (§12) that starts when the party is on the map; leaving it out lets the music carry on.
 - **Entities** are everything placed on the map: `{ id, kind: npc|object|marker, npc?, art?, at, facing = down, solid = true, when?, idle? }`. An `npc` entity names an NPC definition (its art and portrait come from there); an `object` is scenery with object art (shrine, sign); a `marker` is a character sprite with no NPC behind it, such as a monster pack that starts a battle. `when` is a story condition: the entity is shown only while it holds, re-checked after every story event (so a cleared pack disappears and comes back when its flag clears). `idle`: `step` (walk-cycle in place), `sway` (turns now and then), `none`. Defaults: npc `sway`, marker `step`, object `none`.
 - **Patches** are rows that replace part of the map while a condition holds: `{ when, at, rows }`. With entity `when`s, they make one hub that changes with the story (D-055) instead of copies per stage. Hub stages are a var, `stage:<map>`, set by the `setStage` action.
 - **Spots** are named positions for the start, warps and story moves: `{ x, y, facing = down }`.
@@ -546,7 +548,7 @@ The save-select card can show a chapter, but **the campaign format has no chapte
 `src/engine/settings.ts`. **PM call (D-081): settings are device-wide player preferences, so they live in one storage key, `ishetar:settings`, shared by every campaign and slot.** A player who turns battle animations off should not have to do it again per save, and an imported save must not overwrite the preferences of the device it lands on.
 
 ```ts
-interface Settings { skipCutaways: boolean; autoMessages: boolean; textSpeed: 'slow' | 'normal' | 'fast' | 'instant' }
+interface Settings { skipCutaways: boolean; autoMessages: boolean; textSpeed: 'slow' | 'normal' | 'fast' | 'instant'; musicVolume: VolumeLevel; sfxVolume: VolumeLevel } // VolumeLevel: 'off' | 'low' | 'medium' | 'high' (default medium)
 ```
 
 `settings.get()` is read by the scenes at the moment they need it (battle, cutaway, the text box); `settings.set(patch)` persists and notifies. The save-select list and the field's pause menu are the same builder (`scenes/settingsMenu.ts`), so they edit the same store. Bad or missing stored values fall back to the defaults.
@@ -599,3 +601,17 @@ Adding an optional field with a default is not a format change. Renaming or remo
 | A6 | **Shared texture memory between the two Phaser games.** | The panel generates its own copy of the textures (module review). Fine at this art size; revisit if boot time grows with the real cast. |
 | A7 | **Entity moves don't persist.** | `moveEntity` moves an NPC for the current visit only; a lasting change is a `when` variant of the entity (the hub-stage pattern). Add persisted positions only if a chapter needs them. |
 | A8 | **Seeing the scenes run.** | The scenes were rebuilt without a browser (the architect has no screen in this sprint). Logic is covered in Node (the story beats, the slice loop, saves, the compiler); the visual check is the PM's, then the screenshot gate in mini-phase 3. |
+
+---
+
+## 12. Audio (D-114)
+
+A first draft, never heard by its author when it was written (headless Chromium has no ears); the review page is how to listen. **No audio files: everything is generated by code from data.**
+
+- **Data** (`content/<campaign>/audio/`, validated by `src/audio/schema.ts` and the compiler, so the swap test holds): `music/<id>.json` is one tracker-style track (tempo, channels, patterns, order, loop point; `README.md` in the folder explains every field) and `sfx.json` holds the effects. The compiled campaign carries them as `Campaign.audio`. A map's or encounter's `music` and the manifest's `music.{title,victory,levelUp}` name tracks by id, and a missing track is a compile error. The engine asks for effects by a fixed set of names (`SFX_EVENTS`: `menuMove`, `confirm`, `cancel`, `hit`, `miss`, `crit`, `heal`, `levelUp`, `door`, `blip`); an effect the campaign does not define is silent.
+- **Code** (`src/audio/`): `notes.ts` (tokens, pure), `sequencer.ts` (flattens a track to events on a row grid; `scheduleWindow` returns the notes inside the next stretch of audio time and wraps at the loop point, pure and unit-tested), `synth.ts` (pulse by duty via PeriodicWave, triangle, saw, two-operator FM, noise drums; envelopes and vibrato), `engine.ts` (the `audio` service: a 40 ms timer tops up a 350 ms lookahead, so the audio clock does the timing), `offline.ts` (renders to samples for the review page's level check).
+- **Safe where there is no sound.** With no `AudioContext`, or under automation (`navigator.webdriver`, which the screenshot gate sets; `?audio=1` overrides), every call is a no-op, so screenshots are unchanged. Before the first gesture the context does not exist; `audio.unlock()` (the title's PRESS START, plus a first-gesture listener installed at boot) creates and resumes it, and music asked for earlier starts then.
+- **Wiring.** Title: PRESS START unlocks and starts the title theme (it plays on through save select). Field: entering a map starts its `music`; a cross-map warp plays `door`. Battle: the encounter's `music` starts with the battle; hits, crits, misses and heals play their effects; a victory stops the music and plays the victory jingle; a level gained plays the level-up jingle (the `levelUp` effect if the campaign names none); the text box blips as it types. Every `Menu` plays `menuMove`, `confirm` and `cancel`. Jingles duck the music rather than stopping it. A track already playing is never restarted by asking for it again.
+- **Settings** (§9.3): `musicVolume` and `sfxVolume`, off, low, medium (default) or high, in the settings menu. `levels.ts` maps them to bus gains.
+- **Listening:** `npm run dev`, then open `/audio.html`: every track and effect with a play button, and a Check button that renders offline and reports peak, loudness and silent share. `?campaign=<id>` picks the campaign.
+- **Tests:** `src/audio/audio.test.ts` (tokens, schema, sequencer timing and loops, the no-op engine, the Ishetar content).

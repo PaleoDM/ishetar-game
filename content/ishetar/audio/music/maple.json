@@ -1,0 +1,93 @@
+{
+  "id": "maple",
+  "name": "The Maple (title)",
+  "tempo": 64,
+  "rowsPerBeat": 2,
+  "patternRows": 16,
+  "channels": [
+    {
+      "id": "lead",
+      "voice": "pulse",
+      "duty": 0.5,
+      "volume": 0.42,
+      "gate": 0.92,
+      "envelope": {
+        "a": 0.02,
+        "d": 0.15,
+        "s": 0.7,
+        "r": 0.2
+      },
+      "vibrato": {
+        "rate": 5,
+        "depth": 16,
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "harp",
+      "voice": "pulse",
+      "duty": 0.25,
+      "volume": 0.26,
+      "gate": 0.5,
+      "envelope": {
+        "a": 0.003,
+        "d": 0.2,
+        "s": 0.2,
+        "r": 0.1
+      }
+    },
+    {
+      "id": "bass",
+      "voice": "triangle",
+      "volume": 0.6,
+      "gate": 0.95
+    },
+    {
+      "id": "pad",
+      "voice": "pulse",
+      "duty": 0.5,
+      "volume": 0.12,
+      "gate": 1,
+      "envelope": {
+        "a": 0.5,
+        "d": 0.3,
+        "s": 0.8,
+        "r": 0.6
+      }
+    }
+  ],
+  "patterns": {
+    "A": {
+      "lead": "G4 . B4 . D5 . . B4 | A4 . G4 . E4 . . .",
+      "harp": "G3 B3 D4 G4 D4 B3 D4 B3 | E3 G3 B3 E4 B3 G3 B3 G3",
+      "bass": "G2 . . . D3 . . . | E2 . . . B2 . . .",
+      "pad": "D4 . . . . . . . | B3 . . . . . . ."
+    },
+    "B": {
+      "lead": "E4 . G4 . C5 . . D5 | E5 . D5 . A4 . F#4 .",
+      "harp": "G3 C4 E4 G4 E4 C4 E4 C4 | A3 D4 F#4 A4 F#4 D4 F#4 D4",
+      "bass": "C3 . . . G2 . . . | D3 . . . A2 . . .",
+      "pad": "G3 . . . . . . . | A3 . . . . . . ."
+    },
+    "C": {
+      "lead": "D5 . G5 . . F#5 D5 B4 | B4 . C5 B4 G4 . E4 .",
+      "harp": "G3 B3 D4 G4 D4 B3 D4 B3 | E3 G3 B3 E4 B3 G3 B3 G3",
+      "bass": "G2 . . . D3 . . . | E2 . . . B2 . . .",
+      "pad": "D4 . . . . . . . | B3 . . . . . . ."
+    },
+    "D": {
+      "lead": "A4 . C5 . E5 . D5 C5 | D5 . A4 . F#4 . . .",
+      "harp": "A3 C4 E4 A4 E4 C4 E4 C4 | A3 D4 F#4 A4 F#4 D4 F#4 D4",
+      "bass": "A2 . . . E3 . . . | D3 . . . A2 . . .",
+      "pad": "E4 . . . . . . . | F#3 . . . . . . ."
+    }
+  },
+  "order": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "loopStart": 0,
+  "loop": true
+}

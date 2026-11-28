@@ -1,6 +1,7 @@
 {
   "id": "ishetar-town",
   "name": "Ishetar",
+  "music": "ishetar-town",
   "kind": "hub",
   "rows": [
     "TTTTT.TT.TT.RTT==TTRTTTRTTTTTT.T",

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { NATIVE_HEIGHT, NATIVE_WIDTH } from '../config';
+import { audio } from '../audio';
 import { input } from '../platform/input';
 import { FONT_CELL_W, PORTRAIT_H, PORTRAIT_W } from '../art/keys';
 import { C } from '../art/palette';
@@ -95,6 +96,7 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
 
     let i = 0;
     let shown = 0;
+    let lastShown = 0;
     let full = '';
     let blink = 0;
     let budget = 0;
@@ -138,6 +140,8 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
             while (shown < full.length && (full[shown - 1] === '\n' || full[shown - 1] === ' ')) shown++;
           }
           if (shown >= full.length) budget = 0;
+          if (shown > lastShown && Number.isFinite(charsPerTick()) && shown % 2 === 0) audio.playSfx('blip');
+          lastShown = shown;
           body.setText(full.slice(0, shown));
           if (shown >= full.length && choices && onLastPage()) openChoices();
         }

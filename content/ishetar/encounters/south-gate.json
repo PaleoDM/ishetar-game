@@ -1,6 +1,7 @@
 {
   "id": "south-gate",
   "name": "The South Gate",
+  "music": "battle",
   "backdrop": "field",
   "rows": [
     "WWTTTTTTTTTTTTTTTTTT",

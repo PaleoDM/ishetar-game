@@ -1,6 +1,7 @@
 {
   "id": "oracles-shrine",
   "name": "The Oracle's Shrine",
+  "music": "vessan",
   "backdrop": "field",
   "rows": [
     "RRRRRRRRRRRRRRRRRR",

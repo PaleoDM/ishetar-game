@@ -1,6 +1,7 @@
 {
   "id": "breached-hollow",
   "name": "The Breached Hollow",
+  "music": "battle",
   "backdrop": "field",
   "rows": [
     "TTTTTTTTTTTTTTTT",

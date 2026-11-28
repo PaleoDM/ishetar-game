@@ -1,0 +1,92 @@
+{
+  "id": "overland",
+  "name": "The open road (overland)",
+  "tempo": 132,
+  "rowsPerBeat": 2,
+  "patternRows": 16,
+  "channels": [
+    {
+      "id": "lead",
+      "voice": "pulse",
+      "duty": 0.25,
+      "volume": 0.36,
+      "gate": 0.8,
+      "envelope": {
+        "a": 0.005,
+        "d": 0.1,
+        "s": 0.7,
+        "r": 0.08
+      },
+      "vibrato": {
+        "rate": 6,
+        "depth": 12,
+        "delay": 0.2
+      }
+    },
+    {
+      "id": "arp",
+      "voice": "pulse",
+      "duty": 0.125,
+      "volume": 0.16,
+      "gate": 0.5
+    },
+    {
+      "id": "bass",
+      "voice": "saw",
+      "volume": 0.3,
+      "gate": 0.65
+    },
+    {
+      "id": "drums",
+      "voice": "noise",
+      "volume": 0.5
+    },
+    {
+      "id": "hats",
+      "voice": "noise",
+      "volume": 0.2
+    }
+  ],
+  "patterns": {
+    "A": {
+      "lead": "A4 . D5 F#5 A5 . F#5 D5 | E5 . C#5 E5 A5 . F#5 E5",
+      "arp": "D4 F#4 A4 F#4 D4 F#4 A4 F#4 | A3 C#4 E4 C#4 A3 C#4 E4 C#4",
+      "bass": "D2 D2 D3 D2 D2 D3 D2 A2 | A2 A2 A3 A2 A2 A3 A2 E3",
+      "drums": "k . s . k k s . | k . s . k . s k",
+      "hats": "h h h h h h h h | h h h h h h h o"
+    },
+    "B": {
+      "lead": "D5 . F#5 . B5 . A5 F#5 | G5 . B5 . G5 . D5 .",
+      "arp": "B3 D4 F#4 D4 B3 D4 F#4 D4 | G3 B3 D4 B3 G3 B3 D4 B3",
+      "bass": "B2 B2 B3 B2 B2 B3 B2 F#3 | G2 G2 G3 G2 G2 G3 G2 D3",
+      "drums": "k . s . k k s . | k . s . k . s k",
+      "hats": "h h h h h h h h | h h h h h h h o"
+    },
+    "C": {
+      "lead": "B4 . E5 . G5 . B5 . | D5 . G5 . B5 . G5 D5",
+      "arp": "E4 G4 B4 G4 E4 G4 B4 G4 | G3 B3 D4 B3 G3 B3 D4 B3",
+      "bass": "E2 E2 E3 E2 E2 E3 E2 B2 | G2 G2 G3 G2 G2 G3 G2 D3",
+      "drums": "k . s . k k s . | k . s . k . s k",
+      "hats": "h h h h h h h h | h h h h h h h o"
+    },
+    "D": {
+      "lead": "E5 . A5 . C#6 . A5 E5 | A5 . G5 . E5 . C#5 .",
+      "arp": "A3 C#4 E4 C#4 A3 C#4 E4 C#4 | A3 C#4 E4 C#4 A3 C#4 E4 C#4",
+      "bass": "A2 A2 A3 A2 A2 A3 A2 E3 | A2 A2 A3 A2 A2 A3 A2 E3",
+      "drums": "k . s . k k s . | k . s . s s s s",
+      "hats": "h h h h h h h h | h h h h h h h o"
+    }
+  },
+  "order": [
+    "A",
+    "B",
+    "A",
+    "B",
+    "C",
+    "D",
+    "A",
+    "D"
+  ],
+  "loopStart": 0,
+  "loop": true
+}

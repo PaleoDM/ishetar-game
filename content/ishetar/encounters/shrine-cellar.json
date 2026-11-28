@@ -1,6 +1,7 @@
 {
   "id": "shrine-cellar",
   "name": "The Shrine Cellar",
+  "music": "battle",
   "backdrop": "forest",
   "rows": [
     "XXXXXXXXXXXXXX",

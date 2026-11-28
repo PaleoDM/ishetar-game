@@ -7,6 +7,7 @@
   "levelCap": 10,
   "partySize": 5,
   "guestSeats": 1,
+  "music": { "title": "maple", "victory": "victory", "levelUp": "level-up" },
   "start": {
     "map": "ishetar-town",
     "spot": "start",
