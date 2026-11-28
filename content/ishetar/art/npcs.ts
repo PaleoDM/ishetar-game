@@ -177,12 +177,17 @@ export const NPC_LOOKS: Readonly<Record<string, NpcLook>> = {
   jora: { robe: [0x603018, 0x985828, 0xc88840, 0xf0b868], skin: [0x906040, 0xc08860], hair: [0x201010, 0x482018, 0x703828] },
   mickell: { robe: [0x184818, 0x307830, 0x58a850, 0x98d888], skin: [0xb87850, 0xe0a070], hair: [0x483018, 0x785028, 0xa88040] },
   rowena: { robe: [0x303878, 0x5058b8, 0x8090e8, 0xc0d0f8], skin: [0xd09878, 0xf8c8a0], hair: [0xa08020, 0xd8b038, 0xf8e080], trim: [0xe8b830, 0xf8e070] },
+  // Chapter 2 (stand-ins). Sprigg is also a guest hero: his map, battle and face art come from monsters.ts, so he gets no walker here, only the portrait.
+  pinto: { robe: [0x483020, 0x806040, 0xb89060, 0xe0c088], skin: [0xc08060, 0xf0b890], hair: [0x302018, 0x504030, 0x786048], trim: [0xa87820, 0xe8c040] },
+  sprigg: { robe: [0x404838, 0x607058, 0x90a088, 0xc8d8c0], skin: [0x808070, 0xb8b8a8], hair: [0xa8a8a0, 0xd8d8d0, 0xf8f8f0], trim: [0x806038, 0xc09860] },
+  kareth: { robe: [0x303038, 0x585868, 0x8890a0, 0xc0c8d8], skin: [0xa87858, 0xd8a880], hair: [0x585860, 0x909098, 0xc8c8d0], trim: [0xa87820, 0xe8c040] },
+  sproutling: { robe: [0x405030, 0x688050, 0x98b878, 0xd0e8b0], skin: [0x909880, 0xc8d0b8], hair: [0x586038, 0x88984c, 0xc0d078] },
   // Vessan and the ogre are monsters on the map; in dialogue they speak through these portraits.
   vessan: { robe: [0x585028, 0x889058, 0xc0b878, 0xf0e8b0], skin: [0xb0b080, 0xe0e0b0], hair: [0x908860, 0xd8d0a8, 0xf8f0d8], trim: [0x60c040, 0xa8f070] },
   ogre: { robe: [0x504030, 0x887858, 0xc8b890, 0xe8d8b8], skin: [0x985830, 0xc88850], hair: [0x302010, 0x504030, 0x706048], trim: [0xe03020, 0xf88060] },
 };
 /** The NPCs that get a map walker too (the monsters keep their own). */
-export const NPC_WALKERS: readonly string[] = Object.keys(NPC_LOOKS).filter((id) => id !== 'vessan' && id !== 'ogre');
+export const NPC_WALKERS: readonly string[] = Object.keys(NPC_LOOKS).filter((id) => id !== 'vessan' && id !== 'ogre' && id !== 'sprigg');
 export const NPC_IDS: readonly string[] = Object.keys(NPC_LOOKS);
 
 export const npcPalette = (id: string): Palette => {

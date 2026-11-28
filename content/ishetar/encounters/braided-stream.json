@@ -1,0 +1,97 @@
+{
+  "id": "braided-stream",
+  "name": "The Braided Stream",
+  "backdrop": "forest",
+  "rows": [
+    "TTTTTTTTTTTTTTTT",
+    "T..,..~~~~...,.T",
+    "...r..~~~~.f....",
+    "......bbbb.....r",
+    "..f...~~~~......",
+    ".,....~~~~..r...",
+    "......~~~~......",
+    "..r...bbbb...f..",
+    "......~~~~.,....",
+    ".f....~~~~......",
+    "T..,..~~~~...,.T",
+    "TTTTTTTTTTTTTTTT"
+  ],
+  "heroStarts": [
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    }
+  ],
+  "difficulty": "boss",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 3
+    },
+    {
+      "hero": "azrael",
+      "level": 3
+    },
+    {
+      "hero": "lyra",
+      "level": 3
+    },
+    {
+      "hero": "thump",
+      "level": 3
+    },
+    {
+      "hero": "rooker",
+      "level": 3
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "ghoul",
+      "x": 11,
+      "y": 3,
+      "awake": true
+    },
+    {
+      "monster": "ghoul",
+      "x": 11,
+      "y": 7,
+      "awake": true
+    },
+    {
+      "monster": "ghast",
+      "x": 12,
+      "y": 4,
+      "awake": true
+    },
+    {
+      "monster": "ghast",
+      "x": 12,
+      "y": 6,
+      "awake": true
+    },
+    {
+      "monster": "kareths-lieutenant",
+      "x": 13,
+      "y": 5,
+      "awake": true,
+      "tag": "lieutenant"
+    }
+  ]
+}

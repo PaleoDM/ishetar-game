@@ -116,5 +116,34 @@
     "name": "Ogre",
     "art": "ogre",
     "description": "One of the ogres of the hunting paths, branded with celestial and infernal marks. Wants his toll."
+  },
+  {
+    "id": "pinto",
+    "name": "Pinto Gambino",
+    "art": "pinto",
+    "description": "A hapless halfling merchant and the party's punching bag. He carries a box he cannot speak about, and stays with the vegepygmies."
+  },
+  {
+    "id": "sprigg",
+    "name": "Elder Sprigg",
+    "art": "sprigg",
+    "services": [
+      "rest",
+      "save",
+      "relearner"
+    ],
+    "description": "A vegepygmy elder who wants his people made citizens of Ishetar. Fights beside the party in the Breached Hollow. The relearner stand-in for Chapter 2."
+  },
+  {
+    "id": "kareth",
+    "name": "Kareth Varn",
+    "art": "kareth",
+    "description": "The Warden Unyielding. A paladin hung on a pike by an oath no one could break."
+  },
+  {
+    "id": "sproutling",
+    "name": "Sproutling",
+    "art": "sproutling",
+    "description": "A young vegepygmy, curious and loud."
   }
 ]

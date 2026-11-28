@@ -1,0 +1,82 @@
+[
+  {
+    "id": "c2-b4-start",
+    "lines": [
+      {
+        "text": "The Breached Hollow lies under a bruised dusk. Furrows run dark, and the farmsteads shake with starspawn."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Behind me, all of you. No. In front. Fight where I point."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Understood. Mostly."
+      }
+    ]
+  },
+  {
+    "id": "c2-b4-shadows",
+    "lines": [
+      {
+        "text": "More shapes peel off the dark, aiming for the heroes' backs."
+      }
+    ]
+  },
+  {
+    "id": "c2-hollow-after",
+    "lines": [
+      {
+        "text": "The last starspawn collapses. Among the ruined furrows lies a dented breastplate, gold under the grime: the Dawncatcher."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Kareth's plate."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "My people are safe. Thank you. Now I must go and count them."
+      }
+    ]
+  },
+  {
+    "id": "c2-camp",
+    "lines": [
+      {
+        "text": "That night, the party makes camp. Sprigg has gone home to his fires."
+      },
+      {
+        "speaker": "rooker",
+        "text": "You charged in alone. Again."
+      },
+      {
+        "speaker": "azrael",
+        "text": "It worked."
+      },
+      {
+        "speaker": "rooker",
+        "text": "So does falling down stairs."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Do you ever doubt the Dawnfather?"
+      },
+      {
+        "speaker": "vicas",
+        "text": "Daily. He keeps answering anyway."
+      },
+      {
+        "speaker": "thump",
+        "text": "The moon is thin tonight."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Is that bad?"
+      },
+      {
+        "speaker": "thump",
+        "text": "No. She is saving it up."
+      }
+    ]
+  }
+]

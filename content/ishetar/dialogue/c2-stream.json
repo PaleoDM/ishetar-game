@@ -1,0 +1,101 @@
+[
+  {
+    "id": "c2-stream-before",
+    "lines": [
+      {
+        "text": "At the Braided Stream, the water runs in strands over black stone. A figure burns on the far bank."
+      },
+      {
+        "label": "Lieutenant",
+        "text": "Halt. No one crosses the Warden's ford."
+      },
+      {
+        "speaker": "vicas",
+        "text": "We carry his relics."
+      },
+      {
+        "label": "Lieutenant",
+        "text": "The Warden does not fall. Turn back."
+      },
+      {
+        "speaker": "lyra",
+        "text": "He has been waiting for you to stand down."
+      }
+    ]
+  },
+  {
+    "id": "c2-douse",
+    "lines": [
+      {
+        "text": "The lieutenant knits himself together once more. Lyra steps in under his blade and pours out Vespa's last holy water."
+      },
+      {
+        "text": "The flames hiss, and do not return."
+      }
+    ]
+  },
+  {
+    "id": "c2-eulogy",
+    "lines": [
+      {
+        "text": "The fire is gone. The dead around the stream stand with their hands open, waiting."
+      },
+      {
+        "speaker": "vicas",
+        "text": "He rose before dawn. He kept bad puns and good bread. He stood a watch for strangers' sake, and was loud at weddings."
+      },
+      {
+        "text": "For a moment the stream shows what they were: a baker, a drummer, a shepherd with a limp. An ordinary life, well lived."
+      },
+      {
+        "text": "The lieutenant's blackened spear lies bright on the stones: Verity's Edge."
+      }
+    ]
+  },
+  {
+    "id": "c2-plume",
+    "lines": [
+      {
+        "text": "Thump plants a warrior's plume on the bank. It takes root in the ash."
+      }
+    ]
+  },
+  {
+    "id": "c2-kareth-rests",
+    "lines": [
+      {
+        "text": "They carry the helm, the plate and the spear to the pike. Kareth looks at all three."
+      },
+      {
+        "speaker": "kareth",
+        "text": "The oath is heavy. Not to carry. To set down."
+      },
+      {
+        "speaker": "kareth",
+        "text": "I can set it down."
+      },
+      {
+        "text": "He lets go of the pike. He is a man, then a breath, then the morning."
+      },
+      {
+        "text": "A legionnaire's skull rolls from the ash and clacks to attention."
+      },
+      {
+        "label": "Bucephalus",
+        "text": "Sir! I would like to serve. If it is no trouble. I have no legs."
+      }
+    ]
+  },
+  {
+    "id": "c2-ending",
+    "lines": [
+      {
+        "text": "The young vegepygmies are already packing seed. They will follow the party home before the snows."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Go well. We have a great deal of winter to carry."
+      }
+    ]
+  }
+]

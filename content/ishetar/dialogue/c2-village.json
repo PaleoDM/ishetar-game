@@ -1,0 +1,111 @@
+[
+  {
+    "id": "c2-village-arrive",
+    "lines": [
+      {
+        "text": "Gray-green figures weed neat rows under glass lanterns: winter crops, in an autumn crater."
+      },
+      {
+        "text": "Thump takes out a reed pipe and plays. Sproutlings pour out of the furrows to listen."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Visitors who play music. Good. Visitors who bring meat? Better."
+      },
+      {
+        "text": "A sproutling challenges Azrael to a wrestling match. He loses in four seconds."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Again."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Come, sit by the fire. Let us talk of winter."
+      }
+    ]
+  },
+  {
+    "id": "c2-oath-deal",
+    "lines": [
+      {
+        "speaker": "sprigg",
+        "text": "Salted meat, every cold season. In return, our winter crops, and a place behind your walls. Citizens, not guests."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Citizenship for vegetables. I have signed worse."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Say it as if you mean it. In the Vale, a spoken oath burns in."
+      },
+      {
+        "text": "Rooker and Sprigg clasp hands. A brand glows on each palm, and fades to a pale scar."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Ah. That is not ink."
+      }
+    ]
+  },
+  {
+    "id": "c2-pinto-stays",
+    "lines": [
+      {
+        "text": "Pinto sets his iron box down beside the fire and sits."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "He may stay. A man who cannot lie makes an honest neighbor."
+      },
+      {
+        "speaker": "pinto",
+        "text": "Mm. (He looks, for once, relieved.)"
+      }
+    ]
+  },
+  {
+    "id": "c2-sprigg-greet",
+    "lines": [
+      {
+        "speaker": "sprigg",
+        "text": "The mushrooms keep watch. Rest, if you need it."
+      }
+    ]
+  },
+  {
+    "id": "c2-sprout-a",
+    "lines": [
+      {
+        "speaker": "sproutling",
+        "text": "Sprigg says skyrocks bring worms. I think it is a story. Mostly a story."
+      }
+    ]
+  },
+  {
+    "id": "c2-sprout-b",
+    "lines": [
+      {
+        "speaker": "sproutling",
+        "text": "Will Ishetar have a river? We like rivers. Our feet get thirsty."
+      }
+    ]
+  },
+  {
+    "id": "c2-pinto-village",
+    "lines": [
+      {
+        "speaker": "pinto",
+        "text": "Mm! Mm-mm."
+      },
+      {
+        "text": "He is trying very hard to say something kind."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "He says the soup is good. I believe him."
+      }
+    ]
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "dawncatcher",
+    "name": "The Dawncatcher",
+    "traits": [
+      {
+        "kind": "immune",
+        "conditions": [
+          "poisoned"
+        ]
+      }
+    ],
+    "description": "Kareth's breastplate, gold under the Hollow's grime. Poison finds no purchase on it."
+  },
+  {
+    "id": "warden-helm",
+    "name": "The Warden's Helm",
+    "traits": [
+      {
+        "kind": "immune",
+        "conditions": [
+          "held"
+        ]
+      }
+    ],
+    "description": "The helm the Helm-Faced Pool gave up. It stands against paralysis."
+  },
+  {
+    "id": "verity-edge",
+    "name": "Verity's Edge",
+    "traits": [
+      {
+        "kind": "crit-range",
+        "min": 19
+      }
+    ],
+    "description": "Kareth's spear, the last of his relics. It finds the truth of a thing, and strikes true on 19 or 20."
+  }
+]

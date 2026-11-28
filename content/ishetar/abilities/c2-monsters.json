@@ -1,0 +1,126 @@
+[
+  {
+    "id": "grue-gnash",
+    "name": "Gnash",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "1+1d4",
+    "description": "A frantic bite from a bloated starspawn."
+  },
+  {
+    "id": "mangler-rend",
+    "name": "Four-Armed Rend",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "2+1d4",
+    "description": "Four arms, four chances to tear."
+  },
+  {
+    "id": "seer-gaze",
+    "name": "Cold Gaze",
+    "verb": "damage",
+    "shape": "single",
+    "range": 3,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "bolt",
+    "damage": "1+1d4",
+    "description": "A beam of starlight from range 3."
+  },
+  {
+    "id": "ghoul-claw",
+    "name": "Numbing Claw",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "1d4+1",
+    "description": "A rotting claw. A hit may Hold for 1 turn.",
+    "condition": {
+      "id": "held",
+      "turns": 1
+    }
+  },
+  {
+    "id": "ghast-claw",
+    "name": "Stench Claw",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "1+1d4",
+    "description": "A claw and a reek that locks the limbs. May Hold for 1 turn.",
+    "condition": {
+      "id": "held",
+      "turns": 1
+    }
+  },
+  {
+    "id": "lieutenant-sword",
+    "name": "Ember Blade",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "2+1d6",
+    "description": "A burning sword in a dead hand."
+  },
+  {
+    "id": "lieutenant-fireball",
+    "name": "Fireball",
+    "verb": "damage",
+    "shape": "cone",
+    "range": 3,
+    "cost": 4,
+    "roll": "save",
+    "target": "direction",
+    "friendlyFire": "enemies",
+    "fx": "burst",
+    "damage": "2+1d6",
+    "description": "A cone of fire. Failed save: Burning 2 turns.",
+    "condition": {
+      "id": "burning",
+      "turns": 2
+    }
+  },
+  {
+    "id": "lieutenant-rekindle",
+    "name": "Rekindle",
+    "verb": "heal",
+    "shape": "self",
+    "range": 0,
+    "cost": 3,
+    "roll": "none",
+    "target": "self",
+    "friendlyFire": "allies",
+    "fx": "none",
+    "heal": "5+1d4",
+    "description": "The flames knit the bones back together. Holy water ends it for good."
+  }
+]

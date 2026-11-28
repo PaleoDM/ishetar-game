@@ -1,0 +1,206 @@
+{
+  "id": "red-vale",
+  "name": "The Red Vale",
+  "kind": "overland",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "T~~~~~~~~~~~bb~~~~~~~~~~~T",
+    "T~~~~~~~~~~~bb~~~~~~~~~~~T",
+    "T~~~~~~~~~~~bb~~~~~~~~~~~T",
+    "TTTTTTTTTTTT=TTTTTTTTTTTTT",
+    "T...........==...........T",
+    "T...........==...........T",
+    "T...........==...,.......T",
+    "T.......,...==...........T",
+    "T...........==...........T",
+    "T...........==...........T",
+    "TTTTTTTTTTTT=TTTTTTTTTTTTT",
+    "T...~~~~~...==...........T",
+    "T...~~~~~...==...........T",
+    "T...~~~~~...==...........T",
+    "T...~~~~~...==.......,...T",
+    "T...........==...........T",
+    "T...........==...........T",
+    "TTTTTTTTTTTT=TTTTTTTTTTTTT",
+    "T...........==...........T",
+    "T....,......==...........T",
+    "T...rrrrrrr.==...........T",
+    "T...rrrrrrr.==....,......T",
+    "T...rrrrrrr.==...........T",
+    "T...rrrrrrr.==============",
+    "T...rrrrrrr.==============",
+    "T...rrrrrrr.==...........T",
+    "T...rrrrrrr.==...........T",
+    "T...........==......f....T",
+    "TTTTTTTTTTTT=TTTTTTTTTTTTT",
+    "T...........==...........T",
+    "T...f....,..==...........T",
+    "T...........==...........T",
+    "T..,........==......,....T",
+    "T...........==...........T",
+    "T....,......==..,........T",
+    "T.......f...==.......f...T",
+    "T..f........==...f.......T",
+    "T...........==...........T",
+    "T...........==...........T"
+  ],
+  "entities": [
+    {
+      "id": "offering-vale",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 10,
+        "y": 36
+      }
+    },
+    {
+      "id": "sign-village",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 16,
+        "y": 23
+      }
+    },
+    {
+      "id": "crater-glint",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 7,
+        "y": 24
+      }
+    },
+    {
+      "id": "obelisk",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 15,
+        "y": 14
+      }
+    },
+    {
+      "id": "banner-dead",
+      "kind": "marker",
+      "art": "ghoul",
+      "at": {
+        "x": 12,
+        "y": 29
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "banner_done"
+      }
+    },
+    {
+      "id": "devil-pack",
+      "kind": "marker",
+      "art": "imp",
+      "at": {
+        "x": 12,
+        "y": 18
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "pike_done"
+      }
+    },
+    {
+      "id": "kareth",
+      "kind": "npc",
+      "npc": "kareth",
+      "at": {
+        "x": 21,
+        "y": 14
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "pike_done"
+          },
+          {
+            "notFlag": "ch2_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pool-spirits",
+      "kind": "marker",
+      "art": "divine-wisp",
+      "at": {
+        "x": 12,
+        "y": 11
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "b4_done"
+      }
+    },
+    {
+      "id": "stream-marker",
+      "kind": "marker",
+      "art": "lieutenant",
+      "at": {
+        "x": 12,
+        "y": 4
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "flag": "b4_done"
+          },
+          {
+            "notFlag": "b5_done"
+          }
+        ]
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 12,
+      "y": 38,
+      "facing": "up"
+    },
+    "vale-gate": {
+      "x": 24,
+      "y": 24,
+      "facing": "left"
+    },
+    "offering-front": {
+      "x": 10,
+      "y": 35,
+      "facing": "down"
+    },
+    "beyond-banner": {
+      "x": 12,
+      "y": 28,
+      "facing": "up"
+    },
+    "beyond-devils": {
+      "x": 12,
+      "y": 17,
+      "facing": "up"
+    },
+    "beyond-pool": {
+      "x": 12,
+      "y": 10,
+      "facing": "up"
+    },
+    "stream-bank": {
+      "x": 12,
+      "y": 5,
+      "facing": "up"
+    },
+    "camp": {
+      "x": 14,
+      "y": 9,
+      "facing": "down"
+    }
+  }
+}

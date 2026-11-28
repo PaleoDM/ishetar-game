@@ -180,6 +180,26 @@
       "when": {
         "flag": "surgery_done"
       }
+    },
+    {
+      "id": "pinto",
+      "kind": "npc",
+      "npc": "pinto",
+      "at": {
+        "x": 19,
+        "y": 14
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "ch1_done"
+          },
+          {
+            "notFlag": "pinto_stays"
+          }
+        ]
+      }
     }
   ],
   "spots": {

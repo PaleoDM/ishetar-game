@@ -1,0 +1,131 @@
+{
+  "id": "breached-hollow",
+  "name": "The Breached Hollow",
+  "backdrop": "field",
+  "rows": [
+    "TTTTTTTTTTTTTTTT",
+    "T..,..OOO....,.T",
+    "...f..OOO..r....",
+    "..r...WDW.....f.",
+    "...,....,..OOO..",
+    "f....rr.....WDW.",
+    "..,...........f.",
+    "...f..OOO.r.....",
+    "r.....WDW....,..",
+    "..,.....f.....r.",
+    "T.....,.....,..T",
+    "TTTTTTTTTTTTTTTT"
+  ],
+  "heroStarts": [
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 7
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 7
+    }
+  ],
+  "difficulty": "hard",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 2
+    },
+    {
+      "hero": "azrael",
+      "level": 2
+    },
+    {
+      "hero": "lyra",
+      "level": 2
+    },
+    {
+      "hero": "thump",
+      "level": 2
+    },
+    {
+      "hero": "rooker",
+      "level": 2
+    },
+    {
+      "hero": "sprigg",
+      "level": 2
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "grue",
+      "x": 9,
+      "y": 3,
+      "awake": true
+    },
+    {
+      "monster": "grue",
+      "x": 9,
+      "y": 8,
+      "awake": true
+    },
+    {
+      "monster": "grue",
+      "x": 10,
+      "y": 6,
+      "awake": true
+    },
+    {
+      "monster": "mangler",
+      "x": 12,
+      "y": 3,
+      "awake": true
+    },
+    {
+      "monster": "mangler",
+      "x": 12,
+      "y": 9,
+      "awake": true
+    },
+    {
+      "monster": "star-seer",
+      "x": 14,
+      "y": 6,
+      "awake": true
+    }
+  ],
+  "waves": [
+    {
+      "id": "shadows",
+      "trigger": {
+        "type": "round",
+        "round": 3
+      },
+      "enemies": [
+        {
+          "monster": "grue",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "monster": "grue",
+          "x": 4,
+          "y": 9
+        }
+      ]
+    }
+  ]
+}

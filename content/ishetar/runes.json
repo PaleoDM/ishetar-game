@@ -1,3 +1,23 @@
 [
-  { "id": "rune-of-resolve", "name": "Rune of Resolve", "stat": "resilience", "amount": 1, "description": "+1 Resilience. Left behind when Vessan fell." }
+  {
+    "id": "rune-of-resolve",
+    "name": "Rune of Resolve",
+    "stat": "resilience",
+    "amount": 1,
+    "description": "+1 Resilience. Left behind when Vessan fell."
+  },
+  {
+    "id": "rune-of-the-crater",
+    "name": "Rune of the Crater",
+    "stat": "defense",
+    "amount": 1,
+    "description": "+1 Defense. A meteor's old heat, found in the Red Vale."
+  },
+  {
+    "id": "rune-of-release",
+    "name": "Rune of Release",
+    "stat": "resilience",
+    "amount": 1,
+    "description": "+1 Resilience. Left behind when Kareth Varn laid down his oath."
+  }
 ]

@@ -1,0 +1,187 @@
+[
+  {
+    "id": "c2-vale-arrive",
+    "lines": [
+      {
+        "text": "The Red Vale: a crater wide as a town, rimmed in russet stone. Promises spoken here bind like iron."
+      },
+      {
+        "speaker": "pinto",
+        "text": "Mm! Mm-mm."
+      },
+      {
+        "speaker": "vicas",
+        "text": "His oath at work. Choose your words carefully in this place."
+      }
+    ]
+  },
+  {
+    "id": "c2-banner",
+    "lines": [
+      {
+        "text": "A hand bursts from the soil and hurls a rusted dagger at Azrael."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Fair throw."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Rest. You are not forgotten."
+      },
+      {
+        "text": "Her holy symbol flares. The banner's buried dead slump back into the earth, one rank at a time."
+      },
+      {
+        "speaker": "thump",
+        "text": "This soil is glass and cinder. A great stone fell here, long ago. The Vale is a crater."
+      }
+    ]
+  },
+  {
+    "id": "c2-crater-glint",
+    "lines": [
+      {
+        "text": "Half-buried in the crater floor, a stone hums with the meteor's old heat."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Take it. It has been waiting a very long time to be useful."
+      }
+    ]
+  },
+  {
+    "id": "c2-pike-field",
+    "lines": [
+      {
+        "text": "The path through Pike Field is lined with feathered shapes, picking at the ground."
+      },
+      {
+        "speaker": "thump",
+        "text": "Those are not vultures."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Devils in borrowed plumage."
+      },
+      {
+        "text": "Thump calls down a column of moonlight. Vicas hauls a screeching devil into it by the tail. It sheds its feathers and its lie, and burns."
+      },
+      {
+        "text": "Beyond the field, a man in ruined plate hangs from a pike. His eyes open."
+      },
+      {
+        "speaker": "kareth",
+        "text": "Living. Walking. Talking. How?"
+      },
+      {
+        "speaker": "lyra",
+        "text": "We might ask you the same."
+      },
+      {
+        "speaker": "kareth",
+        "text": "I swore an oath that no one could break. Not even a queen of devils. Come closer. I have little else to do."
+      }
+    ]
+  },
+  {
+    "id": "c2-kareth-wait",
+    "lines": [
+      {
+        "speaker": "kareth",
+        "text": "The obelisk. Read it before you read me."
+      },
+      {
+        "speaker": "kareth",
+        "text": "Its first line is Zariel's. The second is wiser."
+      }
+    ]
+  },
+  {
+    "id": "c2-kareth-after",
+    "lines": [
+      {
+        "speaker": "kareth",
+        "text": "My lieutenant still holds the ford, down at the stream. He never learned I had fallen."
+      },
+      {
+        "speaker": "kareth",
+        "text": "Be kind to him. Then be quick."
+      }
+    ]
+  },
+  {
+    "id": "c2-obelisk",
+    "lines": [
+      {
+        "text": "Two inscriptions cut into the black obelisk. The upper one is Zariel's edict: no oath sworn here may be broken. Beneath it, in a small, careful hand, a vegepygmy warning."
+      },
+      {
+        "text": "When a skyrock falls again, the worms will follow."
+      },
+      {
+        "speaker": "vicas",
+        "text": "A curse and a prophecy, on one stone."
+      }
+    ]
+  },
+  {
+    "id": "c2-skyrock",
+    "lines": [
+      {
+        "text": "They camp beside the obelisk. In the dead of night a streak of fire crosses the sky and falls south, beyond the ridge."
+      },
+      {
+        "speaker": "thump",
+        "text": "That landed in the Hollow."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Then that is where we are going."
+      }
+    ]
+  },
+  {
+    "id": "c2-pool",
+    "lines": [
+      {
+        "text": "The Helm-Faced Pool shows each of them a worse version of themselves, grinning."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Nice try."
+      },
+      {
+        "speaker": "rooker",
+        "text": "I have seen my own face in worse light."
+      },
+      {
+        "text": "The reflections go still. A helm rises from the water and settles into Lyra's hands."
+      },
+      {
+        "label": "Pool",
+        "text": "Go south, to the Hollow. The starspawn are at the farms. This very morning."
+      }
+    ]
+  },
+  {
+    "id": "c2-sprigg-joins",
+    "lines": [
+      {
+        "text": "Reeds part, and Elder Sprigg bursts out, a staff in one hand and murder in his eyes."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "The worms! My elders warned us. They are in my people's fields!"
+      },
+      {
+        "speaker": "lyra",
+        "text": "Then we go together."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Together. Hurry."
+      }
+    ]
+  }
+]

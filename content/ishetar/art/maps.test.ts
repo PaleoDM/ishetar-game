@@ -40,8 +40,8 @@ const maps = Object.values(import.meta.glob('../maps/*.json', { eager: true, imp
 const encounters = Object.values(import.meta.glob('../encounters/*.json', { eager: true, import: 'default' }) as Record<string, Layout>);
 
 describe('ishetar maps and battle layouts', () => {
-  it('has the Chapter 1 field maps', () => {
-    expect(maps.map((m) => m.id).sort()).toEqual(['ishetar-town', 'shrine-road']);
+  it('has the Chapter 1 and 2 field maps', () => {
+    expect(maps.map((m) => m.id).sort()).toEqual(['ishetar-town', 'red-vale', 'shrine-road', 'vegepygmy-village']);
   });
 
   for (const l of [...maps, ...encounters]) {
@@ -62,7 +62,8 @@ describe('ishetar maps and battle layouts', () => {
   it('every named spot is walkable and reachable from the start of each field map', () => {
     for (const m of maps) {
       const start = m.id === 'ishetar-town' ? m.spots!.start : m.spots!['from-town'];
-      const solid = new Set((m.entities ?? []).filter((e) => e.kind !== 'npc').map((e) => `${e.at.x},${e.at.y}`));
+      // story gates (a marker with a `when`) are open once their beat is done; the Red Vale's own test holds them shut
+      const solid = new Set((m.entities ?? []).filter((e) => e.kind !== 'npc' && !(m.id === 'red-vale' && e.when)).map((e) => `${e.at.x},${e.at.y}`));
       const r = reach(m, start, solid);
       for (const [id, p] of Object.entries(m.spots!)) {
         if (solid.has(`${p.x},${p.y}`)) continue; // an entity stands on it (the ogre toll's own spot)
@@ -89,5 +90,29 @@ describe('ishetar maps and battle layouts', () => {
       for (const p of e.heroStarts!) expect(r.has(`${p.x},${p.y}`), `${e.id} hero start ${p.x},${p.y}`).toBe(true);
       for (const f of foes) expect(r.has(`${f.x},${f.y}`) || walkable(e, f.x, f.y), `${e.id} ${f.monster} ${f.x},${f.y}`).toBe(true);
     }
+  });
+
+  it('the Red Vale gates hold: nothing past a gate can be reached around it, and each opens in story order', () => {
+    const m = maps.find((x) => x.id === 'red-vale')!;
+    const ent = (id: string) => m.entities!.find((e) => e.id === id)!.at;
+    const gates = ['banner-dead', 'devil-pack', 'pool-spirits', 'stream-marker'];
+    const held = new Set(gates.map((g) => `${ent(g).x},${ent(g).y}`));
+    const at = (id: string) => `${m.spots![id].x},${m.spots![id].y}`;
+    const shut = reach(m, m.spots!['from-town'], held);
+    expect(shut.has(at('beyond-banner'))).toBe(false);
+    expect(shut.has(at('beyond-devils'))).toBe(false);
+    expect(shut.has(at('stream-bank'))).toBe(false);
+    // open them in order
+    let open = new Set(held);
+    for (const [g, next] of [['banner-dead', 'beyond-banner'], ['devil-pack', 'beyond-devils'], ['pool-spirits', 'beyond-pool'], ['stream-marker', 'stream-bank']]) {
+      open.delete(`${ent(g).x},${ent(g).y}`);
+      expect(reach(m, m.spots!['from-town'], open).has(at(next)), next).toBe(true);
+    }
+    // the village road is reachable only past the banner
+    const village = { x: 24, y: 24 };
+    expect(shut.has(`${village.x},${village.y}`)).toBe(false);
+    open = new Set(held);
+    open.delete(`${ent('banner-dead').x},${ent('banner-dead').y}`);
+    expect(reach(m, m.spots!['from-town'], open).has(`${village.x},${village.y}`)).toBe(true);
   });
 });

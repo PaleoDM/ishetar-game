@@ -229,9 +229,11 @@ describe('validation errors', () => {
 
     it('has the five heroes as data (Q-5, heroes.md)', () => {
       const b = compileBuilding(buildingFiles()).building!;
-      expect(Object.keys(b.heroes).sort()).toEqual(['azrael', 'lyra', 'rooker', 'thump', 'vicas']);
+      // guest heroes (Sprigg, Chapter 2) are not part of the five
+      const five = Object.values(b.heroes).filter((h) => !h.guest);
+      expect(five.map((h) => h.id).sort()).toEqual(['azrael', 'lyra', 'rooker', 'thump', 'vicas']);
       const abilityCount: Record<string, number> = { vicas: 10, azrael: 10, thump: 10, lyra: 11, rooker: 11 }; // heroes.md: ten, ten, ten, eleven, eleven
-      for (const h of Object.values(b.heroes)) {
+      for (const h of five) {
         expect(h.growth).toHaveLength(b.manifest.levelCap);
         expect(h.learnset).toHaveLength(abilityCount[h.id]);
         for (const l of h.learnset) expect(b.abilities[l.abilityId], `${h.id} learns ${l.abilityId}`).toBeDefined();

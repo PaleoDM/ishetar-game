@@ -1,0 +1,119 @@
+[
+  {
+    "id": "c2-pinto-first",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "pinto"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "ch1_done"
+        },
+        {
+          "notFlag": "send_off_seen"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "pinto",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c2-send-off"
+      },
+      {
+        "do": "say",
+        "dialogue": "c2-pinto-box"
+      },
+      {
+        "do": "giveItem",
+        "item": "holy-water"
+      },
+      {
+        "do": "setFlag",
+        "flag": "send_off_seen"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "rowena",
+          "text": "Shall the cart roll for the Red Vale?"
+        },
+        "choices": [
+          {
+            "label": "Set out",
+            "then": [
+              {
+                "do": "setFlag",
+                "flag": "ch2_started"
+              },
+              {
+                "do": "warp",
+                "map": "red-vale",
+                "spot": "from-town"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2-pinto-again",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "pinto"
+    },
+    "when": {
+      "flag": "send_off_seen"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "pinto",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c2-pinto-again"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "rowena",
+          "text": "Shall the cart roll for the Red Vale?"
+        },
+        "choices": [
+          {
+            "label": "Set out",
+            "then": [
+              {
+                "do": "setFlag",
+                "flag": "ch2_started"
+              },
+              {
+                "do": "warp",
+                "map": "red-vale",
+                "spot": "from-town"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": []
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -245,6 +245,99 @@
       "map": "map-rowena",
       "portrait": "face-rowena-lg",
       "placeholder": true
+    },
+    "grue": {
+      "map": "map-grue",
+      "battle": "bat-grue",
+      "face": "face-grue",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "mangler": {
+      "map": "map-mangler",
+      "battle": "bat-mangler",
+      "face": "face-mangler",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "star-seer": {
+      "map": "map-star-seer",
+      "battle": "bat-star-seer",
+      "face": "face-star-seer",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "ghoul": {
+      "map": "map-ghoul",
+      "battle": "bat-ghoul",
+      "face": "face-ghoul",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "ghast": {
+      "map": "map-ghast",
+      "battle": "bat-ghast",
+      "face": "face-ghast",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "lieutenant": {
+      "map": "map-lieutenant",
+      "battle": "bat-lieutenant",
+      "face": "face-lieutenant",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "sprigg": {
+      "map": "map-sprigg",
+      "battle": "bat-sprigg",
+      "face": "face-sprigg",
+      "portrait": "face-sprigg-lg",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "pinto": {
+      "map": "map-pinto",
+      "portrait": "face-pinto-lg",
+      "placeholder": true
+    },
+    "kareth": {
+      "map": "map-kareth",
+      "portrait": "face-kareth-lg",
+      "placeholder": true
+    },
+    "sproutling": {
+      "map": "map-sproutling",
+      "portrait": "face-sproutling-lg",
+      "placeholder": true
     }
   },
   "objects": {

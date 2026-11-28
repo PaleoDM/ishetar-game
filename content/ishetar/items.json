@@ -1,7 +1,57 @@
 [
-  { "id": "potion", "name": "Potion", "rarity": "common", "heal": "10", "revives": true, "description": "Restores 10 HP. Revives the fallen." },
-  { "id": "ether", "name": "Ether", "rarity": "common", "restoreMana": "5", "description": "Restores 5 Mana or Ki." },
-  { "id": "antidote", "name": "Antidote", "rarity": "common", "cleanse": { "count": "all", "ids": ["poisoned"] }, "description": "Cures poison." },
-  { "id": "quetzi-boon", "name": "Quetzi's Boon", "kind": "tonic", "rarity": "rare", "condition": { "id": "blessed", "turns": 3 }, "field": false, "description": "A one-time blessing from the couatl: +2 Attack and Resilience for 3 turns. Use it in battle, when it matters most." },
-  { "id": "hound-heart", "name": "Hound's Heart", "kind": "key", "rarity": "uncommon", "field": false, "description": "Still warm. A fire that burns holy lives in it." }
+  {
+    "id": "potion",
+    "name": "Potion",
+    "rarity": "common",
+    "heal": "10",
+    "revives": true,
+    "description": "Restores 10 HP. Revives the fallen."
+  },
+  {
+    "id": "ether",
+    "name": "Ether",
+    "rarity": "common",
+    "restoreMana": "5",
+    "description": "Restores 5 Mana or Ki."
+  },
+  {
+    "id": "antidote",
+    "name": "Antidote",
+    "rarity": "common",
+    "cleanse": {
+      "count": "all",
+      "ids": [
+        "poisoned"
+      ]
+    },
+    "description": "Cures poison."
+  },
+  {
+    "id": "quetzi-boon",
+    "name": "Quetzi's Boon",
+    "kind": "tonic",
+    "rarity": "rare",
+    "condition": {
+      "id": "blessed",
+      "turns": 3
+    },
+    "field": false,
+    "description": "A one-time blessing from the couatl: +2 Attack and Resilience for 3 turns. Use it in battle, when it matters most."
+  },
+  {
+    "id": "hound-heart",
+    "name": "Hound's Heart",
+    "kind": "key",
+    "rarity": "uncommon",
+    "field": false,
+    "description": "Still warm. A fire that burns holy lives in it."
+  },
+  {
+    "id": "holy-water",
+    "name": "Holy Water",
+    "kind": "key",
+    "rarity": "uncommon",
+    "field": false,
+    "description": "Vespa's last flask from the lighthouse font. It ends what will not stay dead."
+  }
 ]

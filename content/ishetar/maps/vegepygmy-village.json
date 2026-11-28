@@ -1,0 +1,95 @@
+{
+  "id": "vegepygmy-village",
+  "name": "Vegepygmy Village",
+  "kind": "hub",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTT",
+    "T..,..OOOO....,...,..T",
+    "T.....OOOO..OOOO.....T",
+    "T.....WDWW..WWDW.....T",
+    "T..,.................T",
+    "T....hhhhhhh....f....T",
+    "T..f.hhhhhhh.........T",
+    "T....hhhhhhh..,..,...T",
+    "T....................T",
+    "T..,.....,.....f.....T",
+    "T....................T",
+    "T..........==........T",
+    "TTTTTTTTTTT==TTTTTTTTT"
+  ],
+  "entities": [
+    {
+      "id": "sprigg",
+      "kind": "npc",
+      "npc": "sprigg",
+      "at": {
+        "x": 8,
+        "y": 8
+      },
+      "facing": "up"
+    },
+    {
+      "id": "sprout-a",
+      "kind": "npc",
+      "npc": "sproutling",
+      "at": {
+        "x": 3,
+        "y": 6
+      },
+      "facing": "right"
+    },
+    {
+      "id": "sprout-b",
+      "kind": "npc",
+      "npc": "sproutling",
+      "at": {
+        "x": 16,
+        "y": 7
+      },
+      "facing": "left"
+    },
+    {
+      "id": "pinto-village",
+      "kind": "npc",
+      "npc": "pinto",
+      "at": {
+        "x": 10,
+        "y": 8
+      },
+      "facing": "left",
+      "when": {
+        "flag": "pinto_stays"
+      }
+    },
+    {
+      "id": "offering-village",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 14,
+        "y": 9
+      }
+    },
+    {
+      "id": "sign-hollow",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 12,
+        "y": 10
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 11,
+      "y": 10,
+      "facing": "up"
+    },
+    "fire": {
+      "x": 8,
+      "y": 9,
+      "facing": "up"
+    }
+  }
+}
