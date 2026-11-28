@@ -49,8 +49,20 @@ export class Session {
 
   /** Take a named screenshot (PNG buffer). Compared with its baseline later by the runner. */
   async shot(name, opts = {}) {
-    // Let the browser paint the latest frame, then capture the whole page (game, party panel, pad).
-    const buf = await this.page.screenshot({ animations: 'disabled', caret: 'initial' });
+    // Bring every timing-dependent visual to one fixed state first (src/platform/qa.ts: idle frames, cursor bob, tile shimmer, typed
+    // text, the "more" arrow, a portrait's mouth; the scene clocks are paused), let two frames paint it, capture, then put time back.
+    // A shot therefore never depends on how many timer ticks the page had run. `settle: false` takes the page as it is.
+    const settle = opts.settle !== false && (await this.page.evaluate(() => typeof window.__qa?.settle === 'function'));
+    if (settle) {
+      await this.page.evaluate(() => window.__qa.settle());
+      await this.page.clock.runFor(40);
+    }
+    let buf;
+    try {
+      buf = await this.page.screenshot({ animations: 'disabled', caret: 'initial' });
+    } finally {
+      if (settle) await this.page.evaluate(() => window.__qa.thaw());
+    }
     this.shots.push({ name, buf, tolerance: opts.tolerance, mask: opts.mask });
     return buf;
   }

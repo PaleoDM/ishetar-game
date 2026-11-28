@@ -2,6 +2,7 @@
  * ENGINE BOOT (docs/architecture.md §5.1): pick the campaign, load and compile it, set the
  * registry and the art catalog, make the session (new game or a save), start both Phaser games.
  */
+import { installQaHooks } from '../platform/qa';
 import Phaser from 'phaser';
 import { HUD_HEIGHT, NATIVE_HEIGHT, NATIVE_WIDTH } from '../config';
 import { campaign, setActiveCampaign } from '../campaign';
@@ -126,4 +127,5 @@ export async function boot(): Promise<void> {
 
   // Handy for debugging in the console and for QA in hidden frames.
   Object.assign(window as unknown as Record<string, unknown>, { game, hud });
+  installQaHooks(game);
 }

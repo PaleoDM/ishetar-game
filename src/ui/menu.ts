@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { onQaSettle } from '../platform/qa';
 import { input, type Action } from '../platform/input';
 import { UiKey } from '../art/keys';
 import { audio } from '../audio';
@@ -93,6 +94,10 @@ export class Menu extends Phaser.GameObjects.Container {
       loop: true,
       callback: () => this.cursor.setFrame((bobFrame ^= 1)),
     });
+    const offQa = onQaSettle(() => {
+      this.cursor.setFrame((bobFrame = 0));
+    });
+    this.once(Phaser.GameObjects.Events.DESTROY, offQa);
     this.index = Math.min(opts.startIndex ?? 0, items.length - 1);
     this.top = Math.max(0, Math.min(this.index - this.visibleRows + 1, items.length - this.visibleRows));
     this.moveCursor(0);

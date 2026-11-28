@@ -8,6 +8,7 @@
  */
 import Phaser from 'phaser';
 import { audio } from '../../audio';
+import { onQaSettleScene } from '../../platform/qa';
 import { NATIVE_HEIGHT, NATIVE_WIDTH, TILE } from '../../config';
 import { campaign, getMap, type Facing, type MapDef, type MapEntity, type Point, type ServiceKind } from '../../campaign';
 import { input, type Action, type Direction } from '../../platform/input';
@@ -140,6 +141,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     // Idle animation: markers step in place, NPCs sway now and then; terrain animates.
     this.time.addEvent({ delay: 420, loop: true, callback: () => this.idle() });
     this.time.addEvent({ delay: 550, loop: true, callback: () => this.animateTiles() });
+    onQaSettleScene(this, () => this.qaRest());
 
     this.cameras.main.fadeIn(250, 0, 0, 0);
     // Story lines wait for the fade-in; state changes (rest, flags, a warp) happen at once, so the
@@ -301,6 +303,20 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
         v.obj.setFrame(mapFrameIndex(this.frameName(v.facing, v.alt ? 1 : 0)));
       }
     }
+  }
+
+  /** QA only (src/platform/qa.ts): every idle sprite on its first idle frame and the tile shimmer on its first frame. */
+  private qaRest(): void {
+    this.beat = 0;
+    let i = 0;
+    for (const v of this.entities.values()) {
+      i++;
+      if (!(v.obj instanceof Phaser.GameObjects.Sprite)) continue;
+      v.alt = false;
+      if (v.def.idle === 'step') v.obj.setFrame(mapFrameIndex((i & 1 ? 'down1' : 'down0') as MapFrame));
+      else if (v.def.idle === 'sway') v.obj.setFrame(mapFrameIndex(this.frameName(v.facing, 0)));
+    }
+    this.terrain?.rest();
   }
 
   private entityAt(x: number, y: number): EntityView | null {

@@ -5,6 +5,7 @@
  * the map and waves from the encounter, art through the catalog, story beats from battle events.
  */
 import Phaser from 'phaser';
+import { onQaSettle, onQaSettleScene } from '../../platform/qa';
 import { audio } from '../../audio';
 import { NATIVE_HEIGHT, NATIVE_WIDTH, TILE } from '../../config';
 import { input, type Action as InputAction, type Direction } from '../../platform/input';
@@ -192,6 +193,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       },
     });
 
+    onQaSettleScene(this, () => this.qaRest());
     this.unsubscribe = input.onPress((a) => this.onPress(a));
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onTap(p));
     this.unsubscribeCards = hudBus.onCardTap((id) => this.onCardTap(id));
@@ -274,6 +276,20 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       const lift = this.isFlyer(u) ? FLYER_LIFT : 0;
       v.sprite.setOrigin(0.5, 1).setAngle(0).clearTint().setAlpha(1).setPosition(tilePx(x) + HALF, tilePy(y) + TILE - lift).setDepth(tilePy(y) + 10);
     }
+  }
+
+  /** QA only (src/platform/qa.ts): the tile cursor, every standing unit and the tile shimmer on their first frames. */
+  private qaRest(): void {
+    this.cursorFrame = 0;
+    this.cursor.setFrame(0);
+    this.beat = 0;
+    let i = 0;
+    for (const v of this.views.values()) {
+      i++;
+      if (v.moving || v.unit.knockedOut) continue;
+      v.sprite.setFrame(mapFrameIndex(`${v.facing}${i & 1}` as MapFrame));
+    }
+    this.terrain.rest();
   }
 
   private idleStep(): void {
@@ -603,6 +619,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         done = true;
         off();
         this.input.off('pointerdown', onPtr);
+        offQa();
         typer.remove();
         blink.remove();
         arrow.destroy();
@@ -615,6 +632,17 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         if (!typed) complete();
         else finish();
       };
+      // QA only: show the whole line and the arrow for a screenshot, then put the half-typed line back.
+      const offQa = onQaSettle(() => {
+        if (typed) return;
+        t.setText(full);
+        arrow.setVisible(true);
+        return () => {
+          if (done || typed) return;
+          t.setText(full.slice(0, shown));
+          arrow.setVisible(false);
+        };
+      });
       const off = input.onPress((a) => a === 'confirm' && advance());
       const onPtr = () => advance();
       this.input.on('pointerdown', onPtr);

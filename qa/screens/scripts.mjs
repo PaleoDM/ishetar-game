@@ -249,7 +249,7 @@ async function talkThrough(s, label, { max = 120, stopOnBattle = true } = {}) {
 }
 
 /** Fight the battle on screen with the flow-test heroes and press through the victory screens, back to the field (or a cutscene). */
-async function fightBattle(s, label, { menuShot, menuTolerance, cutShot, endShot, endTolerance } = {}) {
+async function fightBattle(s, label, { menuShot, cutShot, endShot } = {}) {
   await s.until(`window.game.scene.isActive('Battle') && window.__battle?.state`, { timeout: 15000, what: `${label} to load` });
   let turns = 0, cutShots = 0, shotMenu = false, modeStuck = 0;
   for (let i = 0; i < 4000; i++) {
@@ -264,7 +264,7 @@ async function fightBattle(s, label, { menuShot, menuTolerance, cutShot, endShot
     }
     const hero = b.turn && (await s.eval((id) => window.__battle.state.units.find((u) => u.id === id)?.side === 'hero', b.turn));
     if (b.mode === 'menu' && hero) {
-      if (menuShot && !shotMenu) { await s.advance(300); await s.shot(menuShot, menuTolerance ? { tolerance: menuTolerance } : undefined); shotMenu = true; }
+      if (menuShot && !shotMenu) { await s.advance(300); await s.shot(menuShot); shotMenu = true; }
       turns++;
       await anyHeroTurn(s);
       await s.advance(1500);
@@ -280,7 +280,7 @@ async function fightBattle(s, label, { menuShot, menuTolerance, cutShot, endShot
   const end = await battleInfo(s);
   if (end.outcome !== 'victory') throw new Error(`${label} ended as "${end.outcome}", not victory (round ${end.round}, ${turns} hero turns)`);
   await s.advance(800);
-  if (endShot) await s.shot(endShot, endTolerance ? { tolerance: endTolerance } : undefined);
+  if (endShot) await s.shot(endShot);
 }
 
 /** A walk across a map edge ends mid-transition: wait for the field on the expected map, and fail if it was something else. */
@@ -372,18 +372,18 @@ export const scripts = {
     await s.until(`window.game.scene.isActive('Saves')`, { what: 'save select' });
     // Miss Tibbets: three lines, then the question with the slots
     await s.advance(1200);
-    await s.shot('02a-tibbets-intro', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.shot('02a-tibbets-intro');
     for (let i = 0; i < 3; i++) { await s.advance(3500); await s.key('Enter', { after: 500 }); }
     await s.advance(3500);
     await s.shot('02-saves');
     await s.key('Enter', { after: 500 }); // the question is read
     await s.key('Enter', { after: 700 }); // slot 1 is empty: New Game
     await s.advance(3000);
-    await s.shot('02b-new-game-ask', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.shot('02b-new-game-ask');
     await s.key('Enter', { after: 500 }); // Begin
     await s.until(`window.game.scene.isActive('Heroes')`, { what: 'the hero choice' });
     await s.advance(3500);
-    await s.shot('03a-hero-question', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.shot('03a-hero-question');
     await s.key('Enter', { after: 500 });
     if (at >= 3) await s.key('ArrowDown', { after: 300 });
     for (let i = 0; i < at % 3; i++) await s.key('ArrowRight', { after: 300 });
@@ -391,12 +391,12 @@ export const scripts = {
     await s.shot('03-hero-choice');
     await s.key('Enter', { after: 500 }); // the pick
     await s.advance(3500);
-    await s.shot('03b-picked', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.shot('03b-picked');
     await s.key('Enter', { after: 500 });
     // the opening: the maple, Miss Tibbets's four lines
     await s.until(`window.game.scene.isActive('Cutscene')`, { what: 'the opening' });
     await s.advance(3500);
-    await s.shot('04-opening', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.shot('04-opening');
     await pressThrough(s, 'the opening', async () => !(await active(s, 'Cutscene')), 12);
     await s.until(`window.game.scene.isActive('Field')`, { what: 'the town' });
     await pressThrough(s, 'the first moments in town', async () => !(await s.eval(`${FIELD}.ui === true`)), 6);
@@ -435,7 +435,7 @@ export const scripts = {
     // ---- Hrothgar
     await fire('hrothgar');
     await pressUntilText(s, 'Manage Equipment', "Hrothgar's menu");
-    await s.shot('01-hrothgar-menu', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.shot('01-hrothgar-menu');
     await s.key('ArrowDown', { after: 200 });
     await s.key('ArrowDown', { after: 200 });
     await s.key('Enter', { after: 500 }); // Guide
@@ -464,7 +464,7 @@ export const scripts = {
     // ---- Sombra
     await fire('sombra-library');
     await pressUntilText(s, 'Relearn', "Sombra's menu");
-    await s.shot('04-sombra-menu', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.shot('04-sombra-menu');
     await s.key('ArrowDown', { after: 200 });
     await s.key('ArrowDown', { after: 200 });
     await s.key('Enter', { after: 500 }); // Guide: the hero pages
@@ -519,7 +519,7 @@ export const scripts = {
     await pressThrough(s, 'the alarm', async () => await active(s, 'Battle'), 120);
 
     // ---- B1
-    await fightBattle(s, 'B1', { menuShot: '06-battle-hero-menu', cutShot: '07-cutaway', endShot: '08-battle-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
+    await fightBattle(s, 'B1', { menuShot: '06-battle-hero-menu', cutShot: '07-cutaway', endShot: '08-battle-end' });
 
     // ---- victory: the aftermath at the gate, then Dirty Gerty's and Meris's plea, back on the free field
     await pressThrough(s, 'the victory and the plea', async () => (await active(s, 'Field')) && !(await active(s, 'Battle')) && !(await s.eval(`${FIELD}.ui === true`)), 200);
@@ -563,10 +563,10 @@ export const scripts = {
     await s.shot('14-ogre-challenge');
     // the question: press until the choice menu shows, shoot it, then take "Pay in words" (the first choice)
     await pressUntilText(s, 'Pay in words', "the ogre's question");
-    await s.shot('15-ogre-choice', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.shot('15-ogre-choice');
     await talkThrough(s, 'the ogre toll (pay in words)');
     await s.advance(500);
-    await s.shot('16-past-the-ogre', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.shot('16-past-the-ogre');
 
     // ---- the den: walk to the cave mouth, B2, the fae and the harvest
     const den = await walk(s, { to: [19, 20] }, { label: 'the walk to the den', maxTaps: 60 });
@@ -575,7 +575,7 @@ export const scripts = {
     await s.advance(3500);
     await s.shot('17-den-before');
     await pressThrough(s, 'the den approach', async () => await active(s, 'Battle'), 60);
-    await fightBattle(s, 'B2', { endShot: '18-den-battle-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
+    await fightBattle(s, 'B2', { endShot: '18-den-battle-end' });
     await talkThrough(s, 'the den victory (the fae and the harvest)', { stopOnBattle: false });
     await s.advance(800);
     await s.shot('19-after-the-den');
@@ -596,7 +596,7 @@ export const scripts = {
     await pressThrough(s, 'the shrine arrival', async () => await active(s, 'Battle'), 60);
 
     // ---- B3, then Mickell, the surgery and Rowena
-    await fightBattle(s, 'B3', { endShot: '23-shrine-battle-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
+    await fightBattle(s, 'B3', { endShot: '23-shrine-battle-end' });
     await talkThrough(s, 'the shrine victory, the surgery and Rowena', { stopOnBattle: false, max: 300 });
     await s.advance(1000);
     await s.shot('24-chapter-end');
@@ -609,7 +609,7 @@ export const scripts = {
       if (r !== 'talked' && r !== 'busy') throw new Error(`${who} stands in town but says nothing when spoken to (${r})`);
       await s.until(`${FIELD}.ui === true`, { what: `${who}'s line` });
       await s.advance(3500);
-      await s.shot(shotName, { tolerance: { maxDiffRatio: 0.006 } }); // text may still be typing; same tolerance as the battle-end shots
+      await s.shot(shotName);
       await talkThrough(s, who);
     }
   },
@@ -693,7 +693,7 @@ export const scripts = {
     await sawText('the pool');
     await s.shot('12-pool');
     await pressThrough(s, 'the pool and Sprigg joining', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B4', { menuShot: '13-b4-hero-menu', menuTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 }, endShot: '14-b4-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
+    await fightBattle(s, 'B4', { menuShot: '13-b4-hero-menu', endShot: '14-b4-end' });
     await talkThrough(s, 'the Hollow victory and the night camp', { stopOnBattle: false, max: 200 });
     await s.advance(800);
     await s.shot('15-night-camp');
@@ -704,7 +704,7 @@ export const scripts = {
     await sawText('the stream');
     await s.shot('16-stream');
     await pressThrough(s, 'the stream approach', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B5', { menuShot: '17-b5-hero-menu', menuTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 }, endShot: '18-b5-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
+    await fightBattle(s, 'B5', { menuShot: '17-b5-hero-menu', endShot: '18-b5-end' });
     await talkThrough(s, "Kareth's rest and the ending", { stopOnBattle: false, max: 300 });
     await s.advance(3500);
     await s.shot('19-chapter-2-end');
@@ -728,7 +728,6 @@ export const scripts = {
     await s.shot('01-town-after-chapter-2');
     const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
     const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
-    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
 
     // ---- Rowena at the monument, and the bastions
     need(await walk(s, { talk: [22, 7] }, { label: 'the walk to Rowena' }), ['talked', 'busy'], 'tapping Rowena did nothing');
@@ -780,7 +779,7 @@ export const scripts = {
     await sawText('the crocodiles', 3000);
     await s.shot('10-crocodiles');
     await pressThrough(s, 'the crocodiles', async () => await active(s, 'Battle'), 60);
-    await fightBattle(s, 'B6', { menuShot: '11-b6-hero-menu', menuTolerance: tolerant, endShot: '12-b6-end', endTolerance: tolerant });
+    await fightBattle(s, 'B6', { menuShot: '11-b6-hero-menu', endShot: '12-b6-end' });
     await talkThrough(s, 'the river victory and the buddy system', { stopOnBattle: false, max: 200 });
     await s.advance(800);
     await s.shot('13-south-bank');
@@ -810,12 +809,12 @@ export const scripts = {
     for (const [who, at, shotName] of [['Azirsa', [16, 15], '18-azirsa'], ['Ambrosia', [4, 10], '19-ambrosia'], ['Cyrena', [20, 14], '20-cyrena'], ['Th0l', [24, 6], '21-th0l']]) {
       need(await walkOn(s, { talk: at }, { label: `the walk to ${who}`, maxTaps: 80 }), ['talked', 'busy'], `${who} said nothing`);
       await sawText(`${who}'s line`, 3500);
-      await s.shot(shotName, { tolerance: { maxDiffRatio: 0.006 } }); // text may still be typing (a 0.1% flake on 20-cyrena)
+      await s.shot(shotName);
       await talkThrough(s, who);
     }
     need(await walkOn(s, { talk: [11, 10] }, { label: 'the walk to the portraits', maxTaps: 80 }), ['talked', 'busy'], 'the portraits said nothing');
     await sawText('the portraits', 3500);
-    await s.shot('22-portraits', { tolerance: { maxDiffRatio: 0.006 } });
+    await s.shot('22-portraits');
     await talkThrough(s, 'the portraits and Sombra missing', { stopOnBattle: false, max: 200 });
     await s.advance(3500);
     await s.shot('23-chapter-3-end');
@@ -838,8 +837,6 @@ export const scripts = {
     await s.shot('01-lily-after-chapter-3');
     const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
     const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
-    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
-    const typing = { tolerance: { maxDiffRatio: 0.006 } };
     const free = async (what) => {
       for (let k = 0; k < 8 && !(await fieldFree(s)); k++) await s.key('Escape', { after: 500 });
       await s.advance(700);
@@ -849,10 +846,10 @@ export const scripts = {
     // ---- the tracks and the shrine door, then B7 in the cellar
     need(await walkOn(s, { talk: [7, 10] }, { label: 'the walk to the tracks', maxTaps: 60 }), ['talked', 'busy'], 'the tracks said nothing');
     await pressUntilText(s, 'Follow the prints down?', 'the shrine door question');
-    await s.shot('02-tracks-question', typing);
+    await s.shot('02-tracks-question');
     await s.key('Enter', { after: 400 }); // Yes
     await pressThrough(s, 'the descent', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B7', { menuShot: '03-b7-hero-menu', menuTolerance: tolerant, endShot: '04-b7-end', endTolerance: tolerant });
+    await fightBattle(s, 'B7', { menuShot: '03-b7-hero-menu', endShot: '04-b7-end' });
     await talkThrough(s, 'the founders are free', { stopOnBattle: false, max: 200 });
     await s.until(`${FIELD}.map?.id === 'lily-shrine'`, { timeout: 15000, what: 'the shrine after B7' });
     await s.advance(800);
@@ -861,7 +858,7 @@ export const scripts = {
     // ---- the founders' story and the plan
     need(await walk(s, { talk: [5, 6] }, { label: 'the walk to Sylvari', maxTaps: 40 }), ['talked', 'busy'], 'Sylvari said nothing');
     await sawText("Sylvari's story");
-    await s.shot('06-founders-story', typing);
+    await s.shot('06-founders-story');
     await talkThrough(s, 'the founders and the plan', { max: 200 });
     const out = await walkOn(s, { to: [8, 10] }, { label: 'the walk out of the shrine', maxTaps: 40 });
     await arrived(s, 'restful-lily', out, 'the shrine door');
@@ -871,13 +868,13 @@ export const scripts = {
     // ---- Sombra on the lawn, Morgana's easel and B8
     need(await walkOn(s, { talk: [11, 13] }, { label: 'the walk to Sombra', maxTaps: 60 }), ['talked', 'busy'], 'Sombra said nothing');
     await sawText("Sombra's pieces", 4000);
-    await s.shot('08-sombra-vain', typing);
+    await s.shot('08-sombra-vain');
     await talkThrough(s, 'Sombra on the lawn');
     need(await walkOn(s, { talk: [11, 12] }, { label: 'the walk to Morgana', maxTaps: 40 }), ['talked', 'busy'], 'Morgana said nothing');
     await sawText("Morgana's easel", 3500);
-    await s.shot('09-morgana-sitting', typing);
+    await s.shot('09-morgana-sitting');
     await pressThrough(s, 'the sitting', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B8', { menuShot: '10-b8-hero-menu', menuTolerance: tolerant, endShot: '11-b8-end', endTolerance: tolerant });
+    await fightBattle(s, 'B8', { menuShot: '10-b8-hero-menu', endShot: '11-b8-end' });
     await talkThrough(s, 'the coven broken and the mosaic', { stopOnBattle: false, max: 260 });
     await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === 'restful-lily'`, { timeout: 15000, what: 'the Lily after B8' });
     await s.advance(800);
@@ -887,7 +884,7 @@ export const scripts = {
     for (const [who, at, shotName] of [['Ambrosia', [4, 10], '13-ambrosia'], ['Cyrena', [20, 14], '14-cyrena'], ['Th0l', [24, 6], '15-th0l']]) {
       need(await walkOn(s, { talk: at }, { label: `the walk to ${who}`, maxTaps: 80 }), ['talked', 'busy'], `${who} said nothing`);
       await sawText(`${who}'s gift`, 3500);
-      await s.shot(shotName, typing);
+      await s.shot(shotName);
       await talkThrough(s, who, { max: 160 });
     }
     await s.advance(800);
@@ -897,23 +894,23 @@ export const scripts = {
     need(await walk(s, { talk: [4, 12] }, { label: 'the walk to the root', maxTaps: 80 }), ['talked', 'busy'], 'the root said nothing');
     await s.advance(2500); // a question with no lines before it: let it type out before looking, or the first Enter answers it
     await pressUntilText(s, 'Step into the roots', 'the root question');
-    await s.shot('17-root-question', typing);
+    await s.shot('17-root-question');
     await s.key('Enter', { after: 400 }); // Yes
     await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === 'ishetar-town'`, { timeout: 20000, what: 'the town through the roots' });
     await sawText('the town letter', 3500);
-    await s.shot('18-town-letter', typing);
+    await s.shot('18-town-letter');
     await talkThrough(s, 'the arrival in town');
     need(await walkOn(s, { talk: [22, 7] }, { label: 'the walk to Rowena', maxTaps: 80 }), ['talked', 'busy'], 'Rowena said nothing');
     await sawText("Rowena's letter", 3500);
-    await s.shot('19-rowena-letter', typing);
+    await s.shot('19-rowena-letter');
     await talkThrough(s, 'Rowena and the Duchess', { max: 160 });
     need(await walkOn(s, { talk: [19, 4] }, { label: 'the walk to Sombra at the library', maxTaps: 80 }), ['talked', 'busy'], 'Sombra at the library said nothing');
     await sawText("Sombra's return", 3500);
-    await s.shot('20-sombra-back', typing);
+    await s.shot('20-sombra-back');
     await pressUntilText(s, 'Relearn', 'the relearner menu').catch(() => undefined);
     await free('the relearner menu');
     await s.advance(1500);
-    await s.shot('21-chapter-4-end', typing); // idle-animation phase moves when a line of text before it changes length (0.18% on the NPCs)
+    await s.shot('21-chapter-4-end');
     const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b7: !!m.session.flags.b7_done, b8: !!m.session.flags.b8_done, ch4: !!m.session.flags.ch4_done, hook: !!m.session.flags.ch5_hook, found: !!m.session.flags.sombra_found, gifts: m.session.vars.gifts, rune: m.session.runes.includes('rune-of-the-mosaic'), shards: m.session.bag['joys-shards'], guest: m.session.guest, map: m.session.position?.map }))`);
     if (!done.b7 || !done.b8 || !done.ch4 || !done.hook || !done.found || done.gifts !== 3 || !done.rune || done.shards !== 1 || done.guest) throw new Error(`Chapter 4 did not finish cleanly: ${JSON.stringify(done)}`);
   },
@@ -934,12 +931,10 @@ export const scripts = {
     await s.shot('01-town-after-chapter-4');
     const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
     const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
-    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
-    const typing = { tolerance: { maxDiffRatio: 0.006 } };
     const talkTo = async (label, at, shotName, maxTaps = 80) => {
       need(await walkOn(s, { talk: at }, { label: `the walk to ${label}`, maxTaps }), ['talked', 'busy'], `${label} said nothing`);
       await sawText(label, 3500);
-      if (shotName) await s.shot(shotName, typing);
+      if (shotName) await s.shot(shotName);
     };
 
     // ---- the festival: Th0l and Joy at the maple, then Rowena's seal
@@ -948,12 +943,12 @@ export const scripts = {
     await s.advance(800);
     need(await walkOn(s, { talk: [22, 7] }, { label: 'the walk to Rowena', maxTaps: 80 }), ['talked', 'busy'], 'Rowena said nothing');
     await pressUntilText(s, 'Step through the seal', 'the seal question');
-    await s.shot('03-seal-question', typing);
+    await s.shot('03-seal-question');
     await s.key('Enter', { after: 400 }); // Yes
     await pressThrough(s, 'the teleport', async () => await active(s, 'Battle'), 80);
 
     // ---- B9 in the palace garden (stalker and scorpions hidden), then the hall
-    await fightBattle(s, 'B9', { menuShot: '04-b9-hero-menu', menuTolerance: tolerant, endShot: '05-b9-end', endTolerance: tolerant });
+    await fightBattle(s, 'B9', { menuShot: '04-b9-hero-menu', endShot: '05-b9-end' });
     await talkThrough(s, 'the garden is safe', { stopOnBattle: false, max: 120 });
     await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === 'emberspost-palace'`, { timeout: 15000, what: 'the palace hall after B9' });
     await s.advance(800);
@@ -972,7 +967,7 @@ export const scripts = {
     await s.key('ArrowDown', { after: 300 });
     await s.key('Enter', { after: 500 }); // Nothing
     await sawText('the poison', 3500);
-    await s.shot('08-poison', typing);
+    await s.shot('08-poison');
     await talkThrough(s, 'the poison', { max: 160 });
     await talkTo('the Duchess', [20, 3], '09-duchess-tasks');
     await talkThrough(s, 'the Duchess', { max: 160 });
@@ -999,14 +994,14 @@ export const scripts = {
     // ---- B10, and Azrael
     need(await walkOn(s, { talk: [9, 6] }, { label: 'the walk to the elemental', maxTaps: 60 }), ['talked', 'busy'], 'the elemental said nothing');
     await pressThrough(s, 'the cavern', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B10', { menuShot: '16-b10-hero-menu', menuTolerance: tolerant, endShot: '17-b10-end', endTolerance: tolerant });
+    await fightBattle(s, 'B10', { menuShot: '16-b10-hero-menu', endShot: '17-b10-end' });
     await pressUntilText(s, 'You are early', 'the Raven Queen', 200);
-    await s.shot('18-raven-queen', typing);
+    await s.shot('18-raven-queen');
     await pressUntilText(s, 'Welcome back', 'Azrael wakes', 60);
-    await s.shot('19-azrael-wakes', typing);
+    await s.shot('19-azrael-wakes');
     await talkThrough(s, 'Azrael, the confession and the broadsheet', { stopOnBattle: false, max: 200 });
     await s.advance(1500);
-    await s.shot('20-chapter-5-end', typing); // idle-animation phase moves when a line of text before it changes length (0.19% on the NPCs)
+    await s.shot('20-chapter-5-end');
     const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b9: !!m.session.flags.b9_done, b10: !!m.session.flags.b10_done, ch5: !!m.session.flags.ch5_done, hook: !!m.session.flags.ch6_hook, poison: !!m.session.flags.poison_found, wings: m.session.heroArt?.azrael, azrael: m.session.party.find((h) => h.id === 'azrael')?.knockedOut, guest: m.session.guest, map: m.session.position?.map }))`);
     if (!done.b9 || !done.b10 || !done.ch5 || !done.hook || !done.poison || done.wings !== 'azrael-winged' || done.azrael || done.guest) throw new Error(`Chapter 5 did not finish cleanly: ${JSON.stringify(done)}`);
   },
@@ -1028,14 +1023,12 @@ export const scripts = {
     await s.shot('01-road-to-emberspost');
     const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
     const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
-    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
-    const typing = { tolerance: { maxDiffRatio: 0.006 } };
     const talkTo = async (label, at, shotName, maxTaps = 80) => {
       need(await walkOn(s, { talk: at }, { label: `the walk to ${label}`, maxTaps }), ['talked', 'busy'], `${label} said nothing`);
       await sawText(label, 3500);
-      if (shotName) await s.shot(shotName, typing);
+      if (shotName) await s.shot(shotName);
     };
-    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName, typing); await s.key('Enter', { after: 400 }); };
+    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName); await s.key('Enter', { after: 400 }); };
 
     // ---- down the road to a palace in mourning
     const gate = await walkOn(s, { to: [9, 33] }, { label: 'the walk down the road', maxTaps: 80 });
@@ -1070,7 +1063,7 @@ export const scripts = {
     need(await walkOn(s, { talk: [9, 5] }, { label: 'the walk to Rowena', maxTaps: 80 }), ['talked', 'busy'], 'Rowena said nothing');
     await ask('Open the chamber doors', '08-chamber-doors');
     await pressThrough(s, 'the chamber', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B11', { menuShot: '09-b11-hero-menu', menuTolerance: tolerant, endShot: '10-b11-end', endTolerance: tolerant });
+    await fightBattle(s, 'B11', { menuShot: '09-b11-hero-menu', endShot: '10-b11-end' });
     await talkThrough(s, 'the chamber settles', { stopOnBattle: false, max: 120 });
     await s.advance(800);
     await s.shot('11-lobby-after-b11');
@@ -1097,7 +1090,7 @@ export const scripts = {
     need(await walkOn(s, { talk: [10, 6] }, { label: 'the walk to Assam', maxTaps: 80 }), ['talked', 'busy'], 'Assam said nothing');
     await ask('Stop him?', '17-assam');
     await pressThrough(s, 'the shrine', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B12', { menuShot: '18-b12-hero-menu', menuTolerance: tolerant, endShot: '19-b12-end', endTolerance: tolerant });
+    await fightBattle(s, 'B12', { menuShot: '18-b12-hero-menu', endShot: '19-b12-end' });
     await talkThrough(s, 'Assam falls and the Duchess wakes', { stopOnBattle: false, max: 160 });
     await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === 'emberspost-palace'`, { timeout: 15000, what: 'the palace hall' });
     await s.advance(800);
@@ -1131,14 +1124,12 @@ export const scripts = {
     await s.shot('01-palace-gate');
     const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
     const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
-    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
-    const typing = { tolerance: { maxDiffRatio: 0.006 } };
     const talkTo = async (label, at, shotName, maxTaps = 80) => {
       need(await walkOn(s, { talk: at }, { label: `the walk to ${label}`, maxTaps }), ['talked', 'busy'], `${label} said nothing`);
       await sawText(label, 3500);
-      if (shotName) await s.shot(shotName, typing);
+      if (shotName) await s.shot(shotName);
     };
-    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName, typing); await s.key('Enter', { after: 400 }); };
+    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName); await s.key('Enter', { after: 400 }); };
     const onMap = async (map, what) => { await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === '${map}'`, { timeout: 15000, what }); await s.advance(800); };
 
     // ---- Captain Alba, and the Shooting Star (Chapter 6's boarding, then the voyage)
@@ -1165,12 +1156,12 @@ export const scripts = {
     // ---- the beach: the harpies, the dwarf and his vision, the peryton
     need(await walkOn(s, { to: [10, 12] }, { label: 'the walk up the pier', maxTaps: 80 }), ['arrived', 'busy'], 'the harpies never came');
     await talkThrough(s, 'the harpies', { max: 80 });
-    await s.shot('06-harpies', typing);
+    await s.shot('06-harpies');
     await talkTo('the dead dwarf', [7, 9], '07-dwarf');
     await talkThrough(s, 'the vision', { max: 120 });
     need(await walkOn(s, { to: [10, 4] }, { label: 'the walk to the peryton', maxTaps: 80 }), ['arrived', 'busy'], 'the peryton never came');
     await talkThrough(s, 'the peryton', { max: 80 });
-    await s.shot('08-peryton', typing);
+    await s.shot('08-peryton');
     const gate = await walkOn(s, { to: [10, 0] }, { label: 'the walk to the fort', maxTaps: 80 });
     await arrived(s, 'firewatch-fort', gate, 'the path north');
     await talkThrough(s, 'the monastery', { max: 60 });
@@ -1181,7 +1172,7 @@ export const scripts = {
     need(await walkOn(s, { talk: [12, 12] }, { label: 'the walk to the vines', maxTaps: 80 }), ['talked', 'busy'], 'the vines said nothing');
     await ask('Push through the courtyard', '10-courtyard-question');
     await pressThrough(s, 'the courtyard', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B13', { menuShot: '11-b13-hero-menu', menuTolerance: tolerant, endShot: '12-b13-end', endTolerance: tolerant });
+    await fightBattle(s, 'B13', { menuShot: '11-b13-hero-menu', endShot: '12-b13-end' });
     await talkThrough(s, 'the courtyard falls quiet', { stopOnBattle: false, max: 120 });
     await onMap('firewatch-fort', 'the fort after B13');
     await s.shot('13-fort-after-b13');
@@ -1213,7 +1204,7 @@ export const scripts = {
     await arrived(s, 'shooting-star', pier, 'the pier');
     await talkThrough(s, 'Dawn and Water Walk', { max: 100 });
     await s.advance(800);
-    await s.shot('20-dusk-deck', typing);
+    await s.shot('20-dusk-deck');
 
     // ---- B14
     const door = await walkOn(s, { to: [10, 10] }, { label: 'the walk to the gangway', maxTaps: 80 });
@@ -1224,11 +1215,11 @@ export const scripts = {
     need(await walkOn(s, { talk: [12, 16] }, { label: 'the walk to the barricade', maxTaps: 80 }), ['talked', 'busy'], 'the barricade said nothing');
     await ask('Hold the fort', '22-barricade-question');
     await pressThrough(s, 'the siege', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B14', { menuShot: '23-b14-hero-menu', menuTolerance: tolerant, endShot: '24-b14-end', endTolerance: tolerant });
+    await fightBattle(s, 'B14', { menuShot: '23-b14-hero-menu', endShot: '24-b14-end' });
     await talkThrough(s, 'the hive falls and Janore\'s miracle', { stopOnBattle: false, max: 200 });
     await onMap('shooting-star', 'the deck at dawn');
     await talkThrough(s, 'the dawn', { max: 40 });
-    await s.shot('25-dawn-deck', { tolerance: { maxDiffRatio: 0.006 } }); // the deck's animated objects flicker by timing under load (0.47% on one run)
+    await s.shot('25-dawn-deck');
 
     // ---- the dawn: the crystal and its letter, Deft, Archais, Speak with Dead, home
     await talkTo('Janore\'s crystal', [9, 5], '26-crystal');
@@ -1243,7 +1234,7 @@ export const scripts = {
     await ask('Sail for Ishetar', '28-sail-question');
     await talkThrough(s, 'the voyage home', { max: 100 });
     await s.advance(1500);
-    await s.shot('29-chapter-7-end', typing); // idle-animation phase moves when a line of text before it changes length
+    await s.shot('29-chapter-7-end');
     const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b13: !!m.session.flags.b13_done, b14: !!m.session.flags.b14_done, ch7: !!m.session.flags.ch7_done, hook: !!m.session.flags.ch8_hook, letter: m.session.bag['janores-letter'], scrimshaw: m.session.bag['deft-scrimshaw'], logs: m.session.bag['syrgauls-logs'], gear: m.session.gear.includes('masters-trident'), dawn: m.session.party.find((h) => h.id === 'lyra')?.equipped?.includes('dawn'), guest: m.session.guest, map: m.session.position?.map }))`);
     if (!done.b13 || !done.b14 || !done.ch7 || !done.hook || done.letter !== 1 || done.scrimshaw !== 1 || done.logs !== 1 || !done.gear || !done.dawn || done.guest) throw new Error(`Chapter 7 did not finish cleanly: ${JSON.stringify(done)}`);
   },
@@ -1264,14 +1255,12 @@ export const scripts = {
     await s.shot('01-deck');
     const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
     const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
-    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
-    const typing = { tolerance: { maxDiffRatio: 0.006 } };
     const talkTo = async (label, at, shotName, maxTaps = 80) => {
       need(await walkOn(s, { talk: at }, { label: `the walk to ${label}`, maxTaps }), ['talked', 'busy'], `${label} said nothing`);
       await sawText(label, 3500);
-      if (shotName) await s.shot(shotName, typing);
+      if (shotName) await s.shot(shotName);
     };
-    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName, typing); await s.key('Enter', { after: 400 }); };
+    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName); await s.key('Enter', { after: 400 }); };
     const onMap = async (map, what) => { await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === '${map}'`, { timeout: 15000, what }); await s.advance(800); };
 
     // ---- the ship turns back, and the hill
@@ -1279,10 +1268,10 @@ export const scripts = {
     await ask('Sail for Ishetar');
     await talkThrough(s, 'the voyage and the turn-back', { max: 120 });
     await onMap('firewatch-fort', 'the hill');
-    await s.shot('02-hill', typing);
+    await s.shot('02-hill');
     await talkTo("Janore's lantern", [21, 5]);
     await talkThrough(s, 'the lantern', { max: 100 });
-    await s.shot('03-lantern', typing);
+    await s.shot('03-lantern');
     await talkTo('Archais', [23, 4]);
     await talkThrough(s, 'Archais');
     await talkTo('the banshee', [19, 4], '04-banshee');
@@ -1292,11 +1281,11 @@ export const scripts = {
     need(await walkOn(s, { talk: [12, 12] }, { label: 'the walk to the circle', maxTaps: 80 }), ['talked', 'busy'], 'the circle said nothing');
     await ask('Begin the ritual', '05-ritual-question');
     await pressThrough(s, 'the ritual', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B15', { menuShot: '06-b15-hero-menu', menuTolerance: tolerant, endShot: '07-b15-end', endTolerance: tolerant });
+    await fightBattle(s, 'B15', { menuShot: '06-b15-hero-menu', endShot: '07-b15-end' });
     await talkThrough(s, 'the arm and the circle home', { stopOnBattle: false, max: 200 });
     await onMap('ishetar-town', 'Ishetar in winter');
     await talkThrough(s, 'the town in winter', { max: 40 });
-    await s.shot('08-winter-town', typing);
+    await s.shot('08-winter-town');
 
     // ---- Rowena, the hearth, and Vicas's story
     await talkTo('Amaq', [17, 11]);
@@ -1307,19 +1296,19 @@ export const scripts = {
     await talkThrough(s, 'the barons', { max: 100 });
     await talkTo('the hearth', [28, 11]);
     await talkThrough(s, "Vicas's story", { max: 200 });
-    await s.shot('10-hearth', typing);
+    await s.shot('10-hearth');
 
     // ---- the gifts, the tea and the Dullahans
     await talkTo('Jora', [20, 16], '11-jora');
     await talkThrough(s, 'Jora and the mantle', { max: 100 });
     await talkTo('Swift Quick', [31, 8]);
     await talkThrough(s, 'Swift Quick and the blink dogs', { max: 100 });
-    await s.shot('12-blink-dogs', typing);
+    await s.shot('12-blink-dogs');
     await talkTo('Th0l', [10, 16], '13-tea');
     await talkThrough(s, 'the tea', { max: 100 });
     await talkTo('the banshee', [27, 9]);
     await talkThrough(s, 'the dirge', { max: 100 });
-    await s.shot('14-dullahans', typing);
+    await s.shot('14-dullahans');
     await talkTo('Vero', [19, 18], '15-vero');
     await talkThrough(s, 'the morningstar and the arm', { max: 120 });
 
@@ -1327,16 +1316,16 @@ export const scripts = {
     need(await walkOn(s, { talk: [16, 20] }, { label: 'the walk to the pit gate', maxTaps: 80 }), ['talked', 'busy'], 'the pit gate said nothing');
     await ask('Spar in the pit', '16-pit-question');
     await pressThrough(s, 'the pit', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'the Training Pit', { menuShot: '17-pit-hero-menu', menuTolerance: tolerant, endShot: '18-pit-end', endTolerance: tolerant });
+    await fightBattle(s, 'the Training Pit', { menuShot: '17-pit-hero-menu', endShot: '18-pit-end' });
     await talkThrough(s, 'the pit after', { stopOnBattle: false, max: 100 });
     await onMap('ishetar-town', 'the barracks yard');
-    await s.shot('19-pit-door', typing);
+    await s.shot('19-pit-door');
 
     // ---- the war council, and the hand-off to Chapter 9
     await talkTo('Rowena', [22, 7]);
     await talkThrough(s, 'the war council', { max: 200 });
     await s.advance(1500);
-    await s.shot('20-chapter-8-end', typing);
+    await s.shot('20-chapter-8-end');
     const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b15: !!m.session.flags.b15_done, ch8: !!m.session.flags.ch8_done, hook: !!m.session.flags.ch9_hook, rune: m.session.runes.includes('rune-of-the-lantern'), gear: ['natures-mantle', 'sun-morningstar', 'mimic-arm'].every((g) => m.session.gear.includes(g)), art: m.session.heroArt.rooker, guest: m.session.guest, map: m.session.position?.map }))`);
     if (!done.b15 || !done.ch8 || !done.hook || !done.rune || !done.gear || done.art !== 'rooker-arm' || done.guest) throw new Error(`Chapter 8 did not finish cleanly: ${JSON.stringify(done)}`);
   },
@@ -1355,15 +1344,13 @@ export const scripts = {
     await s.advance(800);
     await s.shot('01-town');
     const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
-    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
-    const typing = { tolerance: { maxDiffRatio: 0.006 } };
     const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
     const talkTo = async (label, at, shotName, maxTaps = 80) => {
       need(await walkOn(s, { talk: at }, { label: `the walk to ${label}`, maxTaps }), ['talked', 'busy'], `${label} said nothing`);
       await sawText(label, 3500);
-      if (shotName) await s.shot(shotName, typing);
+      if (shotName) await s.shot(shotName);
     };
-    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName, typing); await s.key('Enter', { after: 400 }); };
+    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName); await s.key('Enter', { after: 400 }); };
     const onMap = async (map, what) => { await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === '${map}'`, { timeout: 15000, what }); await s.advance(800); };
 
     // ---- the roots, the Lily and the way east
@@ -1371,12 +1358,12 @@ export const scripts = {
     await ask('Lily?', '02-roots');
     await onMap('restful-lily', 'the Lily');
     await talkThrough(s, 'the Lily and the dullahans', { max: 60 });
-    await s.shot('03-lily', typing);
+    await s.shot('03-lily');
     await talkTo('the logging sign', [26, 9]);
     await talkThrough(s, 'the logging sign');
     await arrived(s, 'logging-road', await walkOn(s, { to: [27, 10] }, { label: 'the way east', maxTaps: 40 }), 'the Lily east gate');
     await s.advance(800);
-    await s.shot('04-road', typing);
+    await s.shot('04-road');
 
     // ---- the road: the beasts (optional), Oakum, the gate
     await talkTo('the road sign', [9, 2]);
@@ -1384,7 +1371,7 @@ export const scripts = {
     need(await walkOn(s, { talk: [6, 16] }, { label: 'the walk to the beasts', maxTaps: 80 }), ['talked', 'busy'], 'the beasts said nothing');
     await ask('off?', '05-beasts-question');
     await pressThrough(s, 'the beasts', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'the logging road', { menuShot: '06-beasts-hero-menu', menuTolerance: tolerant, endShot: '07-beasts-end', endTolerance: tolerant });
+    await fightBattle(s, 'the logging road', { menuShot: '06-beasts-hero-menu', endShot: '07-beasts-end' });
     await talkThrough(s, 'the beasts after', { stopOnBattle: false, max: 100 });
     await onMap('logging-road', 'the road again');
     await talkTo('Oakum', [12, 9], '08-oakum');
@@ -1406,7 +1393,7 @@ export const scripts = {
     // ---- Verlaine, the chase, and Lyra's eye
     await talkTo('Verlaine', [7, 9], '12-verlaine');
     await talkThrough(s, 'Verlaine and the chase', { max: 160 });
-    await s.shot('13-chase', typing);
+    await s.shot('13-chase');
     await talkTo("Lyra's table", [12, 14], '14-eye');
     await talkThrough(s, 'the arcane eye', { max: 100 });
 
@@ -1414,10 +1401,10 @@ export const scripts = {
     need(await walkOn(s, { talk: [14, 5] }, { label: 'the walk to the cellar door', maxTaps: 80 }), ['talked', 'busy'], 'the cellar door said nothing');
     await ask('everyone?', '15-cellar-question');
     await pressThrough(s, 'the cellar', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B16', { menuShot: '16-b16-hero-menu', menuTolerance: tolerant, endShot: '17-b16-end', endTolerance: tolerant });
+    await fightBattle(s, 'B16', { menuShot: '16-b16-hero-menu', endShot: '17-b16-end' });
     await talkThrough(s, "Kess's shot and the flight south", { stopOnBattle: false, max: 200 });
     await onMap('ttt-compound', 'the compound after the cellar');
-    await s.shot('18-kess', typing);
+    await s.shot('18-kess');
 
     // ---- after the cellar: Malaki, the desk (R7), the night, the machine, Drev
     await talkTo('Malaki', [8, 14], '19-malaki');
@@ -1428,7 +1415,7 @@ export const scripts = {
     await talkThrough(s, "Azrael's night", { max: 120 });
     await talkTo('the logging machine', [24, 15], '22-machine');
     await talkThrough(s, 'the Geas and the machine', { max: 160 });
-    await s.shot('23-machine-after', typing);
+    await s.shot('23-machine-after');
     await talkTo('Drev', [16, 10], '24-drev');
     await talkThrough(s, "Drev's orders", { max: 160 });
     need(await walkOn(s, { talk: [16, 10] }, { label: 'the walk back to Drev', maxTaps: 40 }), ['talked', 'busy'], 'Drev said nothing');
@@ -1436,7 +1423,7 @@ export const scripts = {
     await talkThrough(s, 'the teleport', { max: 60 });
     await onMap('manor-harsk', 'Manor Harsk');
     await talkThrough(s, 'Udo and Operation Hippogriff', { max: 120 });
-    await s.shot('26-harsk', typing);
+    await s.shot('26-harsk');
 
     // ---- Harsk: the fields, the town, the manor
     await talkTo('the farmhand', [23, 12], '27-fields');
@@ -1445,10 +1432,10 @@ export const scripts = {
     await talkThrough(s, 'the town', { max: 100 });
     need(await walkOn(s, { talk: [13, 5] }, { label: 'the walk to the manor door', maxTaps: 80 }), ['talked', 'busy'], 'the manor door said nothing');
     await pressThrough(s, 'the parlor', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B17', { menuShot: '29-b17-hero-menu', menuTolerance: tolerant, endShot: '30-b17-end', endTolerance: tolerant });
+    await fightBattle(s, 'B17', { menuShot: '29-b17-hero-menu', endShot: '30-b17-end' });
     await talkThrough(s, 'Isla and the fire', { stopOnBattle: false, max: 120 });
     await onMap('manor-harsk', 'the lawn');
-    await s.shot('31-manor-burned', typing);
+    await s.shot('31-manor-burned');
 
     // ---- Udo, and Rooker's circle home
     await talkTo('Udo', [12, 10]);
@@ -1458,7 +1445,7 @@ export const scripts = {
     await talkThrough(s, "Rooker's circle", { stopOnBattle: false, max: 100 });
     await onMap('ishetar-town', 'the library');
     await s.advance(1500);
-    await s.shot('33-chapter-9-end', typing);
+    await s.shot('33-chapter-9-end');
     const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b16: !!m.session.flags.b16_done, b17: !!m.session.flags.b17_done, ch9: !!m.session.flags.ch9_done, hook: !!m.session.flags.ch10_hook, rune: m.session.runes.includes('rune-of-the-ledger'), guest: m.session.guest, map: m.session.position?.map }))`);
     if (!done.b16 || !done.b17 || !done.ch9 || !done.hook || !done.rune || done.guest) throw new Error(`Chapter 9 did not finish cleanly: ${JSON.stringify(done)}`);
   },
@@ -1476,21 +1463,19 @@ export const scripts = {
     await s.eval(`Promise.all([import('/src/engine/session.ts'), import('/src/rules/index.ts')]).then(([m, r]) => { Object.assign(m.session.flags, { gate_cleared: true, plea_heard: true, oracle_cleared: true, surgery_begun: true, surgery_done: true, ch1_done: true, alarm_sounded: true, send_off_seen: true, ch2_started: true, oath_sworn: true, pinto_stays: true, pike_done: true, skyrock: true, b4_done: true, b5_done: true, ch2_done: true, bastions_open: true, lily_found: true, ford_ready: true, b6_done: true, satyrs_a_done: true, satyrs_b_done: true, gate_done: true, sombra_missing: true, ch3_done: true, b7_done: true, plan_made: true, b8_done: true, sombra_found: true, rootlink: true, ch4_done: true, ch5_hook: true, festival_on: true, joy_restored: true, ch5_go: true, b9_done: true, duchess_asked: true, b10_done: true, azrael_winged: true, ch5_done: true, ch6_hook: true, c6_arrived: true, passages_open: true, vicas_confessed: true, augury_done: true, b11_done: true, b12_done: true, duchess_back: true, duchess_spoke: true, ch6_done: true, ch7_hook: true, c7_aboard: true, assam_spoken: true, dagas_met: true, uthe_met: true, landed: true, bells_heard: true, harpies_done: true, dwarf_found: true, peryton_seen: true, fort_open: true, fort_seen: true, b13_done: true, logs_read: true, charts_read: true, buoy_seen: true, cellar_seen: true, cellar_done: true, survivors_ferried: true, pyre_lit: true, survivors_aboard: true, dusk_done: true, siege_begun: true, b14_done: true, dawn_seen: true, letter_read: true, syrgaul_named: true, archais_spoken: true, ch7_done: true, ch8_hook: true, c8_turned: true, c8_lit: true, c8_news: true, c8_banshee: true, b15_done: true, c8_home: true, c8_town_seen: true, c8_barons: true, c8_vicas_told: true, c8_mantle: true, c8_dogs: true, c8_morningstar: true, c8_tea: true, c8_dullahans: true, c8_pit_open: true, ch8_done: true, ch9_hook: true, b16_done: true, b17_done: true, c9_mindflayer: true, ch9_done: true, ch10_hook: true }); m.session.party = m.session.party.map((h) => r.newHeroProgress(h.id, 9)); m.session.heroArt = { azrael: 'azrael-winged', rooker: 'rooker-arm' }; m.session.vars['stage:ishetar-town'] = 4; ${FIELD}.refresh(); })`);
     await s.advance(800);
     const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
-    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
-    const typing = { tolerance: { maxDiffRatio: 0.006 } };
     const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
     const talkTo = async (label, at, shotName, maxTaps = 80) => {
       need(await walkOn(s, { talk: at }, { label: `the walk to ${label}`, maxTaps }), ['talked', 'busy'], `${label} said nothing`);
       await sawText(label, 3500);
-      if (shotName) await s.shot(shotName, typing);
+      if (shotName) await s.shot(shotName);
     };
-    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName, typing); await s.key('Enter', { after: 400 }); };
+    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName); await s.key('Enter', { after: 400 }); };
     const onMap = async (map, what) => { await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === '${map}'`, { timeout: 15000, what }); await s.advance(800); };
 
     // ---- the circle in the library: the siege is told on arrival
     await s.eval(`void ${FIELD}.fire({ on: 'enterMap', map: 'ishetar-town' })`); // not awaited: the arrival waits for Enter
     await talkThrough(s, 'the siege arrival', { max: 60 });
-    await s.shot('01-arrive', typing);
+    await s.shot('01-arrive');
 
     // ---- the walk-ups: Meris, Rowena, Drev, the creeper, the gate (not yet), the North Gate and the East wall
     await talkTo('Meris', [18, 7], '02-meris');
@@ -1514,10 +1499,10 @@ export const scripts = {
     need(await walkOn(s, { talk: [22, 19] }, { label: 'the walk back to the gate', maxTaps: 80 }), ['talked', 'busy'], 'Hrothgar said nothing');
     await ask('open the gate?', '08-gate-question');
     await pressThrough(s, 'the gate', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B18', { menuShot: '09-b18-hero-menu', menuTolerance: tolerant, endShot: '10-b18-end', endTolerance: tolerant });
+    await fightBattle(s, 'B18', { menuShot: '09-b18-hero-menu', endShot: '10-b18-end' });
     await talkThrough(s, 'the juggernaut rises and the dash', { stopOnBattle: false, max: 200 });
     await onMap('siege-field', 'the battlefield');
-    await s.shot('11-battlefield', typing);
+    await s.shot('11-battlefield');
 
     // ---- the pit, the roots, and B19
     await talkTo('Hrothgar in the pit', [12, 10], '12-pit');
@@ -1525,10 +1510,10 @@ export const scripts = {
     need(await walkOn(s, { talk: [13, 8] }, { label: 'the walk to the awakened trees', maxTaps: 80 }), ['talked', 'busy'], 'the trees said nothing');
     await ask('into the roots?', '13-roots-question');
     await pressThrough(s, 'the roots', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B19', { menuShot: '14-b19-hero-menu', menuTolerance: tolerant, endShot: '15-b19-end', endTolerance: tolerant });
+    await fightBattle(s, 'B19', { menuShot: '14-b19-hero-menu', endShot: '15-b19-end' });
     await talkThrough(s, 'Lay on Hands', { stopOnBattle: false, max: 120 });
     await onMap('siege-field', 'the battlefield after the roots');
-    await s.shot('16-lay-on-hands', typing);
+    await s.shot('16-lay-on-hands');
 
     // ---- the juggernaut's voice, and the way in
     await talkTo('the hull', [11, 14], '17-voice');
@@ -1537,7 +1522,7 @@ export const scripts = {
     await ask('into the juggernaut?', '18-hull-question');
     await talkThrough(s, 'the way in', { max: 60 });
     await onMap('juggernaut-hull', 'the hull');
-    await s.shot('19-hull', typing);
+    await s.shot('19-hull');
 
     // ---- the hall: the barred door, two traps, the bloom, a rest, and the command door
     await talkTo('the door before the traps', [10, 1]);
@@ -1553,17 +1538,17 @@ export const scripts = {
     need(await walkOn(s, { talk: [10, 1] }, { label: 'the walk to the command door', maxTaps: 80 }), ['talked', 'busy'], 'the command door said nothing');
     await ask('command door?', '22-door-question');
     await pressThrough(s, 'the command deck', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B20', { menuShot: '23-b20-hero-menu', menuTolerance: tolerant, endShot: '24-b20-end', endTolerance: tolerant });
+    await fightBattle(s, 'B20', { menuShot: '23-b20-hero-menu', endShot: '24-b20-end' });
 
     // ---- the ending: the epilogues, spring, and under the maple, through the credits to the title
     await talkThrough(s, 'Sallow, Ellie and the epilogues', { stopOnBattle: false, max: 400 });
     await onMap('ishetar-town', 'the town in spring');
-    await s.shot('25-spring', typing);
+    await s.shot('25-spring');
     await talkTo('the maple', [27, 8], '26-maple');
     await ask('under the maple?', '27-maple-question');
     await pressThrough(s, 'the closing picture', async () => await active(s, 'Credits'), 80);
     await s.advance(3000);
-    await s.shot('28-credits', typing);
+    await s.shot('28-credits');
     await s.key('Enter');
     await s.until(`window.game.scene.isActive('Title')`, { timeout: 90000, what: 'the title after the credits' });
     await s.advance(2000);

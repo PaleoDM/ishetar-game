@@ -78,6 +78,12 @@ export class TerrainLayer {
     for (const a of this.animated) this.layer.putTileAt(a.frames[this.frame % a.frames.length], a.x, a.y);
   }
 
+  /** QA only: back to the first frame of every animated cell. */
+  rest(): void {
+    this.frame = 0;
+    for (const a of this.animated) this.layer.putTileAt(a.frames[0], a.x, a.y);
+  }
+
   destroy(): void {
     this.layer.destroy();
     this.tilemap.destroy();

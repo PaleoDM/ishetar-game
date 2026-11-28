@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { NATIVE_HEIGHT, NATIVE_WIDTH } from '../config';
 import { audio } from '../audio';
 import { input } from '../platform/input';
+import { onQaSettle } from '../platform/qa';
 import { FONT_CELL_W, PORTRAIT_H, PORTRAIT_W } from '../art/keys';
 import { C } from '../art/palette';
 import { Menu } from './menu';
@@ -110,6 +111,7 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
       if (finished) return;
       finished = true;
       off();
+      offQa();
       timer.remove();
       menu?.destroy();
       box.destroy();
@@ -164,6 +166,32 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
         blink = (blink + 1) % 24;
         more.setVisible(shown >= full.length && blink < 14 && !(choices && onLastPage()));
       },
+    });
+    // QA only (src/platform/qa.ts): for a screenshot, the page is whole, the portrait's mouth shut (its first frame), the "more" arrow
+    // lit and the choices open; thawing puts the half-typed page back, so the script goes on as if no shot had been taken.
+    const offQa = onQaSettle(() => {
+      if (finished) return;
+      const was = { shown, blink, animTick, hadMenu: !!menu };
+      shown = full.length;
+      body.setText(full);
+      blink = 0;
+      animTick = 50;
+      animatePortrait();
+      more.setVisible(!(choices && onLastPage()));
+      if (choices && onLastPage()) openChoices();
+      return () => {
+        if (finished) return;
+        if (!was.hadMenu && menu) {
+          menu.destroy();
+          menu = undefined;
+        }
+        shown = was.shown;
+        blink = was.blink;
+        animTick = was.animTick;
+        body.setText(full.slice(0, shown));
+        more.setVisible(shown >= full.length && blink < 14 && !(choices && onLastPage()));
+        animatePortrait();
+      };
     });
     const render = () => {
       const page = pages[i];
