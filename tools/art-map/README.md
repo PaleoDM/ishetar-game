@@ -1142,7 +1142,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Divine wisp, and its dark twin | `ch1_divine_wisp.py` (`PAL`, `DARK_PAL`) | the gizmo (`enemies/gizmo.png`, map-size frames) | SF2's floating cloud spirit, its tendrils hanging | 0.43-0.65 / 0.14-0.18 | 7-8 |
 | Death dog | `ch1_death_dog.py` | the cerberus (`enemies/cerberus.png`, map-size frames) | SF2's hound on all fours | 0.58-0.65 / 0.17-0.28 | 7-10 |
 | Hell hound | `ch1_hell_hound.py` | the hell hound (`enemies/hell-hound.png`), via the death dog's body | the same hound with one head | 0.60-0.66 / 0.25-0.29 | 8-9 |
-| Vessan | `ch1_vessan.py` | Chaz row 0 (the robed wizard), as pass 1 | a robed caster's proportions, the robe to the feet | 0.71-0.80 / 0.24-0.32 | 11-12 |
+| Vessan | `ch1_vessan.py` | Chaz row 0 (the robed wizard), as pass 1 | a robed caster's proportions, the robe to the feet | 0.68-0.79 / 0.16-0.30 | 11-12 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1229,6 +1229,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 - **Design source:** `Vessan *.png`: a ring of icy thorns floating over his head, long silver-white hair swept back and falling past his shoulders, long pointed ears, dead blue-grey skin, small eyes of white light, a ragged charcoal robe with a deep cowl, a rope belt, bare blue hands and feet.
 - **What the user's sprite changed from pass 1:** the hair is silver-white, not dark; the halo is a whole ring of thorns, not two broken arcs; both hands hang at his sides, so there is no raised glowing hand; there's a rope belt instead of a gold collar, and no moss.
 - **Kept from the base:** a robed caster's proportions, the robe to the feet, the walk's timing.
-- **Drawn by hand:** the halo (a ring seen edge-on, thorns up and down), the gaunt face with its two white eyes (the grammar's ink-eye rule broken on purpose, as in pass 1), the long ears, the hair at the sides and down his back, the cowl, the robe's folds, the rope belt with its knot and hanging end, the bare hands, the tattered hem and the bare feet. The skin is a step darker than the hair, so the face parts from it at 1x.
-- **The walk:** the body bobs 1 px and the feet swap under the hem; the halo floats and holds still.
+- **Drawn by hand:** the halo, the gaunt face with its two white eyes (the grammar's ink-eye rule broken on purpose, as in pass 1), the long ears, the hair at the sides and down his back, the cowl, the robe's folds, the rope belt with its knot and hanging end, the bare hands, the tattered hem. The skin is a step darker than the hair, so the face parts from it at 1x.
+- **The PM's note on the first draft** (short and squat, the halo a flat bar): redrawn tall and gaunt over all 24 rows, with a long narrow face, a narrow robe dragging on the ground, and arms hanging thin at its sides. The halo is now an open ring round the top of his head: thorns along its back, its sides out past his crown with the air showing between (a 3-row inside, so the outline leaves the middle row open), and its front passing behind his face. The ears sit below it.
+- **The walk:** the body bobs 1 px and the ragged hem, still on the ground, swings; the halo floats and holds still.
 

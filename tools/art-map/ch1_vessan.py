@@ -47,40 +47,45 @@ def flip12(rows):
 
 
 # ---------------------------------------------------------------- down A (base: Chaz r0 f6, the low frame)
-# The halo of thorns floats above him, a ring seen edge-on, its thorns up and down. The silver hair swept back from
-# a gaunt brow, the eyes two points of light, the long ears out at the sides, the hair falling past his shoulders
-# over the cowl. The robe in ragged folds, the rope belt, the
-# hands bare at his sides, the hem in tatters over his bare feet.
+# Tall and gaunt over the whole frame. The halo of thorns is an open ring round his head, seen a little from below:
+# the back of the ring over his crown, its sides out past his ears with the air showing between, its front behind
+# his face; thorns stand out all round it. His silver hair is swept back from a long gaunt face, the eyes two points
+# of light, the long ears out at the sides, the hair falling past his shoulders. The cowl, the narrow robe in ragged
+# folds dragging on the ground, the rope belt, the bare blue hands hanging at his sides.
 HALO = K.rows(0, *sym(
-    "......h.h.h.h",
-    ".....hHHhHHHh",
-    "....h.h.h.h..",
+    "......h..h..h",
+    ".....hHHHHHHH",
+    "...hH........",
+    "..hH.........",
+    "...hH........",
+    ".....hHHHHHHH",
+    ".....h.......",
 ))
-HEAD_DOWN = K.rows(5,
-    ".........kSSSSk.........",
-    "....s...hSSSSSSSh...s...",
-    ".....sShHSSSSSSSHhSs....",
-    ".......hHsWSSSWsHh......",
-    ".......hHSSSkSSSHh......",
-    ".......hHsSSSSSsHh......",
+HEAD_DOWN = K.rows(4,
+    ".........hHHHHh.........",
+    "........hHSSSSSHh.......",
+    "........hSSSSSSSh.......",
+    "....s...hSWSSSWSh...s...",
+    ".....sS.hSSSkSSSh.Ss....",
+    "........hSsSSSsSh.......",
+    "........hHkSSSkHh.......",
     ".......hHh.sSs.hHh......",
+    ".......hHh.....hHh......",
     ".......hHh.....hHh......",
 )
 BODY_DOWN = K.rows(11, *sym(
+    "........rRRRr",
     ".......rRRrRR",
     "......rRRrRRr",
-    "......rRrRRrR",
-    ".....rqrRRrRR",
-    ".....Rq#RRrRR",
-    ".....Rq#TTtTT",
-    "....kSq#RRrRR",
-    "....sSk#RrRRR",
-    ".....k#RRRrRR",
-    ".....rRrRRqRR",
-    ".....q.rRqR.r",
-))
-FEET_DOWN = K.rows(21, *sym(
-    "........sSs..",
+    "......rqRRrRR",
+    "......Rq#RrRR",
+    "......Rq#TTtT",
+    ".....kSq#RRrR",
+    ".....sSk#RrRR",
+    "......k#RRRrR",
+    "......rRRrRRq",
+    ".....rRqRRrRR",
+    ".....q.rRq.Rr",
 ))
 # the rope's knot and its hanging end, at his left hip
 KNOT_DOWN = K.rows(16,
@@ -88,52 +93,67 @@ KNOT_DOWN = K.rows(16,
     "..............T.........",
     "..............t.........",
 )
+# the high frame: the hem's tatters swing the other way
+HEM_B = K.rows(21, *sym(
+    ".....rRqRRrRR",
+    "......qr.Rq.R",
+))
 
-# up A: from behind, the halo, the long silver hair down his back over the cowl, the ears, the robe and its rope.
-HEAD_UP = K.rows(5,
+# up A: from behind, the halo round his head, the long silver hair down his back over the cowl, the ears, the robe
+# and its rope.
+HEAD_UP = K.rows(4,
     ".........hHHHHh.........",
-    "....s...hHHHHHHHh...s...",
-    ".....sS.hHHhHHHHh.Ss....",
+    "........hHHhHHHHh.......",
     "........hHHhHHhHh.......",
-    "........hHhHHhHHh.......",
+    "....s...hHhHHhHHh...s...",
+    ".....sS.hHhHHhHHh.Ss....",
     "........hHhHhhHHh.......",
-    ".......hHhHhHhHhh.......",
-    ".......hHhHhHhHhh.......",
-    "........hhHhHhhh........",
+    "........hHhHhHhHh.......",
+    "........hHhHhHhhh.......",
+    "........hHhHhHhHh.......",
+    "........hhHhHhhhh.......",
+    ".........hhHhhhh........",
+    "..........hhhh..........",
 )
 
-# right A: three-quarter, facing right, the stride. The halo tilted over him; the hair falling down his back, the
-# long ear out behind the cheek, one eye of light, the gaunt profile; the cowl, the robe, the near hand at his side,
-# the hem in tatters, the feet apart.
+# right A: three-quarter, facing right. The ring tilted round his head; the hair swept back and falling down his
+# back, the long ear out behind the cheek, one eye of light, the gaunt profile; the cowl, the narrow robe dragging,
+# the near hand at his side, the hem in tatters, longer behind.
 HALO_SIDE = K.rows(0,
-    ".......h.h.h.h..........",
-    "......hHHhHHHhH.........",
-    ".....h.h.h.h.h..........",
+    ".......h..h..h..........",
+    "......hHHHHHHHh.........",
+    "....hH.........Hh.......",
+    "...hH...........Hh......",
+    "....hH.........Hh.......",
+    "......hHHHHHHHh.........",
+    "......h.................",
 )
-HEAD_SIDE = K.rows(5,
+HEAD_SIDE = K.rows(4,
     "..........hHHHH.........",
-    ".........hHHHHHSs.......",
-    "....sS..hHHHhSSSS.......",
-    ".....sShHHhSSWSSS.......",
-    "........hHhSSSSkS.......",
+    ".........hHHHSSS........",
+    "........hHHhSSSSs.......",
+    "...sS...hHhSSWSSS.......",
+    "....sS.hHHhSSSSkS.......",
     "........hHhSSSSs........",
+    "........hHhSkSs.........",
     "........hHhhsSs.........",
     "........hHhh............",
+    "........hHh.............",
 )
 BODY_SIDE = K.rows(11,
-    "........rRRRRr..........",
+    "........rRRRr...........",
+    ".......rRRrRRr..........",
     ".......rRRrRRRr.........",
-    "......rRRrRRRrRr........",
-    "......rqRRrRRRRr........",
-    "......rqRRrRRRRr........",
-    "......rqTTtTTTTr........",
-    "......rqRRrRRRRr........",
-    "......rRRrRRRRRr........",
-    ".....rRRrRRRRRRr........",
-    ".....rRqRRrRRqRRr.......",
+    ".......rqRRrRRr.........",
+    ".......rqRRrRRr.........",
+    ".......rqTTtTTr.........",
+    ".......rqRRrRRr.........",
+    ".......rRRrRRRr.........",
+    "......rRRrRRRRr.........",
+    "......rRqRRrRRqr........",
+    ".....rRRqRRrRRRr........",
     ".....q.r.qRr.q.r........",
 )
-FEET_SIDE = K.rows(21, "......sSs....sSs........")
 ARM_SIDE = K.rows(12,
     "..........RRr...........",
     ".........rRRr...........",
@@ -143,32 +163,27 @@ ARM_SIDE = K.rows(12,
     "..........SSs...........",
     "..........sSk...........",
 )
-# the pass (B): the feet together under the hem
-FEET_SIDE_B = K.rows(21, ".........sSsSs..........")
+HEM_SIDE_B = K.rows(21,
+    "......rRRqRRrRRr........",
+    "......q.rqR.rq.r........",
+)
 
 
 def up1(rows):
     return G.shift(G.norm(rows), 0, -1)
 
 
-def close_top(rows):
-    """What a high frame lifts into row 0 closes in ink there, as the outline would above it."""
-    return ["".join("#" if c not in ".#" else c for c in rows[0])] + list(rows[1:])
-
-
 def build():
-    body = G.paste(G.paste(BODY_DOWN, KNOT_DOWN), FEET_DOWN)
-    body_up = G.paste(G.paste(BODY_DOWN, flip12(KNOT_DOWN)), FEET_DOWN)
-    side = G.paste(BODY_SIDE, FEET_SIDE)
-    # the high frames: the body 1 px up and the feet swapped under the hem; the halo floats and holds still
-    feet_b = K.rows(21, ".......sSs.....sSs......")
+    body = G.paste(BODY_DOWN, KNOT_DOWN)
+    body_up = G.paste(BODY_DOWN, flip12(KNOT_DOWN))
+    # the high frames: the body 1 px up, the hem still on the ground and swinging; the halo floats and holds still
     fr = {
-        "down_a": K.stack(body, HEAD_DOWN, HALO),
-        "down_b": K.stack(G.paste(K.cut(up1(body), 20), feet_b), up1(HEAD_DOWN), HALO),
-        "up_a": K.stack(body_up, HEAD_UP, HALO),
-        "up_b": K.stack(G.paste(K.cut(up1(body_up), 20), feet_b), up1(HEAD_UP), HALO),
-        "right_a": K.stack(side, HEAD_SIDE, ARM_SIDE, HALO_SIDE),
-        "right_b": K.stack(G.paste(K.cut(up1(side), 20), FEET_SIDE_B), up1(HEAD_SIDE), up1(ARM_SIDE), HALO_SIDE),
+        "down_a": K.stack(HALO, body, HEAD_DOWN),
+        "down_b": K.stack(HALO, G.paste(K.cut(up1(body), 21), HEM_B), up1(HEAD_DOWN)),
+        "up_a": K.stack(HALO, body_up, HEAD_UP),
+        "up_b": K.stack(HALO, G.paste(K.cut(up1(body_up), 21), HEM_B), up1(HEAD_UP)),
+        "right_a": K.stack(HALO_SIDE, BODY_SIDE, HEAD_SIDE, ARM_SIDE),
+        "right_b": K.stack(HALO_SIDE, G.paste(K.cut(up1(BODY_SIDE), 21), HEM_SIDE_B), up1(HEAD_SIDE), up1(ARM_SIDE)),
     }
     return K.finish(fr, SHADOW)
 
