@@ -19,5 +19,12 @@
     "stat": "resilience",
     "amount": 1,
     "description": "+1 Resilience. Left behind when Kareth Varn laid down his oath."
+  },
+  {
+    "id": "rune-of-the-mosaic",
+    "name": "Rune of the Mosaic",
+    "stat": "magic",
+    "amount": 1,
+    "description": "+1 Magic. The sun-and-moon mosaic at the Lily, given by Sylvari and Solara."
   }
 ]

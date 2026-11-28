@@ -88,6 +88,10 @@
       "shrine-cellar": {
         "n": 200,
         "note": "Gated at n=200 for a tighter interval. The band is the encounter's own difficulty tier (power-curve 11.2); the party is its own `party`."
+      },
+      "portrait-sitting": {
+        "n": 200,
+        "note": "B8, the arc boss. Gated at n=200 for a tighter interval. The band is the boss tier (power-curve 11.2); the party is its own `party`. Morgana's invisibility and the founders' weakening are story beats the simulation does not play."
       }
     }
   }

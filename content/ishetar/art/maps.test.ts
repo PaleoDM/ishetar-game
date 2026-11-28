@@ -48,8 +48,8 @@ const maps = Object.values(import.meta.glob('../maps/*.json', { eager: true, imp
 const encounters = Object.values(import.meta.glob('../encounters/*.json', { eager: true, import: 'default' }) as Record<string, Layout>);
 
 describe('ishetar maps and battle layouts', () => {
-  it('has the Chapter 1 to 3 field maps', () => {
-    expect(maps.map((m) => m.id).sort()).toEqual(['ishetar-town', 'myreshade', 'red-vale', 'restful-lily', 'shrine-road', 'vegepygmy-village']);
+  it('has the Chapter 1 to 4 field maps', () => {
+    expect(maps.map((m) => m.id).sort()).toEqual(['ishetar-town', 'lily-shrine', 'myreshade', 'red-vale', 'restful-lily', 'shrine-road', 'vegepygmy-village']);
   });
 
   for (const l of [...maps, ...encounters]) {

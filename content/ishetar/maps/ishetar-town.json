@@ -333,6 +333,31 @@
       "when": {
         "flag": "bastions_open"
       }
+    },
+    {
+      "id": "root-town",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 6,
+        "y": 10
+      },
+      "when": {
+        "flag": "rootlink"
+      }
+    },
+    {
+      "id": "sombra-c4",
+      "kind": "npc",
+      "npc": "sombra",
+      "at": {
+        "x": 24,
+        "y": 8
+      },
+      "facing": "left",
+      "when": {
+        "flag": "sombra_found"
+      }
     }
   ],
   "spots": {

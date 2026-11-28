@@ -451,6 +451,81 @@
       "map": "map-cyrena",
       "portrait": "face-cyrena-lg",
       "placeholder": true
+    },
+    "greensong": {
+      "map": "map-greensong",
+      "battle": "bat-greensong",
+      "face": "face-greensong",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "azirsa-hag": {
+      "map": "map-azirsa-hag",
+      "battle": "bat-azirsa-hag",
+      "face": "face-azirsa-hag",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "morgana-hag": {
+      "map": "map-morgana-hag",
+      "battle": "bat-morgana-hag",
+      "face": "face-morgana-hag",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "gargoyle": {
+      "map": "map-gargoyle",
+      "battle": "bat-gargoyle",
+      "face": "face-gargoyle",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "hyena": {
+      "map": "map-hyena",
+      "battle": "bat-hyena",
+      "face": "face-hyena",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "sylvari": {
+      "map": "map-sylvari",
+      "portrait": "face-sylvari-lg",
+      "placeholder": true
+    },
+    "solara": {
+      "map": "map-solara",
+      "portrait": "face-solara-lg",
+      "placeholder": true
+    },
+    "greensong-npc": {
+      "map": "map-greensong-npc",
+      "portrait": "face-greensong-npc-lg",
+      "placeholder": true
+    },
+    "morgana-npc": {
+      "map": "map-morgana-npc",
+      "portrait": "face-morgana-npc-lg",
+      "placeholder": true
     }
   },
   "objects": {

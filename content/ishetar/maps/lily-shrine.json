@@ -1,0 +1,69 @@
+{
+  "id": "lily-shrine",
+  "name": "The Lily's Shrine",
+  "music": "ishetar-town",
+  "kind": "hub",
+  "rows": [
+    "WWWWWWWWWWWWWWWW",
+    "W______________W",
+    "W__hhhhhhhhhh__W",
+    "W__hssssssssh__W",
+    "W__hssssssssh__W",
+    "W__hhhhhhhhhh__W",
+    "W______________W",
+    "W______________W",
+    "W______________W",
+    "W______________W",
+    "W______________W",
+    "WWWWWWWDDWWWWWWW"
+  ],
+  "entities": [
+    {
+      "id": "altar",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 7,
+        "y": 3
+      }
+    },
+    {
+      "id": "sylvari",
+      "kind": "npc",
+      "npc": "sylvari",
+      "at": {
+        "x": 5,
+        "y": 6
+      },
+      "facing": "right",
+      "when": {
+        "flag": "b7_done"
+      }
+    },
+    {
+      "id": "solara",
+      "kind": "npc",
+      "npc": "solara",
+      "at": {
+        "x": 10,
+        "y": 6
+      },
+      "facing": "left",
+      "when": {
+        "flag": "b7_done"
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 7,
+      "y": 9,
+      "facing": "up"
+    },
+    "altar-front": {
+      "x": 7,
+      "y": 6,
+      "facing": "up"
+    }
+  }
+}

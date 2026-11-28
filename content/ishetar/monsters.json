@@ -465,5 +465,164 @@
         "slots": 1
       }
     ]
+  },
+  {
+    "id": "greensong",
+    "name": "Greensong",
+    "level": 4,
+    "profile": "boss",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "greensong",
+    "stats": {
+      "maxHp": 38,
+      "maxMana": 12,
+      "attack": 6,
+      "defense": 14,
+      "magic": 16,
+      "resilience": 3,
+      "speed": 3
+    },
+    "abilities": [
+      "hag-claw",
+      "hag-hex"
+    ],
+    "boss": true,
+    "traits": [
+      {
+        "kind": "extra-turn",
+        "slots": 1
+      }
+    ],
+    "drops": "hag-drops",
+    "description": "The eldest \"sister\" and the cook: a night hag in a lovely apron. Morty is her dog."
+  },
+  {
+    "id": "azirsa-hag",
+    "name": "Azirsa, Hag",
+    "level": 4,
+    "profile": "support",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "azirsa-hag",
+    "stats": {
+      "maxHp": 24,
+      "maxMana": 12,
+      "attack": 4,
+      "defense": 12,
+      "magic": 15,
+      "resilience": 3,
+      "speed": 2
+    },
+    "abilities": [
+      "hag-claw",
+      "hag-mend",
+      "sun-drain"
+    ],
+    "drops": "hag-drops",
+    "description": "The sun-saluting host, with a hag's hunger underneath. She mends her sisters with what she drains."
+  },
+  {
+    "id": "morty",
+    "name": "Morty",
+    "level": 4,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "hellhound",
+    "stats": {
+      "maxHp": 20,
+      "maxMana": 9,
+      "attack": 6,
+      "defense": 12,
+      "magic": 12,
+      "resilience": 1,
+      "speed": 3
+    },
+    "abilities": [
+      "morty-bite",
+      "hellhound-breath"
+    ],
+    "immune": [
+      "burning"
+    ],
+    "drops": "minion-drops",
+    "description": "Greensong's hellhound, and a very good boy to anyone she likes."
+  },
+  {
+    "id": "gargoyle",
+    "name": "Gargoyle",
+    "level": 4,
+    "profile": "guard",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "gargoyle",
+    "stats": {
+      "maxHp": 28,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 15,
+      "magic": 11,
+      "resilience": 2,
+      "speed": 0
+    },
+    "abilities": [
+      "gargoyle-claw"
+    ],
+    "immune": [
+      "poisoned"
+    ],
+    "drops": "minion-drops",
+    "description": "A parlor ornament that was never ornamental. It does not move until you do."
+  },
+  {
+    "id": "hyena",
+    "name": "Hag-Hyena",
+    "level": 4,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "skirmisher",
+    "art": "hyena",
+    "stats": {
+      "maxHp": 10,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 13,
+      "magic": 11,
+      "resilience": 0,
+      "speed": 3
+    },
+    "abilities": [
+      "hyena-bite"
+    ],
+    "drops": "minion-drops",
+    "description": "What a fallen hag becomes when the coven gives out. It is still laughing."
+  },
+  {
+    "id": "morgana-hag",
+    "name": "Morgana",
+    "level": 4,
+    "profile": "caster",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "morgana-hag",
+    "stats": {
+      "maxHp": 30,
+      "maxMana": 12,
+      "attack": 5,
+      "defense": 14,
+      "magic": 16,
+      "resilience": 3,
+      "speed": 3
+    },
+    "abilities": [
+      "hag-claw",
+      "hag-hex"
+    ],
+    "boss": true,
+    "fleesAtZero": true,
+    "traits": [],
+    "drops": "hag-drops",
+    "description": "The youngest sister and the painter, fond of her own cleverness. She has diplomatic immunity, she says."
   }
 ]

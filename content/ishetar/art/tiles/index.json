@@ -1,0 +1,49 @@
+{
+ "size": 24,
+ "source": "tools/art-tiles (pass 1, original drawing; see tools/art-tiles/README.md)",
+ "variantHash": {
+  "about": "Pick variant v of a cell (x, y) with n variants. Same in every frame, so water0 variant k animates to water1 variant k.",
+  "js": "let h = (x * 374761393 + y * 668265263) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; v = ((h ^ (h >>> 16)) >>> 0) % n;"
+ },
+ "edges": {
+  "about": "After the variant, draw each of the tile's edges whose rule holds, in file order, on top ('.' transparent).",
+  "neighbour": "the TILE id (terrain.json 'tile', so waterWalk counts as water0) of the cell on that side: n = (x, y-1), s = (x, y+1), w = (x-1, y), e = (x+1, y)",
+  "offMap": "a neighbour off the map counts as the same tile as this cell (map borders get no edges)",
+  "when": "draw if the neighbour is in the list",
+  "whenNot": "draw if the neighbour is not in the list",
+  "andS": "also require the south neighbour to be in the list (the house window)",
+  "animated": "an animated cell uses its current frame's tile id for its own art; neighbours are compared by their frame-0 tile id (water0)"
+ },
+ "tiles": [
+  "grass",
+  "grassFlowers",
+  "path",
+  "forest",
+  "rubble",
+  "holy",
+  "water0",
+  "water1",
+  "tree",
+  "rock",
+  "bridge",
+  "shrineFloor",
+  "cobble",
+  "wall",
+  "roof",
+  "door",
+  "floor",
+  "caveFloor",
+  "caveWall"
+ ],
+ "animate": {
+  "water0": [
+   "water0",
+   "water1"
+  ],
+  "water1": [
+   "water1",
+   "water0"
+  ]
+ },
+ "paletteKeys": 47
+}

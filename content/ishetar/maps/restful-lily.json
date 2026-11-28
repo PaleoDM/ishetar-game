@@ -60,7 +60,14 @@
       },
       "facing": "left",
       "when": {
-        "flag": "gate_done"
+        "all": [
+          {
+            "flag": "gate_done"
+          },
+          {
+            "notFlag": "b8_done"
+          }
+        ]
       }
     },
     {
@@ -109,6 +116,9 @@
       "at": {
         "x": 11,
         "y": 10
+      },
+      "when": {
+        "notFlag": "b8_done"
       }
     },
     {
@@ -149,6 +159,58 @@
       "when": {
         "flag": "ch3_done"
       }
+    },
+    {
+      "id": "morgana",
+      "kind": "npc",
+      "npc": "morgana",
+      "at": {
+        "x": 11,
+        "y": 12
+      },
+      "facing": "right",
+      "when": {
+        "all": [
+          {
+            "flag": "plan_made"
+          },
+          {
+            "notFlag": "b8_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sombra-lily",
+      "kind": "npc",
+      "npc": "sombra",
+      "at": {
+        "x": 11,
+        "y": 13
+      },
+      "facing": "up",
+      "when": {
+        "all": [
+          {
+            "flag": "b7_done"
+          },
+          {
+            "notFlag": "b8_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "root-lily",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 4,
+        "y": 12
+      },
+      "when": {
+        "flag": "rootlink"
+      }
     }
   ],
   "spots": {
@@ -166,6 +228,16 @@
       "x": 14,
       "y": 14,
       "facing": "down"
+    },
+    "shrine-door": {
+      "x": 8,
+      "y": 10,
+      "facing": "left"
+    },
+    "roots": {
+      "x": 4,
+      "y": 13,
+      "facing": "up"
     }
   }
 }

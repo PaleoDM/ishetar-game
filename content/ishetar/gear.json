@@ -35,5 +35,28 @@
       }
     ],
     "description": "Kareth's spear, the last of his relics. It finds the truth of a thing, and strikes true on 19 or 20."
+  },
+  {
+    "id": "anglers-armor",
+    "name": "Angler's Armor",
+    "traits": [
+      {
+        "kind": "move-cost",
+        "terrainKind": "water",
+        "cost": 1
+      }
+    ],
+    "description": "Cyrena's gift, scaled like a river fish. The wearer moves through water as if it were road."
+  },
+  {
+    "id": "ambrosia-boomerang",
+    "name": "Ambrosia's Boomerang",
+    "traits": [
+      {
+        "kind": "crit-range",
+        "min": 19
+      }
+    ],
+    "description": "Carved from the Sun Tree's bough. It always finds its way back, and the target, on 19 or 20."
   }
 ]

@@ -54,5 +54,13 @@
     "field": false,
     "description": "Vespa's last flask from the lighthouse font. Pour it on an adjacent enemy that regenerates: the regrowth stops for good.",
     "douse": true
+  },
+  {
+    "id": "joys-shards",
+    "name": "Joy's Shards",
+    "kind": "key",
+    "rarity": "rare",
+    "field": false,
+    "description": "Warm grey stone, gathered from the Lily's halls: Joy, Th0l's partner, in pieces. Lyra means to put her back."
   }
 ]

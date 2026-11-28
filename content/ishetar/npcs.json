@@ -181,5 +181,29 @@
     "name": "Cyrena",
     "art": "cyrena",
     "description": "The spring nymph, who keeps the Lily's waters and warns anyone who will listen."
+  },
+  {
+    "id": "sylvari",
+    "name": "Sylvari",
+    "art": "sylvari",
+    "description": "A founder of the Restful Lily, a medusa for years and an elf again. Keeps the shrine, and the books."
+  },
+  {
+    "id": "solara",
+    "name": "Solara",
+    "art": "solara",
+    "description": "A founder of the Restful Lily, a lamia for years and an elf again. Kind, and sharper than she lets on."
+  },
+  {
+    "id": "greensong",
+    "name": "Greensong",
+    "art": "greensong-npc",
+    "description": "The Lily's cook, and a hag. Her apron is always clean."
+  },
+  {
+    "id": "morgana",
+    "name": "Morgana",
+    "art": "morgana-npc",
+    "description": "The Lily's portraitist, and a hag. Everyone sits for her once."
   }
 ]

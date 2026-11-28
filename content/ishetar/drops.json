@@ -248,5 +248,41 @@
         "weight": 1
       }
     ]
+  },
+  {
+    "id": "hag-drops",
+    "chance": 1.0,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 2
+      },
+      {
+        "item": "ether",
+        "weight": 2
+      },
+      {
+        "item": "holy-water",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "minion-drops",
+    "chance": 0.4,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 3
+      },
+      {
+        "item": "antidote",
+        "weight": 1
+      },
+      {
+        "item": "ether",
+        "weight": 1
+      }
+    ]
   }
 ]

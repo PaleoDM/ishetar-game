@@ -1,0 +1,120 @@
+{
+ "id": "door",
+ "size": 24,
+ "source": "tools/art-tiles/tiles.py",
+ "note": "planked door with iron bands in a stone frame",
+ "palette": {
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "P": "#F8E070",
+  "Q": "#D0A030",
+  "R": "#8C6418",
+  "S": "#FCF8E8",
+  "n": "#24282C",
+  "o": "#444C54",
+  "r": "#B8C0C4",
+  "t": "#483830",
+  "u": "#786658",
+  "v": "#A89480",
+  "w": "#CCBCA4",
+  "x": "#ECE0C8"
+ },
+ "variants": [
+  [
+   "xxxxxxxxxxxtxxxxxxxxxxxt",
+   "xwwwwwuwwwutxvvuvvvvvvut",
+   "xwwwwwwwwwutxvuvvvvvvvut",
+   "xwwttttttttttttttttttvut",
+   "xuuxxxxxxxtxxtxxxxxxxuut",
+   "tttwwwwwwwwxxwwwwwwwwttt",
+   "xxxtxJJJJJJJJJJJJJJutxxx",
+   "vvvtxJMMLNMMLNMMLNJutvvu",
+   "uvvtxJMMLNMMLNMMLNJutvvv",
+   "vvvtxJorooorooorooJutvvv",
+   "uuutxJnnnnnnnnnnnnJutuuu",
+   "ttttxJMMLNMMLNMMLNJutttt",
+   "xxxtxJMMLNMMLNMMLNJutxxt",
+   "xvvtxJMMLNMMLNMPLNJutvut",
+   "xvvtxJMMLNMMLNQJQNJutvut",
+   "xvvtxJMMLNMMLNMRLNJutvut",
+   "xuutxJMMLNMMLNMMLNJutuut",
+   "ttttxJMMLNMMLNMMLNJutttt",
+   "xxxtxJorooorooorooJutxxx",
+   "vvvtxJnnnnnnnnnnnnJutvvv",
+   "uvvtxJMMLNMMLNMMLNJutvvv",
+   "vvvtxJMMLNMMLNMMLNJutvvv",
+   "uuutxJMMLNMMLNMMLNJutuuu",
+   "ttttxuuuuuuuuuuuuuuutttt"
+  ]
+ ],
+ "edges": [
+  {
+   "side": "n",
+   "whenNot": [
+    "wall",
+    "roof",
+    "door"
+   ],
+   "rows": [
+    "tttttttttttttttttttttttt",
+    "xSxxxxxSxxxxxSxxxxxSxxxx",
+    "wwwwwwwwwwwwwwwwwwwwwwww",
+    "tuuuuuuuuuuutuuuuuuuuuuu",
+    "tttttttttttttttttttttttt",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................"
+   ]
+  },
+  {
+   "side": "n",
+   "when": [
+    "roof"
+   ],
+   "rows": [
+    "tttttttttttttttttttttttt",
+    "utututututututututututut",
+    "u.u.u.u.u.u.u.u.u.u.u.u.",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................"
+   ]
+  }
+ ]
+}
