@@ -108,6 +108,14 @@ CHARS = {
                 "the hips, sturdy legs, a long thin tail. In profile the far head rides behind the near one, a tone "
                 "darker.",
     },
+    "hell-hound": {
+        "name": "Hell hound", "module": "ch1_hell_hound", "orig": "Hell Hound", "hero": "thump",
+        "base": ("enemy", "hell-hound", [2, 3, "4m", "5m", 4, 5, 0, 1]),
+        "base_name": "the hell hound (enemies), via the death dog's body",
+        "note": "A black hound, the death dog's hulking body with one head: lava glowing through the cracks in its hide, "
+                "ember eyes, a collar of gold spikes with a glowing pendant at its throat, its tail burning at the tip, "
+                "fire spilling from its jaws in profile.",
+    },
 }
 
 
