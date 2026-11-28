@@ -109,11 +109,14 @@ Sarah over Karna and Frayja: Karna's monk row is the same body under another pal
 - **The idle's front leg and boots:** an armoured greave with a knee cop standing proud of the line, a flared cuff and plain brown boots, drawn new. The gauntlets close on the blade's hilt in a new two-handed grip.
 - **Cloak:** at idle, a new dark cloak drapes from the far shoulder over his back to the calves, with a ragged hem. Bowie's green cape is erased. In the attack the flying cape is repainted dark, with new folds and its trailing edge torn into points.
 - **Belt:** brown, with a gold buckle.
-- **Blade:** the cyan psychic blade, a code-drawn part: a white-hot core in a 2 px glow broken into flickers, layered with its own ink ring. At idle it's held low and angled down; in the attack it's thrust forward toward the enemy.
+- **Daggers (pass 2, the user: he's a soulknife, a blade in each hand):** two short cyan psychic daggers, code-drawn with the blade's glow (a white-hot core, the cyan glow, flickers off its edge) and a dark guard, each in a dark gauntleted fist on its own armoured forearm.
+  - **Idle:** the near dagger is held ready, point forward and low; the far one is reversed, point down.
+  - **Attack:** a dual strike. The near dagger thrusts forward at the enemy; the far one is raised back over the shoulder to slash.
+- **Attack, pass 2:** Bowie's flying cape is erased, its floating outline too. A new dark cloak streams back level from the shoulders, torn at the trailing edge. The lower legs are new armoured greaves with knee cops and brown boots. He leans 5 px deeper into the thrust, the back leg swings 4 px further back, and the shadow is new and short.
 
 **Measured** (`python3 -I measure.py azrael`):
-- idle against Bowie 0: silhouette 0.55, ink 0.16
-- attack against Bowie 3: silhouette 0.47, ink 0.15
+- idle against Bowie 0: silhouette 0.56, ink 0.19 (pass 2)
+- attack against Bowie 3: silhouette 0.52, ink 0.15 (pass 2). Without the long blade the attack had climbed to 0.87 and 0.49, which is why it was redrawn.
 
 Both sit inside the range for an SF2 character's closest other character in a similar pose.
 
@@ -128,10 +131,10 @@ Both sit inside the range for an SF2 character's closest other character in a si
 - **Flight feathers:** 12–14 per wing, fanning from short and pointing down near the body to long and pointing out at the tip. Each is tapered, lit on its upper edge, and drawn with its own ink ring (outer ones first), over a backing so no daylight shows between them.
 - **Coverts:** two rows of scalloped coverts over the feathers' bases.
 - **Colour:** his shared tones only. The lit edge is the blade's core `j`, the feathers are the cyan `G`, and the shadow is the hair's dark blue `h`.
-- **Poses:** raised and spread at idle, swept out behind him in the lunge.
+- **Poses:** raised and spread at idle, swept out behind him in the lunge. Pass 2 keeps the wings as they were; the body under them carries the two daggers.
 
 **Measured** (`python3 -I measure.py azrael_winged`, against Luke):
-- idle: silhouette 0.54, ink 0.13
+- idle: silhouette 0.55, ink 0.14
 - attack: 0.35 and 0.09
 
 Further from Luke than most pairs of different characters, as expected, since only the wing poses come from him.

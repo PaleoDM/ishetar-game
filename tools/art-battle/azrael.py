@@ -145,6 +145,54 @@ def blade(x0, y0, x1, y1):
     return part
 
 
+def dagger(x0, y0, x1, y1):
+    """A short cyan psychic dagger from the hilt (x0, y0) to the point (x1, y1): the blade's glow
+    treatment (a white-hot core, the cyan glow, flickers off its edge), narrower, with a dark guard
+    across the hilt. Returns a part to layer."""
+    part = B.new()
+    pts = B.line_pts(x0, y0, x1, y1)
+    n = len(pts)
+    steep = abs(y1 - y0) > abs(x1 - x0)
+    for i, (x, y) in enumerate(pts):
+        w = 1 if i < n - 2 else 0
+        for d in range(-w, w + 1):
+            a, b = (x + d, y) if steep else (x, y + d)
+            if B.inside(a, b):
+                part[b][a] = "j" if d == 0 and i < n - 1 else "G"
+        if i % 3 == 1 and 1 < i < n - 1:
+            a, b = (x - 2, y) if steep else (x, y - 2)
+            if B.inside(a, b):
+                part[b][a] = "G"
+    for d in (-2, -1, 0, 1, 2):
+        a, b = (x0 + d, y0) if steep else (x0, y0 + d)
+        if B.inside(a, b):
+            part[b][a] = "a"
+    return part
+
+
+FIST = """
+.####.
+#BBba#
+#b#aA#
+#baaA#
+#aaAA#
+.####.
+"""
+
+
+def forearm(x0, y0, x1, y1):
+    """A dark armoured forearm (lit top edge), for the hands that hold the daggers."""
+    part = B.new()
+    n = max(abs(x1 - x0), abs(y1 - y0))
+    for i in range(n + 1):
+        cx, cy = x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n
+        for d, k in ((-1, "B"), (0, "b"), (1, "a"), (2, "A")):
+            x, y = int(round(cx)), int(round(cy + d))
+            if B.inside(x, y):
+                part[y][x] = k
+    return part
+
+
 GRIP = """
 .....#####......
 ....#BBbba#.....
@@ -247,10 +295,60 @@ def idle():
     B.paste(g, FRONT_LEG, 45, 64)
     B.paste(g, BACK_BOOT, 64, 82)
     B.shadow(g, 88, [(46, 86), (42, 88), (44, 84), (52, 76)])
-    B.layer(g, blade(47, 64, 34, 84))
-    B.paste(g, GRIP, 41, 52)
+    # two psychic daggers (the user: a soulknife, a blade in each hand): the near one held ready,
+    # point forward and low; the far one reversed, point down
+    B.layer(g, forearm(56, 61, 50, 63))
+    B.layer(g, dagger(50, 67, 46, 79))
+    B.paste(g, FIST, 47, 61)
+    B.layer(g, forearm(56, 55, 46, 56))
+    B.layer(g, dagger(41, 57, 29, 61))
+    B.paste(g, FIST, 40, 53)
     SETTLED["idle"] = B.settle(g, PAL)
     return g
+
+
+LUNGE = (-5, 4)  # (lean, back-leg swing) of the attack, px
+
+# The lunge's lower legs (pass 2): armoured greaves with knee cops and brown boots, drawn new; the
+# front shin planted, the back one trailing to the toe.
+LUNGE_FRONT = """
+.........#WBbaA#.
+........#BBbbaA#.
+........##bbaA#..
+.......#Bbba#....
+.......#Bbba#....
+......#Bbbaa#....
+......#WBbaa#....
+.....#BBbbaa#....
+.....########....
+.....#LLLLl#.....
+....#LLLLll#.....
+...#LLLLlll#.....
+..#LLLLLlll#.....
+.#lllllllll#.....
+..##########.....
+"""
+
+LUNGE_BACK = """
+..#BBbaA#...............
+...#BBbaA#..............
+...#WBbaaA#.............
+....#BBbaA#.............
+.....#Bbba#.............
+......#Bbba#............
+.......#Bbba#...........
+........#Bbbaa#.........
+.........#Bbbaa#........
+..........#WBbaa#.......
+...........#########....
+...........#LLLLLl#.....
+............#LLLLll#....
+.............#LLLLll#...
+..............#LLLLll#..
+..............#LLLLLll#.
+..............#lllllll#.
+...............#######..
+"""
 
 
 def attack():
@@ -270,15 +368,43 @@ def attack():
     armour(g, legs - cape, band=8, phase=3)
     boots(g, feet)
     B.recolor(g, {"o": "L", "O": "Y", "2": "L", "3": "Y", "1": "l", "0": "B", "w": "b"}, belt)
-    # the flying cloak, repainted, its trailing edge torn into points
-    for x, y in list(cape):
-        if (x + y) % 7 == 0 and any(B.inside(x + a, y + b) and g[y + b][x + a] == "." for a, b in B.NB4):
-            g[y][x] = "."
-    cape = {(x, y) for x, y in cape if g[y][x] != "."}
-    cloak(g, cape, [((62, 40), (80, 26)), ((64, 46), (84, 34)), ((60, 34), (72, 26)), ((66, 50), (82, 44))])
+    # his own cloak (pass 2): Bowie's cape is erased; the dark cloak streams back level from the
+    # shoulders behind him, its trailing edge torn into points
+    B.erase(g, cape)
+    zone = {(x, y) for x in range(50, 96) for y in range(16, 66)}
+    for _ in range(4):  # the cape's own outline, left floating, goes too
+        B.erase(g, [(x, y) for x, y in zone if g[y][x] == "#" and not any(
+            B.inside(x + a, y + b) and g[y + b][x + a] not in ".#" for a, b in B.NB4)])
     B.outline(g, colour_only=True)
+    shape = B.poly_pts([(57, 44), (66, 41), (78, 42), (88, 45), (93, 50), (88, 54), (92, 59), (85, 61),
+                        (88, 66), (79, 64), (71, 63), (63, 59), (59, 52)])
+    behind = {(x, y) for x, y in shape if g[y][x] == "."}
+    part = B.new()
+    B.fill(part, behind, "A")
+    cloak(part, behind, [((66, 46), (88, 50)), ((64, 51), (86, 57)), ((66, 56), (82, 62)), ((70, 43), (84, 46))])
+    for x, y in behind:
+        if part[y][x] == "A" and y <= min(b for a, b in behind if a == x) + 1:
+            part[y][x] = "a"
+    B.layer(g, part)
     B.paste(g, HAIR, 44, 37)
-    B.layer(g, blade(44, 63, 12, 54))
+    # the dual strike: the near dagger thrust forward at the enemy, the far one raised back to slash
+    B.erase(g, {(x, y) for x in range(38, 55) for y in range(57, 73) if g[y][x] not in "lLY"})
+    B.layer(g, forearm(66, 54, 70, 47))
+    B.layer(g, dagger(70, 42, 77, 31))
+    B.paste(g, FIST, 67, 41)
+    B.layer(g, forearm(57, 62, 44, 61))
+    B.layer(g, dagger(39, 61, 24, 57))
+    B.paste(g, FIST, 38, 58)
+    B.erase(g, {(x, y) for x in range(40, 58) for y in range(76, 92)})
+    B.erase(g, {(x, y) for x in range(66, 96) for y in range(72, 92)})
+    B.paste(g, LUNGE_FRONT, 40, 76)
+    B.paste(g, LUNGE_BACK, 67, 72)
+    B.outline(g, colour_only=True)
+    # the lean and stride (pass 2, for the overlap with Bowie): deeper into the thrust, the back leg
+    # swung further back
+    g = B.shear(g, 68, 91, LUNGE[1], 61, 95)
+    g = B.lean(g, 66, 30, LUNGE[0])
+    B.reshadow(g, [(44, 90), (46, 86)], y0=90)
     SETTLED["attack"] = B.settle(g, PAL)
     return g
 
