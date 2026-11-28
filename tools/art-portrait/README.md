@@ -7,7 +7,7 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | `lyra.py` (one per character) | The portrait: a palette, `BASE` (hair, face, ears, neck, clothes as a 64-row grid) and feature stamps (brows, eyes, nose, mouth, freckles) pasted per expression. Writes `out/<key>-portrait.png` (neutral, talking, eyes closed). `python3 -I lyra.py neutral` prints one expression as ruled ASCII. |
 | `pgrid.py` | Grids to pixels: parse, stamps, patches, the banded backdrop with dithered seams, previews, ruled ASCII, and `fill_cols`: hair and beard strands drawn one column at a time into a placeholder mass. `grid` reads rows typed in groups of eight (spaces dropped); `dither` turns hand-placed dither keys into a 50% checker of two palette tones; `leaf` paints one hand-placed leaf, frond, plait, ear or lock (a root, a tip and a width, lit from the top-left), placed back to front. |
 | `harness.py` | The run harness for the Chapter 1 portraits (`meris.py` on): frames, images, the strip and the ASCII view. It draws nothing. |
-| `sheet.py` | Finds and reads the three portraits on a full SF2 sheet (`art-reference/sf2/full/`), as keyed grids or images. It reads the local reference at run time and stores no SEGA pixels. |
+| `sheet.py` | Finds and reads the three portraits on a full SF2 sheet (`art-reference/sf2/full/`), as keyed grids or images. It reads the local reference at run time and stores no SEGA pixels. `EXTRA` names bases that sit on another reference sheet (Mitula, on `npcs/npcs.png`); they can be a base but are not among the 23 reference faces. |
 | `study.py` | The measurements behind the grammar doc. `study.py masks` draws the hand labels for checking. |
 | `measure.py` | Colours, contrast, dark share, cluster size, single-pixel count and the expression diffs, each beside the range of SF2's 23 faces. `--base sarah:m` adds the dark-line overlap with the base (`:m` = mirrored), beside the overlap of two different SF2 faces. |
 | `kit.py` | A fast kit, tried on the first Rooker and set aside: its cel-shaded polygons came out far below SF2's detail. Not used for heroes. Its parts are polygons and ellipses, one cel-shading rule (light from the top-left), outlines against whatever is behind, and a shared stamp library (eyes in six kinds, closed eyes). |
@@ -18,7 +18,8 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | `lyra_b.py`, `azrael_b.py` (version B) | The same three expressions drawn by the version-B method (below). `KEY` is `<name>-b`; `GUIDE` names the underlay's crop, `A_NOTE` and `B_NOTE` label the A/B sheet, `HEAD_CROP` picks a head detail when the head is small in the player's portrait. |
 | `guide.py` | The version-B underlay: `python3 -I guide.py lyra_b` downscales the player's portrait to the module's 48×64 crop and writes it at 1x and ruled at 9x to `out/`. It is checked against, never pasted. |
 | `lyra_c.py`, `azrael_c.py`, `miss_tibbets_c.py` (version C) | The middle ground (below). The heroes' C is A's grid and stamps changed by hand; Miss Tibbets's C is drawn in that style from her source portrait. `KEY` is `<name>-c`; `C_NOTE` labels the sheet. |
-| `ab.py` | The comparison sheet: `python3 -I ab.py lyra` writes `.snaps/art/portrait/lyra-portrait-AB.png` (outside git), `ab.py lyra abc` adds C (`-ABC.png`), `ab.py miss_tibbets ac` shows A and C only. Each version's three expressions at 4x and 1x, the player's portrait, each dialogue mock (2x, cropped to the box) and a line of measure numbers. |
+| `miss_tibbets_d.py` (version D) | Miss Tibbets as a style-A reskin on a new base, SF2's Mitula (below). `KEY` is `miss-tibbets-d`; `D_NOTE` labels the sheet. |
+| `ab.py` | The comparison sheet: `python3 -I ab.py lyra` writes `.snaps/art/portrait/lyra-portrait-AB.png` (outside git), `ab.py lyra abc` adds C (`-ABC.png`), `ab.py miss_tibbets ac` shows A and C only, `ab.py miss_tibbets acd` adds D, and `ab.py vicas ad` shows A and D. When the newest version is a D on its own base, the base's three portraits sit under the player's portrait. Each version's three expressions at 4x and 1x, the player's portrait, each dialogue mock (2x, cropped to the box) and a line of measure numbers. |
 
 ## Version B: drawn from the player's portrait (the method change)
 
@@ -79,6 +80,40 @@ The user's verdict on the A/B: B's faces were too wide and too shaded, and B fel
 - **Palette:** 15 colours. The topknot's band is her irises and a star; the skin's line tone is the flower's heart; white is the eye white, the catchlight, the band's glint and the stars; the robe's shadow is the backdrop's lower band.
 - **How it was drawn:** a scratch draft keyed every row by hand as runs or literal strings (the face, the ears, the robe, the flower). The hair's strands were then laid as continuous lines, diagonals one every 6 px toward the topknot across the crown and vertical streaks down the side locks, in place of the single-pixel dabs of the first try, which read as speckle. The grid was pasted into `miss_tibbets_c.py`; the features are stamps.
 - **The sheet:** `python3 -I ab.py miss_tibbets ac` writes `miss-tibbets-portrait-AC.png`, A above C.
+
+## Version D: style A on a new base
+
+The user's verdict on Miss Tibbets: A (on Jaro) "doesn't look like a person at all", and C wasn't liked either. Portraits stay in style A (D-125), so D is a style-A reskin (D-103) again, on a base chosen for the person in it.
+
+### Provenance: Miss Tibbets D (D-103, by hand)
+
+**Base:** Shining Force II, Mitula, `art-reference/sf2/npcs/npcs.png`, the third portrait row at the far left (boxes at x 2, 52, 102, y 289; `sheet.EXTRA`), not mirrored: her face already turns a little toward the text box and is lit from the top-left.
+
+**Why this base:** SF2's goddess is its warmest front three-quarter woman's face: big expressive eyes looking out at the viewer, a long nose drawn as one shadow line, a small smiling mouth, a soft V jaw. It is the construction that reads as a person, which A (Jaro's hard profile) and C (drawn with no base) did not.
+
+**Kept from the base (construction only):**
+- the face's width at every row, from the temples (x 10-38) and the eye line (x 9-38) to the chin, and the jaw's curve
+- the features' placement relative to one another: the eyes (x 12-21 and 30-38), the brows above them, the nose's line on the far side of the bridge, the mouth
+- the eye's build: a heavy upper lash with a flick at the outer corner, the eye white shaded under the lid, the iris on the inner side with its pupil and a catchlight on the lit side, the lower lid line
+- the slight turn toward the text box and the top-left light
+- **Moved:** the whole face sits 5 rows higher than Mitula's (eye line at row 33, chin at row 55), so the robe, the lapels and the flower fit under the chin. Mitula's chin is at row 60 with almost nothing below it.
+
+**Repainted or redrawn (all of it), from her source portrait** (`Archive/Ishetar Web Game/Art Assets/Monster Portraits/Miss Tibbets.png`, read-only):
+- **Palette:** 15 colours of her own. The hair's mid is also the night, the irises' rim and the band's shadow; the hair's sheen is the eye white's shade, the lapels' shade and the faint stars; the pale blue is the irises, the band and a few stars; white is the eye whites, the catchlights, the hair's glints and the bright stars; the skin's deep shadow is the flower's shade.
+- **Hair:** near-black, swept back from a smooth hairline in mid-tone streaks to a topknot (cut by the top edge) with a pale blue band; a broken sheen halo across the crown with white glints; a few loose strands from the temples down both sides past the jaw, crossing the face's edge. Mitula's is a tall blue coiffure under a tiara.
+- **Ears:** long and pointed, sweeping up and out to the frame's top corners, the near one lit with its inner fold. Mitula's are hidden under her hair, with earrings.
+- **Face:** an older woman's, peach skin in four tones and a line tone, with clean age lines and no texture: two broken lines across the brow, crow's feet, the hooded lids' crease, lines and soft bags under the eyes, the smile's folds from the nose's wings and the lines below the mouth's corners. Strong dark brows, pale blue eyes, a broader nose with a rounded tip, and a knowing, warm closed smile, the far corner a little higher. Mitula is young, with thin blue brows, amber eyes and a dithered blush.
+- **Expressions:** the talking frame opens the smile on the teeth; the closed eyes bring the lid down, the lash a line curving down. Both are new drawings.
+- **Below the jaw:** the neck in the jaw's shadow, and a violet robe crossed at the neck with pale lapels, a few folds and the red-orange flower pin on the far side. Mitula's collar is white and gold.
+- **Backdrop:** a slate night with stars and two bright crosses. Mitula's is a pale sky.
+- **How it was drawn:** a scratch draft placed the hair's streaks and halo, the knot, the ears and the face's spans after Mitula's (measured from her grid), then the form shading as hand-placed runs, the loose strands, the robe and the flower; the grid was pasted into `miss_tibbets_d.py`, and the features and age lines are stamps and hand-placed runs.
+
+**Measured** (`python3 -I measure.py out/miss-tibbets-d-portrait.png --base mitula`):
+- **Ink only (L < 30):** 0.05 in all three (0.04-0.05 against Mitula moved up the same 5 rows), against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.20 (0.19-0.20 against Mitula moved up 5 rows), against 0.13-0.29.
+- **Detail:** mean cluster 7.6 px with 202 one-pixel details (the approved Lyra A: 5.5 and 312). The face's lit planes are left whole, as in A, rather than broken up.
+
+**The sheet:** `python3 -I ab.py miss_tibbets acd` writes `miss-tibbets-portrait-ACD.png`: A, C and D, each at 4x and 1x, her source, Mitula's three portraits and the three dialogue mocks.
 
 ## Provenance: Lyra, pass 1 (D-103)
 

@@ -24,17 +24,28 @@ FULL = os.path.join(ROOT, "art-reference", "sf2", "full")
 PW, PH = 48, 64
 EXPR = ["neutral", "talking", "eyes closed"]
 
+# Bases that sit on another reference sheet, not in full/: name -> (sheet path under art-reference/sf2,
+# the three boxes (x, y): neutral, talking, eyes closed). They can be a portrait's base, but are not among
+# names(), so the reference ranges (the 23 faces) are unchanged.
+EXTRA = {
+    "mitula": (os.path.join("npcs", "npcs.png"), [(2, 289), (52, 289), (102, 289)]),
+}
+
 
 def names():
     return sorted(os.path.splitext(f)[0] for f in os.listdir(FULL) if f.endswith(".png"))
 
 
 def _load(name):
+    if name in EXTRA:
+        return Image.open(os.path.join(ROOT, "art-reference", "sf2", EXTRA[name][0])).convert("RGB")
     return Image.open(os.path.join(FULL, name + ".png")).convert("RGB")
 
 
 def locate(name):
     """The three portrait boxes (x, y), left to right."""
+    if name in EXTRA:
+        return list(EXTRA[name][1])
     im = _load(name)
     px = im.load()
     W, H = im.size
