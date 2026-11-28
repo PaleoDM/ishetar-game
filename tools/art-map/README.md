@@ -702,4 +702,12 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **Colour:** a first pass kept the portrait's warm skin and gold robe, and she read as one warm mass at 1x; the skin went green-grey and the robe ochre so the face, hair and robe part.
 - **Apart from her sisters:** the raised arms make her the tallest and widest-reaching of the three hags (24 rows, hands at the frame's corners), against Greensong's wide bell and Morgana's small hunch.
 - **Walk:** each B frame sinks 1 px with the feet together, the arms riding down with it (the stretch breathing).
-- **Measured:** 10–12 colours, ink share 35–50% (the back of the hat and hair is the lightest on ink), cluster 2.5 px.
+- **Measured:** 10–12 colours, ink share 35–50% (the back of the hat and hair is the lightest on ink), cluster 2.7 px.
+
+### Morgana, hag form (`mon_morgana_hag.py`), boss (flees at zero)
+
+- **Design:** `monsters.json` ("the youngest sister and the painter, fond of her own cleverness. She has diplomatic immunity, she says"; caster, boss, flees at zero) and `c4-cellar.json` (everyone sits for Morgana; the youngest and the vainest). Her glamour's portrait (`tools/art-portrait/morgana.py`) gives the rose beret and smock, the plum curls, the gold and the brush.
+- **The drawing:** small and hunched. A rose beret cocked to one side over bushy plum curls (lifted a step from the portrait's so her head reads against the ink), a mauve face with gold eyes, a long nose and a toothy grin. A rose smock with folds, spattered with white and gold paint and a few ink drips. A long gold-handled brush raised like a wand, white bristles at its tip, and in the other hand a wooden palette with dabs of paint. In profile the beret cocks forward, the brush is raised forward and the palette is held back behind her.
+- **Apart from her sisters:** the smallest body of the three, with the brush's long diagonal for her silhouette, against Greensong's wide bell and Azirsa's raised arms.
+- **Walk:** the front and back pairs sink 1 px; the side pair is a stride and a pass. The brush and palette ride with her.
+- **Measured:** 12 colours, ink share 35–49% (the back of the curls and smock is the lightest), cluster 2.6 px.

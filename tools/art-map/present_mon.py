@@ -219,6 +219,19 @@ MONSTERS = {
             "  the gold hair and robe, the lawn-green eyes, all gone to rot.",
         ],
     },
+    "morgana-hag": {
+        "name": "Morgana, Hag", "study": "witch",
+        "note": "An original hag form for the youngest sister and painter: small and hunched, a rose beret cocked over bushy plum curls, mauve skin, a long nose, gold eyes and a smug grin, a paint-spattered rose smock, a long brush raised like a wand and her palette in the other hand.",
+        "sources": [
+            "monsters.json: the youngest sister and the painter, fond of her own",
+            "  cleverness. She has diplomatic immunity, she says. Caster; boss; flees at",
+            "  zero. Hag's Claws, Cruel Whisper.",
+            "c4-cellar: Morgana paints, and everyone sits for Morgana; the youngest and",
+            "  the vainest. Her easel on the Lily's lawn.",
+            "From her portrait (art-portrait/morgana.py): the rose beret and smock, the",
+            "  plum curls, the gold, the brush.",
+        ],
+    },
 }
 
 
