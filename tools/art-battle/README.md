@@ -263,3 +263,39 @@ Further from Luke than most pairs of different characters, as expected, since on
 - **The attack's own pose (the D-103 overlap fix):** the body leaning 7 px further into the thrust, the front foot 3 px forward, the arms and feet re-lined, and a shallow new shadow. It was 0.66 and 0.27; most of the shared ink was the base's deep shadow under the stride.
 - **Cluster:** 3.6–4.4 px, over SF2's p90 (3.0): the robe, the skull and the fur arms are broad.
 
+## Provenance: Lady Rowena, guest look, pass 1 (D-103)
+
+**Base:** Shining Force II, Lemon (`art-reference/sf2/full/lemon.png`, the red knight; Jaha's baron row is the same body). Her map sprite stands on Lemon too (r0).
+
+| Rowena frame | Base sprite |
+|---|---|
+| idle | Lemon 0 (the knight's stance, the shield held forward) |
+| attack (key) | Lemon 3 (the windup, the near arm swung back behind her) |
+| cast | Lemon 0's body, the far arm redrawn raised |
+
+**Why Lemon:** it's her map sprite's base, a lean armoured knight with a long panel behind (her cape). Bowie is Azrael's base, and Jaha's baron is the same body as Lemon.
+
+**Kept from the base:** the stance and the windup, the lean armoured build, the long panel behind her (now her cape) and the panel hanging between the legs in the windup (now her tabard).
+
+**Repainted or drawn new:**
+- **Palette:** 14 colours after her guest map sprite, on the Mega Drive's 8 levels: four plate greys, three purples, two golds, two skins, two navies. Only the ink is shared with the base.
+- **Head:** drawn new. Navy locs drawn as strands running up to a tie at the crown (each lit on its crest, parted by ink), gathered in two gold cuffs into a high tail that rises and falls back over her near shoulder. Her nape shows in deep brown skin under the hairline, with a pointed ear and a cheek sliver at the front. It replaces Lemon's red hood and helmet.
+- **The shield is gone,** which changes the front of the silhouette most. At idle her far arm (a code-drawn plate arm with a couter) brings both hands to the hilt before her, the blade's point raised toward the enemy. In the attack that arm reaches forward with the gauntlet open to ward.
+- **Plate:** the red armour and the leather limbs become silver plate, flat-filled with the base's inner lines removed and redrawn in lames (an ink line every 6–7 rows, the row under it catching the light, a ridge seam on alternate lames), lit on the left.
+- **Cape and tabard:** imperial purple, flat-filled, with folds falling from the shoulders and bending outward as they fall, and a gold hem. The Lawbearer's gold scales sit on the cape's back at idle.
+- **Sword:** a longsword, code-drawn: a broad blade with a white edge and a fuller line, a gold crossguard and grip. On guard at idle, raised high behind her in the attack, lowered at her side in the cast.
+- **Cast (cure wounds):** the far hand raised and open with the Lawbearer's gold light in it.
+- **Shadow:** new (2 rows in the attack).
+
+**Measured** (`python3 -I measure.py rowena`):
+
+| Frame | Silhouette IoU vs base | Ink IoU vs base |
+|---|---|---|
+| idle (Lemon 0) | 0.65 | 0.24 |
+| attack (Lemon 3) | 0.58 | 0.14 |
+| cast (Lemon 0) | 0.55 | 0.19 |
+
+- **Idle and cast:** inside the range for an SF2 character's closest other character in a similar pose (the cast's silhouette sits under it, further from the base: the raised arm).
+- **The attack's own pose (the D-103 overlap fix, built in from the start):** the front foot 3 px forward, the back foot 4 px back, the body leaning 7 px into the cut, and a shallow new shadow. Before it, the attack sat at 0.62 and 0.22.
+- **Ink share:** 28–32%, near SF2's p10: broad plate. **Cluster:** 3.3–3.4 px, over SF2's p90.
+

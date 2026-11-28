@@ -176,6 +176,11 @@ HEROES = {
                "Repainted after her guest map sprite: a slate cat's head with pointed ears (the far one pink inside), a cheek sliver with a gold eye and whiskers, her hood down and bunched at the neck, "
                "the umber robe to the knee with a gold hem, slate fur arms and bare paws, dark trousers, her tail; a slim sword with a gold guard (P-19). "
                "Attack: the thrust, with her own deeper lunge. Cast (magic missile): the idle body, three darts of gold light."),
+    "rowena": ("Lady Rowena attack-scene sprite, guest look, reskin pass 1 (96x96, facing left, three-quarters from behind). "
+               "Base body: Shining Force II Lemon (pose and proportions only)",
+               "Repainted after her guest map sprite: navy locs pulled up into gold cuffs at the crown and falling back over her shoulder, the nape and a pointed ear in deep brown skin, "
+               "silver plate in lames, the imperial purple cape with the Lawbearer's gold scales and a gold hem, a longsword (Lemon's shield and red armour are gone). "
+               "Attack: the far gauntlet open to ward, the sword raised behind her for the cut. Cast (cure wounds): the far hand raised with gold light."),
 }
 
 if __name__ == "__main__":
