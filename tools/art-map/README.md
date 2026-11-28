@@ -832,3 +832,11 @@ The two drawing fixes are shared, so the Chapter 1 NPC (`PAL`) changes too: same
 - **The ledger:** green with a dark spine and cream page edges, held against the left hip (the viewer's right from the front, the left from behind), the hand under it; in profile it's tucked under the near arm, which is its own layer. Kazin's staff is gone.
 
 **Measured:** silhouette IoU 0.70–0.79 and ink IoU 0.21–0.31 against Kazin r1, inside the range for two different SF2 characters. 10 colours, ink share 46% (the back 39%), cluster 3.7 px (over SF2's p90: the hair and apron are broad), width 13–18 (the profile is narrower than the refs' minimum: a slim figure with nothing held out).
+
+### Ethereal scorpion (`mon_ethereal_scorpion.py`), original
+
+- **Design:** `monsters.json` ("a scorpion half in another world: it blinks out, and in again at your elbow"; skirmisher, Phase Sting, poisons) and `c5-garden.json` ("pale scorpions blink in and out of the hedges, half in this world and half in another"). Two of the four in `palace-garden` start hidden (until adjacent or damaged); hiding is the engine's, and the sprite is the seen state.
+- **The drawing:** pale violet chitin (lit and shade from `mon_kit.light()`, a darker tone at the joints), two pink eyes, open pincers, the tail arched over its back to a pink stinger. In profile the long low body runs on four legs with the claws forward and the tail curling up from the rear to hang the stinger over its head: the classic read, and the view that carries it. From the front the claws reach toward you at the bottom corners, three legs a side, the tail rising over the back; from behind the back is banded in ink and the tail rises from the rear, nearest to you, as its own layer.
+- **Half in another world:** `phase()` scatters cyan glints over the chitin with `mottle()`, thicker toward the top of the frame (the tail and rear), so it reads as fading out at one end. The outline stays pure black.
+- **Walk:** it scuttles: the body and tail ride 1 px up over the legs and claws (front and back); in profile the body rises and the legs ripple a column.
+- **Measured:** 6–7 colours (all one chitin), ink share 49–64% and cluster 1.6 px, inside SF2's range: the legs and joints give the ink plenty to separate. Height 19–23 (low in profile), width 22–23.

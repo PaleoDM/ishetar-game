@@ -266,6 +266,19 @@ MONSTERS = {
             "  the dark, level-backed hounds (hellhound, death dog, Morty).",
         ],
     },
+    # Chapter 5 (pass 1)
+    "ethereal-scorpion": {
+        "name": "Ethereal Scorpion", "study": "huge-rat",
+        "note": "An original pale violet scorpion, half in another world: claws forward with the jaws open, two pink eyes, the tail arched over its back to a pink stinger, cyan glints scattered over the chitin (thicker toward the tail). Two start hidden; this is the seen state.",
+        "sources": [
+            "monsters.json: a scorpion half in another world: it blinks out, and in",
+            "  again at your elbow. Skirmisher; Phase Sting (poisons).",
+            "c5-garden: pale scorpions blink in and out of the hedges, half in this",
+            "  world and half in another.",
+            "palace-garden: four, two of them hidden until adjacent or damaged.",
+            "SF2 has no scorpion; its Huge Rat (right) is shown for size only.",
+        ],
+    },
 }
 
 
