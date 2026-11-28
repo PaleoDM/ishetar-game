@@ -938,6 +938,156 @@
         "top": 42
       },
       "placeholder": true
+    },
+    "banshee": {
+      "map": "map-banshee",
+      "portrait": "face-banshee-lg",
+      "placeholder": true
+    },
+    "amaq": {
+      "map": "map-amaq",
+      "portrait": "face-amaq-lg",
+      "placeholder": true
+    },
+    "swift-quick": {
+      "map": "map-swift-quick",
+      "portrait": "face-swift-quick-lg",
+      "placeholder": true
+    },
+    "babs": {
+      "map": "map-babs",
+      "portrait": "face-babs-lg",
+      "placeholder": true
+    },
+    "blink-dogs": {
+      "map": "map-blink-dogs",
+      "portrait": "face-blink-dogs-lg",
+      "placeholder": true
+    },
+    "bucephalus": {
+      "map": "map-bucephalus",
+      "portrait": "face-bucephalus-lg",
+      "placeholder": true
+    },
+    "dullahan": {
+      "map": "map-dullahan",
+      "portrait": "face-dullahan-lg",
+      "placeholder": true
+    },
+    "deft-guest": {
+      "map": "map-deft-guest",
+      "battle": "bat-deft-guest",
+      "face": "face-deft-guest",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "hrothgar-guest": {
+      "map": "map-hrothgar-guest",
+      "battle": "bat-hrothgar-guest",
+      "face": "face-hrothgar-guest",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "eldritch-maggot": {
+      "map": "map-eldritch-maggot",
+      "battle": "bat-eldritch-maggot",
+      "face": "face-eldritch-maggot",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "maggot-spitter": {
+      "map": "map-maggot-spitter",
+      "battle": "bat-maggot-spitter",
+      "face": "face-maggot-spitter",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "swarm-maggot": {
+      "map": "map-swarm-maggot",
+      "battle": "bat-swarm-maggot",
+      "face": "face-swarm-maggot",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "brood-maggot": {
+      "map": "map-brood-maggot",
+      "battle": "bat-brood-maggot",
+      "face": "face-brood-maggot",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "construct-puncher": {
+      "map": "map-construct-puncher",
+      "battle": "bat-construct-puncher",
+      "face": "face-construct-puncher",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "construct-archer": {
+      "map": "map-construct-archer",
+      "battle": "bat-construct-archer",
+      "face": "face-construct-archer",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "construct-bomb": {
+      "map": "map-construct-bomb",
+      "battle": "bat-construct-bomb",
+      "face": "face-construct-bomb",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "rooker-arm": {
+      "map": "map-rooker",
+      "battle": "bat-rooker",
+      "face": "face-rooker",
+      "portrait": "face-rooker-lg",
+      "body": {
+        "x": 47,
+        "y": 68,
+        "top": 42
+      },
+      "placeholder": [
+        "battle",
+        "face",
+        "portrait"
+      ]
     }
   },
   "objects": {

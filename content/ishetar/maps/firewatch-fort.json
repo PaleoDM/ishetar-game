@@ -166,6 +166,77 @@
         "x": 11,
         "y": 18
       }
+    },
+    {
+      "id": "janore-lantern",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 21,
+        "y": 5
+      },
+      "when": {
+        "flag": "c8_turned"
+      }
+    },
+    {
+      "id": "banshee-hill",
+      "kind": "npc",
+      "npc": "banshee",
+      "at": {
+        "x": 19,
+        "y": 4
+      },
+      "facing": "right",
+      "when": {
+        "all": [
+          {
+            "flag": "c8_lit"
+          },
+          {
+            "notFlag": "c8_b15_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "archais-hill",
+      "kind": "npc",
+      "npc": "archais",
+      "at": {
+        "x": 23,
+        "y": 4
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "c8_turned"
+          },
+          {
+            "notFlag": "c8_b15_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ritual-circle",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 12,
+        "y": 12
+      },
+      "when": {
+        "all": [
+          {
+            "flag": "c8_banshee"
+          },
+          {
+            "notFlag": "c8_b15_done"
+          }
+        ]
+      }
     }
   ],
   "spots": {
@@ -192,6 +263,16 @@
     "from-town": {
       "x": 12,
       "y": 18,
+      "facing": "up"
+    },
+    "lantern": {
+      "x": 21,
+      "y": 6,
+      "facing": "up"
+    },
+    "circle": {
+      "x": 12,
+      "y": 14,
       "facing": "up"
     }
   }

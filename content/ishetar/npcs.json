@@ -339,5 +339,47 @@
     "name": "Archais",
     "art": "archais",
     "description": "A wizard of the monastery, lost at the bell tower and found again."
+  },
+  {
+    "id": "banshee",
+    "name": "The Banshee",
+    "art": "banshee",
+    "description": "A pale escort of souls, her hair a drift of grave-mist. She walks the dead to their rest and keeps her own counsel."
+  },
+  {
+    "id": "amaq",
+    "name": "Amaq",
+    "art": "amaq",
+    "description": "A locathah diplomat from the sea floor, damp at the edges and very polite. He carries a conclave's worth of bad news."
+  },
+  {
+    "id": "swift-quick",
+    "name": "Swift Quick",
+    "art": "swift-quick",
+    "description": "A messenger of the Thornsong court, all heels and feathers. He delivers things; he does not wait for thanks."
+  },
+  {
+    "id": "babs",
+    "name": "Babs",
+    "art": "babs",
+    "description": "A schoolteacher with chalk on her sleeves, moving a whole schoolhouse into someone else's library."
+  },
+  {
+    "id": "blink-dogs",
+    "name": "The Blink Dogs",
+    "art": "blink-dogs",
+    "description": "Two fey hounds from Lord Crescendo's court. They are here, and then they are somewhere a little to the left."
+  },
+  {
+    "id": "bucephalus",
+    "name": "Bucephalus",
+    "art": "bucephalus",
+    "description": "A legionnaire's skull from the Red Vale, now a Dullahan with a lantern for a head and an unbreakable oath."
+  },
+  {
+    "id": "dullahan",
+    "name": "A Dullahan",
+    "art": "dullahan",
+    "description": "A headless rider of the banshee's dirge, on patrol. It does not sleep and it does not take bribes."
   }
 ]

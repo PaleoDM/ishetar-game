@@ -282,7 +282,14 @@
       },
       "facing": "right",
       "when": {
-        "flag": "bastions_open"
+        "all": [
+          {
+            "flag": "bastions_open"
+          },
+          {
+            "notFlag": "c8_home"
+          }
+        ]
       }
     },
     {
@@ -295,7 +302,14 @@
       },
       "facing": "left",
       "when": {
-        "flag": "bastions_open"
+        "all": [
+          {
+            "flag": "bastions_open"
+          },
+          {
+            "notFlag": "c8_home"
+          }
+        ]
       }
     },
     {
@@ -397,6 +411,177 @@
             "notFlag": "ch5_go"
           }
         ]
+      }
+    },
+    {
+      "id": "hrothgar-winter",
+      "kind": "npc",
+      "npc": "hrothgar",
+      "at": {
+        "x": 22,
+        "y": 21
+      },
+      "facing": "right",
+      "when": {
+        "flag": "c8_home"
+      }
+    },
+    {
+      "id": "jora-winter",
+      "kind": "npc",
+      "npc": "jora",
+      "at": {
+        "x": 25,
+        "y": 16
+      },
+      "facing": "left",
+      "when": {
+        "flag": "c8_home"
+      }
+    },
+    {
+      "id": "vero-town",
+      "kind": "npc",
+      "npc": "vero",
+      "at": {
+        "x": 20,
+        "y": 21
+      },
+      "facing": "right",
+      "when": {
+        "flag": "c8_home"
+      }
+    },
+    {
+      "id": "pit-gate",
+      "kind": "object",
+      "art": "cave-mouth",
+      "at": {
+        "x": 18,
+        "y": 21
+      },
+      "when": {
+        "flag": "c8_home"
+      }
+    },
+    {
+      "id": "th0l-winter",
+      "kind": "npc",
+      "npc": "th0l",
+      "at": {
+        "x": 9,
+        "y": 16
+      },
+      "facing": "right",
+      "when": {
+        "flag": "c8_home"
+      }
+    },
+    {
+      "id": "babs-library",
+      "kind": "npc",
+      "npc": "babs",
+      "at": {
+        "x": 22,
+        "y": 9
+      },
+      "facing": "right",
+      "when": {
+        "flag": "c8_home"
+      }
+    },
+    {
+      "id": "amaq-square",
+      "kind": "npc",
+      "npc": "amaq",
+      "at": {
+        "x": 17,
+        "y": 10
+      },
+      "facing": "left",
+      "when": {
+        "flag": "c8_home"
+      }
+    },
+    {
+      "id": "swift-quick-town",
+      "kind": "npc",
+      "npc": "swift-quick",
+      "at": {
+        "x": 13,
+        "y": 9
+      },
+      "facing": "right",
+      "when": {
+        "flag": "c8_home"
+      }
+    },
+    {
+      "id": "blink-dogs-town",
+      "kind": "npc",
+      "npc": "blink-dogs",
+      "at": {
+        "x": 14,
+        "y": 9
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "c8_dogs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "banshee-town",
+      "kind": "npc",
+      "npc": "banshee",
+      "at": {
+        "x": 6,
+        "y": 9
+      },
+      "facing": "right",
+      "when": {
+        "flag": "c8_home"
+      }
+    },
+    {
+      "id": "bucephalus-town",
+      "kind": "npc",
+      "npc": "bucephalus",
+      "at": {
+        "x": 14,
+        "y": 5
+      },
+      "facing": "down",
+      "when": {
+        "flag": "c8_dullahans"
+      }
+    },
+    {
+      "id": "dullahan-south",
+      "kind": "npc",
+      "npc": "dullahan",
+      "at": {
+        "x": 17,
+        "y": 21
+      },
+      "facing": "up",
+      "when": {
+        "flag": "c8_dullahans"
+      }
+    },
+    {
+      "id": "hearth-fire",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 8,
+        "y": 10
+      },
+      "when": {
+        "flag": "c8_home"
       }
     }
   ],
@@ -560,6 +745,11 @@
       "x": 15,
       "y": 24,
       "facing": "up"
+    },
+    "pit-door": {
+      "x": 18,
+      "y": 20,
+      "facing": "down"
     }
   }
 }
