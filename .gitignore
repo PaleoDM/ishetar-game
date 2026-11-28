@@ -4,3 +4,4 @@ dist/
 qa/out/
 .DS_Store
 *.log
+tools/vendor/
