@@ -5,7 +5,7 @@
 
 The middle ground the user asked for after the A/B (A looked deliberately in style; B was too wide, too
 shaded and uncanny). C starts from A's grid, below, and changes only this, by hand: the jaw is rounder and
-fuller (the cheek 2 px wider, the jaw 3-4 px wider, the chin a row higher), the far cheek and jaw carry one
+fuller (the cheek 2 px wider, the jaw 2-3 px wider, the chin a row higher), the far cheek and jaw carry one
 clean two-tone shadow shape (light from the top-left, the game's rule), the brows are a little heavier and
 the lower lip fuller, after the player's portrait. A's notes follow.
 

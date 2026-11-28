@@ -17,7 +17,7 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | `cmp.py` | Scratch check while drawing: `python3 -I cmp.py meris` puts the base beside ours at 6x and 2x and prints the measure rows and the base overlap. |
 | `lyra_b.py`, `azrael_b.py` (version B) | The same three expressions drawn by the version-B method (below). `KEY` is `<name>-b`; `GUIDE` names the underlay's crop, `A_NOTE` and `B_NOTE` label the A/B sheet, `HEAD_CROP` picks a head detail when the head is small in the player's portrait. |
 | `guide.py` | The version-B underlay: `python3 -I guide.py lyra_b` downscales the player's portrait to the module's 48×64 crop and writes it at 1x and ruled at 9x to `out/`. It is checked against, never pasted. |
-| `lyra_c.py`, `azrael_c.py` (version C) | The middle ground (below): A's grid and stamps, changed by hand. `KEY` is `<name>-c`; `C_NOTE` labels the sheet. |
+| `lyra_c.py`, `azrael_c.py`, `miss_tibbets_c.py` (version C) | The middle ground (below). The heroes' C is A's grid and stamps changed by hand; Miss Tibbets's C is drawn in that style from her source portrait. `KEY` is `<name>-c`; `C_NOTE` labels the sheet. |
 | `ab.py` | The comparison sheet: `python3 -I ab.py lyra` writes `.snaps/art/portrait/lyra-portrait-AB.png` (outside git), `ab.py lyra abc` adds C (`-ABC.png`), `ab.py miss_tibbets ac` shows A and C only. Each version's three expressions at 4x and 1x, the player's portrait, each dialogue mock (2x, cropped to the box) and a line of measure numbers. |
 
 ## Version B: drawn from the player's portrait (the method change)
@@ -63,12 +63,22 @@ The user's verdict on the A/B: B's faces were too wide and too shaded, and B fel
 ### Provenance: Lyra C
 
 - **From A:** everything above row 37, the ears, the hair, the eyes, the nose, the freckles, the armour.
-- **Changed by hand:** rows 37–55. The cheek runs 2 px wider (the hair curtains lose a pixel each side), and the jaw is rounder and 3–4 px wider, curving to the chin at row 53 instead of A's long V to row 55. The far cheek and jaw carry a two-tone shadow (A's skin mid, then shadow) that widens under the cheekbone, the chin's underside is in the mid tone, and the neck sits in the jaw's shadow. The brows are a row heavier and the lower lip is in the lip tone, after the player's portrait.
+- **Changed by hand:** rows 37–55. The cheek runs 2 px wider (the hair curtains lose a pixel each side), and the jaw is rounder and 2–3 px wider, curving to the chin at row 53 instead of A's long V to row 55. The far cheek and jaw carry a two-tone shadow (A's skin mid, then shadow) that widens under the cheekbone, the chin's underside is in the mid tone, and the neck sits in the jaw's shadow. The brows are a row heavier and the lower lip is in the lip tone, after the player's portrait.
 
 ### Provenance: Azrael C
 
 - **From A:** the hair, the eyes, the brows, the nose, the mouth, the collar and armour, and A's palette (his skin is not warmed).
-- **Changed by hand:** rows 35–54. The cheeks run out to the hair, straight down to a jaw corner at row 44, then a diagonal to a flat chin at row 51 (A's chin was at row 52 at the end of a long V), so the jaw is about 4–6 px wider than A's through rows 40–50 but narrower and softer-cornered than B's square face. A's half-face split into mid and shadow becomes a clean band down the far cheek and jaw, with a small wedge under the cheekbone; A's two ticks from the nose's wing toward the mouth are kept; the neck sits in the jaw's shadow.
+- **Changed by hand:** rows 35–54. The cheeks run out to the hair, straight down to a jaw corner at row 44, then a diagonal to a flat chin at row 51 (A's chin was at row 52 at the end of a long V), so the face is 2–7 px wider than A's through rows 40–50 (the most at the cheeks, where A showed the backdrop between face and hair) but narrower and softer-cornered than B's square face. A's half-face split into mid and shadow becomes a clean band down the far cheek and jaw, with a small wedge under the cheekbone; A's two ticks from the nose's wing toward the mouth are kept; the neck sits in the jaw's shadow.
+
+### Provenance: Miss Tibbets C
+
+- **Why not from A:** her A (the reskin on SF2's Jaro) was turned down, so there is no A grid worth keeping. C is drawn in the style the heroes' C set: A's clean SF2 look, light from the top-left, a slight turn toward the text box, one clean two-tone shadow side, no dither.
+- **Source of the likeness:** `Archive/Ishetar Web Game/Art Assets/Monster Portraits/Miss Tibbets.png` (read-only), guide crop x 66, y 39, width 282 (`GUIDE`). No SF2 base.
+- **Taken from the portrait:** an old elf woman's near-frontal face about 31 px across, the hair pulled back to a topknot with a pale blue band (the topknot cut by the top edge), long ears out at both sides, strong dark brows, pale blue smiling eyes, a broad nose, a wide closed smile, the purple robe crossed at the neck with its lit edge, the orange flower at the far shoulder and the starry night behind her.
+- **Her age, in clean lines:** two broken lines across the brow, crow's feet, a line under each eye, the smile's fold on the near side and a few lines on the neck, each in the skin's shadow or line tone; no texture.
+- **Palette:** 15 colours. The topknot's band is her irises and a star; the skin's line tone is the flower's heart; white is the eye white, the catchlight, the band's glint and the stars; the robe's shadow is the backdrop's lower band.
+- **How it was drawn:** a scratch draft keyed every row by hand as runs or literal strings (the face, the ears, the robe, the flower). The hair's strands were then laid as continuous lines, diagonals one every 6 px toward the topknot across the crown and vertical streaks down the side locks, in place of the single-pixel dabs of the first try, which read as speckle. The grid was pasted into `miss_tibbets_c.py`; the features are stamps.
+- **The sheet:** `python3 -I ab.py miss_tibbets ac` writes `miss-tibbets-portrait-AC.png`, A above C.
 
 ## Provenance: Lyra, pass 1 (D-103)
 
