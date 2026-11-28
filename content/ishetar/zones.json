@@ -1,0 +1,3 @@
+[
+  { "id": "thorns", "name": "Thorns", "overlay": "thorns", "extraMoveCost": 1, "groundOnly": true, "damageOnEnter": "1d4", "affects": "all", "aiAvoid": 3, "description": "Rough, thorny ground that cuts anyone walking in." }
+]

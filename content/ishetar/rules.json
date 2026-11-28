@@ -1,0 +1,56 @@
+{
+  "abilitySlots": 4,
+  "xp": {
+    "perLevel": 100,
+    "killBonus": 30,
+    "areaExtraTargetFactor": 0.5,
+    "action": {
+      "attackHit": 10,
+      "attackCrit": 14,
+      "attackMiss": 3,
+      "saveFailed": 10,
+      "savePassed": 6,
+      "conditionLanded": 2,
+      "buffApplied": 6,
+      "healBase": 2,
+      "healCap": 10,
+      "restoreBase": 2,
+      "restoreCap": 8,
+      "cleanse": 6,
+      "zonePlaced": 6
+    },
+    "levelGap": [
+      { "gapAtMost": -2, "multiplier": 1.5 },
+      { "gapAtMost": -1, "multiplier": 1.25 },
+      { "gapAtMost": 0, "multiplier": 1 },
+      { "gapAtMost": 1, "multiplier": 0.5 },
+      { "gapAtMost": 2, "multiplier": 0.2 },
+      { "gapAtMost": 3, "multiplier": 0 }
+    ],
+    "valueByEnemyLevel": [0.54, 0.54, 0.44, 0.38, 0.34, 0.31, 0.31, 0.33, 0.34],
+    "killBonusByProfile": { "boss": 4, "caster": 1.2, "support": 1.5 }
+  },
+  "drops": { "nextBattleBonus": 0.15, "maxChance": 0.95 },
+  "ai": {
+    "alertBase": 5,
+    "alertGrowth": 1,
+    "koPoints": 8,
+    "guess": { "defense": 14, "resilience": 3, "maxHp": 31, "threatDamage": 7, "threatReach": 1 },
+    "profiles": {
+      "brute": { "damage": 1, "ko": 1, "targetValue": 0.6, "safety": 0.1, "cover": 0.2, "friendly": 1.5, "support": 0.2, "approach": 1, "rangePref": "melee", "huntsHealers": false, "lowHpFocus": 0.4, "stickToAllies": 0 },
+      "hunter": { "damage": 1, "ko": 1, "targetValue": 1, "safety": 1, "cover": 1.2, "friendly": 1.8, "support": 0.3, "approach": 1, "rangePref": "max", "huntsHealers": false, "lowHpFocus": 0.8, "stickToAllies": 0 },
+      "caster": { "damage": 1.15, "ko": 1, "targetValue": 1, "safety": 1.3, "cover": 0.8, "friendly": 2.2, "support": 0.6, "approach": 0.8, "rangePref": "max", "huntsHealers": true, "lowHpFocus": 0.8, "stickToAllies": 0.1 },
+      "support": { "damage": 0.4, "ko": 0.6, "targetValue": 0.8, "safety": 1.6, "cover": 1, "friendly": 2.5, "support": 2, "approach": 0.6, "rangePref": "mid", "huntsHealers": false, "lowHpFocus": 0.5, "stickToAllies": 0.3 },
+      "skirmisher": { "damage": 1, "ko": 1.2, "targetValue": 1.2, "safety": 0.6, "cover": 0.6, "friendly": 1.6, "support": 0.3, "approach": 1.1, "rangePref": "melee", "huntsHealers": true, "lowHpFocus": 1.2, "stickToAllies": 0 },
+      "guard": { "damage": 0.8, "ko": 0.8, "targetValue": 0.6, "safety": 0.3, "cover": 1.5, "friendly": 1.6, "support": 0.8, "approach": 0.6, "rangePref": "melee", "huntsHealers": false, "lowHpFocus": 0.2, "stickToAllies": 0.5 },
+      "boss": { "damage": 1.2, "ko": 1.3, "targetValue": 1, "safety": 0.2, "cover": 0.5, "friendly": 2, "support": 0.8, "approach": 1, "rangePref": "melee", "huntsHealers": true, "lowHpFocus": 0.6, "stickToAllies": 0 }
+    },
+    "tiers": {
+      "instinct": { "topK": 4, "spread": 0.6, "decay": 0.9, "knowsHp": false, "knowsStats": false, "usesMemory": false, "seesTerrain": false, "weighsSafety": false },
+      "cunning": { "topK": 3, "spread": 0.15, "decay": 0.5, "knowsHp": true, "knowsStats": false, "usesMemory": true, "seesTerrain": true, "weighsSafety": true },
+      "tactical": { "topK": 2, "spread": 0.08, "decay": 0.3, "knowsHp": true, "knowsStats": true, "usesMemory": false, "seesTerrain": true, "weighsSafety": true }
+    }
+  },
+  "conditions": { "statShiftCap": 3, "bossWeakTurnCap": 2, "bossResolveTurns": 2 },
+  "landEffectCap": 2
+}

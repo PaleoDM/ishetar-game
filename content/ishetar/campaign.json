@@ -2,6 +2,10 @@
   "id": "ishetar",
   "name": "Ishetar",
   "formatVersion": 1,
-  "status": "stub",
-  "notes": "The real campaign. Filled in from the chapter pipeline (PLAN.md Production 2), starting with Chapter 1 (Arc 1, the Caldrows). Copy rules.json and movement.json from content/slice and retune them from planning/design/power-curve.md."
+  "status": "building",
+  "artPack": "ishetar",
+  "levelCap": 10,
+  "partySize": 5,
+  "guestSeats": 1,
+  "notes": "The real campaign, being built from the chapter pipeline (PLAN.md Production 2), starting with Chapter 1 (Arc 1, the Caldrows). Status \"building\": what exists is validated and compiled, but this folder is never booted as the default campaign. Rules base (rules, movement, terrain, conditions, zones) is retuned from planning/design/power-curve.md (Q-1). Add heroes, maps and the rest as they are made; set status \"playable\" with a start and defeatSpot when Chapter 1 can be played."
 }
