@@ -51,6 +51,15 @@
   ],
   "entities": [
     {
+      "id": "den-mouth-rock",
+      "kind": "object",
+      "art": "cave-mouth",
+      "at": {
+        "x": 19,
+        "y": 21
+      }
+    },
+    {
       "id": "offering-1",
       "kind": "object",
       "art": "offering",

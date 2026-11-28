@@ -101,7 +101,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "imp": {
       "map": "map-imp",
@@ -112,7 +115,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "spined-devil": {
       "map": "map-spined-devil",
@@ -123,7 +129,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "death-dog": {
       "map": "map-death-dog",
@@ -134,7 +143,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "hellhound": {
       "map": "map-hellhound",
@@ -145,7 +157,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "divine-wisp": {
       "map": "map-divine-wisp",
@@ -156,7 +171,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "vessan": {
       "map": "map-vessan",
@@ -179,7 +197,11 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true,
+      "placeholder": [
+        "battle",
+        "face",
+        "portrait"
+      ],
       "portrait": "face-ogre-lg"
     },
     "meris": {
@@ -271,7 +293,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "mangler": {
       "map": "map-mangler",
@@ -282,7 +307,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "star-seer": {
       "map": "map-star-seer",
@@ -293,7 +321,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "ghoul": {
       "map": "map-ghoul",
@@ -304,7 +335,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "ghast": {
       "map": "map-ghast",
@@ -315,7 +349,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "lieutenant": {
       "map": "map-lieutenant",
@@ -326,7 +363,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "sprigg": {
       "map": "map-sprigg",
@@ -364,7 +404,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "giant-snake": {
       "map": "map-giant-snake",
@@ -375,7 +418,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "cursed-sylvari": {
       "map": "map-cursed-sylvari",
@@ -386,7 +432,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "cursed-solara": {
       "map": "map-cursed-solara",
@@ -397,7 +446,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "satyr": {
       "map": "map-satyr",
@@ -461,7 +513,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "azirsa-hag": {
       "map": "map-azirsa-hag",
@@ -472,7 +527,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "morgana-hag": {
       "map": "map-morgana-hag",
@@ -483,7 +541,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "gargoyle": {
       "map": "map-gargoyle",
@@ -494,7 +555,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "hyena": {
       "map": "map-hyena",
@@ -505,7 +569,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "sylvari": {
       "map": "map-sylvari",
@@ -536,7 +603,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "invisible-stalker": {
       "map": "map-invisible-stalker",
@@ -547,7 +617,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "elemental-warrior": {
       "map": "map-elemental-warrior",
@@ -744,6 +817,20 @@
         "top": 42
       },
       "placeholder": true
+    },
+    "morty": {
+      "map": "map-morty",
+      "battle": "bat-morty",
+      "face": "face-morty",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     }
   },
   "objects": {
@@ -761,6 +848,11 @@
       "key": "obj-offering",
       "width": 24,
       "height": 24
+    },
+    "cave-mouth": {
+      "key": "obj-cave-mouth",
+      "width": 72,
+      "height": 48
     }
   },
   "tiles": {

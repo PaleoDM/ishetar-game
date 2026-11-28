@@ -57,7 +57,7 @@ export type TileName = keyof typeof TILE_INDEX;
 export const BackdropKey = { field: 'bg-field', forest: 'bg-forest' } as const;
 
 /** Static overworld objects (objects.ts, placeholder). */
-export const ObjectKey = { shrine: 'obj-shrine', sign: 'obj-sign', offering: 'obj-offering' } as const;
+export const ObjectKey = { shrine: 'obj-shrine', sign: 'obj-sign', offering: 'obj-offering', 'cave-mouth': 'obj-cave-mouth' } as const;
 
 /** Placeholder monster art (monsters.ts): map-<id>, bat-<id>, face-<id> per monster art id. */
 export const MonsterKey = {
