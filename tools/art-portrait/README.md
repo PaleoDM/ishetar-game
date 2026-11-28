@@ -573,3 +573,26 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.02, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.13-0.14, against 0.13-0.29.
 - **Density:** mean cluster 4.7 px, 376 one-pixel clusters. **Contrast:** the luminance spread is 68.9.
+
+## Provenance: Duchess Lyla, pass 1 (D-103, by hand; Chapters 5-6)
+
+**Base:** Shining Force II, Sheela, `art-reference/sf2/full/sheela.png`, not mirrored (Meris stands on the same base; the two share only the construction). No character art exists; the design follows her map sprite (`npc_duchess.py`: plum-black hair up in a bun, a gold coronet with a pearl, a curl at each temple, a crimson gown with a pearled gold neckline, the cup) and the canon: "a woman with a poisoned cup and a plan" (`npcs.json`), poisoned by a slow cup and later feigning her death.
+
+**Kept from the base (construction only):**
+- a three-quarter head turned toward the text box, filling the frame, the hair gathered up off the face into a mass at the crown
+- the near ear at the side, the eyes at rows 31-38, the chin low (row 58) over a short neck
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 14 colours of her own, after the map sprite. The hair's mid is the skin's line; the hair's sheen is her eyeshadow; the crimson's light is her lips; the green is her irises and the poison; the gold is the coronet, the neckline, the cup and the gilt wall behind her; white is the pearls, the eye whites and the catchlights. The ink is a warm maroon-black.
+- **Hair:** plum-black, swept up from the hairline to a bun at the back of the crown (cut by the top edge): every pixel's strand is its angle round the bun's centre, so the strand lines radiate from it; a sheen band of short strands rides across the crown on the near side; the bun's locks wind round its own centre. A ringlet hangs at each temple (`pgrid.leaf`). Sheela's hair is a brown fringe and a high tail.
+- **Coronet:** gold, three points, a pearl on the centre one, across the crown above the brow.
+- **Face:** composed, knowing: arched plum brows, the far one higher, green almond eyes under plum eyeshadow and a heavy lash, a straight nose, a small closed smile, a dither of colour on the near cheek, the shade under the far cheekbone and along the jaw. A pearl drop hangs at the near ear. Sheela has narrowed brown eyes and a frown.
+- **Expressions:** the talking mouth (teeth, a dark interior) and the closed eyes (lids in skin under the eyeshadow, the lash a downward arc) are new drawings.
+- **The cup:** a gold goblet raised in her hand at the corner nearest the text box, its bowl lit on the left, the poison's green glinting at the rim.
+- **Below:** the crimson gown at the shoulders with a pearled gold neckline.
+- **Backdrop:** the palace's gilt wall with a small lozenge damask. Sheela's is a blue field.
+
+**Measured** (`python3 -I measure.py out/duchess-portrait.png --base sheela`):
+- **Ink only (L < 30):** 0.04-0.05, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.16, against 0.13-0.29.
+- **Density:** mean cluster 4.8 px (just over SF2's p90, 4.7), 429 one-pixel clusters. **Contrast:** the luminance spread is 69.6.
