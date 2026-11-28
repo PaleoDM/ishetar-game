@@ -2,7 +2,8 @@
 the grass patch, the approved design at 1x, 4x and 8x with its source art, and the measure.py table
 with the base-overlap check.
 
-    python3 -I present_hero.py rooker      ->  ishetar/.snaps/art/map/rooker-map-pass1.png
+    python3 -I present_hero.py rooker          ->  ishetar/.snaps/art/map/rooker-map-pass1.png
+    python3 -I present_hero.py azrael-winged   ->  ishetar/.snaps/art/map/azrael-winged-pass1.png
 
 Each hero is one entry in HEROES. The base frames and the design sources are read at run time and
 only shown for comparison; the sheet lives in .snaps/ (outside git).
@@ -135,5 +136,87 @@ def main(hero):
     print("wrote", out, sheet.size)
 
 
+def winged():
+    """Azrael's Wings of Dawn set beside the approved wingless one, with Luke's frames (the wings' base)."""
+    import azrael as Z
+    h = HEROES["azrael"]
+    wl, wf = Z.build(), Z.build_winged()
+    fw = [G.to_image(wf[k], Z.PAL) for k in Z.ORDER]
+    fl = [G.to_image(wl[k], Z.PAL) for k in Z.ORDER]
+    luke = [B.base_image("luke", 0, f) for f in range(8)]
+    sw, sl, sk = strip_of(fw), strip_of(fl), strip_of(luke)
+    tmp = os.path.join(HERE, "out", "azrael-winged-map.png")
+    sw.save(tmp)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        M.report([tmp])
+        M.base_overlap(tmp, "luke", 0)
+        M.base_overlap(tmp, "bowie", 0)
+    table = buf.getvalue().rstrip().split("\n")
+
+    W, H = 1660, 2000
+    sheet = Image.new("RGBA", (W, H), BG)
+    d = ImageDraw.Draw(sheet)
+    x0 = 32
+    d.text((x0, 14), "Azrael map sprite: Wings of Dawn (from level 6), pass 1. Body: the approved wingless Azrael, untouched. Wings: posed after Shining Force II's Luke, row 0", fill=INK, font=F)
+    d.text((x0, 38), "Luke's walk is a flap: wings raised in each pair's A frame, swept down and out in its B frame. Glowing pale-cyan feathers (shared tones: the blade's core and cyan, the hair's blue), a serrated feather edge, outlined apart from the body.", fill=DIM, font=FS)
+    y = 66
+    for title, im in (("Winged, pass 1: 8x", sw), ("Wingless (approved): 8x", sl), ("Wing base: Luke r0 (SEGA, reference only, not shipped): 8x", sk)):
+        d.text((x0, y), title, fill=INK, font=FS)
+        y += 18
+        sheet.alpha_composite(G.preview(im, 8), (x0, y))
+        for i, lab in enumerate(LABELS):
+            d.text((x0 + i * 192 + 4, y + 194), lab, fill=DIM, font=FM)
+        y += 192 + 22
+    d.text((x0, y), "4x: winged (left), wingless (right); Luke below", fill=INK, font=FS)
+    y += 18
+    sheet.alpha_composite(G.preview(sw, 4, grid=False), (x0, y))
+    sheet.alpha_composite(G.preview(sl, 4, grid=False), (x0 + 768 + 32, y))
+    y += 100
+    sheet.alpha_composite(G.preview(sk, 4, grid=False), (x0, y))
+    y += 96 + 16
+    top = y
+    d.text((x0, y), "1x: winged, wingless, Luke", fill=INK, font=FS)
+    sheet.alpha_composite(G.preview(sw, 1, grid=False), (x0, y + 22))
+    sheet.alpha_composite(G.preview(sl, 1, grid=False), (x0 + 200, y + 22))
+    sheet.alpha_composite(G.preview(sk, 1, grid=False), (x0 + 400, y + 22))
+    d.text((x0, y + 60), "On 3x3 grass, 1x and 4x: winged (down A), wingless (down A)", fill=INK, font=FS)
+    pw, pl = patch(fw[6]), patch(fl[6])
+    sheet.alpha_composite(pw, (x0, y + 82))
+    sheet.alpha_composite(pl, (x0, y + 162))
+    sheet.alpha_composite(pw.resize((288, 288), Image.NEAREST), (x0 + 90, y + 82))
+    sheet.alpha_composite(pl.resize((288, 288), Image.NEAREST), (x0 + 390, y + 82))
+    d.text((x0 + 90, y + 374), "winged", fill=DIM, font=FM)
+    d.text((x0 + 390, y + 374), "wingless", fill=DIM, font=FM)
+    dx = x0 + 700
+    d.text((dx, y), "Design: ref-azrael at 1x, 4x, 8x; the old game's sprites; the player's portrait", fill=INK, font=FS)
+    ref = Image.open(h["ref"]).convert("RGBA")
+    pane = Image.new("RGBA", ref.size, (200, 204, 210, 255))
+    pane.alpha_composite(ref)
+    sheet.alpha_composite(pane, (dx, y + 22))
+    sheet.alpha_composite(pane.resize((256, 256), Image.NEAREST), (dx + 76, y + 22))
+    sheet.alpha_composite(pane.resize((512, 512), Image.NEAREST), (dx + 344, y + 22))
+    for i, sp in enumerate(h["sprites"]):
+        im = crop_alpha(Image.open(sp).convert("RGBA"))
+        im = im.resize((im.width * 120 // im.height, 120), Image.LANCZOS)
+        cell = Image.new("RGBA", (im.width + 8, 128), (200, 204, 210, 255))
+        cell.alpha_composite(im, (4, 4))
+        sheet.alpha_composite(cell, (dx + (i % 2) * 165, y + 290 + (i // 2) * 136))
+    por = Image.open(h["portrait"]).convert("RGBA").resize((200, 200), Image.LANCZOS)
+    sheet.alpha_composite(por, (dx + 76, y + 290 + 272 + 8))
+    ty = top + 400
+    d.text((x0, ty), "measure.py, winged set (a check, not a score)", fill=INK, font=FS)
+    mf = mono()
+    lines = table[2:]
+    for i, line in enumerate(lines):
+        d.text((x0, ty + 20 + i * 15), line, fill=INK, font=mf)
+    bottom = max(ty + 20 + len(lines) * 15 + 20, top + 22 + 512 + 20, top + 290 + 272 + 8 + 200 + 20)
+    sheet = sheet.crop((0, 0, W, min(H, bottom)))
+    out = os.path.join(GAME, ".snaps", "art", "map", "azrael-winged-pass1.png")
+    sheet.save(out)
+    print("wrote", out, sheet.size)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "rooker")
+    arg = sys.argv[1] if len(sys.argv) > 1 else "rooker"
+    winged() if arg == "azrael-winged" else main(arg)

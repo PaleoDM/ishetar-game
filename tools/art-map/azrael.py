@@ -2,7 +2,7 @@
 the map-sprite grammar (planning/design/map-sprite-grammar.md), faces built the Lyra A way. Provenance:
 README.md. No wings: this is his look before level 6.
 
-    python3 -I azrael.py            # writes out/azrael-map.png (SF2 order)
+    python3 -I azrael.py            # writes out/azrael-map.png and out/azrael-winged-map.png (SF2 order)
     python3 -I azrael.py down_a     # ASCII of one frame
 """
 import os
@@ -159,6 +159,59 @@ def build():
     return {k: out[k] for k in ORDER}
 
 
+# ================================================================ winged set: Wings of Dawn (from level 6)
+# The approved wingless frames, untouched, with wings behind them. The wings' poses follow Shining Force II's
+# Luke, the winged birdman (luke.png, row 0): his walk is a flap, wings raised in each pair's A frame (f0, f2, f6)
+# and swept down and out in its B frame (f1, f3, f7). Azrael's B frames already ride 1 px higher, which is
+# what a downstroke would do. Glowing pale-cyan feathers in the shared tones (j pale core, G cyan, H the hair's
+# blue for the feather shadow), a serrated feather edge, ink between the feathers. Wings and body are outlined
+# separately and stacked, so a line of ink always parts them (the SF2 rule).
+# Left wing only, rows -> (x, keys); the front and back views mirror it around column 12.
+# broad fans like Luke's: a serrated outer edge (a notch every third row = a feather tip), ink between the
+# feather rows, the leading edge lit
+FAN_UP = {1: (2, "j"), 2: (1, "jjG"), 3: (1, "jGGH"), 4: (2, "jG#H"), 5: (1, "jjGGH"), 6: (1, "jGGGHH"),
+          7: (2, "jG#HH"), 8: (1, "jjGGGH"), 9: (1, "jGGGHHH"), 10: (2, "jG#HHH"), 11: (3, "jGGHHH"),
+          12: (5, "GGHH"), 13: (7, "HH")}
+FAN_DOWN = {10: (5, "jjGH"), 11: (3, "jjGGHH"), 12: (2, "jGGG#HH"), 13: (1, "jGG#GHH"), 14: (1, "jG#GGH"),
+            15: (1, "jG#GH"), 16: (1, "G#GH"), 17: (2, "#GH"), 18: (2, "GH")}
+
+
+def shifted(fan, dx):
+    return {y: (x + dx, k) for y, (x, k) in fan.items()}
+
+
+WING_UP, WING_DOWN = shifted(FAN_UP, 1), shifted(FAN_DOWN, 1)   # front and back: mirrored, so kept off the edge
+SIDE_UP, SIDE_DOWN = FAN_UP, FAN_DOWN                           # side: the near wing only
+
+
+def wings(left, dy=0, mirror_c=12):
+    g = [["."] * G.N for _ in range(G.N)]
+    for y, (x0, keys) in left.items():
+        for i, ch in enumerate(keys):
+            x = x0 + i
+            g[y + dy][x] = ch
+            if mirror_c is not None:
+                g[y + dy][2 * mirror_c - x] = ch
+    return ["".join(r) for r in g]
+
+
+WINGS = {  # frame -> wing layer, by Luke's frame (A raised, B down)
+    "up_a": wings(WING_UP, 0), "up_b": wings(WING_DOWN, 0),
+    "right_a": wings(SIDE_UP, 1, None), "right_b": wings(SIDE_DOWN, 0, None),
+    "down_a": wings(WING_UP, 0), "down_b": wings(WING_DOWN, -1),
+}
+
+
+def build_winged():
+    out = {}
+    for k, body in FRAMES.items():
+        layer = G.outline(WINGS[k])
+        out[k] = G.shadow(G.paste(layer, G.outline(G.norm(body))), SHADOW)
+    out["left_a"] = G.mirror(out["right_a"])
+    out["left_b"] = G.mirror(out["right_b"])
+    return {k: out[k] for k in ORDER}
+
+
 if __name__ == "__main__":
     fr = build()
     if sys.argv[1:]:
@@ -168,3 +221,6 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     G.strip([fr[k] for k in ORDER], PAL).save(os.path.join(OUT, "azrael-map.png"))
     print("wrote", os.path.join(OUT, "azrael-map.png"), "(SF2 order: " + ", ".join(ORDER) + ")")
+    wf = build_winged()
+    G.strip([wf[k] for k in ORDER], PAL).save(os.path.join(OUT, "azrael-winged-map.png"))
+    print("wrote", os.path.join(OUT, "azrael-winged-map.png"), "(Wings of Dawn)")

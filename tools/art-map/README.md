@@ -4,14 +4,14 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 
 | File | What it does |
 |---|---|
-| `azrael.py` | Azrael's 8 frames as keyed grids, no wings. Writes `out/azrael-map.png`. |
+| `azrael.py` | Azrael's 8 frames as keyed grids: wingless (approved) and the Wings of Dawn set (`build_winged()`). Writes `out/azrael-map.png` and `out/azrael-winged-map.png`. |
 | `rooker.py` | Rooker's 8 frames as keyed grids. Writes `out/rooker-map.png`. |
 | `lyra.py` | Lyra's 8 frames as keyed grids. Writes `out/lyra-map.png` (192×24, SF2 order). `python3 -I lyra.py down_a` prints one frame as ruled ASCII. |
 | `grid.py` | Grids to pixels: SF2-style 4-connected outline, drop shadow, mirror, shift, paste, ruled ASCII, upscaled previews. |
 | `measure.py` | Colours, edge ink, ink share, cluster size, orphans, contrast and size, each beside the references' range. `--base karna:0` adds the reskin overlap check. `--refs` and `--study` print the reference numbers. |
 | `base.py` | Reads an SF2 sheet's frames as keyed text, for study and for this provenance record. It reads the local reference at run time and stores no SEGA pixels. |
 | `present.py` | The review sheet, written to `.snaps/art/map/lyra-map-reskin-pass1.png` (outside git). |
-| `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`). |
+| `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`; `azrael-winged` writes the winged sheet). |
 | `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with an exact pixel-change count. |
 | `cmp.py` | Scratch check while drawing: base and Lyra frames side by side at 8x, 3x and 1x. |
 
@@ -156,3 +156,27 @@ He has no wings: they're a later variant from level 6, drawn on Luke.
 - Azrael against Bowie: silhouette IoU 0.68–0.78, inside the range for two different SF2 characters (p10–p90 0.63–0.86).
 - Ink-line IoU 0.23–0.37, inside that range's min–max (0.20–0.53). Two frames sit just under its p10 (0.24).
 - Opaque area 296 px on average, against the SF2 median of 293.
+
+## Provenance: Azrael, Wings of Dawn (from level 6), pass 1 (D-103)
+
+**The body is the approved wingless Azrael, untouched.** The wingless set still builds pixel-identical; the winged set only adds a wing layer behind it.
+
+**Wing base:** Shining Force II, Luke, class row 0 (the winged birdman), from `art-reference/sf2/map-sprites/luke.png`. Only the wing poses come from Luke: his walk is a flap.
+
+| Azrael frame | Luke frame | Wings |
+|---|---|---|
+| up A, right A, down A | f0, f2, f6 | raised, tips in the top corners above the head |
+| up B, right B, down B | f1, f3, f7 | swept down and out below the arms |
+
+Azrael's B frames already ride 1 px higher, which is what a downstroke would do. The left frames mirror the right ones.
+
+**Drawn:**
+- **Shape:** broad feathered fans in his shared tones (no new colour): `j` (the blade's pale core) for the lit leading edge, `G` (cyan) for the feathers, `H` (the hair's blue) for the feather shadow.
+- **Feathers:** a serrated outer edge (a notch every third row marks a feather tip), with ink between the feather rows.
+- **Layering:** the wings sit behind the body in every view. Wings and body are outlined separately and stacked, so a line of ink always parts them, and they read against grass.
+- **Size:** everything stays inside 24×24 with its outline.
+
+**Measured** (`python3 -I measure.py out/azrael-winged-map.png --base luke:0`, then `--base bowie:0`):
+- Against Luke: silhouette IoU 0.49–0.67, ink IoU 0.10–0.19. Further apart than most pairs of different SF2 characters, as expected, since only the wing poses come from him.
+- Against Bowie: silhouette IoU 0.62–0.70, ink IoU 0.20–0.35. Inside the range for different characters.
+- Opaque area 365 px on average (327–420) and width 22.5. Wider than the wingless 296 px and 19.2 because of the wingspan, within the references' min–max.
