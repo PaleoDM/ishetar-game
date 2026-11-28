@@ -47,6 +47,13 @@ export class StatBar extends Phaser.GameObjects.Container {
     return this;
   }
 
+  /** A bar that is rebuilt mid-animation (the companion panel redraws on every publish) must not keep tweening its dead parts. */
+  destroy(fromScene?: boolean): void {
+    this.tween?.stop();
+    this.tween = undefined;
+    super.destroy(fromScene);
+  }
+
   private applyWidth(w: number) {
     this.shown = w;
     const px = Math.round(w);
