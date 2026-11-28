@@ -2,6 +2,8 @@
 
     python3 -I present.py lyra          # writes .snaps/art/portrait/lyra-portrait-pass1.png (outside git)
 
+A module may set SHEET_KEY to name the sheet differently from its KEY (the Chapter 2-4 cast: npc-<id>).
+
 Laid out:
   - the base's three portraits (as used: mirrored when the base was) beside ours, at 8x, 4x and 1x
   - the design references (each character module's REFS)
@@ -164,7 +166,7 @@ def build(mod_name):
         d.text((mx, ty), n, fill=DIM, font=f12)
         ty += 16
     os.makedirs(SNAPS, exist_ok=True)
-    out = os.path.join(SNAPS, "%s-portrait-pass1.png" % mod.KEY)
+    out = os.path.join(SNAPS, "%s-portrait-pass1.png" % getattr(mod, "SHEET_KEY", mod.KEY))
     used_w = max(W8 + 20, rx + 10, mx + 2 * 256 + 40)
     sh = sh.crop((0, 0, min(W, used_w), H))
     sh.save(out)

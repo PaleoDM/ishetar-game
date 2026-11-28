@@ -172,3 +172,49 @@ def grid(text, w=W, h=H):
     if h is not None and len(rows) != h:
         raise ValueError("%d rows, want %d" % (len(rows), h))
     return rows
+
+
+def leaf(rows, root, tip, width, tones, where=None, serrate=0, tip_key=None, tip_from=0.8, bulge=0.35):
+    """One hand-placed leaf, frond or spike, painted over `rows`: a midrib from `root` to `tip` (x, y; may
+    lie outside the frame), `width` the half-width at its widest (at `bulge` of the way out), tapering to
+    the tip. `tones` maps 'lit', 'shade', 'rib', 'edge' (the lit side's rim) and 'ink' (the shaded side's
+    rim) to keys; the light comes from the top-left. `serrate` > 0 notches the edges every that many px
+    (fern pinnae). `tip_key` repaints the inner pixels past `tip_from` of the length. `where(key)` limits
+    painting to pixels whose current key passes (e.g. only the backdrop). Placed back to front by hand."""
+    import math
+    ax, ay = root
+    bx, by = tip
+    L = math.hypot(bx - ax, by - ay)
+    ux, uy = (bx - ax) / L, (by - ay) / L
+    px_, py_ = -uy, ux
+    inside = {}
+    for y in range(H):
+        for x in range(W):
+            vx, vy = x - ax, y - ay
+            t = (vx * ux + vy * uy) / L
+            if t < 0 or t > 1:
+                continue
+            d = vx * px_ + vy * py_
+            prof = (0.5 + 0.5 * t / bulge) if t < bulge else (1 - t) / (1 - bulge)
+            w = width * prof
+            if serrate and int(t * L) % serrate == 0:
+                w *= 0.55
+            if abs(d) <= w + 0.25:
+                inside[(x, y)] = (t, d)
+    g = [list(r) for r in rows]
+    for (x, y), (t, d) in inside.items():
+        if where is not None and not where(g[y][x]):
+            continue
+        edge = any((x + dx, y + dy) not in inside for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        nx, ny = (px_, py_) if d >= 0 else (-px_, -py_)
+        lit = -(nx + ny) > 0
+        if edge:
+            k = tones["edge"] if lit else tones["ink"]
+        elif abs(d) < 0.55:
+            k = tones["rib"]
+        else:
+            k = tones["lit"] if lit else tones["shade"]
+            if tip_key and t >= tip_from:
+                k = tip_key
+        g[y][x] = k
+    return ["".join(r) for r in g]

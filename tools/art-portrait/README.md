@@ -332,3 +332,26 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.03-0.05, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.11, against 0.13-0.29.
 - **Density:** mean cluster 4.6 px, 423 one-pixel clusters.
+
+## Provenance: Elder Sprigg, pass 1 (D-103, by hand; Chapter 2)
+
+**Base:** Shining Force II, Higins, `art-reference/sf2/full/higins.png`, not mirrored (his face already turns toward the text box). No character art exists; the design follows the map sprite (sage skin, a fan of fronds with lichen-white tips, a white lichen beard, bark armour, a red toadstool staff) and the canon (a vegepygmy elder, a host by the fire, "murder in his eyes" when his fields are raided).
+
+**Kept from the base (construction only):**
+- a long face filling the frame, turned toward the text box, the eye line high (rows 21-27) under a heavy brow
+- spiky growth standing up from the crown and cut by the top edge, with something out at both sides at eye level (Higins's big ears; here the side fronds)
+- a moustache over a long lower face
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of his own, after the map sprite. The sage is the skin and the beard's strand lines; the moss is the skin's line and the fronds' veins; the straw is his irises, the toadstool's gills, the bark's glint and the backdrop's lower band; the lichen white is the frond tips, the cap's spots and the catchlights. The ink is a green-black.
+- **Fronds:** fern fronds placed by hand as leaves (`pgrid.leaf`: a root, a tip and a width each, back to front): two dark ones behind the head, four fanning up from the scalp, two at each side where Higins's ears were. Each has a moss midrib, notched edges (pinnae), a lit rim on the upper-left side and lichen-white tips. Higins has green swept hair and long human ears.
+- **Face:** a vegepygmy's: sage skin laid from a contour table (lit on the near side, the terminator by the nose, the far side dithered into shade), furrows across the brow, fungal speckles, a heavy moss brow ridge with lichen tufts at the outer ends, narrowed amber eyes under a lash that slopes to the inner corner, a broad fungal nose. Higins has orange skin, blue eyes and a big hooked nose.
+- **Beard and moustache:** a lichen beard of nine hand-placed tapering locks over dark gaps, lit on the near side, the tips hanging over the breastplate; a drooping lichen moustache over it. Higins has a curled green moustache and no beard.
+- **Expressions:** the talking mouth (teeth, a dark interior) and the closed eyes (lids in skin, the lash a downward arc) are new drawings.
+- **Below:** bark pauldrons and a bark breastplate with ridged grain; the red toadstool head of his staff in the top-left corner. Higins wears a white collar and armour.
+- **Backdrop:** village firelight, orange over straw. Higins's is a sky.
+
+**Measured** (`python3 -I measure.py out/sprigg-portrait.png --base higins`):
+- **Ink only (L < 30):** 0.07-0.08, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.10-0.12, against 0.13-0.29 (min 0.10).
+- **Density:** mean cluster 4.6 px, 316 one-pixel clusters. **Contrast:** the luminance spread is 61.5, under SF2's p10 (64.8) and inside its range.
