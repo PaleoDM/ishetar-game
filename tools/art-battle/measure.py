@@ -116,17 +116,22 @@ def report(modname):
         vals = " / ".join(("%.1f" % ours[k][key]) if isinstance(ours[k][key], float) else str(ours[k][key]) for k in fr)
         out("%-10s %-26s %5.1f-%-7.1f %5.1f-%-7.1f %.1f" % (key, vals, pct(r, 10), pct(r, 90), min(r), max(r), median(r)))
     out("")
-    out("Base overlap (1.00 = identical; feet together, best horizontal shift):")
+    bases = getattr(m, "BASE_FRAMES", None)
+    if bases is None:   # an original design: the check is against the SF2 enemy shown beside it for size
+        bases = m.REF_FRAMES
+        out("Overlap with the size reference (an original design, not a base; 1.00 = identical; feet together, best horizontal shift):")
+    else:
+        out("Base overlap (1.00 = identical; feet together, best horizontal shift):")
     cache = {}
     for k, g in fr.items():
-        sheet, i = m.BASE_FRAMES[k]
+        sheet, i = bases[k]
         kind = "idle" if k.startswith("idle") else "attack"
         if kind not in cache:
             cache[kind] = pair_ranges(kind)
         sil, ink, near = cache[kind]
         a, b = iou_pair(masks_of(crop(grid_of(g, m.PAL))), masks_of(T.grid(sheet, i)))
         ns, ni = [n[0] for n in near], [n[1] for n in near]
-        out("  %-7s vs %s %-3d silhouette %.2f  ink %.2f" % (k, sheet, i, a, b))
+        out("  %-7s vs %s %-3d silhouette %.2f  ink %.2f" % (k, sheet.replace("../enemies/", ""), i, a, b))
     for kind, (sil, ink, near) in cache.items():
         ns, ni = [n[0] for n in near], [n[1] for n in near]
         out("  SF2 %-6s frames, two different characters (%d pairs): silhouette p10-p90 %.2f-%.2f, ink %.2f-%.2f;"

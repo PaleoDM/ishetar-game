@@ -10,6 +10,9 @@ Attack-scene sprites drawn as palette-keyed grids, reskinned from Shining Force 
 | `bgrid.py` | The grid toolkit: the base underpainting (`from_base`, every base colour mapped to a key or refused), patches, strokes and fills, flat fills, layered parts with their own ink ring, mail rings, the SF2 outline, previews. |
 | `lyra.py`, `rooker.py`, ... | Each hero's frames (idle, attack, and cast for the casters). `python3 -I lyra.py idle 40 20 70 60` prints a ruled box of a frame. |
 | `measure.py` | Colours, edge ink, ink share, clusters, dabs, size beside the SF2 references' ranges, and the base-overlap check. `python3 -I measure.py lyra`. |
+| `mkit.py` | The monsters' toolkit (original designs, no base): shaded volumes lit from above on their own crests, lumps creased where they meet, tapered limbs, bat wings, lit spikes, sparkles, parts laid with their own ink ring; `peek` writes a 3x scratch view beside the SF2 enemy. |
+| `lemure.py`, `imp.py`, ... | Each monster's frames (idle, attack, and cast for the casters), facing right. Same command line as the heroes. |
+| `present_mon.py` | A monster's review sheet: `python3 -I present_mon.py imp` writes `.snaps/art/battle/mon-imp-battle-pass1.png` (outside git), the frames beside an SF2 enemy for size, the approved map sprite, and the measure table. |
 | `present.py` | The review sheet: `python3 -I present.py lyra` writes `.snaps/art/battle/lyra-battle-pass1.png` (outside git). The guest heroes (`sprigg`, `sombra`, `rowena`) show their character map sprites (the guest look) and old portraits. |
 
 **Frame:** 96×96, facing left, three-quarters from behind; the lowest opaque row is 91, so the figure stands on `BATTLE_FEET_Y` (92). The engine's comment says heroes face right; the art is drawn facing left as SF2 does, and a mirror is one line.
@@ -299,3 +302,47 @@ Further from Luke than most pairs of different characters, as expected, since on
 - **The attack's own pose (the D-103 overlap fix, built in from the start):** the front foot 3 px forward, the back foot 4 px back, the body leaning 7 px into the cut, and a shallow new shadow. Before it, the attack sat at 0.62 and 0.22.
 - **Ink share:** 28–32%, near SF2's p10: broad plate. **Cluster:** 3.3–3.4 px, over SF2's p90.
 
+
+## The monsters (Chapter 1): original designs (D-103)
+
+**Frame:** 96×96, **facing right** toward the heroes, front three-quarters, as Shining Force II's enemies stand (`art-reference/sf2/enemies/`). The feet, or a flier's detached shadow, end on row 91. The engine's comment in `src/art/keys.ts` says monsters face left; these face right as SF2's do, the mirror of the heroes (a mirror is one line).
+
+**The method:** no base sprite. Each monster is built after its approved 24×24 map sprite (its colours, shapes and identity) from shaded volumes in `mkit.py`: each volume is rounded by its distance to its own edge and lit from above on its own crest, banded on a 4–6 tone ramp that starts at the ink, dithered at the band edges, and laid as its own part with a 1 px ink ring. Faces, claws, creases and effects are drawn by hand on top. Each palette is on the Mega Drive's 8 levels.
+
+**The check:** `measure.py` compares each frame with the SF2 enemy shown beside it for size (`REF_FRAMES`). That enemy is a size reference, not a base: nothing is laid in from it.
+
+### Lemure, pass 1
+
+**Map sprite:** `tools/art-map/mon_lemure.py`. **Size reference:** SF2's mud man (idle 0, attack 3), the nearest heap.
+
+- **Palette:** 9 colours: flesh in five steps from a lit orange crest to a cooling dark red, the glow and its orange edge, and the hottest flesh as the highlight.
+- **Body:** one bell of flesh, head and body in one, widening as it melts into a wide puddle with a bumpy rim. On it: the head's dome sagging toward the heroes, a fold slumping at the back, the gut, rolls settling at the base, each lit on its own crest and creased where it meets the mass. Pocks (a pit with its lit lip), drips, and jagged cracks of glow with white-hot cores.
+- **Face:** a lit brow over two eye pits (the far one narrower), a hot glint deep in each, and a drooping mouth.
+- **Arms:** stubs: the near one hangs over the gut, the far one pokes out at the front.
+- **Attack (lemure-fist):** the upper mass slumps 12 px toward the heroes while the base stays put; the near stub is thrown forward as a fist with creased knuckles and a drip hanging under it; the far stub trails behind.
+
+**Measured** (`python3 -I measure.py lemure`): against the mud man, silhouette 0.66 and 0.65, ink 0.09 and 0.07: the shape of a heap is shared, the drawing isn't. Ink share 19%, under SF2's p10 (28%), and the cluster 4.7 px, over its p90 (3.0): broad flesh with few inner lines.
+
+### Imp, pass 1
+
+**Map sprite:** `tools/art-map/mon_imp.py`. **Size reference:** SF2's lesser demon (idle 0, attack 2), a winged devil.
+
+- **Palette:** 12 colours: devil red in four steps, the membrane in two, yellow eyes, bone in three, and the fire's orange. The eyes' yellow is the fire's body and the bone's highlight is its core.
+- **Body:** small: a round red head with a pointed ear and two swept-back bone horns, a scowl over two yellow eyes (the far one at the face's front edge), a snub snout and a fanged grin; a narrow chest over a pot belly; thin clawed arms and dangling legs; a tail with a barbed bone stinger. It hovers over a small detached shadow.
+- **Wings:** bat wings (`mkit.bat_wing`): an arm bone to the wrist, finger bones fanning to the tips, the membrane scalloped between them with stretch folds, the near wing larger.
+- **Attack (imp-sting):** a dive: the body pitched forward, the claws out, the legs trailing, the wings swept back, the tail whipped up over its back to drive the stinger down at the heroes.
+- **Cast (fire spit):** reared on raised wings, the head thrust forward with the jaws wide (fangs and the glow inside), a ball of fire with tongues trailing back, and sparks.
+
+**Measured** (`python3 -I measure.py imp`): against the lesser demon, silhouette 0.21–0.30, ink 0.08–0.09. Cluster 3.8–4.3 px, over SF2's p90: the membranes are broad.
+
+### Spined devil, pass 1
+
+**Map sprite:** `tools/art-map/mon_spined_devil.py`. **Size reference:** SF2's gargoyle (sprite 3).
+
+- **Kept apart from the imp:** the imp flies, small, on wide bat wings over a detached shadow, its horns swept back. The spined devil stands on the ground, hunched and long-armed on digitigrade legs, a fan of quills rising behind it into a spiked crown, its horns hooked forward, in a bruised purple-red.
+- **Palette:** 9 colours: the hide in four steps, yellow eyes, bone in three (the quills, horns, fangs and claws).
+- **Quills:** eleven bone quills radiating from a root on its back, the longest in the middle, each lit on its upper edge with a dark band near the root and its own ink ring; more on the forearms and a tuft on the tail's tip.
+- **Head:** a heavy brow, a long jutting jaw with a row of fangs, yellow eyes, a frill of short spines at the jowl.
+- **Attack (spined-devil-volley):** a lunge, the near arm flung forward at the heroes, the mantle flared upright, the jaws open, three quills in flight with streaks behind them. One frame serves the claw too.
+
+**Measured** (`python3 -I measure.py spined_devil`): against the gargoyle, silhouette 0.51 and 0.47, ink 0.13 and 0.12. Ink share 45–49%, at SF2's top: every quill has its own ring.
