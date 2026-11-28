@@ -107,7 +107,11 @@
           "monster": "morgana-hag",
           "x": 14,
           "y": 5,
-          "tag": "morgana"
+          "tag": "morgana",
+          "hidden": [
+            "ability",
+            "adjacent"
+          ]
         },
         {
           "monster": "hyena",

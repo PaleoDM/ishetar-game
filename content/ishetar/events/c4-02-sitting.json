@@ -129,6 +129,25 @@
     ]
   },
   {
+    "id": "c4-b8-morgana-seen",
+    "once": true,
+    "trigger": {
+      "on": "unitDown",
+      "encounter": "portrait-sitting",
+      "tag": "hyena"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c4-b8-morgana-seen"
+      },
+      {
+        "do": "reveal",
+        "tag": "morgana"
+      }
+    ]
+  },
+  {
     "id": "c4-b8-morgana",
     "trigger": {
       "on": "unitDown",

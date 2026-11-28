@@ -190,6 +190,7 @@ describe('Chapter 4 plays start to finish', () => {
     expect([...b8.seen].sort()).toEqual(['azirsa-hag', 'gargoyle', 'greensong', 'hyena', 'morgana-hag', 'morty']);
     expect(saidHas('holy ground steadies')).toBe(true);
     expect(saidHas('turns into a hyena')).toBe(true);
+    expect(saidHas('glamour thins')).toBe(true); // the first hyena down shows Morgana (P-21)
     expect(saidHas('diplomatic immunity')).toBe(true);
     expect(saidHas('Why are my hands full of rocks')).toBe(true);
     expect(saidHas('sun and a moon')).toBe(true);
@@ -274,6 +275,7 @@ describe('Chapter 4 plays start to finish', () => {
     expect(e.waves[0].trigger.type).toBe('cleared');
     expect(e.waves[0].enemies.map((x) => x.monster).sort()).toEqual(['hyena', 'hyena', 'morgana-hag']);
     expect(c.monsters['morgana-hag'].fleesAtZero).toBe(true);
+    expect(e.waves[0].enemies.find((x) => x.tag === 'morgana')?.hidden).toEqual(['ability', 'adjacent']); // invisible until Revealing Light, a sighting or the first hyena down (P-21)
     expect(c.encounters['shrine-cellar'].difficulty).toBe('hard');
     // holy ground steadies the party (the battle map has some: art/maps.test.ts walks it)
     expect(c.terrain.holy.resilience).toBe(1);

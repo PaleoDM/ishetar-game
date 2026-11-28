@@ -89,6 +89,18 @@
     ]
   },
   {
+    "id": "c4-b8-morgana-seen",
+    "lines": [
+      {
+        "text": "A hyena yelps, and the air above the easel shivers. Morgana's glamour thins."
+      },
+      {
+        "speaker": "thump",
+        "text": "Light's on her. There she is."
+      }
+    ]
+  },
+  {
     "id": "c4-b8-morgana",
     "lines": [
       {
