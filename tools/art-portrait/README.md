@@ -642,3 +642,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.06, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.23, against 0.13-0.29 (the night's blue falls under the cut where Eric's outline does).
 - **Density:** mean cluster 5.6 px (over SF2's p90: the face is a broad plane), 356 one-pixel clusters. **Contrast:** the luminance spread is 61.7, under SF2's p10 (64.8) and inside its range.
+
+## Provenance: Father Assam, pass 1 (D-103, by hand; Chapters 5-6)
+
+**Base:** Shining Force II, Frayja, `art-reference/sf2/full/frayja.png`, not mirrored (frontal). No character art exists; the design follows his map sprite (`npc_assam.py`: a raised saffron hood with a white rim, grey temples, a short grey beard round a hard mouth, a gold sun at the breast) and the canon: the priest of the Dawnfather, the Duchess's healer of the Sun, "bitter, and angrier than he should be" (`npcs.json`); "Do not look at me. Look at the cup-bearer." (`c5-palace.json`); "the horns are only a priest's grey hair again" (`c6-canal.json`). The dialogue speaker is the priest, so the portrait is the man, not the boss form.
+
+**Kept from the base (construction only):**
+- a frontal old man's head filling the frame, the crown cut by the top edge and hair only at the sides
+- heavy brows knit over small eyes (rows 25-28), a long nose and a hard frown, a collar at the foot
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 14 colours of his own, after the map sprite. The saffron's shade is the skin's line and his irises; the saffron's light is the sun's shade; the beard's darkest is the hood's deepest fold; white is the hood's rim, the V and the catchlights.
+- **Hood:** saffron, cut by the top edge and falling to the shoulders, its opening a tall arch with a white rolled rim; the cloth in bands following the opening with a fold line every few pixels, lit on the near side and the crown, dithered into shade on the far side; its shadow across the brow. Frayja is bald with green side hair.
+- **Face:** a stern, bitter man's: grey brows knit hard down toward the nose, small brown eyes glaring under them with the lower lid pushed up, a long straight nose with furrows beside the nostrils, lines across the brow and between the brows, a grey moustache over a hard mouth turned down at the corners. Frayja has a round red nose and a pout.
+- **Hair and beard:** grey, hand-placed locks (`pgrid.leaf`): at the temples under the hood, and a short beard round the jaw coming to a point at the chin.
+- **Expressions:** the talking mouth (teeth, a dark interior) and the closed eyes (lids in skin, the lash a line) are new drawings.
+- **Below:** the saffron robe with a white V meeting at the Dawnfather's gold sun on his breast. Frayja wears a white ruff.
+- **Backdrop:** the chapel's cool stone in a running bond, each block lit along its top edge. Frayja's is a gold field.
+
+**Measured** (`python3 -I measure.py out/assam-portrait.png --base frayja`):
+- **Ink only (L < 30):** 0.08, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.10, against 0.13-0.29 (min 0.10): as far from Frayja as the furthest two SF2 faces.
+- **Density:** mean cluster 4.5 px, 416 one-pixel clusters, inside SF2's p10-p90. **Contrast:** the luminance spread is 72.1.
