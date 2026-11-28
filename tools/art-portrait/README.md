@@ -237,11 +237,7 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.07 in all three, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.16, against 0.13-0.29.
 
-**The beard (D-125):** so he reads as an adult halfling, not a child. One stamp, `BEARD`, laid out in a scratch draft and pasted under the features, so the grin, the laugh and the eyes are unchanged:
-- **Shape:** sideburns from below the ears down the cheeks' sides, the jaw and the chin to a round end over the neck (one or two pixels past the jaw), a short moustache over the grin, the rosy cheeks left clear above it.
-- **Texture:** the mop's curls (staggered cells lit on the upper left with a sheen dab, dark beneath), darker under the chin and on the squirrel's side; the edge in the hair's dark. The face's ink line is kept between the beard and the squirrel.
-- **Measured:** ink only 0.07, dark lines 0.17-0.18 against Jaha; mean cluster 4.5 px (from 5.5) with 334 one-pixel details (from 265).
-- **The sheet:** `python3 -I thump.py sheet` writes `thump-portrait-beard.png`, before above after, with the player's portrait and both dialogue mocks.
+**The cheeks (the user's note after the beard trial):** the beard was tried and turned down ("better without"), so it is gone and pass 1's grid is back. The cheeks are a step less rosy: the same blush (shape and checker unchanged) in a softer pink, `#FC9090` for `#FC6C6C`; the tongue shares the tone. `python3 -I thump.py sheet` writes `thump-portrait-cheeks.png`, before above after, with the player's portrait and both dialogue mocks.
 
 ## Provenance: Vicas, pass 1 (D-103, by hand)
 

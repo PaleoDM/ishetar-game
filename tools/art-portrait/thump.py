@@ -2,7 +2,7 @@
 
     python3 -I thump.py                  # writes out/thump-portrait.png (neutral, talking, eyes closed)
     python3 -I thump.py neutral          # ruled ASCII of one expression
-    python3 -I thump.py sheet            # the before/after sheet: .snaps/art/portrait/thump-portrait-beard.png
+    python3 -I thump.py sheet            # before/after the cheeks: .snaps/art/portrait/thump-portrait-cheeks.png
 
 A reskin (D-103) on the construction of Shining Force II's Jaha: a round face with wide cheeks filling the
 frame, ears out at the sides, a low chin. Everything that makes the character is repainted; see README.md for
@@ -11,12 +11,6 @@ the record. Rules: planning/design/portrait-grammar.md.
 BASE was laid out in a scratch draft and pasted here: the masses from hand-chosen spans, then the curls of
 the mop, the mantle's leaves and the squirrel as small stamps placed by hand. It is finished by hand below
 (SHADE) and the face's features are stamps.
-
-The beard (D-125: so he reads as an adult halfling, not a child) is one stamp, BEARD, laid out in a scratch
-draft: hand-chosen spans for the sideburns, the jaw and the chin, filled with the mop's curls (staggered cells
-lit on the upper left with a sheen dab, dark beneath, darker under the chin and on the squirrel's side), a
-short moustache over the grin, and the beard's edge in the hair's dark. It is pasted under the features, so
-the grin, the laugh and the eyes are unchanged.
 """
 import os
 import sys
@@ -51,7 +45,7 @@ PAL = {
     "S": 0xFCD8B4,  # skin light
     "s": 0xFCB490,  # skin mid
     "t": 0xD8906C,  # skin shadow
-    "r": 0xFC6C6C,  # rosy cheeks, the tongue
+    "r": 0xFC9090,  # rosy cheeks, the tongue (a step softer than pass 1's 0xFC6C6C, the user's note)
     "W": 0xFCFCFC,  # eye whites, teeth, catchlights
     "f": 0x244824,  # leaf dark, iris dark
     "g": 0x489024,  # leaf, iris
@@ -206,49 +200,14 @@ SHADE = ([(x, y, "r") for y in range(37, 42) for x in range(11, 18) if (x + y) %
          [(19, 36, "t"), (21, 38, "t"), (29, 36, "t"), (27, 38, "t"), (18, 39, "t"), (30, 39, "t"),
           (14, 35, "t"), (34, 35, "t")])
 
-# a short, full ginger beard in the mop's curls: sideburns down from the ears, the jaw and the chin to a round
-# end over the neck, a short moustache over the grin; the face's ink line is kept on the squirrel's side
-BEARD = P.stamp("""
-..HHI.........................Hhh..
-..hHI.........................hHh..
-..hHH.........................hHh..
-..hiH.........................IHh..
-..hHh.........................HHh..
-.hHhh.........................hhh..
-.hHHI.........................HhI..
-.hhHI.........................hHH..
-.hhHH.........................hHh..
-.hIiHH.......................hIHH..
-.hIHhHI......IiIIhIiII......hHHHh..
-.hHhhHHh...HHHHHHhHHHHHH...hhHhhh..
-.hHHIiHHIiHH...........HIiHhIHHhh..
-.hhHIHhHIHhH...........HIHhHHHhh...
-..hHHhhHHhhHHh.......hhHHhhHhhhH...
-..hiHHIiHHIiHHI.....HHIiHHIHHhI....
-...hhHIHhHIHhHI.....hHIHhHHHhH.....
-...hhHHhhHHhhHHhhHHhhHHhhHhhhh.h...
-....hiHHIiHHIiHHIiHHIiHHIiHhh.h....
-.....hhHIHhHIHhHIHhHIHhHIHhHHh.....
-......hHHhhHHhhHHhhHHhhHHhhHh......
-.......hHhIHHhIHHhIHHhIHHhIh.......
-........hHHHhHHHhHHHhHHHhHh........
-..........hhhHhhhHhhhHhhhh.........
-...........hIHHhIHHhIHHhh..........
-............hhHhhHhhHhh............
-.............hhHhhhHhh.............
-...................................
-""")
-
 POS = {"brow_l": (13, 25), "brow_r": (29, 25), "eye_l": (13, 27), "eye_r": (29, 27), "nose": (23, 34),
-       "mouth": (19, 43), "beard": (7, 31)}
+       "mouth": (19, 43)}
 
 
-def compose(expr="neutral", beard=True):
+def compose(expr="neutral"):
     g = BASE
     for x, y, k in SHADE:
         g = P.patch(g, {y: [(x, k)]})
-    if beard:
-        g = P.paste(g, BEARD, *POS["beard"])
     g = P.paste(g, BROW_L, *POS["brow_l"])
     g = P.paste(g, BROW_R, *POS["brow_r"])
     if expr == "closed":
@@ -265,17 +224,21 @@ def compose(expr="neutral", beard=True):
 EXPRS = ["neutral", "talking", "closed"]
 
 
-def frames(beard=True):
-    return {e: P.fill_bg(compose(e, beard), BACKDROP) for e in EXPRS}
+# pass 1's cheeks, for the before/after sheet only
+PASS1_ROSE = 0xFC6C6C
 
 
-def images(beard=True):
-    return {e: P.to_image(g, PAL) for e, g in frames(beard).items()}
+def frames():
+    return {e: P.fill_bg(compose(e), BACKDROP) for e in EXPRS}
+
+
+def images(pal=None):
+    return {e: P.to_image(g, pal or PAL) for e, g in frames().items()}
 
 
 def sheet():
-    """Before (pass 1, no beard) above after (the beard): each at 4x and 1x, the player's portrait, both
-    dialogue mocks and the measure numbers. Writes .snaps/art/portrait/thump-portrait-beard.png."""
+    """Before (pass 1's cheeks) above after (a step less rosy): each at 4x and 1x, the player's portrait, both
+    dialogue mocks and the measure numbers. Writes .snaps/art/portrait/thump-portrait-cheeks.png."""
     from PIL import Image, ImageDraw
     import measure
     import snes
@@ -284,19 +247,18 @@ def sheet():
     f22, f18, f15 = font(22), font(18), font(15)
     sh = Image.new("RGB", (1640, 1300), BG)
     d = ImageDraw.Draw(sh)
-    d.text((20, 12), "Thump portrait (style A): before and after the beard", fill=INK, font=f22)
+    d.text((20, 12), "Thump portrait (style A): the cheeks, before and after", fill=INK, font=f22)
+    before = dict(PAL, r=PASS1_ROSE)
     y = 52
-    for label, beard, note in (("Before", False, "pass 1, no beard"),
-                               ("After", True, "a short, full ginger beard and sideburns")):
-        ims = images(beard)
+    for label, pal, note in (("Before", before, "pass 1: cheeks and tongue in #FC6C6C"),
+                             ("After", PAL, "a step less rosy: the same blush in a softer pink, #FC9090")):
+        ims = images(pal)
         strip = Image.new("RGB", (48 * 3, 64))
         for i, e in enumerate(EXPRS):
             strip.paste(ims[e], (48 * i, 0))
-        tmp = os.path.join(OUT, "thump-beard-%s.png" % ("after" if beard else "before"))
+        tmp = os.path.join(OUT, "thump-cheeks-%s.png" % label.lower())
         strip.save(tmp)
         r = {row[0]: row[1] for row in measure.table(tmp)[0]}
-        d.text((20, y + 286), "%s colours, mean cluster %s px, %s one-px details, talking %s px, eyes closed %s px" % (
-            r["colours"], r["cluster px"], r["orphans"], r["talk px"], r["closed px"]), fill=DIM, font=f15)
         d.text((20, y), "%s  %s" % (label, note), fill=INK, font=f18)
         y += 26
         for i, e in enumerate(EXPRS):
@@ -308,6 +270,8 @@ def sheet():
         d.text((x1, y + 96), "4x: neutral,", fill=DIM, font=f15)
         d.text((x1, y + 116), "talking,", fill=DIM, font=f15)
         d.text((x1, y + 136), "eyes closed", fill=DIM, font=f15)
+        d.text((20, y + 260), "%s colours, mean cluster %s px, %s one-px details, talking %s px, eyes closed %s px" % (
+            r["colours"], r["cluster px"], r["orphans"], r["talk px"], r["closed px"]), fill=DIM, font=f15)
         y += 290
     rx = 20 + 3 * 200 + 14 + 3 * 54 + 24
     label, path, _ = REFS[0]
@@ -315,14 +279,14 @@ def sheet():
     sh.paste(im, (rx, 52))
     d.text((rx, 52 + 564), label, fill=DIM, font=f15)
     y2 = max(y, 52 + 590) + 6
-    for i, beard in enumerate((False, True)):
-        scr = snes.dialogue(images(beard)["neutral"], NAME, LINES).crop((0, 92, 256, 224))
+    for i, pal in enumerate((before, PAL)):
+        scr = snes.dialogue(images(pal)["neutral"], NAME, LINES).crop((0, 92, 256, 224))
         sh.paste(scr.resize((512, 264), Image.NEAREST), (20 + i * 540, y2))
         d.text((20 + i * 540, y2 + 266), "%s in the dialogue box (2x)" % ("before", "after")[i], fill=DIM, font=f15)
     sh = sh.crop((0, 0, max(rx + im.width + 20, 20 + 2 * 540), y2 + 292))
     snaps = os.path.join(HERE, "..", "..", ".snaps", "art", "portrait")
     os.makedirs(snaps, exist_ok=True)
-    out = os.path.join(snaps, "thump-portrait-beard.png")
+    out = os.path.join(snaps, "thump-portrait-cheeks.png")
     sh.save(out)
     print(out, sh.size)
 
