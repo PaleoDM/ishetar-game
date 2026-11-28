@@ -99,6 +99,13 @@ CHARS = {
         "base_name": "the gizmo (enemies), map-size frames",
         "note": "The divine wisp's dark twin: the same pixels in cold blue and slate, its eyes lit.",
     },
+    "death-dog": {
+        "name": "Death dog", "module": "ch1_death_dog", "orig": "Death Dog", "hero": "thump",
+        "base": ("enemy", "cerberus", [2, 3, "4m", "5m", 4, 5, 0, 1]), "base_name": "the cerberus (enemies), map-size frames",
+        "note": "A two-headed hound of charcoal hide cracked with smouldering orange: yellow-green eyes, both mouths "
+                "open on their fangs and dripping green venom, a gold ornament on its chest, a long thin tail, tan "
+                "claws. In profile the far head rides behind the near one, a tone darker.",
+    },
 }
 
 

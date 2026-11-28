@@ -1139,7 +1139,8 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Ogre (club) | `ch1_ogre_club.py` | the cyclops (`enemies/cyclops.png`, map-size frames) | SF2's bald brute: a big head, broad shoulders, short thick legs | 0.58-0.78 / 0.15-0.30 | 8-9 |
 | Ogre (crossbow) | `ch1_ogre_crossbow.py` | the club ogre's body (on the cyclops) | the same ogre in other gear | 0.60-0.83 / 0.16-0.32 | 9-11 |
 | Ogre mage | `ch1_ogre_mage.py` | the club ogre's body (on the cyclops) | the same ogre in a mage's colours and gear | 0.55-0.75 / 0.16-0.25 | 12 |
-| Divine wisp, and its dark twin | `ch1_divine_wisp.py` (`PAL`, `DARK_PAL`) | the gizmo (`enemies/gizmo.png`, map-size frames) | SF2's floating cloud spirit, its tendrils hanging | see the sheets | 7-8 |
+| Divine wisp, and its dark twin | `ch1_divine_wisp.py` (`PAL`, `DARK_PAL`) | the gizmo (`enemies/gizmo.png`, map-size frames) | SF2's floating cloud spirit, its tendrils hanging | 0.43-0.65 / 0.14-0.18 | 7-8 |
+| Death dog | `ch1_death_dog.py` | the cerberus (`enemies/cerberus.png`, map-size frames) | SF2's hound on all fours | 0.60-0.71 / 0.25-0.28 | 8-10 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1205,4 +1206,12 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 - **The dark twin** is the same pixels in `DARK_PAL` (`present_ch1.py`'s `pal`); its eye key is lit instead of ink.
 - **The drift:** it bobs 1 px, its flames flicker and its tendrils sway the other way.
 - **The silhouette overlap with the gizmo dips under the two-character range in profile** (a tall flame against the gizmo's squat cloud), which is the drawing being its own.
+
+### Death dog (`ch1_death_dog.py`)
+
+- **Design source:** `Death Dog *.png`: a two-headed hound of charcoal hide cracked with smouldering orange, yellow-green eyes, both mouths open on their fangs and dripping green venom, a gold ornament on its chest, a long thin tail, tan claws.
+- **Kept from the base:** the four-legged stance, the deep chest over the front legs, the walk's timing.
+- **Drawn by hand:** both heads (ears, lit eyes, the jaws open on upper and lower fangs, venom at the corners and dripping), the chest with its ornament and cracks, the legs and claws, the tail; from behind, the rump and its cracks, the tail raised, the backs of both heads in shade; in profile, the near head low and in front, the far head behind it 2 px up and ahead, a tone darker (`darker()`), the long cracked back, the tail curling up.
+- **The hide** is charcoal kept a step lighter than the user's near-black, so the ink still parts it at 1x.
+- **The walk:** front and back, the body bobs 1 px and a forefoot lifts; in profile, a stride and a pass.
 
