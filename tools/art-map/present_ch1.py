@@ -69,6 +69,14 @@ CHARS = {
                 "nose, an underbite with two tusks; leather pads on both shoulders and a strap across the bare chest; "
                 "a belt with an iron buckle, a leather kilt, bracers, bare feet; a great wooden club over its shoulder.",
     },
+    "ogre-crossbow": {
+        "name": "Ogre (crossbow)", "module": "ch1_ogre_crossbow", "orig": "Ogre Crossbow", "hero": "rooker",
+        "base": ("enemy", "cyclops", [2, 3, "4m", "5m", 4, 5, 0, 1]),
+        "base_name": "the cyclops (enemies), via the club ogre's body",
+        "note": "The club ogre's hulk, olive-green and bald with its tusks: a leather pad on its right shoulder and a "
+                "steel pauldron on its left, the strap across its chest, bolt pouches on its belt, the leather kilt; "
+                "a heavy crossbow across its belly in both hands, the prod bowed at the front end.",
+    },
 }
 
 

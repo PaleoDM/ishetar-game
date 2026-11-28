@@ -1137,6 +1137,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Imp | `ch1_imp.py` | the fairy (NPC sheet, band 4, x 195-224, y 350-430) | SF2's small winged flyer: the hover, the dangling legs, wings spread from the back | 0.21-0.30 / 0.10-0.14 | 6-8 |
 | Spined devil | `ch1_spined_devil.py` | the lesser demon (`enemies/lesser-demon.png`, map-size frames) | SF2's winged red demon in a crouch, its wings spread behind it | 0.69-0.81 / 0.23-0.26 | 8-9 |
 | Ogre (club) | `ch1_ogre_club.py` | the cyclops (`enemies/cyclops.png`, map-size frames) | SF2's bald brute: a big head, broad shoulders, short thick legs | 0.58-0.78 / 0.15-0.30 | 8-9 |
+| Ogre (crossbow) | `ch1_ogre_crossbow.py` | the club ogre's body (on the cyclops) | the same ogre in other gear | 0.60-0.83 / 0.16-0.32 | 9-11 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1178,4 +1179,11 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 - **The walk:** front and back, the body bobs 1 px, the left foot steps and the hanging arm swings; in profile, a stride and a pass, the pass 1 px higher.
 - **The PM's note on the first draft** (it read as a hero-sized goblin): redrawn as a hulk as broad as the frame, 23-24 px wide. The leather pads reach the frame's edges, the head sits sunk between the shoulders, a big chest stands over a bigger gut, the arms are like trunks with 5 px fists, and the legs are short and planted wide. The club now lies across the back of the neck above the head, its big end out past the right shoulder and its handle in the raised fist. The side frame's hunch and forward-thrust head take it under the two-character p10 for silhouette (0.58).
 - **This body is shared** by the crossbow ogre and the ogre mage, which import it.
+
+### Ogre with the crossbow (`ch1_ogre_crossbow.py`)
+
+- **Design source:** `Ogre Crossbow *.png`: the same olive-green ogre, a leather pad on one shoulder and a steel pauldron on the other, a strap across the chest, bolt pouches on the belt, a leather kilt, a heavy crossbow held across the body in both hands.
+- **Shared with the club ogre:** the head, the body, the strap, the kilt and the legs (imported from `ch1_ogre_club.py`), so the two read as one kind of ogre.
+- **Drawn by hand for it:** the steel pauldron (the left pad's own pixels repainted as plate, `steel()`), the bolt pouches with their fletchings, both arms bent to the crossbow, the crossbow (the tiller across its belly, the prod bowed at the front end with steel tips, the string drawn back to the nut), the elbows from behind with the prod and stock past its sides, and in profile the crossbow levelled at its chest with the near fist at the trigger and the far hand under the tiller.
+- **The walk:** as the club ogre's; the crossbow rides the bob.
 
