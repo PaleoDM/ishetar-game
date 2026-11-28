@@ -395,3 +395,19 @@ First drafts for the morning review, drawn the heroes' way: a base body from Shi
 - **Back view:** his first pass sat too close to the base (ink IoU 0.42, above the p90 of 0.39). The cowlick, the wider hair and the long vest back moved it inside the range.
 
 **Measured:** silhouette IoU 0.76–0.82 and ink IoU 0.26–0.37 against town folk r1, inside the range for two different SF2 characters. Cluster 2.5 px, ink share 45%. 11 colours.
+
+### Lady Rowena (`npc_rowena.py`)
+
+**Base:** Lemon, row 0 (the plate knight with a raised sword and a shield). The down pair runs low (f6) then high (f7), and so does the up pair. The side pair is a stride (f2, low) and a pass (f3, high), kept in Lemon's order.
+
+**Design sources:** the old portrait (`Monster Portraits/Rowena Portrait.png`): deep brown skin, long black locs tied up high, pointed ears, silver plate with pauldrons. Canon-reference: paladin of the Lawbearer and Ishetar's representative to the Empire. `npcs.json`: a daughter of the late Emperor. Her briefing in `c1-rowena.json`.
+
+**Kept from the base:** the lean armoured build and the pauldrons' width, a cape behind, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** long black locs tied up high under gold cuffs and falling either side of her face and down her back, pointed ears, Lyra A's face on deep brown skin. Lemon's helmet is gone.
+- **Armour:** silver plate in three greys (SF2's grey-white family runs three), with pauldrons and vambraces.
+- **Tabard and cape:** a purple imperial tabard with the Lawbearer's gold scales and a gold belt, and a purple cape behind her legs. These are mine: the portrait shows only the armour.
+- **Sword:** sheathed at her left hip. Lemon's raised sword and shield are both gone, which changes the silhouette most.
+
+**Measured:** silhouette IoU 0.59–0.75 and ink IoU 0.24–0.28 against Lemon r0, inside the range for two different SF2 characters. The side frames sit under the silhouette p10 (0.63), which means further from the base. Cluster 1.7 px, SF2's median. One back frame's ink share sits just under SF2's minimum. 11 colours.

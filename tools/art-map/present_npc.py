@@ -115,6 +115,21 @@ NPCS = {
             "  the trees; the plain tunic says a farm family on the road.",
         ],
     },
+    "rowena": {
+        "name": "Lady Rowena", "base": ("lemon", 0), "base_name": "Lemon (the plate knight)",
+        "portrait": os.path.join(PORTRAITS, "Rowena Portrait.png"),
+        "note": "Lady Rowena, paladin of the Lawbearer and the Empire's envoy: long black locs tied up high, pointed ears, silver plate, a purple imperial tabard with the Lawbearer's gold scales, a sheathed sword, a purple cape.",
+        "sources": [
+            "canon-reference: paladin of the Lawbearer and Ishetar's representative to",
+            "  the Empire (S4). She fights and heals beside the party in B9 and B11.",
+            "npcs.json: a daughter of the late Emperor, and Ishetar's voice to the Empire.",
+            "c1-rowena: \"The Empire is at war. My brothers have every ship and every sail.\"",
+            "The old portrait: long black locs tied up, pointed ears, deep brown skin,",
+            "  silver plate with pauldrons.",
+            "The purple tabard and cape (the imperial house) and the gold scales (the",
+            "  Lawbearer) are mine; the portrait shows only the armour.",
+        ],
+    },
 }
 
 
