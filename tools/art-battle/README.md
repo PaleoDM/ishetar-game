@@ -41,7 +41,7 @@ Sarah over Karna and Frayja: Karna's monk row is the same body under another pal
 - **Surcoat:** white, with the gold sun on its back, a brown belt, my own folds fanning from the belt, a dithered shadow down the far side, and a gold trim at the hem. It's cut at the knee: the base's ankle-length dress panel is removed, which opens the gap between the legs.
 - **Boots:** brown with gold cuffs, drawn new (the attack's trailing boot on its toe).
 - **Weapon:** the sun morningstar, a code-drawn part (a lit gold disc with eight rays, a two-tone haft) layered with its own ink ring, held in a new fist.
-- **Cast:** the raised mail arm and fist, a few sparkles of light.
+- **Cast:** the raised arm, redrawn after the user's review (it read as a second blade): a mail upper arm, a mail elbow cop where it bends, a gold vambrace on the forearm and a skin fist, each outlined apart. The morningstar leaves the fist at another angle, so it's the only weapon. A few sparkles of light.
 
 **Measured** (`python3 -I measure.py lyra`, feet together, best horizontal shift):
 

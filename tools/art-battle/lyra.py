@@ -295,25 +295,59 @@ FIST_UP = """
 """
 
 
+FIST_GRIP = """
+.######.
+#sssses#
+#s#s#se#
+#s#s#se#
+#esseee#
+.#zYYz#.
+"""
+
+
+def band(part, x0, y0, x1, y1, keys):
+    """A limb segment from (x0, y0) to (x1, y1), as wide as `keys` (one key per column, across)."""
+    n = max(abs(x1 - x0), abs(y1 - y0))
+    half = len(keys) // 2
+    for i in range(n + 1):
+        cx, cy = x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n
+        for j, k in enumerate(keys):
+            x, y = int(round(cx + j - half)), int(round(cy))
+            if B.inside(x, y):
+                part[y][x] = k
+    return part
+
+
 def cast():
-    """The idle body with the near arm raised, the morningstar held up to the sun (drawn new)."""
+    """The idle body with the near arm raised and bent, the morningstar held up to the sun (drawn new).
+    The arm reads as an arm (the user's review: it read as a second blade): a mail upper arm, a mail
+    elbow cop where it bends, a gold vambrace on the forearm, a skin fist; each piece outlined apart,
+    and the haft leaving the fist at another angle, so no long blade shape runs beside it."""
     g = idle_body()
-    part = B.new()
-    sx, sy, wx, wy = 51, 41, 41, 22  # shoulder and wrist
-    for y in range(wy, sy + 1):
-        cx = wx + (y - wy) * (sx - wx) / (sy - wy)
-        for d, t in ((-2, "1"), (-1, "1"), (0, "2"), (1, "2"), (2, "3")):
-            part[y][int(round(cx + d))] = t
-    B.tones_to_mail(part)
-    B.layer(g, part)
+    sx, sy, ex, ey, wx, wy = 51, 41, 43, 35, 40, 25  # shoulder, elbow, wrist
+    upper = band(B.new(), sx, sy, ex, ey, "1223")
+    B.tones_to_mail(upper)
+    B.layer(g, upper)
+    fore = band(B.new(), ex, ey - 1, wx, wy, "YzzL")
+    for y in range(wy, ey):
+        for x in range(B.N):
+            if fore[y][x] != "." and (y - wy) % 3 == 2:
+                fore[y][x] = "L" if fore[y][x] != "Y" else "z"
+    fore[wy + 1][wx - 1] = "W"
+    B.layer(g, fore)
+    elbow = B.new()
+    B.fill(elbow, B.ellipse_pts(ex + 0.5, ey + 0.5, 2.6, 2.4), "v")
+    elbow[ey + 1][ex + 1] = "m"
+    elbow[ey + 1][ex] = "m"
+    elbow[ey - 1][ex - 1] = "W"
+    B.layer(g, elbow)
     B.paste(g, BACK, 47, 38)
     weapon = B.new()
-    morningstar(weapon, 39, 36, 39, 8)
-    weapon[8][39] = "W"
+    morningstar(weapon, 42, 24, 30, 8)
+    weapon[8][30] = "W"
     B.layer(g, weapon)
-    B.paste(g, FIST_UP, 36, 16)
-    B.tones_to_mail(g)
-    for x, y in ((30, 2), (48, 3), (28, 12), (50, 13), (39, 0), (33, 6), (45, 9)):
+    B.paste(g, FIST_GRIP, 36, 17)
+    for x, y in ((21, 3), (38, 2), (19, 12), (40, 12), (30, 0), (24, 7), (36, 9)):
         if g[y][x] == ".":
             g[y][x] = "W" if (x + y) % 2 else "Y"
     return g
