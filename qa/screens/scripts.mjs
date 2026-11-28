@@ -405,12 +405,12 @@ export const scripts = {
     // the hero you picked leads and starts at the player's house; the other four are at the well
     const st = await s.eval(`${SESSION}.then((m) => ({ leader: m.session.leader, first: m.session.party[0].id, x: m.session.position.x, y: m.session.position.y }))`);
     if (st.leader !== hero || st.first !== hero) throw new Error(`picked ${hero} but the leader is ${st.leader} (party[0] ${st.first})`);
-    if (st.x !== 11 || st.y !== 5) throw new Error(`the walk should start at the player's house (11,5), not ${st.x},${st.y}`);
+    if (st.x !== 12 || st.y !== 6) throw new Error(`the walk should start below the player's house door (12,6), not ${st.x},${st.y}`);
     const key = await s.eval(`${FIELD}.heroKey`);
     if (key !== `map-${hero}`) throw new Error(`the walker is ${key}, not map-${hero}`);
     const well = await s.eval(`[...${FIELD}.entities.values()].filter((v) => v.obj && v.def.id.startsWith('hero-')).map((v) => ({ npc: v.def.npc, x: v.x, y: v.y })).sort((a, b) => a.y - b.y || a.x - b.x)`);
     const want = ['vicas', 'azrael', 'lyra', 'thump', 'rooker'].filter((h) => h !== hero);
-    const spots = [[17, 10], [19, 10], [17, 12], [19, 12]];
+    const spots = [[17, 11], [19, 11], [17, 13], [19, 13]];
     want.forEach((h, i) => {
       const f = well.find((w) => w.npc === `hero-${h}`);
       if (!f || f.x !== spots[i][0] || f.y !== spots[i][1]) throw new Error(`${h} should stand at ${spots[i]} but is at ${JSON.stringify(f)}`);
@@ -420,7 +420,7 @@ export const scripts = {
     for (let i = 0; i < 3; i++) await s.key('ArrowDown', { after: 400 }); // the first press only turns him round
     await s.advance(600);
     const moved = await s.eval(`${SESSION}.then((m) => m.session.position.y)`);
-    if (moved !== 7) throw new Error(`two steps down from (11,5) should reach y 7, not ${moved}`);
+    if (moved !== 8) throw new Error(`two steps down from (12,6) should reach y 8, not ${moved}`);
   },
 
   /**
@@ -430,7 +430,6 @@ export const scripts = {
    */
   async ishetarNpcMenus(s) {
     const fire = (entity) => s.eval(`void ${FIELD}.fire({ on: 'interact', map: 'ishetar-town', entity: ${JSON.stringify(entity)} })`);
-    await s.until(`window.game.scene.isActive('Field')`, { what: 'the town' });
     await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 30);
     await s.advance(600);
     // ---- Hrothgar
@@ -457,10 +456,10 @@ export const scripts = {
       if (section < 6) await s.key('ArrowDown', { after: 200 });
     }
     if (pagesRead.some((n) => n < 1)) throw new Error(`a general guide section had no screens: ${pagesRead}`);
-    await s.key('Escape', { after: 500 }); // out of the guide list, back to the menu
-    for (let i = 0; i < 3; i++) await s.key('ArrowDown', { after: 150 });
-    await s.key('Enter', { after: 400 }); // Close
-    await pressUntilText(s, 'show those demons', "Hrothgar's farewell");
+    await s.key('Escape', { after: 500 }); // out of the guide list: his question comes back with its menu
+    await pressUntilText(s, 'Manage Equipment', "Hrothgar's menu again");
+    await s.key('Escape', { after: 500 }); // B picks Close
+    await pressUntilText(s, 'get out there', "Hrothgar's farewell");
     await pressThrough(s, 'the farewell', async () => !(await s.eval(`${FIELD}.ui === true`)), 8);
     // ---- Sombra
     await fire('sombra-library');
@@ -496,11 +495,10 @@ export const scripts = {
     await s.until(`window.game.scene.isActive('Saves')`, { what: 'save select' });
     await s.advance(2500);
     await s.shot('02-saves');
-    // New Game on slot 1 (the first empty slot), then whatever it asks, until the opening starts
-    await s.key('Enter', { after: 500 });
-    await pressThrough(s, 'New Game', async () => (await active(s, 'Cutscene')) || (await active(s, 'Field')), 12);
+    // Miss Tibbets's lines, New Game on slot 1 (the first empty slot), Begin, the hero choice (the first hero, Azrael), until the opening starts
+    await pressThrough(s, 'New Game', async () => (await active(s, 'Cutscene')) || (await active(s, 'Field')), 40);
 
-    // ---- the opening: the sea-star monument, its monologue, then the town
+    // ---- the opening: the maple picture and Miss Tibbets's four lines, then the town
     if (await active(s, 'Cutscene')) {
       await s.advance(1500);
       await s.shot('03-opening');
@@ -513,7 +511,7 @@ export const scripts = {
 
     // ---- the alarm: the party starts just inside the South Gate; tap the road beyond it
     await s.until(`${FIELD}.ui === false`, { what: 'the field to be free before the walk to the gate' });
-    const first = await walk(s, { to: [15, 22] }, { label: 'the walk to the South Gate' });
+    const first = await walk(s, { to: [21, 19] }, { label: 'the walk to the South Gate' });
     if (first !== 'busy') throw new Error(`walking toward the South Gate did not start the alarm (${first})`);
     await s.until(`${FIELD}.ui === true`, { what: 'the line before the alarm' });
     await s.advance(2500);
@@ -529,11 +527,14 @@ export const scripts = {
     await s.shot('09-after-the-plea');
 
     // ---- the town after the plea: Hrothgar's forge opens (the blacksmith menu), then the north gate
-    const toHrothgar = await walk(s, { talk: [8, 15] }, { label: 'the walk to Hrothgar' });
+    const toHrothgar = await walk(s, { talk: [14, 18] }, { label: 'the walk to Hrothgar' });
     if (toHrothgar !== 'busy' && toHrothgar !== 'talked') throw new Error(`tapping Hrothgar did nothing (${toHrothgar})`);
     await s.until(`${FIELD}.ui === true`, { what: "Hrothgar's first line" });
     await s.advance(3500);
     await s.shot('10-hrothgar');
+    await pressUntilText(s, 'Manage Equipment', "Hrothgar's menu");
+    for (let i = 0; i < 3; i++) await s.key('ArrowDown', { after: 200 });
+    await s.key('Enter', { after: 500 }); // Manage Equipment: the blacksmith
     await pressUntilText(s, 'needs fitting', 'the forge menu');
     await s.advance(2500);
     await s.key('Enter', { after: 1500 }); // the line is read; the hero list opens under it
@@ -542,7 +543,7 @@ export const scripts = {
     await s.advance(700);
     if (!(await fieldFree(s))) throw new Error('the forge menu would not close with Escape (a softlock for a player)');
 
-    const north = await walkOn(s, { to: [15, 1] }, { label: 'the walk to the north gate', maxTaps: 60, shotOnScene: '11b-a-scene-on-the-way' });
+    const north = await walkOn(s, { to: [14, 1] }, { label: 'the walk to the north gate', maxTaps: 60, shotOnScene: '11b-a-scene-on-the-way' });
     if (north !== 'map:shrine-road') throw new Error(`the north gate did not lead to the shrine road (${north}); on screen: ${(await textsOnScreen(s)).join(' ; ')}; at ${JSON.stringify(await fieldInfo(s))}`);
     await talkThrough(s, 'the shrine road opening');
     await s.advance(600);
@@ -603,7 +604,7 @@ export const scripts = {
     if (!done.ch1 || !done.surgery || !done.oracle) throw new Error(`Chapter 1 did not finish: ${JSON.stringify(done)}`);
 
     // ---- town again: the people who are standing there answer
-    for (const [who, at, shotName] of [['Mickell', [11, 8], '25-mickell'], ['Quetzi', [8, 8], '26-quetzi'], ['Lady Rowena', [18, 14], '27-rowena']]) {
+    for (const [who, at, shotName] of [['Mickell', [30, 6], '25-mickell'], ['Quetzi', [28, 7], '26-quetzi'], ['Lady Rowena', [22, 7], '27-rowena']]) {
       const r = await walk(s, { talk: at }, { label: `the walk to ${who}`, maxTaps: 60 });
       if (r !== 'talked' && r !== 'busy') throw new Error(`${who} stands in town but says nothing when spoken to (${r})`);
       await s.until(`${FIELD}.ui === true`, { what: `${who}'s line` });
@@ -631,7 +632,7 @@ export const scripts = {
     const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
 
     // ---- the cart: "Not yet" first, then "Set out"
-    need(await walk(s, { talk: [19, 14] }, { label: 'the walk to Pinto' }), ['talked', 'busy'], 'tapping Pinto at the cart did nothing');
+    need(await walk(s, { talk: [19, 16] }, { label: 'the walk to Pinto' }), ['talked', 'busy'], 'tapping Pinto at the cart did nothing');
     await sawText('the send-off');
     await s.shot('02-send-off');
     await pressUntilText(s, 'Set out', 'the cart question');
@@ -639,7 +640,7 @@ export const scripts = {
     await s.key('ArrowDown', { after: 300 });
     await s.key('Enter', { after: 400 }); // Not yet
     await talkThrough(s, 'Not yet at the cart');
-    need(await walk(s, { talk: [19, 14] }, { label: 'the walk back to Pinto' }), ['talked', 'busy'], 'tapping Pinto again did nothing');
+    need(await walk(s, { talk: [19, 16] }, { label: 'the walk back to Pinto' }), ['talked', 'busy'], 'tapping Pinto again did nothing');
     await pressUntilText(s, 'Set out', 'the cart question, again');
     await s.key('Enter', { after: 400 }); // Set out
     await talkThrough(s, 'setting out', { stopOnBattle: false });
@@ -730,7 +731,7 @@ export const scripts = {
     const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
 
     // ---- Rowena at the monument, and the bastions
-    need(await walk(s, { talk: [18, 14] }, { label: 'the walk to Rowena' }), ['talked', 'busy'], 'tapping Rowena did nothing');
+    need(await walk(s, { talk: [22, 7] }, { label: 'the walk to Rowena' }), ['talked', 'busy'], 'tapping Rowena did nothing');
     await sawText("Rowena's welcome");
     await s.shot('02-rowena-bastions');
     await talkThrough(s, 'the bastions', { max: 160 });
@@ -738,7 +739,7 @@ export const scripts = {
     await s.shot('03-town-bastions-open');
 
     // ---- the barracks armory and the quartermaster
-    need(await walkOn(s, { talk: [22, 21] }, { label: 'the walk to Hrothgar at the barracks', maxTaps: 60 }), ['talked', 'busy'], "Hrothgar's new post did nothing");
+    need(await walkOn(s, { talk: [20, 18] }, { label: 'the walk to Hrothgar at the barracks', maxTaps: 60 }), ['talked', 'busy'], "Hrothgar's new post did nothing");
     await sawText("Hrothgar's welcome");
     await pressUntilText(s, 'needs fitting', 'the armory menu');
     await s.advance(2500);
@@ -747,13 +748,13 @@ export const scripts = {
     for (let k = 0; k < 8 && !(await fieldFree(s)); k++) await s.key('Escape', { after: 500 });
     await s.advance(700);
     if (!(await fieldFree(s))) throw new Error('the armory menu would not close with Escape (a softlock for a player)');
-    need(await walkOn(s, { talk: [25, 16] }, { label: 'the walk to Jora', maxTaps: 60 }), ['talked', 'busy'], 'Jora said nothing');
+    need(await walkOn(s, { talk: [20, 16] }, { label: 'the walk to Jora', maxTaps: 60 }), ['talked', 'busy'], 'Jora said nothing');
     await sawText("Jora's counter", 4000);
     await s.shot('05-jora');
     await talkThrough(s, 'Jora');
 
     // ---- the library: Sombra and Meris, the records, and the question before the road
-    need(await walkOn(s, { talk: [24, 8] }, { label: 'the walk to Sombra at the library', maxTaps: 80 }), ['talked', 'busy'], 'Sombra said nothing');
+    need(await walkOn(s, { talk: [19, 4] }, { label: 'the walk to Sombra at the library', maxTaps: 80 }), ['talked', 'busy'], 'Sombra said nothing');
     await sawText("Sombra's records");
     await s.shot('06-the-records');
     await pressUntilText(s, 'On our way', 'the question before the road');
@@ -763,7 +764,7 @@ export const scripts = {
     await talkThrough(s, 'the records');
 
     // ---- the south road to the river
-    const south = await walkOn(s, { to: [15, 25] }, { label: 'the walk to the south road', maxTaps: 80 });
+    const south = await walkOn(s, { to: [21, 23] }, { label: 'the walk to the south road', maxTaps: 80 });
     await arrived(s, 'myreshade', south, 'the south road');
     await talkThrough(s, 'the river arrival');
     await s.advance(600);
@@ -902,11 +903,11 @@ export const scripts = {
     await sawText('the town letter', 3500);
     await s.shot('18-town-letter', typing);
     await talkThrough(s, 'the arrival in town');
-    need(await walkOn(s, { talk: [18, 14] }, { label: 'the walk to Rowena', maxTaps: 80 }), ['talked', 'busy'], 'Rowena said nothing');
+    need(await walkOn(s, { talk: [22, 7] }, { label: 'the walk to Rowena', maxTaps: 80 }), ['talked', 'busy'], 'Rowena said nothing');
     await sawText("Rowena's letter", 3500);
     await s.shot('19-rowena-letter', typing);
     await talkThrough(s, 'Rowena and the Duchess', { max: 160 });
-    need(await walkOn(s, { talk: [24, 8] }, { label: 'the walk to Sombra at the library', maxTaps: 80 }), ['talked', 'busy'], 'Sombra at the library said nothing');
+    need(await walkOn(s, { talk: [19, 4] }, { label: 'the walk to Sombra at the library', maxTaps: 80 }), ['talked', 'busy'], 'Sombra at the library said nothing');
     await sawText("Sombra's return", 3500);
     await s.shot('20-sombra-back', typing);
     await pressUntilText(s, 'Relearn', 'the relearner menu').catch(() => undefined);
@@ -942,10 +943,10 @@ export const scripts = {
     };
 
     // ---- the festival: Th0l and Joy at the maple, then Rowena's seal
-    await talkTo('Th0l at the maple', [9, 10], '02-th0l-maple');
+    await talkTo('Th0l at the maple', [29, 10], '02-th0l-maple');
     await talkThrough(s, 'Joy restored', { max: 160 });
     await s.advance(800);
-    need(await walkOn(s, { talk: [18, 14] }, { label: 'the walk to Rowena', maxTaps: 80 }), ['talked', 'busy'], 'Rowena said nothing');
+    need(await walkOn(s, { talk: [22, 7] }, { label: 'the walk to Rowena', maxTaps: 80 }), ['talked', 'busy'], 'Rowena said nothing');
     await pressUntilText(s, 'Step through the seal', 'the seal question');
     await s.shot('03-seal-question', typing);
     await s.key('Enter', { after: 400 }); // Yes
@@ -1298,32 +1299,32 @@ export const scripts = {
     await s.shot('08-winter-town', typing);
 
     // ---- Rowena, the hearth, and Vicas's story
-    await talkTo('Amaq', [17, 10]);
+    await talkTo('Amaq', [17, 11]);
     await talkThrough(s, 'Amaq');
-    await talkTo('Babs', [22, 9]);
+    await talkTo('Babs', [19, 6]);
     await talkThrough(s, 'Babs');
-    await talkTo('Rowena', [18, 14], '09-rowena');
+    await talkTo('Rowena', [22, 7], '09-rowena');
     await talkThrough(s, 'the barons', { max: 100 });
-    await talkTo('the hearth', [8, 10]);
+    await talkTo('the hearth', [28, 11]);
     await talkThrough(s, "Vicas's story", { max: 200 });
     await s.shot('10-hearth', typing);
 
     // ---- the gifts, the tea and the Dullahans
-    await talkTo('Jora', [25, 16], '11-jora');
+    await talkTo('Jora', [20, 16], '11-jora');
     await talkThrough(s, 'Jora and the mantle', { max: 100 });
-    await talkTo('Swift Quick', [13, 9]);
+    await talkTo('Swift Quick', [31, 8]);
     await talkThrough(s, 'Swift Quick and the blink dogs', { max: 100 });
     await s.shot('12-blink-dogs', typing);
-    await talkTo('Th0l', [9, 16], '13-tea');
+    await talkTo('Th0l', [10, 16], '13-tea');
     await talkThrough(s, 'the tea', { max: 100 });
-    await talkTo('the banshee', [6, 9]);
+    await talkTo('the banshee', [27, 9]);
     await talkThrough(s, 'the dirge', { max: 100 });
     await s.shot('14-dullahans', typing);
-    await talkTo('Vero', [20, 21], '15-vero');
+    await talkTo('Vero', [19, 18], '15-vero');
     await talkThrough(s, 'the morningstar and the arm', { max: 120 });
 
     // ---- the Training Pit, with Hrothgar
-    need(await walkOn(s, { talk: [18, 21] }, { label: 'the walk to the pit gate', maxTaps: 80 }), ['talked', 'busy'], 'the pit gate said nothing');
+    need(await walkOn(s, { talk: [16, 20] }, { label: 'the walk to the pit gate', maxTaps: 80 }), ['talked', 'busy'], 'the pit gate said nothing');
     await ask('Spar in the pit', '16-pit-question');
     await pressThrough(s, 'the pit', async () => await active(s, 'Battle'), 80);
     await fightBattle(s, 'the Training Pit', { menuShot: '17-pit-hero-menu', menuTolerance: tolerant, endShot: '18-pit-end', endTolerance: tolerant });
@@ -1332,7 +1333,7 @@ export const scripts = {
     await s.shot('19-pit-door', typing);
 
     // ---- the war council, and the hand-off to Chapter 9
-    await talkTo('Rowena', [18, 14]);
+    await talkTo('Rowena', [22, 7]);
     await talkThrough(s, 'the war council', { max: 200 });
     await s.advance(1500);
     await s.shot('20-chapter-8-end', typing);
@@ -1366,7 +1367,7 @@ export const scripts = {
     const onMap = async (map, what) => { await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === '${map}'`, { timeout: 15000, what }); await s.advance(800); };
 
     // ---- the roots, the Lily and the way east
-    need(await walkOn(s, { talk: [6, 10] }, { label: 'the walk to the roots', maxTaps: 80 }), ['talked', 'busy'], 'the roots said nothing');
+    need(await walkOn(s, { talk: [27, 11] }, { label: 'the walk to the roots', maxTaps: 80 }), ['talked', 'busy'], 'the roots said nothing');
     await ask('Lily?', '02-roots');
     await onMap('restful-lily', 'the Lily');
     await talkThrough(s, 'the Lily and the dullahans', { max: 60 });
@@ -1492,25 +1493,25 @@ export const scripts = {
     await s.shot('01-arrive', typing);
 
     // ---- the walk-ups: Meris, Rowena, Drev, the creeper, the gate (not yet), the North Gate and the East wall
-    await talkTo('Meris', [22, 8], '02-meris');
+    await talkTo('Meris', [18, 7], '02-meris');
     await talkThrough(s, 'Meris');
-    await talkTo('Rowena', [18, 14], '03-rowena');
+    await talkTo('Rowena', [22, 7], '03-rowena');
     await talkThrough(s, 'Rowena and the plan', { max: 80 });
-    await talkTo('Drev', [19, 13]);
+    await talkTo('Drev', [19, 14]);
     await talkThrough(s, 'Drev');
-    await talkTo('the creeper', [27, 16], '04-creeper');
+    await talkTo('the creeper', [21, 14], '04-creeper');
     await talkThrough(s, "Thump's mind-link", { max: 100 });
-    await talkTo('Hrothgar at the gate', [14, 21], '05-gate-wait');
+    await talkTo('Hrothgar at the gate', [22, 19], '05-gate-wait');
     await talkThrough(s, 'the gate waits', { max: 60 });
-    await talkTo('Vero', [17, 5], '06-vero');
+    await talkTo('Vero', [16, 5], '06-vero');
     await talkThrough(s, 'Vero');
-    await talkTo('Sombra', [13, 5]);
+    await talkTo('Sombra', [15, 5]);
     await talkThrough(s, 'Sombra');
-    await talkTo('the militia', [26, 10], '07-east');
+    await talkTo('the militia', [24, 13], '07-east');
     await talkThrough(s, 'the East wall');
 
     // ---- the South Gate: Hrothgar opens it, and B18 begins
-    need(await walkOn(s, { talk: [14, 21] }, { label: 'the walk back to the gate', maxTaps: 80 }), ['talked', 'busy'], 'Hrothgar said nothing');
+    need(await walkOn(s, { talk: [22, 19] }, { label: 'the walk back to the gate', maxTaps: 80 }), ['talked', 'busy'], 'Hrothgar said nothing');
     await ask('open the gate?', '08-gate-question');
     await pressThrough(s, 'the gate', async () => await active(s, 'Battle'), 80);
     await fightBattle(s, 'B18', { menuShot: '09-b18-hero-menu', menuTolerance: tolerant, endShot: '10-b18-end', endTolerance: tolerant });
@@ -1558,7 +1559,7 @@ export const scripts = {
     await talkThrough(s, 'Sallow, Ellie and the epilogues', { stopOnBattle: false, max: 400 });
     await onMap('ishetar-town', 'the town in spring');
     await s.shot('25-spring', typing);
-    await talkTo('the maple', [5, 9], '26-maple');
+    await talkTo('the maple', [27, 8], '26-maple');
     await ask('under the maple?', '27-maple-question');
     await pressThrough(s, 'the closing picture', async () => await active(s, 'Credits'), 80);
     await s.advance(3000);
