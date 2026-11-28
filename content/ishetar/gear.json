@@ -84,5 +84,29 @@
       }
     ],
     "description": "A brass sun on a chain, still smoking. The fire in it burns out poison, which is a joke he never saw."
+  },
+  {
+    "id": "symbol-of-ioun",
+    "name": "Symbol of Ioun",
+    "traits": [
+      {
+        "kind": "immune",
+        "conditions": [
+          "frail"
+        ]
+      }
+    ],
+    "description": "The dead dwarf's holy symbol, an eye in a circle. It steadies the one who carries it, which is what a knowledge god is for."
+  },
+  {
+    "id": "masters-trident",
+    "name": "Drowned Trident",
+    "traits": [
+      {
+        "kind": "crit-range",
+        "min": 19
+      }
+    ],
+    "description": "A salt-black trident that sank with a better man. It finds the soft place on a 19 or 20."
   }
 ]

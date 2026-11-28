@@ -90,5 +90,37 @@
     "rarity": "rare",
     "field": false,
     "description": "A satchel of sermons, ledgers and a courier's route, tied in moon-grey ribbon. Half of it is the Seven Eyes. The other half is Assam."
+  },
+  {
+    "id": "syrgauls-logs",
+    "name": "Syrgaul's Logs",
+    "kind": "key",
+    "rarity": "rare",
+    "field": false,
+    "description": "The Admiral's sea-logs for the Tammeraut, damp to the spine. The last entries are not about the sea."
+  },
+  {
+    "id": "rift-charts",
+    "name": "Rift Charts",
+    "kind": "key",
+    "rarity": "rare",
+    "field": false,
+    "description": "Prior Borisanth's soundings of the Rift, in a careful hand. The deep marks are circled, then crossed out."
+  },
+  {
+    "id": "deft-scrimshaw",
+    "name": "Deft's Scrimshaw",
+    "kind": "key",
+    "rarity": "rare",
+    "field": false,
+    "description": "A whalebone carving of the monastery under a full moon. Deft made it in the cellar, and gave it away."
+  },
+  {
+    "id": "janores-letter",
+    "name": "Janore's Letter",
+    "kind": "key",
+    "rarity": "rare",
+    "field": false,
+    "description": "Folded small, in the hand of a man who could still see. It is addressed to Lyra."
   }
 ]

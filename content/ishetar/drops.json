@@ -412,5 +412,105 @@
         "weight": 1
       }
     ]
+  },
+  {
+    "id": "vine-drops",
+    "chance": 0.3,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 2
+      },
+      {
+        "item": "antidote",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "flower-drops",
+    "chance": 0.5,
+    "entries": [
+      {
+        "item": "antidote",
+        "weight": 2
+      },
+      {
+        "item": "ether",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "rex-drops",
+    "chance": 1.0,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 2
+      },
+      {
+        "item": "ether",
+        "weight": 2
+      },
+      {
+        "item": "holy-water",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "drowned-drops",
+    "chance": 0.35,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 2
+      },
+      {
+        "item": "ether",
+        "weight": 1
+      },
+      {
+        "item": "antidote",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "peryton-drops",
+    "chance": 0.7,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 2
+      },
+      {
+        "item": "ether",
+        "weight": 2
+      }
+    ]
+  },
+  {
+    "id": "master-drops",
+    "chance": 1.0,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 2
+      },
+      {
+        "item": "ether",
+        "weight": 2
+      },
+      {
+        "item": "scroll-of-bless",
+        "weight": 1
+      },
+      {
+        "item": "holy-water",
+        "weight": 1
+      }
+    ]
   }
 ]

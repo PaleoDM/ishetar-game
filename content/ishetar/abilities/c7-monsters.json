@@ -1,0 +1,158 @@
+[
+  {
+    "id": "vine-lash",
+    "name": "Grasping Lash",
+    "verb": "damage",
+    "shape": "single",
+    "range": 2,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "3+1d4",
+    "description": "A green rope that wraps and holds. Hit: Rooted 1 turn.",
+    "condition": {
+      "id": "rooted",
+      "turns": 1
+    }
+  },
+  {
+    "id": "spore-cloud",
+    "name": "Rot Spores",
+    "verb": "damage",
+    "shape": "cone",
+    "range": 3,
+    "cost": 3,
+    "roll": "save",
+    "target": "direction",
+    "friendlyFire": "enemies",
+    "fx": "burst",
+    "damage": "2+1d4",
+    "description": "A cloud of grave-sweet spores. Failed save: Poisoned 2 turns.",
+    "condition": {
+      "id": "poisoned",
+      "turns": 2
+    }
+  },
+  {
+    "id": "flower-whip",
+    "name": "Petal Whip",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "3+1d4",
+    "description": "A fat petal, swung like a club."
+  },
+  {
+    "id": "rex-bite",
+    "name": "Rotten Bite",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "7+1d8",
+    "description": "Jaws that do not need the rest of the animal."
+  },
+  {
+    "id": "rex-tail",
+    "name": "Tail Sweep",
+    "verb": "damage",
+    "shape": "cone",
+    "range": 2,
+    "cost": 3,
+    "roll": "save",
+    "target": "direction",
+    "friendlyFire": "enemies",
+    "fx": "burst",
+    "damage": "3+1d6",
+    "description": "The tail comes round like a falling beam."
+  },
+  {
+    "id": "drowned-cutlass",
+    "name": "Drowned Cutlass",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "4+1d6",
+    "description": "A rusted blade carried up from the sea floor."
+  },
+  {
+    "id": "drowned-knife",
+    "name": "Drowned Knife",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "4+1d6",
+    "description": "A cold blade. Hit: Slowed 2 turns.",
+    "condition": {
+      "id": "slowed",
+      "turns": 2
+    }
+  },
+  {
+    "id": "drowned-trident",
+    "name": "Drowned Trident",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "5+1d6",
+    "description": "A salt-black trident, swung from the saddle."
+  },
+  {
+    "id": "tide-curse",
+    "name": "Tide Curse",
+    "verb": "damage",
+    "shape": "cone",
+    "range": 3,
+    "cost": 4,
+    "roll": "save",
+    "target": "direction",
+    "friendlyFire": "enemies",
+    "fx": "burst",
+    "damage": "2+1d6",
+    "description": "The sea in a dead man's throat, pointed at you. Failed save: Slowed 2 turns.",
+    "condition": {
+      "id": "slowed",
+      "turns": 2
+    }
+  },
+  {
+    "id": "peryton-gore",
+    "name": "Peryton Gore",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "5+1d6",
+    "description": "Antlers, then talons. It wants the heart."
+  }
+]

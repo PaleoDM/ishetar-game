@@ -1,0 +1,151 @@
+{
+  "id": "night-siege",
+  "name": "The Night Siege",
+  "backdrop": "forest",
+  "music": "battle",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTT",
+    "TWWWWWWWWWWWWWWWWWWWWT",
+    "T:sssss::R::::::::::WT",
+    "T:sssss::R:::r:::r::WT",
+    "T::::::::R:::::f::::WT",
+    "T::::::::::f::::::::rT",
+    "T::::::.::::::::r:::rT",
+    "T::::::.::::r:::::::rT",
+    "T::::::::::::::f::::rT",
+    "T::::::::R::::r:::::WT",
+    "T:sssss::R::::::::::WT",
+    "T:sssss::R::::::::::WT",
+    "TWWWWWWWWWWWWWWWWWWWWT",
+    "TTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "heroStarts": [
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 4,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 4,
+      "y": 8
+    }
+  ],
+  "difficulty": "boss",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 7
+    },
+    {
+      "hero": "azrael",
+      "level": 7
+    },
+    {
+      "hero": "lyra",
+      "level": 7
+    },
+    {
+      "hero": "thump",
+      "level": 7
+    },
+    {
+      "hero": "rooker",
+      "level": 7
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "drowned-trooper",
+      "x": 14,
+      "y": 5,
+      "awake": true,
+      "tag": "hive"
+    },
+    {
+      "monster": "drowned-trooper",
+      "x": 14,
+      "y": 8,
+      "awake": true,
+      "tag": "hive"
+    }
+  ],
+  "waves": [
+    {
+      "id": "shock",
+      "trigger": {
+        "type": "round",
+        "round": 2
+      },
+      "enemies": [
+        {
+          "monster": "drowned-assassin",
+          "x": 7,
+          "y": 4,
+          "awake": true,
+          "tag": "hive"
+        },
+        {
+          "monster": "drowned-assassin",
+          "x": 7,
+          "y": 9,
+          "awake": true,
+          "tag": "hive"
+        }
+      ]
+    },
+    {
+      "id": "master",
+      "trigger": {
+        "type": "round",
+        "round": 4
+      },
+      "enemies": [
+        {
+          "monster": "drowned-master",
+          "x": 19,
+          "y": 6,
+          "awake": true,
+          "tag": "master"
+        },
+        {
+          "monster": "undead-tyrannosaur",
+          "x": 19,
+          "y": 7,
+          "awake": true,
+          "tag": "rex"
+        }
+      ]
+    },
+    {
+      "id": "peryton",
+      "trigger": {
+        "type": "round",
+        "round": 6
+      },
+      "enemies": [
+        {
+          "monster": "peryton",
+          "x": 10,
+          "y": 2,
+          "awake": true,
+          "tag": "peryton"
+        }
+      ]
+    }
+  ]
+}

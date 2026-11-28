@@ -1,0 +1,117 @@
+{
+  "id": "courtyard",
+  "name": "The Courtyard",
+  "backdrop": "forest",
+  "music": "battle",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTT",
+    "TWWWWWWWWWWWWWWWWT",
+    "T:ssss::::frr::::T",
+    "T:ssss::R::r::.::T",
+    "T:::::::R::::::::T",
+    "T:::.:::r::::f:::T",
+    "T:::.:::r:::::f::T",
+    "T:::::::R::::::::T",
+    "T:ssss::R::::::.:T",
+    "T:ssss::::f::::::T",
+    "TWWWWWWWWWWWWWWWWT",
+    "TTTTTTTTTTTTTTTTTT"
+  ],
+  "heroStarts": [
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 5
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 1,
+      "y": 7
+    }
+  ],
+  "difficulty": "hard",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 7
+    },
+    {
+      "hero": "azrael",
+      "level": 7
+    },
+    {
+      "hero": "lyra",
+      "level": 7
+    },
+    {
+      "hero": "thump",
+      "level": 7
+    },
+    {
+      "hero": "rooker",
+      "level": 7
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "assassin-vine",
+      "x": 9,
+      "y": 3,
+      "awake": true,
+      "tag": "vine"
+    },
+    {
+      "monster": "assassin-vine",
+      "x": 9,
+      "y": 8,
+      "awake": true,
+      "tag": "vine"
+    },
+    {
+      "monster": "assassin-vine",
+      "x": 11,
+      "y": 5,
+      "awake": true,
+      "tag": "vine"
+    },
+    {
+      "monster": "corpse-flower",
+      "x": 14,
+      "y": 6,
+      "awake": true,
+      "tag": "flower"
+    }
+  ],
+  "waves": [
+    {
+      "id": "breach",
+      "trigger": {
+        "type": "round",
+        "round": 3
+      },
+      "enemies": [
+        {
+          "monster": "undead-tyrannosaur",
+          "x": 12,
+          "y": 2,
+          "awake": true,
+          "tag": "rex"
+        }
+      ]
+    }
+  ]
+}

@@ -108,6 +108,14 @@
       "canal-shrine": {
         "n": 200,
         "note": "B12, Chapter 6, the arc's boss. Gated at n=200 for a tighter interval. The band is the boss tier (power-curve 11.2); the party is its own `party`. Rooker's Hideous Laughter (the minions fall asleep at round 3) and Lyra's sunlight are story beats the simulation does not play, so the measured figure is the conservative one."
+      },
+      "courtyard": {
+        "n": 200,
+        "note": "B13, Chapter 7. Gated at n=200 for a tighter interval. The band is the hard tier (power-curve 11.2); the party is its own `party` (level 7). The tyrannosaur breaks the wall at round 3 (a wave); the beat where Vicas heals Thump inside its mouth is a story the simulation does not play."
+      },
+      "night-siege": {
+        "n": 200,
+        "note": "B14, Chapter 7, the arc's boss. Gated at n=200 for a tighter interval. The band is the boss tier (power-curve 11.2); the party is its own `party` (level 7). Four waves by round (shock troops, the master on the tyrannosaur, the peryton). Knocking out the master collapses the hive mind (a story event that defeats every tag `hive`), the peryton curses the master, and Lyra's Dawn is equipped by the story: the simulation plays none of these, so the measured figure is the conservative one. The peryton is an ordinary enemy here: a third side that attacks anyone is a future engine piece."
       }
     }
   }

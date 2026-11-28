@@ -916,5 +916,184 @@
     "traits": [],
     "drops": "devil-drops",
     "description": "A cinder with wings and a sting. It is the one that laughs."
+  },
+  {
+    "id": "assassin-vine",
+    "name": "Assassin Vine",
+    "level": 7,
+    "profile": "guard",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "assassin-vine",
+    "stats": {
+      "maxHp": 40,
+      "maxMana": 0,
+      "attack": 9,
+      "defense": 13,
+      "magic": 11,
+      "resilience": 1,
+      "speed": 1
+    },
+    "abilities": [
+      "vine-lash"
+    ],
+    "traits": [],
+    "drops": "vine-drops",
+    "description": "A vine as thick as a leg, quick as a whip. It has learned to wait."
+  },
+  {
+    "id": "corpse-flower",
+    "name": "Corpse Flower",
+    "level": 7,
+    "profile": "caster",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "corpse-flower",
+    "stats": {
+      "maxHp": 40,
+      "maxMana": 12,
+      "attack": 4,
+      "defense": 12,
+      "magic": 16,
+      "resilience": 2,
+      "speed": 0
+    },
+    "abilities": [
+      "spore-cloud",
+      "flower-whip"
+    ],
+    "traits": [],
+    "drops": "flower-drops",
+    "description": "A bloom the size of a cart wheel, fed on the monastery's dead. It smells of a sweet cellar."
+  },
+  {
+    "id": "undead-tyrannosaur",
+    "name": "Undead Tyrannosaur",
+    "level": 7,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "undead-tyrannosaur",
+    "stats": {
+      "maxHp": 80,
+      "maxMana": 0,
+      "attack": 10,
+      "defense": 13,
+      "magic": 11,
+      "resilience": 2,
+      "speed": 1
+    },
+    "abilities": [
+      "rex-bite",
+      "rex-tail"
+    ],
+    "traits": [],
+    "drops": "rex-drops",
+    "description": "A tyrannosaur, long dead and walking anyway. Wet bone shows at the shoulder. It runs when the holy light bites.",
+    "fleesAtZero": true
+  },
+  {
+    "id": "drowned-trooper",
+    "name": "Drowned Trooper",
+    "level": 7,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "drowned-trooper",
+    "stats": {
+      "maxHp": 24,
+      "maxMana": 0,
+      "attack": 8,
+      "defense": 13,
+      "magic": 11,
+      "resilience": 1,
+      "speed": 2
+    },
+    "abilities": [
+      "drowned-cutlass"
+    ],
+    "traits": [],
+    "drops": "drowned-drops",
+    "description": "A sailor of the sea floor, in the salt-stiff coat it drowned in. It steps out of the dark beside you."
+  },
+  {
+    "id": "drowned-assassin",
+    "name": "Drowned Assassin",
+    "level": 7,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "drowned-assassin",
+    "stats": {
+      "maxHp": 18,
+      "maxMana": 0,
+      "attack": 8,
+      "defense": 13,
+      "magic": 11,
+      "resilience": 1,
+      "speed": 4
+    },
+    "abilities": [
+      "drowned-knife"
+    ],
+    "traits": [],
+    "drops": "drowned-drops",
+    "description": "A thin dead thing with a cold blade. It is colder to stand next to than it should be."
+  },
+  {
+    "id": "drowned-master",
+    "name": "The Drowned Master",
+    "level": 7,
+    "profile": "boss",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "drowned-master",
+    "stats": {
+      "maxHp": 48,
+      "maxMana": 16,
+      "attack": 9,
+      "defense": 14,
+      "magic": 16,
+      "resilience": 4,
+      "speed": 3
+    },
+    "abilities": [
+      "drowned-trident",
+      "tide-curse"
+    ],
+    "traits": [
+      {
+        "kind": "extra-turn",
+        "slots": 1
+      }
+    ],
+    "drops": "master-drops",
+    "description": "The drowned dead's captain, astride a zombie tyrannosaur's memory. Every dead sailor on the island answers to him.",
+    "boss": true
+  },
+  {
+    "id": "peryton",
+    "name": "Peryton",
+    "level": 7,
+    "profile": "hunter",
+    "tier": "cunning",
+    "moveType": "flying",
+    "art": "peryton",
+    "stats": {
+      "maxHp": 28,
+      "maxMana": 0,
+      "attack": 8,
+      "defense": 13,
+      "magic": 11,
+      "resilience": 1,
+      "speed": 4
+    },
+    "abilities": [
+      "peryton-gore"
+    ],
+    "traits": [],
+    "drops": "peryton-drops",
+    "description": "A stag with a bird's wings and a man's shadow. It takes hearts, and it does not care whose.",
+    "fleesAtZero": true
   }
 ]
