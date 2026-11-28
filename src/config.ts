@@ -4,8 +4,8 @@
 export const NATIVE_WIDTH = 256;
 export const NATIVE_HEIGHT = 224;
 
-/** Size of one map / battle grid tile in native pixels. */
-export const TILE = 16;
+/** Size of one map / battle grid tile in native pixels: Shining Force II's 24x24 (D-097). The screen stays 256x224 (D-099). */
+export const TILE = 24;
 
 /**
  * Height of the companion panel (party strip + turn order) under the game screen, in native px.

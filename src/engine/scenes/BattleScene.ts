@@ -51,9 +51,11 @@ import { StoryRunner, type StoryHost, type TriggerEvent } from '../story/runner'
 import { CUTSCENE_DONE, SceneKey } from './keys';
 import type { FieldData } from './FieldScene';
 
-const GRID_Y = 0; // the grid fills the top 192px
+const GRID_Y = 0; // the grid starts at the top of the screen
 const INFO_Y = 192; // bottom area (32px): info line, then help line
-const FLYER_LIFT = 3;
+const VIEW_H = INFO_Y; // the part of the screen the grid is seen through (256x192: 10 2/3 x 8 tiles)
+const HALF = TILE / 2;
+const FLYER_LIFT = 4;
 
 interface BattleData {
   encounterId?: string;
@@ -272,11 +274,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const u = v.unit;
     v.sprite.setVisible(!u.fled);
     if (u.knockedOut) {
-      v.sprite.setOrigin(0.5, 0.5).setPosition(tilePx(x) + 8, tilePy(y) + 9).setAngle(90).setTint(0x707078).setAlpha(0.85).setDepth(tilePy(y) + 1);
+      v.sprite.setOrigin(0.5, 0.5).setPosition(tilePx(x) + HALF, tilePy(y) + HALF + 1).setAngle(90).setTint(0x707078).setAlpha(0.85).setDepth(tilePy(y) + 1);
       v.sprite.setFrame(mapFrameIndex('down0'));
     } else {
       const lift = this.isFlyer(u) ? FLYER_LIFT : 0;
-      v.sprite.setOrigin(0.5, 1).setAngle(0).clearTint().setAlpha(1).setPosition(tilePx(x) + 8, tilePy(y) + TILE - lift).setDepth(tilePy(y) + 10);
+      v.sprite.setOrigin(0.5, 1).setAngle(0).clearTint().setAlpha(1).setPosition(tilePx(x) + HALF, tilePy(y) + TILE - lift).setDepth(tilePy(y) + 10);
     }
   }
 
@@ -314,8 +316,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     if (u.knockedOut) return;
     const n = u.conditions.length;
     u.conditions.forEach((c, i) => {
-      const x = tilePx(u.x) + 8 - (n * 14) / 2 + i * 14;
-      const y = Math.max(GRID_Y + 1, tilePy(u.y) - 12);
+      const x = tilePx(u.x) + HALF - (n * 14) / 2 + i * 14;
+      const y = Math.max(GRID_Y + 1, tilePy(u.y) - 10);
       const ikey = conditionIconKey(c.id);
       if (ikey && this.textures.exists(ikey)) v.icons.push(this.add.image(Math.round(x), y, ikey).setOrigin(0).setDepth(950));
       const t = new PixelText(this, Math.round(x) + 8, y, String(c.turns), { color: UiColor.gold });
@@ -337,10 +339,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     g.clear();
     for (const v of this.views.values()) {
       if (v.unit.knockedOut || v.unit.fled) continue;
-      const left = Math.round(v.sprite.x) - 7;
+      const barW = TILE - 2;
+      const left = Math.round(v.sprite.x) - barW / 2;
       const top = Math.round(v.sprite.y) + (this.isFlyer(v.unit) ? FLYER_LIFT : 0) - 2;
-      g.fillStyle(0x101020, 1).fillRect(left - 1, top - 1, 16, 4);
-      const w = Math.max(v.hp > 0 ? 1 : 0, Math.round((14 * v.hp) / Math.max(1, v.maxHp)));
+      g.fillStyle(0x101020, 1).fillRect(left - 1, top - 1, barW + 2, 4);
+      const w = Math.max(v.hp > 0 ? 1 : 0, Math.round((barW * v.hp) / Math.max(1, v.maxHp)));
       const frac = v.hp / Math.max(1, v.maxHp);
       g.fillStyle(frac <= 0.25 ? 0xf86060 : v.unit.side === 'hero' ? 0x78e070 : 0xf8a040, 1).fillRect(left, top, w, 2);
     }
@@ -465,7 +468,28 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   private setCursor(x: number, y: number): void {
     this.cur = { x: Phaser.Math.Clamp(x, 0, this.state.width - 1), y: Phaser.Math.Clamp(y, 0, this.state.height - 1) };
     this.cursor.setPosition(tilePx(this.cur.x), tilePy(this.cur.y));
+    this.scrollTo(this.cur);
     this.updateInfo();
+  }
+
+  /**
+   * The grid is bigger than the screen at 24 px tiles (a 20x12 map is 480x288 px), so the camera scrolls to keep
+   * `p` in view: it moves only when the tile gets within a tile and a half of the edge, and never past the map.
+   */
+  private scrollTo(p: Point): void {
+    const cam = this.cameras.main;
+    const m = TILE * 1.5;
+    const cx = tilePx(p.x) + HALF;
+    const cy = tilePy(p.y) + HALF;
+    let sx = cam.scrollX;
+    let sy = cam.scrollY;
+    if (cx - sx < m) sx = cx - m;
+    else if (cx - sx > NATIVE_WIDTH - m) sx = cx - (NATIVE_WIDTH - m);
+    if (cy - sy < m) sy = cy - m;
+    else if (cy - sy > VIEW_H - m) sy = cy - (VIEW_H - m);
+    const maxX = Math.max(0, this.state.width * TILE - NATIVE_WIDTH);
+    const maxY = Math.max(0, this.state.height * TILE + GRID_Y - VIEW_H);
+    cam.setScroll(Phaser.Math.Clamp(Math.round(sx), 0, maxX), Phaser.Math.Clamp(Math.round(sy), 0, maxY));
   }
 
   private drawOverlays(): void {
@@ -603,11 +627,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     v.moving = true;
     let step = 0;
     for (const p of path) {
-      v.facing = this.dirTo({ x: Math.round((v.sprite.x - 8) / TILE), y: Math.round((v.sprite.y - TILE - GRID_Y + (this.isFlyer(v.unit) ? FLYER_LIFT : 0)) / TILE) }, p);
+      v.facing = this.dirTo({ x: Math.round((v.sprite.x - HALF) / TILE), y: Math.round((v.sprite.y - TILE - GRID_Y + (this.isFlyer(v.unit) ? FLYER_LIFT : 0)) / TILE) }, p);
       v.sprite.setFrame(mapFrameIndex(`${v.facing}${step++ & 1}` as MapFrame));
       const lift = this.isFlyer(v.unit) ? FLYER_LIFT : 0;
       v.sprite.setDepth(tilePy(p.y) + 10);
-      await this.tween({ targets: v.sprite, x: tilePx(p.x) + 8, y: tilePy(p.y) + TILE - lift, duration: msPerTile, ease: 'Linear' });
+      await this.tween({ targets: v.sprite, x: tilePx(p.x) + HALF, y: tilePy(p.y) + TILE - lift, duration: msPerTile, ease: 'Linear' });
       if (!this.alive) return;
     }
     v.moving = false;
@@ -878,7 +902,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const detail = Math.max(0, ...items.map((i) => (i.detail ?? '').length));
     const w = Math.max(64, UiWindow.PAD + 8 + label * 6 + (detail ? 10 + detail * 6 : 0) + UiWindow.PAD + 2);
     const h = items.length * Menu.ROW_H + UiWindow.PAD * 2;
-    const rightSide = (this.heroUnit?.x ?? 0) < 8;
+    const rightSide = (this.heroUnit?.x ?? 0) * TILE + HALF - this.cameras.main.scrollX < NATIVE_WIDTH / 2;
     const x = Phaser.Math.Clamp(rightSide ? NATIVE_WIDTH - 4 - w : 4, 2, NATIVE_WIDTH - 2 - w);
     const y = Math.max(GRID_Y + 2, Math.min(GRID_Y + 4, INFO_Y - 4 - h));
     return new Menu(this, x, y, items, { ...opts, width: w });
@@ -1049,8 +1073,10 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   private onTap(p: Phaser.Input.Pointer): void {
     if (this.inputLocked) return;
-    const x = Math.floor(p.x / TILE);
-    const y = Math.floor((p.y - GRID_Y) / TILE);
+    if (p.y >= VIEW_H) return; // the info bar is not the map
+    const w = this.cameras.main.getWorldPoint(p.x, p.y);
+    const x = Math.floor(w.x / TILE);
+    const y = Math.floor((w.y - GRID_Y) / TILE);
     if (x < 0 || y < 0 || x >= this.state.width || y >= this.state.height) return;
     if (this.mode === 'busy') return;
     if (this.mode === 'menu') {

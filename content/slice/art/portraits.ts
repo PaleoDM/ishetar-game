@@ -1,8 +1,12 @@
 import Phaser from 'phaser';
+import { PORTRAIT_H, PORTRAIT_W } from '../../../src/art/keys';
 import { ObjectKey, PortraitKey } from './keys';
 import { C } from '../../../src/art/palette';
 import { EMBER_PAL, FIEND_PAL, HERO_PAL, SAGE_PAL } from './mapSprites';
-import { Img, blank, blit, crop, img, outline, sheetFromFrames, type Palette } from '../../../src/art/pixel';
+import { Img, blank, blit, crop, img, outline, place, resample, sheetFromFrames, type Palette } from '../../../src/art/pixel';
+
+/** The 32x32 placeholder face becomes a 48x64 portrait (D-098): scaled 1.5x and set on the bottom of the frame, headroom above. */
+const toPortrait = (face: Img): Img => place(resample(face, PORTRAIT_W, PORTRAIT_W), PORTRAIT_W, PORTRAIT_H, 0, PORTRAIT_H - PORTRAIT_W);
 
 /** Portraits (turn strip minis + dialogue faces) and static overworld objects. */
 
@@ -200,11 +204,11 @@ export function generatePortraits(scene: Phaser.Scene): void {
   const fiendMini = framed(FIEND_MINI, 16, 'K', 0, 1);
   sheetFromFrames(scene, PortraitKey.gloomling, [fiendMini], FIEND_PAL, 16, 16);
   sheetFromFrames(scene, PortraitKey.emberling, [fiendMini], EMBER_PAL, 16, 16); // palette swap
-  sheetFromFrames(scene, PortraitKey.heroLarge, [framed(HERO_LARGE, 32, HERO_OUT, 0, 0)], HERO_PAL, 32, 32);
-  sheetFromFrames(scene, PortraitKey.sageLarge, [crop(outline(SAGE_LARGE, 'K'), 0, 0, 32, 32)], SAGE_PAL, 32, 32);
+  sheetFromFrames(scene, PortraitKey.heroLarge, [toPortrait(framed(HERO_LARGE, 32, HERO_OUT, 0, 0))], HERO_PAL, PORTRAIT_W, PORTRAIT_H);
+  sheetFromFrames(scene, PortraitKey.sageLarge, [toPortrait(crop(outline(SAGE_LARGE, 'K'), 0, 0, 32, 32))], SAGE_PAL, PORTRAIT_W, PORTRAIT_H);
 }
 
 export function generateObjects(scene: Phaser.Scene): void {
-  sheetFromFrames(scene, ObjectKey.shrine, [SHRINE], OBJ_PAL, 16, 32);
-  sheetFromFrames(scene, ObjectKey.sign, [SIGN], OBJ_PAL, 16, 16);
+  sheetFromFrames(scene, ObjectKey.shrine, [resample(SHRINE, 24, 48)], OBJ_PAL, 24, 48);
+  sheetFromFrames(scene, ObjectKey.sign, [resample(SIGN, 24, 24)], OBJ_PAL, 24, 24);
 }

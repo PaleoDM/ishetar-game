@@ -17,7 +17,7 @@ export { CUTAWAY_DONE } from './keys';
 
 export interface CutawayCombatant {
   name: string;
-  /** Battle sprite texture key (64x64 sheet, BATTLE_FRAMES order). */
+  /** Battle sprite texture key (96x96 sheet, BATTLE_FRAMES order). */
   battleKey: string;
   /** Body centre and head top inside the battle frame (FX anchors), from the art catalog. */
   body: { x: number; y: number; top: number };

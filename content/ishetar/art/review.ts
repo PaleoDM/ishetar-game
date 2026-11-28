@@ -12,7 +12,9 @@ import { generatePortraits as slicePortraits } from '../../slice/art/portraits';
 import { generateRefs as sliceRefs } from '../../slice/art/refs';
 import { CREDIT } from '../../../src/engine/scenes/menuText';
 import { generateArtPack } from './index';
-import { HeroKey, PortraitKey, TitleKey } from './keys';
+import { TILE_SIZE } from '../../../src/art/keys';
+import { HeroKey, MonsterKey, PortraitKey, TitleKey } from './keys';
+import { NPC_IDS, NPC_WALKERS } from './npcs';
 import { TIBBETS_VARIANTS } from './portraits';
 import { HEROES } from './refs';
 import catalogJson from './catalog.json';
@@ -128,12 +130,18 @@ function placeholderSection(): HTMLElement {
   const sec = el('section', { id: 'placeholders', style: `background:${COL.panel2};border-radius:6px;padding:12px;margin:12px 0` });
   sec.append(el('div', { style: `color:${COL.gold};font-size:16px` }, 'Placeholder hero art (D-092)'));
   sec.append(el('div', { style: `color:${COL.gray};margin:2px 0 8px` }, "Wren's slice art recoloured per hero, so the game can be built and played. Final art replaces it by id."));
+  const npcRow = el('div', { style: 'display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:10px 0 18px' });
+  for (const id of NPC_IDS) {
+    npcRow.append(figure(view(pack.get(HeroKey.portrait(id)), 2), id));
+    if (NPC_WALKERS.includes(id)) npcRow.append(figure(view(pack.get(MonsterKey.map(id)), 3), 'walker'));
+  }
+  sec.append(npcRow);
   for (const h of HEROES) {
     const row = el('div', { style: 'display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin:10px 0' });
     row.append(figure(view(pack.get(HeroKey.map(h.id)), 4), `${h.name} map x4`));
-    row.append(figure(view(pack.get(HeroKey.battle(h.id)), 2), 'battle: idle, attack, cast, hurt x2'));
+    row.append(figure(view(pack.get(HeroKey.battle(h.id)), 1), 'battle: 8 frames of 96x96, x1'));
     row.append(figure(view(pack.get(HeroKey.face(h.id)), 4), 'face'));
-    row.append(figure(view(pack.get(HeroKey.portrait(h.id)), 4), 'portrait'));
+    row.append(figure(view(pack.get(HeroKey.portrait(h.id)), 3), 'portrait 48x64 x3'));
     sec.append(row);
   }
   return sec;
@@ -164,27 +172,28 @@ const monsterArt = new Map<string, string>([
 
 /** One map or encounter layout at 1x on a canvas: tiles, objects, markers, spots (magenta), hero starts (blue), enemies (the monster's map sprite). */
 function drawMap(m: MapLike): HTMLCanvasElement {
+  const T = TILE_SIZE;
   const tiles = pack.get('tileset');
   const c = document.createElement('canvas');
-  c.width = m.rows[0].length * 16;
-  c.height = m.rows.length * 16;
+  c.width = m.rows[0].length * T;
+  c.height = m.rows.length * T;
   const ctx = c.getContext('2d')!;
   ctx.imageSmoothingEnabled = false;
-  m.rows.forEach((row, y) => [...row].forEach((ch, x) => tiles && ctx.drawImage(tiles, (CHAR_TILE[ch] ?? 0) * 16, 0, 16, 16, x * 16, y * 16, 16, 16)));
+  m.rows.forEach((row, y) => [...row].forEach((ch, x) => tiles && ctx.drawImage(tiles, (CHAR_TILE[ch] ?? 0) * T, 0, T, T, x * T, y * T, T, T)));
   const sprite = (key: string | undefined, x: number, y: number, w: number, h: number) => {
     const t = key ? pack.get(key) : undefined;
-    if (t) ctx.drawImage(t, 0, 0, w, h, x * 16, y * 16 + 16 - h, w, h);
+    if (t) ctx.drawImage(t, 0, 0, w, h, x * T, y * T + T - h, w, h);
   };
   for (const e of m.entities ?? []) {
     if (e.kind === 'object') {
       const o = (catalogJson.objects as Record<string, { key: string; width: number; height: number }>)[e.art ?? ''];
       if (o) sprite(o.key, e.at.x, e.at.y, o.width, o.height);
-    } else sprite(e.art && `map-${e.art}`, e.at.x, e.at.y, 16, 24);
+    } else sprite(e.art && `map-${e.art}`, e.at.x, e.at.y, T, T);
   }
-  for (const e of [...(m.enemies ?? []), ...(m.waves ?? []).flatMap((w) => w.enemies)]) sprite(`map-${monsterArt.get(e.monster) ?? e.monster}`, e.x, e.y, 16, 24);
+  for (const e of [...(m.enemies ?? []), ...(m.waves ?? []).flatMap((w) => w.enemies)]) sprite(`map-${monsterArt.get(e.monster) ?? e.monster}`, e.x, e.y, T, T);
   const dot = (x: number, y: number, col: string) => {
     ctx.fillStyle = col;
-    ctx.fillRect(x * 16 + 5, y * 16 + 5, 6, 6);
+    ctx.fillRect(x * T + T / 2 - 3, y * T + T / 2 - 3, 6, 6);
   };
   for (const p of Object.values(m.spots ?? {})) dot(p.x, p.y, '#f0f');
   for (const p of m.heroStarts ?? []) dot(p.x, p.y, '#4af');

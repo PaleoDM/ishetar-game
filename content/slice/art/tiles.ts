@@ -1,8 +1,11 @@
 import Phaser from 'phaser';
 import { TILE_SIZE } from '../../../src/art/keys';
+
+/** The tiles are authored 16x16; the tileset is Shining Force II's 24x24 (D-097), so each is resampled once at the end. */
+const OLD = 16;
 import { TILESET_KEY, TILE_INDEX, type TileName } from './keys';
 import { C } from '../../../src/art/palette';
-import { Canvas, Img, addSheet, blank, blit, img, wrapShift, type Palette } from '../../../src/art/pixel';
+import { Canvas, Img, addSheet, blank, blit, img, resample, wrapShift, type Palette } from '../../../src/art/pixel';
 
 /** One palette for the whole tileset strip (each tile uses well under 16 of these). */
 export const TILE_PAL: Palette = {
@@ -61,7 +64,7 @@ export const TILE_PAL: Palette = {
 };
 
 const fill = (c: string) => {
-  const t = blank(TILE_SIZE, TILE_SIZE);
+  const t = blank(OLD, OLD);
   t.px.fill(c);
   return t;
 };
@@ -257,8 +260,8 @@ function water(frame: 0 | 1): Img {
 }
 
 function cropTile(src: Img): Img {
-  const t = blank(TILE_SIZE, TILE_SIZE);
-  for (let y = 0; y < TILE_SIZE; y++) for (let x = 0; x < TILE_SIZE; x++) t.set(x, y, src.get(x, y) === '.' ? '8' : src.get(x, y));
+  const t = blank(OLD, OLD);
+  for (let y = 0; y < OLD; y++) for (let x = 0; x < OLD; x++) t.set(x, y, src.get(x, y) === '.' ? '8' : src.get(x, y));
   return t;
 }
 
@@ -371,12 +374,12 @@ const BUILDERS: Record<TileName, () => Img> = {
 
 /** Each tile alone (for the gallery's tiling previews). */
 export function tileImg(name: TileName): Img {
-  return cropTile16(BUILDERS[name]());
+  return resample(cropTile16(BUILDERS[name]()), TILE_SIZE, TILE_SIZE);
 }
 
 function cropTile16(src: Img): Img {
-  const t = blank(TILE_SIZE, TILE_SIZE);
-  for (let y = 0; y < TILE_SIZE; y++) for (let x = 0; x < TILE_SIZE; x++) t.set(x, y, src.get(x, y));
+  const t = blank(OLD, OLD);
+  for (let y = 0; y < OLD; y++) for (let x = 0; x < OLD; x++) t.set(x, y, src.get(x, y));
   return t;
 }
 

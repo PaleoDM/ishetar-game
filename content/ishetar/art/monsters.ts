@@ -3,7 +3,7 @@ import { BATTLE_FRAMES, BATTLE_SPRITE_SIZE, MAP_SPRITE_H, MAP_SPRITE_W, type Bat
 import { Img, blank, crop, img, outline, rot90, sheetFromFrames, type Palette } from '../../../src/art/pixel';
 import { blob, capsule, chain, compose, lighten, pin, wing, type Pt, type RigLayer, type Stamp } from '../../../src/art/rig';
 import { MonsterKey } from './keys';
-import { add, assemble, ik, layer, S, st, type V } from './placeholders';
+import { add, assemble, ik, layer, S, st, toBattleFrame, type V } from './placeholders';
 
 /**
  * PLACEHOLDER MONSTER ART (D-092 method). Every Ishetar monster wears the slice's Gloomling (the small
@@ -219,7 +219,7 @@ const FIEND_RIGHT_B = img(`
 `);
 
 function fiendFrames(): Img[] {
-  const f = (i: Img) => crop(outline(i, 'K'), 0, -2, MAP_SPRITE_W, MAP_SPRITE_H);
+  const f = (i: Img) => crop(outline(i, 'K'), 0, -2, 16, MAP_SPRITE_H);
   return assemble({
     down: [f(FIEND_DOWN_A), f(FIEND_DOWN_B)],
     up: [f(FIEND_UP_A), f(FIEND_UP_B)],
@@ -453,7 +453,7 @@ function fiendFrame(p: FiendPose): Img {
 }
 
 export function fiendBattleFrames(): Img[] {
-  return BATTLE_FRAMES.map((f) => fiendFrame(FIEND[f]));
+  return BATTLE_FRAMES.map((f) => toBattleFrame(fiendFrame(FIEND[f])));
 }
 
 

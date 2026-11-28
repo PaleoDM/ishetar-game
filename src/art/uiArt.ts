@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { UiKey } from './keys';
+import { TILE_SIZE, UiKey } from './keys';
 import { C } from './palette';
 import { Canvas, Img, addSheet, blank, img, sheetFromFrames, wrapShift, type Palette } from './pixel';
 
@@ -73,10 +73,11 @@ const HAND = img(`
 
 /** Grid selection brackets. */
 function tileCursorFrame(inset: number): Img {
-  const out = blank(16, 16);
-  const arm = 5;
+  const N = TILE_SIZE;
+  const out = blank(N, N);
+  const arm = 7;
   const corner = (fx: boolean, fy: boolean) => {
-    const mark = (x: number, y: number, c: string) => out.set(fx ? 15 - x : x, fy ? 15 - y : y, c);
+    const mark = (x: number, y: number, c: string) => out.set(fx ? N - 1 - x : x, fy ? N - 1 - y : y, c);
     // outline block then the bright stroke
     for (let i = 0; i < arm + 1; i++) {
       for (let t = 0; t < 3; t++) {
@@ -109,5 +110,5 @@ export function generateUi(scene: Phaser.Scene): void {
   sheetFromFrames(scene, UiKey.cursor, [HAND, wrapShift(HAND, 1, 0)], CURSOR_PAL, 8, 8);
 
   // Tile cursor: brackets at the corners, then pulled 1px inward.
-  sheetFromFrames(scene, UiKey.tileCursor, [tileCursorFrame(0), tileCursorFrame(1)], CURSOR_PAL, 16, 16);
+  sheetFromFrames(scene, UiKey.tileCursor, [tileCursorFrame(0), tileCursorFrame(1)], CURSOR_PAL, TILE_SIZE, TILE_SIZE);
 }

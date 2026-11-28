@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
-import { BATTLE_FRAMES, BATTLE_SPRITE_SIZE, MAP_FRAMES, MAP_SPRITE_H, MAP_SPRITE_W, type BattleFrame, type MapFrame } from '../../../src/art/keys';
-import { Img, blank, blit, crop, img, mirrorH, outline, sheetFromFrames, type Palette } from '../../../src/art/pixel';
+import { BATTLE_FEET_Y, BATTLE_FRAMES, BATTLE_SPRITE_SIZE, MAP_FRAMES, MAP_SPRITE_H, MAP_SPRITE_W, PORTRAIT_H, PORTRAIT_W, type BattleFrame, type MapFrame } from '../../../src/art/keys';
+import { Img, blank, blit, crop, img, mirrorH, outline, place, resample, sheetFromFrames, type Palette } from '../../../src/art/pixel';
 import { capsule, compose, pin, poly, type Pt, type RigLayer, type Stamp } from '../../../src/art/rig';
 import { HeroKey } from './keys';
 import { HEROES } from './refs';
@@ -19,6 +19,9 @@ import { HEROES } from './refs';
  */
 
 // ---------------------------------------------------------------- recolour (the per-hero palettes)
+
+/** The 32x32 placeholder face becomes a 48x64 portrait (D-098): scaled 1.5x and set on the bottom of the frame, headroom above. */
+export const toPortrait = (face: Img): Img => place(resample(face, PORTRAIT_W, (face.h * PORTRAIT_W) / face.w), PORTRAIT_W, PORTRAIT_H, 0, PORTRAIT_H - (face.h * PORTRAIT_W) / face.w);
 
 /** What a hero's colours are, taken from the reference palette: each ramp runs dark to light. */
 interface Recolour {
@@ -68,8 +71,12 @@ function frame(upper: Img, legs: Img | null, map: Record<string, string> | strin
   blit(inner, upper, 0, dy);
   if (legs) blit(inner, legs, 0, 22 - legs.h);
   const out = outline(inner, map);
-  return crop(out, 0, 0, MAP_SPRITE_W, MAP_SPRITE_H);
+  return crop(out, 0, 0, OLD_W, MAP_SPRITE_H);
 }
+
+/** The walkers are authored 16 wide; the frames are Shining Force II's 24x24 (D-097), so each is centred in one. */
+const OLD_W = 16;
+const toFrame = (i: Img): Img => place(i, MAP_SPRITE_W, MAP_SPRITE_H, (MAP_SPRITE_W - OLD_W) / 2, MAP_SPRITE_H - i.h);
 
 export function assemble(dirs: Record<Dir, [Img, Img]>): Img[] {
   const by: Record<MapFrame, Img> = {
@@ -82,7 +89,7 @@ export function assemble(dirs: Record<Dir, [Img, Img]>): Img[] {
     left0: mirrorH(dirs.right[0]),
     left1: mirrorH(dirs.right[1]),
   };
-  return MAP_FRAMES.map((f) => by[f]);
+  return MAP_FRAMES.map((f) => toFrame(by[f]));
 }
 
 // ---------------------------------------------------------------- Wren
@@ -220,7 +227,7 @@ function heroSide(step: 0 | 1): Img {
   blit(inner, step ? R_LEGS.pass : R_LEGS.stride, 0, 18);
   blit(inner, step ? R_TORSO.back : R_TORSO.fwd, 0, 12);
   blit(inner, R_HEAD, 0, 2);
-  return crop(outline(inner, HERO_OUTLINE), 0, 0, MAP_SPRITE_W, MAP_SPRITE_H);
+  return crop(outline(inner, HERO_OUTLINE), 0, 0, OLD_W, MAP_SPRITE_H);
 }
 
 function hero(): Img[] {
@@ -235,7 +242,9 @@ function hero(): Img[] {
 
 // ---------------------------------------------------------------- Wren, battle (3/4 facing right)
 
-export const S = BATTLE_SPRITE_SIZE;
+/** The rig draws on its old 64x64 canvas (feet on row 60); each finished frame is padded into the 96x96 frame (D-097). */
+export const S = 64;
+export const toBattleFrame = (i: Img): Img => place(i, BATTLE_SPRITE_SIZE, BATTLE_SPRITE_SIZE, (BATTLE_SPRITE_SIZE - S) / 2, BATTLE_FEET_Y - 60);
 export type V = [number, number];
 export const add = (p: Pt, d: Pt): V => [p[0] + d[0], p[1] + d[1]];
 export const st = (src: string, px: number, py: number): Stamp => ({ img: img(src), px, py });
@@ -717,9 +726,9 @@ export const heroPlaceholderKeys = (id: string) => ({
 /** Wren's frames as index data (identical for every hero; only the palette differs). */
 export const placeholderFrames = () => ({
   map: hero(),
-  battle: BATTLE_FRAMES.map((f) => wrenFrame(WREN[f])),
+  battle: BATTLE_FRAMES.map((f) => toBattleFrame(wrenFrame(WREN[f]))),
   face: framed(HERO_MINI, 16, FACE_OUT),
-  portrait: framed(HERO_LARGE, 32, FACE_OUT),
+  portrait: toPortrait(framed(HERO_LARGE, 32, FACE_OUT)),
 });
 
 export const placeholderPalettes = (id: string) => palettes(RECOLOUR[id]);
@@ -732,6 +741,6 @@ export function generatePlaceholderHeroes(scene: Phaser.Scene): void {
     sheetFromFrames(scene, k.map, frames.map, pal.map, MAP_SPRITE_W, MAP_SPRITE_H);
     sheetFromFrames(scene, k.battle, frames.battle, pal.battle, BATTLE_SPRITE_SIZE, BATTLE_SPRITE_SIZE);
     sheetFromFrames(scene, k.face, [frames.face], pal.map, 16, 16);
-    sheetFromFrames(scene, k.portrait, [frames.portrait], pal.map, 32, 32);
+    sheetFromFrames(scene, k.portrait, [frames.portrait], pal.map, PORTRAIT_W, PORTRAIT_H);
   }
 }

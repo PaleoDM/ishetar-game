@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { generateBackdrops } from './backdrops';
 import { generateObjects } from './objects';
 import { generatePlaceholderMonsters } from './monsters';
+import { generatePlaceholderNpcs } from './npcs';
 import { generatePlaceholderHeroes } from './placeholders';
 import { generatePortraits } from './portraits';
 import { generateRefs } from './refs';
@@ -18,6 +19,7 @@ import { generateTitleArt } from './title';
  *   maple.ts     the maple-tree title backdrop: authored stamps placed by hand, two compositions
  *   tiles.ts / backdrops.ts / objects.ts  PLACEHOLDER tileset, backdrops, shrine, sign, offering marker (D-092 method)
  *   monsters.ts  PLACEHOLDER monster art: the slice's Gloomling recoloured, one palette per monster
+ *   npcs.ts      PLACEHOLDER NPC art: the slice's Sage recoloured, one palette per NPC (Q-18)
  *   placeholders.ts  PLACEHOLDER hero art (D-092): Wren's pixels from the slice, recoloured per hero
  *   portraits.ts dialogue portraits and turn-strip faces (Miss Tibbets so far)
  *   art.test.ts  palettes (16 colours, 15-bit), sizes, the shared floor, the catalog's keys
@@ -32,5 +34,6 @@ export function generateArtPack(scene: Phaser.Scene): void {
   generateObjects(scene);
   generatePlaceholderHeroes(scene);
   generatePlaceholderMonsters(scene);
+  generatePlaceholderNpcs(scene);
   generatePortraits(scene);
 }

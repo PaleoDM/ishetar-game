@@ -1,0 +1,208 @@
+import Phaser from 'phaser';
+import { MAP_SPRITE_H, MAP_SPRITE_W, PORTRAIT_H, PORTRAIT_W } from '../../../src/art/keys';
+import { C } from '../../../src/art/palette';
+import { Img, blank, blit, crop, img, outline, sheetFromFrames, swapPalette, type Palette } from '../../../src/art/pixel';
+import { HeroKey, MonsterKey } from './keys';
+import { assemble, toPortrait } from './placeholders';
+
+/**
+ * PLACEHOLDER NPC ART (D-092 method, Q-18). Every NPC in content/ishetar/npcs.json wears the slice's Sage
+ * (the old robed figure, a 24x24 map walker and a 48x64 portrait), recoloured: one set of pixel data, one
+ * palette per NPC. The pixel data below is COPIED from content/slice/art/{mapSprites,portraits}.ts, because a
+ * campaign's pack never imports another campaign's code. Final NPC art replaces these by id in catalog.json
+ * (every character here is flagged `placeholder: true`).
+ *
+ * Index letters are the Sage's: K ink | k r R Q robe | s S skin | b B W beard or hair | w x y staff | g G gold | e cool ink.
+ */
+
+const OLD_W = 16;
+const SAGE_OUTLINE: Record<string, string> = { '*': 'K' };
+
+/** The Sage's own palette; every NPC swaps part of it. */
+const BASE: Palette = {
+  K: C.inkWarm, k: C.robe0, r: C.robe1, R: C.robe2, Q: C.robe3, s: C.skin1, S: C.skin2,
+  b: C.beard0, B: C.beard1, W: C.beard2, w: C.wood1, x: C.wood2, y: C.wood3, g: C.gold1, G: C.gold2, e: C.inkCool,
+};
+
+const SAGE_DOWN = img(`
+  ............G.
+  ...........GgG
+  ....kkkk....g.
+  ...krRRrk...x.
+  ..krRQQRrk..x.
+  ..rRQRRRRr..x.
+  .krRrrrrRrk.x.
+  .krrSSSSrrk.x.
+  .krbsSSsbrk.x.
+  .krWBSSBWrkSx.
+  ..rBWWWWBrSyx.
+  ..kBWBBWBkrwx.
+  .krRBWWBRrrkx.
+  .krRRBWBRRrkx.
+  .krRRRBRRRrkx.
+  .krRRRRRRrrkx.
+  krRRRgrRRRrkx.
+  krRRRRrRRRrrx.
+  krrRRRrRRRrrw.
+  .kkrrrrrrrkkw.
+  ..SS....SS..w.
+  ..kk....kk....
+`);
+const SAGE_UP = img(`
+  ............G.
+  ...........GgG
+  ....kkkk....g.
+  ...krRRrk...x.
+  ..krRQQRrk..x.
+  ..rRQRRRRr..x.
+  .krRRRRRRrk.x.
+  .krRRRRRRrk.x.
+  .krRRRRRRrk.x.
+  .krRRRRRRrkSx.
+  ..rRRRRRRrSyx.
+  ..krRRRRrkrwx.
+  .krRRRRRRrrkx.
+  .krRRRRRRRrkx.
+  .krRRRrRRRrkx.
+  .krRRRrRRrrkx.
+  krRRRRrRRRrkx.
+  krRRRRrRRRrrx.
+  krrRRRrRRRrrw.
+  .kkrrrrrrrkkw.
+  ..kk....kk..w.
+  ..kk....kk....
+`);
+const SAGE_RIGHT = img(`
+  ............G.
+  ...........GgG
+  ...kkkk.....g.
+  ..krRRrk....x.
+  .krRQQRrk...x.
+  .rRQRRRRrk..x.
+  krRRRrrSSk..x.
+  krRRrSSsSs..x.
+  krRRrSSSeS..x.
+  krRRrbBSSS..x.
+  .krRrBWWBWS.x.
+  .krRrBWWWBS.x.
+  .krRRrBWWWBSy.
+  .krRRRrBWWBrw.
+  .krRRRRrBBRrx.
+  .krRRRRRRRrkx.
+  krRRRRgRRRrkx.
+  krRRRRRRRRrkx.
+  krrRRRRRRrrkw.
+  .kkrrrrrrkk.w.
+  ...SS...SS..w.
+  ...kk...kk....
+`);
+
+function sageFrames(): Img[] {
+  const f = (i: Img, step: boolean) => {
+    const inner = blank(14, 22);
+    blit(inner, crop(i, 0, 0, 14, 20), 0, step ? 1 : 0);
+    // feet: he shuffles, one foot then the other peeking under the robe
+    const feet = step ? img(['..SS........', '..kk........']) : img(['........SS..', '........kk..']);
+    blit(inner, feet, i === SAGE_RIGHT ? 1 : 0, 20);
+    return crop(outline(inner, SAGE_OUTLINE), 0, 0, OLD_W, MAP_SPRITE_H);
+  };
+  return assemble({
+    down: [f(SAGE_DOWN, false), f(SAGE_DOWN, true)],
+    up: [f(SAGE_UP, false), f(SAGE_UP, true)],
+    right: [f(SAGE_RIGHT, false), f(SAGE_RIGHT, true)],
+  });
+}
+
+const SAGE_LARGE = img(`
+  ..........kkkkkkkk............
+  ........kkrRRRRRRrkk..........
+  .......krRRQQQRRRRRrk.........
+  ......krRQQQRRRRRRRRrk........
+  .....krRQQRRRRRRRRRRRrk.......
+  .....krRQRRRRRRRRRRRRRrk......
+  ....krRQRRRrrrrrrrrRRRRrk.....
+  ....krRRRrrsSSSSSSsrrRRRrk....
+  ....krRRrsSSSSSSSSSSsrRRRk....
+  ...krRRrsSSSSSSSSSSSSsrRRrk...
+  ...krRRrsBBBWWSSSWWBBBsrRRk...
+  ...krRrsSSWWWBSSSBWWWSSsrRk...
+  ...krRrsSSeeSSSSSSeeSSSSrRk...
+  ...krRrsSSSSSSsSSSSSSSSSrRk...
+  ...krRrsSSSSSSSsSSSSSSSsrRk...
+  ...krRrbBSSSSSsSsSSSSSBbrRk...
+  ...krRrBWBBSSssssSSBBWBrRRk...
+  ...krRrBWWWBBBBBBBBWWWWBrRk...
+  ...krRrBWWWWWWWWWWWWWWWBrRk...
+  ...krRrbBWWWWWWWWWWWWWBbrRk...
+  ..krRRrbBWWWWWWWWWWWWBbrRRrk..
+  ..krRRrrbBWWWWWWWWWWBbrrRRrk..
+  ..krRRRrbBBWWWWWWWWBBbrRRRrk..
+  .krRRRRrrbBBWWWWWWBBbrrRRRRrk.
+  .krRRRRRrrbBBWWWWBBbrrRRRRRrk.
+  krRRRRRRRrrbBWWWWBbrrRRRRRRRrk
+  krRRRRRRRRrbbBWWBbbrRRRRRRRRrk
+  krRRRRRRRRRrbBBBBbrRRRRRRRRRrk
+  krRRRRgRRRRRrbbbbrRRRRRgRRRRrk
+  krRRRRRRRRRRRrrrrRRRRRRRRRRRrk
+`);
+
+
+// ---------------------------------------------------------------- the NPCs (palettes)
+
+type Ramp3 = readonly [number, number, number];
+interface NpcLook {
+  robe: readonly [number, number, number, number];
+  skin: readonly [number, number];
+  hair: Ramp3;
+  trim?: readonly [number, number];
+}
+/** 15-bit: every channel a multiple of 8. */
+const q = (c: number) => c & 0xf8f8f8;
+
+/** Robe, skin and hair or fur per NPC: told apart at a glance in the town and in dialogue. */
+export const NPC_LOOKS: Readonly<Record<string, NpcLook>> = {
+  meris: { robe: [0x401c40, 0x683068, 0x9858a0, 0xc890d0], skin: [0xa86848, 0xd09068], hair: [0x201018, 0x402830, 0x684050] },
+  talene: { robe: [0x284028, 0x486848, 0x70986c, 0xa0c890], skin: [0xb87850, 0xe0a070], hair: [0x483018, 0x784828, 0xa87040] },
+  kivan: { robe: [0x182860, 0x2848a0, 0x5078d0, 0x88a8f0], skin: [0xa86848, 0xd09068], hair: [0x101018, 0x282838, 0x483848] },
+  ellie: { robe: [0xa89890, 0xd8c8c0, 0xf0e0d8, 0xf8f0f0], skin: [0xe0a888, 0xf8d0b0], hair: [0xc8a040, 0xf0d060, 0xf8f0a0], trim: [0xe8b830, 0xf8e070] },
+  gertrude: { robe: [0x502018, 0x803828, 0xb05840, 0xd88868], skin: [0xc07858, 0xe8a078], hair: [0x707078, 0xa0a0a8, 0xd8d8e0] },
+  sombra: { robe: [0x202060, 0x383898, 0x5858c8, 0x9090f0], skin: [0xc89040, 0xf0c868], hair: [0x503010, 0x805820, 0xc08838] },
+  hrothgar: { robe: [0x383848, 0x585870, 0x8890a8, 0xc0c8d8], skin: [0xb86848, 0xe09870], hair: [0x903018, 0xc85828, 0xf09048], trim: [0xa87820, 0xe8c040] },
+  vespa: { robe: [0x907028, 0xc8a040, 0xf0d070, 0xf8f0b8], skin: [0xd09070, 0xf8c8a0], hair: [0x808090, 0xb8b8c8, 0xf0f0f8] },
+  'minor-key': { robe: [0x104848, 0x208078, 0x40b0a0, 0x88e0d0], skin: [0xa8c0a0, 0xd8f0d0], hair: [0x502070, 0x8040b0, 0xc080f0] },
+  'major-chord': { robe: [0x301850, 0x583088, 0x8858c0, 0xb890f0], skin: [0xa8c0a0, 0xd8f0d0], hair: [0x808098, 0xb0b0c8, 0xe8e8f8] },
+  quetzi: { robe: [0x106058, 0x20a090, 0x58d0b8, 0xb0f0e0], skin: [0xc89830, 0xf0d060], hair: [0x207868, 0x40b098, 0x88e0c8], trim: [0xe8b830, 0xf8e070] },
+  dalrick: { robe: [0x504030, 0x786848, 0xa09068, 0xc8b898], skin: [0xa86848, 0xd09068], hair: [0x302010, 0x503820, 0x785830] },
+  bran: { robe: [0x384048, 0x586870, 0x809098, 0xb0c0c8], skin: [0xb07850, 0xe0a070], hair: [0x181818, 0x383838, 0x606060] },
+  jora: { robe: [0x603018, 0x985828, 0xc88840, 0xf0b868], skin: [0x906040, 0xc08860], hair: [0x201010, 0x482018, 0x703828] },
+  mickell: { robe: [0x184818, 0x307830, 0x58a850, 0x98d888], skin: [0xb87850, 0xe0a070], hair: [0x483018, 0x785028, 0xa88040] },
+  rowena: { robe: [0x303878, 0x5058b8, 0x8090e8, 0xc0d0f8], skin: [0xd09878, 0xf8c8a0], hair: [0xa08020, 0xd8b038, 0xf8e080], trim: [0xe8b830, 0xf8e070] },
+  // Vessan and the ogre are monsters on the map; in dialogue they speak through these portraits.
+  vessan: { robe: [0x585028, 0x889058, 0xc0b878, 0xf0e8b0], skin: [0xb0b080, 0xe0e0b0], hair: [0x908860, 0xd8d0a8, 0xf8f0d8], trim: [0x60c040, 0xa8f070] },
+  ogre: { robe: [0x504030, 0x887858, 0xc8b890, 0xe8d8b8], skin: [0x985830, 0xc88850], hair: [0x302010, 0x504030, 0x706048], trim: [0xe03020, 0xf88060] },
+};
+/** The NPCs that get a map walker too (the monsters keep their own). */
+export const NPC_WALKERS: readonly string[] = Object.keys(NPC_LOOKS).filter((id) => id !== 'vessan' && id !== 'ogre');
+export const NPC_IDS: readonly string[] = Object.keys(NPC_LOOKS);
+
+export const npcPalette = (id: string): Palette => {
+  const l = NPC_LOOKS[id];
+  const sw: Record<string, number> = {
+    k: l.robe[0], r: l.robe[1], R: l.robe[2], Q: l.robe[3], s: l.skin[0], S: l.skin[1], b: l.hair[0], B: l.hair[1], W: l.hair[2],
+  };
+  if (l.trim) Object.assign(sw, { g: l.trim[0], G: l.trim[1] });
+  const pal = swapPalette(BASE, sw);
+  return Object.fromEntries(Object.entries(pal).map(([k, v]) => [k, q(v)]));
+};
+
+/** The Sage's frames as index data (identical for every NPC; only the palette differs). */
+export const npcFrames = () => ({ map: sageFrames(), portrait: toPortrait(crop(outline(SAGE_LARGE, 'K'), 0, 0, 32, 32)) });
+
+export function generatePlaceholderNpcs(scene: Phaser.Scene): void {
+  const f = npcFrames();
+  for (const id of NPC_IDS) {
+    const p = npcPalette(id);
+    if (NPC_WALKERS.includes(id)) sheetFromFrames(scene, MonsterKey.map(id), f.map, p, MAP_SPRITE_W, MAP_SPRITE_H);
+    sheetFromFrames(scene, HeroKey.portrait(id), [f.portrait], p, PORTRAIT_W, PORTRAIT_H);
+  }
+}

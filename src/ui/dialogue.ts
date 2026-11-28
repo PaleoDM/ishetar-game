@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { NATIVE_HEIGHT, NATIVE_WIDTH } from '../config';
 import { input } from '../platform/input';
-import { FONT_CELL_W } from '../art/keys';
+import { FONT_CELL_W, PORTRAIT_H, PORTRAIT_W } from '../art/keys';
 import { C } from '../art/palette';
 import { Menu } from './menu';
 import { PixelText, UI_DEPTH, UiColor } from './text';
@@ -57,12 +57,15 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
     const box = new UiWindow(scene, 4, boxY, W, H);
     box.setDepth(UI_DEPTH + 20);
 
-    // Portrait frame: dark outer line, light bevel, then the 32x32 face.
+    // Portrait frame (D-098: 48x64, Shining Force II's): it stands on the box's top-left corner, above the text,
+    // so the box keeps its height. Dark outer line, light bevel, then the portrait.
+    const PX = 6;
+    const PY = -(PORTRAIT_H + 6);
     const pFrame = scene.add.graphics();
-    pFrame.fillStyle(C.winInk).fillRect(6, 8, 36, 36);
-    pFrame.fillStyle(C.winLt).fillRect(7, 9, 34, 34);
-    pFrame.fillStyle(C.winMid).fillRect(8, 10, 33, 33);
-    pFrame.fillStyle(C.winDeep).fillRect(8, 10, 32, 32);
+    pFrame.fillStyle(C.winInk).fillRect(PX, PY, PORTRAIT_W + 4, PORTRAIT_H + 4);
+    pFrame.fillStyle(C.winLt).fillRect(PX + 1, PY + 1, PORTRAIT_W + 2, PORTRAIT_H + 2);
+    pFrame.fillStyle(C.winMid).fillRect(PX + 2, PY + 2, PORTRAIT_W + 1, PORTRAIT_H + 1);
+    pFrame.fillStyle(C.winDeep).fillRect(PX + 2, PY + 2, PORTRAIT_W, PORTRAIT_H);
     box.add(pFrame);
 
     const name = new PixelText(scene, 0, 7, '', { color: UiColor.gold });
@@ -81,7 +84,7 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
     const pages: Page[] = [];
     for (const line of lines) {
       const hasPortrait = !!(line.portrait && scene.textures.exists(line.portrait));
-      const tx = hasPortrait ? 48 : 8;
+      const tx = 8;
       const maxLines = line.speaker ? 3 : 4;
       const wrapped = wrapText(line.text, W - tx - 8).split('\n');
       for (let i = 0; i < wrapped.length; i += maxLines) {
@@ -148,9 +151,8 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
       portrait = undefined;
       let tx = 8;
       if (page.portrait) {
-        portrait = scene.add.image(8, 10, page.portrait).setOrigin(0);
+        portrait = scene.add.image(PX + 2, PY + 2, page.portrait).setOrigin(0);
         box.add(portrait);
-        tx = 48;
       }
       pFrame.setVisible(!!page.portrait);
       name.setX(tx).setText(page.speaker ?? '');

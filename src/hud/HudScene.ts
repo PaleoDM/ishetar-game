@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { NATIVE_WIDTH } from '../config';
+import { PORTRAIT_FACE } from '../art/keys';
 import { StatBar, UiColor, addText, addWindow } from '../ui';
 import { planXpBar, type XpState } from './xpbar';
 import { PARTY_SLOTS, hudBus, type HudCondition, type HudPartyMember, type HudState, type HudTurnEntry } from './bus';
@@ -195,10 +196,11 @@ export class HudScene extends Phaser.Scene {
     });
   }
 
-  /** Large (32 px) portrait if one exists for this face, else the 16 px mini at 2x. */
+  /** A 32 px window of the large (48x64) portrait around the face if one exists for this face, else the 16 px mini at 2x. */
   private portrait(x: number, y: number, key: string, depth: number, size: 1 | 2): Phaser.GameObjects.Image | Phaser.GameObjects.Rectangle {
     if (size === 2 && this.textures.exists(`${key}-lg`)) {
-      return this.add.image(x, y, `${key}-lg`).setOrigin(0).setDepth(depth);
+      const f = PORTRAIT_FACE;
+      return this.add.image(x - f.x, y - f.y, `${key}-lg`).setOrigin(0).setCrop(f.x, f.y, f.w, f.h).setDepth(depth);
     }
     if (this.textures.exists(key)) return this.add.image(x, y, key).setOrigin(0).setScale(size).setDepth(depth);
     return this.add.rectangle(x, y, 16 * size, 16 * size, 0x6070a0).setOrigin(0).setDepth(depth);

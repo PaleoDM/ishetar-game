@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import { OverlayKey } from './keys';
 import { C } from '../../../src/art/palette';
-import { Img, blank, rng, sheetFromFrames, type Palette } from '../../../src/art/pixel';
+import { TILE_SIZE } from '../../../src/art/keys';
+import { Img, blank, resample, rng, sheetFromFrames, type Palette } from '../../../src/art/pixel';
 
 /**
  * Zone overlays: 16x16 images drawn over a battle tile while a terrain zone lies on it. They are
@@ -49,5 +50,5 @@ export function thorns(): Img {
 }
 
 export function generateOverlays(scene: Phaser.Scene): void {
-  sheetFromFrames(scene, OverlayKey.thorns, [thorns()], OVERLAY_PAL, 16, 16);
+  sheetFromFrames(scene, OverlayKey.thorns, [resample(thorns(), TILE_SIZE, TILE_SIZE)], OVERLAY_PAL, TILE_SIZE, TILE_SIZE);
 }

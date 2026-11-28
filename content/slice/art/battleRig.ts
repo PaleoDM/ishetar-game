@@ -1,5 +1,5 @@
-import { BATTLE_FRAMES, BATTLE_SPRITE_SIZE, type BattleFrame } from '../../../src/art/keys';
-import { Img, blank, img, rot90 } from '../../../src/art/pixel';
+import { BATTLE_FEET_Y, BATTLE_FRAMES, BATTLE_SPRITE_SIZE, type BattleFrame } from '../../../src/art/keys';
+import { Img, blank, img, place, rot90 } from '../../../src/art/pixel';
 import { blob, capsule, chain, compose, lighten, pin, poly, wing, type Pt, type RigLayer, type Stamp } from '../../../src/art/rig';
 import { F_CLAW, F_EAR_L, F_HORN_L, F_TAIL_TIP, H_FIST, H_OUT, flipStamp } from './refs';
 
@@ -16,7 +16,9 @@ import { F_CLAW, F_EAR_L, F_HORN_L, F_TAIL_TIP, H_FIST, H_OUT, flipStamp } from 
  * Frames change joint positions only, never anatomy. The Emberling is this exact index data.
  */
 
-const S = BATTLE_SPRITE_SIZE;
+/** The rig draws on its old 64x64 canvas (feet on row 60); each finished frame is padded into the 96x96 frame (D-097). */
+const S = 64;
+const toFrame = (i: Img): Img => place(i, BATTLE_SPRITE_SIZE, BATTLE_SPRITE_SIZE, (BATTLE_SPRITE_SIZE - S) / 2, BATTLE_FEET_Y - 60);
 type V = [number, number];
 const add = (p: Pt, d: Pt): V => [p[0] + d[0], p[1] + d[1]];
 const st = (src: string, px: number, py: number): Stamp => ({ img: img(src), px, py });
@@ -375,7 +377,7 @@ function wrenFrame(p: WrenPose): Img {
 }
 
 export function heroBattleFrames(): Img[] {
-  return BATTLE_FRAMES.map((f) => wrenFrame(WREN[f]));
+  return BATTLE_FRAMES.map((f) => toFrame(wrenFrame(WREN[f])));
 }
 
 // =================================================================== GLOOMLING, 3/4 facing left
@@ -602,6 +604,6 @@ function fiendFrame(p: FiendPose): Img {
 }
 
 export function fiendBattleFrames(): Img[] {
-  return BATTLE_FRAMES.map((f) => fiendFrame(FIEND[f]));
+  return BATTLE_FRAMES.map((f) => toFrame(fiendFrame(FIEND[f])));
 }
 

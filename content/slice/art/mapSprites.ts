@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { MAP_FRAMES, MAP_SPRITE_H, MAP_SPRITE_W, type MapFrame } from '../../../src/art/keys';
 import { MapSpriteKey } from './keys';
 import { C } from '../../../src/art/palette';
-import { Img, blank, blit, crop, img, mirrorH, outline, sheetFromFrames, swapPalette, type Palette } from '../../../src/art/pixel';
+import { Img, blank, blit, crop, img, mirrorH, outline, place, sheetFromFrames, swapPalette, type Palette } from '../../../src/art/pixel';
 
 /**
  * Overworld / grid sprites, 16x24, frame order MAP_FRAMES (down, up, left, right x 2 steps).
@@ -117,8 +117,12 @@ function frame(upper: Img, legs: Img | null, map: Record<string, string> | strin
   blit(inner, upper, 0, dy);
   if (legs) blit(inner, legs, 0, 22 - legs.h);
   const out = outline(inner, map);
-  return crop(out, 0, 0, MAP_SPRITE_W, MAP_SPRITE_H);
+  return crop(out, 0, 0, OLD_W, MAP_SPRITE_H);
 }
+
+/** The walkers are authored 16 wide; the frames are Shining Force II's 24x24 (D-097), so each is centred in one. */
+const OLD_W = 16;
+const toFrame = (i: Img): Img => place(i, MAP_SPRITE_W, MAP_SPRITE_H, (MAP_SPRITE_W - OLD_W) / 2, MAP_SPRITE_H - i.h);
 
 function assemble(dirs: Record<Dir, [Img, Img]>): Img[] {
   const by: Record<MapFrame, Img> = {
@@ -131,7 +135,7 @@ function assemble(dirs: Record<Dir, [Img, Img]>): Img[] {
     left0: mirrorH(dirs.right[0]),
     left1: mirrorH(dirs.right[1]),
   };
-  return MAP_FRAMES.map((f) => by[f]);
+  return MAP_FRAMES.map((f) => toFrame(by[f]));
 }
 
 // ---------------------------------------------------------------- Wren
@@ -269,7 +273,7 @@ function heroSide(step: 0 | 1): Img {
   blit(inner, step ? R_LEGS.pass : R_LEGS.stride, 0, 18);
   blit(inner, step ? R_TORSO.back : R_TORSO.fwd, 0, 12);
   blit(inner, R_HEAD, 0, 2);
-  return crop(outline(inner, HERO_OUTLINE), 0, 0, MAP_SPRITE_W, MAP_SPRITE_H);
+  return crop(outline(inner, HERO_OUTLINE), 0, 0, OLD_W, MAP_SPRITE_H);
 }
 
 function hero(): Img[] {
@@ -420,7 +424,7 @@ const FIEND_RIGHT_B = img(`
 `);
 
 function fiendFrames(): Img[] {
-  const f = (i: Img) => crop(outline(i, 'K'), 0, -2, MAP_SPRITE_W, MAP_SPRITE_H);
+  const f = (i: Img) => crop(outline(i, 'K'), 0, -2, OLD_W, MAP_SPRITE_H);
   return assemble({
     down: [f(FIEND_DOWN_A), f(FIEND_DOWN_B)],
     up: [f(FIEND_UP_A), f(FIEND_UP_B)],
@@ -510,7 +514,7 @@ function sageFrames(): Img[] {
     // feet: he shuffles, one foot then the other peeking under the robe
     const feet = step ? img(['..SS........', '..kk........']) : img(['........SS..', '........kk..']);
     blit(inner, feet, i === SAGE_RIGHT ? 1 : 0, 20);
-    return crop(outline(inner, SAGE_OUTLINE), 0, 0, MAP_SPRITE_W, MAP_SPRITE_H);
+    return crop(outline(inner, SAGE_OUTLINE), 0, 0, OLD_W, MAP_SPRITE_H);
   };
   return assemble({
     down: [f(SAGE_DOWN, false), f(SAGE_DOWN, true)],

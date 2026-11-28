@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { NATIVE_WIDTH } from '../../config';
 import { input, type Action } from '../../platform/input';
-import { battleFrameIndex, type BattleFrame } from '../../art/keys';
+import { BATTLE_FEET_Y, battleFrameIndex, type BattleFrame } from '../../art/keys';
 import { CUT_SHADOW_KEY } from '../../art/backdrops';
 import { FX_AURA_KEY } from '../../art/fx';
 import { PixelText, StatBar, UiColor, UiWindow, addText } from '../../ui';
@@ -39,9 +39,9 @@ interface Fighter {
 }
 
 const GROUND_Y = 137; // feet line on screen
-const SPR_Y = GROUND_Y - 60; // battle frames stand on y = 60
-const HOME: Record<Side, number> = { left: 36, right: 156 };
-const STRIKE: Record<Side, number> = { left: 116, right: 58 }; // where an attacker on this side lunges to
+const SPR_Y = GROUND_Y - BATTLE_FEET_Y; // battle frames (96x96) stand on y = BATTLE_FEET_Y
+const HOME: Record<Side, number> = { left: 12, right: 148 };
+const STRIKE: Record<Side, number> = { left: 84, right: 76 }; // where an attacker on this side lunges to
 const CHAR_MS = 13;
 const AUTO_CLOSE_MS = 1200;
 /** The one message box: three rows that scroll up as new lines arrive. */
@@ -481,8 +481,8 @@ export class CutawayScene extends Phaser.Scene {
   private dodge(d: Fighter, away: number, t: number) {
     this.at(t, () => {
       d.idle = false;
-      this.tweens.add({ targets: [d.spr], x: d.home + away * 16, duration: 110, ease: 'Quad.easeOut' });
-      this.tweens.add({ targets: [d.shadow], x: d.home + d.body.x + away * 16, duration: 110, ease: 'Quad.easeOut' });
+      this.tweens.add({ targets: [d.spr], x: d.home + away * 20, duration: 110, ease: 'Quad.easeOut' });
+      this.tweens.add({ targets: [d.shadow], x: d.home + d.body.x + away * 20, duration: 110, ease: 'Quad.easeOut' });
       for (let i = 0; i < 4; i++) this.at(i * 55, () => d.spr.setAlpha(i % 2 ? 1 : 0.25));
     });
     this.at(t + 470, () => {

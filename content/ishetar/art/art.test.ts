@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { BATTLE_SPRITE_SIZE, MAP_SPRITE_H, MAP_SPRITE_W, PORTRAIT_H, PORTRAIT_W, TILE_SIZE } from '../../../src/art/keys';
 import type { Img, Palette } from '../../../src/art/pixel';
 import catalog from './catalog.json';
-import { BackdropKey, MonsterKey, ObjectKey, PortraitKey, TILESET_KEY, TILE_INDEX, TitleKey } from './keys';
+import npcsJson from '../npcs.json';
+import { BackdropKey, HeroKey, MonsterKey, ObjectKey, PortraitKey, TILESET_KEY, TILE_INDEX, TitleKey } from './keys';
+import { NPC_IDS, NPC_WALKERS, npcFrames, npcPalette } from './npcs';
+import { tileImg } from './tiles';
 import { MONSTER_IDS, MONSTER_PALETTES, monsterFrames } from './monsters';
 import { BUST_H, BUST_W, TIBBETS_BUSTS, TIBBETS_PAL } from './portraits';
 import { heroPlaceholderKeys, placeholderFrames, placeholderPalettes } from './placeholders';
@@ -110,6 +114,8 @@ describe('ishetar title art and portraits', () => {
       TILESET_KEY,
       ...Object.values(BackdropKey),
       ...Object.values(ObjectKey),
+      ...NPC_IDS.map((id) => HeroKey.portrait(id)),
+      ...NPC_WALKERS.map((id) => MonsterKey.map(id)),
       ...MONSTER_IDS.flatMap((id) => [MonsterKey.map(id), MonsterKey.battle(id), MonsterKey.face(id)]),
     ]);
     const named = [
@@ -127,10 +133,10 @@ describe('ishetar placeholder hero art (D-092)', () => {
   it('has every map and battle frame, a face and a portrait', () => {
     expect(frames.map).toHaveLength(8);
     expect(frames.battle).toHaveLength(8);
-    for (const f of frames.map) expect([f.w, f.h]).toEqual([16, 24]);
-    for (const f of frames.battle) expect([f.w, f.h]).toEqual([64, 64]);
+    for (const f of frames.map) expect([f.w, f.h]).toEqual([MAP_SPRITE_W, MAP_SPRITE_H]);
+    for (const f of frames.battle) expect([f.w, f.h]).toEqual([BATTLE_SPRITE_SIZE, BATTLE_SPRITE_SIZE]);
     expect([frames.face.w, frames.face.h]).toEqual([16, 16]);
-    expect([frames.portrait.w, frames.portrait.h]).toEqual([32, 32]);
+    expect([frames.portrait.w, frames.portrait.h]).toEqual([PORTRAIT_W, PORTRAIT_H]);
   });
 
   for (const h of HEROES) {
@@ -172,5 +178,29 @@ describe('ishetar placeholder tiles, objects and monsters (Q-14, Q-15)', () => {
     }
     expect(f.map).toHaveLength(8);
     expect(f.battle).toHaveLength(8);
+  });
+
+  it('draws every tile at the Shining Force II size, 24x24 (D-097)', () => {
+    for (const name of Object.keys(TILE_INDEX)) {
+      const t = tileImg(name as keyof typeof TILE_INDEX);
+      expect([t.w, t.h], name).toEqual([TILE_SIZE, TILE_SIZE]);
+    }
+  });
+
+  it('gives every NPC in npcs.json a placeholder walker and portrait that fit their palette', () => {
+    const f = npcFrames();
+    expect([f.portrait.w, f.portrait.h]).toEqual([PORTRAIT_W, PORTRAIT_H]);
+    for (const n of npcsJson as { id: string; art: string }[]) {
+      const c = catalog.characters[n.art as keyof typeof catalog.characters] as Record<string, unknown>;
+      expect(c, `${n.id} art ${n.art}`).toBeDefined();
+      expect(c.map, n.id).toBeDefined();
+      expect(NPC_IDS, n.id).toContain(n.art);
+    }
+    for (const id of NPC_IDS) {
+      const pal = npcPalette(id);
+      for (const im of [...f.map, f.portrait]) expect(usesOnly(im, pal), id).toEqual([]);
+      for (const col of Object.values(pal)) expect(is15bit(col), `${id} #${col.toString(16)}`).toBe(true);
+    }
+    for (const id of NPC_WALKERS) expect(catalog.characters[id as keyof typeof catalog.characters], id).toMatchObject({ map: MonsterKey.map(id), portrait: HeroKey.portrait(id) });
   });
 });

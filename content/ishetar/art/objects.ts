@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { C } from '../../../src/art/palette';
-import { img, sheetFromFrames, type Palette } from '../../../src/art/pixel';
+import { img, resample, sheetFromFrames, type Palette } from '../../../src/art/pixel';
 import { ObjectKey } from './keys';
 
 /**
@@ -105,7 +105,7 @@ const OFFERING = img(`
 `);
 
 export function generateObjects(scene: Phaser.Scene): void {
-  sheetFromFrames(scene, ObjectKey.shrine, [SHRINE], OBJ_PAL, 16, 32);
-  sheetFromFrames(scene, ObjectKey.sign, [SIGN], OBJ_PAL, 16, 16);
-  sheetFromFrames(scene, ObjectKey.offering, [OFFERING], OBJ_PAL, 16, 16);
+  sheetFromFrames(scene, ObjectKey.shrine, [resample(SHRINE, 24, 48)], OBJ_PAL, 24, 48);
+  sheetFromFrames(scene, ObjectKey.sign, [resample(SIGN, 24, 24)], OBJ_PAL, 24, 24);
+  sheetFromFrames(scene, ObjectKey.offering, [resample(OFFERING, 24, 24)], OBJ_PAL, 24, 24);
 }

@@ -108,6 +108,18 @@ export function crop(src: Img, x: number, y: number, w: number, h: number): Img 
   return out;
 }
 
+/** Put an image on a transparent w x h canvas with its top-left corner at (dx, dy): how the old-size placeholder frames are padded into the Shining Force II frames (D-097). */
+export function place(src: Img, w: number, h: number, dx: number, dy: number): Img {
+  return blit(blank(w, h), src, dx, dy);
+}
+
+/** Nearest-neighbour resample to w x h (any ratio). A tile stays seamless; used to bring 16 px tiles and objects to 24 px. */
+export function resample(src: Img, w: number, h: number): Img {
+  const out = blank(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) out.set(x, y, src.get(Math.floor((x * src.w) / w), Math.floor((y * src.h) / h)));
+  return out;
+}
+
 /** Cyclic shift (keeps a tile seamless). */
 export function wrapShift(src: Img, dx: number, dy: number): Img {
   const out = blank(src.w, src.h);

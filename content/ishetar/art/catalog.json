@@ -10,9 +10,9 @@
       "face": "face-vicas",
       "portrait": "face-vicas-lg",
       "body": {
-        "x": 31,
-        "y": 36,
-        "top": 10
+        "x": 47,
+        "y": 68,
+        "top": 42
       },
       "placeholder": true
     },
@@ -22,9 +22,9 @@
       "face": "face-azrael",
       "portrait": "face-azrael-lg",
       "body": {
-        "x": 31,
-        "y": 36,
-        "top": 10
+        "x": 47,
+        "y": 68,
+        "top": 42
       },
       "placeholder": true
     },
@@ -34,9 +34,9 @@
       "face": "face-lyra",
       "portrait": "face-lyra-lg",
       "body": {
-        "x": 31,
-        "y": 36,
-        "top": 10
+        "x": 47,
+        "y": 68,
+        "top": 42
       },
       "placeholder": true
     },
@@ -46,9 +46,9 @@
       "face": "face-thump",
       "portrait": "face-thump-lg",
       "body": {
-        "x": 31,
-        "y": 36,
-        "top": 10
+        "x": 47,
+        "y": 68,
+        "top": 42
       },
       "placeholder": true
     },
@@ -58,9 +58,9 @@
       "face": "face-rooker",
       "portrait": "face-rooker-lg",
       "body": {
-        "x": 31,
-        "y": 36,
-        "top": 10
+        "x": 47,
+        "y": 68,
+        "top": 42
       },
       "placeholder": true
     },
@@ -69,9 +69,9 @@
       "battle": "bat-lemure",
       "face": "face-lemure",
       "body": {
-        "x": 33,
-        "y": 40,
-        "top": 10
+        "x": 49,
+        "y": 72,
+        "top": 42
       },
       "placeholder": true
     },
@@ -80,9 +80,9 @@
       "battle": "bat-imp",
       "face": "face-imp",
       "body": {
-        "x": 33,
-        "y": 40,
-        "top": 10
+        "x": 49,
+        "y": 72,
+        "top": 42
       },
       "placeholder": true
     },
@@ -91,9 +91,9 @@
       "battle": "bat-spined-devil",
       "face": "face-spined-devil",
       "body": {
-        "x": 33,
-        "y": 40,
-        "top": 10
+        "x": 49,
+        "y": 72,
+        "top": 42
       },
       "placeholder": true
     },
@@ -102,9 +102,9 @@
       "battle": "bat-death-dog",
       "face": "face-death-dog",
       "body": {
-        "x": 33,
-        "y": 40,
-        "top": 10
+        "x": 49,
+        "y": 72,
+        "top": 42
       },
       "placeholder": true
     },
@@ -113,9 +113,9 @@
       "battle": "bat-hellhound",
       "face": "face-hellhound",
       "body": {
-        "x": 33,
-        "y": 40,
-        "top": 10
+        "x": 49,
+        "y": 72,
+        "top": 42
       },
       "placeholder": true
     },
@@ -124,9 +124,9 @@
       "battle": "bat-divine-wisp",
       "face": "face-divine-wisp",
       "body": {
-        "x": 33,
-        "y": 40,
-        "top": 10
+        "x": 49,
+        "y": 72,
+        "top": 42
       },
       "placeholder": true
     },
@@ -135,39 +135,121 @@
       "battle": "bat-vessan",
       "face": "face-vessan",
       "body": {
-        "x": 33,
-        "y": 40,
-        "top": 10
+        "x": 49,
+        "y": 72,
+        "top": 42
       },
-      "placeholder": true
+      "placeholder": true,
+      "portrait": "face-vessan-lg"
     },
     "ogre": {
       "map": "map-ogre",
       "battle": "bat-ogre",
       "face": "face-ogre",
       "body": {
-        "x": 33,
-        "y": 40,
-        "top": 10
+        "x": 49,
+        "y": 72,
+        "top": 42
       },
+      "placeholder": true,
+      "portrait": "face-ogre-lg"
+    },
+    "meris": {
+      "map": "map-meris",
+      "portrait": "face-meris-lg",
+      "placeholder": true
+    },
+    "talene": {
+      "map": "map-talene",
+      "portrait": "face-talene-lg",
+      "placeholder": true
+    },
+    "kivan": {
+      "map": "map-kivan",
+      "portrait": "face-kivan-lg",
+      "placeholder": true
+    },
+    "ellie": {
+      "map": "map-ellie",
+      "portrait": "face-ellie-lg",
+      "placeholder": true
+    },
+    "gertrude": {
+      "map": "map-gertrude",
+      "portrait": "face-gertrude-lg",
+      "placeholder": true
+    },
+    "sombra": {
+      "map": "map-sombra",
+      "portrait": "face-sombra-lg",
+      "placeholder": true
+    },
+    "hrothgar": {
+      "map": "map-hrothgar",
+      "portrait": "face-hrothgar-lg",
+      "placeholder": true
+    },
+    "vespa": {
+      "map": "map-vespa",
+      "portrait": "face-vespa-lg",
+      "placeholder": true
+    },
+    "minor-key": {
+      "map": "map-minor-key",
+      "portrait": "face-minor-key-lg",
+      "placeholder": true
+    },
+    "major-chord": {
+      "map": "map-major-chord",
+      "portrait": "face-major-chord-lg",
+      "placeholder": true
+    },
+    "quetzi": {
+      "map": "map-quetzi",
+      "portrait": "face-quetzi-lg",
+      "placeholder": true
+    },
+    "dalrick": {
+      "map": "map-dalrick",
+      "portrait": "face-dalrick-lg",
+      "placeholder": true
+    },
+    "bran": {
+      "map": "map-bran",
+      "portrait": "face-bran-lg",
+      "placeholder": true
+    },
+    "jora": {
+      "map": "map-jora",
+      "portrait": "face-jora-lg",
+      "placeholder": true
+    },
+    "mickell": {
+      "map": "map-mickell",
+      "portrait": "face-mickell-lg",
+      "placeholder": true
+    },
+    "rowena": {
+      "map": "map-rowena",
+      "portrait": "face-rowena-lg",
       "placeholder": true
     }
   },
   "objects": {
     "shrine": {
       "key": "obj-shrine",
-      "width": 16,
-      "height": 32
+      "width": 24,
+      "height": 48
     },
     "sign": {
       "key": "obj-sign",
-      "width": 16,
-      "height": 16
+      "width": 24,
+      "height": 24
     },
     "offering": {
       "key": "obj-offering",
-      "width": 16,
-      "height": 16
+      "width": 24,
+      "height": 24
     }
   },
   "tiles": {

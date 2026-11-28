@@ -243,7 +243,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     this.heroKey = mapKey(campaign().heroes[leader.id].art);
     if (!this.hero) this.hero = this.add.sprite(0, 0, this.heroKey, mapFrameIndex(this.frameName(facing, 0))).setOrigin(0.5, 1);
     else this.hero.setTexture(this.heroKey, mapFrameIndex(this.frameName(facing, 0)));
-    this.heroSprite.setPosition(x * TILE + 8, y * TILE + TILE);
+    this.heroSprite.setPosition(x * TILE + TILE / 2, y * TILE + TILE);
     this.cameras.main.setBounds(0, 0, this.map.width * TILE, this.map.height * TILE);
     this.updateCamera();
     hudBus.set({ mode: 'overworld', title: this.map.name || campaign().manifest.panelTitle });
@@ -294,7 +294,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   }
 
   private makeEntityObject(v: EntityView): Phaser.GameObjects.Sprite | Phaser.GameObjects.Image {
-    const px = v.x * TILE + 8;
+    const px = v.x * TILE + TILE / 2;
     const py = v.y * TILE + TILE;
     if (v.def.kind === 'object') {
       const img = this.add.image(px, py, objectArt(v.def.art).key).setOrigin(0.5, 1);
@@ -368,7 +368,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     });
     this.tweens.add({
       targets: this.heroSprite,
-      x: nx * TILE + 8,
+      x: nx * TILE + TILE / 2,
       y: ny * TILE + TILE,
       duration: STEP_MS,
       ease: 'Linear',
@@ -407,7 +407,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     const maxX = Math.max(0, this.map.width * TILE - NATIVE_WIDTH);
     const maxY = Math.max(0, this.map.height * TILE - NATIVE_HEIGHT);
     const sx = Phaser.Math.Clamp(Math.round(hero.x - NATIVE_WIDTH / 2), 0, maxX);
-    const sy = Phaser.Math.Clamp(Math.round(hero.y - 8 - NATIVE_HEIGHT / 2), 0, maxY);
+    const sy = Phaser.Math.Clamp(Math.round(hero.y - TILE / 2 - NATIVE_HEIGHT / 2), 0, maxY);
     cam.setScroll(sx, sy);
     hero.setDepth(hero.y);
   }
@@ -443,7 +443,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     if (x < 0 || y < 0 || x >= this.map.width || y >= this.map.height) return;
     if (x === this.tx && y === this.ty) return;
 
-    const marker = this.add.rectangle(x * TILE + 8, y * TILE + 8, 14, 14).setStrokeStyle(1, 0xffffff).setDepth(900);
+    const marker = this.add.rectangle(x * TILE + TILE / 2, y * TILE + TILE / 2, TILE - 2, TILE - 2).setStrokeStyle(1, 0xffffff).setDepth(900);
     this.tweens.add({ targets: marker, alpha: 0, scale: 0.6, duration: 350, onComplete: () => marker.destroy() });
 
     const passable = (px: number, py: number) => !this.blockedTile(px, py);
@@ -567,7 +567,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
         if (v.obj instanceof Phaser.GameObjects.Sprite) v.obj.setFrame(mapFrameIndex(this.frameName(v.facing, (i & 1) as 0 | 1)));
         this.tweens.add({
           targets: v.obj,
-          x: p.x * TILE + 8,
+          x: p.x * TILE + TILE / 2,
           y: p.y * TILE + TILE,
           duration: STEP_MS,
           onUpdate: () => v.obj?.setDepth(v.obj.y),
@@ -612,7 +612,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     this.ty = y;
     this.pathQueue = [];
     this.tapInteract = null;
-    this.heroSprite.setPosition(x * TILE + 8, y * TILE + TILE);
+    this.heroSprite.setPosition(x * TILE + TILE / 2, y * TILE + TILE);
     this.setFacing(f);
     this.syncPosition();
     this.updateCamera();
