@@ -148,6 +148,17 @@ MONSTERS = {
             "It crouches low and wide; the ghast beside it stands upright and tall.",
         ],
     },
+    "ghast": {
+        "name": "Ghast", "study": "zombie",
+        "note": "An original ghast: a ghoul that kept more of its mind, standing upright in its rusted mail coif and the tattered crimson cloak of Kareth's banner, one claw raised, ember eyes in a gaunt bruised face, its stench rising off it in green curls.",
+        "sources": [
+            "monsters.json: a ghoul that kept more of its mind and all of its stench.",
+            "  Hunter; Stench Claw (a claw and a reek that locks the limbs).",
+            "c2-vale: the banner's buried dead. The coif and cloak are what 'kept more",
+            "  of its mind' looks like here: it still dresses as a soldier.",
+            "Upright, coifed, violet and ember-eyed, where the ghoul crouches bald and green.",
+        ],
+    },
 }
 
 

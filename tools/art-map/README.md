@@ -651,3 +651,12 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **Walk:** the front and back pairs sink 1 px and shuffle their feet; the side pair is a stride and a gather (1 px higher, legs together, the arm swung back).
 - **Light:** `mon_kit.light()` on the skin and the rag.
 - **Measured:** 7–8 colours, ink share 53–57% and cluster 2.4 px, inside the heroes' p10–p90. Height 18–19, crouched.
+
+### Ghast (`mon_ghast.py`)
+
+- **Design:** `monsters.json` ("a ghoul that kept more of its mind and all of its stench"; hunter, Stench Claw) and the banner's dead in `c2-vale.json`. "Kept more of its mind" is drawn as a corpse that still dresses as a soldier.
+- **The drawing:** upright and tall (23–24 rows), in a rusted mail coif framing a gaunt, bruised violet face with ember eyes and teeth, mail over its shoulders, ribs, a crimson rag at the waist and Kareth's crimson cloak behind its arms, ragged at the hem. One claw is raised beside its head (in profile, reaching forward at head height). Green stench curls float beside it, each its own outlined layer.
+- **Apart from the ghoul:** upright where the ghoul crouches, coifed where it is bald, violet with ember eyes where it is green with yellow ones, and the curls. The two fight together at the stream.
+- **Mail:** a pass in `mon_ghast.py` lays the mail's shade on a checker over every interior mail pixel, so the coif reads as rings.
+- **Walk:** the front and back pairs bob 1 px with the feet swapped; the side pair is a stride and a pass. The curls rise 1 px in every B frame.
+- **Measured:** 11–12 colours. Ink share 41–50% (the cloak is a broad area, lighter on ink than SF2's heroes from behind), cluster 2.4 px.
