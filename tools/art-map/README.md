@@ -4,11 +4,13 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 
 | File | What it does |
 |---|---|
+| `rooker.py` | Rooker's 8 frames as keyed grids. Writes `out/rooker-map.png`. |
 | `lyra.py` | Lyra's 8 frames as keyed grids. Writes `out/lyra-map.png` (192×24, SF2 order). `python3 -I lyra.py down_a` prints one frame as ruled ASCII. |
 | `grid.py` | Grids to pixels: SF2-style 4-connected outline, drop shadow, mirror, shift, paste, ruled ASCII, upscaled previews. |
 | `measure.py` | Colours, edge ink, ink share, cluster size, orphans, contrast and size, each beside the references' range. `--base karna:0` adds the reskin overlap check. `--refs` and `--study` print the reference numbers. |
 | `base.py` | Reads an SF2 sheet's frames as keyed text, for study and for this provenance record. It reads the local reference at run time and stores no SEGA pixels. |
 | `present.py` | The review sheet, written to `.snaps/art/map/lyra-map-reskin-pass1.png` (outside git). |
+| `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`). |
 | `present_ab.py` | The A/B sheet (`.snaps/art/map/lyra-map-AB.png`): set A against set B at 8x, 4x and 1x, on grass, with an exact pixel-change count. |
 | `cmp.py` | Scratch check while drawing: base and Lyra frames side by side at 8x, 3x and 1x. |
 
@@ -50,7 +52,9 @@ The rules these follow are in `planning/design/map-sprite-grammar.md`.
 - Two *different* SF2 characters (45 pairs × 8 frames): p10–p90 of 0.63–0.86 and 0.24–0.39.
 - So Lyra is no closer to Karna than one SF2 character is to another.
 
-## Lyra, set B (the A/B test)
+## Lyra, set B (the A/B test; a record, not shipped)
+
+**The user picked A.** Set A is the shipped Lyra (`SHIPPED = "A"` in `lyra.py`) and the approved bar for the other heroes, whose faces follow A's ink construction and shared tones. B stays only so the comparison can be rebuilt.
 
 Set A is pass 1, unchanged: `lyra.py` builds it pixel-identical to the pass 1 commit. Set B is A plus exactly two fixes. It's defined in `lyra.py` as patches over A's grids, and `python3 -I lyra.py --b down_a` prints a B frame.
 
@@ -61,3 +65,36 @@ Set A is pass 1, unchanged: `lyra.py` builds it pixel-identical to the pass 1 co
 - down A and down B: 27 each (16 ink out, 6 face pixels redrawn, 5 skin shade)
 - side frames: 9 each (1 ink, 8 skin shade)
 - up frames: 6 each (skin shade)
+
+## Provenance: Rooker, reskin pass 1 (D-103)
+
+**Base:** Shining Force II, Sir Astral, class row 0 (the old wizard), from `art-reference/sf2/map-sprites/sir-astral.png`.
+
+| Rooker frame | Base frame |
+|---|---|
+| up A, up B | Sir Astral r0 f0, f1 |
+| right A, right B | Sir Astral r0 f2, f3. Right A is built from right B, 1 px lower, with stride legs. |
+| left A, left B | Rooker's right frames mirrored |
+| down A, down B | Sir Astral r0 f6, f7 |
+
+**Design sources:**
+- the player's portrait (`Archive/.../Character Portraits/Rooker Portrait.png`)
+- the old game's four sprites (`Archive/.../Character Sprites/Rooker *.png`)
+- the first-pass reference (`content/ishetar/art/refs/rooker.ts`)
+
+**Kept from the base:**
+- the old-wizard proportions: a wide-brimmed hat over a bearded face, and a robe to the ground
+- the walk timing: in the down and up pairs the head holds still, as the base's does, while the raised hand, the hat tip and the hem move. The side pair is a stride (low) and a pass (high).
+- a hand raised on the weapon side
+
+**Repainted or redrawn:**
+- **Palette:** 10 colours of his own. The hair's grey also shades his skin, and the hair's shadow is also his eye bags and slippers (shared tones, as Lyra A does). The only colour shared with the base is the pure-black outline.
+- **Hat:** floppy and light blue, with gold stars. The tip droops the opposite way to the base's (right in the front view, back in the side view), and the brim casts a black shadow band over his brow.
+- **Face:** the ink construction kept (the brow run, the striped eye row, ink framing the eyes), now with white staring eyes over grey bags and a pale nose. Under the brim, the locks beside his face go grey so the eyes stand out.
+- **Hair and beard:** long and grey. The hair hangs down his back in vertical locks split by ink, and the beard runs to mid-chest.
+- **Robe:** navy, strewn with single-pixel gold stars, with SF2-style fold lines.
+- **Hands:** bony, with gold nails and a ring. The base's staff is gone, so the hand that held it is raised empty, casting.
+
+**Measured** (`python3 -I measure.py out/rooker-map.png --base sir-astral:0`):
+- Rooker against Sir Astral: silhouette IoU 0.76–0.85, inside the range for two different SF2 characters (p10–p90 0.63–0.86).
+- Ink-line IoU 0.23–0.30, inside that range's min–max (0.20–0.53). Three frames sit just under its p10 (0.24), which means further from the base, not closer.

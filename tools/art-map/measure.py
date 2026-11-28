@@ -184,8 +184,9 @@ def base_overlap(path, name, row):
                 sil.append(_jac(oa, ob))
                 ink.append(_jac(ia, ib))
     print("Base overlap: %s against %s row %d (1.00 = identical)" % (os.path.basename(path), name, row))
-    print("  two different SF2 characters, 45 pairs x 8 frames: silhouette IoU p10-p90 %.2f-%.2f, ink IoU p10-p90 %.2f-%.2f" % (
-        pct(sil, 10), pct(sil, 90), pct(ink, 10), pct(ink, 90)))
+    print("  two different SF2 characters, 45 pairs x 8 frames: silhouette IoU p10-p90 %.2f-%.2f (min-max %.2f-%.2f), "
+          "ink IoU p10-p90 %.2f-%.2f (min-max %.2f-%.2f)" % (
+              pct(sil, 10), pct(sil, 90), min(sil), max(sil), pct(ink, 10), pct(ink, 90), min(ink), max(ink)))
     for i, (a, b) in enumerate(zip(ours, base)):
         (oa, ia), (ob, ib) = _masks(a), _masks(b)
         print("  frame %d (%-5s)  silhouette IoU %.2f   ink IoU %.2f" % (i, DIRS[i], _jac(oa, ob), _jac(ia, ib)))

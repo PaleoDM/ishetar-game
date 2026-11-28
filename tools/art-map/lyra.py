@@ -1,6 +1,6 @@
 """Lyra's 24x24 map sprite, pass 1, drawn as keyed grids (the SF2 grammar: planning/design/map-sprite-grammar.md).
 
-    python3 -I lyra.py              # writes out/lyra-map.png (set A) and out/lyra-map-B.png (set B), SF2 order
+    python3 -I lyra.py              # writes out/lyra-map.png (set A, shipped) and out/lyra-map-B.png (the B record)
     python3 -I lyra.py down_a       # ASCII of one frame (add --b for set B)
 
 Frame order follows the SF2 sheets: up A, up B, right A, right B, left A, left B, down A, down B.
@@ -182,7 +182,9 @@ FRAMES = {
 }
 ORDER = ["up_a", "up_b", "right_a", "right_b", "left_a", "left_b", "down_a", "down_b"]
 
-# ================================================================ set B (the A/B test): A plus two fixes, nothing else
+# ================================================================ set B: a record of the A/B test only (not shipped)
+# The user picked A (pass 1 as drawn): it is the shipped Lyra and the approved bar for the other heroes.
+# B was A plus two fixes; it is kept so the comparison can be rebuilt (present_ab.py), nothing else uses it.
 # 1. Clean faces: the down faces lose the ink pillars and brow bars (the face becomes skin with 1x2 SF2 eyes),
 #    and the hair parting above the forehead turns from ink to dark copper. In the side frames the one pillar
 #    through the face (the eye run down into the cheek) is cut back to a 1x2 eye.
@@ -230,9 +232,10 @@ def set_b():
 
 
 SETS = {"A": (FRAMES, PAL), "B": (set_b(), PAL_B)}
+SHIPPED = "A"  # the user's pick after the A/B test
 
 
-def build(which="A"):
+def build(which=SHIPPED):
     frames, _ = SETS[which]
     out = {k: finish(G.norm(v)) for k, v in frames.items()}
     out["left_a"] = G.mirror(out["right_a"])
@@ -240,7 +243,7 @@ def build(which="A"):
     return {k: out[k] for k in ORDER}
 
 
-def palette(which="A"):
+def palette(which=SHIPPED):
     return SETS[which][1]
 
 
