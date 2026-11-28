@@ -670,3 +670,10 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **Walk:** the front and back pairs bob 1 px with the feet swapped; the side pair is a stride and a pass.
 - **Measured:** 10 colours, ink share 44–52%, cluster 2.2 px. Height 24 with the flames.
 - `present_mon.py` entries may now set `mod` when the art id differs from the module name (not needed here: the sheet is `mon-lieutenant-pass1.png`, after the art id).
+
+### Giant crocodile (`mon_giant_crocodile.py`)
+
+- **Design:** `monsters.json` ("a river-lurker as long as a cart. It clamps, drags and rolls"; brute, Death Roll) and `c3-river.json` ("breaks the surface like a log that learned to hate"; it clamps onto Thump's leg and drags).
+- **The drawing:** river-mud olive in three tones with a cream belly. In profile it fills the frame's width from tail to snout, 10 rows high: scute bumps and ink studs down its back, a yellow eye on its bump, a long jaw of jagged teeth around a red mouth, short splayed legs with bone claws. From the front the snout comes at you down the frame, narrowing to two nostrils, with teeth jutting from both edges, eye bumps on the head and the forelegs splayed out to the sides. From behind, a spine ridge of ink studs runs from the small far head down a broad back to a tail that tapers toward you.
+- **Walk:** the legs alternate (the near pair steps a column forward in profile; one foreleg lifts in front, one hind leg from behind) and the tail swings: its tip lifts in profile, and from behind it swings out to one side and back.
+- **Measured:** 5–9 colours (the front and back views show no belly or mouth), ink share 46–49%, cluster 2.4 px. Height 13–21: the profile is 13 rows, the lowest of anything drawn.

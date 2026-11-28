@@ -172,6 +172,17 @@ MONSTERS = {
             "The spear isn't drawn: the sprite carries the sword his abilities name.",
         ],
     },
+    "giant-crocodile": {
+        "name": "Giant Crocodile", "study": "lizardman",
+        "note": "An original river-lurker, long and low: in profile it fills the frame from tail to snout, ink-studded scutes down its back, a yellow eye on a bump, a cream belly, jagged teeth along a long jaw, short splayed legs. From the front the snout comes at you down the frame; from behind, a spine ridge down to a swinging tail.",
+        "sources": [
+            "monsters.json: a river-lurker as long as a cart. It clamps, drags and",
+            "  rolls; whatever it holds goes under. Brute; Death Roll (may Root).",
+            "c3-river: the first crocodile breaks the surface like a log that learned",
+            "  to hate. A crocodile clamps onto Thump's leg and drags.",
+            "Mud olive and cream, where the giant snake beside it is green and gold.",
+        ],
+    },
 }
 
 
