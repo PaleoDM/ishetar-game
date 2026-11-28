@@ -171,6 +171,11 @@ HEROES = {
                "Repainted after his map sprite: a crest of four lichen-tipped fronds and a mossy sage head where the plumed helmet was, white lichen beard strands past the cheek, "
                "bark armour and pauldrons where the black plates were, a straw reed kilt, stubby fungal legs, the bark staff with its red toadstool cap. "
                "Attack: the staff raised over his head toward the enemy. Cast (healing word): the staff held high, motes of light."),
+    "sombra": ("Sombra attack-scene sprite, guest look, reskin pass 1 (96x96, facing left, three-quarters from behind). "
+               "Base body: Shining Force II Slade, thief row (pose and proportions only)",
+               "Repainted after her guest map sprite: a slate cat's head with pointed ears (the far one pink inside), a cheek sliver with a gold eye and whiskers, her hood down and bunched at the neck, "
+               "the umber robe to the knee with a gold hem, slate fur arms and bare paws, dark trousers, her tail; a slim sword with a gold guard (P-19). "
+               "Attack: the thrust, with her own deeper lunge. Cast (magic missile): the idle body, three darts of gold light."),
 }
 
 if __name__ == "__main__":

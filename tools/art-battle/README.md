@@ -226,3 +226,40 @@ Further from Luke than most pairs of different characters, as expected, since on
 - **The attack's own pose (the D-103 overlap fix, built in from the start):** the front foot 4 px forward, the back foot 5 px back, the body leaning 8 px toward the enemy, and a new shadow. Before it, the attack sat at 0.59 and 0.22.
 - **Cluster:** 3.0–3.8 px, over SF2's p90 (3.0): the fronds, the dome and the cream legs are broad.
 
+## Provenance: Sombra, guest look, pass 1 (D-103)
+
+**Base:** Shining Force II, Slade, the thief row (`art-reference/sf2/full/slade.png`). These are the bare-handed frames; SF2 lays its knives over the thief as separate sprites.
+
+| Sombra frame | Base sprite |
+|---|---|
+| idle | Slade 0 (the thief's crouched stance, both hands up and clawed) |
+| attack (key) | Slade 3 (the lunge, the far arm thrust forward) |
+| cast | Slade 0's body, the far paw loosing the spell |
+
+**Why Slade:** her guest file makes her "quick on her feet and quicker with a blade", and P-19 recommends giving the guest a blade. The thief is SF2's lithe bladesman, crouched and quick; the robed mages (Kazin, Tyrin) stand still and Kazin is already Rooker's base. The rat's long ears and tail also give a cat's head and tail somewhere to sit.
+
+**Kept from the base:** the crouched stance and the lunge, the slim proportions, the arms' poses.
+
+**Repainted or drawn new:**
+- **Palette:** 12 colours after her guest map sprite (the slate fur, the umber robe, gold), on the Mega Drive's 8 levels. The fur's middle is also the trousers and the blade's shade; the gold shade is the belt and the guard's dark. Only the ink is shared with the base.
+- **Head:** a cat's head from behind, drawn new: a round slate skull lit on the crown, two pointed ears (the far one pink inside), the cheek's sliver at the front with a gold eye corner and a pink nose tip, two white whiskers. It replaces the rat's head and round ears.
+- **Robe:** the green tunic becomes her umber robe, flat-filled with the base's inner lines removed, lengthened to the knee over the trousers, lit on the left with a dithered shadow side, my own folds and a gold hem. Her hood is down, bunched at the neck in a roll of umber.
+- **Arms:** slate fur, flat-filled and re-lit with new creases; the blue gloves become bare paws. The sleeves are the robe's umber.
+- **Trousers and feet:** dark slate trousers re-lit with new folds; bare slate paws.
+- **Tail:** a slate tail curling up behind her, code-drawn.
+- **Blade:** a slim straight sword, code-drawn: a white edge, the steel's shade on the other side, a gold crossguard and grip, held up in her near paw at idle and thrust at the enemy in the attack.
+- **Cast (magic missile):** three darts of gold light from her open far paw.
+- **Shadow:** new (2 rows in the attack).
+
+**Measured** (`python3 -I measure.py sombra`):
+
+| Frame | Silhouette IoU vs base | Ink IoU vs base |
+|---|---|---|
+| idle (Slade 0) | 0.64 | 0.17 |
+| attack (Slade 3) | 0.62 | 0.16 |
+| cast (Slade 0) | 0.62 | 0.16 |
+
+- **All three:** inside the range for an SF2 character's closest other character in a similar pose.
+- **The attack's own pose (the D-103 overlap fix):** the body leaning 7 px further into the thrust, the front foot 3 px forward, the arms and feet re-lined, and a shallow new shadow. It was 0.66 and 0.27; most of the shared ink was the base's deep shadow under the stride.
+- **Cluster:** 3.6–4.4 px, over SF2's p90 (3.0): the robe, the skull and the fur arms are broad.
+
