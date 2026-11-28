@@ -465,3 +465,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.04, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.04, against 0.13-0.29 (min 0.10): further from Taya than any two SF2 faces are from each other, as her palette is light and her outline mostly the hair's and hat's own tones.
 - **Density:** mean cluster 4.2 px, 449 one-pixel clusters. **Contrast:** the luminance spread is 61.5, under SF2's p10 (64.8) and inside its range.
+
+## Provenance: Sylvari, pass 1 (D-103, by hand; Chapter 4, restored)
+
+**Base:** Shining Force II, Elric, `art-reference/sf2/full/elric.png`, not mirrored. No character art exists. The story frees her (`c4-cellar.json`; `npcs.json`: "a medusa for years and an elf again. Keeps the shrine, and the books"), and every line she speaks comes after, so the portrait is the restored elf. The design follows the stand-in palette (`sylvari`: silver hair, tan skin, a sea-blue robe, silver trim), her cursed map sprite's faded sea-blue robe and silver collar (the moon's half of the sun-and-moon shrine), and her keeping of the books.
+
+**Kept from the base (construction only):**
+- a mass across the crown at the top of the frame (Elric's hat; here her braid), long silver hair down the near side to the frame's foot
+- the face set below it and turned toward the text box, the chin at row 53, long ears at the sides
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 14 colours of her own, after the stand-in. The robe's blue is her irises; the robe's shade is the night behind her; the hair's light is the collar and the moon; the skin's line is the spectacles' frame; white is the hair's sheen, the eye whites and the stars.
+- **Hair:** silver, swept back from the brow in strands over the skull, a thick braid coiled round the crown (hand-placed plaits along an arc, `pgrid.leaf`, leaning one way and then the other), a long lock down the near side in front of the shoulder, wisps across the brow, and one stray lock curling up out of the braid on the far side: a hair that still has a mind of its own. Elric wears a big green hat over loose silver hair.
+- **Ears:** long elf ears out at both sides, placed as leaves with the inner ear marked.
+- **Face:** an older elf woman's, kind and tired: soft silver brows, blue eyes under a soft lid, round bronze reading spectacles with a glint on each lens, a small nose, a grateful smile, a warm dither on the cheeks. Elric is a young man with big red eyes.
+- **Expressions:** the talking mouth (teeth, a dark interior) and the closed eyes (lids in skin, the lash a downward arc, behind the spectacles) are new drawings.
+- **Below:** the sea-blue robe with a silver collar and a crescent moon clasp. Elric wears a green cloak.
+- **Backdrop:** night over the shrine, a few stars. Elric's is a light field.
+
+**Measured** (`python3 -I measure.py out/sylvari-portrait.png --base elric`):
+- **Ink only (L < 30):** 0.06, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.22, against 0.13-0.29: the dark night falls under the cut where Elric's dark hat does.
+- **Density:** mean cluster 4.9 px, 352 one-pixel clusters. **Contrast:** the luminance spread is 75.4.
