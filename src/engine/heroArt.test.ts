@@ -92,6 +92,6 @@ describe('placeholder art by part', () => {
     const { characterArt } = await import('./art');
     expect(placeholderParts(characterArt('lyra'))).toEqual(['battle', 'face', 'portrait']);
     expect(placeholderParts(characterArt('azrael-winged'))).not.toContain('map');
-    expect(placeholderParts(characterArt('vicas'))).toContain('map');
+    expect(placeholderParts(characterArt('vicas'))).toEqual(['battle', 'face', 'portrait']); // Vicas's and Thump's map art is final too (D-121, D-122)
   });
 });
