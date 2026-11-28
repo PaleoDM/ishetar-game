@@ -660,3 +660,13 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **Mail:** a pass in `mon_ghast.py` lays the mail's shade on a checker over every interior mail pixel, so the coif reads as rings.
 - **Walk:** the front and back pairs bob 1 px with the feet swapped; the side pair is a stride and a pass. The curls rise 1 px in every B frame.
 - **Measured:** 11–12 colours. Ink share 41–50% (the cloak is a broad area, lighter on ink than SF2's heroes from behind), cluster 2.4 px.
+
+### Kareth's lieutenant (`mon_lieutenant.py`, art id `lieutenant`)
+
+- **Design:** `monsters.json` (`kareths-lieutenant`: "a flaming skeleton who never learned his captain had fallen"; boss; Ember Blade, "a burning sword in a dead hand", and Fireball; immune to burning) and `c2-stream.json` ("a legionnaire's skull rolls from the ash and clacks to attention").
+- **The drawing:** a skeleton (bone in three tones, every rib and joint split by ink) in a legionnaire's bronze helm with cheek guards and a crimson transverse crest, ember eyes in the skull's sockets, bronze pauldrons and greaves, and the crimson sash and strips of Kareth's banner. A burning sword is held upright in his right hand (its blade a yellow core between orange edges, a bronze guard) and a fireball burns in his left. Fire licks up behind the helm and flickers between the A and B frames.
+- **Layers:** the flames behind, then the body, then the sword arm and the fire hand, each outlined on its own. In profile the sword is held upright in front of his face and the fireball back at his hip.
+- **Assumption:** the stream drops his blackened spear (Verity's Edge, Kareth's relic), but his abilities name a sword, so the sprite carries the sword; the spear isn't drawn.
+- **Walk:** the front and back pairs bob 1 px with the feet swapped; the side pair is a stride and a pass.
+- **Measured:** 10 colours, ink share 44–52%, cluster 2.2 px. Height 24 with the flames.
+- `present_mon.py` entries may now set `mod` when the art id differs from the module name (not needed here: the sheet is `mon-lieutenant-pass1.png`, after the art id).

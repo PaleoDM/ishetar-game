@@ -4,6 +4,7 @@ and craft only. The sheet shows the sprite at 8x, 4x and 1x, on the grass patch,
 from, and the measure.py table (its ranges are the heroes'; a beast that is lower or simpler shows up there).
 
     python3 -I present_mon.py hellhound    ->  ishetar/.snaps/art/map/mon-hellhound-pass1.png
+    (an entry may set "mod" when the art id differs from the module name)
 
 The SF2 frames are read from the local enemy sheet at run time and only shown; the sheet lives in .snaps/.
 """
@@ -159,6 +160,18 @@ MONSTERS = {
             "Upright, coifed, violet and ember-eyed, where the ghoul crouches bald and green.",
         ],
     },
+    "lieutenant": {
+        "name": "Kareth's Lieutenant", "study": "skeleton",
+        "note": "An original flaming skeleton, the boss at the ford: a legionnaire's bronze helm with a crimson transverse crest, ember eyes in the skull, bronze pauldrons and greaves, the crimson sash and strips of Kareth's banner, a burning sword held upright in one hand and a fireball in the other, fire licking up behind the helm.",
+        "sources": [
+            "monsters.json: a flaming skeleton who never learned his captain had fallen.",
+            "  He knits himself back together every round until doused with holy water.",
+            "  Ember Blade (a burning sword in a dead hand); Fireball; immune to burning.",
+            "c2-stream: a legionnaire's skull rolls from the ash and clacks to attention.",
+            "  After: his blackened spear lies bright on the stones (Verity's Edge).",
+            "The spear isn't drawn: the sprite carries the sword his abilities name.",
+        ],
+    },
 }
 
 
@@ -205,7 +218,7 @@ def enemy_frames(name):
 
 def main(mon):
     h = MONSTERS[mon]
-    mod = importlib.import_module("mon_" + mon.replace("-", "_"))
+    mod = importlib.import_module("mon_" + h.get("mod", mon).replace("-", "_"))
     fr = mod.build()
     frames = [G.to_image(fr[k], mod.PAL) for k in mod.ORDER]
     hs = strip_of(frames)
