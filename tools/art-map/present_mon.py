@@ -61,6 +61,17 @@ MONSTERS = {
             "The rot and tarnish tie it to Vessan's palette; the eyes make it a hunter.",
         ],
     },
+    "imp": {
+        "name": "Imp", "study": "lesser-demon",
+        "note": "An original small flying devil: red skin, bone horns, yellow eyes, a fanged grin, a pot belly, claws, a stinger tail, crimson bat wings. Its walk is a flap over a detached shadow.",
+        "sources": [
+            "monsters.json: a small flying devil. Darts in, stings, and flits away.",
+            "  Skirmisher; flying.",
+            "c1-gate: \"Alarm! Devils at the South Gate! Imps, a swarm of them!\"",
+            "  Kivan: \"It stung me. It only stung a little.\"",
+            "The flap follows Luke's (wings up in A, down in B), as the winged Azrael does.",
+        ],
+    },
 }
 
 

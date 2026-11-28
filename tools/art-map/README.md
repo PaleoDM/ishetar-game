@@ -458,3 +458,11 @@ The monsters are drawn from scratch, not reskinned. The enemy sheets' 24×24 fra
 - **The drawing:** a white core in pale gold light, tarnished at the edge and mossy with rot (Vessan's own rot and tarnish), his blue glow, two dark eyes so it reads as a hunter, and flickering motes. In profile it streams a comet's tail of light.
 - **Flight:** the spark bobs 1 px over a small detached shadow, and the motes move between the A and B frames (a flicker). The back view is the front without its eyes.
 - **Measured:** 6 colours. Cluster 1.8 px and ink share 49%, both inside the heroes' p10–p90. Its area (138 px) is far under a hero's, as a small spark's should be.
+
+### Imp (`mon_imp.py`)
+
+- **Design:** from `monsters.json` (a small flying devil that darts in, stings and flits away) and the B1 alarm in `c1-gate.json` ("Imps, a swarm of them!"; Kivan's sting).
+- **The drawing:** red skin, bone horns, yellow eyes, a fanged grin, a pot belly, claws, dangling legs, a stinger tail and crimson bat wings.
+- **Flight:** the walk is a flap. The wings are raised in each pair's A frame and swept down in its B frame, as Luke's are, and the body rides 1 px lower on the downstroke, over a small detached shadow.
+- **Layers:** the body and wings are separately outlined layers, stacked as the winged Azrael is. Wings go behind the body from the front and in profile, and over its back from behind.
+- **Measured:** 6 colours. Ink share 50%, inside the heroes' p10–p90. Cluster 2.9 px (the membrane is flat crimson). Area 188 px, a small devil's.
