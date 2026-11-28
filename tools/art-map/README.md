@@ -992,3 +992,20 @@ The Firewatch island: the guest hero, the sky-ship's triton guards and captain, 
 - **The shadow:** a small dark-violet curl with lavender glints and a white spark, its own layer, beside his left hand (the viewer's right from the front, the left from behind); in profile the near arm (its own layer) holds the palm out and the shadow curls up off it. Tyrin's staff is gone.
 
 **Measured:** silhouette IoU 0.69–0.82 and ink IoU 0.25–0.29 against Tyrin r0, inside the range for two different SF2 characters. 10 colours, ink share 43% (39–47; under SF2's p10 of 47%), cluster 2.7 px, highlight L 248.
+
+### Dagas (`npc_dagas.py`), the Tidemark's blade
+
+**Base:** Gerhalt, row 1 (the armoured knight holding a blade upright). The down and up pairs run low then high, the stepping foot swapping; the side pair is a pass (high) then a stride (low).
+
+**Design sources:** `npcs.json` ("A triton guard of Tidemark Janus, sent to sail with the ship. One hand stays on the trident and one on the rail."), canon-reference (S21), `c7-ship.json` ("Dagas. The Tidemark's blade, on loan to a ship that does not belong to him.").
+
+**Assumptions (P-34; no pronouns in the sources, none used here):** a triton drawn as D&D's: sea-teal skin, fin ears and a fin of skin along the crown, dark blue-green hair swept back. The trident is the content's; the scale mail, gold pauldrons and belt, bare legs and webbed feet are mine. The placeholder's sea-blue gear is pushed a step deeper and bluer so the skin reads apart from it. Drawn as an armoured guard, so Dagas and Uthe have different builds.
+
+**Kept from the base:** the upright guard's stance, the weapon held upright on the viewer's left from the front (Gerhalt's blade), the broad shoulders, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** Gerhalt's beast head is gone. A rounded cap of hair lit across the crown, the skin fin standing up through it from brow to nape (from behind it runs down the back of the head), fin ears flaring out at eye level; Lyra A's face in sea-teal.
+- **Body:** deep sea-blue scale mail with ink scale lines, lit by `mon_kit.light()`, gold pauldrons parted from the chest by ink, a gold belt with a buckle, a scale tasset split between the legs, bare legs to webbed feet.
+- **Trident:** three steel tines on a gold collar and a brass shaft, its own layer, upright in the hand on the viewer's left (the right from behind); in profile the near arm (its own layer) holds it upright in front, the tines above the brow.
+
+**Measured:** silhouette IoU 0.57–0.67 and ink IoU 0.24–0.34 against Gerhalt r1, inside the range for two different SF2 characters (the side frames sit under the silhouette's p10 of 0.63 and over its minimum of 0.54: Gerhalt's side frames carry his blade forward and low). 11 colours, ink share 50% (47–52), cluster 3.4 px (over SF2's p90: the mail and the skin of the legs), highlight L 236.

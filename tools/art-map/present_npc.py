@@ -418,6 +418,20 @@ NPCS = {
             "  game's placeholder; the eye of Ioun and the shadow in the hand are mine.",
         ],
     },
+    "dagas": {
+        "name": "Dagas", "base": ("gerhalt", 1), "base_name": "Gerhalt (the armoured knight, blade upright)",
+        "note": "Dagas, triton guard of Tidemark Janus: sea-teal skin, a fin of skin along the crown and fin ears, dark blue-green hair swept back, deep sea-blue scale mail with gold pauldrons and belt, bare legs to webbed feet, a steel-tined trident upright in one hand.",
+        "sources": [
+            "canon-reference: Dagas, Uthe, triton guards serving Tidemark Janus (S21).",
+            "npcs.json: a triton guard of Tidemark Janus, sent to sail with the ship. One",
+            "  hand stays on the trident and one on the rail.",
+            "c7-ship: \"Dagas. The Tidemark's blade, on loan to a ship that does not",
+            "  belong to him.\"",
+            "No portrait exists: a fresh design (P-34: sex and look open, no pronouns).",
+            "  The trident is from npcs.json; blue gear, teal skin and gold follow the",
+            "  game's placeholder. Drawn as an armoured guard, apart from Uthe's robe.",
+        ],
+    },
 }
 
 
