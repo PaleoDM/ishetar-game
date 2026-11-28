@@ -139,3 +139,36 @@ def fill_cols(rows, key, cols, y0):
                     raise ValueError("no strand tone for %r at %d,%d" % (key, x, y))
                 r[x] = s[y - y0]
     return ["".join(r) for r in g]
+
+
+def dither(rows, keys):
+    """Hand-placed dither: each key in `keys` maps to a pair (a, b) and becomes a 50% checker of the two,
+    a on even (x + y), b on odd. SF2 shades skin, cloth and backdrop seams this way."""
+    if not keys:
+        return rows
+    return ["".join(keys[ch][(x + y) % 2] if ch in keys else ch for x, ch in enumerate(r))
+            for y, r in enumerate(rows)]
+
+
+def grid(text, w=W, h=H):
+    """Rows written in groups (spaces are dropped), each line optionally led by its row number. One run
+    'k~' per row may stand for as many 'k' as the row needs to reach the width."""
+    rows = []
+    for line in text.strip("\n").split("\n"):
+        line = line.strip()
+        if not line:
+            continue
+        head, _, rest = line.partition(" ")
+        if head.isdigit() and rest:
+            line = rest
+        s = line.replace(" ", "")
+        if "~" in s:
+            i = s.index("~")
+            k = s[i - 1]
+            s = s[:i - 1] + k * (w - (len(s) - 2)) + s[i + 1:]
+        if len(s) != w:
+            raise ValueError("row %d is %d wide, want %d: %r" % (len(rows), len(s), w, s))
+        rows.append(s)
+    if h is not None and len(rows) != h:
+        raise ValueError("%d rows, want %d" % (len(rows), h))
+    return rows

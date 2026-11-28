@@ -5,7 +5,8 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | File | What it does |
 |---|---|
 | `lyra.py` (one per character) | The portrait: a palette, `BASE` (hair, face, ears, neck, clothes as a 64-row grid) and feature stamps (brows, eyes, nose, mouth, freckles) pasted per expression. Writes `out/<key>-portrait.png` (neutral, talking, eyes closed). `python3 -I lyra.py neutral` prints one expression as ruled ASCII. |
-| `pgrid.py` | Grids to pixels: parse, stamps, patches, the banded backdrop with dithered seams, previews, ruled ASCII, and `fill_cols`: hair and beard strands drawn one column at a time into a placeholder mass. |
+| `pgrid.py` | Grids to pixels: parse, stamps, patches, the banded backdrop with dithered seams, previews, ruled ASCII, and `fill_cols`: hair and beard strands drawn one column at a time into a placeholder mass. `grid` reads rows typed in groups of eight (spaces dropped); `dither` turns hand-placed dither keys into a 50% checker of two palette tones. |
+| `harness.py` | The run harness for the Chapter 1 portraits (`meris.py` on): frames, images, the strip and the ASCII view. It draws nothing. |
 | `sheet.py` | Finds and reads the three portraits on a full SF2 sheet (`art-reference/sf2/full/`), as keyed grids or images. It reads the local reference at run time and stores no SEGA pixels. |
 | `study.py` | The measurements behind the grammar doc. `study.py masks` draws the hand labels for checking. |
 | `measure.py` | Colours, contrast, dark share, cluster size, single-pixel count and the expression diffs, each beside the range of SF2's 23 faces. `--base sarah:m` adds the dark-line overlap with the base (`:m` = mirrored), beside the overlap of two different SF2 faces. |
@@ -13,7 +14,7 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | `draft.py` | Lays out Lyra's large masses (hair, face, ears) as a first grid. It's the starting block that was pasted into `lyra.py` and then edited by hand. |
 | `snes.py` | A stand-in dialogue box for review sheets. It uses the real layout from `src/ui/dialogue.ts`, the window frame and fill rules, and the game font parsed from `src/art/font.ts`, all read at run time. |
 | `present.py` | The review sheet: `python3 -I present.py lyra` writes `.snaps/art/portrait/lyra-portrait-pass1.png` (outside git), with the measure table and the base-overlap check. |
-| `cmp.py` | Scratch check while drawing: the base beside ours at 8x and 2x. |
+| `cmp.py` | Scratch check while drawing: `python3 -I cmp.py meris` puts the base beside ours at 6x and 2x and prints the measure rows and the base overlap. |
 
 ## Provenance: Lyra, pass 1 (D-103)
 
@@ -153,3 +154,24 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 **Measured** (`python3 -I measure.py out/miss-tibbets-portrait.png --base jaro:m`):
 - **Ink only (L < 30):** 0.00, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.20, against 0.13-0.29.
+
+## Provenance: Meris, pass 1 (D-103, by hand; Chapter 1)
+
+**Base:** Shining Force II, Sheela, `art-reference/sf2/full/sheela.png`, not mirrored (her face already turns toward the text box).
+
+**Kept from the base (construction only):**
+- a three-quarter head turned toward the text box, the crown cut by the top edge
+- hair out to the near edge, the near ear at the side, the chin low (row 57)
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of her own, after the map sprite: brown hair, teal shawl, rust dress, cream swaddling. The hair's light is the skin's deep shadow and the dress; the hair's mid is the skin's line; the shawl's light is the backdrop's lower band.
+- **Hair:** long, wavy and brown, parted near the middle with the scalp showing, the forehead open with two loose strands across it. The crown's locks are typed by hand; the long locks are hand-typed lock profiles shifted by a wave as they fall, so the strand lines ripple, ending in tips over the shawl. Sheela has heavy straight bangs and short hair.
+- **Face:** a tired young mother's: worried brows raised and pinched at the inner ends, dark brown eyes with a tired line under them, wind-burn dithered on the cheeks, a down-turned mouth. Sheela is a confident fighter with narrowed eyes.
+- **Expressions:** the talking mouth (teeth, a dark interior, the lower lip) and the closed eyes (lids, a crease, the lash a downward arc) are new drawings.
+- **Below the jaw:** the teal shawl over both shoulders, the rust dress's neckline, and Ellie's swaddling at the lower right corner, from the character art and the map sprite.
+- **Backdrop:** a pale storm sky over the shawl's teal, after the character art's hills.
+
+**Measured** (`python3 -I measure.py out/meris-portrait.png --base sheela`):
+- **Ink only (L < 30):** 0.02-0.03, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.14-0.15, against 0.13-0.29.
+- **Density:** mean cluster 3.7 px, 467 one-pixel clusters (SF2: 2.3-5.3 px, 296-667).
