@@ -750,3 +750,17 @@ The tile pass left the den entrance as a brown square beside a grey one: one `c`
 - **The drawing:** a rock mass with an arched opening facing west, toward the road. The dark deepens from the cave floor's brown at the lip to black at the back; a dark band runs under the overhang, with a lit lip on its edge. On the threshold, a scorch and a few outlined bones and a skull: the hellhounds' den.
 - **Colours:** 18 across the object, 8–14 in each 24×24 cell (the tile rule is at most 15 per tile).
 - **Seen:** on the real map with the exported tiles and their edges, before and after, at 2x, in the draft sheet.
+
+## Chapter 5, pass 1 (D-103)
+
+The palace at Emberspost and the Goldwarren. Characters are drawn the Chapter 1 way (an SF2 base body for pose, proportions and walk, everything that makes the character repainted); monsters are original designs on `mon_kit.py`. Left frames mirror right ones. Sheets in `.snaps/art/map/`.
+
+### Lady Rowena, the guest look (`npc_rowena.py`, `GUEST_PAL`; art id `rowena-guest`)
+
+Rowena fights with the party in the palace garden (`heroes/lady-rowena.json`, `encounters/palace-garden.json`). Checked beside Lyra and Azrael on grass at 1x, the Chapter 1 sprite lost her head, the first night's known weakness: near-black locs and dark skin inside black ink, and the locs' checker read as a mail coif. Two drawing faults made it worse, so this is a palette fix plus two shared fixes, not a palette swap alone:
+
+- **The front face was off-centre.** In the down frames the crown, fringe and eye row sat a column left of the body (centred on 12, the chin and body on 13), so a lock covered her right cheek and the face read as a slit. The head's rows 1–7 are redrawn centred on 13 with Lyra A's face (`#S#S#S#` eye row, `#S#s#S#` under it, `#sSs#` chin).
+- **The locs hang as strands.** `strands()` gives every locs pixel the lit tone on odd columns and the dark on even ones, after the outline and before the mirror, so the hair runs in vertical ropes instead of a checker.
+- **`GUEST_PAL`:** the locs become a deep navy with a blue sheen (`h` `#2A3A6C`, `H` `#5C74B4`), the 16-bit way of drawing black hair; the skin comes up one step (`S` `#C08A5A`, `s` `#7C4A30`) so the face is the lightest thing on her head. The plate, tabard and gold are unchanged.
+
+The two drawing fixes are shared, so the Chapter 1 NPC (`PAL`) changes too: same face fix and strands, its own near-black locs. Its sheet `npc-rowena-pass1.png` was rewritten. **Measured (guest):** silhouette IoU 0.59–0.75 and ink IoU 0.24–0.28 against Lemon r0 (unchanged, inside the range for two different SF2 characters), 11 colours, ink share 44% (the back view 37%, just under SF2's minimum, as before), cluster 2.2 px.

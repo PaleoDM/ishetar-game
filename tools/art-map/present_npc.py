@@ -232,6 +232,24 @@ NPCS = {
             "  has one); her upper body shares her sister's base so the two read as a pair.",
         ],
     },
+    # Chapter 5 (pass 1)
+    "rowena-guest": {
+        "name": "Lady Rowena (guest)", "module": "npc_rowena", "pal": "GUEST_PAL",
+        "base": ("lemon", 0), "base_name": "Lemon (the plate knight)",
+        "portrait": os.path.join(PORTRAITS, "Rowena Portrait.png"),
+        "note": "Rowena as Chapter 5's guest hero ('rowena-guest'): the Chapter 1 sprite with its locs redrawn as hanging strands in a deep navy with a blue sheen, her skin a step lighter, and the front face recentred on the body, so her head reads apart from the ink beside the heroes at 1x.",
+        "sources": [
+            "heroes/lady-rowena.json: a paladin of the Lawbearer and Ishetar's voice to the",
+            "  Empire. The palace garden's guest: she wards, she heals, and she stands",
+            "  where her cousins are. Art id rowena-guest.",
+            "encounters/palace-garden: Rowena fights with the party, level 5.",
+            "The first pass's weakness (NIGHT-SUMMARY): dark skin and near-black locs in",
+            "  black ink; the head read as a dark mass. The locs' checker read as mail.",
+            "Fix: palette (GUEST_PAL) and two drawing fixes shared with the NPC: the",
+            "  locs as strands, and the down face recentred (its top half sat a column",
+            "  left of the body, so hair covered one cheek).",
+        ],
+    },
     "sombra-guest": {
         "name": "Sombra (guest)", "module": "npc_sombra", "pal": "GUEST_PAL",
         "base": ("kazin", 0), "base_name": "Kazin (the hooded mage)",
