@@ -596,3 +596,26 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.04-0.05, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.16, against 0.13-0.29.
 - **Density:** mean cluster 4.8 px (just over SF2's p90, 4.7), 429 one-pixel clusters. **Contrast:** the luminance spread is 69.6.
+
+## Provenance: High Priest Hiccup, pass 1 (D-103, by hand; Chapters 5-6)
+
+**Base:** Shining Force II, Rohde, `art-reference/sf2/full/rohde.png`, not mirrored. No character art exists; the design follows his map sprite (`npc_hiccup.py`: a raised violet hood, bushy white brows, a big nose, a long white beard, a gold stole, a raven on his staff) and the canon: the gnome High Priest of the Raven Queen, the one healer in the palace the party can trust with a bed ("The Raven Queen keeps this temple open to anyone who is tired. Sit down.").
+
+**Kept from the base (construction only):**
+- an old man's head filling the frame under a cap cut by the top edge that comes down to the brow (here the hood)
+- small eyes under heavy brows (rows 23-26), a big nose at the centre, a great moustache and beard filling the lower half
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of his own, after the map sprite. The beard's shade is the skin's line; the robe's deepest violet is the raven and his irises; the hood's lit violet is the raven's sheen; the skin's shadow is the ruddy nose; white is the beard, the brows, the raven's eye and the catchlights. The ink is a violet-black.
+- **Hood:** violet, cut by the top edge and falling to the shoulders, its opening a rounded arch; a rolled rim lit on the near side, then the cloth in bands following the opening with a fold line every few pixels, lit on the near side and the crown, the far side in shade, single dabs breaking the bands (`weave()`), and its shadow across the brow. Rohde wears a white cap and goggles.
+- **Face:** a gnome's, kind and tired: bushy white brows tufted at the outer ends, small dark eyes crinkled at the corners, a big round ruddy nose lit on the near side, furrows across the brow, a warm dither on the cheeks.
+- **Beard and moustache:** white, the moustache two drooping wings, the beard locks placed by hand back to front (`pgrid.leaf`), fanning to the frame's foot with varied widths and lengths, the far side and the foot a step darker, strand ends breaking the locks. Rohde's is a dark green moustache and beard.
+- **Expressions:** the talking mouth (teeth, a dark interior, under the moustache) and the closed eyes (lids in skin, the lash a line) are new drawings.
+- **The raven:** from his staff, on his far shoulder: a black bird with a violet sheen, a white eye and a gold beak, looking toward the text box.
+- **Below:** the violet robe under the beard and the gold stole down both sides.
+- **Backdrop:** the temple at dusk, slate with a band of candle-smoke light. Rohde's is a light field.
+
+**Measured** (`python3 -I measure.py out/hiccup-portrait.png --base rohde`):
+- **Ink only (L < 30):** 0.08-0.10, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.16-0.18, against 0.13-0.29.
+- **Density:** mean cluster 5.3 px and 302 one-pixel clusters, both outside SF2's p10-p90 (smooth: the hood's bands and the beard's locks are broad). **Contrast:** the luminance spread is 72.1.
