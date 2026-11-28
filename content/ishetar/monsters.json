@@ -1275,5 +1275,227 @@
     "immune": [
       "poisoned"
     ]
+  },
+  {
+    "id": "druid-shaman",
+    "name": "Druid Shaman",
+    "level": 8,
+    "profile": "caster",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "druid-shaman",
+    "stats": {
+      "maxHp": 50,
+      "maxMana": 16,
+      "attack": 6,
+      "defense": 14,
+      "magic": 17,
+      "resilience": 4,
+      "speed": 3
+    },
+    "abilities": [
+      "chain-lightning",
+      "druid-staff"
+    ],
+    "traits": [],
+    "drops": "trust-drops",
+    "description": "A shaman of the Trust's camp, who sold the forest's voice to the machines. At the last breath she turns to an owl and goes.",
+    "fleesAtZero": true
+  },
+  {
+    "id": "chain-devil",
+    "name": "Chain Devil",
+    "level": 8,
+    "profile": "guard",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "chain-devil",
+    "stats": {
+      "maxHp": 52,
+      "maxMana": 0,
+      "attack": 9,
+      "defense": 15,
+      "magic": 11,
+      "resilience": 3,
+      "speed": 2
+    },
+    "abilities": [
+      "chain-lash",
+      "devil-claw"
+    ],
+    "traits": [],
+    "drops": "trust-drops",
+    "description": "A devil in a spiked cage of its own chains, kept in the cellar for the blood and loosed when the blood was found."
+  },
+  {
+    "id": "trust-sellsword",
+    "name": "Trust Sellsword",
+    "level": 8,
+    "profile": "hunter",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "trust-sellsword",
+    "stats": {
+      "maxHp": 28,
+      "maxMana": 0,
+      "attack": 9,
+      "defense": 13,
+      "magic": 11,
+      "resilience": 2,
+      "speed": 3
+    },
+    "abilities": [
+      "sellsword-crossbow",
+      "sellsword-blade"
+    ],
+    "traits": [],
+    "drops": "trust-drops",
+    "description": "A blade for hire in a pine-green coat. The contract said nothing about a cellar."
+  },
+  {
+    "id": "goliath-soldier",
+    "name": "Goliath Soldier",
+    "level": 9,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "goliath-soldier",
+    "stats": {
+      "maxHp": 34,
+      "maxMana": 0,
+      "attack": 10,
+      "defense": 15,
+      "magic": 11,
+      "resilience": 3,
+      "speed": 2
+    },
+    "abilities": [
+      "goliath-greatsword"
+    ],
+    "traits": [],
+    "drops": "harsk-drops",
+    "description": "A goliath of the Vohn household guard, still wearing the livery. The house pays well and asks nothing."
+  },
+  {
+    "id": "goliath-marksman",
+    "name": "Goliath Marksman",
+    "level": 9,
+    "profile": "hunter",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "goliath-soldier",
+    "stats": {
+      "maxHp": 28,
+      "maxMana": 0,
+      "attack": 10,
+      "defense": 14,
+      "magic": 12,
+      "resilience": 3,
+      "speed": 3
+    },
+    "abilities": [
+      "goliath-bolt",
+      "goliath-greatsword"
+    ],
+    "traits": [],
+    "drops": "harsk-drops",
+    "description": "A goliath with a crossbow she can load with one hand. The household does not hire anyone it cannot afford to lose."
+  },
+  {
+    "id": "callista-vohn",
+    "name": "Lady Callista Vohn",
+    "level": 9,
+    "profile": "brute",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "callista-vohn",
+    "stats": {
+      "maxHp": 62,
+      "maxMana": 6,
+      "attack": 11,
+      "defense": 16,
+      "magic": 12,
+      "resilience": 4,
+      "speed": 3
+    },
+    "abilities": [
+      "callista-blade",
+      "callista-sweep"
+    ],
+    "traits": [],
+    "drops": "harsk-drops",
+    "description": "A goliath noblewoman who speaks for the Guildmasters and has the sword to be heard. She has already punished one servant in front of the house."
+  },
+  {
+    "id": "corrupted-wolf",
+    "name": "Corrupted Wolf",
+    "level": 8,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "corrupted-wolf",
+    "stats": {
+      "maxHp": 18,
+      "maxMana": 0,
+      "attack": 9,
+      "defense": 14,
+      "magic": 12,
+      "resilience": 1,
+      "speed": 4
+    },
+    "abilities": [
+      "wolf-bite"
+    ],
+    "traits": [],
+    "drops": "beast-drops",
+    "description": "A wolf with red in the eyes and a cough that is not natural. The blood has been in the river."
+  },
+  {
+    "id": "corrupted-boar",
+    "name": "Corrupted Boar",
+    "level": 8,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "corrupted-boar",
+    "stats": {
+      "maxHp": 38,
+      "maxMana": 0,
+      "attack": 9,
+      "defense": 14,
+      "magic": 12,
+      "resilience": 2,
+      "speed": 2
+    },
+    "abilities": [
+      "boar-gore"
+    ],
+    "traits": [],
+    "drops": "beast-drops",
+    "description": "A boar the size of a cart, which has been driven off the woods and into the road."
+  },
+  {
+    "id": "corrupted-bear",
+    "name": "Corrupted Bear",
+    "level": 8,
+    "profile": "guard",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "corrupted-bear",
+    "stats": {
+      "maxHp": 46,
+      "maxMana": 0,
+      "attack": 9,
+      "defense": 16,
+      "magic": 12,
+      "resilience": 3,
+      "speed": 1
+    },
+    "abilities": [
+      "bear-maul"
+    ],
+    "traits": [],
+    "drops": "beast-drops",
+    "description": "A bear that has drunk where the machines drain. It will fight until it falls, and Thump would very much rather it didn't."
   }
 ]

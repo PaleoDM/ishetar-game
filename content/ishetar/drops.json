@@ -548,5 +548,55 @@
         "weight": 1
       }
     ]
+  },
+  {
+    "id": "trust-drops",
+    "chance": 0.35,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 3
+      },
+      {
+        "item": "ether",
+        "weight": 2
+      },
+      {
+        "item": "antidote",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "harsk-drops",
+    "chance": 0.35,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 2
+      },
+      {
+        "item": "ether",
+        "weight": 2
+      },
+      {
+        "item": "antidote",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "beast-drops",
+    "chance": 0.25,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 3
+      },
+      {
+        "item": "antidote",
+        "weight": 2
+      }
+    ]
   }
 ]

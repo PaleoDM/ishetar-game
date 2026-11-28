@@ -1,0 +1,111 @@
+{
+  "id": "manor-harsk",
+  "name": "Manor Harsk",
+  "backdrop": "field",
+  "music": "battle",
+  "rows": [
+    "WWWWWWWWWWWWWWWW",
+    "W______________W",
+    "WWWWDWWWWWWDWWWW",
+    "W______________W",
+    "W__r_______r___W",
+    "W____RR____R___W",
+    "W______________W",
+    "W__r____RR_r___W",
+    "W______________W",
+    "WWWDWWWWWWWWDWWW",
+    "W______________W",
+    "WWWWWWWWWWWWWWWW"
+  ],
+  "heroStarts": [
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 6
+    },
+    {
+      "x": 3,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 7
+    },
+    {
+      "x": 1,
+      "y": 6
+    }
+  ],
+  "difficulty": "normal",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 9
+    },
+    {
+      "hero": "azrael",
+      "level": 9
+    },
+    {
+      "hero": "lyra",
+      "level": 9
+    },
+    {
+      "hero": "thump",
+      "level": 9
+    },
+    {
+      "hero": "rooker",
+      "level": 9
+    },
+    {
+      "hero": "drev",
+      "level": 9
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "callista-vohn",
+      "x": 12,
+      "y": 6,
+      "awake": true,
+      "tag": "callista"
+    },
+    {
+      "monster": "goliath-soldier",
+      "x": 10,
+      "y": 4,
+      "awake": true,
+      "tag": "goliath"
+    },
+    {
+      "monster": "goliath-soldier",
+      "x": 10,
+      "y": 8,
+      "awake": true,
+      "tag": "goliath"
+    },
+    {
+      "monster": "goliath-marksman",
+      "x": 13,
+      "y": 4,
+      "awake": true,
+      "tag": "goliath"
+    },
+    {
+      "monster": "goliath-marksman",
+      "x": 13,
+      "y": 8,
+      "awake": true,
+      "tag": "goliath"
+    }
+  ],
+  "waves": []
+}

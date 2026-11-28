@@ -1,0 +1,124 @@
+{
+  "id": "drev",
+  "name": "Drev",
+  "className": "Castellan",
+  "moveType": "armored",
+  "art": "drev-guest",
+  "poolName": "Ki",
+  "guest": true,
+  "description": "The Trust's castellan, who turned on his orders to save his family. Harsk's guest: he fights from the front, trips what he cannot outrun, and has no illusions about the house he is breaking into.",
+  "growth": [
+    [
+      21,
+      6,
+      5,
+      13,
+      12,
+      3,
+      0
+    ],
+    [
+      25,
+      7,
+      6,
+      14,
+      12,
+      3,
+      0
+    ],
+    [
+      28,
+      8,
+      6,
+      14,
+      12,
+      4,
+      0
+    ],
+    [
+      32,
+      9,
+      7,
+      15,
+      13,
+      4,
+      0
+    ],
+    [
+      35,
+      10,
+      7,
+      15,
+      13,
+      4,
+      0
+    ],
+    [
+      39,
+      10,
+      8,
+      16,
+      13,
+      5,
+      1
+    ],
+    [
+      42,
+      11,
+      8,
+      16,
+      13,
+      5,
+      1
+    ],
+    [
+      46,
+      12,
+      9,
+      17,
+      14,
+      5,
+      1
+    ],
+    [
+      49,
+      13,
+      9,
+      17,
+      14,
+      6,
+      1
+    ],
+    [
+      53,
+      14,
+      10,
+      18,
+      14,
+      6,
+      1
+    ]
+  ],
+  "learnset": [
+    {
+      "level": 1,
+      "ability": "strike"
+    },
+    {
+      "level": 1,
+      "ability": "cunning-strike"
+    },
+    {
+      "level": 2,
+      "ability": "patient-defense"
+    },
+    {
+      "level": 4,
+      "ability": "expose-weakness"
+    },
+    {
+      "level": 6,
+      "ability": "stunning-strike"
+    }
+  ]
+}

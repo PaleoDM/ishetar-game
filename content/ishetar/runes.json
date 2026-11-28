@@ -40,5 +40,12 @@
     "stat": "magic",
     "amount": 1,
     "description": "+1 Magic. Warm to the touch, scratched into the lantern's base on Firewatch hill, the place a good man lit his own light."
+  },
+  {
+    "id": "rune-of-the-ledger",
+    "name": "Rune of the Ledger",
+    "stat": "attack",
+    "amount": 1,
+    "description": "+1 Attack. Pressed into the cover of Tolvane's own account book, where the Timbermaster tallied the camp's blood against the camp's timber."
   }
 ]

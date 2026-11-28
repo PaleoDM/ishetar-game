@@ -1,0 +1,96 @@
+{
+  "id": "logging-road",
+  "name": "The Logging Road",
+  "backdrop": "forest",
+  "music": "battle",
+  "rows": [
+    "TTTTTTTTTTTTTTTT",
+    "T..............T",
+    "T..rr..ff......T",
+    "T..............T",
+    "T....R.........T",
+    "T..............T",
+    "T..f....rr.....T",
+    "T..............T",
+    "T..............T",
+    "TTTTTTTTTTTTTTTT"
+  ],
+  "heroStarts": [
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 6
+    }
+  ],
+  "difficulty": "normal",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 8
+    },
+    {
+      "hero": "azrael",
+      "level": 8
+    },
+    {
+      "hero": "lyra",
+      "level": 8
+    },
+    {
+      "hero": "thump",
+      "level": 8
+    },
+    {
+      "hero": "rooker",
+      "level": 8
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "corrupted-boar",
+      "x": 10,
+      "y": 3,
+      "awake": true
+    },
+    {
+      "monster": "corrupted-boar",
+      "x": 11,
+      "y": 6,
+      "awake": true
+    },
+    {
+      "monster": "corrupted-bear",
+      "x": 12,
+      "y": 4,
+      "awake": true
+    },
+    {
+      "monster": "corrupted-wolf",
+      "x": 9,
+      "y": 7,
+      "awake": true
+    },
+    {
+      "monster": "corrupted-wolf",
+      "x": 13,
+      "y": 2,
+      "awake": true
+    }
+  ],
+  "waves": []
+}
