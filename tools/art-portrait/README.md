@@ -220,3 +220,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.06, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.12, against 0.13-0.29.
 - **Density:** mean cluster 4.7 px, 450 one-pixel clusters. **Contrast:** the luminance spread is 46, under SF2's 65-81: a black cat in a dark robe.
+
+## Provenance: Vessan, pass 1 (D-103, by hand; Chapter 1)
+
+**Base:** Shining Force II, Kazin, `art-reference/sf2/full/kazin.png`, not mirrored (frontal).
+
+**Kept from the base (construction only):**
+- a frontal head with long hair parted in the middle, falling straight down both sides of the face to the frame's foot
+- a narrow face between the two curtains of hair, the eye line at rows 24-30
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of his own, after the map sprite: dead pale-blue skin, blue-black hair, eyes of light, a charcoal robe, tarnished gold. The hair's dark is the robe's deepest fold; the glow is the eyes' rim and the light in his mouth.
+- **Hair:** blue-black, the crown typed by hand from a parting that runs to the top edge, the long curtains as hand-typed lock profiles that sway a pixel as they fall, lit on the near side. Kazin's hair is blond with a fringe across the brow.
+- **Face:** gaunt and ancient: hollow temples, lit cheekbones over sunken cheeks, lines from the nose to the mouth, a crack on the far cheek, thin arched brows, a long thin nose, a thin mouth with its corners lifted a pixel. His eyes are light: white almonds with a pale-blue rim and no pupils, in deep sockets. Kazin has green eyes and a young face.
+- **Ears:** long and pointed, poking out through the hair at both sides.
+- **Expressions:** the talking mouth shows teeth and the same light inside as in his eyes; the closed eyes have lids in skin and the light leaking through the lash line. Both are new drawings.
+- **Below the jaw:** a tarnished gold collar with a ragged edge over a tattered charcoal robe with rot stains.
+- **Backdrop:** the shrine's murk, with two arcs of his broken halo in the top corners, the gap where it cracked between them.
+
+**Measured** (`python3 -I measure.py out/vessan-portrait.png --base kazin`):
+- **Ink only (L < 30):** 0.00, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces: his outline is the hair's own dark, not ink.
+- **Dark lines (L < 70):** 0.14, against 0.13-0.29.
+- **Density:** mean cluster 4.4 px, 319 one-pixel clusters. **Contrast:** the luminance spread is 51, under SF2's 65-81.
