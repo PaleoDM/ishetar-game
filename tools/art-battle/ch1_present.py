@@ -32,6 +32,8 @@ CHARS = {
     "ogre-club": ("ch1_ogre_club", "Ogre Club", None, "the cyclops (enemies/cyclops.png)"),
     "ogre-crossbow": ("ch1_ogre_crossbow", "Ogre Crossbow", None, "the cyclops (enemies/cyclops.png)"),
     "ogre-mage": ("ch1_ogre_mage", "Ogre Mage", None, "the cyclops (enemies/cyclops.png)"),
+    "divine-wisp": ("ch1_divine_wisp", "Divine Wisp", None, "the dark smoke (enemies/dark-smoke.png)"),
+    "dark-wisp": ("ch1_divine_wisp", "Divine Wisp Dark", "PAL_DARK", "the dark smoke (enemies/dark-smoke.png)"),
 }
 
 
