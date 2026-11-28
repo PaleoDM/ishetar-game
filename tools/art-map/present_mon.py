@@ -115,6 +115,17 @@ MONSTERS = {
             "  the grue a ball, the mangler wide arms on long legs, the seer a tall bulb.",
         ],
     },
+    "mangler": {
+        "name": "Starspawn Mangler", "study": "worm",
+        "note": "An original four-armed starspawn: the upper pair of claws raised, the lower pair reaching out, a banded chitin torso with glowing eyes and bone mandibles, riding the front of a centipede's body. From the front its legs fan out on both sides; in profile the body runs back along the ground on a row of legs.",
+        "sources": [
+            "monsters.json: four arms on a centipede's legs. It tears whatever it can",
+            "  reach. Brute; Four-Armed Rend (four arms, four chances to tear).",
+            "c2-hollow: the farmsteads shake with starspawn.",
+            "It shares the grue's palette and the light pass (mon_kit.light), and is the",
+            "  widest of the three: 24 px, arms and legs to the frame's edges.",
+        ],
+    },
 }
 
 

@@ -628,3 +628,11 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **The starspawn family:** the grue, mangler and seer share one palette (violet in three tones, the glow, bone, the maw's reds) and differ in shape: a ball, wide arms on long legs, a tall bulb.
 - **Walk:** each B frame rides 1 px higher with the legs under the body (side) or the outer pair lifted (front and back).
 - **Measured:** 8 colours. Ink share 42% and cluster 3.5 px, both lighter on ink than SF2's heroes: the round hide has few parts to separate, and the creases, dabs and pores only partly make up for it. Height 21–22.
+
+### Starspawn mangler (`mon_mangler.py`)
+
+- **Design:** `monsters.json` ("four arms on a centipede's legs. It tears whatever it can reach"; brute, Four-Armed Rend).
+- **The drawing:** an upright chitin torso, banded with ink, with three glowing eyes and bone mandibles. The upper pair of arms is raised with open claws, the lower pair reaches out to the sides. It rides the front of a centipede's body: from the front and behind, four legs a side fan out from the banded body; in profile the body runs back along the ground in segments on a row of eight legs, and both arms reach forward.
+- **Light:** the first monster lit by `mon_kit.light()`, a system rather than hand dabs. Every chitin pixel whose right or lower neighbour is ink or empty takes the shade, every one whose left or upper neighbour is takes the light, and 1 px parts stay mid. So every banded part gets SF2's lit upper-left and dark lower-right.
+- **Walk:** the upper body bobs 1 px over the legs, and the legs ripple (the tips a row up in front, the row of legs shifted a column in profile).
+- **Measured:** 5–7 colours (it's all chitin). Ink share 51% and cluster 1.7 px, inside the heroes' p10–p90. 24 px wide, arms and legs to the frame's edges.

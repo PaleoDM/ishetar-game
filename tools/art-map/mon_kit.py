@@ -85,3 +85,48 @@ def mottle(grid, key, to, rate, seed=1, where=None):
                 if _h(x, y, seed) < rate:
                     g[y][x] = to
     return ["".join(r) for r in g]
+
+
+def sym(n, *halves):
+    """A front or back layer drawn as left halves (columns 0-12, 13 keys each), mirrored about column 12."""
+    return rows(n, *[h + h[1:12][::-1] for h in halves])
+
+
+def light(grid, mats):
+    """The light from the upper left, as a system: for each (mid, lit, shade), a mid pixel whose right or lower
+    neighbour is ink or empty takes the shade, one whose left or upper neighbour is takes the light, and a pixel
+    edged on both sides (a 1 px part) stays mid."""
+    src = G.norm(grid)
+    g = [list(r) for r in src]
+
+    def edge(x, y):
+        return not (0 <= x < 24 and 0 <= y < 24) or src[y][x] in ".#"
+    for mid, lit, shade in mats:
+        for y in range(24):
+            for x in range(24):
+                if src[y][x] != mid:
+                    continue
+                d = edge(x + 1, y) or edge(x, y + 1)
+                l = edge(x - 1, y) or edge(x, y - 1)
+                if d and not l:
+                    g[y][x] = shade
+                elif l and not d:
+                    g[y][x] = lit
+    return ["".join(r) for r in g]
+
+
+def bob(grid, y0, y1, dy):
+    """Rows y0..y1-1 moved dy (the upper body's bob over still legs); the rows they leave are cleared."""
+    g = G.norm(grid)
+    band = [E] * 24
+    for y in range(y0, y1):
+        band[y] = g[y]
+    rest = g[:y0] + [E] * (y1 - y0) + g[y1:]
+    return G.paste(rest, G.shift(band, 0, dy))
+
+
+def paste_rows(grid, y0, layer):
+    """Rows from y0 down replaced by the same rows of another layer."""
+    g = G.norm(grid)
+    lay = G.norm(layer)
+    return g[:y0] + lay[y0:]
