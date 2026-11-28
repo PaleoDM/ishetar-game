@@ -643,3 +643,11 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **The drawing:** a tall bulb of a head, 15 px across, with one great eye in the middle (white, a glowing iris either side of an ink pupil, ink lids above and below) and six small eyes round it, two of them bloodshot. From behind, more eyes and ink veins. Below the bulb hangs a fringe of five tentacles with glowing tips. In profile the great eye sits at the front of the bulb, looking ahead, and the tentacles trail back as it drifts.
 - **Hover:** each B frame rides 1 px higher and the tentacles sway to a new shape; the tips still touch the shadow.
 - **Measured:** 6–7 colours, ink share 47–55% and cluster 1.9 px, inside the heroes' p10–p90. Height 23–24, the tallest of the three starspawn.
+
+### Ghoul (`mon_ghoul.py`)
+
+- **Design:** `monsters.json` ("one of the banner's dead, still hungry. Its claws numb the limbs"; brute, Numbing Claw) and `c2-vale.json` (the banner's buried dead rise in ranks). The banner is Kareth's, so its dead wear his crimson (`npc_kareth.py`'s gambeson).
+- **The drawing:** a gaunt corpse in pallid grave-green, crouched low and wide. From the front its head hangs between hunched shoulders, with glowing yellow eyes and bared teeth, and its long arms arch down to claws on the ground either side. Ribs, a knuckled spine from behind, the rag of a crimson tabard at its waist, bent legs. In profile the back humps, the head juts forward low, and the near arm hangs to the ground in front, its own outlined layer.
+- **Walk:** the front and back pairs sink 1 px and shuffle their feet; the side pair is a stride and a gather (1 px higher, legs together, the arm swung back).
+- **Light:** `mon_kit.light()` on the skin and the rag.
+- **Measured:** 7–8 colours, ink share 53–57% and cluster 2.4 px, inside the heroes' p10–p90. Height 18–19, crouched.

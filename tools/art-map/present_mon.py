@@ -137,6 +137,17 @@ MONSTERS = {
             "  The tallest of the three starspawn and the narrowest at the foot.",
         ],
     },
+    "ghoul": {
+        "name": "Ghoul", "study": "zombie",
+        "note": "An original ghoul, one of Kareth's banner dead: a gaunt, pallid corpse crouched low, its head hung between hunched shoulders, long arms dragging their claws, ribs and spine showing, glowing eyes and bared teeth, the rag of a crimson tabard at its waist.",
+        "sources": [
+            "monsters.json: one of the banner's dead, still hungry. Its claws numb the",
+            "  limbs. Brute; Numbing Claw (may Hold for 1 turn); immune to poison.",
+            "c2-vale: the banner's buried dead slump back into the earth, one rank at a",
+            "  time. The crimson rag is Kareth's colour (his gambeson, npc_kareth.py).",
+            "It crouches low and wide; the ghast beside it stands upright and tall.",
+        ],
+    },
 }
 
 
