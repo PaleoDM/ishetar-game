@@ -661,7 +661,7 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **Apart from the ghoul:** upright where the ghoul crouches, coifed where it is bald, violet with ember eyes where it is green with yellow ones, and the curls. The two fight together at the stream.
 - **Mail:** a pass in `mon_ghast.py` lays the mail's shade on a checker over every interior mail pixel, so the coif reads as rings.
 - **Walk:** the front and back pairs bob 1 px with the feet swapped; the side pair is a stride and a pass. The curls rise 1 px in every B frame.
-- **Measured:** 11–12 colours. Ink share 41–50% (the cloak is a broad area, lighter on ink than SF2's heroes from behind), cluster 2.4 px.
+- **Measured:** 11–12 colours. Ink share 41–50% (the cloak is a broad area, lighter on ink than SF2's heroes from behind), cluster 2.1 px.
 
 ### Kareth's lieutenant (`mon_lieutenant.py`, art id `lieutenant`)
 
