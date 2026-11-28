@@ -226,17 +226,23 @@
     "gertrude": {
       "map": "map-gertrude",
       "portrait": "face-gertrude-lg",
-      "placeholder": true
+      "placeholder": [
+        "portrait"
+      ]
     },
     "sombra": {
       "map": "map-sombra",
       "portrait": "face-sombra-lg",
-      "placeholder": true
+      "placeholder": [
+        "portrait"
+      ]
     },
     "hrothgar": {
       "map": "map-hrothgar",
       "portrait": "face-hrothgar-lg",
-      "placeholder": true
+      "placeholder": [
+        "portrait"
+      ]
     },
     "vespa": {
       "map": "map-vespa",
@@ -280,8 +286,7 @@
     },
     "rowena": {
       "map": "map-rowena",
-      "portrait": "face-rowena-lg",
-      "placeholder": true
+      "portrait": "face-rowena-lg"
     },
     "grue": {
       "map": "map-grue",
@@ -471,7 +476,11 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face",
+        "portrait"
+      ]
     },
     "saeth": {
       "map": "map-saeth",
@@ -674,7 +683,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "battle",
+        "face"
+      ]
     },
     "joy": {
       "map": "map-joy",
@@ -1350,22 +1362,30 @@
     "baker": {
       "map": "map-baker",
       "portrait": "face-baker-lg",
-      "placeholder": true
+      "placeholder": [
+        "portrait"
+      ]
     },
     "guard": {
       "map": "map-guard",
       "portrait": "face-guard-lg",
-      "placeholder": true
+      "placeholder": [
+        "portrait"
+      ]
     },
     "young-boy": {
       "map": "map-young-boy",
       "portrait": "face-young-boy-lg",
-      "placeholder": true
+      "placeholder": [
+        "portrait"
+      ]
     },
     "young-girl": {
       "map": "map-young-girl",
       "portrait": "face-young-girl-lg",
-      "placeholder": true
+      "placeholder": [
+        "portrait"
+      ]
     }
   },
   "objects": {

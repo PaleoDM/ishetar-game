@@ -7,6 +7,7 @@ import azraelPortrait from './sprites/azrael-portrait.json';
 import rookerPortrait from './sprites/rooker-portrait.json';
 import thumpPortrait from './sprites/thump-portrait.json';
 import vicasPortrait from './sprites/vicas-portrait.json';
+import rowenaPortrait from './sprites/rowena-portrait.json';
 import tibbetsPortrait from './sprites/miss-tibbets-portrait.json';
 
 /**
@@ -326,7 +327,7 @@ interface PortraitData {
   palette: Record<string, string>;
   frames: { neutral: string[]; talking: string[]; closed: string[] };
 }
-const PORTRAITS: readonly PortraitData[] = [lyraPortrait, azraelPortrait, rookerPortrait, thumpPortrait, vicasPortrait, tibbetsPortrait];
+const PORTRAITS: readonly PortraitData[] = [lyraPortrait, azraelPortrait, rookerPortrait, thumpPortrait, vicasPortrait, tibbetsPortrait, rowenaPortrait];
 
 /** The art ids whose portrait is the approved one. */
 export const APPROVED_PORTRAIT_IDS: readonly string[] = PORTRAITS.map((p) => p.id);

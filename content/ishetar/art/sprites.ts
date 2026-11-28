@@ -41,6 +41,16 @@ import hellhoundBattle from './sprites/hellhound-battle.json';
 import divineWispBattle from './sprites/divine-wisp-battle.json';
 import ogreBattle from './sprites/ogre-battle.json';
 import vessanBattle from './sprites/vessan-battle.json';
+import hrothgarNpc from './sprites/hrothgar-map.json';
+import sombraNpc from './sprites/sombra-map.json';
+import rowenaNpc from './sprites/rowena-map.json';
+import guardNpc from './sprites/guard-map.json';
+import bakerNpc from './sprites/baker-map.json';
+import gertrudeNpc from './sprites/gertrude-map.json';
+import youngBoyNpc from './sprites/young-boy-map.json';
+import youngGirlNpc from './sprites/young-girl-map.json';
+import sombraGuestMon from './sprites/sombra-guest-map.json';
+import rowenaGuestMon from './sprites/rowena-guest-map.json';
 import caveMouthObject from './sprites/cave-mouth-object.json';
 
 /**
@@ -69,7 +79,10 @@ interface MapSpriteData {
 }
 
 const DATA: readonly MapSpriteData[] = [lyraMap, rookerMap, azraelMap, azraelWingedMap, thumpMap, vicasMap];
-const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon];
+const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, sombraGuestMon, rowenaGuestMon];
+
+/** The starting town's townsfolk (D-154 to D-161, Q-24): approved NPC map sprites, drawn under the NPC art ids (`map-<id>`). */
+const NPC_DATA: readonly MapSpriteData[] = [hrothgarNpc, sombraNpc, rowenaNpc, guardNpc, bakerNpc, gertrudeNpc, youngBoyNpc, youngGirlNpc];
 
 interface BattleSpriteData {
   id: string;
@@ -85,11 +98,14 @@ export const MONSTER_BATTLE_IDS: readonly string[] = BATTLE_DATA.map((d) => d.id
 /** The monster art ids whose map sprite is a draft from tools/art-map (the catalog drops `placeholder` for their map part). */
 export const MONSTER_MAP_IDS: readonly string[] = MONSTER_DATA.map((d) => d.id);
 
+/** The NPC art ids whose map sprite is the approved townsfolk one (the catalog drops `placeholder` for their map part). */
+export const NPC_MAP_IDS: readonly string[] = NPC_DATA.map((d) => d.id);
+
 /** The art ids whose map sprite is the approved one (the catalog's `map-<id>` keys). */
 export const APPROVED_MAP_IDS: readonly string[] = DATA.map((d) => d.id);
 
 const dataOf = (id: string): MapSpriteData => {
-  const d = DATA.find((x) => x.id === id) ?? MONSTER_DATA.find((x) => x.id === id);
+  const d = DATA.find((x) => x.id === id) ?? MONSTER_DATA.find((x) => x.id === id) ?? NPC_DATA.find((x) => x.id === id);
   if (!d) throw new Error(`[art] no approved map sprite for "${id}"`);
   return d;
 };
@@ -109,6 +125,11 @@ export function mapSpriteFrames(id: string): Img[] {
 
 export function generateMapSprites(scene: Phaser.Scene): void {
   for (const id of APPROVED_MAP_IDS) sheetFromFrames(scene, HeroKey.map(id), mapSpriteFrames(id), mapSpritePalette(id), MAP_SPRITE_W, MAP_SPRITE_H);
+}
+
+/** The townsfolk's map sheets. Runs after the stand-in NPCs, whose map sheets it replaces. */
+export function generateNpcMapSprites(scene: Phaser.Scene): void {
+  for (const id of NPC_MAP_IDS) sheetFromFrames(scene, MonsterKey.map(id), mapSpriteFrames(id), mapSpritePalette(id), MAP_SPRITE_W, MAP_SPRITE_H);
 }
 
 /** The monsters' map sheets (drafts). Runs after the stand-in monsters, whose map sheets it replaces. */

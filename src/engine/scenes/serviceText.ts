@@ -14,7 +14,6 @@ export const SMITH = {
 };
 
 export const RELEARNER = {
-  greet: 'What has been learned can be recalled. Whose training shall we look at?',
   nobody: 'You have no one to teach.',
   nothingYet: (hero: string) => `${hero} knows only the free attack so far. Come back after some growth.`,
   filled: (ability: string, slot: number) => `${ability} is in slot ${slot} now.`,

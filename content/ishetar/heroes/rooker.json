@@ -1,7 +1,7 @@
 {
   "id": "rooker",
   "name": "Rooker",
-  "className": "Warlock",
+  "className": "Mage",
   "moveType": "foot",
   "art": "rooker",
   "poolName": "Mana",

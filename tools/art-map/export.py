@@ -5,6 +5,11 @@
 Approved (D-105, D-107, D-109, D-110, D-121, D-122): Lyra (set A), Rooker (set B), Azrael wingless, Azrael winged,
 Thump (set B, thump.SHIPPED) and Vicas. The NPCs are drafts and are not exported.
 
+The starting town's townsfolk (D-154 to D-161, Q-24) are approved and exported under their NPC art ids: Hrothgar, Sombra,
+Rowena, the Town Guard, the Baker (the woman's design; npc_baker_male.py is not used), Gertrude, the Young Boy and the
+Young Girl. Sombra's and Rowena's later-chapter guest looks (GUEST_PAL in their sources, the same design) are exported
+as sombra-guest and rowena-guest.
+
 Monster drafts (a PM-tier call, run of 2026-11-28): every mon_*.py module is exported under the art id
 content/ishetar/monsters.json uses (MONSTERS below), and the Shrine Road cave-mouth object to
 sprites/cave-mouth-object.json. Modules are imported read-only.
@@ -28,6 +33,14 @@ import rooker  # noqa: E402
 import thump  # noqa: E402
 import vicas  # noqa: E402
 import importlib  # noqa: E402
+import npc_baker  # noqa: E402
+import npc_gertrude  # noqa: E402
+import npc_guard  # noqa: E402
+import npc_hrothgar  # noqa: E402
+import npc_rowena  # noqa: E402
+import npc_sombra  # noqa: E402
+import npc_young_boy  # noqa: E402
+import npc_young_girl  # noqa: E402
 
 # module -> the art id monsters.json uses (the "art" field; Morty has his own id)
 MONSTERS = {
@@ -39,6 +52,13 @@ MONSTERS = {
     "mon_azirsa_hag": "azirsa-hag", "mon_morgana_hag": "morgana-hag", "mon_morty": "morty", "mon_gargoyle": "gargoyle",
     "mon_hyena": "hyena", "mon_ethereal_scorpion": "ethereal-scorpion", "mon_invisible_stalker": "invisible-stalker",
 }
+
+# the approved townsfolk (module -> the NPC art id npcs.json uses), and the guest looks (a hero's later-chapter map art)
+NPCS = [
+    (npc_hrothgar, "hrothgar"), (npc_sombra, "sombra"), (npc_rowena, "rowena"), (npc_guard, "guard"),
+    (npc_baker, "baker"), (npc_gertrude, "gertrude"), (npc_young_boy, "young-boy"), (npc_young_girl, "young-girl"),
+]
+GUESTS = [(npc_sombra, "sombra-guest"), (npc_rowena, "rowena-guest")]
 
 DEST = os.path.normpath(os.path.join(HERE, "..", "..", "content", "ishetar", "art", "sprites"))
 
@@ -73,6 +93,10 @@ def main():
         sprite("thump", thump.build(), thump.PAL, "tools/art-map/thump.py, set %s" % thump.SHIPPED),
         sprite("vicas", vicas.build(), vicas.PAL, "tools/art-map/vicas.py"),
     ]
+    for m, art_id in NPCS:
+        sprites.append(sprite(art_id, m.build(), m.PAL, "tools/art-map/%s.py" % m.__name__))
+    for m, art_id in GUESTS:
+        sprites.append(sprite(art_id, m.build(), m.GUEST_PAL, "tools/art-map/%s.py, GUEST_PAL" % m.__name__))
     for mod, art_id in MONSTERS.items():
         m = importlib.import_module(mod)
         sprites.append(sprite(art_id, m.build(), m.PAL, "tools/art-map/%s.py (draft)" % mod))

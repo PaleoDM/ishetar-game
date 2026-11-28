@@ -25,7 +25,6 @@ function abilityLines(id: string, hero: HeroProgress): InfoLine[] {
 
 export async function openRelearner(host: ServiceHost): Promise<void> {
   if (session.party.length === 0) return say(host, RELEARNER.nobody);
-  await say(host, RELEARNER.greet);
   await eachHero(host, (hero) => teach(host, hero));
 }
 

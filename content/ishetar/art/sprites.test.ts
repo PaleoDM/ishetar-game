@@ -5,7 +5,7 @@ import catalog from './catalog.json';
 import { HeroKey } from './keys';
 import monstersJson from '../monsters.json';
 import { BATTLE_FRAMES, BATTLE_SPRITE_SIZE } from '../../../src/art/keys';
-import { APPROVED_MAP_IDS, MONSTER_BATTLE_IDS, MONSTER_MAP_IDS, mapSpriteFrames, mapSpritePalette, monsterBattleFrames, monsterBattlePalette } from './sprites';
+import { APPROVED_MAP_IDS, MONSTER_BATTLE_IDS, MONSTER_MAP_IDS, NPC_MAP_IDS, mapSpriteFrames, mapSpritePalette, monsterBattleFrames, monsterBattlePalette } from './sprites';
 
 type Entry = { map?: string; battle?: string; placeholder?: boolean | string[] };
 const chars = catalog.characters as Record<string, Entry>;
@@ -59,12 +59,36 @@ describe('ishetar approved map sprites (D-105, D-107, D-109, D-110, D-121, D-122
   });
 });
 
+describe('ishetar townsfolk map sprites (D-154 to D-161, Q-24)', () => {
+  it('covers the eight approved townsfolk, and the catalog lists only their portraits as stand-ins (Rowena\'s is final too)', () => {
+    expect([...NPC_MAP_IDS].sort()).toEqual(['baker', 'gertrude', 'guard', 'hrothgar', 'rowena', 'sombra', 'young-boy', 'young-girl']);
+    for (const id of NPC_MAP_IDS) {
+      expect(chars[id].map, id).toBe(`map-${id}`);
+      expect(chars[id].placeholder, id).toEqual(id === 'rowena' ? undefined : ['portrait']);
+    }
+  });
+
+  for (const id of NPC_MAP_IDS) {
+    it(`${id}: 8 frames at 24x24, every pixel covered by a palette of 16 colours or fewer`, () => {
+      const frames = mapSpriteFrames(id);
+      const pal = mapSpritePalette(id);
+      expect(frames).toHaveLength(MAP_FRAMES.length);
+      for (const f of frames) {
+        expect([f.w, f.h]).toEqual([MAP_SPRITE_W, MAP_SPRITE_H]);
+        for (const c of f.px) if (c !== '.') expect(pal[c], `${id} '${c}'`).toBeDefined();
+      }
+      expect(Object.keys(pal).length).toBeLessThanOrEqual(16);
+    });
+  }
+});
+
 describe('ishetar monster map sprites (drafts, 2026-11-28)', () => {
   const artIds = new Set((monstersJson as { art: string }[]).map((m) => m.art));
+  const guestHeroArt = ['sombra-guest', 'rowena-guest']; // a guest hero's later-chapter map art (Q-24): a hero's art id, not a monster's
 
   it('gives every drafted sprite an art id a monster uses, and lists only its battle and face parts as stand-ins', () => {
     for (const id of MONSTER_MAP_IDS) {
-      expect(artIds.has(id), id).toBe(true);
+      expect(artIds.has(id) || guestHeroArt.includes(id), id).toBe(true);
       const c = chars[id];
       expect(c.map, id).toBe(`map-${id}`);
       expect(Array.isArray(c.placeholder) && !c.placeholder.includes('map'), id).toBe(true);

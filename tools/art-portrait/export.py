@@ -2,7 +2,7 @@
 
     python3 -I export.py        # writes content/ishetar/art/sprites/<id>-portrait.json
 
-Shipped versions (D-128): Lyra A, Rooker A, Azrael A, Thump (A with the softer blush), Vicas E, Miss Tibbets D.
+Shipped versions (D-128): Lyra A, Rooker A, Azrael A, Thump (A with the softer blush), Vicas E, Miss Tibbets D, Lady Rowena (pass A, D-165).
 Each file holds the palette (key -> "#rrggbb") and three frames of 64 keyed rows of 48 characters:
 `neutral`, `talking` (mouth only) and `closed` (eyes only, the blink). Modules are imported read-only;
 every character key is used by its module's own `frames()`.
@@ -23,6 +23,7 @@ SHIPPED = {
     "thump": "thump",
     "vicas_e": "vicas",
     "miss_tibbets": "miss-tibbets",
+    "rowena": "rowena",  # pass A, the Eric pass, with lilac eyes (D-158, D-165); rowena_mitula.py is unused
 }
 DEST = os.path.normpath(os.path.join(HERE, "..", "..", "content", "ishetar", "art", "sprites"))
 
