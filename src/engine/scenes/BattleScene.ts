@@ -676,6 +676,14 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         case 'woke':
           await this.sayText(`The ${e.unitIds.map(this.nameOf).join(' and ')} ${e.unitIds.length > 1 ? 'notice' : 'notices'} you!`);
           break;
+        case 'regen':
+          if (view) {
+            this.setCursor(view.unit.x, view.unit.y);
+            view.hp = e.hpAfter;
+            this.sync(view);
+            await this.sayText(`${view.unit.name} regenerates ${e.healed} HP.`);
+          }
+          break;
         case 'dot':
           if (view) {
             this.setCursor(view.unit.x, view.unit.y);
@@ -1036,12 +1044,17 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const u = this.heroUnit as Unit;
     this.closeMenu();
     this.pendingItem = itemId;
+    const douse = getItem(itemId).douse; // holy water: poured on an adjacent enemy that regenerates
     this.itemTiles = this.state.units
-      .filter((v) => v.side === 'hero' && (v.id === u.id || Math.abs(v.x - u.x) + Math.abs(v.y - u.y) === 1))
+      .filter((v) =>
+        douse
+          ? v.side === 'enemy' && !v.knockedOut && !v.fled && !v.doused && Math.abs(v.x - u.x) + Math.abs(v.y - u.y) === 1 && v.traits.some((t) => t.kind === 'regenerate')
+          : v.side === 'hero' && (v.id === u.id || Math.abs(v.x - u.x) + Math.abs(v.y - u.y) === 1),
+      )
       .map((v) => ({ x: v.x, y: v.y }));
     this.drawOverlays();
     this.mode = 'itemTarget';
-    this.setHelp('Pick yourself or an adjacent ally');
+    this.setHelp(douse ? 'Pick an adjacent enemy that regenerates' : 'Pick yourself or an adjacent ally');
     this.setCursor(u.x, u.y);
   }
 
@@ -1132,7 +1145,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       this.runHeroAction(() => this.perform(u.id, { type: 'ability', abilityId: aid, target: aim }), () => this.updateAimPreview());
     } else if (this.mode === 'itemTarget') {
       const target = this.subjectAt(this.cur);
-      if (!at(this.itemTiles) || !target || !this.pendingItem) return this.flashMsg('Pick yourself or an adjacent ally');
+      if (!at(this.itemTiles) || !target || !this.pendingItem) return this.flashMsg(this.pendingItem && getItem(this.pendingItem).douse ? 'Pick an adjacent enemy that regenerates' : 'Pick yourself or an adjacent ally');
       const item = this.pendingItem;
       this.runHeroAction(() => this.perform(u.id, { type: 'item', itemId: item, targetId: target.id }), () => undefined);
     }

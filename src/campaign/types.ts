@@ -358,6 +358,8 @@ export type TraitDef =
   | { kind: 'extra-turn'; slots: number }
   /** Immune to these conditions (Amulet of Purity, D-053). */
   | { kind: 'immune'; conditions: string[] }
+  /** Heals this much HP at the start of each of the unit's rounds (not its extra turns), until it is doused (an item with `douse`). */
+  | { kind: 'regenerate'; amount: number }
   /** Entering terrain of this kind costs this much (Pathfinder's Boots: rough costs 1). */
   | { kind: 'move-cost'; terrainKind: TerrainKind; cost: number }
   /** Attacks crit on a natural `min` or higher (D-043: some classes crit on 19-20). */
@@ -382,6 +384,8 @@ export interface ItemDef {
   condition?: ConditionRider;
   /** Can be used outside battle (pause menu). */
   field: boolean;
+  /** Used on an adjacent enemy: ends its `regenerate` trait for the battle (holy water). */
+  douse: boolean;
   description: string;
 }
 

@@ -532,16 +532,15 @@
     ]
   },
   {
-    "id": "c2-b5-douse",
+    "id": "c2-b5-hint",
     "trigger": {
-      "on": "unitDown",
-      "encounter": "braided-stream",
-      "tag": "lieutenant"
+      "on": "battleStart",
+      "encounter": "braided-stream"
     },
     "actions": [
       {
         "do": "say",
-        "dialogue": "c2-douse"
+        "dialogue": "c2-douse-hint"
       }
     ]
   },

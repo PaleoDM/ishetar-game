@@ -24,13 +24,15 @@
     ]
   },
   {
-    "id": "c2-douse",
+    "id": "c2-douse-hint",
     "lines": [
       {
-        "text": "The lieutenant knits himself together once more. Lyra steps in under his blade and pours out Vespa's last holy water."
+        "speaker": "lyra",
+        "text": "Look at the flames. Every round he knits himself whole."
       },
       {
-        "text": "The flames hiss, and do not return."
+        "speaker": "vespa",
+        "text": "Pour the font on him. Close, and quickly: he must be next to you."
       }
     ]
   },

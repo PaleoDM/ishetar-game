@@ -61,6 +61,9 @@ export function targetLines(actorName: string, t: TargetResult): string[] {
       out.push(t.healed > 0 ? `${n} recovered ${t.healed} HP.` : `${n} is already healthy.`);
       if (t.revived) out.push(`${n} is back on their feet!`);
       break;
+    case 'douse':
+      out.push(`${n} can no longer regenerate.`);
+      break;
     case 'restore':
       if (t.manaRestored > 0) out.push(`${n} recovered ${t.manaRestored} MP.`);
       else if (!t.conditionsRemoved.length) out.push(`${n} has nothing to restore.`);

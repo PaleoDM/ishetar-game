@@ -66,6 +66,7 @@ const TraitSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('extra-action-if-stationary'), actions: z.number().int().positive() }),
   z.strictObject({ kind: z.literal('extra-turn'), slots: z.number().int().min(1).max(3) }),
   z.strictObject({ kind: z.literal('immune'), conditions: z.array(Id).min(1) }),
+  z.strictObject({ kind: z.literal('regenerate'), amount: z.number().int().positive() }),
   z.strictObject({ kind: z.literal('move-cost'), terrainKind: Id, cost: z.number().int().positive() }),
   z.strictObject({ kind: z.literal('crit-range'), min: z.number().int().min(2).max(20) }),
 ]);
@@ -306,6 +307,8 @@ export const ItemSchema = z.strictObject({
   cleanse: CleanseSchema.optional(),
   condition: ConditionRiderSchema.optional(),
   field: z.boolean().default(true),
+  /** Used on an adjacent ENEMY instead of an ally: puts out its `regenerate` trait for the rest of the battle (holy water). */
+  douse: z.boolean().default(false),
   description: z.string().default(''),
 });
 

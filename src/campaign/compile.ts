@@ -353,9 +353,10 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   const items: Campaign['items'] = {};
   for (const [id, { where, value: it }] of raw.items as Map<string, { where: string; value: Raw<typeof ItemSchema> }>) {
     for (const c of it.cleanse?.ids ?? []) ref('conditions', c, `${where} cleanse.ids`, 'condition');
-    if (it.kind !== 'key' && !it.heal && !it.restoreMana && !it.cleanse && !it.condition) err(where, 'a usable item needs heal, restoreMana, cleanse or condition');
+    if (it.douse && (it.heal || it.restoreMana || it.cleanse || it.condition || it.kind === 'key')) err(where, 'a douse item does nothing else, and cannot be a key item');
+    else if (it.kind !== 'key' && !it.douse && !it.heal && !it.restoreMana && !it.cleanse && !it.condition) err(where, 'a usable item needs heal, restoreMana, cleanse, condition or douse');
     items[id] = {
-      id, name: it.name, kind: it.kind, rarity: it.rarity, revives: it.revives, field: it.field, description: it.description,
+      id, name: it.name, kind: it.kind, rarity: it.rarity, revives: it.revives, field: it.field, douse: it.douse, description: it.description,
       ...(it.heal ? { heal: parseDice(it.heal) } : {}),
       ...(it.restoreMana ? { restoreMana: parseDice(it.restoreMana) } : {}),
       ...(it.cleanse ? { cleanse: { count: it.cleanse.count, kinds: it.cleanse.kinds, ...(it.cleanse.ids ? { ids: it.cleanse.ids } : {}) } } : {}),

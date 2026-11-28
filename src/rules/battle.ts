@@ -260,6 +260,14 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
     const extra = s.order.slice(0, s.turnIndex).includes(u.id); // the extra-turn trait: this is the unit's later turn this round
     s.turn = { unitId: u.id, moved: false, acted: false, actions: 0, ...(extra ? { extra } : {}) };
 
+    // Regeneration (the `regenerate` trait): heals at the start of the unit's first turn each round, until it is doused.
+    const regen = extra || u.doused ? undefined : hasTrait(u, 'regenerate');
+    if (regen && u.hp < u.maxHp) {
+      const hpBefore = u.hp;
+      u.hp = Math.min(u.maxHp, u.hp + regen.amount);
+      events.push({ type: 'regen', unitId: u.id, healed: u.hp - hpBefore, hpBefore, hpAfter: u.hp });
+    }
+
     // Damage over time (Burning, Poisoned): each condition hits at the start of the holder's turn.
     let downed = false;
     for (const c of extra ? [] : [...u.conditions]) {

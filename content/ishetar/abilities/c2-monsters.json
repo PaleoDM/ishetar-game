@@ -108,19 +108,5 @@
       "id": "burning",
       "turns": 2
     }
-  },
-  {
-    "id": "lieutenant-rekindle",
-    "name": "Rekindle",
-    "verb": "heal",
-    "shape": "self",
-    "range": 0,
-    "cost": 3,
-    "roll": "none",
-    "target": "self",
-    "friendlyFire": "allies",
-    "fx": "none",
-    "heal": "5+1d4",
-    "description": "The flames knit the bones back together. Holy water ends it for good."
   }
 ]

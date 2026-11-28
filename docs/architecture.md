@@ -202,8 +202,9 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 - `immune` `{ conditions }`: Amulet of Purity.
 - `move-cost` `{ terrainKind, cost }`: Pathfinder's Boots.
 - `crit-range` `{ min }`: crits on `min`-20 (D-043).
+- `regenerate` `{ amount }`: heals `amount` HP (never above max) at the start of the unit's first turn each round, and reports it as a `regen` turn event, until it is doused (an item with `douse`; `unit.doused` is set for the rest of the battle). Kareth's lieutenant (`src/rules/battle.ts` `startNextTurn`, tests in `src/rules/regenerate.test.ts`).
 
-**`items`** (D-053): `{ id, name, kind = consumable|tonic|key, rarity, heal?, revives = false, restoreMana?, cleanse?, condition?, field = true, description }`. Using one is the unit's action, on itself or an adjacent ally. `field` allows use from the pause menu. Tonics are items with a condition rider (+2 to a stat for 3 turns). Key items are never used.
+**`items`** (D-053): `{ id, name, kind = consumable|tonic|key, rarity, heal?, revives = false, restoreMana?, cleanse?, condition?, field = true, douse = false, description }`. Using one is the unit's action, on itself or an adjacent ally. **`douse`** items go the other way: they are poured on an adjacent *enemy* that has the `regenerate` trait and nothing else (a douse item has no heal, mana, cleanse or condition, and is not a key item), and end that trait for the battle (holy water, Chapter 2). The battle's item menu then offers adjacent regenerating enemies as targets; the AI never uses items. `field` allows use from the pause menu. Tonics are items with a condition rider (+2 to a stat for 3 turns). Key items are never used.
 
 **`gear`**: `{ id, name, traits, description }`. Rule-bending, never a number, each unique (D-053). **`runes`**: `{ id, name, stat, amount = 1, description }`, placed by hand. Both are equipped at the blacksmith.
 

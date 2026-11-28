@@ -234,10 +234,10 @@
     },
     {
       "key": "douse",
-      "title": "The douse (during B5)",
-      "when": "During B5, when the lieutenant goes down: Lyra uses the holy water.",
+      "title": "The holy-water hint (start of B5)",
+      "when": "When B5 begins: Lyra and Vespa point out that the lieutenant knits himself whole, and what to do about it.",
       "items": [
-        "event:c2-b5-douse"
+        "event:c2-b5-hint"
       ]
     },
     {

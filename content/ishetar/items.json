@@ -49,9 +49,10 @@
   {
     "id": "holy-water",
     "name": "Holy Water",
-    "kind": "key",
+    "kind": "consumable",
     "rarity": "uncommon",
     "field": false,
-    "description": "Vespa's last flask from the lighthouse font. It ends what will not stay dead."
+    "description": "Vespa's last flask from the lighthouse font. Pour it on an adjacent enemy that regenerates: the regrowth stops for good.",
+    "douse": true
   }
 ]

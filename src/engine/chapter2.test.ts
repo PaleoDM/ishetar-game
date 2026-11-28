@@ -200,8 +200,8 @@ describe('Chapter 2 plays start to finish', () => {
     await fireAt(r, 'red-vale', 'approach', 'stream-marker');
     expect(saidHas("Warden's ford")).toBe(true);
     await fightNext(r, 'braided-stream');
-    expect(saidHas('holy water')).toBe(true); // the douse beat, on the lieutenant going down
-    expect(session.bag['holy-water']).toBeUndefined();
+    expect(saidHas('Every round he knits himself whole')).toBe(true); // the hint at the start of B5
+    expect(session.bag['holy-water']).toBeUndefined(); // used or not, the flask is spent by the victory scene
     expect(saidHas('bad puns and good bread')).toBe(true);
     expect(saidHas('set it down')).toBe(true);
     expect(session.runes).toEqual(['rune-of-the-crater', 'rune-of-release']);
@@ -229,11 +229,11 @@ describe('Chapter 2 plays start to finish', () => {
     }
   });
 
-  it('Sprigg is a guest hero with a three-ability learnset and the lieutenant dies only to a douse beat', () => {
+  it('Sprigg is a guest hero with a three-ability learnset and the lieutenant regenerates until doused', () => {
     expect(c.heroes.sprigg.guest).toBe(true);
     const lt = c.monsters['kareths-lieutenant'];
-    expect(lt.abilities).toContain('lieutenant-rekindle');
-    expect(c.items['holy-water'].kind).toBe('key');
+    expect(lt.traits).toContainEqual({ kind: 'regenerate', amount: 2 });
+    expect(c.items['holy-water']).toMatchObject({ douse: true, kind: 'consumable' });
     expect(Object.keys(c.gear).sort()).toEqual(['dawncatcher', 'verity-edge', 'warden-helm']);
   });
 

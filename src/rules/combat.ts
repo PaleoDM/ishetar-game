@@ -6,7 +6,7 @@ import { type BonusRoll, rollDamageEffect } from './roll';
 import type { Rng } from './rng';
 import { shapeTiles } from './shapes';
 import type { Action, ActionResult, BattleState, TargetOutcome, TargetResult, Unit, XpAward } from './types';
-import { abilityDamage, applyPlanned, hasCondition, planCondition, riderMagnitude } from './units';
+import { abilityDamage, applyPlanned, hasCondition, hasTrait, planCondition, riderMagnitude } from './units';
 import { applyDamage, blankTarget, condName } from './outcome';
 import { placeZone } from './zones';
 import { takeWaveReports } from './waves';
@@ -200,6 +200,13 @@ export function validateAction(s: BattleState, actorId: string, action: Action):
   if ((s.bag[item.id] ?? 0) < 1) return `no ${item.name} left`;
   const target = s.units.find((u) => u.id === (action.targetId ?? actorId));
   if (!target) return 'no such target';
+  if (item.douse) {
+    if (target.side === actor.side) return `${item.name} is poured on an enemy`;
+    if (manhattan(actor, target) !== 1) return 'the target must be adjacent';
+    if (target.knockedOut || target.fled) return `${target.name} is gone`;
+    if (!hasTrait(target, 'regenerate') || target.doused) return `${target.name} has nothing to douse`;
+    return null;
+  }
   if (target.side !== actor.side) return 'items can only be used on allies';
   if (target.id !== actor.id && manhattan(actor, target) !== 1) return 'the target must be adjacent';
   if (target.fled) return `${target.name} is gone`;
@@ -479,6 +486,12 @@ function resolveItem(s: BattleState, actor: Unit, action: Extract<Action, { type
   const t = blankTarget(u, actor);
   s.bag[item.id] -= 1;
   spendAction(s, actor);
+  if (item.douse) {
+    u.doused = true;
+    t.outcome = 'douse';
+    t.lines.push(`${actor.name} pours ${item.name} over ${u.name}.`);
+    return finish(s, actor, action, null, item.id, 'none', 'none', item.name, [{ x: u.x, y: u.y }], [t], 0, [], [], [], []);
+  }
   const xp: XpCandidate[] = [];
   const support = supportXpFactor(s, actor);
   const xpTuning = tuning().xp.action;

@@ -100,6 +100,8 @@ export interface Unit {
   tag?: string;
   /** Left the field at 0 HP instead of lying knocked out (monster.fleesAtZero). Counts as down. */
   fled?: boolean;
+  /** Doused (holy water): its `regenerate` trait is out for the rest of the battle. */
+  doused?: boolean;
   ai: AiState;
 }
 
@@ -220,7 +222,7 @@ export interface RollDetail {
   text: string;
 }
 
-export type TargetOutcome = 'hit' | 'crit' | 'miss' | 'fail' | 'saved' | 'heal' | 'restore' | 'buff' | 'none';
+export type TargetOutcome = 'hit' | 'crit' | 'miss' | 'fail' | 'saved' | 'heal' | 'restore' | 'buff' | 'douse' | 'none';
 
 export interface TargetResult {
   unitId: string;
@@ -327,6 +329,8 @@ export type TurnEvent =
       /** Conditions that ended because the unit took damage (Asleep). */
       conditionsEnded: string[];
     }
+  /** A unit with the `regenerate` trait healed at the start of its turn. */
+  | { type: 'regen'; unitId: string; healed: number; hpBefore: number; hpAfter: number }
   /** A unit starting its turn inside a zone was hit by it. */
   | { type: 'zone'; unitId: string; zoneId: string; result: TargetResult; xp: XpAward[]; levelUps: LevelUpInfo[] }
   | { type: 'zone-expired'; zoneId: string; uid: string }

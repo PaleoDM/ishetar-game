@@ -19,6 +19,8 @@ export function traitText(t: TraitDef): string {
       return `${cap(t.terrainKind)} ground costs ${t.cost} to enter`;
     case 'crit-range':
       return `Crits on ${t.min}-20`;
+    case 'regenerate':
+      return `Heals ${t.amount} HP each round until doused`;
   }
 }
 

@@ -331,7 +331,7 @@
     "moveType": "foot",
     "art": "lieutenant",
     "stats": {
-      "maxHp": 56,
+      "maxHp": 48,
       "maxMana": 12,
       "attack": 6,
       "defense": 13,
@@ -341,16 +341,19 @@
     },
     "abilities": [
       "lieutenant-sword",
-      "lieutenant-fireball",
-      "lieutenant-rekindle"
+      "lieutenant-fireball"
     ],
     "drops": "lieutenant-drops",
-    "description": "A flaming skeleton who never learned his captain had fallen. He knits himself back together until he is doused with holy water.",
+    "description": "A flaming skeleton who never learned his captain had fallen. He knits himself back together every round until he is doused with holy water.",
     "boss": true,
     "traits": [
       {
         "kind": "extra-turn",
         "slots": 1
+      },
+      {
+        "kind": "regenerate",
+        "amount": 2
       }
     ],
     "immune": [
