@@ -294,8 +294,8 @@
               },
               {
                 "do": "warp",
-                "map": "emberspost-palace",
-                "spot": "gate-inside"
+                "map": "shooting-star",
+                "spot": "arrive"
               }
             ]
           },

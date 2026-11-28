@@ -1,0 +1,1035 @@
+[
+  {
+    "id": "c7-bells",
+    "trigger": {
+      "on": "enterMap",
+      "map": "firewatch-beach"
+    },
+    "when": {
+      "notFlag": "bells_heard"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-bells"
+      },
+      {
+        "do": "setFlag",
+        "flag": "bells_heard"
+      }
+    ]
+  },
+  {
+    "id": "c7-harpies",
+    "trigger": {
+      "on": "step",
+      "map": "firewatch-beach",
+      "tiles": [
+        {
+          "x": 10,
+          "y": 12
+        },
+        {
+          "x": 11,
+          "y": 12
+        }
+      ]
+    },
+    "when": {
+      "notFlag": "harpies_done"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-harpies"
+      },
+      {
+        "do": "setFlag",
+        "flag": "harpies_done"
+      }
+    ]
+  },
+  {
+    "id": "c7-dwarf",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-beach",
+      "entity": "dwarf-body"
+    },
+    "when": {
+      "notFlag": "dwarf_found"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-dwarf"
+      },
+      {
+        "do": "giveGear",
+        "gear": "symbol-of-ioun"
+      },
+      {
+        "do": "setFlag",
+        "flag": "dwarf_found"
+      }
+    ]
+  },
+  {
+    "id": "c7-dwarf-again",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-beach",
+      "entity": "dwarf-body"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-dwarf-again"
+      }
+    ]
+  },
+  {
+    "id": "c7-peryton",
+    "trigger": {
+      "on": "step",
+      "map": "firewatch-beach",
+      "tiles": [
+        {
+          "x": 10,
+          "y": 4
+        },
+        {
+          "x": 11,
+          "y": 4
+        }
+      ]
+    },
+    "when": {
+      "notFlag": "peryton_seen"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-peryton"
+      },
+      {
+        "do": "setFlag",
+        "flag": "peryton_seen"
+      }
+    ]
+  },
+  {
+    "id": "c7-elf",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-beach",
+      "entity": "elf-body"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-elf"
+      }
+    ]
+  },
+  {
+    "id": "c7-sign-beach",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-beach",
+      "entity": "sign-beach"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-sign-beach"
+      }
+    ]
+  },
+  {
+    "id": "c7-offering-beach",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-beach",
+      "entity": "offering-beach"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "A weathered marker above the tide line. The party rests."
+          }
+        ]
+      },
+      {
+        "do": "rest"
+      }
+    ]
+  },
+  {
+    "id": "c7-beach-hint",
+    "trigger": {
+      "on": "step",
+      "map": "firewatch-beach",
+      "tiles": [
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 11,
+          "y": 0
+        }
+      ]
+    },
+    "when": {
+      "notFlag": "dwarf_found"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-beach-hint"
+      },
+      {
+        "do": "warp",
+        "map": "firewatch-beach",
+        "spot": "from-fort"
+      }
+    ]
+  },
+  {
+    "id": "c7-beach-north",
+    "trigger": {
+      "on": "step",
+      "map": "firewatch-beach",
+      "tiles": [
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 11,
+          "y": 0
+        }
+      ]
+    },
+    "when": {
+      "flag": "dwarf_found"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "fort_open"
+      },
+      {
+        "do": "warp",
+        "map": "firewatch-fort",
+        "spot": "arrive"
+      }
+    ]
+  },
+  {
+    "id": "c7-beach-pier",
+    "trigger": {
+      "on": "step",
+      "map": "firewatch-beach",
+      "tiles": [
+        {
+          "x": 10,
+          "y": 22
+        },
+        {
+          "x": 11,
+          "y": 22
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "shooting-star",
+        "spot": "gangway"
+      }
+    ]
+  },
+  {
+    "id": "c7-pyre",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-beach",
+      "entity": "pyre"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "survivors_ferried"
+        },
+        {
+          "notFlag": "pyre_lit"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-pyre"
+      },
+      {
+        "do": "setFlag",
+        "flag": "pyre_lit"
+      },
+      {
+        "do": "setFlag",
+        "flag": "survivors_aboard"
+      }
+    ]
+  },
+  {
+    "id": "c7-pyre-ash",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-beach",
+      "entity": "pyre-ash"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-pyre-ash"
+      }
+    ]
+  },
+  {
+    "id": "c7-fort-arrive",
+    "trigger": {
+      "on": "enterMap",
+      "map": "firewatch-fort"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fort_open"
+        },
+        {
+          "notFlag": "fort_seen"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-fort-arrive"
+      },
+      {
+        "do": "setFlag",
+        "flag": "fort_seen"
+      }
+    ]
+  },
+  {
+    "id": "c7-vines",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "vines-gate"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-b13-approach"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "lyra",
+          "text": "Push through the courtyard?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c7-b13-go"
+              },
+              {
+                "do": "startBattle",
+                "encounter": "courtyard"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c7-b13-no"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c7-flower",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "flower-b13"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-b13-approach"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "lyra",
+          "text": "Push through the courtyard?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c7-b13-go"
+              },
+              {
+                "do": "startBattle",
+                "encounter": "courtyard"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c7-b13-no"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c7-b13-start",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "courtyard"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-b13-start"
+      }
+    ]
+  },
+  {
+    "id": "c7-b13-breach",
+    "trigger": {
+      "on": "round",
+      "encounter": "courtyard",
+      "round": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-b13-breach"
+      }
+    ]
+  },
+  {
+    "id": "c7-b13-grab",
+    "trigger": {
+      "on": "round",
+      "encounter": "courtyard",
+      "round": 4
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-b13-grab"
+      }
+    ]
+  },
+  {
+    "id": "c7-b13-rex-down",
+    "trigger": {
+      "on": "unitDown",
+      "encounter": "courtyard",
+      "tag": "rex"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-b13-rex-down"
+      }
+    ]
+  },
+  {
+    "id": "c7-b13-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "courtyard"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "say",
+        "dialogue": "c7-b13-defeat"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "courtyard"
+      }
+    ]
+  },
+  {
+    "id": "c7-b13-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "courtyard"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "b13_done"
+      },
+      {
+        "do": "say",
+        "dialogue": "c7-b13-after"
+      }
+    ]
+  },
+  {
+    "id": "c7-logs",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "syrgaul-logs"
+    },
+    "when": {
+      "notFlag": "logs_read"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-logs"
+      },
+      {
+        "do": "giveItem",
+        "item": "syrgauls-logs"
+      },
+      {
+        "do": "setFlag",
+        "flag": "logs_read"
+      }
+    ]
+  },
+  {
+    "id": "c7-logs-again",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "syrgaul-logs"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-logs-again"
+      }
+    ]
+  },
+  {
+    "id": "c7-charts",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "rift-charts"
+    },
+    "when": {
+      "notFlag": "charts_read"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-charts"
+      },
+      {
+        "do": "giveItem",
+        "item": "rift-charts"
+      },
+      {
+        "do": "setFlag",
+        "flag": "charts_read"
+      }
+    ]
+  },
+  {
+    "id": "c7-charts-again",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "rift-charts"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-charts-again"
+      }
+    ]
+  },
+  {
+    "id": "c7-bell-tower",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "bell-tower"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-bell-tower"
+      }
+    ]
+  },
+  {
+    "id": "c7-buoy",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "meat-buoy"
+    },
+    "when": {
+      "notFlag": "buoy_seen"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-buoy"
+      },
+      {
+        "do": "setFlag",
+        "flag": "buoy_seen"
+      }
+    ]
+  },
+  {
+    "id": "c7-buoy-again",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "meat-buoy"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-buoy-again"
+      }
+    ]
+  },
+  {
+    "id": "c7-cellar-wait",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "cellar-door"
+    },
+    "when": {
+      "not": {
+        "all": [
+          {
+            "flag": "logs_read"
+          },
+          {
+            "flag": "charts_read"
+          },
+          {
+            "flag": "buoy_seen"
+          }
+        ]
+      }
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-cellar-wait"
+      }
+    ]
+  },
+  {
+    "id": "c7-cellar-open",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "cellar-door"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "logs_read"
+        },
+        {
+          "flag": "charts_read"
+        },
+        {
+          "flag": "buoy_seen"
+        },
+        {
+          "notFlag": "cellar_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-cellar-open"
+      },
+      {
+        "do": "warp",
+        "map": "firewatch-cellar",
+        "spot": "arrive"
+      }
+    ]
+  },
+  {
+    "id": "c7-cellar-shut",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "cellar-door"
+    },
+    "when": {
+      "flag": "cellar_done"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "The cellar door is bolted from inside. The survivors have gone."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c7-sign-fort",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "sign-fort"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-sign-fort"
+      }
+    ]
+  },
+  {
+    "id": "c7-offering-fort",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-fort",
+      "entity": "offering-fort"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-offering-fort"
+      },
+      {
+        "do": "rest"
+      }
+    ]
+  },
+  {
+    "id": "c7-fort-exit",
+    "trigger": {
+      "on": "step",
+      "map": "firewatch-fort",
+      "tiles": [
+        {
+          "x": 12,
+          "y": 19
+        },
+        {
+          "x": 13,
+          "y": 19
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "firewatch-beach",
+        "spot": "from-fort"
+      }
+    ]
+  },
+  {
+    "id": "c7-cellar-arrive",
+    "trigger": {
+      "on": "enterMap",
+      "map": "firewatch-cellar"
+    },
+    "when": {
+      "notFlag": "cellar_seen"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-cellar-arrive"
+      },
+      {
+        "do": "setFlag",
+        "flag": "cellar_seen"
+      }
+    ]
+  },
+  {
+    "id": "c7-deft",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-cellar",
+      "entity": "deft"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "deft",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c7-deft"
+      },
+      {
+        "do": "setFlag",
+        "flag": "deft_met"
+      }
+    ]
+  },
+  {
+    "id": "c7-janore",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-cellar",
+      "entity": "janore"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "janore",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c7-janore"
+      },
+      {
+        "do": "setFlag",
+        "flag": "janore_met"
+      }
+    ]
+  },
+  {
+    "id": "c7-tallos-ready",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-cellar",
+      "entity": "tallos"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "deft_met"
+        },
+        {
+          "flag": "janore_met"
+        },
+        {
+          "notFlag": "cellar_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "tallos",
+        "facing": "player"
+      },
+      {
+        "do": "if",
+        "cond": {
+          "notFlag": "tallos_met"
+        },
+        "then": [
+          {
+            "do": "say",
+            "dialogue": "c7-tallos"
+          }
+        ]
+      },
+      {
+        "do": "setFlag",
+        "flag": "tallos_met"
+      },
+      {
+        "do": "say",
+        "dialogue": "c7-cellar-ready"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "tallos",
+          "text": "Carry the survivors to the ship?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c7-ferry-go"
+              },
+              {
+                "do": "setFlag",
+                "flag": "cellar_done"
+              },
+              {
+                "do": "setFlag",
+                "flag": "survivors_ferried"
+              },
+              {
+                "do": "warp",
+                "map": "firewatch-beach",
+                "spot": "pyre"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c7-ferry-no"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c7-tallos-first",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-cellar",
+      "entity": "tallos"
+    },
+    "when": {
+      "notFlag": "tallos_met"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "tallos",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c7-tallos"
+      },
+      {
+        "do": "setFlag",
+        "flag": "tallos_met"
+      }
+    ]
+  },
+  {
+    "id": "c7-tallos-again",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-cellar",
+      "entity": "tallos"
+    },
+    "when": {
+      "notFlag": "cellar_done"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "tallos",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c7-tallos"
+      }
+    ]
+  },
+  {
+    "id": "c7-cots",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-cellar",
+      "entity": "cots"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-cots"
+      }
+    ]
+  },
+  {
+    "id": "c7-offering-cellar",
+    "trigger": {
+      "on": "interact",
+      "map": "firewatch-cellar",
+      "entity": "offering-cellar"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c7-offering-cellar"
+      },
+      {
+        "do": "rest"
+      }
+    ]
+  },
+  {
+    "id": "c7-cellar-exit",
+    "trigger": {
+      "on": "step",
+      "map": "firewatch-cellar",
+      "tiles": [
+        {
+          "x": 6,
+          "y": 9
+        },
+        {
+          "x": 7,
+          "y": 9
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "firewatch-fort",
+        "spot": "from-cellar"
+      }
+    ]
+  }
+]

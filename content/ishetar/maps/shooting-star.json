@@ -190,6 +190,18 @@
       "when": {
         "flag": "b14_done"
       }
+    },
+    {
+      "id": "master-body",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 12,
+        "y": 4
+      },
+      "when": {
+        "flag": "b14_done"
+      }
     }
   ],
   "spots": {

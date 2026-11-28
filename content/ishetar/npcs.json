@@ -308,13 +308,13 @@
     "id": "dagas",
     "name": "Dagas",
     "art": "dagas",
-    "description": "A triton guard of Tidemark Janus, sent to sail with the ship. He keeps one hand on his trident and one on the rail."
+    "description": "A triton guard of Tidemark Janus, sent to sail with the ship. One hand stays on the trident and one on the rail."
   },
   {
     "id": "uthe",
     "name": "Uthe",
     "art": "uthe",
-    "description": "Dagas's partner among the triton guards. She reads the water the way other people read faces."
+    "description": "Dagas's partner among the triton guards. Reads the water the way other people read faces."
   },
   {
     "id": "deft",

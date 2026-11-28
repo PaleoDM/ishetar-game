@@ -1,0 +1,202 @@
+[
+  {
+    "id": "c7-ship-arrive",
+    "lines": [
+      {
+        "text": "Three days out of Emberspost. The Shooting Star runs low over a grey sea with her lamps lit at noon. The wind smells of salt, and of something under the salt."
+      },
+      {
+        "speaker": "alba",
+        "text": "Landfall by dusk, if the wind holds. It will not hold long past that."
+      },
+      {
+        "speaker": "dagas",
+        "text": "Tidemark Janus sent us to watch this coast. We have watched. It is a bad coast."
+      },
+      {
+        "speaker": "uthe",
+        "text": "The water has been wrong for three tides. The fish went down and did not come back."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Wrong how?"
+      },
+      {
+        "speaker": "uthe",
+        "text": "Quiet."
+      }
+    ]
+  },
+  {
+    "id": "c7-assam-hold",
+    "lines": [
+      {
+        "text": "Assam sits shackled in the hold under a swinging lamp, hood down. He looks smaller without the horns."
+      },
+      {
+        "speaker": "vicas",
+        "text": "The Church will have you at Ishetar. That is not why I came."
+      },
+      {
+        "speaker": "vicas",
+        "text": "I have one question, and it is not a trap. What did you need someone to say to you, before the mercury?"
+      },
+      {
+        "speaker": "assam",
+        "text": "That the sun does not mind a small candle. Qonya used to say it."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Then I say it for her. It does not mind."
+      },
+      {
+        "text": "Assam turns his face to the lamp. He does not answer, but he does not look away from it either."
+      }
+    ]
+  },
+  {
+    "id": "c7-assam-again",
+    "lines": [
+      {
+        "text": "Assam watches the lamp swing. His lips move around a name, and make no sound."
+      }
+    ]
+  },
+  {
+    "id": "c7-dagas",
+    "lines": [
+      {
+        "speaker": "dagas",
+        "text": "Dagas. The Tidemark's blade, on loan to a ship that does not belong to him. You are the ones who saved the Duchess."
+      },
+      {
+        "speaker": "dagas",
+        "text": "He will be glad to hear it. He likes useful people. He likes them better still when they are quiet about it."
+      }
+    ]
+  },
+  {
+    "id": "c7-uthe",
+    "lines": [
+      {
+        "speaker": "uthe",
+        "text": "Uthe. I count the tides and the dead. Today I counted both, and the numbers did not agree."
+      },
+      {
+        "speaker": "rooker",
+        "text": "They never do. Which one is short?"
+      },
+      {
+        "speaker": "uthe",
+        "text": "The tides."
+      }
+    ]
+  },
+  {
+    "id": "c7-alba-wait",
+    "lines": [
+      {
+        "speaker": "alba",
+        "text": "Not yet. The man in my hold and my two scaly guards would all like a word with you. I like my passengers acquainted before they land."
+      }
+    ]
+  },
+  {
+    "id": "c7-alba-land",
+    "lines": [
+      {
+        "speaker": "alba",
+        "text": "Firewatch, dead ahead. Listen. Those are bells."
+      },
+      {
+        "speaker": "alba",
+        "text": "Nobody has rung a bell on that rock in a year. So somebody is ringing them."
+      }
+    ]
+  },
+  {
+    "id": "c7-alba-no",
+    "lines": [
+      {
+        "speaker": "alba",
+        "text": "Take your time. I do not go anywhere I cannot be paid to."
+      }
+    ]
+  },
+  {
+    "id": "c7-land",
+    "lines": [
+      {
+        "text": "The Shooting Star drops through the grey and settles against the old pier like a tired bird. The rope ladder runs out. Up the hill, the bells keep ringing."
+      }
+    ]
+  },
+  {
+    "id": "c7-gangway-early",
+    "lines": [
+      {
+        "text": "The gangway is a rope and forty feet of air. Not before the captain says so."
+      }
+    ]
+  },
+  {
+    "id": "c7-alba-after",
+    "lines": [
+      {
+        "speaker": "alba",
+        "text": "I will keep her lit and warm. Come back alive, and bring whoever is left alive with you."
+      }
+    ]
+  },
+  {
+    "id": "c7-sign-ship",
+    "lines": [
+      {
+        "text": "Brass on the rail: THE SHOOTING STAR. Below it, scratched with a knife: IF YOU CAN READ THIS, DO NOT LEAN."
+      }
+    ]
+  },
+  {
+    "id": "c7-chart-table",
+    "lines": [
+      {
+        "text": "The chart table is pinned with a map of the coast, thick with Alba's pencil. Firewatch is a small circle, and someone has drawn a bell beside it and crossed it out."
+      }
+    ]
+  },
+  {
+    "id": "c7-vero-ship",
+    "lines": [
+      {
+        "speaker": "vero",
+        "text": "The bench is bolted down, so it will survive me. What do you need mended?"
+      }
+    ]
+  },
+  {
+    "id": "c7-janore-cot",
+    "lines": [
+      {
+        "speaker": "janore",
+        "text": "I am quite comfortable. That is the most dishonest sentence I know. Go on, child."
+      }
+    ]
+  },
+  {
+    "id": "c7-bunk",
+    "lines": [
+      {
+        "text": "A row of hammocks, slung low. The party rests, and the ship rocks them."
+      }
+    ]
+  },
+  {
+    "id": "c7-alba-done",
+    "lines": [
+      {
+        "speaker": "alba",
+        "text": "We sail for Ishetar when you say. Not one wave sooner."
+      }
+    ]
+  }
+]
