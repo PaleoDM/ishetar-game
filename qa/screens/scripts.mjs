@@ -779,7 +779,7 @@ export const scripts = {
     await pressUntilText(s, 'Relearn', 'the relearner menu').catch(() => undefined);
     await free('the relearner menu');
     await s.advance(1500);
-    await s.shot('21-chapter-4-end');
+    await s.shot('21-chapter-4-end', typing); // idle-animation phase moves when a line of text before it changes length (0.18% on the NPCs)
     const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b7: !!m.session.flags.b7_done, b8: !!m.session.flags.b8_done, ch4: !!m.session.flags.ch4_done, hook: !!m.session.flags.ch5_hook, found: !!m.session.flags.sombra_found, gifts: m.session.vars.gifts, rune: m.session.runes.includes('rune-of-the-mosaic'), shards: m.session.bag['joys-shards'], guest: m.session.guest, map: m.session.position?.map }))`);
     if (!done.b7 || !done.b8 || !done.ch4 || !done.hook || !done.found || done.gifts !== 3 || !done.rune || done.shards !== 1 || done.guest) throw new Error(`Chapter 4 did not finish cleanly: ${JSON.stringify(done)}`);
   },
@@ -872,9 +872,113 @@ export const scripts = {
     await s.shot('19-azrael-wakes', typing);
     await talkThrough(s, 'Azrael, the confession and the broadsheet', { stopOnBattle: false, max: 200 });
     await s.advance(1500);
-    await s.shot('20-chapter-5-end');
+    await s.shot('20-chapter-5-end', typing); // idle-animation phase moves when a line of text before it changes length (0.19% on the NPCs)
     const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b9: !!m.session.flags.b9_done, b10: !!m.session.flags.b10_done, ch5: !!m.session.flags.ch5_done, hook: !!m.session.flags.ch6_hook, poison: !!m.session.flags.poison_found, wings: m.session.heroArt?.azrael, azrael: m.session.party.find((h) => h.id === 'azrael')?.knockedOut, guest: m.session.guest, map: m.session.position?.map }))`);
     if (!done.b9 || !done.b10 || !done.ch5 || !done.hook || !done.poison || done.wings !== 'azrael-winged' || done.azrael || done.guest) throw new Error(`Chapter 5 did not finish cleanly: ${JSON.stringify(done)}`);
+  },
+
+
+  /**
+   * Chapter 6 as a player walks it, from a seeded end-of-Chapter-5 Goldwarren road (the flags the chapter's start needs, the party at level 6: a
+   * jump, not a replay of Chapters 1 to 5): the walk to a palace in mourning, the flagstone and the spy passages (R5, the grinder, the scarab and
+   * Vicas's confession), Augury, the Majilis lobby and B11 with Rowena, the Academy (Xona, the Magic Mouth, her papers), One-Eye and the canal,
+   * Assam and B12, the Duchess alive, and Captain Alba's Shooting Star. Tap-to-walk and Enter only. Any stall (a blocked path, a softlock, a
+   * silent person) throws.
+   */
+  async ishetarChapter6Playthrough(s) {
+    await s.until(`window.game.scene.isActive('Cutscene') || window.game.scene.isActive('Field')`, { timeout: 60000, what: 'the opening or the road' });
+    await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 60);
+    await s.advance(600);
+    await s.eval(`Promise.all([import('/src/engine/session.ts'), import('/src/rules/index.ts')]).then(([m, r]) => { Object.assign(m.session.flags, { gate_cleared: true, plea_heard: true, oracle_cleared: true, surgery_begun: true, surgery_done: true, ch1_done: true, alarm_sounded: true, send_off_seen: true, ch2_started: true, oath_sworn: true, pinto_stays: true, pike_done: true, skyrock: true, b4_done: true, b5_done: true, ch2_done: true, bastions_open: true, lily_found: true, ford_ready: true, b6_done: true, satyrs_a_done: true, satyrs_b_done: true, gate_done: true, sombra_missing: true, ch3_done: true, b7_done: true, plan_made: true, b8_done: true, sombra_found: true, rootlink: true, ch4_done: true, ch5_hook: true, festival_on: true, joy_restored: true, ch5_go: true, b9_done: true, duchess_asked: true, b10_done: true, azrael_winged: true, ch5_done: true, ch6_hook: true }); m.session.party = m.session.party.map((h) => r.newHeroProgress(h.id, 6)); m.session.heroArt = { azrael: 'azrael-winged' }; ${FIELD}.refresh(); })`);
+    await s.advance(800);
+    await s.shot('01-road-to-emberspost');
+    const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
+    const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
+    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
+    const typing = { tolerance: { maxDiffRatio: 0.006 } };
+    const talkTo = async (label, at, shotName, maxTaps = 80) => {
+      need(await walkOn(s, { talk: at }, { label: `the walk to ${label}`, maxTaps }), ['talked', 'busy'], `${label} said nothing`);
+      await sawText(label, 3500);
+      if (shotName) await s.shot(shotName, typing);
+    };
+    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName, typing); await s.key('Enter', { after: 400 }); };
+
+    // ---- down the road to a palace in mourning
+    const gate = await walkOn(s, { to: [9, 33] }, { label: 'the walk down the road', maxTaps: 80 });
+    await arrived(s, 'emberspost-palace', gate, 'the road to the palace');
+    await talkThrough(s, 'the return', { max: 80 }); // walkOn already played the arrival scene (Hiccup's flash)
+    await s.advance(800);
+    await s.shot('02-palace-mourning');
+
+    // ---- the flagstone, and the spy passages
+    need(await walkOn(s, { talk: [4, 6] }, { label: 'the walk to the flagstone', maxTaps: 80 }), ['talked', 'busy'], 'the flagstone said nothing');
+    await talkThrough(s, 'the fall', { max: 80 });
+    await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === 'palace-passages'`, { timeout: 15000, what: 'the passages' });
+    await s.advance(800);
+    await s.shot('03-passages');
+    await talkTo('the rune alcove', [21, 1], '04-alcove');
+    await talkThrough(s, 'the alcove');
+    await talkTo('the grinder', [11, 7]);
+    await talkThrough(s, 'the grinder');
+    await talkTo('the scarab', [17, 10], '05-scarab');
+    await talkThrough(s, 'Vicas confesses', { max: 120 });
+    const up = await walkOn(s, { to: [2, 1] }, { label: 'the walk to the ladder', maxTaps: 80 });
+    await arrived(s, 'emberspost-palace', up, 'the ladder');
+    await s.advance(800);
+
+    // ---- Augury, and the Majilis
+    need(await walkOn(s, { talk: [8, 3] }, { label: 'the walk to the bowl', maxTaps: 80 }), ['talked', 'busy'], 'the bowl said nothing');
+    await ask('Ride for the Mushin Majilis', '06-augury-question');
+    await talkThrough(s, 'the lobby', { max: 100 });
+    await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === 'majilis-lobby'`, { timeout: 15000, what: 'the Majilis lobby' });
+    await s.advance(800);
+    await s.shot('07-majilis-lobby');
+    need(await walkOn(s, { talk: [9, 5] }, { label: 'the walk to Rowena', maxTaps: 80 }), ['talked', 'busy'], 'Rowena said nothing');
+    await ask('Open the chamber doors', '08-chamber-doors');
+    await pressThrough(s, 'the chamber', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B11', { menuShot: '09-b11-hero-menu', menuTolerance: tolerant, endShot: '10-b11-end', endTolerance: tolerant });
+    await talkThrough(s, 'the chamber settles', { stopOnBattle: false, max: 120 });
+    await s.advance(800);
+    await s.shot('11-lobby-after-b11');
+
+    // ---- the Academy
+    const door = await walkOn(s, { to: [9, 12] }, { label: 'the walk to the south door', maxTaps: 60 });
+    await arrived(s, 'anis-academy', door, 'the south door (walkOn answers "Where to?" with the first choice, the Academy)');
+    await s.advance(800);
+    await talkThrough(s, 'the Academy arrival', { max: 40 });
+    await s.advance(800);
+    await s.shot('12-academy');
+    await talkTo('Xona', [11, 8], '13-xona');
+    await talkThrough(s, 'Xona and the Magic Mouth', { max: 120 });
+    await talkTo('Xona\'s papers', [13, 3], '14-papers');
+    await talkThrough(s, 'the papers', { max: 120 });
+    need(await walkOn(s, { talk: [8, 10] }, { label: 'the walk to One-Eye', maxTaps: 80 }), ['talked', 'busy'], 'One-Eye said nothing');
+    await ask('Follow the tressym', '15-one-eye');
+    await talkThrough(s, 'the canal', { max: 80 });
+    await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === 'emberspost-canal'`, { timeout: 15000, what: 'the canal' });
+    await s.advance(800);
+    await s.shot('16-canal');
+
+    // ---- Assam, and B12
+    need(await walkOn(s, { talk: [10, 6] }, { label: 'the walk to Assam', maxTaps: 80 }), ['talked', 'busy'], 'Assam said nothing');
+    await ask('Stop him?', '17-assam');
+    await pressThrough(s, 'the shrine', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B12', { menuShot: '18-b12-hero-menu', menuTolerance: tolerant, endShot: '19-b12-end', endTolerance: tolerant });
+    await talkThrough(s, 'Assam falls and the Duchess wakes', { stopOnBattle: false, max: 160 });
+    await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === 'emberspost-palace'`, { timeout: 15000, what: 'the palace hall' });
+    await s.advance(800);
+    await s.shot('20-duchess-awake');
+
+    // ---- the Duchess, and the Shooting Star
+    await talkTo('the Duchess', [20, 3], '21-duchess');
+    await talkThrough(s, 'the Duchess', { max: 120 });
+    need(await walkOn(s, { talk: [16, 20] }, { label: 'the walk to Captain Alba', maxTaps: 80 }), ['talked', 'busy'], 'Alba said nothing');
+    await ask('Board the Shooting Star', '22-board');
+    await talkThrough(s, 'the Shooting Star', { max: 120 });
+    await s.advance(1500);
+    await s.shot('23-chapter-6-end');
+    const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b11: !!m.session.flags.b11_done, b12: !!m.session.flags.b12_done, ch6: !!m.session.flags.ch6_done, hook: !!m.session.flags.ch7_hook, scarab: m.session.bag['golden-scarab'], papers: m.session.bag['xonas-papers'], rune: m.session.runes.includes('rune-of-the-passages'), guest: m.session.guest, map: m.session.position?.map }))`);
+    if (!done.b11 || !done.b12 || !done.ch6 || !done.hook || done.scarab !== 1 || done.papers !== 1 || !done.rune || done.guest) throw new Error(`Chapter 6 did not finish cleanly: ${JSON.stringify(done)}`);
   },
 
 };
