@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 
 import grid as G  # noqa: E402
 import measure as M  # noqa: E402
-from present import BG, DIM, F, FM, FS, INK, LABELS, mono, patch, strip_of  # noqa: E402
+from present import BG, DIM, F, FM, FS, INK, LABELS, grass_tile, mono, patch, strip_of  # noqa: E402
 
 GAME = os.path.abspath(os.path.join(HERE, "..", ".."))
 ROOT = os.path.abspath(os.path.join(GAME, ".."))
@@ -364,6 +364,20 @@ MONSTERS = {
             "  The placeholder's crimson is left for the wings. SF2's Lesser Demon for size.",
         ],
     },
+    # Chapter 7, the Firewatch island (B13 courtyard, B14 night-siege)
+    "undead-tyrannosaur": {
+        "name": "Undead Tyrannosaur", "study": "white-dragon",
+        "note": "An original design, 48x48 (two cells by two): a dead tyrannosaur in rotted olive hide, torn away at the shoulder (bare blade), the flank (a cage of ribs) and half the face (bare skull round a yellow eye), jaws hanging open on all its teeth, tiny arms.",
+        "sources": [
+            "monsters.json: a tyrannosaur, long dead and walking anyway. Wet bone shows",
+            "  at the shoulder. It runs when the holy light bites. Brute; Rex Bite, Rex",
+            "  Tail. B13 courtyard (round 3, through the wall) and B14 night-siege.",
+            "c7-fort: \"Something enormous steps through. It has all its teeth and about",
+            "  half its skin.\" / \"The jaws close on Thump and lift.\"",
+            "Drawn 48x48: at 24x24 it would stand no taller than Thump. The engine needs",
+            "  large-monster support to use it. SF2's White Dragon for size.",
+        ],
+    },
 }
 
 
@@ -408,9 +422,101 @@ def enemy_frames(name):
     return out
 
 
+def big_metrics(mod, fr):
+    """measure.py's per-frame numbers for a sprite larger than 24x24 (its frames are read at their own size)."""
+    n = mod.SIZE
+    old = M.N
+    M.N = n
+    try:
+        ms = []
+        for k in mod.ORDER:
+            im = mod.image(fr[k])
+            px = im.load()
+            f = [[px[x, y][:3] if px[x, y][3] else None for x in range(n)] for y in range(n)]
+            ms.append(M.metrics(f))
+    finally:
+        M.N = old
+    lines = ["%s (%d frames of %dx%d; the ranges in the 24x24 sheets are SF2's heroes')" % (mod.__name__, len(ms), n, n),
+             "%-12s %18s" % ("metric", "ours (mean, min-max)"), "-" * 34]
+    for key in M.KEYS:
+        v = [m[key] for m in ms]
+        lines.append("%-12s %5.1f (%s-%s)" % (key, sum(v) / len(v), M.fmt(min(v)).strip(), M.fmt(max(v)).strip()))
+    return lines
+
+
+def main_big(mon, h, mod):
+    """The review sheet for a multi-tile monster (48x48): 4x, 2x and 1x, a 4x4 grass patch beside Lyra for scale,
+    an SF2 enemy's map-size frames for size, the design lines and the numbers."""
+    n = mod.SIZE
+    fr = mod.build()
+    hs = mod.strip(fr)
+    frames = [hs.crop((i * n, 0, i * n + n, n)) for i in range(8)]
+    tmp = os.path.join(HERE, "out", "mon-%s-map.png" % mon)
+    os.makedirs(os.path.dirname(tmp), exist_ok=True)
+    hs.save(tmp)
+    study = enemy_frames(h["study"])
+    ss = strip_of(study) if study else Image.new("RGBA", (24, 24))
+    W, H = 1660, 1400
+    sheet = Image.new("RGBA", (W, H), BG)
+    d = ImageDraw.Draw(sheet)
+    x0 = 32
+    d.text((x0, 14), "%s map sprite, pass 1 (%dx%d, two cells by two; SF2 order). An original design: no SF2 base" % (h["name"], n, n), fill=INK, font=F)
+    d.text((x0, 38), h["note"], fill=DIM, font=FS)
+    y = 66
+    d.text((x0, y), "%s, pass 1: 4x" % h["name"], fill=INK, font=FS)
+    y += 18
+    sheet.alpha_composite(G.preview(hs, 4, grid=False), (x0, y))
+    for i, lab in enumerate(LABELS):
+        d.text((x0 + i * n * 4 + 4, y + n * 4 + 2), lab, fill=DIM, font=FM)
+    y += n * 4 + 22
+    d.text((x0, y), "2x and 1x", fill=INK, font=FS)
+    y += 18
+    sheet.alpha_composite(G.preview(hs, 2, grid=False), (x0, y))
+    sheet.alpha_composite(G.preview(hs, 1, grid=False), (x0 + n * 16 + 24, y + 24))
+    y += n * 2 + 16
+    d.text((x0, y), "Size and craft study only (SEGA, not a base, not shipped): SF2's %s, its map-size frames at 4x and 1x" % h["study"], fill=DIM, font=FS)
+    y += 18
+    sheet.alpha_composite(G.preview(ss, 4, grid=False), (x0, y))
+    sheet.alpha_composite(G.preview(ss, 1, grid=False), (x0 + ss.width * 4 + 24, y + 36))
+    y += 96 + 16
+    top = y
+    d.text((x0, y), "On 4x4 grass beside Lyra: 1x, and 3x", fill=INK, font=FS)
+    import lyra
+    ly = G.to_image(lyra.build("A")["down_a"], lyra.PAL)
+    pt = Image.new("RGBA", (96, 96))
+    t = grass_tile()
+    for j in range(4):
+        for i in range(4):
+            pt.alpha_composite(t, (i * 24, j * 24))
+    p1, p2 = pt.copy(), pt.copy()
+    for p, f in ((p1, frames[6]), (p2, frames[2])):
+        p.alpha_composite(f, (24, 24))
+        p.alpha_composite(ly, (72, 48))
+    sheet.alpha_composite(p1, (x0, y + 22))
+    sheet.alpha_composite(p2, (x0, y + 126))
+    sheet.alpha_composite(p1.resize((288, 288), Image.NEAREST), (x0 + 110, y + 22))
+    dx = x0 + 470
+    d.text((dx, y), "Design sources", fill=INK, font=FS)
+    mf = mono()
+    for i, line in enumerate(h["sources"]):
+        d.text((dx, y + 22 + i * 15), line, fill=INK, font=mf)
+    ty = y + 22 + len(h["sources"]) * 15 + 20
+    d.text((dx, ty), "measure.py's numbers (a check, not a score; no SF2 hero range applies at 48x48)", fill=INK, font=FS)
+    lines = big_metrics(mod, fr)
+    for i, line in enumerate(lines):
+        d.text((dx, ty + 20 + i * 15), line, fill=INK, font=mf)
+    bottom = max(top + 330, ty + 20 + len(lines) * 15 + 20)
+    sheet = sheet.crop((0, 0, W, min(H, bottom)))
+    out = os.path.join(GAME, ".snaps", "art", "map", "mon-%s-pass1.png" % mon)
+    sheet.save(out)
+    print("wrote", out, sheet.size)
+
+
 def main(mon):
     h = MONSTERS[mon]
     mod = importlib.import_module("mon_" + h.get("mod", mon).replace("-", "_"))
+    if getattr(mod, "SIZE", 24) != 24:
+        return main_big(mon, h, mod)
     fr = mod.build()
     frames = [G.to_image(fr[k], mod.PAL) for k in mod.ORDER]
     hs = strip_of(frames)
