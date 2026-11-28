@@ -443,3 +443,25 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.01, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces: her outline is mostly the hair's own dark.
 - **Dark lines (L < 70):** 0.17-0.18, against 0.13-0.29.
 - **Density:** mean cluster 4.2 px, 462 one-pixel clusters. **Contrast:** the luminance spread is 61.9, under SF2's p10 (64.8) and inside its range.
+
+## Provenance: Azirsa, pass 1 (D-103, by hand; Chapters 3-4)
+
+**Base:** Shining Force II, Taya, `art-reference/sf2/full/taya.png`, not mirrored. No character art and no map sprite exist; the design follows the stand-in palette (`azirsa`: sun-gold robe and hair, warm skin, cream trim) and the canon: the coven's host in her glamour, leading the sun salutation on the Lily's lawn ("Join us! Face the sun."), glowing brighter as her guests pale. The dialogue speaker is the host, so the portrait is the glamour; the hag shows only in the hints.
+
+**Kept from the base (construction only):**
+- a wide hat whose brim sweeps across the top of the frame
+- long hair falling down both sides to the frame's foot, the face set low under the brim, the chin at row 55
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of her own, after the stand-in. The hair's gold is the robe, the hat's band and the sun brooch; the hair's dark is the skin's line and the robe's folds; the cream is the hat, the eye whites and the sun's rays; the lawn's green is her irises; the rose is her lips and the hat's flower.
+- **Hat:** a wide cream sun hat on a tilted elliptical brim, its top surface lit with straw-weave dabs, its far side and lower edge in shade, a low crown with a gold band, a rose and a sun brooch at the near side, and the brim's shadow across her brow. Taya's is a huge yellow witch's hat.
+- **Hair:** long and gold, in waved strands from a hand-typed profile with a sway, darkening toward the face, under the brim and on the far side, with glow dabs on the near side. Taya's hair is pale blonde and straight.
+- **Face:** radiant and warm, a shade wrong: soft lifted brows, bright wide eyes with green irises (the hag shows there first), a soft dither of colour on the cheeks, a small nose and a host's smile a little too wide. Taya has big brown eyes and a small smile.
+- **Expressions:** the talking mouth opens the smile over a row of teeth; the closed eyes are serene happy arcs ("Breathe in, breathe out"). Both are new drawings.
+- **Below:** the sun-gold robe at the shoulders with a cream collar round a scooped neckline and a sun pendant. Taya wears a pink dress with a high collar.
+- **Backdrop:** the morning sun behind her in the top-left, its rays in wedges of white and warm glow over the sky. Taya's is a yellow sunburst; this one is drawn as rays from the corner.
+
+**Measured** (`python3 -I measure.py out/azirsa-portrait.png --base taya`):
+- **Ink only (L < 30):** 0.04, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.04, against 0.13-0.29 (min 0.10): further from Taya than any two SF2 faces are from each other, as her palette is light and her outline mostly the hair's and hat's own tones.
+- **Density:** mean cluster 4.2 px, 449 one-pixel clusters. **Contrast:** the luminance spread is 61.5, under SF2's p10 (64.8) and inside its range.
