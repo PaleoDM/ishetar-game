@@ -316,6 +316,18 @@ MONSTERS = {
             "  warrior's black slag. SF2's Golem (right) for size.",
         ],
     },
+    "auromvax": {
+        "name": "Auromvax", "study": "evil-beast",
+        "note": "An original golden metal-eater: a pangolin of overlapping gold scales with a high arched back, a long toothed snout, a white eye, two feathered antennae that taste for metal with raw magic sparking at their tips, short legs and a heavy tail.",
+        "sources": [
+            "monsters.json: a golden metal-eater, thought extinct. What it eats, it",
+            "  bursts into raw magic. Hunter; Metal-Eater Bite (teeth that have eaten",
+            "  a mine) and Raw Magic (the metal it ate, let out as light).",
+            "c5-goldwarren: something golden and scaled has been eating my tunnels.",
+            "The feathered antennae are a rust monster's; the sparks are the raw magic.",
+            "  SF2's Evil Beast (right) for size.",
+        ],
+    },
 }
 
 

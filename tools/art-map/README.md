@@ -864,3 +864,12 @@ The two drawing fixes are shared, so the Chapter 1 NPC (`PAL`) changes too: same
 - **Apart from the cavern's other elementals and the gargoyle:** warm sandstone and moss, against the elemental warrior's black slag and fire and the gargoyle's grey.
 - **Walk:** the front and back pairs bob 1 px with one foot lifted; the side pair is a stride and a pass.
 - **Measured:** 5–6 colours (it's all one stone), ink share 40–49%, cluster 2.0 px, height 23–24.
+
+### Auromvax (`mon_auromvax.py`), original
+
+- **Design:** `monsters.json` ("a golden metal-eater, thought extinct. What it eats, it bursts into raw magic"; hunter, Metal-Eater Bite and Raw Magic) and `c5-goldwarren.json` ("something golden and scaled has been eating my tunnels").
+- **The drawing:** a golden pangolin: a high arched back of overlapping scales, the head low at the front with a white eye and a long snout open on white teeth, short clawed legs, a heavy tail sweeping down behind. Two feathered antennae (a rust monster's, tasting for metal) curve forward with raw magic sparking at their tips in magenta and cyan. From the front the snout comes at you between the eyes, the antennae up, the round scaled body spreading behind; from behind the scaled dome with the tail coming toward you.
+- **Scales as a system:** `scales()` sets an ink point on every other row, every fourth column, staggered by two each course; `mon_kit.light()` then lights the pixel below and right of each point and shades the one above and left, so each point reads as a scale's edge. The face is kept clear of it.
+- **Apart from the giant crocodile,** the other low four-legged beast: gold, arched and round-backed with antennae, against the crocodile's flat olive length.
+- **Walk:** the body rides 1 px up over the legs (front and back); in profile the legs shuffle a column. The sparks change places between A and B.
+- **Measured:** 6–7 colours, ink share 47–55% and cluster 1.9 px, inside SF2's range. Height 18–20, under the heroes' (a low beast), width 23.
