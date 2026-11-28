@@ -130,6 +130,22 @@ NPCS = {
             "  Lawbearer) are mine; the portrait shows only the armour.",
         ],
     },
+    "vessan": {
+        "name": "Vessan", "base": ("chaz", 0), "base_name": "Chaz (the robed wizard)",
+        "portrait": os.path.join(PORTRAITS, "Vessan Portrait.png"),
+        "note": "Vessan, the rotted celestial (B3's boss): a dead-blue gaunt face with eyes of light, long dark hair, pointed ears, a tattered charcoal robe with tarnished gold and rot, a broken halo, one hand raised and glowing.",
+        "sources": [
+            "canon-reference: a celestial champion twisted by centuries alone (S2).",
+            "npcs.json: left alone so long it rotted. Gaunt, eyes of light, patient and",
+            "  wrong.",
+            "storyboard B3: the cliff-top dais; Vessan becomes an elk plus healing sparks.",
+            "c1-shrine: \"I was a champion before your grandmothers were born.\"",
+            "The old portrait: blue-grey skin, white glowing eyes, long dark hair, pointed",
+            "  ears, dark ragged robes, a faint halo, a raised glowing hand.",
+            "The halo is drawn broken (its middle rotted away) and floats without bobbing.",
+            "  This is his humanoid form; the phase-2 elk would be its own sprite.",
+        ],
+    },
 }
 
 

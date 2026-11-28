@@ -411,3 +411,21 @@ First drafts for the morning review, drawn the heroes' way: a base body from Shi
 - **Sword:** sheathed at her left hip. Lemon's raised sword and shield are both gone, which changes the silhouette most.
 
 **Measured:** silhouette IoU 0.59–0.75 and ink IoU 0.24–0.28 against Lemon r0, inside the range for two different SF2 characters. The side frames sit under the silhouette p10 (0.63), which means further from the base. Cluster 1.7 px, SF2's median. One back frame's ink share sits just under SF2's minimum. 11 colours.
+
+### Vessan (`npc_vessan.py`)
+
+**Base:** Chaz, row 0 (the robed wizard). The down and up pairs run low (f6, f0) then high (f7, f1). The side pair is a stride (f2, low) and a pass (f3, high), kept in Chaz's order.
+
+**Design sources:** the old portrait (`Monster Portraits/Vessan Portrait.png`): blue-grey skin, white glowing eyes, long dark hair, pointed ears, dark ragged robes, a faint halo, a raised glowing hand. Canon-reference: a celestial champion twisted by centuries alone. `npcs.json`: gaunt, eyes of light, patient and wrong. The storyboard's B3 has him on the cliff-top dais, turning into an elk with healing sparks. His lines in `c1-shrine.json`.
+
+**This is his humanoid form,** the one who stands on the dais. The phase-2 elk would be its own sprite.
+
+**Kept from the base:** a robed caster's proportions, the robe to the feet, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** long dark hair parted in the middle and falling past his shoulders, pointed ears, a gaunt dead-blue face. **His eyes are light, not ink:** two white pixels in shadowed sockets, with hollows under them. This is the one face that breaks the grammar's ink-eye rule, because "eyes of light" is who he is. Chaz's headband and face are gone.
+- **Body:** a tattered charcoal robe with a tarnished gold collar, mossy rot stains and a ragged hem. Chaz's blue robe and white collar are gone.
+- **Hand:** one hand raised and glowing (a white core in pale blue), as in his portrait. In profile it's its own layer, raised in front of him.
+- **Halo:** broken, two tarnished arcs whose middle has rotted away. It's laid behind him with its own ink, at row 1 in every frame: it floats and doesn't bob with the walk.
+
+**Measured:** silhouette IoU 0.72–0.76 and ink IoU 0.22–0.35 against Chaz r0, inside the range for two different SF2 characters. The back frames sit just under the ink p10, which means further from the base. Cluster 2.7 px and ink share 42%, a little under SF2's density. 11 colours.
