@@ -206,6 +206,19 @@ MONSTERS = {
             "  with her arms raised to the sun, Morgana small and hunched with a brush.",
         ],
     },
+    "azirsa-hag": {
+        "name": "Azirsa, Hag", "study": "dark-madam",
+        "note": "An original hag form for the sun-saluting host: tall and thin, both arms stretched up in the salutation past the brim of her cream sun hat (gone ragged, its rose wilted), lank straw hair, sallow green-grey skin, green eyes over a hungry grin, a faded ochre robe with a ragged hem.",
+        "sources": [
+            "monsters.json: the sun-saluting host, with a hag's hunger underneath. She",
+            "  mends her sisters with what she drains. Support; Borrowed Beauty; Sun",
+            "  Salutation (a radiant stretch that drains everyone close).",
+            "c3-lily: guests raise their arms to the morning; with every breath they",
+            "  pale a shade, and Azirsa glows a shade brighter.",
+            "From her portrait (art-portrait/azirsa.py): the cream sun hat and its rose,",
+            "  the gold hair and robe, the lawn-green eyes, all gone to rot.",
+        ],
+    },
 }
 
 

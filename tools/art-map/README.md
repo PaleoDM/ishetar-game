@@ -694,3 +694,12 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **Folds:** `mon_kit.streaks()` lays ink fold lines down the skirt, wavy strand lines through the mane (`wave=3` steps each line a column every 3 rows) and scallops along the frill, before the light pass, so each fold gets a lit and a shaded side.
 - **Walk:** each B frame bobs 1 px (down from the front and behind, up in profile) and the ladle rides with it.
 - **Measured:** 11–12 colours. Ink share 36–48% and cluster 3.1 px: the apron and skirt are broad areas, lighter on ink than SF2's heroes even with the folds.
+
+### Azirsa, hag form (`mon_azirsa_hag.py`)
+
+- **Design:** `monsters.json` ("the sun-saluting host, with a hag's hunger underneath. She mends her sisters with what she drains"; support, Borrowed Beauty and Sun Salutation, "a radiant stretch that drains everyone close") and `c3-lily.json` (guests raise their arms to the morning and pale, while Azirsa glows). Her glamour's portrait (`tools/art-portrait/azirsa.py`) gives the cream sun hat with a rose, the gold hair and robe and the lawn-green eyes.
+- **The drawing:** the glamour gone to rot. Tall and thin, both arms stretched up in the salutation past the brim of her sun hat, which is ragged, its rose wilted to a dark red. Lank straw hair, sallow green-grey skin, green eyes over a toothy grin, a faded ochre robe with folds and a ragged hem. From behind the straw hair hangs to her waist; in profile the brim juts forward over a hooked nose and her near arm reaches up and forward.
+- **Colour:** a first pass kept the portrait's warm skin and gold robe, and she read as one warm mass at 1x; the skin went green-grey and the robe ochre so the face, hair and robe part.
+- **Apart from her sisters:** the raised arms make her the tallest and widest-reaching of the three hags (24 rows, hands at the frame's corners), against Greensong's wide bell and Morgana's small hunch.
+- **Walk:** each B frame sinks 1 px with the feet together, the arms riding down with it (the stretch breathing).
+- **Measured:** 10–12 colours, ink share 35–50% (the back of the hat and hair is the lightest on ink), cluster 2.5 px.
