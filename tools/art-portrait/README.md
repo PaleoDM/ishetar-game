@@ -398,3 +398,26 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.08-0.09, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.13-0.14, against 0.13-0.29.
 - **Density:** mean cluster 4.3 px, 467 one-pixel clusters. **Contrast:** the luminance spread is 67.6.
+
+## Provenance: Jora, pass 1 (D-103, by hand; Chapter 3)
+
+**Base:** Shining Force II, Rick, `art-reference/sf2/full/rick.png`, not mirrored (his face already turns toward the text box). No character art exists; the design follows the map sprite (warm brown skin, near-black hair, a teal headscarf knotted at the nape, a leather jerkin over a cream shirt, the machete) and the canon (a Caldrow captive who shadows Azrael and runs the quartermaster's counter: "Sign for it, or I will know").
+
+**Kept from the base (construction only):**
+- a young, lean face turned toward the text box, the crown filling the top of the frame
+- the near ear at the side at eye level, hair falling on the far side past the jaw, the chin at row 51
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 15 colours of her own, after the map sprite. The leather is the skin's line; the leather's shade is her irises and the backdrop's lower band; cream is the shirt, the eye whites, the machete's edge and the earring; the steel is the hair's sheen.
+- **Headscarf:** teal, over a rounded crown, its folds radiating from the knot at the nape (a hand-typed fold profile read by the angle round the knot), broken by sheen dabs and creases, the far side a step darker, a rolled hem across the brow; the knot bunched behind the ear and two tails hanging down to the shoulder. Rick's hair is long, light brown and swept.
+- **Hair:** near-black, at the near temple under the scarf and in a lock falling on the far side past the jaw, in strands with a steel sheen.
+- **Face:** a young woman's, warm brown: level dark brows with the far one cocked a pixel higher, sharp brown eyes under a heavy lash, a straight nose, a knowing half-smile lifted at the far corner, the jaw modelled by hand. Rick is a boy with round blue eyes, freckles and an elf ear.
+- **Ear:** a small human ear with a cream hoop. Rick's is long and pointed.
+- **Expressions:** the talking mouth (teeth, a dark interior) and the closed eyes (lids in skin, the lash a downward arc) are new drawings.
+- **Below:** a slender neck, the cream shirt open at the throat, the leather jerkin at both shoulders, and the machete's blade resting up against the far shoulder, a cream edge on grey steel. Rick wears red armour.
+- **Backdrop:** the smithy's forge glow with drifting sparks, over the dark of the shop. Rick's is a flat green.
+
+**Measured** (`python3 -I measure.py out/jora-portrait.png --base rick`):
+- **Ink only (L < 30):** 0.06-0.07, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.14-0.15, against 0.13-0.29.
+- **Density:** mean cluster 5.1 px, 378 one-pixel clusters. **Contrast:** the luminance spread is 61.8, under SF2's p10 (64.8) and inside its range.
