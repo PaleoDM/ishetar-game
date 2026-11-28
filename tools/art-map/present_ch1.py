@@ -1,0 +1,148 @@
+"""Review sheets for Q-27, Chapter 1's characters redrawn to the user's own sprites from the original game
+(`Archive/Ishetar Web Game/Art Assets/Monster Sprites/`, four views each). One character per sheet: the SF2 base
+(pose, proportions and walk only, D-103), our 8 frames at 4x, 2x and 1x, the character beside an approved hero on
+the game's grass and cobble at 1x and 3x, the user's four views, the measure table and the base overlap.
+
+    python3 -I present_ch1.py pelor     ->  ishetar/.snaps/art/map/ch1-pelor.png
+    python3 -I present_ch1.py --all
+
+Bases are read at run time from the local reference sheets (art-reference/sf2/, outside git) and only shown for
+comparison. A base on an SF2 enemy sheet is its map-size frames (present_mon.enemy_frames), put in SF2 order by
+the entry's `order`: indices into those frames, with "m" for a mirrored one. Everything else comes from
+present_townsfolk.py (read only).
+"""
+import contextlib
+import importlib
+import io
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.dont_write_bytecode = True
+sys.path.insert(0, HERE)
+from PIL import Image, ImageDraw  # noqa: E402
+
+import grid as G  # noqa: E402
+import present_mon as PM  # noqa: E402
+import present_townsfolk as PT  # noqa: E402
+
+ORDER, LABELS, BG, INK, DIM = PT.ORDER, PT.LABELS, PT.BG, PT.INK, PT.DIM
+SHEETS = PT.SHEETS
+
+CHARS = {
+    "pelor": {
+        "name": "Pelor's statue", "module": "ch1_pelor", "orig": "Pelor", "hero": "lyra",
+        "base": ("enemy", "golem", [2, 3, "4m", "5m", 4, 5, 0, 1]), "base_name": "the golem (enemies), map-size frames",
+        "note": "The statue at Pelor's shrine in town: a sandstone figure with no head, a stone brazier on its shoulders "
+                "full of Pelor's fire; gold suns on the pauldrons and the breast, a four-point star on the back, a "
+                "tabard, fists at its sides, a square plinth. A statue doesn't walk: frame B is the fire's second "
+                "flicker and the stone holds still.",
+    },
+}
+
+
+def base_images(spec):
+    if spec[0] != "enemy":
+        return PT.base_images(spec)
+    fs = PM.enemy_frames(spec[1])
+    out = []
+    for i in spec[2]:
+        if isinstance(i, str):
+            out.append(fs[int(i[:-1])].transpose(Image.FLIP_LEFT_RIGHT))
+        else:
+            out.append(fs[i])
+    return out
+
+
+def build_sheet(cid):
+    c = CHARS[cid]
+    mod = importlib.import_module(c["module"])
+    fr = mod.build()
+    me = {k: G.to_image(fr[k], mod.PAL) for k in ORDER}
+    base = base_images(c["base"])
+    hr = PT.hero(c["hero"])
+    mfont = PT.mono()
+    W = 1640
+    im = Image.new("RGBA", (W, 1700), BG)
+    d = ImageDraw.Draw(im)
+    y = 14
+    d.text((16, y), "%s map sprite, Q-27 (24x24, the heroes' frame order), drawn to the user's own sprite. Base: "
+                    "Shining Force II %s (pose, proportions and walk only)" % (c["name"], c["base_name"]), font=PT.F, fill=INK)
+    y += 26
+    line = ""
+    for w in c["note"].split():
+        if len(line) + len(w) > 190:
+            d.text((16, y), line, font=PT.FS, fill=DIM)
+            y += 17
+            line = ""
+        line += w + " "
+    d.text((16, y), line, font=PT.FS, fill=DIM)
+    y += 26
+
+    def labelled(img, x, yy, k, gap=12):
+        im.alpha_composite(img, (x, yy))
+        for i, l in enumerate(LABELS):
+            d.text((x + i * (24 * k + gap), yy + 24 * k + 3), l, font=PT.FS, fill=DIM)
+
+    k = 4
+    x1 = 16 + 8 * (24 * k + 12) + 20
+    d.text((16, y), "%s, ours: 4x" % c["name"], font=PT.FS, fill=INK)
+    d.text((x1, y), "1x", font=PT.FS, fill=INK)
+    y += 18
+    labelled(PT.on(BG, PT.strip([me[o] for o in ORDER], k, 12)), 16, y, k)
+    im.alpha_composite(PT.strip([me[o] for o in ORDER], 1, 6), (x1, y + 10))
+    im.alpha_composite(PT.strip([me[o] for o in ORDER], 2, 8), (x1, y + 44))
+    d.text((x1, y + 98), "(and 2x)", font=PT.FS, fill=DIM)
+    y += 24 * k + 30
+
+    d.text((16, y), "Base: %s (SEGA, reference only, never shipped): 4x" % c["base_name"], font=PT.FS, fill=INK)
+    y += 18
+    labelled(PT.on(BG, PT.strip(base, k, 12)), 16, y, k)
+    y += 24 * k + 30
+
+    sc = PT.scene(me, hr)
+    d.text((16, y), "Beside %s (approved), on the game's grass and cobble: 1x, and 3x (about the phone's 2.6x)"
+           % PT.hr_name(c["hero"]), font=PT.FS, fill=INK)
+    y += 18
+    im.alpha_composite(sc, (16, y))
+    im.alpha_composite(sc.resize((sc.width * 3, sc.height * 3), Image.NEAREST), (16 + sc.width + 24, y))
+    d.text((16, y + sc.height + 4), "hero, then: down A, right A,", font=PT.FS, fill=DIM)
+    d.text((16, y + sc.height + 20), "up A, left A, hero, down B, hero", font=PT.FS, fill=DIM)
+    y += sc.height * 3 + 20
+
+    d.text((16, y), "The user's own sprite (Art Assets/Monster Sprites/%s *.png): South, East, North, West" % c["orig"],
+           font=PT.FS, fill=INK)
+    y += 18
+    x = 16
+    for p in PT.orig(c["orig"]):
+        t = PT.thumb(p, 220)
+        im.alpha_composite(PT.on((200, 200, 200, 255), t), (x, y))
+        x += t.width + 10
+    y += 236
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "%s-map.png" % c["module"].replace("_", "-"))
+        G.strip([fr[o] for o in ORDER], mod.PAL).save(path)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            PT.M.report([path])
+    lines = [l for l in buf.getvalue().split("\n")[2:] if l.strip()]
+    lines = ["measure.py (a check, not a score)"] + lines + [""] + PT.overlap_lines([me[o] for o in ORDER], base)
+    for line in lines:
+        d.text((16, y), line, font=mfont, fill=INK)
+        y += 15
+    im = im.crop((0, 0, W, y + 16))
+    os.makedirs(SHEETS, exist_ok=True)
+    out = os.path.join(SHEETS, "ch1-%s.png" % cid)
+    im.save(out)
+    return out, lines
+
+
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    for cid in (list(CHARS) if "--all" in sys.argv else args):
+        out, lines = build_sheet(cid)
+        print("wrote", out)
+        if "-q" not in sys.argv:
+            print("\n".join(lines))
