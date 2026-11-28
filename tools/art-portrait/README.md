@@ -531,3 +531,24 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.02-0.03, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.06-0.07, against 0.13-0.29 (min 0.10): further from Jaro than any two SF2 faces.
 - **Density:** mean cluster 3.3 px, 544 one-pixel clusters. **Contrast:** the luminance spread is 62.2, under SF2's p10 (64.8) and inside its range: dark skin kept apart from the white hair.
+
+## Provenance: Cyrena, pass 1 (D-103, by hand; Chapters 3-4)
+
+**Base:** Shining Force II, Sarah, `art-reference/sf2/full/sarah.png`, **mirrored** so she turns toward the text box (Lyra stands on the same base and mirror; the two share only the construction). No character art and no map sprite exist; the design follows the stand-in palette (`cyrena`: pale aqua skin, sea-green hair, a teal robe, white trim) and the canon: the spring nymph who keeps the Lily's waters and warns the party ("Listen closely. The three who greet you are no sisters.").
+
+**Kept from the base (construction only):**
+- a young woman's head filling the frame, the crown cut by the top edge
+- long hair falling down both sides to the frame's foot, a fringe across the brow, big eyes (rows 27-33)
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 13 colours of her own, after the stand-in. The robe's blue is her irises and the water's depth; the hair's dark is the skin's line; white is the hair's sheen, the eye whites, the lily's petals and the ripples; the lily's heart is the only gold. The ink is a deep teal-black.
+- **Hair:** sea-green, locks from a hand-typed profile shifted by a wave as they fall so the strand lines ripple like running water, parted a little left of centre, a wavy fringe dipping onto the brow, darker toward the face, on the far side and toward the ends. A white water lily with a gold heart sits in it at the near side. Sarah's hair is straight and blue.
+- **Face:** a nymph's, pale aqua: brows drawn up at the inner ends (she is worried for you), big earnest eyes with deep blue irises lit from below and a long lash, a small nose, a small firm mouth. Sarah has huge round red eyes and a smile.
+- **Expressions:** the talking mouth (teeth, a dark interior) and the closed eyes (lids in skin, the lash a downward arc) are new drawings.
+- **Below:** a slender neck and a teal robe with a white trim at the neckline.
+- **Backdrop:** the spring: blue water with ripple rings of light, deeper below. Sarah's is a red-to-skin gradient.
+
+**Measured** (`python3 -I measure.py out/cyrena-portrait.png --base sarah:m`):
+- **Ink only (L < 30):** 0.00-0.01, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces: her outline is the hair's own dark.
+- **Dark lines (L < 70):** 0.08-0.09, against 0.13-0.29 (min 0.10).
+- **Density:** mean cluster 3.7 px, 431 one-pixel clusters. **Contrast:** the luminance spread is 61.4, under SF2's p10 (64.8) and inside its range.
