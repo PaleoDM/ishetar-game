@@ -1,0 +1,482 @@
+[
+  {
+    "id": "c9-harsk-arrive",
+    "trigger": {
+      "on": "enterMap",
+      "map": "manor-harsk"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "c9_drev"
+        },
+        {
+          "notFlag": "c9_udo"
+        }
+      ]
+    },
+    "once": true,
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c9-harsk-arrive"
+      },
+      {
+        "do": "setFlag",
+        "flag": "c9_udo"
+      }
+    ]
+  },
+  {
+    "id": "c9-sign-harsk",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "sign-harsk"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c9-sign-harsk"
+      }
+    ]
+  },
+  {
+    "id": "c9-bessa",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "bessa-pike"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c9-bessa"
+      }
+    ]
+  },
+  {
+    "id": "c9-udo-after",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "udo"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "b17_done"
+        },
+        {
+          "notFlag": "c9_mindflayer"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "udo",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c9-udo-after"
+      },
+      {
+        "do": "setFlag",
+        "flag": "c9_mindflayer"
+      }
+    ]
+  },
+  {
+    "id": "c9-udo-done",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "udo"
+    },
+    "when": {
+      "flag": "c9_mindflayer"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "udo",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c9-udo-done"
+      }
+    ]
+  },
+  {
+    "id": "c9-udo-talk",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "udo"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "udo",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c9-udo-talk"
+      }
+    ]
+  },
+  {
+    "id": "c9-fields",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "feldunost"
+    },
+    "when": {
+      "notFlag": "c9_fields"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "feldunost",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c9-fields"
+      },
+      {
+        "do": "setFlag",
+        "flag": "c9_fields"
+      }
+    ]
+  },
+  {
+    "id": "c9-town",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "rekka"
+    },
+    "when": {
+      "notFlag": "c9_town"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "rekka",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c9-town"
+      },
+      {
+        "do": "setFlag",
+        "flag": "c9_town"
+      }
+    ]
+  },
+  {
+    "id": "c9-door-wait",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "manor-door"
+    },
+    "when": {
+      "not": {
+        "all": [
+          {
+            "flag": "c9_fields"
+          },
+          {
+            "flag": "c9_town"
+          }
+        ]
+      }
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c9-door-wait"
+      }
+    ]
+  },
+  {
+    "id": "c9-door",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "manor-door"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "c9_fields"
+        },
+        {
+          "flag": "c9_town"
+        },
+        {
+          "notFlag": "b17_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c9-door-go"
+      },
+      {
+        "do": "guestJoin",
+        "hero": "drev",
+        "level": 9
+      },
+      {
+        "do": "startBattle",
+        "encounter": "manor-harsk"
+      }
+    ]
+  },
+  {
+    "id": "c9-b17-start",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "manor-harsk"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c9-b17-start"
+      }
+    ]
+  },
+  {
+    "id": "c9-b17-callista",
+    "trigger": {
+      "on": "unitDown",
+      "encounter": "manor-harsk",
+      "tag": "callista"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c9-b17-callista"
+      }
+    ]
+  },
+  {
+    "id": "c9-b17-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "manor-harsk"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "say",
+        "dialogue": "c9-b17-defeat"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "manor-harsk"
+      }
+    ]
+  },
+  {
+    "id": "c9-b17-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "manor-harsk"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "b17_done"
+      },
+      {
+        "do": "guestLeave"
+      },
+      {
+        "do": "warp",
+        "map": "manor-harsk",
+        "spot": "arrive"
+      },
+      {
+        "do": "say",
+        "dialogue": "c9-b17-after"
+      }
+    ]
+  },
+  {
+    "id": "c9-isla",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "isla"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "isla",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c9-isla"
+      }
+    ]
+  },
+  {
+    "id": "c9-lisel",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "lisel"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "lisel",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c9-lisel"
+      }
+    ]
+  },
+  {
+    "id": "c9-haven",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "haven"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "haven",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c9-haven"
+      }
+    ]
+  },
+  {
+    "id": "c9-drev-harsk-hint",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "drev-harsk"
+    },
+    "when": {
+      "notFlag": "b17_done"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "drev-harsk",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "lines": [
+          {
+            "speaker": "drev",
+            "text": "Thump and I take the fields, east. Lyra and Rooker take the town, west. The house is north, and it can wait for the birds."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c9-drev-harsk-wait",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "drev-harsk"
+    },
+    "when": {
+      "notFlag": "c9_mindflayer"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "drev-harsk",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c9-drev-harsk-wait"
+      }
+    ]
+  },
+  {
+    "id": "c9-home",
+    "trigger": {
+      "on": "interact",
+      "map": "manor-harsk",
+      "entity": "drev-harsk"
+    },
+    "when": {
+      "flag": "c9_mindflayer"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "drev-harsk",
+        "facing": "player"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "rooker",
+          "text": "I can take everyone home. Shall I draw the circle?"
+        },
+        "choices": [
+          {
+            "label": "Draw the circle",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c9-home"
+              },
+              {
+                "do": "setFlag",
+                "flag": "ch9_done"
+              },
+              {
+                "do": "setFlag",
+                "flag": "ch10_hook"
+              },
+              {
+                "do": "warp",
+                "map": "ishetar-town",
+                "spot": "library-door"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c9-home-no"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

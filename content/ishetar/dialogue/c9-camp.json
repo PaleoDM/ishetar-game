@@ -1,0 +1,244 @@
+[
+  {
+    "id": "c9-sign-compound",
+    "lines": [
+      {
+        "text": "ALL PERSONNEL BY TENURE. EKKORAI AND EMPIRE TO THEIR SEPARATE MESSES."
+      }
+    ]
+  },
+  {
+    "id": "c9-midwife",
+    "lines": [
+      {
+        "speaker": "midwife",
+        "text": "Tea minister. The camp is glad of you. Listen: the nights are bad here."
+      },
+      {
+        "speaker": "midwife",
+        "text": "People go down to the cellar for the Timbermaster's work and do not come up. Those who do will not say."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Who goes down?"
+      },
+      {
+        "speaker": "midwife",
+        "text": "Not mine. I only count the empty cots."
+      }
+    ]
+  },
+  {
+    "id": "c9-midwife-again",
+    "lines": [
+      {
+        "speaker": "midwife",
+        "text": "Sit a moment. I have a kettle and no patients who will thank me for it."
+      }
+    ]
+  },
+  {
+    "id": "c9-rest-done",
+    "lines": [
+      {
+        "text": "The party rests, and the kettle sings."
+      }
+    ]
+  },
+  {
+    "id": "c9-ekkorai",
+    "lines": [
+      {
+        "speaker": "ekkorai-logger",
+        "text": "I was born under these trees. The Trust pays and I cut, and the roots make a sound at night I do not like."
+      },
+      {
+        "speaker": "lyra",
+        "text": "And the others?"
+      },
+      {
+        "speaker": "ekkorai-logger",
+        "text": "The Empire men eat on the east side. They think the forest is a ledger."
+      }
+    ]
+  },
+  {
+    "id": "c9-ekkorai-again",
+    "lines": [
+      {
+        "speaker": "ekkorai-logger",
+        "text": "Go and hear the east side, if you want the other half of it."
+      }
+    ]
+  },
+  {
+    "id": "c9-empire",
+    "lines": [
+      {
+        "speaker": "empire-loyalist",
+        "text": "Ten years of service. The Empire built this road, minister, and we keep it."
+      },
+      {
+        "speaker": "azrael",
+        "text": "And the Ekkorai?"
+      },
+      {
+        "speaker": "empire-loyalist",
+        "text": "Sentimental about trees. The Trust is a business, not a church."
+      }
+    ]
+  },
+  {
+    "id": "c9-empire-again",
+    "lines": [
+      {
+        "speaker": "empire-loyalist",
+        "text": "You have heard the west side. Now you have heard the truth."
+      }
+    ]
+  },
+  {
+    "id": "c9-tolvane",
+    "lines": [
+      {
+        "speaker": "tolvane",
+        "text": "The tea minister. How kind of Ishetar to send someone who cannot be mistaken for a soldier."
+      },
+      {
+        "speaker": "lyra",
+        "text": "We came early. A parley goes faster if both sides arrive hungry."
+      },
+      {
+        "speaker": "tolvane",
+        "text": "I like your style. Walk the camp, and take tea with Verlaine afterwards. She is always interested in new faces."
+      }
+    ]
+  },
+  {
+    "id": "c9-tolvane-again",
+    "lines": [
+      {
+        "speaker": "tolvane",
+        "text": "Verlaine will see you when you have seen the camp. She insists."
+      }
+    ]
+  },
+  {
+    "id": "c9-verlaine-wait",
+    "lines": [
+      {
+        "text": "Verlaine watches Azrael with a courtesy that runs a beat too long."
+      },
+      {
+        "speaker": "verlaine",
+        "text": "Walk the camp first, minister. I would like to meet your apprentice when you are rested."
+      }
+    ]
+  },
+  {
+    "id": "c9-recognize",
+    "lines": [
+      {
+        "speaker": "verlaine",
+        "text": "Come here, child. Let me look at you. No, do not move."
+      },
+      {
+        "speaker": "verlaine",
+        "text": "It is you. The Order has looked for four years. You can come home."
+      },
+      {
+        "speaker": "azrael",
+        "text": "I have a home. It is not that."
+      },
+      {
+        "speaker": "verlaine",
+        "text": "Not the one you chose. The one you were given."
+      },
+      {
+        "text": "She says the name Azrael buried. It lands like a thrown stone."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Step away from him."
+      },
+      {
+        "speaker": "verlaine",
+        "text": "Hold."
+      },
+      {
+        "text": "A word and a lifted hand, and Azrael's legs lock under him. Vicas moves. The camp's guards move faster."
+      },
+      {
+        "text": "Then the hold breaks, and Azrael runs. A tea apprentice flees between the tents with the whole camp watching."
+      }
+    ]
+  },
+  {
+    "id": "c9-chase",
+    "lines": [
+      {
+        "text": "The chase runs the length of the lines. Verlaine's blade is thin and cold, and it drinks: a nick at Azrael's arm, and it takes more than a nick should."
+      },
+      {
+        "speaker": "verlaine",
+        "text": "Stop. You know what you are. A vessel. A promise kept in a body."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Do not say that name. Vicas! Vicas!"
+      },
+      {
+        "text": "A vine bola comes off the palisade, the Trust's answer to anything that flies. It takes Vicas out of the air and puts him in a tent."
+      },
+      {
+        "text": "Azrael turns on Verlaine, and spits at her feet."
+      },
+      {
+        "speaker": "verlaine",
+        "text": "Seeds are patient. The invitation stays open."
+      },
+      {
+        "speaker": "vicas",
+        "text": "I am all right. I landed on something soft. It was a tent."
+      },
+      {
+        "speaker": "lyra",
+        "text": "She will not be the last. But we know where she is. Give me a table and a cup of tea."
+      }
+    ]
+  },
+  {
+    "id": "c9-tea-table",
+    "lines": [
+      {
+        "text": "The tea minister's table: a kettle, three cups, everything brought from Ishetar. Lyra straightens a spoon. Verlaine is still watching."
+      }
+    ]
+  },
+  {
+    "id": "c9-eye",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "Sit with me, and hold my cup. I am going to look at the camp from above."
+      },
+      {
+        "text": "She pours, murmurs, and the tea goes still. A pale eye opens in the steam: the Arcane Eye drifts over the tents, the machines, the palisade, and then down through a locked door."
+      },
+      {
+        "text": "There are cots in the cellar. A dead aasimar on one. On another a tiefling with tubes in both arms, and the hoses run red toward the yard."
+      },
+      {
+        "speaker": "azrael",
+        "text": "That is where the machines drink."
+      },
+      {
+        "speaker": "lyra",
+        "text": "The camp should see it. Not be told. See it."
+      },
+      {
+        "text": "She walks out among the tents with the tea minister's calm in every step. 'Everyone, please. There is something below you should see.' A hundred loggers follow her to the cellar door. Nobody shouts. That is worse."
+      }
+    ]
+  }
+]

@@ -150,14 +150,7 @@
       },
       "facing": "down",
       "when": {
-        "all": [
-          {
-            "flag": "b17_done"
-          },
-          {
-            "notFlag": "ch9_done"
-          }
-        ]
+        "notFlag": "ch9_done"
       }
     },
     {

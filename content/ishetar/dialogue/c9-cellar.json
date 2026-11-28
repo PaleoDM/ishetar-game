@@ -1,0 +1,220 @@
+[
+  {
+    "id": "c9-cellar-locked",
+    "lines": [
+      {
+        "text": "A heavy bolted door, fresh grease on the hasp. Whatever is behind it is opened often."
+      },
+      {
+        "speaker": "lyra",
+        "text": "I could see through it, if I had a cup and a quiet moment."
+      }
+    ]
+  },
+  {
+    "id": "c9-cellar-no",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "Not yet. Let them hear it first, from the tea."
+      }
+    ]
+  },
+  {
+    "id": "c9-herd",
+    "lines": [
+      {
+        "text": "The crowd stops at the door. Lyra throws back the bolts herself."
+      },
+      {
+        "text": "Red air rolls up the cellar stairs. A chain devil stands on a long chain at the bottom, and a druid shaman at the taps."
+      },
+      {
+        "label": "Druid Shaman",
+        "text": "A service. The forest was dying anyway. It is all the same blood."
+      },
+      {
+        "label": "Chain Devil",
+        "text": "Visitors. The Timbermaster was clear: no visitors."
+      }
+    ]
+  },
+  {
+    "id": "c9-b16-start",
+    "lines": [
+      {
+        "text": "The cellar door bursts. The devil comes up the stairs in a wash of chains, and the druid lifts her staff over the yard. The crowd, packed along the south wall, goes quiet."
+      }
+    ]
+  },
+  {
+    "id": "c9-b16-second",
+    "lines": [
+      {
+        "text": "Hired blades step out of the alley behind the party: the Trust's sellswords, paid to keep the cellar quiet."
+      },
+      {
+        "label": "Sellsword",
+        "text": "Nothing personal. The Trust pays double for this."
+      }
+    ]
+  },
+  {
+    "id": "c9-b16-druid",
+    "lines": [
+      {
+        "label": "Druid Shaman",
+        "text": "I will not die for a contract."
+      },
+      {
+        "text": "She folds down into an owl and is gone over the palisade."
+      }
+    ]
+  },
+  {
+    "id": "c9-b16-devil",
+    "lines": [
+      {
+        "text": "The chain devil's cage comes apart, link by link. The crowd watches every one of them fall."
+      }
+    ]
+  },
+  {
+    "id": "c9-b16-defeat",
+    "lines": [
+      {
+        "text": "The party comes to under the tea minister's table. The crowd has not moved. Lyra's hands are shaking."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Again. They are still watching."
+      }
+    ]
+  },
+  {
+    "id": "c9-b16-after",
+    "lines": [
+      {
+        "text": "The cellar goes quiet. The crowd comes down the stairs in twos and threes, and nobody speaks. Malaki, a tiefling medic, sits up on the nearest cot with a tube still taped to his arm."
+      },
+      {
+        "speaker": "malaki",
+        "text": "Please. The hoses. Do not let them run again."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Lie still. I have you."
+      }
+    ]
+  },
+  {
+    "id": "c9-b16-kess",
+    "lines": [
+      {
+        "text": "Boots on the stairs. Castellan Drev comes down first, Captain Kess behind him with her crossbow already up."
+      },
+      {
+        "speaker": "kess",
+        "text": "Away from the Timbermaster's property."
+      },
+      {
+        "text": "The bolt takes Rooker through the cloak before anyone can answer."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Is this normal, in your line of work? I would like to know for next time."
+      },
+      {
+        "text": "Lyra's hand rises. Calm Emotions goes through the cellar like a pinched lamp, and Kess's fury goes out of the room. The crossbow shakes in her hands, and she lowers it."
+      },
+      {
+        "speaker": "kess",
+        "text": "I did not know. I swear I did not know."
+      },
+      {
+        "speaker": "drev",
+        "text": "I knew there were prisoners. I did not know they were fuel."
+      },
+      {
+        "speaker": "malaki",
+        "text": "Blood. Celestial and fiendish, mixed. The machines run on it. The aasimar was the sixth."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Then the Trust runs on murder."
+      }
+    ]
+  },
+  {
+    "id": "c9-b16-flee",
+    "lines": [
+      {
+        "text": "A shout from the palisade. An eagle the size of a cart lifts off the north wall with two figures clinging to it: Verlaine, and Brenna Tolvane in a storm of her own papers."
+      },
+      {
+        "text": "By the time the archers draw, it is a speck over the south trees, and gone."
+      },
+      {
+        "speaker": "thump",
+        "text": "South. That is where the machines come from."
+      },
+      {
+        "text": "In the yard, a hundred loggers stand with nowhere to put their hands. Someone sets down an axe. Then someone else."
+      }
+    ]
+  },
+  {
+    "id": "c9-malaki",
+    "lines": [
+      {
+        "speaker": "malaki",
+        "text": "Thank you. Tell me what I owe."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Nothing."
+      },
+      {
+        "speaker": "malaki",
+        "text": "Then it is a debt I cannot count. I will tend the camp. If any of you are hurt, my tent is open."
+      }
+    ]
+  },
+  {
+    "id": "c9-malaki-again",
+    "lines": [
+      {
+        "speaker": "malaki",
+        "text": "Rest, if you need it. I know exactly how many cots I have."
+      }
+    ]
+  },
+  {
+    "id": "c9-desk",
+    "lines": [
+      {
+        "text": "Tolvane's office: a long desk, a map of the south woods stuck through with pins, her ledger left open. Between its pages lies a rune, warm to the touch."
+      },
+      {
+        "speaker": "thump",
+        "text": "She counted trees and people in the same column."
+      },
+      {
+        "speaker": "azrael",
+        "text": "That is Ishetar, circled in red."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Take the rune. It will do more good with us."
+      }
+    ]
+  },
+  {
+    "id": "c9-desk-again",
+    "lines": [
+      {
+        "text": "The ledger is closed. The map of the south woods still has Ishetar circled in red."
+      }
+    ]
+  }
+]
