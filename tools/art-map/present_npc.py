@@ -89,6 +89,18 @@ NPCS = {
             "  sources don't say, so that's flagged for review.",
         ],
     },
+    "gertrude": {
+        "name": "Gertrude", "base": ("town-folk", 0), "base_name": "town folk (the stout matron)",
+        "note": "Gertrude of Dirty Gerty's: stout, auburn hair under a mustard kerchief, ruddy cheeks, a green dress with a laced bodice and rolled sleeves, a stained cream apron, a pewter tankard of foam.",
+        "sources": [
+            "canon-reference: Gertrude (\"Dirty Gerty's\") keeps the tavern (S1, named S9).",
+            "npcs.json: keeps Dirty Gerty's, the tavern by the South Gate. Gruff, warm,",
+            "  and knows everyone's tab.",
+            "c1-gate: \"Sit, all of you. Not one of you pays tonight.\"",
+            "No portrait exists: a fresh design. The tankard and the stained apron",
+            "  say the tavern; the kerchief and rolled sleeves say a working keeper.",
+        ],
+    },
 }
 
 

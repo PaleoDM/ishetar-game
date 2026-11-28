@@ -363,3 +363,18 @@ First drafts for the morning review, drawn the heroes' way: a base body from Shi
 - **Silhouette:** her first front frame sat too close to Frayja's (silhouette IoU 0.89, above the different-characters p90 of 0.86). It was reshaped: the mantle widened, the robe narrowed, and the lantern lowered to arm's length.
 
 **Measured:** silhouette IoU 0.64–0.83 and ink IoU 0.20–0.33 against Frayja r0, inside the range for two different SF2 characters. The back frames' ink IoU sits at the range's minimum (0.20), which means furthest from the base. Cluster 2.2 px. 11 colours.
+
+### Gertrude (`npc_gertrude.py`)
+
+**Base:** town folk, row 0 (the stout matron in a bonnet and long dress). No bob front-on (the legs swap); the side pair is a pass (f2, high) and a stride (f3, low).
+
+**Design sources:** no portrait exists, so this is a fresh design. Canon-reference: Gertrude keeps the tavern, Dirty Gerty's. `npcs.json`: gruff, warm, and knows everyone's tab. Her line in `c1-gate.json`.
+
+**Kept from the base:** the stout, round matron's build in a long dress, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** auburn hair under a mustard kerchief, her bun peeking over it. Lyra A's face with ruddy cheeks (the skin's shade). The base's white bonnet is gone.
+- **Body:** a green dress with a laced bodice and sleeves rolled to the elbow, and a stained cream apron from the waist. From behind, the apron strings tie in a bow. The base's red-and-pink dress and brown shawl are gone.
+- **Tankard:** a pewter tankard of foam in her right hand. In profile it's its own layer, held out ahead of her.
+
+**Measured:** silhouette IoU 0.75–0.78 and ink IoU 0.20–0.24 against town folk r0, inside the range for two different SF2 characters. The down frames' ink IoU sits at the range's minimum, which means furthest from the base. Cluster 2.7 px and ink share 40%, both a little lighter on ink than SF2's heroes. Two frames' ink share sits under SF2's minimum: large apron and kerchief areas. 12 colours.
