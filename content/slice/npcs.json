@@ -1,3 +1,5 @@
 [
-  { "id": "sage", "name": "Sage", "art": "sage", "description": "A friendly hermit who explains the controls." }
+  { "id": "sage", "name": "Sage", "art": "sage", "description": "A friendly hermit who explains the controls." },
+  { "id": "smith", "name": "Smith", "art": "sage", "services": ["blacksmith"], "description": "Test NPC for the blacksmith menu (Q-6). Wears the Sage's art until the slice has its own." },
+  { "id": "teacher", "name": "Teacher", "art": "sage", "services": ["relearner"], "description": "Test NPC for the relearner menu (Q-6). Wears the Sage's art until the slice has its own." }
 ]

@@ -80,6 +80,32 @@
       "when": {
         "notFlag": "ridge_cleared"
       }
+    },
+    {
+      "id": "smith",
+      "kind": "npc",
+      "npc": "smith",
+      "at": {
+        "x": 6,
+        "y": 11
+      },
+      "facing": "up",
+      "when": {
+        "flag": "qa_services"
+      }
+    },
+    {
+      "id": "teacher",
+      "kind": "npc",
+      "npc": "teacher",
+      "at": {
+        "x": 8,
+        "y": 11
+      },
+      "facing": "up",
+      "when": {
+        "flag": "qa_services"
+      }
     }
   ],
   "spots": {

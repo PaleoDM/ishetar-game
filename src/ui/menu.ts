@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { input, type Action } from '../platform/input';
 import { UiKey } from '../art/keys';
+import { C } from '../art/palette';
 import { PixelText, UI_DEPTH, UiColor } from './text';
 import { UiWindow } from './window';
 
@@ -23,6 +24,11 @@ export interface MenuOptions {
   /** Called whenever the highlighted index changes (for help text / previews). */
   onHighlight?: (index: number) => void;
   startIndex?: number;
+  /**
+   * Show at most this many rows and scroll the list under the cursor (small arrows at the window's right edge say
+   * there is more). Omit to show every row.
+   */
+  maxVisible?: number;
 }
 
 /** Text sits 2px lower inside each row so the list is optically centred in its window. */
@@ -35,8 +41,13 @@ const ROW_TEXT_DY = 2;
 export class Menu extends Phaser.GameObjects.Container {
   static readonly ROW_H = 12;
   private index: number;
+  /** Index of the first visible row (always 0 unless `maxVisible` is smaller than the list). */
+  private top = 0;
+  private readonly visibleRows: number;
   private rows: PixelText[] = [];
   private details: PixelText[] = [];
+  private moreUp: Phaser.GameObjects.Graphics;
+  private moreDown: Phaser.GameObjects.Graphics;
   private cursor: Phaser.GameObjects.Sprite;
   private bob: Phaser.Time.TimerEvent;
   private enabled = true;
@@ -46,20 +57,33 @@ export class Menu extends Phaser.GameObjects.Container {
   constructor(scene: Phaser.Scene, x: number, y: number, private items: MenuItem[], private opts: MenuOptions) {
     super(scene, x, y);
     const width = opts.width ?? 96;
-    const height = items.length * Menu.ROW_H + UiWindow.PAD * 2;
+    this.visibleRows = Math.max(1, Math.min(items.length, opts.maxVisible ?? items.length));
+    const height = this.visibleRows * Menu.ROW_H + UiWindow.PAD * 2;
     this.win = new UiWindow(scene, 0, 0, width, height);
     this.add(this.win);
-    items.forEach((item, i) => {
+    for (let i = 0; i < this.visibleRows; i++) {
       const ty = UiWindow.PAD + i * Menu.ROW_H + ROW_TEXT_DY;
-      const row = new PixelText(scene, UiWindow.PAD + 8, ty, item.label, { color: item.disabled ? UiColor.dim : UiColor.white });
+      const row = new PixelText(scene, UiWindow.PAD + 8, ty, '');
+      const d = new PixelText(scene, width - UiWindow.PAD, ty, '', { align: 'right' });
       this.rows.push(row);
-      this.add(row);
-      if (item.detail) {
-        const d = new PixelText(scene, width - UiWindow.PAD, ty, item.detail, { align: 'right', color: item.disabled ? UiColor.dim : UiColor.gray });
-        this.details.push(d);
-        this.add(d);
-      }
-    });
+      this.details.push(d);
+      this.add([row, d]);
+    }
+    // Scroll arrows sit in the window's padding, clear of the rows' text.
+    const arrow = (up: boolean, y: number) => {
+      const g = scene.add.graphics();
+      g.fillStyle(C.winInk);
+      if (up) g.fillRect(1, 0, 3, 3).fillRect(0, 1, 5, 2).fillRect(2, -1, 1, 1);
+      else g.fillRect(1, 0, 3, 3).fillRect(0, 0, 5, 2).fillRect(2, 3, 1, 1);
+      g.fillStyle(UiColor.gold);
+      if (up) g.fillRect(2, 0, 1, 1).fillRect(1, 1, 3, 1).fillRect(0, 2, 5, 1);
+      else g.fillRect(0, 0, 5, 1).fillRect(1, 1, 3, 1).fillRect(2, 2, 1, 1);
+      g.setPosition(width - UiWindow.PAD - 5, y).setVisible(false);
+      this.add(g);
+      return g;
+    };
+    this.moreUp = arrow(true, 2);
+    this.moreDown = arrow(false, height - 5);
     this.cursor = scene.add.sprite(UiWindow.PAD - 3, 0, UiKey.cursor, 0).setOrigin(0);
     this.add(this.cursor);
     let bobFrame = 0;
@@ -69,6 +93,7 @@ export class Menu extends Phaser.GameObjects.Container {
       callback: () => this.cursor.setFrame((bobFrame ^= 1)),
     });
     this.index = Math.min(opts.startIndex ?? 0, items.length - 1);
+    this.top = Math.max(0, Math.min(this.index - this.visibleRows + 1, items.length - this.visibleRows));
     this.moveCursor(0);
     this.setScrollFactor(0).setDepth(UI_DEPTH + 10);
     scene.add.existing(this);
@@ -107,7 +132,22 @@ export class Menu extends Phaser.GameObjects.Container {
   private moveCursor(delta: number) {
     const n = this.items.length;
     this.index = (this.index + delta + n) % n;
-    this.cursor.setY(UiWindow.PAD + this.index * Menu.ROW_H + ROW_TEXT_DY - 1);
+    if (this.index < this.top) this.top = this.index;
+    else if (this.index >= this.top + this.visibleRows) this.top = this.index - this.visibleRows + 1;
+    this.paint();
+    this.cursor.setY(UiWindow.PAD + (this.index - this.top) * Menu.ROW_H + ROW_TEXT_DY - 1);
     this.opts.onHighlight?.(this.index);
+  }
+
+  /** Write the visible window of the list into the row texts. */
+  private paint() {
+    for (let i = 0; i < this.visibleRows; i++) {
+      const item = this.items[this.top + i];
+      if (!item) continue;
+      this.rows[i].setText(item.label).setColor(item.disabled ? UiColor.dim : UiColor.white);
+      this.details[i].setText(item.detail ?? '').setColor(item.disabled ? UiColor.dim : UiColor.gray);
+    }
+    this.moreUp.setVisible(this.top > 0);
+    this.moreDown.setVisible(this.top + this.visibleRows < this.items.length);
   }
 }

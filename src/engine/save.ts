@@ -205,8 +205,14 @@ export function sanitizeSession(input: Session, c: Campaign): { session: Session
     if (level !== h.level) repairs.push(`${h.id}: level ${h.level} clamped to ${level}`);
     const row = statRowAt(def, level);
     const known = new Set(learnedAbilities(def, level));
-    const equipped = (h.equipped ?? []).filter((a) => known.has(a));
+    let equipped = (h.equipped ?? []).filter((a) => known.has(a));
     if (equipped.length !== (h.equipped ?? []).length) repairs.push(`${h.id}: dropped equipped abilities it no longer knows`);
+    // A chosen loadout keeps the free attack in slot 1 (D-048). If it lost it (an ability was cut), put it back first.
+    const attack = learnedAbilities(def, level)[0];
+    if (equipped.length > 0 && attack && equipped[0] !== attack) {
+      equipped = [attack, ...equipped.filter((a) => a !== attack)].slice(0, c.tuning.abilitySlots);
+      repairs.push(`${h.id}: put the free attack back in slot 1`);
+    }
     const conditions = (h.conditions ?? []).filter((x) => c.conditions[x.id]);
     if (conditions.length !== (h.conditions ?? []).length) repairs.push(`${h.id}: dropped unknown conditions`);
     const gear = h.gear && c.gear[h.gear] ? h.gear : null;

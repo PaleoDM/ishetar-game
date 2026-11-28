@@ -198,5 +198,101 @@
         ]
       }
     ]
+  },
+  {
+    "id": "smith-stock",
+    "once": true,
+    "trigger": {
+      "on": "interact",
+      "map": "outskirts",
+      "entity": "smith"
+    },
+    "when": {
+      "flag": "qa_services"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "smith",
+        "facing": "player"
+      },
+      {
+        "do": "giveGear",
+        "gear": "pathfinder-boots"
+      },
+      {
+        "do": "giveGear",
+        "gear": "amulet-of-purity"
+      },
+      {
+        "do": "giveGear",
+        "gear": "keen-edge"
+      },
+      {
+        "do": "giveRune",
+        "rune": "rune-of-might"
+      },
+      {
+        "do": "giveRune",
+        "rune": "rune-of-warding"
+      },
+      {
+        "do": "say",
+        "lines": [
+          {
+            "speaker": "smith",
+            "text": "Test stock: three pieces of gear and two runes, all yours to fit."
+          }
+        ]
+      },
+      {
+        "do": "service",
+        "service": "blacksmith"
+      }
+    ]
+  },
+  {
+    "id": "smith-talk",
+    "trigger": {
+      "on": "interact",
+      "map": "outskirts",
+      "entity": "smith"
+    },
+    "when": {
+      "flag": "qa_services"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "smith",
+        "facing": "player"
+      },
+      {
+        "do": "service",
+        "service": "blacksmith"
+      }
+    ]
+  },
+  {
+    "id": "teacher-talk",
+    "trigger": {
+      "on": "interact",
+      "map": "outskirts",
+      "entity": "teacher"
+    },
+    "when": {
+      "flag": "qa_services"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "teacher",
+        "facing": "player"
+      },
+      {
+        "do": "service",
+        "service": "relearner"
+      }
+    ]
   }
 ]

@@ -10,6 +10,7 @@
 export * from './text';
 export * from './window';
 export * from './menu';
+export * from './infoPanel';
 export * from './dialogue';
 export * from './statbar';
 export * from './effects';

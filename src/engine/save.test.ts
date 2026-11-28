@@ -112,3 +112,43 @@ describe('remembered entity moves (Q-4)', () => {
     expect(blocked.ok && blocked.repairs.join()).toContain('no longer walkable');
   });
 });
+
+describe('saved loadouts: gear, runes and chosen ability slots (no format change, Q-6)', () => {
+  it('a chosen slot list, the equipped gear and rune and the pools round-trip as they were', () => {
+    const st = memory();
+    session.party[0].equipped = ['blade', 'flame-cross', 'guard', 'frost-lance'];
+    session.party[0].gear = 'pathfinder-boots';
+    session.party[0].rune = 'rune-of-might';
+    session.gear = ['keen-edge'];
+    session.runes = ['rune-of-warding'];
+    writeSave(st, session, c, 1);
+    const r = loadSave(st, c, 1);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.repairs).toEqual([]);
+    expect(r.session.party[0]).toMatchObject({ equipped: ['blade', 'flame-cross', 'guard', 'frost-lance'], gear: 'pathfinder-boots', rune: 'rune-of-might' });
+    expect(r.session.gear).toEqual(['keen-edge']);
+    expect(r.session.runes).toEqual(['rune-of-warding']);
+  });
+
+  it('puts the free attack back in slot 1 when a chosen list lost it', () => {
+    const st = memory();
+    writeSave(st, session, c, 1);
+    const file = JSON.parse(st.getItem(slotKey('slice', 1))!);
+    file.session.party[0].equipped = ['frost-lance', 'guard', 'forgotten-spell'];
+    st.setItem(slotKey('slice', 1), JSON.stringify(file));
+    const r = loadSave(st, c, 1);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.session.party[0].equipped).toEqual(['blade', 'frost-lance', 'guard']);
+    expect(r.repairs.some((m) => m.includes('free attack'))).toBe(true);
+  });
+
+  it('leaves a hero on the default loadout alone (an empty list is "the first learned")', () => {
+    const st = memory();
+    writeSave(st, session, c, 1);
+    const r = loadSave(st, c, 1);
+    expect(r.ok && r.session.party[0].equipped).toEqual([]);
+  });
+});
+

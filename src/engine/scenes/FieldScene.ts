@@ -20,7 +20,9 @@ import { partyMembers, placedEntity, restParty, session, type EntityPlace } from
 import { evalCondition } from '../story/conditions';
 import type { UiLine } from '../story/lines';
 import { StoryRunner, findEvent, type FieldHost, type StoryHost, type TriggerEvent } from '../story/runner';
+import { openBlacksmith } from './blacksmithMenu';
 import { openPauseMenu, openSave } from './fieldMenu';
+import { openRelearner } from './relearnerMenu';
 import { CUTSCENE_DONE, SceneKey } from './keys';
 
 const STEP_MS = 170;
@@ -69,6 +71,8 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   private ui = false; // a dialogue, menu or story event has the controls
   private transitioning = false;
   private modal: ((a: Action) => void) | null = null;
+  /** The NPC id whose interaction is running (null for anything else); a service they open speaks as them. */
+  private talkingTo: string | null = null;
   private pathQueue: Step[] = [];
   private tapInteract: Point | null = null;
   private runner!: StoryRunner;
@@ -469,7 +473,13 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     const v = this.entityAt(x, y);
     if (!v) return;
     this.pathQueue = [];
-    await this.fire({ on: 'interact', map: this.map.id, entity: v.def.id });
+    // The NPC who is talking: a service they open (the blacksmith, the relearner) speaks in their voice.
+    this.talkingTo = v.def.kind === 'npc' ? (v.def.npc ?? null) : null;
+    try {
+      await this.fire({ on: 'interact', map: this.map.id, entity: v.def.id });
+    } finally {
+      this.talkingTo = null;
+    }
   }
 
   // ---------------------------------------------------------------- story host
@@ -635,8 +645,10 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
       restParty();
       return this.say([{ text: 'The party rests. HP and MP restored.' }]);
     }
-    // Blacksmith and relearner menus are the next engine pieces (architecture.md §11, A3).
-    return this.say([{ text: `(The ${kind} isn't open yet.)` }]);
+    await this.ready;
+    if (!this.scene.isActive()) return;
+    const host = { scene: this as Phaser.Scene, npc: this.talkingTo };
+    await this.lockUi(() => (kind === 'blacksmith' ? openBlacksmith(host) : openRelearner(host)));
   }
 
   /** No defeat event for this encounter: rest and wake at the manifest's defeat spot (D-050). */

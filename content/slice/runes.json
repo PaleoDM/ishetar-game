@@ -1,3 +1,4 @@
 [
-  { "id": "rune-of-might", "name": "Rune of Might", "stat": "attack", "amount": 1, "description": "+1 Attack. (Building-block test content.)" }
+  { "id": "rune-of-might", "name": "Rune of Might", "stat": "attack", "amount": 1, "description": "+1 Attack. (Building-block test content.)" },
+  { "id": "rune-of-warding", "name": "Rune of Warding", "stat": "defense", "amount": 1, "description": "+1 Defense. (Building-block test content.)" }
 ]

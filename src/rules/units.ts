@@ -7,6 +7,50 @@ export function learnedAbilities(def: HeroDef, level: number): string[] {
 }
 export const equippedAbilities = (def: HeroDef, level: number): string[] => learnedAbilities(def, level).slice(0, tuning().abilitySlots);
 
+// ---- ability slots: the relearner's logic (D-047, D-048) -------------------------------------
+
+/** The free attack in slot 1 (D-048): a hero's first learned ability. It scales with level and never leaves slot 1. */
+export const freeAttackOf = (def: HeroDef, level: number): string | undefined => learnedAbilities(def, level)[0];
+
+/**
+ * The ability ids in each slot right now, slot 1 first, as a battle sees them: the chosen list, or the default (first
+ * learned). A chosen list always starts with the free attack (the save sanitizer makes sure of it).
+ */
+export function heroSlots(def: HeroDef, progress: HeroProgress): string[] {
+  return progress.equipped.length > 0 ? progress.equipped.slice(0, tuning().abilitySlots) : equippedAbilities(def, progress.level);
+}
+
+/** How many slots a hero can fill: the slot limit, or fewer when it has not learned that many abilities yet. */
+export const slotCountOf = (def: HeroDef, level: number): number => Math.min(tuning().abilitySlots, learnedAbilities(def, level).length);
+
+/**
+ * What the relearner can put in slot `slot` (0-based; slot 0 is the free attack and never changes): every learned
+ * ability except the free attack. An empty slot (the hero has fewer abilities equipped than slots) takes only one
+ * that is not equipped yet; a filled slot also takes an equipped one, which then trades places with it.
+ */
+export function slotChoices(def: HeroDef, progress: HeroProgress, slot: number): string[] {
+  const now = heroSlots(def, progress);
+  if (slot < 1 || slot >= slotCountOf(def, progress.level)) return [];
+  const attack = freeAttackOf(def, progress.level);
+  return learnedAbilities(def, progress.level).filter((a) => a !== attack && a !== now[slot] && (slot < now.length || !now.includes(a)));
+}
+
+/**
+ * The slot list after putting `ability` in slot `slot` (0-based), or null when that is not allowed (slot 1, a slot the
+ * hero doesn't have, an ability it hasn't learned or the free attack). An ability already equipped in another slot trades
+ * places with this slot's. The result is a full, explicit list (slot 1 first): store it as `HeroProgress.equipped`, which
+ * is how a battle and a save know the player chose.
+ */
+export function assignSlot(def: HeroDef, progress: HeroProgress, slot: number, ability: string): string[] | null {
+  if (!slotChoices(def, progress, slot).includes(ability)) return null;
+  const list = heroSlots(def, progress);
+  const from = list.indexOf(ability);
+  if (slot >= list.length) list.push(ability);
+  else if (from >= 0) [list[slot], list[from]] = [list[from], list[slot]];
+  else list[slot] = ability;
+  return list;
+}
+
 export const maxLevelOf = (def: HeroDef): number => def.growth.length;
 export function statRowAt(def: HeroDef, level: number): StatRow {
   return def.growth[Math.min(Math.max(level, 1), def.growth.length) - 1];

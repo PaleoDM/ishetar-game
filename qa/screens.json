@@ -298,6 +298,296 @@
       ]
     },
     {
+      "id": "service-blacksmith",
+      "description": "The blacksmith (Q-6): hero list, slot screen, the pack for one slot with what each piece does, the smith's line after a fit, and the confirmation for taking gear another hero holds. A second hero joins through the story runner; the flag opens the test NPCs (content/slice outskirts, flag qa_services).",
+      "url": "/?scene=field",
+      "steps": [
+        {
+          "waitFor": "scene:Field"
+        },
+        {
+          "advance": 800
+        },
+        {
+          "eval": "(async () => { const f = window.game.scene.getScene('Field'); await f.runner.runActions([{\"do\": \"setFlag\", \"flag\": \"qa_services\"}, {\"do\": \"heroJoin\", \"hero\": \"test-rogue\", \"level\": 3}], 0); f.refresh(); })()"
+        },
+        {
+          "advance": 300
+        },
+        {
+          "key": "ArrowDown",
+          "after": 500
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "pressUntil": "window.game.scene.getScene('Field').children.list.some((o) => o.win && o.selectedIndex !== undefined)",
+          "max": 12,
+          "after": 300
+        },
+        {
+          "advance": 300
+        },
+        {
+          "shot": "heroes"
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "shot": "slots"
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "key": "ArrowDown",
+          "after": 300
+        },
+        {
+          "shot": "gear-list"
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "advance": 3500
+        },
+        {
+          "shot": "fitted"
+        },
+        {
+          "pressUntil": "window.game.scene.getScene('Field').children.list.some((o) => o.win && o.selectedIndex !== undefined && o.enabled === true)",
+          "max": 6,
+          "after": 300
+        },
+        {
+          "key": "ArrowDown",
+          "after": 300
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "shot": "rune-list"
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "advance": 3500
+        },
+        {
+          "pressUntil": "window.game.scene.getScene('Field').children.list.some((o) => o.win && o.selectedIndex !== undefined && o.enabled === true)",
+          "max": 6,
+          "after": 300
+        },
+        {
+          "key": "Escape",
+          "after": 400
+        },
+        {
+          "key": "ArrowDown",
+          "after": 300
+        },
+        {
+          "key": "Enter",
+          "after": 400
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "key": "ArrowDown",
+          "after": 200
+        },
+        {
+          "key": "ArrowDown",
+          "after": 300
+        },
+        {
+          "shot": "take-info"
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "advance": 2500
+        },
+        {
+          "shot": "take-confirm"
+        }
+      ]
+    },
+    {
+      "id": "service-blacksmith-scroll",
+      "description": "A pack longer than the list (six pieces, five rows): the list scrolls under the cursor and arrows in the window's corner say there is more. A solo hero skips the hero list.",
+      "url": "/?scene=field",
+      "steps": [
+        {
+          "waitFor": "scene:Field"
+        },
+        {
+          "advance": 800
+        },
+        {
+          "eval": "(async () => { const f = window.game.scene.getScene('Field'); await f.runner.runActions([{\"do\": \"setFlag\", \"flag\": \"qa_services\"}, {\"do\": \"giveGear\", \"gear\": \"pathfinder-boots\"}, {\"do\": \"giveGear\", \"gear\": \"amulet-of-purity\"}, {\"do\": \"giveGear\", \"gear\": \"keen-edge\"}, {\"do\": \"giveGear\", \"gear\": \"ember-ward\"}, {\"do\": \"giveGear\", \"gear\": \"swift-anklet\"}, {\"do\": \"giveGear\", \"gear\": \"marsh-greaves\"}], 0); f.refresh(); })()"
+        },
+        {
+          "advance": 300
+        },
+        {
+          "key": "ArrowDown",
+          "after": 500
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "pressUntil": "window.game.scene.getScene('Field').children.list.some((o) => o.win && o.selectedIndex !== undefined)",
+          "max": 12,
+          "after": 300
+        },
+        {
+          "advance": 300
+        },
+        {
+          "shot": "slots"
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "shot": "top"
+        },
+        {
+          "key": "ArrowDown",
+          "after": 150
+        },
+        {
+          "key": "ArrowDown",
+          "after": 150
+        },
+        {
+          "key": "ArrowDown",
+          "after": 150
+        },
+        {
+          "key": "ArrowDown",
+          "after": 150
+        },
+        {
+          "key": "ArrowDown",
+          "after": 300
+        },
+        {
+          "shot": "scrolled"
+        }
+      ]
+    },
+    {
+      "id": "service-relearner",
+      "description": "The relearner (Q-6): a solo hero goes straight to the slot list (slot 1 dim: the free attack), then the learned abilities for slot 2 with cost and effect, then the trade and the teacher's line.",
+      "url": "/?scene=field",
+      "steps": [
+        {
+          "waitFor": "scene:Field"
+        },
+        {
+          "advance": 800
+        },
+        {
+          "eval": "(async () => { const f = window.game.scene.getScene('Field'); await f.runner.runActions([{\"do\": \"setFlag\", \"flag\": \"qa_services\"}], 0); f.refresh(); })()"
+        },
+        {
+          "advance": 300
+        },
+        {
+          "key": "ArrowDown",
+          "after": 500
+        },
+        {
+          "key": "ArrowRight",
+          "after": 400
+        },
+        {
+          "key": "ArrowRight",
+          "after": 500
+        },
+        {
+          "key": "ArrowRight",
+          "after": 500
+        },
+        {
+          "key": "ArrowDown",
+          "after": 400
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "pressUntil": "window.game.scene.getScene('Field').children.list.some((o) => o.win && o.selectedIndex !== undefined)",
+          "max": 12,
+          "after": 300
+        },
+        {
+          "advance": 300
+        },
+        {
+          "shot": "slots"
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "key": "ArrowDown",
+          "after": 300
+        },
+        {
+          "shot": "pick"
+        },
+        {
+          "key": "Enter",
+          "after": 300
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "shot": "traded"
+        },
+        {
+          "pressUntil": "window.game.scene.getScene('Field').children.list.some((o) => o.win && o.selectedIndex !== undefined && o.enabled === true)",
+          "max": 6,
+          "after": 300
+        },
+        {
+          "key": "ArrowUp",
+          "after": 300
+        },
+        {
+          "key": "ArrowUp",
+          "after": 300
+        },
+        {
+          "shot": "slot-1"
+        }
+      ]
+    },
+    {
       "id": "slice-playthrough",
       "description": "Smoke flow from the PM parity check: field, Sage, pause menu, walk into the ridge, battle to victory, back on the field.",
       "url": "/?scene=field&seed=7",
