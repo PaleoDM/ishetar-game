@@ -370,6 +370,12 @@ def cast():
     for x, y in ((42, 4), (47, 2), (52, 6), (78, 3), (84, 1), (88, 6), (45, 10), (86, 11)):
         if g[y][x] == ".":
             g[y][x] = "W" if (x + y) % 2 else "Q"
+    # Rooker's own robe and lean (the D-103 overlap fix): the gaunt robe loses 4 more columns, its
+    # forward flare is cut so it hangs straight, and he leans 5 px toward the enemy as he calls the spell
+    g = narrow(g, 64, 60, 4)
+    g = B.trim_front(g, 76, 90, 48, 55)
+    g = B.lean(g, 58, 20, -5)
+    B.reshadow(g, [(48, 82), (44, 84), (46, 82), (54, 76)])
     return g
 
 

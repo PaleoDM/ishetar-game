@@ -79,11 +79,11 @@ Sarah over Karna and Frayja: Karna's monk row is the same body under another pal
 |---|---|---|
 | idle (Kazin 0) | 0.72 | 0.19 |
 | attack (Kazin 3) | 0.61 | 0.15 |
-| cast (Kazin 2) | 0.65 | 0.20 |
+| cast (Kazin 2) | 0.60 | 0.15 |
 
 - **Idle:** inside the range for an SF2 character's closest other character in a similar pose (silhouette 0.59–0.84, ink 0.15–0.27).
 - **Attack, after the D-103 overlap fix:** inside that range. The gaunt robe loses 4 more columns, its forward flare is cut so it hangs straight, and he leans 5 px further into the spell. It was 0.70 and 0.20.
-- **Cast:** still outside it (0.65 and 0.20, against Kazin's arms-up frame). It wasn't in the fix's scope and is open.
+- **Cast, after the same fix:** inside that range. The robe loses 4 more columns, its forward flare is cut, and he leans 5 px toward the enemy as he calls the spell. It was 0.65 and 0.20.
 
 ## Provenance: Azrael, pass 1, no wings (D-103)
 
