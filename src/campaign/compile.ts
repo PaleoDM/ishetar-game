@@ -637,6 +637,13 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
             ref('heroes', a.hero, w2, 'hero');
             charArt(a.art, `${w2} art`, ['map', 'battle', 'face']);
             break;
+          case 'equipAbility': {
+            ref('heroes', a.hero, w2, 'hero');
+            ref('abilities', a.ability, w2, 'ability');
+            const h = heroes[a.hero];
+            if (h && !h.learnset.some((l) => l.abilityId === a.ability)) warn(w2, `"${a.hero}" never learns "${a.ability}"`);
+            break;
+          }
           case 'guestJoin':
             ref('heroes', a.hero, w2, 'hero');
             if (heroes[a.hero] && !heroes[a.hero].guest) warn(w2, `"${a.hero}" is not marked guest: true`);

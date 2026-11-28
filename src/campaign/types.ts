@@ -688,6 +688,8 @@ export type StoryAction =
   | { do: 'guestLeave' }
   /** Change which art id a hero wears from now on (kept in the session). */
   | { do: 'setHeroArt'; hero: string; art: string }
+  /** Slot a learned ability for a hero now (first empty slot, else replacing the last; never the free attack). Field. */
+  | { do: 'equipAbility'; hero: string; ability: string }
   /** Field: move or turn an entity, turn it to face the player, move the player. */
   | { do: 'moveEntity'; entity: string; path: Point[] }
   | { do: 'faceEntity'; entity: string; facing: Facing | 'player' }

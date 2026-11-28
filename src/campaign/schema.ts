@@ -467,6 +467,7 @@ export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
     z.strictObject({ do: z.literal('guestJoin'), hero: Id, level: z.number().int().positive().optional() }),
     z.strictObject({ do: z.literal('guestLeave') }),
     z.strictObject({ do: z.literal('setHeroArt'), hero: Id, art: Id }),
+    z.strictObject({ do: z.literal('equipAbility'), hero: Id, ability: Id }),
     z.strictObject({ do: z.literal('moveEntity'), entity: Id, path: z.array(PointSchema).min(1) }),
     z.strictObject({ do: z.literal('faceEntity'), entity: Id, facing: z.union([FacingSchema, z.literal('player')]) }),
     z.strictObject({ do: z.literal('warp'), map: Id, spot: Id.optional(), at: PointSchema.optional(), facing: FacingSchema.optional() }),

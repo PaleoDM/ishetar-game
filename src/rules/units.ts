@@ -51,6 +51,22 @@ export function assignSlot(def: HeroDef, progress: HeroProgress, slot: number, a
   return list;
 }
 
+/**
+ * A story beat slots a learned ability without a trip to the relearner (P-24): the slot list after `ability` goes into the
+ * first empty slot, or, when every slot is full, replaces the LAST slot (never the free attack in slot 1). The same list when
+ * it is already equipped. null when the hero has not learned it, or it is the free attack, or the hero has no slot to spare.
+ */
+export function equipLearned(def: HeroDef, progress: HeroProgress, ability: string): string[] | null {
+  const attack = freeAttackOf(def, progress.level);
+  if (ability === attack || !learnedAbilities(def, progress.level).includes(ability)) return null;
+  const list = heroSlots(def, progress);
+  if (list.includes(ability)) return list;
+  if (list.length < slotCountOf(def, progress.level)) list.push(ability);
+  else if (list.length > 1) list[list.length - 1] = ability;
+  else return null;
+  return list;
+}
+
 export const maxLevelOf = (def: HeroDef): number => def.growth.length;
 export function statRowAt(def: HeroDef, level: number): StatRow {
   return def.growth[Math.min(Math.max(level, 1), def.growth.length) - 1];

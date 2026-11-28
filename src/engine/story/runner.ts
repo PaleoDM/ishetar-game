@@ -7,8 +7,8 @@
  * whose `when` holds and that isn't a spent `once` event. While an event runs, new triggers are
  * ignored (the scene is locked anyway).
  */
-import { campaign, type Facing, type ServiceKind, type StoryAction, type StoryEvent, type Trigger } from '../../campaign';
-import { newHeroProgress } from '../../rules';
+import { campaign, getHero, type Facing, type ServiceKind, type StoryAction, type StoryEvent, type Trigger } from '../../campaign';
+import { equipLearned, newHeroProgress } from '../../rules';
 import { partyLevel, rememberEntity, restParty, session as liveSession, type EntityPlace, type Session } from '../session';
 import { evalCondition } from './conditions';
 import { resolveLines, resolveLine, type UiLine } from './lines';
@@ -205,6 +205,14 @@ export class StoryRunner {
         s.heroArt[a.hero] = a.art;
         changed();
         return 'go';
+      case 'equipAbility': {
+        const p = s.party.find((x) => x.id === a.hero);
+        const def = p ? getHero(a.hero) : undefined;
+        const list = p && def ? equipLearned(def, p, a.ability) : null;
+        if (p && list) p.equipped = list;
+        changed();
+        return 'go';
+      }
       case 'guestLeave':
         s.guest = null;
         changed();

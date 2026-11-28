@@ -1,0 +1,63 @@
+/**
+ * `equipAbility` (docs/architecture.md §10, story actions; P-24): a story beat slots a learned ability without the
+ * relearner. First empty slot, else the last slot; never the free attack; nothing if it is not learned yet.
+ */
+import { beforeAll, describe, expect, it } from 'vitest';
+import { setActiveCampaign, type Campaign } from '../campaign';
+import { compileCampaign } from '../campaign/compile';
+import { testCampaignFiles } from '../campaign/testing';
+import { equipLearned, heroSlots } from '../rules';
+import { StoryRunner, type StoryHost } from './story/runner';
+import { newGameSession, replaceSession, session } from './session';
+
+let c: Campaign;
+const host = (): StoryHost => ({ say: async () => undefined, ask: async () => 0, wait: async () => undefined, refresh: () => undefined, illustration: async () => undefined, field: {} as StoryHost['field'] });
+const act = (hero: string, ability: string) => new StoryRunner(host()).runActions([{ do: 'equipAbility', hero, ability }], 0);
+
+beforeAll(() => {
+  const files = testCampaignFiles('ishetar');
+  const r = compileCampaign('ishetar', files, files['art/catalog.json']);
+  expect(r.errors).toEqual([]);
+  c = r.campaign ?? ({ ...r.building!, manifest: { ...r.building!.manifest, start: r.building!.manifest.start!, defeatSpot: r.building!.manifest.defeatSpot! } } as Campaign);
+  setActiveCampaign(c);
+});
+
+describe('equipAbility', () => {
+  it('replaces the last slot of a full default loadout, and keeps the free attack in slot 1', async () => {
+    replaceSession(newGameSession(c));
+    const az = session.party.find((h) => h.id === 'azrael')!;
+    az.level = 6;
+    expect(heroSlots(c.heroes.azrael, az)).toEqual(['psychic-blade', 'hide', 'expose-weakness', 'cunning-strike']);
+    await act('azrael', 'wings-of-dawn');
+    expect(az.equipped).toEqual(['psychic-blade', 'hide', 'expose-weakness', 'wings-of-dawn']);
+    await act('azrael', 'wings-of-dawn'); // already there: unchanged
+    expect(az.equipped).toEqual(['psychic-blade', 'hide', 'expose-weakness', 'wings-of-dawn']);
+  });
+
+  it('does nothing for an ability not learned yet, for the free attack, or for a hero off the roster', async () => {
+    replaceSession(newGameSession(c));
+    const az = session.party.find((h) => h.id === 'azrael')!;
+    az.level = 5;
+    await act('azrael', 'wings-of-dawn');
+    await act('azrael', 'psychic-blade');
+    await act('rowena-not-here', 'wings-of-dawn');
+    expect(az.equipped).toEqual([]);
+  });
+
+  it('fills an empty slot first (a hero with fewer abilities equipped than slots)', () => {
+    const az = { ...newGameSessionHero(), equipped: ['psychic-blade', 'hide'], level: 6 };
+    expect(equipLearned(c.heroes.azrael, az, 'wings-of-dawn')).toEqual(['psychic-blade', 'hide', 'wings-of-dawn']);
+  });
+
+  it('is checked at compile time: unknown hero or ability is an error', () => {
+    const files = testCampaignFiles('ishetar');
+    const bad = (act: unknown) =>
+      compileCampaign('ishetar', { ...files, 'events/zz-test.json': [{ id: 'zz-test', trigger: { on: 'newGame' }, actions: [act] }] }, files['art/catalog.json']).errors.join('\n');
+    expect(bad({ do: 'equipAbility', hero: 'nobody', ability: 'wings-of-dawn' })).toContain('nobody');
+    expect(bad({ do: 'equipAbility', hero: 'azrael', ability: 'no-such-ability' })).toContain('no-such-ability');
+  });
+});
+
+function newGameSessionHero() {
+  return newGameSession(c).party.find((h) => h.id === 'azrael')!;
+}

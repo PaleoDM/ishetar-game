@@ -561,6 +561,11 @@
         "art": "azrael-winged"
       },
       {
+        "do": "equipAbility",
+        "hero": "azrael",
+        "ability": "wings-of-dawn"
+      },
+      {
         "do": "setFlag",
         "flag": "azrael_winged"
       },
