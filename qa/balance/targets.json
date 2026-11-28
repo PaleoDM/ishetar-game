@@ -80,6 +80,14 @@
       "ogre-toll": {
         "n": 200,
         "note": "Q-17: gated at n=200 for a tighter interval. The band is the encounter's own difficulty tier (power-curve 11.2); the party is its own `party`."
+      },
+      "myreshade-river": {
+        "n": 200,
+        "note": "Gated at n=200 for a tighter interval. The band is the encounter's own difficulty tier (power-curve 11.2); the party is its own `party`."
+      },
+      "shrine-cellar": {
+        "n": 200,
+        "note": "Gated at n=200 for a tighter interval. The band is the encounter's own difficulty tier (power-curve 11.2); the party is its own `party`."
       }
     }
   }

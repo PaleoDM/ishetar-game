@@ -354,6 +354,103 @@
       "map": "map-sproutling",
       "portrait": "face-sproutling-lg",
       "placeholder": true
+    },
+    "giant-crocodile": {
+      "map": "map-giant-crocodile",
+      "battle": "bat-giant-crocodile",
+      "face": "face-giant-crocodile",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "giant-snake": {
+      "map": "map-giant-snake",
+      "battle": "bat-giant-snake",
+      "face": "face-giant-snake",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "cursed-sylvari": {
+      "map": "map-cursed-sylvari",
+      "battle": "bat-cursed-sylvari",
+      "face": "face-cursed-sylvari",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "cursed-solara": {
+      "map": "map-cursed-solara",
+      "battle": "bat-cursed-solara",
+      "face": "face-cursed-solara",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "satyr": {
+      "map": "map-satyr",
+      "battle": "bat-satyr",
+      "face": "face-satyr",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "sombra-guest": {
+      "map": "map-sombra-guest",
+      "battle": "bat-sombra-guest",
+      "face": "face-sombra-guest",
+      "portrait": "face-sombra-lg",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "saeth": {
+      "map": "map-saeth",
+      "portrait": "face-saeth-lg",
+      "placeholder": true
+    },
+    "cheeks": {
+      "map": "map-cheeks",
+      "portrait": "face-cheeks-lg",
+      "placeholder": true
+    },
+    "azirsa": {
+      "map": "map-azirsa",
+      "portrait": "face-azirsa-lg",
+      "placeholder": true
+    },
+    "ambrosia": {
+      "map": "map-ambrosia",
+      "portrait": "face-ambrosia-lg",
+      "placeholder": true
+    },
+    "th0l": {
+      "map": "map-th0l",
+      "portrait": "face-th0l-lg",
+      "placeholder": true
+    },
+    "cyrena": {
+      "map": "map-cyrena",
+      "portrait": "face-cyrena-lg",
+      "placeholder": true
     }
   },
   "objects": {

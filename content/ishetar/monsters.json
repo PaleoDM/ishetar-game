@@ -359,5 +359,111 @@
     "immune": [
       "burning"
     ]
+  },
+  {
+    "id": "giant-crocodile",
+    "name": "Giant Crocodile",
+    "level": 3,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "giant-crocodile",
+    "stats": {
+      "maxHp": 31,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 12,
+      "magic": 11,
+      "resilience": 1,
+      "speed": 1
+    },
+    "abilities": [
+      "croc-roll"
+    ],
+    "drops": "croc-drops",
+    "description": "A river-lurker as long as a cart. It clamps, drags and rolls; whatever it holds goes under."
+  },
+  {
+    "id": "giant-snake",
+    "name": "Giant Snake",
+    "level": 3,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "skirmisher",
+    "art": "giant-snake",
+    "stats": {
+      "maxHp": 14,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 13,
+      "magic": 11,
+      "resilience": 0,
+      "speed": 3
+    },
+    "abilities": [
+      "snake-bite"
+    ],
+    "drops": "snake-drops",
+    "description": "Thick as a thigh and quiet in the reeds. Its bite leaves a slow poison."
+  },
+  {
+    "id": "cursed-sylvari",
+    "name": "Sylvari, Cursed",
+    "level": 4,
+    "profile": "caster",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "cursed-sylvari",
+    "stats": {
+      "maxHp": 48,
+      "maxMana": 9,
+      "attack": 6,
+      "defense": 13,
+      "magic": 15,
+      "resilience": 3,
+      "speed": 2
+    },
+    "abilities": [
+      "medusa-hair",
+      "medusa-gaze"
+    ],
+    "drops": "founder-drops",
+    "description": "A founder of the Restful Lily, twisted into a medusa. Her gaze turns the living to stone, and her hair has a mind of its own.",
+    "traits": [
+      {
+        "kind": "extra-turn",
+        "slots": 1
+      }
+    ]
+  },
+  {
+    "id": "cursed-solara",
+    "name": "Solara, Cursed",
+    "level": 4,
+    "profile": "hunter",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "cursed-solara",
+    "stats": {
+      "maxHp": 44,
+      "maxMana": 6,
+      "attack": 7,
+      "defense": 13,
+      "magic": 15,
+      "resilience": 3,
+      "speed": 3
+    },
+    "abilities": [
+      "lamia-claws",
+      "lamia-whisper"
+    ],
+    "drops": "founder-drops",
+    "description": "A founder of the Restful Lily, twisted into a lamia. She was kind once, and some of that still shows.",
+    "traits": [
+      {
+        "kind": "extra-turn",
+        "slots": 1
+      }
+    ]
   }
 ]

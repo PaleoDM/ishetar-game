@@ -202,5 +202,51 @@
         "weight": 2
       }
     ]
+  },
+  {
+    "id": "croc-drops",
+    "chance": 0.4,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 3
+      },
+      {
+        "item": "antidote",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "snake-drops",
+    "chance": 0.3,
+    "entries": [
+      {
+        "item": "antidote",
+        "weight": 3
+      },
+      {
+        "item": "ether",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "founder-drops",
+    "chance": 0.8,
+    "entries": [
+      {
+        "item": "potion",
+        "weight": 2
+      },
+      {
+        "item": "ether",
+        "weight": 2
+      },
+      {
+        "item": "antidote",
+        "weight": 1
+      }
+    ]
   }
 ]

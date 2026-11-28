@@ -145,5 +145,41 @@
     "name": "Sproutling",
     "art": "sproutling",
     "description": "A young vegepygmy, curious and loud."
+  },
+  {
+    "id": "saeth",
+    "name": "Saeth",
+    "art": "saeth",
+    "description": "The Restful Lily's porter. Impeccable, smiling, and never once seen to eat."
+  },
+  {
+    "id": "cheeks",
+    "name": "Cheeks",
+    "art": "cheeks",
+    "description": "A squirrel in a tiny waistcoat. Sweet in public, cruel in private."
+  },
+  {
+    "id": "azirsa",
+    "name": "Azirsa",
+    "art": "azirsa",
+    "description": "The first of the three \"sisters\" at the Lily: a radiant host who leads the sun salutation on the lawn."
+  },
+  {
+    "id": "ambrosia",
+    "name": "Ambrosia",
+    "art": "ambrosia",
+    "description": "The Sun Tree's spirit, rooted in the grove. She sets three trials for anyone who wants her shade."
+  },
+  {
+    "id": "th0l",
+    "name": "Th0l",
+    "art": "th0l",
+    "description": "A drow agent of the Peregrine Society, soaking in the baths with a clouded memory. Azrael's friend."
+  },
+  {
+    "id": "cyrena",
+    "name": "Cyrena",
+    "art": "cyrena",
+    "description": "The spring nymph, who keeps the Lily's waters and warns anyone who will listen."
   }
 ]

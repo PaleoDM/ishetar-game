@@ -1,0 +1,106 @@
+[
+  {
+    "id": "croc-roll",
+    "name": "Death Roll",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "2+1d4",
+    "description": "Jaws clamp and drag. A hit may Root the target for 1 turn.",
+    "condition": {
+      "id": "rooted",
+      "turns": 1
+    }
+  },
+  {
+    "id": "snake-bite",
+    "name": "Venom Bite",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "1d4",
+    "description": "A quick bite. A hit may Poison the target for 2 turns.",
+    "condition": {
+      "id": "poisoned",
+      "turns": 2
+    }
+  },
+  {
+    "id": "medusa-gaze",
+    "name": "Petrifying Gaze",
+    "verb": "damage",
+    "shape": "cone",
+    "range": 3,
+    "cost": 3,
+    "roll": "save",
+    "target": "direction",
+    "friendlyFire": "enemies",
+    "fx": "burst",
+    "damage": "2+1d4",
+    "description": "A cone of stone-grey light. Failed save: Held 1 turn.",
+    "condition": {
+      "id": "held",
+      "turns": 1
+    }
+  },
+  {
+    "id": "medusa-hair",
+    "name": "Snake Hair",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "3+1d4",
+    "description": "The snakes of her hair strike. A hit may Poison the target for 2 turns.",
+    "condition": {
+      "id": "poisoned",
+      "turns": 2
+    }
+  },
+  {
+    "id": "lamia-claws",
+    "name": "Raking Claws",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "damage": "3+1d6",
+    "description": "A lion's claws on a woman's arms."
+  },
+  {
+    "id": "lamia-whisper",
+    "name": "Wisdom's Drain",
+    "verb": "damage",
+    "shape": "single",
+    "range": 3,
+    "cost": 2,
+    "roll": "save",
+    "target": "enemy",
+    "friendlyFire": "enemies",
+    "fx": "bolt",
+    "damage": "1+1d4",
+    "description": "A cold whisper at range 3. Failed save: Frail 2 turns.",
+    "condition": {
+      "id": "frail",
+      "turns": 2
+    }
+  }
+]
