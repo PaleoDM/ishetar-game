@@ -969,3 +969,24 @@ The Majilis cell (B11, `mushin-majilis`). One hooded body with three weapons and
 
 The hexer's back view sits at the ink minimum (0.20), further from the base: its robe hides Slade's legs.
 
+
+## Chapter 7, pass 1 (D-103)
+
+The Firewatch island: the guest hero, the sky-ship's triton guards and captain, and Chapter 7's monsters (B13 `courtyard`, B14 `night-siege`). Characters are drawn the Chapter 1 way (an SF2 base body for pose, proportions and walk, everything that makes the character repainted) on `mon_kit.py`'s layers and light. Left frames mirror right ones. Sheets in `.snaps/art/map/`. No portrait exists for anyone here, and `planning/questions.md` P-34 leaves Deft's, Dagas's and Uthe's looks open: every look below is an assumption to confirm or veto.
+
+### Deft (`npc_deft.py`; art ids `deft` and `deft-guest`), Chapter 7's survivor and Chapter 8's guest hero
+
+**Base:** Tyrin, row 0 (SF2's young mage). The down and up pairs run low then high, the stepping foot swapping; the side pair is a pass (high) then a stride (low), as Tyrin's.
+
+**Design sources:** `npcs.json` ("A young sorcerer of the monastery, with shadow magic he does not yet trust. Small, thin and very much alive."), `heroes/deft.json` (Sorcerer, guest; Eldritch Blast, Darkness, Hex), canon-reference (the Firewatch survivors, S23), `c7-cellar.json` ("I am Deft. I can make the dark do small things."; "a blanket of Deft's shadows"), `c7-beach.json` (Ioun's holy symbol, "an eye inside a ring").
+
+**Assumptions (P-34):** a boy, after the content's "he" (`npcs.json` and `heroes/deft.json` now use it; P-34 predates that). Shaggy blue-black hair and an indigo-violet robe with lavender trim after the game's placeholder for him; the hair is lifted a step off black so the head reads at 1x. The robe is a monastery novice's, hood down; the eye of Ioun at the breast and a curl of shadow at his hand are mine. One look for both art ids.
+
+**Kept from the base:** the small, narrow build (16 px wide from the front, the shadow included), the robe to the ankles, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** Tyrin's broad hat is gone. Shaggy hair with three tufts standing up, ink strands splitting the locks, a lit top to each lock, a fringe to the brows; Lyra A's face. From behind the locks end raggedly at the nape; in profile they fall forward over the brow and long behind the ear.
+- **Robe:** indigo-violet (lit by `mon_kit.light()`), the hood lying on the shoulders with a lavender rim (the collar from the front, an ink U from behind), a lavender line down the front to the eye of Ioun at the breast (a white pixel in a lavender ring), a lavender sash, ink cuffs, the skirt in two ink folds. The body sits on column 11 (as Sarah's) from the front.
+- **The shadow:** a small dark-violet curl with lavender glints and a white spark, its own layer, beside his left hand (the viewer's right from the front, the left from behind); in profile the near arm (its own layer) holds the palm out and the shadow curls up off it. Tyrin's staff is gone.
+
+**Measured:** silhouette IoU 0.69–0.82 and ink IoU 0.25–0.29 against Tyrin r0, inside the range for two different SF2 characters. 10 colours, ink share 43% (39–47; under SF2's p10 of 47%), cluster 2.7 px, highlight L 248.

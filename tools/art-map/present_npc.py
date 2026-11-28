@@ -403,6 +403,21 @@ NPCS = {
             "  apart from the two fighters. Indigo after the game's placeholder.",
         ],
     },
+    # Chapter 7, the Firewatch island
+    "deft": {
+        "name": "Deft", "base": ("tyrin", 0), "base_name": "Tyrin (the young mage)",
+        "note": "Deft, the young sorcerer of the monastery (art ids deft and deft-guest, one look): shaggy blue-black hair, an indigo-violet robe with the hood down, a lavender sash and the eye of Ioun at the breast, and a curl of shadow at one hand. Smaller than the heroes.",
+        "sources": [
+            "canon-reference: Deft, Tallos, Janore, Archais, the Firewatch survivors (S23).",
+            "npcs.json: a young sorcerer of the monastery, with shadow magic he does not",
+            "  yet trust. Small, thin and very much alive.",
+            "heroes/deft.json: Sorcerer, guest (Chapter 8's B15 with Rooker).",
+            "c7-cellar: \"I am Deft. I can make the dark do small things.\" / \"a blanket",
+            "  of Deft's shadows\". c7-beach: the holy symbol of Ioun, an eye in a ring.",
+            "No portrait exists: a fresh design (P-34). Violet and blue-black follow the",
+            "  game's placeholder; the eye of Ioun and the shadow in the hand are mine.",
+        ],
+    },
 }
 
 
