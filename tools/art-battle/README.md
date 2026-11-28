@@ -468,13 +468,24 @@ The pass 1 monsters above were original designs made with `mkit.py`'s generated 
 
 **The method** (`ch1_kit.py`): every mass is a polygon or an ellipse whose points are chosen by hand, filled flat in one tone; every lump is placed one by one (its lit cap, the shade band over its lower rim, an ink seam along that rim; a later lump cuts an earlier one); faces, hands and claws are keyed patches drawn by hand; parts in front are their own layer with their own ink ring; the silhouette gets SF2's 1 px outline and the drop shadow. Nothing is shaded by formula or filled with texture.
 
-**Sheets:** `.snaps/art/battle/ch1-<id>-battle.png` (`python3 -I ch1_present.py <id>`): our idle and attack at 3x and 1x, the SF2 base's battle frames, the user's four views, and `measure.py`'s table with the base overlap (`BASE_FRAMES`).
+**Sheets:** `.snaps/art/battle/ch1-<id>-battle.png` (`python3 -I ch1_present.py <id>`): our idle and attack at 3x and 1x, the SF2 base's battle frames, the user's four views, and `measure.py`'s table with the base overlap (`BASE_FRAMES`). A redraw's passes go side by side on `ch1-<id>-battle-<pass>.png` (`python3 -I ch1_present.py lemure-B`, the passes listed in `PASSES`).
+
+**The user's concept art leads; the SF2 base gives only the scale and the stance** (`battle-sprite-grammar.md`, Method).
 
 | Monster | File | Base (SF2 battle frames) | Silhouette / ink IoU | Colours |
 |---|---|---|---|---|
-| Lemure | `ch1_lemure.py` | the mud man, idle 0 and attack 4 | 0.54 / 0.09, 0.64 / 0.09 | 7 |
+| Lemure, pass B | `ch1_lemure.py` | the mud man, idle 0 and attack 4 (scale and stance only) | 0.53 / 0.05, 0.66 / 0.08 | 7 |
+| Lemure, pass 1 | `ch1_lemure_pass1.py` | the mud man, idle 0 and attack 4 | 0.54 / 0.09, 0.64 / 0.09 | 7 |
 
-### Lemure (`ch1_lemure.py`)
+### Lemure, pass B (`ch1_lemure.py`)
+
+The user on pass 1: "it's over indexing on the golem and not going after the concept art enough. That's what's making it lose the hands." Pass B is drawn from the user's East view; the mud man gives only the height and the stance (heaped low at idle, lunging in the attack).
+
+- **Design source:** `Lemure East.png`: a melting mound of muted tan-brown flesh (the palette sampled from it), no neck, a tall sagging dome of a head, a sad face (hollow eyes slanting down at their outer corners, a frowning crescent of a mouth whose horns hang, sagging jowls), a hump of a shoulder, and the big hands.
+- **Drawn by hand:** the silhouette's points (the dome, the notch at the hump, the sagging back, the base pooling out in lobes); the lit and shaded masses as hand-placed shapes; twelve flat, uneven lumps seamed in shade, drooping folds and drips; the face patch (19 x 25); the hands as keyed patches in their own layers. **Idle:** the near arm grows out of the shoulder without a seam (its ink ring starts below it, `inked()`) and its hand hangs heavy in front of the belly, four parted fingers hooked into claws; the far hand reaches forward, hooked. **Attack:** the idle's own shapes moved by hand (`lean()`); the frown falls open, its horns still hanging; the near arm swings across the chest and its hand opens in a fan of four clawed fingers toward the heroes; the far hand reaches beneath it.
+- **Measured:** 7 colours, 13% ink, 17-18 px clusters: broader and flatter than SF2 (28-44%, 1.6-3.0) and than the user's own cobbled texture. Width 86 / 88 px, at the references' top. The attack's silhouette overlap with mud man 4 is 0.66, under the 0.67 maximum between two different SF2 characters, so near the edge.
+
+### Lemure, pass 1 (`ch1_lemure_pass1.py`, kept for reference)
 
 - **Design source:** `Lemure *.png`, the three-quarter view: a mound of brown flesh, a hump of a head with a melting face (big hollow eyes, a moaning open mouth), sloped shoulders, long arms hanging at its sides with clawed hands, cobbled lumps with dark seams, the mass spreading to the ground.
 - **From the base:** the mud man's heaped bulk and its attack's thrown arm. The lemure stands taller than the mud man's crouch, at the user's proportions.

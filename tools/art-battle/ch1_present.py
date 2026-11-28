@@ -3,6 +3,7 @@ SF2 enemy's battle frames the pose and proportions came from (SEGA, reference on
 1x, the user's front and three-quarter views, and measure.py's table and base overlap.
 
     python3 -I ch1_present.py lemure     ->  ishetar/.snaps/art/battle/ch1-lemure-battle.png
+    python3 -I ch1_present.py lemure-B   ->  ishetar/.snaps/art/battle/ch1-lemure-battle-B.png (the passes compared)
 """
 import importlib
 import os
@@ -111,8 +112,80 @@ def build_sheet(cid):
     return out, lines
 
 
+# id-tag -> the passes compared on one sheet, oldest first: (label, module)
+PASSES = {
+    "lemure-B": [("pass 1 (on the mud man's golem body; the user: it lost the hands)", "ch1_lemure_pass1"),
+                 ("pass B (the user's own design leads; the mud man gives only the scale and the stance)",
+                  "ch1_lemure")],
+}
+
+
+def build_passes(tag):
+    """The passes of one monster side by side (3x and 1x), the SF2 base's frames and the user's four views, and
+    measure.py's table for the newest pass."""
+    cid = tag.split("-")[0]
+    _, orig, _, base_name = CHARS[cid]
+    F, FS, MF = font(18), font(13), mono()
+    W = 1700
+    im = Image.new("RGBA", (W, 2400), BG)
+    d = ImageDraw.Draw(im)
+    y = 14
+    d.text((16, y), "%s attack-scene sprite, Q-30: the passes compared (96x96, facing right as SF2's enemies; the "
+                    "export mirrors it)" % orig, font=F, fill=INK)
+    y += 30
+    for label, modname in PASSES[tag]:
+        mod = importlib.import_module(modname)
+        ours = {k: B.to_image(g, mod.PAL) for k, g in mod.frames().items()}
+        d.text((16, y), "%s: %s, 3x and 1x  [%s.py]" % (label, ", ".join(ours), modname), font=FS, fill=INK)
+        y += 18
+        x = 16
+        for o in ours.values():
+            im.alpha_composite(on(o, 3), (x, y))
+            x += 300
+        x += 20
+        for o in ours.values():
+            im.alpha_composite(on(o, 1), (x, y))
+            x += 104
+        y += 300
+    d.text((16, y), "The user's own sprite (Art Assets/Monster Sprites/%s *.png): South, East, North, West" % orig,
+           font=FS, fill=INK)
+    y += 18
+    x = 16
+    for dname in ("South", "East", "North", "West"):
+        v = Image.open(os.path.join(ORIG, "%s %s.png" % (orig, dname))).convert("RGBA")
+        v = v.crop(v.getbbox())
+        v = v.resize((max(1, round(v.width * 260 / v.height)), 260), Image.LANCZOS)
+        bg = Image.new("RGBA", v.size, (200, 200, 200, 255))
+        bg.alpha_composite(v)
+        im.alpha_composite(bg, (x, y))
+        x += v.width + 10
+    y += 276
+    mod = importlib.import_module(PASSES[tag][-1][1])
+    d.text((16, y), "Base: SF2 %s, battle frames %s (SEGA, reference only, never shipped; scale and stance only): "
+                    "2x" % (base_name, ", ".join("%s %d" % (k, v[1]) for k, v in mod.BASE_FRAMES.items())),
+           font=FS, fill=INK)
+    y += 18
+    x = 16
+    hmax = 0
+    for k, (sheet, i) in mod.BASE_FRAMES.items():
+        b = S.sprite_image(sheet, i)
+        im.alpha_composite(on(b, 2), (x, y))
+        x += b.width * 2 + 20
+        hmax = max(hmax, b.height * 2)
+    y += hmax + 20
+    lines = M.report(PASSES[tag][-1][1])
+    for line in lines:
+        d.text((16, y), line, font=MF, fill=INK)
+        y += 15
+    im = im.crop((0, 0, W, y + 16))
+    os.makedirs(SHEETS, exist_ok=True)
+    out = os.path.join(SHEETS, "ch1-%s-battle-%s.png" % (cid, tag.split("-", 1)[1]))
+    im.save(out)
+    return out, lines
+
+
 if __name__ == "__main__":
     for cid in sys.argv[1:]:
-        out, lines = build_sheet(cid)
+        out, lines = build_passes(cid) if cid in PASSES else build_sheet(cid)
         print("wrote", out)
         print("\n".join(lines))
