@@ -3,6 +3,66 @@
   "characters": {
     "miss-tibbets": {
       "portrait": "bust-miss-tibbets"
+    },
+    "vicas": {
+      "map": "map-vicas",
+      "battle": "bat-vicas",
+      "face": "face-vicas",
+      "portrait": "face-vicas-lg",
+      "body": {
+        "x": 31,
+        "y": 36,
+        "top": 10
+      },
+      "placeholder": true
+    },
+    "azrael": {
+      "map": "map-azrael",
+      "battle": "bat-azrael",
+      "face": "face-azrael",
+      "portrait": "face-azrael-lg",
+      "body": {
+        "x": 31,
+        "y": 36,
+        "top": 10
+      },
+      "placeholder": true
+    },
+    "lyra": {
+      "map": "map-lyra",
+      "battle": "bat-lyra",
+      "face": "face-lyra",
+      "portrait": "face-lyra-lg",
+      "body": {
+        "x": 31,
+        "y": 36,
+        "top": 10
+      },
+      "placeholder": true
+    },
+    "thump": {
+      "map": "map-thump",
+      "battle": "bat-thump",
+      "face": "face-thump",
+      "portrait": "face-thump-lg",
+      "body": {
+        "x": 31,
+        "y": 36,
+        "top": 10
+      },
+      "placeholder": true
+    },
+    "rooker": {
+      "map": "map-rooker",
+      "battle": "bat-rooker",
+      "face": "face-rooker",
+      "portrait": "face-rooker-lg",
+      "body": {
+        "x": 31,
+        "y": 36,
+        "top": 10
+      },
+      "placeholder": true
     }
   },
   "objects": {},

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { generatePlaceholderHeroes } from './placeholders';
 import { generatePortraits } from './portraits';
 import { generateRefs } from './refs';
 import { generateTitleArt } from './title';
@@ -11,6 +12,7 @@ import { generateTitleArt } from './title';
  *                per hero with its 16-colour palette, joints, parts and translation notes
  *   title.ts     the title logo, the title backdrop and its motion layers (D-080, D-081, D-085)
  *   maple.ts     the maple-tree title backdrop: authored stamps placed by hand, two compositions
+ *   placeholders.ts  PLACEHOLDER hero art (D-092): Wren's pixels from the slice, recoloured per hero
  *   portraits.ts dialogue portraits and turn-strip faces (Miss Tibbets so far)
  *   art.test.ts  palettes (16 colours, 15-bit), sizes, the shared floor, the catalog's keys
  *   review.ts    the dev-only review page behind /gallery.html (not part of the game)
@@ -19,5 +21,6 @@ import { generateTitleArt } from './title';
 export function generateArtPack(scene: Phaser.Scene): void {
   generateRefs(scene);
   generateTitleArt(scene);
+  generatePlaceholderHeroes(scene);
   generatePortraits(scene);
 }

@@ -77,6 +77,11 @@ for (const id of ids.sort()) {
         `${count(c.items)} items · ${count(c.encounters)} encounters · ${count(c.maps)} maps · ${c.events.length} events`,
     );
   }
+  // Stand-in art (D-092): one line listing every character the pack still marks `placeholder: true`.
+  const placeholders = Object.entries(packFiles['art/catalog.json']?.characters ?? {})
+    .filter(([, c]) => c.placeholder)
+    .map(([k]) => k);
+  if (placeholders.length) console.log(`    warning: placeholder art remaining for ${placeholders.length} character${placeholders.length === 1 ? '' : 's'} (${placeholders.join(', ')})`);
   for (const w of result.warnings.filter((w) => !w.startsWith('stub campaign') && w !== 'building campaign: validated and compiled, not playable')) console.log(`    warning: ${w}`);
 }
 process.exit(failed ? 1 : 0);

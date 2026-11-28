@@ -529,6 +529,8 @@ export const ArtCatalogSchema = z.strictObject({
       battle: z.string().optional(),
       face: z.string().optional(),
       portrait: z.string().optional(),
+      /** True while this character's art is a stand-in (D-092). validate-content lists them in one warning line. */
+      placeholder: z.boolean().optional(),
       /** Body centre and head top inside the 64x64 battle frame (cutaway FX anchors). */
       body: z.strictObject({ x: z.number().int(), y: z.number().int(), top: z.number().int() }).default({ x: 32, y: 38, top: 10 }),
     }),

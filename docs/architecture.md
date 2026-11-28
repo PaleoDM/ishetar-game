@@ -301,7 +301,7 @@ Settings are **not** in the session: they are device-wide player preferences (§
 
 Content names art by id; `content/<pack>/art/catalog.json` maps ids to the texture keys the generator produces:
 
-- `characters`: `{ map?, battle?, face?, portrait?, body }`: map sheet (16×24, D-058), battle sheet (64×64), mini face (16×16), large portrait (32×32), and the battle frame's body anchors for cutaway effects.
+- `characters`: `{ map?, battle?, face?, portrait?, body, placeholder? }`: map sheet (16×24, D-058), battle sheet (64×64), mini face (16×16), large portrait (32×32), and the battle frame's body anchors for cutaway effects. `placeholder: true` (optional, additive, D-092) marks stand-in art, such as the Ishetar heroes' recoloured Wren; `validate-content` lists every character still flagged in one warning line, and final art replaces the keys and drops the flag, with no code change.
 - `objects`: `{ key, width, height }`. `tiles`: tile id -> index in the tileset strip (`tilesetKey`). `backdrops`: `{ key, ground }`. `fx`: `{ key, size }`. `icons`, `overlays`, `illustrations`: id -> key.
 
 Validation checks content against the catalog; boot checks the catalog against the generated textures. The art pack split (PORTING.md §5.5) moves character designs out of `src/art/` into `content/<pack>/art/`, so a campaign's look is swappable without engine code, exactly like its data.

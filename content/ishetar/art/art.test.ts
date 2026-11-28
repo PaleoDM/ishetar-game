@@ -3,6 +3,7 @@ import type { Img, Palette } from '../../../src/art/pixel';
 import catalog from './catalog.json';
 import { PortraitKey, TitleKey } from './keys';
 import { BUST_H, BUST_W, TIBBETS_BUSTS, TIBBETS_PAL } from './portraits';
+import { heroPlaceholderKeys, placeholderFrames, placeholderPalettes } from './placeholders';
 import { HEROES } from './refs';
 import { GROUND, S } from './refs/common';
 import { MAPLE_PAL, MH, MW, mapleBackdrop, mapleLeaves, mapleShimmer } from './maple';
@@ -101,11 +102,48 @@ describe('ishetar title art and portraits', () => {
   });
 
   it('names only textures this pack draws (the tileset comes with Chapter 1)', () => {
-    const drawn = new Set<string>([...Object.values(TitleKey), ...Object.values(PortraitKey)]);
+    const drawn = new Set<string>([
+      ...Object.values(TitleKey),
+      ...Object.values(PortraitKey),
+      ...HEROES.flatMap((h) => Object.values(heroPlaceholderKeys(h.id))),
+    ]);
     const named = [
-      ...Object.values(catalog.characters).flatMap((c) => Object.values(c)),
+      ...Object.values(catalog.characters as Record<string, Record<string, unknown>>).flatMap((c) =>
+        ['map', 'battle', 'face', 'portrait'].map((f) => c[f]).filter((k): k is string => typeof k === 'string'),
+      ),
       ...Object.values(catalog.illustrations),
     ];
     for (const k of named) expect(drawn.has(k), k).toBe(true);
+  });
+});
+
+describe('ishetar placeholder hero art (D-092)', () => {
+  const frames = placeholderFrames();
+  it('has every map and battle frame, a face and a portrait', () => {
+    expect(frames.map).toHaveLength(8);
+    expect(frames.battle).toHaveLength(8);
+    for (const f of frames.map) expect([f.w, f.h]).toEqual([16, 24]);
+    for (const f of frames.battle) expect([f.w, f.h]).toEqual([64, 64]);
+    expect([frames.face.w, frames.face.h]).toEqual([16, 16]);
+    expect([frames.portrait.w, frames.portrait.h]).toEqual([32, 32]);
+  });
+
+  for (const h of HEROES) {
+    it(`${h.name} is catalogued as a placeholder with a palette for every pixel`, () => {
+      const c = catalog.characters[h.id as keyof typeof catalog.characters] as Record<string, unknown>;
+      expect(c, h.id).toBeDefined();
+      expect(c.placeholder).toBe(true);
+      expect(c).toMatchObject(heroPlaceholderKeys(h.id));
+      const pal = placeholderPalettes(h.id);
+      for (const im of [...frames.map, frames.face, frames.portrait]) expect(usesOnly(im, pal.map)).toEqual([]);
+      for (const im of frames.battle) expect(usesOnly(im, pal.battle)).toEqual([]);
+      expect(new Set(Object.values(pal.battle)).size).toBeLessThanOrEqual(16);
+      for (const col of Object.values(pal.map)) expect(is15bit(col), `${h.id} #${col.toString(16)}`).toBe(true);
+    });
+  }
+
+  it('tells the five apart: no two heroes share a battle palette', () => {
+    const sigs = HEROES.map((h) => JSON.stringify(placeholderPalettes(h.id).battle));
+    expect(new Set(sigs).size).toBe(5);
   });
 });

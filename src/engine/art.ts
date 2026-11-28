@@ -20,6 +20,7 @@ export interface CharacterArt {
   battle?: string;
   face?: string;
   portrait?: string;
+  placeholder?: boolean;
   body: { x: number; y: number; top: number };
 }
 

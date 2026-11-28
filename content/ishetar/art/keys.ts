@@ -16,3 +16,14 @@ export const TitleKey = {
 export const PortraitKey = {
   missTibbetsBust: 'bust-miss-tibbets',
 } as const;
+
+/**
+ * Placeholder hero art (D-092, placeholders.ts): the map sheet, the battle sheet, the 16 px face and
+ * the 32 px portrait for each hero id. Final art replaces them by id in catalog.json.
+ */
+export const HeroKey = {
+  map: (id: string) => `map-${id}`,
+  battle: (id: string) => `bat-${id}`,
+  face: (id: string) => `face-${id}`,
+  portrait: (id: string) => `face-${id}-lg`,
+} as const;
