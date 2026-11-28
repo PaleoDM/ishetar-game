@@ -1215,4 +1215,126 @@ export const scripts = {
     if (!done.b15 || !done.ch8 || !done.hook || !done.rune || !done.gear || done.art !== 'rooker-arm' || done.guest) throw new Error(`Chapter 8 did not finish cleanly: ${JSON.stringify(done)}`);
   },
 
+  /**
+   * Chapter 9 as a player walks it, from a seeded end-of-Chapter-8 deck (the war council done, the party at level 8: a jump, not a replay of
+   * Chapters 1 to 8): the roots to the Lily and the logging road, the optional beasts (O7), Oakum and the gate, the camp, Verlaine, Lyra's eye and
+   * B16, Malaki and Tolvane's desk (R7), the night, the Geas and the machine, Drev's orders, Manor Harsk (the fields, the town, B17 with Drev),
+   * Udo, and Rooker's circle home. Tap-to-walk and Enter only. Any stall (a blocked path, a softlock, a silent person) throws.
+   */
+  async ishetarChapter9Playthrough(s) {
+    await s.until(`window.game.scene.isActive('Cutscene') || window.game.scene.isActive('Field')`, { timeout: 60000, what: 'the opening or the town' });
+    await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 60);
+    await s.advance(600);
+    await s.eval(`Promise.all([import('/src/engine/session.ts'), import('/src/rules/index.ts')]).then(([m, r]) => { Object.assign(m.session.flags, { gate_cleared: true, plea_heard: true, oracle_cleared: true, surgery_begun: true, surgery_done: true, ch1_done: true, alarm_sounded: true, send_off_seen: true, ch2_started: true, oath_sworn: true, pinto_stays: true, pike_done: true, skyrock: true, b4_done: true, b5_done: true, ch2_done: true, bastions_open: true, lily_found: true, ford_ready: true, b6_done: true, satyrs_a_done: true, satyrs_b_done: true, gate_done: true, sombra_missing: true, ch3_done: true, b7_done: true, plan_made: true, b8_done: true, sombra_found: true, rootlink: true, ch4_done: true, ch5_hook: true, festival_on: true, joy_restored: true, ch5_go: true, b9_done: true, duchess_asked: true, b10_done: true, azrael_winged: true, ch5_done: true, ch6_hook: true, c6_arrived: true, passages_open: true, vicas_confessed: true, augury_done: true, b11_done: true, b12_done: true, duchess_back: true, duchess_spoke: true, ch6_done: true, ch7_hook: true, c7_aboard: true, assam_spoken: true, dagas_met: true, uthe_met: true, landed: true, bells_heard: true, harpies_done: true, dwarf_found: true, peryton_seen: true, fort_open: true, fort_seen: true, b13_done: true, logs_read: true, charts_read: true, buoy_seen: true, cellar_seen: true, cellar_done: true, survivors_ferried: true, pyre_lit: true, survivors_aboard: true, dusk_done: true, siege_begun: true, b14_done: true, dawn_seen: true, letter_read: true, syrgaul_named: true, archais_spoken: true, ch7_done: true, ch8_hook: true, c8_turned: true, c8_lit: true, c8_news: true, c8_banshee: true, b15_done: true, c8_home: true, c8_town_seen: true, c8_barons: true, c8_vicas_told: true, c8_mantle: true, c8_dogs: true, c8_morningstar: true, c8_tea: true, c8_dullahans: true, c8_pit_open: true, ch8_done: true, ch9_hook: true }); m.session.party = m.session.party.map((h) => r.newHeroProgress(h.id, 8)); m.session.heroArt = { azrael: 'azrael-winged', rooker: 'rooker-arm' }; m.session.vars['stage:ishetar-town'] = 4; ${FIELD}.refresh(); })`);
+    await s.advance(800);
+    await s.shot('01-town');
+    const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
+    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
+    const typing = { tolerance: { maxDiffRatio: 0.006 } };
+    const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
+    const talkTo = async (label, at, shotName, maxTaps = 80) => {
+      need(await walkOn(s, { talk: at }, { label: `the walk to ${label}`, maxTaps }), ['talked', 'busy'], `${label} said nothing`);
+      await sawText(label, 3500);
+      if (shotName) await s.shot(shotName, typing);
+    };
+    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName, typing); await s.key('Enter', { after: 400 }); };
+    const onMap = async (map, what) => { await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === '${map}'`, { timeout: 15000, what }); await s.advance(800); };
+
+    // ---- the roots, the Lily and the way east
+    need(await walkOn(s, { talk: [6, 10] }, { label: 'the walk to the roots', maxTaps: 80 }), ['talked', 'busy'], 'the roots said nothing');
+    await ask('Lily?', '02-roots');
+    await onMap('restful-lily', 'the Lily');
+    await talkThrough(s, 'the Lily and the dullahans', { max: 60 });
+    await s.shot('03-lily', typing);
+    await talkTo('the logging sign', [26, 9]);
+    await talkThrough(s, 'the logging sign');
+    await arrived(s, 'logging-road', await walkOn(s, { to: [27, 10] }, { label: 'the way east', maxTaps: 40 }), 'the Lily east gate');
+    await s.advance(800);
+    await s.shot('04-road', typing);
+
+    // ---- the road: the beasts (optional), Oakum, the gate
+    await talkTo('the road sign', [9, 2]);
+    await talkThrough(s, 'the road sign');
+    need(await walkOn(s, { talk: [6, 16] }, { label: 'the walk to the beasts', maxTaps: 80 }), ['talked', 'busy'], 'the beasts said nothing');
+    await ask('off?', '05-beasts-question');
+    await pressThrough(s, 'the beasts', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'the logging road', { menuShot: '06-beasts-hero-menu', menuTolerance: tolerant, endShot: '07-beasts-end', endTolerance: tolerant });
+    await talkThrough(s, 'the beasts after', { stopOnBattle: false, max: 100 });
+    await onMap('logging-road', 'the road again');
+    await talkTo('Oakum', [12, 9], '08-oakum');
+    await talkThrough(s, 'Oakum and the plan', { max: 100 });
+    await talkTo('the gate guard', [10, 24], '09-gate');
+    await talkThrough(s, 'the tea minister at the gate', { stopOnBattle: false, max: 120 });
+    await onMap('ttt-compound', 'the compound');
+
+    // ---- the camp, by tenure
+    await talkTo('the midwife', [6, 13], '10-midwife');
+    await talkThrough(s, 'the midwife');
+    await talkTo('the Ekkorai logger', [11, 10]);
+    await talkThrough(s, 'the Ekkorai logger');
+    await talkTo('the Empire loyalist', [18, 10]);
+    await talkThrough(s, 'the Empire loyalist');
+    await talkTo('Tolvane', [23, 8], '11-tolvane');
+    await talkThrough(s, 'Tolvane');
+
+    // ---- Verlaine, the chase, and Lyra's eye
+    await talkTo('Verlaine', [7, 9], '12-verlaine');
+    await talkThrough(s, 'Verlaine and the chase', { max: 160 });
+    await s.shot('13-chase', typing);
+    await talkTo("Lyra's table", [12, 14], '14-eye');
+    await talkThrough(s, 'the arcane eye', { max: 100 });
+
+    // ---- B16, the cellar before the camp
+    need(await walkOn(s, { talk: [14, 5] }, { label: 'the walk to the cellar door', maxTaps: 80 }), ['talked', 'busy'], 'the cellar door said nothing');
+    await ask('everyone?', '15-cellar-question');
+    await pressThrough(s, 'the cellar', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B16', { menuShot: '16-b16-hero-menu', menuTolerance: tolerant, endShot: '17-b16-end', endTolerance: tolerant });
+    await talkThrough(s, "Kess's shot and the flight south", { stopOnBattle: false, max: 200 });
+    await onMap('ttt-compound', 'the compound after the cellar');
+    await s.shot('18-kess', typing);
+
+    // ---- after the cellar: Malaki, the desk (R7), the night, the machine, Drev
+    await talkTo('Malaki', [8, 14], '19-malaki');
+    await talkThrough(s, 'Malaki');
+    await talkTo("Tolvane's desk", [24, 3], '20-desk');
+    await talkThrough(s, "Tolvane's desk");
+    await talkTo('the fire', [6, 14], '21-fire');
+    await talkThrough(s, "Azrael's night", { max: 120 });
+    await talkTo('the logging machine', [24, 15], '22-machine');
+    await talkThrough(s, 'the Geas and the machine', { max: 160 });
+    await s.shot('23-machine-after', typing);
+    await talkTo('Drev', [16, 10], '24-drev');
+    await talkThrough(s, "Drev's orders", { max: 160 });
+    need(await walkOn(s, { talk: [16, 10] }, { label: 'the walk back to Drev', maxTaps: 40 }), ['talked', 'busy'], 'Drev said nothing');
+    await ask('ready?', '25-teleport-question');
+    await talkThrough(s, 'the teleport', { max: 60 });
+    await onMap('manor-harsk', 'Manor Harsk');
+    await talkThrough(s, 'Udo and Operation Hippogriff', { max: 120 });
+    await s.shot('26-harsk', typing);
+
+    // ---- Harsk: the fields, the town, the manor
+    await talkTo('the farmhand', [23, 12], '27-fields');
+    await talkThrough(s, 'the fields');
+    await talkTo('Rekka', [4, 12], '28-town');
+    await talkThrough(s, 'the town', { max: 100 });
+    need(await walkOn(s, { talk: [13, 5] }, { label: 'the walk to the manor door', maxTaps: 80 }), ['talked', 'busy'], 'the manor door said nothing');
+    await pressThrough(s, 'the parlor', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B17', { menuShot: '29-b17-hero-menu', menuTolerance: tolerant, endShot: '30-b17-end', endTolerance: tolerant });
+    await talkThrough(s, 'Isla and the fire', { stopOnBattle: false, max: 120 });
+    await onMap('manor-harsk', 'the lawn');
+    await s.shot('31-manor-burned', typing);
+
+    // ---- Udo, and Rooker's circle home
+    await talkTo('Udo', [12, 10]);
+    await talkThrough(s, 'Udo and the memory', { max: 100 });
+    await talkTo('Drev', [13, 14], '32-circle-question');
+    await ask('circle?');
+    await talkThrough(s, "Rooker's circle", { stopOnBattle: false, max: 100 });
+    await onMap('ishetar-town', 'the library');
+    await s.advance(1500);
+    await s.shot('33-chapter-9-end', typing);
+    const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b16: !!m.session.flags.b16_done, b17: !!m.session.flags.b17_done, ch9: !!m.session.flags.ch9_done, hook: !!m.session.flags.ch10_hook, rune: m.session.runes.includes('rune-of-the-ledger'), guest: m.session.guest, map: m.session.position?.map }))`);
+    if (!done.b16 || !done.b17 || !done.ch9 || !done.hook || !done.rune || done.guest) throw new Error(`Chapter 9 did not finish cleanly: ${JSON.stringify(done)}`);
+  },
+
 };

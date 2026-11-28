@@ -699,6 +699,15 @@
         "razr"
       ],
       "script": "ishetarChapter8Playthrough"
+    },
+    {
+      "id": "ishetar-chapter9-playthrough",
+      "description": "Chapter 9 on the default campaign, played as a phone player plays it (tap-to-walk and Enter, no teleports) from a seeded end-of-Chapter-8 town with the party at level 8: the roots to the Lily and the logging road, the optional beasts, Oakum and the gate, the camp, Verlaine and the chase, Lyra's eye and B16, Malaki and Tolvane's desk (R7), the night, the Geas and the machine, Drev's orders and the teleport, Manor Harsk (the fields, the town, B17 with Drev), Udo, and Rooker's circle home with the hand-off to Chapter 10. A flow test, not a balance test. Any stall fails the case.",
+      "url": "/?scene=field&map=ishetar-town&spot=maple&seed=7",
+      "profiles": [
+        "razr"
+      ],
+      "script": "ishetarChapter9Playthrough"
     }
   ]
 }
