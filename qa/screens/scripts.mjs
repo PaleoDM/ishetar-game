@@ -198,31 +198,18 @@ export const scripts = {
     await s.advance(800);
     await s.shot('04-town');
 
-    // ---- the vignettes: step onto each tile (a test teleport to its neighbour, then a real step)
-    const steps = [
-      { from: [7, 21, 'left'], key: 'ArrowLeft' }, // Vicas's clinic yard
-      { from: [8, 18, 'right'], key: 'ArrowRight' }, // Thump under the maple's cousins
-      { from: [9, 16, 'right'], key: 'ArrowRight' }, // Lyra's tea cart
-      { from: [22, 9, 'up'], key: 'ArrowUp' }, // Rooker and Sombra at the library
-    ];
+    // ---- the alarm: walk toward the South Gate (a test teleport to the tile above it, then a real step down)
+    await s.until(`${FIELD}.ui === false`, { what: 'the field to be free before the walk to the gate' });
+    await s.eval(`${FIELD}.placeHero(15, 20, 'down')`);
+    await s.advance(400);
     const landed = [];
-    for (const [n, st] of steps.entries()) {
-      await s.until(`${FIELD}.ui === false`, { what: `the field to be free before vignette ${n + 1}` });
-      await s.eval(`${FIELD}.placeHero(${st.from[0]}, ${st.from[1]}, '${st.from[2]}')`);
-      await s.advance(400);
-      const [tx, ty] = [st.from[0] + (st.key === 'ArrowRight') - (st.key === 'ArrowLeft'), st.from[1] + (st.key === 'ArrowDown') - (st.key === 'ArrowUp')];
-      for (let t = 0; t < 4 && !(await s.eval(`${FIELD}.ui === true`)); t++) await s.key(st.key, { after: 500 });
-      landed.push(await s.eval(`${FIELD}.tx + ',' + ${FIELD}.ty + ' ui=' + ${FIELD}.ui + ' (wanted ${tx},${ty})'`));
-      if (n === 0) {
-        await s.until(`${FIELD}.ui === true`, { what: 'the first vignette' });
-        await s.advance(2500);
-        await s.shot('05-vignette-dialogue');
-      }
-      // the last vignette sets off the alarm and the South Gate battle: press through until the battle (or the field is free)
-      await pressThrough(s, `vignette ${n + 1}`, async () => (await active(s, 'Battle')) || !(await s.eval(`${FIELD}.ui === true`)), 120);
-      if (await active(s, 'Battle')) break;
-    }
-    await s.until(`window.game.scene.isActive('Battle') && window.__battle?.state`, { timeout: 15000, what: `the South Gate battle (B1); the vignette steps landed on ${landed.join(' | ')}; vars ${JSON.stringify(await s.eval(`import('/src/engine/session.ts').then((m) => ({ v: m.session.vars, f: Object.keys(m.session.flags ?? {}) }))`))}` });
+    for (let t = 0; t < 4 && !(await s.eval(`${FIELD}.ui === true`)); t++) await s.key('ArrowDown', { after: 500 });
+    landed.push(await s.eval(`${FIELD}.tx + ',' + ${FIELD}.ty + ' ui=' + ${FIELD}.ui`));
+    await s.until(`${FIELD}.ui === true`, { what: 'the line before the alarm' });
+    await s.advance(2500);
+    await s.shot('05-gate-alarm-line');
+    await pressThrough(s, 'the alarm', async () => await active(s, 'Battle'), 120);
+    await s.until(`window.game.scene.isActive('Battle') && window.__battle?.state`, { timeout: 15000, what: `the South Gate battle (B1); the walk to the gate landed on ${landed.join(' | ')}; vars ${JSON.stringify(await s.eval(`import('/src/engine/session.ts').then((m) => ({ v: m.session.vars, f: Object.keys(m.session.flags ?? {}) }))`))}` });
 
     // ---- B1: drive the five heroes to victory
     let turns = 0, cutShots = 0, shotMenu = false;

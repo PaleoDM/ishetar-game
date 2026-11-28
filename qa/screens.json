@@ -630,7 +630,7 @@
     },
     {
       "id": "ishetar-playthrough",
-      "description": "Smoke flow on the default campaign: the bare URL, the title, New Game, the opening, the town, the four vignettes, the South Gate battle (B1) to victory, and Meris's plea. Heroes never fall and foes are cut down once the first turns are shown: a flow test, not a balance test.",
+      "description": "Smoke flow on the default campaign: the bare URL, the title, New Game, the opening, the town, a walk to the South Gate that sounds the alarm, the South Gate battle (B1) to victory, and Meris's plea. Heroes never fall and foes are cut down once the first turns are shown: a flow test, not a balance test.",
       "url": "/?seed=7",
       "profiles": [
         "razr"

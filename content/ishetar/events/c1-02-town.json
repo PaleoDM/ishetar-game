@@ -169,17 +169,29 @@
     },
     "actions": [
       {
-        "do": "warp",
-        "map": "ishetar-town",
-        "spot": "gate-outside"
-      },
-      {
-        "do": "say",
-        "dialogue": "c1-gate-alarm"
-      },
-      {
-        "do": "startBattle",
-        "encounter": "south-gate"
+        "do": "if",
+        "cond": {
+          "notFlag": "alarm_sounded"
+        },
+        "then": [
+          {
+            "do": "setFlag",
+            "flag": "alarm_sounded"
+          },
+          {
+            "do": "warp",
+            "map": "ishetar-town",
+            "spot": "gate-outside"
+          },
+          {
+            "do": "say",
+            "dialogue": "c1-gate-alarm"
+          },
+          {
+            "do": "startBattle",
+            "encounter": "south-gate"
+          }
+        ]
       }
     ]
   },
@@ -295,6 +307,48 @@
         "do": "warp",
         "map": "shrine-road",
         "spot": "from-town"
+      }
+    ]
+  },
+  {
+    "id": "c1-gate-approach",
+    "trigger": {
+      "on": "step",
+      "map": "ishetar-town",
+      "tiles": [
+        {
+          "x": 15,
+          "y": 21
+        },
+        {
+          "x": 16,
+          "y": 21
+        },
+        {
+          "x": 15,
+          "y": 22
+        },
+        {
+          "x": 16,
+          "y": 22
+        }
+      ]
+    },
+    "when": {
+      "notFlag": "alarm_sounded"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "Shouts and a clanging bell rise from beyond the gate."
+          }
+        ]
+      },
+      {
+        "do": "run",
+        "event": "c1-alarm-script"
       }
     ]
   }

@@ -120,13 +120,11 @@ describe('Chapter 1 plays start to finish', () => {
     expect(await r.fire({ on: 'step', map: 'ishetar-town', x: 15, y: 1 })).toBe(true);
     expect(warps).toEqual([]); // the north gate is barred until the plea
     expect(saidHas('barred')).toBe(true);
-    for (const [x, y] of [[6, 21], [22, 8], [10, 16], [9, 18]]) await r.fire({ on: 'step', map: 'ishetar-town', x, y });
-    expect(saidHas('Shoulder')).toBe(true); // Vicas
-    expect(saidHas('Morning, Vicas')).toBe(true); // Azrael
-    expect(saidHas('overdue') || saidHas('book')).toBe(true); // Rooker and Sombra
-    expect(saidHas('sixteen')).toBe(true); // Lyra
-    expect(saidHas('Biscuit')).toBe(true); // Thump
-    expect(session.vars.vignettes).toBe(4);
+    // walking toward the South Gate sounds the alarm at once: no vignette is needed
+    expect(await r.fire({ on: 'step', map: 'ishetar-town', x: 15, y: 21 })).toBe(true);
+    expect(saidHas('clanging bell')).toBe(true);
+    expect(session.vars.vignettes ?? 0).toBe(0);
+    expect(session.flags.alarm_sounded).toBe(true);
 
     // 3. the South Gate: the alarm, then B1 with its burst wave
     expect(saidHas('Devils at the South Gate')).toBe(true);
@@ -271,6 +269,18 @@ describe('Chapter 1 plays start to finish', () => {
     expect(warps).toEqual(['shrine-road 11,30']);
     await toll(1);
     expect(battles).toEqual(['ogre-toll']);
+  });
+
+  it('the vignettes still work, and the alarm only ever sounds once', async () => {
+    replaceSession(newGameSession(c));
+    battles.length = 0;
+    const r = new StoryRunner(host());
+    for (const [x, y] of [[6, 21], [22, 8], [10, 16], [9, 18]]) await r.fire({ on: 'step', map: 'ishetar-town', x, y });
+    expect(battles).toEqual(['south-gate']); // the fourth vignette
+    battles.length = 0;
+    expect(await r.fire({ on: 'step', map: 'ishetar-town', x: 16, y: 21 })).toBe(false); // already sounded
+    await r.fire({ on: 'step', map: 'ishetar-town', x: 6, y: 21 });
+    expect(battles).toEqual([]);
   });
 
   it('a defeat at the gate puts the party back on its feet and starts the fight again', async () => {
