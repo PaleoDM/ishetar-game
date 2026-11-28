@@ -1026,3 +1026,20 @@ The Firewatch island: the guest hero, the sky-ship's triton guards and captain, 
 - **Tide staff:** a tall driftwood staff topped with a cream nautilus (an ink spiral, a white lip), its own layer, in the hand on the viewer's right from the front (opposite Dagas's trident), the left from behind; in profile the near arm (its own layer) holds it upright in front, the shell above the head.
 
 **Measured:** silhouette IoU 0.59–0.64 and ink IoU 0.20–0.30 against Zynk r0, inside the range for two different SF2 characters (mostly under the silhouette's p10 and over its minimum of 0.54; the side frames' ink sits at the minimum, 0.20). 11 colours, ink share 48% (47–49), cluster 3.0 px (over SF2's p90), highlight L 248.
+
+### Captain Alba Skylar (`npc_alba.py`), the Shooting Star
+
+**Base:** Janet, row 0 (the small archer in a peaked hat). The down and up pairs run low then high, the stepping foot swapping; the side pair is a pass (high) then a stride (low).
+
+**Design sources:** `npcs.json` ("Captain of the Shooting Star, a sky-ship with a weathered hull and an impatient schedule."), canon-reference (S20), `c7-ship.json` ("Captain Alba Skylar, the Shooting Star. We leave on the tide, such as it is, in the sky."), `c7-cellar.json` ("Alba has hammocks for twelve and an opinion about every one of them.").
+
+**Assumptions (no portrait):** the sources give no sex and no pronoun for Alba (the one "her" in Chapter 8 is the ship), so the design is kept neutral: hair tied back in a short queue, a long coat. A sky captain: a leather tricorn with brass flying goggles pushed up on it (the goggles say sky-ship), a double-breasted coat, a spyglass. Sky-blue, brown and gold follow the game's placeholder.
+
+**Kept from the base:** the peaked hat's height and spread (here the tricorn's turned-up corners), the slight build, the hand held low on the viewer's left from the front (Janet's bow hand), the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** a leather tricorn, its side corners turned up and its front point over the brow, gold along the brim, the goggles (two brass rims, two white glints) on its crown; brown hair at the temples; Lyra A's face. From behind, the hat's back corner and the hair tied at the nape with a gold ribbon; in profile the hat points front and back, the goggles on its front, the queue at the nape.
+- **Coat:** sky-blue (lit by `mon_kit.light()`), double-breasted with two rows of gold buttons either side of an ink seam, a white shirt at the collar, a leather belt with a gold buckle, the skirts parted over the boots in ink folds; from behind a seam down to a vent between the tails. Janet's pink dress, bow and quiver are gone.
+- **Spyglass:** brass with a leather band, its own layer, held down in the hand on the viewer's left (the right from behind); in profile the near arm (its own layer) holds it forward.
+
+**Measured:** silhouette IoU 0.70–0.75 and ink IoU 0.27–0.33 against Janet r0, inside the range for two different SF2 characters. 10–11 colours, ink share 46% (43–48; just under SF2's p10), cluster 3.3 px (over SF2's p90: the coat), highlight L 247.

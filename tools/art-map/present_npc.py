@@ -446,6 +446,20 @@ NPCS = {
             "  follow the placeholder; the tunic is pushed to coral to read apart at 1x.",
         ],
     },
+    "alba": {
+        "name": "Captain Alba Skylar", "base": ("janet", 0), "base_name": "Janet (the small archer in a peaked hat)",
+        "note": "Captain Alba Skylar of the Shooting Star: a leather tricorn edged in gold with brass flying goggles pushed up on it, brown hair tied in a short queue, a long double-breasted sky-blue coat with gold buttons, a leather belt and boots, a brass spyglass in hand.",
+        "sources": [
+            "canon-reference: Captain Alba Skylar, captain of the Shooting Star (S20).",
+            "npcs.json: captain of the Shooting Star, a sky-ship with a weathered hull and",
+            "  an impatient schedule.",
+            "c7-ship: \"Captain Alba Skylar, the Shooting Star. We leave on the tide, such",
+            "  as it is, in the sky.\" c7-cellar: hammocks for twelve and an opinion about",
+            "  every one of them.",
+            "No portrait exists, and the sources give no sex: a fresh design kept neutral.",
+            "  The goggles say sky-ship; blue, brown and gold follow the placeholder.",
+        ],
+    },
 }
 
 
