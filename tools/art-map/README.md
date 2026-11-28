@@ -1136,6 +1136,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 | Lemure | `ch1_lemure.py` | the mud man (`enemies/mud-man.png`, map-size frames) | SF2's mud monster: a lumpy brown body, arms hanging clear of it (the golem's sprite in another palette) | 0.66-0.79 / 0.17-0.23 | 6 |
 | Imp | `ch1_imp.py` | the fairy (NPC sheet, band 4, x 195-224, y 350-430) | SF2's small winged flyer: the hover, the dangling legs, wings spread from the back | 0.21-0.30 / 0.10-0.14 | 6-8 |
 | Spined devil | `ch1_spined_devil.py` | the lesser demon (`enemies/lesser-demon.png`, map-size frames) | SF2's winged red demon in a crouch, its wings spread behind it | 0.69-0.81 / 0.23-0.26 | 8-9 |
+| Ogre (club) | `ch1_ogre_club.py` | the cyclops (`enemies/cyclops.png`, map-size frames) | SF2's bald brute: a big head, broad shoulders, short thick legs | 0.71-0.81 / 0.20-0.28 | 8-9 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1167,4 +1168,13 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 - **Kept from the base:** the crouch, the wings spread high behind the shoulders, the side frame's forward lean, and the walk's timing.
 - **Drawn by hand:** the horns, the head (ears, the ink brow over the yellow eyes, the fangs), the chest and arms with their bone claws, the shoulder spines, the spine's row of bone spikes from behind, the legs in a crouch, the wings (bones in shade, trailing edges scalloped, a darker maroon than the skin so they part from it), the tail behind the legs to its barb. Front and back are drawn as a left half mirrored about column 12; the legs are drawn whole, so the stepping foot can differ.
 - **The walk:** front and back, the body bobs 1 px and the legs swap (`flip12()`, mirrored about column 12); in profile, a stride and a pass, the pass 1 px higher.
+
+### Ogre with the club (`ch1_ogre_club.py`)
+
+- **Design source:** `Ogre Club *.png`: a hulking olive-green ogre, a big bald head with small pointed ears, a heavy brow over small eyes, a broad nose, an underbite with two tusks; leather pads on both shoulders and a strap across the bare chest; a belt with a buckle, a leather kilt, bracers, bare feet; a great wooden club over its shoulder.
+- **Kept from the base:** the bald brute's build (a big head on broad shoulders, short thick legs), the side frame's hunch, the walk's timing.
+- **Drawn by hand:** the head (the brow as an ink bar over each eye, the eyes under its inner end, the broad nose, the tusks out of the underbite), the pads, the strap, the belt and buckle, the kilt's panels, the legs and toenails, the hanging arm with its bracer and fist, the club arm with its fist at the shoulder, and the club behind the head. The head is a left half mirrored about column 12.
+- **The back** mirrors the front's gear about column 12 (`flip12()`), so the club arm and the strap change sides as they would from behind, with the head and the belt repainted from behind; the club crosses the back of the neck in front of the head.
+- **The walk:** front and back, the body bobs 1 px, the left foot steps and the hanging arm swings; in profile, a stride and a pass, the pass 1 px higher.
+- **This body is shared** by the crossbow ogre and the ogre mage, which import it.
 

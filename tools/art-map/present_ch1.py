@@ -62,6 +62,13 @@ CHARS = {
                 "dark maroon bat wings spread behind it, spines of bone at its shoulders and down its back, clawed hands "
                 "and feet, a long tail ending in a barb.",
     },
+    "ogre-club": {
+        "name": "Ogre (club)", "module": "ch1_ogre_club", "orig": "Ogre Club", "hero": "rooker",
+        "base": ("enemy", "cyclops", [2, 3, "4m", "5m", 4, 5, 0, 1]), "base_name": "the cyclops (enemies), map-size frames",
+        "note": "A hulking olive-green ogre: a big bald head with small pointed ears, a heavy brow, small eyes, a broad "
+                "nose, an underbite with two tusks; leather pads on both shoulders and a strap across the bare chest; "
+                "a belt with an iron buckle, a leather kilt, bracers, bare feet; a great wooden club over its shoulder.",
+    },
 }
 
 
