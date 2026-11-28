@@ -1,0 +1,196 @@
+{
+  "title": "Chapter 9, The Tea Minister",
+  "flags": {},
+  "scenes": [
+    {
+      "part": "Part 1. The logging road"
+    },
+    {
+      "key": "lily",
+      "title": "The roots and the Lily",
+      "when": "After the war council (ch9_hook), step into the maple roots. The Lily opens a gap in its east hedge, with a sign. Walk through it.",
+      "items": [
+        "event:c9-lily-arrive",
+        "event:c9-lily-sign",
+        "event:c9-lily-east",
+        "event:c9-road-north"
+      ]
+    },
+    {
+      "key": "road",
+      "title": "The logging road and Oakum",
+      "when": "Walk south. The sign, the roadside marker, and Oakum with a pinned spy familiar (Lyra decides to go in as the tea minister).",
+      "items": [
+        "event:c9-sign-road",
+        "event:c9-offering-road",
+        "event:c9-oakum",
+        "event:c9-oakum-again"
+      ]
+    },
+    {
+      "key": "beasts",
+      "title": "The logging road, optional (O7)",
+      "when": "Optional and repeatable. The corrupted beasts at the side of the road: Thump wants them driven off kindly.",
+      "items": [
+        "event:c9-beasts",
+        "event:c9-beasts-start",
+        "event:c9-beasts-victory",
+        "event:c9-beasts-defeat"
+      ]
+    },
+    {
+      "key": "gate",
+      "title": "The compound gate",
+      "when": "The guard will not hear a word until Oakum has been seen. Then Lyra and Azrael go in as the tea minister and her apprentice, and the others follow through a gap in the palisade.",
+      "items": [
+        "event:c9-gate-wait",
+        "event:c9-gate",
+        "event:c9-gate-open",
+        "event:c9-gate-closed"
+      ]
+    },
+    {
+      "part": "Part 2. The Timber Trust compound"
+    },
+    {
+      "key": "camp",
+      "title": "The camp, by tenure",
+      "when": "Four people to hear before Verlaine will meet the party: the midwife (her warning, and a rest), an Ekkorai logger, an Empire loyalist, and the Timbermaster.",
+      "items": [
+        "event:c9-sign-compound",
+        "event:c9-midwife",
+        "event:c9-midwife-again",
+        "event:c9-ekkorai",
+        "event:c9-ekkorai-again",
+        "event:c9-empire",
+        "event:c9-empire-again",
+        "event:c9-tolvane",
+        "event:c9-tolvane-again",
+        "event:c9-compound-out"
+      ]
+    },
+    {
+      "key": "verlaine",
+      "title": "Verlaine and the chase",
+      "when": "Once the camp has been walked, talk to Verlaine. She knows Azrael; the chase, the vine bola that grounds Vicas, and Azrael spitting at her feet.",
+      "items": [
+        "event:c9-verlaine-wait",
+        "event:c9-recognize",
+        "event:c9-verlaine-again"
+      ]
+    },
+    {
+      "key": "eye",
+      "title": "Lyra's Arcane Eye",
+      "when": "At the tea minister's table, after the chase. Lyra finds the cellar and herds the crowd to see it. The cellar door is locked until she has looked.",
+      "items": [
+        "event:c9-tea-table-pre",
+        "event:c9-eye",
+        "event:c9-tea-table-again",
+        "event:c9-cellar-locked"
+      ]
+    },
+    {
+      "key": "b16",
+      "title": "B16, the Cellar Reveal",
+      "when": "The cellar door, in front of the whole camp: a druid shaman who flees as an owl, a chain devil, and a second front of hired blades behind the party. Then Malaki, Kess's shot at Rooker, Calm Emotions, and the eagle that carries Verlaine and Tolvane south.",
+      "items": [
+        "event:c9-cellar-door",
+        "event:c9-b16-start",
+        "event:c9-b16-second",
+        "event:c9-b16-druid",
+        "event:c9-b16-devil",
+        "event:c9-b16-defeat",
+        "event:c9-b16-victory",
+        "event:c9-cellar-after"
+      ]
+    },
+    {
+      "key": "after",
+      "title": "After the cellar",
+      "when": "Malaki (a rest), Tolvane's desk (the Rune of the Ledger, R7), then the fire at night. Azrael tells Vicas about the Order.",
+      "items": [
+        "event:c9-malaki",
+        "event:c9-malaki-again",
+        "event:c9-desk",
+        "event:c9-desk-again",
+        "event:c9-fire-pre",
+        "event:c9-fire-wait",
+        "event:c9-fire",
+        "event:c9-fire-again"
+      ]
+    },
+    {
+      "key": "geas",
+      "title": "The Geas and the machine",
+      "when": "In the morning, at the logging machine. Thump and Rooker are compelled; Lyra's Aura of Purity breaks it; the machine asks if it is evil.",
+      "items": [
+        "event:c9-machine-pre",
+        "event:c9-machine",
+        "event:c9-machine-again",
+        "event:c9-kess"
+      ]
+    },
+    {
+      "key": "drev",
+      "title": "Drev's orders and the asylum",
+      "when": "Drev reads his speaking mirror: Rowena is to be taken, and Sallow has marched on Ishetar for Ellie. He asks for asylum and swears to Rowena. His teleport takes the party to Manor Harsk.",
+      "items": [
+        "event:c9-drev-wait",
+        "event:c9-drev",
+        "event:c9-drev-go"
+      ]
+    },
+    {
+      "part": "Part 3. Manor Harsk"
+    },
+    {
+      "key": "harsk",
+      "title": "Udo, Bessa and Operation Hippogriff",
+      "when": "The party arrives at Harsk. Udo's crossbow, Bessa on the pike, the hippogriff tokens and the plan.",
+      "items": [
+        "event:c9-harsk-arrive",
+        "event:c9-sign-harsk",
+        "event:c9-bessa",
+        "event:c9-udo-talk",
+        "event:c9-drev-harsk-hint"
+      ]
+    },
+    {
+      "key": "fronts",
+      "title": "The fields and the town",
+      "when": "Two scenes that play away from the manor: Thump and Drev in the fields with the bull; Lyra and Rooker in the town with Rekka and Kato's acolyte. Both must be done before the manor door.",
+      "items": [
+        "event:c9-fields",
+        "event:c9-town",
+        "event:c9-door-wait"
+      ]
+    },
+    {
+      "key": "b17",
+      "title": "B17, Manor Harsk",
+      "when": "The parlor, after Callista strikes Lisel. Drev is the guest. Isla burns the manor.",
+      "items": [
+        "event:c9-door",
+        "event:c9-b17-start",
+        "event:c9-b17-callista",
+        "event:c9-b17-defeat",
+        "event:c9-b17-victory"
+      ]
+    },
+    {
+      "key": "home",
+      "title": "Udo, the family and the circle home",
+      "when": "Udo stays with Bessa, and Drev edits his memory. The family, and then Rooker draws the circle: home to Ishetar and a night full of smoke. The hand-off to Chapter 10.",
+      "items": [
+        "event:c9-udo-after",
+        "event:c9-udo-done",
+        "event:c9-isla",
+        "event:c9-lisel",
+        "event:c9-haven",
+        "event:c9-drev-harsk-wait",
+        "event:c9-home"
+      ]
+    }
+  ]
+}
