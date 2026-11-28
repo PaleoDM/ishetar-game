@@ -83,6 +83,16 @@ MONSTERS = {
             "B1 at the South Gate: devils chasing Meris.",
         ],
     },
+    "spined-devil": {
+        "name": "Spined Devil", "study": "devil-soldier",
+        "note": "An original bristling devil on the imp's body: a bruised red hide, yellow eyes, horns and fangs, a sawtooth mantle of bone quills over its shoulders and back. It walks on foot, bobbing 1 px.",
+        "sources": [
+            "monsters.json: a bristling devil that throws its spines. When it goes down",
+            "  it bursts, and lemures crawl out of the husk. Hunter; on foot.",
+            "It shares the imp's body (mon_imp.py), so B1's devils read as one family;",
+            "  the quills replace the wings, since it walks.",
+        ],
+    },
 }
 
 

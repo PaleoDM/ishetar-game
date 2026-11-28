@@ -473,4 +473,11 @@ The monsters are drawn from scratch, not reskinned. The enemy sheets' 24×24 fra
 - **The drawing:** one lumpy head-and-body with two eye pits and a sagging mouth, stubby arms, and a base melting into a puddle. Its flesh cools through three tones, with hot cracks of glow.
 - **Walk:** it has no legs, so it oozes: tall in each A frame, squashed 2 px lower and wider in each B frame. In profile it leans forward with an arm reaching.
 - **Folds:** a `melt()` pass lays sag folds, drip lines and dabs only where a pixel is flesh, so the outline stays intact.
-- **Measured:** 6 colours, cluster 2.8 px. Ink share 31%, under even the heroes' minimum: as a solid blob it has few parts for ink to separate.
+- **Measured:** 6 colours, cluster 3.2 px. Ink share 30%, under even the heroes' minimum: as a solid blob it has few parts for ink to separate.
+
+### Spined devil (`mon_spined_devil.py`)
+
+- **Design:** from `monsters.json` ("a bristling devil that throws its spines. When it goes down it bursts, and lemures crawl out of the husk"; on foot).
+- **Body:** the imp's (it imports `mon_imp.py`), recoloured to a bruised red, so B1's devils read as one family. The imp's dangling legs become walking legs that reach the ground: the front and back pairs swap feet, the side pair strides and gathers, and each pair's B frame rides 1 px higher.
+- **Quills:** a sawtooth mantle of bone quills, with ink between them, over its shoulders and back where the imp has wings. The quills are their own outlined layer: behind the body from the front and in profile, over its back from behind.
+- **Measured:** 6 colours. Ink share 54%, the heroes' median. Cluster 2.8 px.
