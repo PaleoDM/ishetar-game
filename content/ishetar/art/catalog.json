@@ -1,0 +1,20 @@
+{
+  "tilesetKey": "tileset",
+  "characters": {
+    "miss-tibbets": {
+      "face": "face-miss-tibbets",
+      "portrait": "face-miss-tibbets-lg"
+    }
+  },
+  "objects": {},
+  "tiles": {},
+  "backdrops": {},
+  "fx": {},
+  "icons": {},
+  "overlays": {},
+  "illustrations": {
+    "title-logo": "title-logo",
+    "title-backdrop": "title-backdrop",
+    "title-mist": "title-mist"
+  }
+}
