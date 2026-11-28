@@ -654,6 +654,15 @@
         "razr"
       ],
       "script": "ishetarChapter3Playthrough"
+    },
+    {
+      "id": "ishetar-chapter4-playthrough",
+      "description": "Chapter 4 on the default campaign, played as a phone player plays it (tap-to-walk and Enter, no teleports) from a seeded end-of-Chapter-3 Lily: the tracks and the shrine door, B7 in the cellar, the founders' story and the plan, Sombra on the lawn, Morgana's easel and B8 (the arc boss), the mosaic, three gifts that open the root link, the road home and Rowena's letter, and Sombra back at the library. A flow test, not a balance test. Any stall fails the case.",
+      "url": "/?scene=field&map=restful-lily&spot=lawn&seed=7",
+      "profiles": [
+        "razr"
+      ],
+      "script": "ishetarChapter4Playthrough"
     }
   ]
 }

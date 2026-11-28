@@ -689,4 +689,99 @@ export const scripts = {
     if (!done.b6 || !done.ch3 || !done.missing || done.clues !== 5 || done.guest) throw new Error(`Chapter 3 did not finish cleanly: ${JSON.stringify(done)}`);
   },
 
+  /**
+   * Chapter 4 as a player walks it, from a seeded end-of-Chapter-3 Lily (the flags the chapter's start needs; a jump, not a replay of
+   * Chapters 1 to 3): the tracks and the shrine door, B7 in the cellar, the founders' story and the plan, Sombra on the lawn, Morgana's
+   * easel and B8, the gifts, the root link home and Rowena's letter, and Sombra back at the library. Tap-to-walk and Enter only. Any stall
+   * (a blocked path, a softlock, a silent person) throws.
+   */
+  async ishetarChapter4Playthrough(s) {
+    await s.until(`window.game.scene.isActive('Cutscene') || window.game.scene.isActive('Field')`, { timeout: 60000, what: 'the opening or the Lily' });
+    await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 60);
+    await s.advance(600);
+    await s.eval(`import('/src/engine/session.ts').then((m) => { Object.assign(m.session.flags, { gate_cleared: true, plea_heard: true, oracle_cleared: true, surgery_begun: true, surgery_done: true, ch1_done: true, alarm_sounded: true, send_off_seen: true, ch2_started: true, oath_sworn: true, pinto_stays: true, pike_done: true, skyrock: true, b4_done: true, b5_done: true, ch2_done: true, bastions_open: true, lily_found: true, ford_ready: true, b6_done: true, satyrs_a_done: true, satyrs_b_done: true, gate_done: true, clue_azirsa: true, clue_ambrosia: true, clue_th0l: true, clue_cyrena: true, clue_portraits: true, sombra_missing: true, ch3_done: true }); m.session.vars.clues = 5; ${FIELD}.refresh(); })`);
+    await s.advance(800);
+    await s.shot('01-lily-after-chapter-3');
+    const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
+    const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
+    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
+    const typing = { tolerance: { maxDiffRatio: 0.006 } };
+    const free = async (what) => {
+      for (let k = 0; k < 8 && !(await fieldFree(s)); k++) await s.key('Escape', { after: 500 });
+      await s.advance(700);
+      if (!(await fieldFree(s))) throw new Error(`${what} would not close with Escape (a softlock for a player)`);
+    };
+
+    // ---- the tracks and the shrine door, then B7 in the cellar
+    need(await walkOn(s, { talk: [7, 10] }, { label: 'the walk to the tracks', maxTaps: 60 }), ['talked', 'busy'], 'the tracks said nothing');
+    await pressUntilText(s, 'Follow the prints down?', 'the shrine door question');
+    await s.shot('02-tracks-question', typing);
+    await s.key('Enter', { after: 400 }); // Yes
+    await pressThrough(s, 'the descent', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B7', { menuShot: '03-b7-hero-menu', menuTolerance: tolerant, endShot: '04-b7-end', endTolerance: tolerant });
+    await talkThrough(s, 'the founders are free', { stopOnBattle: false, max: 200 });
+    await s.until(`${FIELD}.map?.id === 'lily-shrine'`, { timeout: 15000, what: 'the shrine after B7' });
+    await s.advance(800);
+    await s.shot('05-shrine-founders');
+
+    // ---- the founders' story and the plan
+    need(await walk(s, { talk: [5, 6] }, { label: 'the walk to Sylvari', maxTaps: 40 }), ['talked', 'busy'], 'Sylvari said nothing');
+    await sawText("Sylvari's story");
+    await s.shot('06-founders-story', typing);
+    await talkThrough(s, 'the founders and the plan', { max: 200 });
+    const out = await walkOn(s, { to: [8, 10] }, { label: 'the walk out of the shrine', maxTaps: 40 });
+    await arrived(s, 'restful-lily', out, 'the shrine door');
+    await s.advance(800);
+    await s.shot('07-lily-morgana-waits');
+
+    // ---- Sombra on the lawn, Morgana's easel and B8
+    need(await walkOn(s, { talk: [11, 13] }, { label: 'the walk to Sombra', maxTaps: 60 }), ['talked', 'busy'], 'Sombra said nothing');
+    await sawText("Sombra's pieces", 4000);
+    await s.shot('08-sombra-vain', typing);
+    await talkThrough(s, 'Sombra on the lawn');
+    need(await walkOn(s, { talk: [11, 12] }, { label: 'the walk to Morgana', maxTaps: 40 }), ['talked', 'busy'], 'Morgana said nothing');
+    await sawText("Morgana's easel", 3500);
+    await s.shot('09-morgana-sitting', typing);
+    await pressThrough(s, 'the sitting', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B8', { menuShot: '10-b8-hero-menu', menuTolerance: tolerant, endShot: '11-b8-end', endTolerance: tolerant });
+    await talkThrough(s, 'the coven broken and the mosaic', { stopOnBattle: false, max: 260 });
+    await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === 'restful-lily'`, { timeout: 15000, what: 'the Lily after B8' });
+    await s.advance(800);
+    await s.shot('12-lily-after-b8');
+
+    // ---- the three gifts; the third opens the roots
+    for (const [who, at, shotName] of [['Ambrosia', [4, 10], '13-ambrosia'], ['Cyrena', [20, 14], '14-cyrena'], ['Th0l', [24, 6], '15-th0l']]) {
+      need(await walkOn(s, { talk: at }, { label: `the walk to ${who}`, maxTaps: 80 }), ['talked', 'busy'], `${who} said nothing`);
+      await sawText(`${who}'s gift`, 3500);
+      await s.shot(shotName, typing);
+      await talkThrough(s, who, { max: 160 });
+    }
+    await s.advance(800);
+    await s.shot('16-roots-open');
+
+    // ---- through the roots, and Rowena's letter
+    need(await walk(s, { talk: [4, 12] }, { label: 'the walk to the root', maxTaps: 80 }), ['talked', 'busy'], 'the root said nothing');
+    await s.advance(2500); // a question with no lines before it: let it type out before looking, or the first Enter answers it
+    await pressUntilText(s, 'Step into the roots', 'the root question');
+    await s.shot('17-root-question', typing);
+    await s.key('Enter', { after: 400 }); // Yes
+    await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === 'ishetar-town'`, { timeout: 20000, what: 'the town through the roots' });
+    await sawText('the town letter', 3500);
+    await s.shot('18-town-letter', typing);
+    await talkThrough(s, 'the arrival in town');
+    need(await walkOn(s, { talk: [18, 14] }, { label: 'the walk to Rowena', maxTaps: 80 }), ['talked', 'busy'], 'Rowena said nothing');
+    await sawText("Rowena's letter", 3500);
+    await s.shot('19-rowena-letter', typing);
+    await talkThrough(s, 'Rowena and the Duchess', { max: 160 });
+    need(await walkOn(s, { talk: [24, 8] }, { label: 'the walk to Sombra at the library', maxTaps: 80 }), ['talked', 'busy'], 'Sombra at the library said nothing');
+    await sawText("Sombra's return", 3500);
+    await s.shot('20-sombra-back', typing);
+    await pressUntilText(s, 'Relearn', 'the relearner menu').catch(() => undefined);
+    await free('the relearner menu');
+    await s.advance(1500);
+    await s.shot('21-chapter-4-end');
+    const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b7: !!m.session.flags.b7_done, b8: !!m.session.flags.b8_done, ch4: !!m.session.flags.ch4_done, hook: !!m.session.flags.ch5_hook, found: !!m.session.flags.sombra_found, gifts: m.session.vars.gifts, rune: m.session.runes.includes('rune-of-the-mosaic'), shards: m.session.bag['joys-shards'], guest: m.session.guest, map: m.session.position?.map }))`);
+    if (!done.b7 || !done.b8 || !done.ch4 || !done.hook || !done.found || done.gifts !== 3 || !done.rune || done.shards !== 1 || done.guest) throw new Error(`Chapter 4 did not finish cleanly: ${JSON.stringify(done)}`);
+  },
+
 };
