@@ -15,6 +15,8 @@ import { generateArtPack } from './index';
 import { HeroKey, PortraitKey, TitleKey } from './keys';
 import { TIBBETS_VARIANTS } from './portraits';
 import { HEROES } from './refs';
+import catalogJson from './catalog.json';
+import terrainJson from '../terrain.json';
 import type { HeroRef } from './refs/common';
 
 type Textures = Map<string, HTMLCanvasElement>;
@@ -137,6 +139,70 @@ function placeholderSection(): HTMLElement {
   return sec;
 }
 
+
+// ---------------------------------------------------------------------------------- maps (Q-14)
+
+interface MapLike {
+  id: string;
+  name: string;
+  kind?: string;
+  rows: string[];
+  entities?: { id: string; kind: string; art?: string; at: { x: number; y: number } }[];
+  spots?: Record<string, { x: number; y: number }>;
+  heroStarts?: { x: number; y: number }[];
+  enemies?: { monster: string; x: number; y: number }[];
+  waves?: { id: string; enemies: { monster: string; x: number; y: number }[] }[];
+}
+const mapFiles = import.meta.glob('../{maps,encounters}/*.json', { eager: true, import: 'default' }) as Record<string, MapLike>;
+const CHAR_TILE: Record<string, number> = Object.fromEntries(
+  (terrainJson as { char?: string; tile: string }[]).filter((t) => t.char).map((t) => [t.char as string, (catalogJson.tiles as Record<string, number>)[t.tile]]),
+);
+const monsterArt = new Map<string, string>([
+  ['lemure', 'lemure'], ['imp', 'imp'], ['spined-devil', 'spined-devil'], ['death-dog', 'death-dog'], ['hellhound', 'hellhound'],
+  ['divine-wisp', 'divine-wisp'], ['vessan', 'vessan'], ['ogre', 'ogre'],
+]);
+
+/** One map or encounter layout at 1x on a canvas: tiles, objects, markers, spots (magenta), hero starts (blue), enemies (the monster's map sprite). */
+function drawMap(m: MapLike): HTMLCanvasElement {
+  const tiles = pack.get('tileset');
+  const c = document.createElement('canvas');
+  c.width = m.rows[0].length * 16;
+  c.height = m.rows.length * 16;
+  const ctx = c.getContext('2d')!;
+  ctx.imageSmoothingEnabled = false;
+  m.rows.forEach((row, y) => [...row].forEach((ch, x) => tiles && ctx.drawImage(tiles, (CHAR_TILE[ch] ?? 0) * 16, 0, 16, 16, x * 16, y * 16, 16, 16)));
+  const sprite = (key: string | undefined, x: number, y: number, w: number, h: number) => {
+    const t = key ? pack.get(key) : undefined;
+    if (t) ctx.drawImage(t, 0, 0, w, h, x * 16, y * 16 + 16 - h, w, h);
+  };
+  for (const e of m.entities ?? []) {
+    if (e.kind === 'object') {
+      const o = (catalogJson.objects as Record<string, { key: string; width: number; height: number }>)[e.art ?? ''];
+      if (o) sprite(o.key, e.at.x, e.at.y, o.width, o.height);
+    } else sprite(e.art && `map-${e.art}`, e.at.x, e.at.y, 16, 24);
+  }
+  for (const e of [...(m.enemies ?? []), ...(m.waves ?? []).flatMap((w) => w.enemies)]) sprite(`map-${monsterArt.get(e.monster) ?? e.monster}`, e.x, e.y, 16, 24);
+  const dot = (x: number, y: number, col: string) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(x * 16 + 5, y * 16 + 5, 6, 6);
+  };
+  for (const p of Object.values(m.spots ?? {})) dot(p.x, p.y, '#f0f');
+  for (const p of m.heroStarts ?? []) dot(p.x, p.y, '#4af');
+  return c;
+}
+
+function mapsSection(): HTMLElement {
+  const sec = el('section', { id: 'maps', style: `background:${COL.panel2};border-radius:6px;padding:12px;margin:12px 0` });
+  sec.append(el('div', { style: `color:${COL.gold};font-size:16px` }, 'Chapter 1 maps (Q-14), on placeholder tiles'));
+  sec.append(el('div', { style: `color:${COL.gray};margin:2px 0 8px` }, 'Magenta squares are named spots, blue squares hero starts. Monsters and objects are the placeholder art.'));
+  const row = el('div', { style: 'display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap' });
+  for (const m of Object.values(mapFiles).sort((a, b) => a.id.localeCompare(b.id))) {
+    row.append(figure(view(drawMap(m), 2), `${m.name} (${m.id}) ${m.rows[0].length}x${m.rows.length}`));
+  }
+  sec.append(row);
+  return sec;
+}
+
 /** All references side by side on one floor, with the approved Wren for scale. */
 function lineup(): HTMLCanvasElement {
   const refs = [...HEROES.map((h) => pack.get(h.key)), slice.get('ref-hero')];
@@ -176,6 +242,7 @@ function render(): void {
   app.append(line);
 
   app.append(placeholderSection());
+  app.append(mapsSection());
   for (const h of HEROES) app.append(heroCard(h));
   app.append(titleSection());
 }

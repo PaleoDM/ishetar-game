@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Img, Palette } from '../../../src/art/pixel';
 import catalog from './catalog.json';
-import { PortraitKey, TitleKey } from './keys';
+import { BackdropKey, MonsterKey, ObjectKey, PortraitKey, TILESET_KEY, TILE_INDEX, TitleKey } from './keys';
+import { MONSTER_IDS, MONSTER_PALETTES, monsterFrames } from './monsters';
 import { BUST_H, BUST_W, TIBBETS_BUSTS, TIBBETS_PAL } from './portraits';
 import { heroPlaceholderKeys, placeholderFrames, placeholderPalettes } from './placeholders';
 import { HEROES } from './refs';
@@ -106,6 +107,10 @@ describe('ishetar title art and portraits', () => {
       ...Object.values(TitleKey),
       ...Object.values(PortraitKey),
       ...HEROES.flatMap((h) => Object.values(heroPlaceholderKeys(h.id))),
+      TILESET_KEY,
+      ...Object.values(BackdropKey),
+      ...Object.values(ObjectKey),
+      ...MONSTER_IDS.flatMap((id) => [MonsterKey.map(id), MonsterKey.battle(id), MonsterKey.face(id)]),
     ]);
     const named = [
       ...Object.values(catalog.characters as Record<string, Record<string, unknown>>).flatMap((c) =>
@@ -145,5 +150,27 @@ describe('ishetar placeholder hero art (D-092)', () => {
   it('tells the five apart: no two heroes share a battle palette', () => {
     const sigs = HEROES.map((h) => JSON.stringify(placeholderPalettes(h.id).battle));
     expect(new Set(sigs).size).toBe(5);
+  });
+});
+
+describe('ishetar placeholder tiles, objects and monsters (Q-14, Q-15)', () => {
+  it('maps every tile id in the catalog to its own strip index', () => {
+    const idx = Object.values(catalog.tiles);
+    expect(new Set(idx).size).toBe(idx.length);
+    expect(catalog.tiles).toEqual(TILE_INDEX);
+    expect(catalog.tilesetKey).toBe(TILESET_KEY);
+  });
+
+  it('catalogues every monster as a placeholder with its three textures and a palette that covers the pixels', () => {
+    const f = monsterFrames();
+    for (const id of MONSTER_IDS) {
+      const c = catalog.characters[id as keyof typeof catalog.characters] as Record<string, unknown>;
+      expect(c, id).toBeDefined();
+      expect(c).toMatchObject({ map: MonsterKey.map(id), battle: MonsterKey.battle(id), face: MonsterKey.face(id), placeholder: true });
+      for (const im of [...f.map, ...f.battle, f.face]) expect(usesOnly(im, MONSTER_PALETTES[id])).toEqual([]);
+      for (const col of Object.values(MONSTER_PALETTES[id])) expect(is15bit(col), `${id} #${col.toString(16)}`).toBe(true);
+    }
+    expect(f.map).toHaveLength(8);
+    expect(f.battle).toHaveLength(8);
   });
 });

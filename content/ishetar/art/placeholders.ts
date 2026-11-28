@@ -60,7 +60,7 @@ const HERO_OUTLINE: Record<string, string> = { c: 'k', C: 'k', D: 'k', E: 'k', g
 
 // ---------------------------------------------------------------- helpers
 
-type Dir = 'down' | 'up' | 'right';
+export type Dir = 'down' | 'up' | 'right';
 
 /** Build a 16x24 frame from a 14x22 interior (upper rows) plus a legs strip. */
 function frame(upper: Img, legs: Img | null, map: Record<string, string> | string, dy = 0): Img {
@@ -71,7 +71,7 @@ function frame(upper: Img, legs: Img | null, map: Record<string, string> | strin
   return crop(out, 0, 0, MAP_SPRITE_W, MAP_SPRITE_H);
 }
 
-function assemble(dirs: Record<Dir, [Img, Img]>): Img[] {
+export function assemble(dirs: Record<Dir, [Img, Img]>): Img[] {
   const by: Record<MapFrame, Img> = {
     down0: dirs.down[0],
     down1: dirs.down[1],
@@ -235,18 +235,18 @@ function hero(): Img[] {
 
 // ---------------------------------------------------------------- Wren, battle (3/4 facing right)
 
-const S = BATTLE_SPRITE_SIZE;
-type V = [number, number];
-const add = (p: Pt, d: Pt): V => [p[0] + d[0], p[1] + d[1]];
-const st = (src: string, px: number, py: number): Stamp => ({ img: img(src), px, py });
-const layer = (outline: RigLayer['outline'], draw: (l: Img) => void): RigLayer => {
+export const S = BATTLE_SPRITE_SIZE;
+export type V = [number, number];
+export const add = (p: Pt, d: Pt): V => [p[0] + d[0], p[1] + d[1]];
+export const st = (src: string, px: number, py: number): Stamp => ({ img: img(src), px, py });
+export const layer = (outline: RigLayer['outline'], draw: (l: Img) => void): RigLayer => {
   const l = blank(S, S);
   draw(l);
   return { img: l, outline };
 };
 
 /** Two-bone IK. bend +1 puts the middle joint to the left of a downward limb, -1 to the right. */
-function ik(s: Pt, t: Pt, a: number, b: number, bend: 1 | -1): { mid: V; end: V } {
+export function ik(s: Pt, t: Pt, a: number, b: number, bend: 1 | -1): { mid: V; end: V } {
   const dx = t[0] - s[0];
   const dy = t[1] - s[1];
   const d0 = Math.hypot(dx, dy) || 0.001;

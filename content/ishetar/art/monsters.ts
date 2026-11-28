@@ -1,0 +1,515 @@
+import Phaser from 'phaser';
+import { BATTLE_FRAMES, BATTLE_SPRITE_SIZE, MAP_SPRITE_H, MAP_SPRITE_W, type BattleFrame } from '../../../src/art/keys';
+import { Img, blank, crop, img, outline, rot90, sheetFromFrames, type Palette } from '../../../src/art/pixel';
+import { blob, capsule, chain, compose, lighten, pin, wing, type Pt, type RigLayer, type Stamp } from '../../../src/art/rig';
+import { MonsterKey } from './keys';
+import { add, assemble, ik, layer, S, st, type V } from './placeholders';
+
+/**
+ * PLACEHOLDER MONSTER ART (D-092 method). Every Ishetar monster wears the slice's Gloomling (the small
+ * horned fiend), recoloured: one set of pixel data, one palette per monster, exactly how the slice makes
+ * the Emberling. The pixel data and rig below are COPIED from content/slice/art/{mapSprites,battleRig,
+ * refs,portraits}.ts, because a campaign's pack never imports another campaign's code. Final monster art
+ * replaces these by id in catalog.json (every character here is flagged `placeholder: true`).
+ *
+ * Index letters are the Gloomling's: K ink | p P Q R body | w wing | y Y Z eyes | b B N horn and claw | m maw.
+ */
+
+const flipStamp = (s: Stamp): Stamp => {
+  const out = blank(s.img.w, s.img.h);
+  for (let y = 0; y < s.img.h; y++) for (let x = 0; x < s.img.w; x++) out.set(s.img.w - 1 - x, y, s.img.get(x, y));
+  return { img: out, px: s.img.w - 1 - s.px, py: s.py };
+};
+const F_HORN_L = st(
+  `
+  N.....
+  BN....
+  BB....
+  bBB...
+  .bBB..
+  .bbBB.
+  ..bbBB
+`,
+  4,
+  6,
+);
+const F_EAR_L = st(
+  `
+  P......
+  QP.....
+  QQP....
+  .QwPP..
+  .QwwPP.
+  ..QwPPp
+  ...PPp.
+`,
+  6,
+  4,
+);
+const F_CLAW = st(
+  `
+  .pPQPp.
+  pPQQQPp
+  .pPPPp.
+  .B.B.B.
+  .N.N.N.
+`,
+  3,
+  0,
+);
+const F_TAIL_TIP = st(
+  `
+  ..Q..
+  .QRQ.
+  QQPQp
+  .pPp.
+  ..p..
+`,
+  2,
+  4,
+);
+
+/** Rotate a stamp 90 degrees clockwise n times, carrying its pivot. */
+function turn(s: Stamp, n: number): Stamp {
+  let out = s;
+  for (let i = 0; i < n; i++) out = { img: rot90(out.img), px: out.img.h - 1 - out.py, py: out.px };
+  return out;
+}
+const rotPt = (d: Pt, deg: number): V => {
+  const r = (deg * Math.PI) / 180;
+  return [d[0] * Math.cos(r) - d[1] * Math.sin(r), d[0] * Math.sin(r) + d[1] * Math.cos(r)];
+};
+
+
+// ---------------------------------------------------------------- map frames (16x24)
+
+const FIEND_DOWN_A = img(`
+  ..............
+  ..............
+  ..............
+  ..............
+  ..b........b..
+  ..Bb......bB..
+  ...Bb....bB...
+  ...bPPPPPPb...
+  ..PQRRQQQQPP..
+  .PQRQQQQQQQPp.
+  wPQYYZQQZYYPpw
+  wPQYKYQQYKYPpw
+  wwPQYYQQYYQppw
+  .wpPQmNmmNmppw
+  ..wpPQmmmmPpw.
+  ..BpPQQQQPPpB.
+  ..NBpPPPPPpBN.
+  ....ppPPpp....
+  ....B.pp.B....
+  ...B......B...
+`);
+const FIEND_DOWN_B = img(`
+  ..............
+  ..............
+  ..............
+  ..............
+  ..............
+  ..b........b..
+  ..Bb......bB..
+  ...Bb....bB...
+  ...bPPPPPPb...
+  w.PQRRQQQQPP.w
+  wPQRQQQQQQQPpw
+  wPQYYZQQZYYPpw
+  .PQYKYQQYKYPp.
+  ..PQYYQQYYQpp.
+  ..pPQmNmmNmpp.
+  ..BpPQmmmmPpB.
+  ..NBpPQQQQPBN.
+  ....ppPPpp....
+  .....B.pB.....
+  ....B....B....
+`);
+const FIEND_UP_A = img(`
+  ..............
+  ..............
+  ..............
+  ..............
+  ..b........b..
+  ..Bb......bB..
+  ...Bb....bB...
+  ...bPPPPPPb...
+  ..PQRRQQQQPP..
+  Q.PQQQQQQQPp.Q
+  QQ.PQQQQQPp.QQ
+  wQQ.pPPPPp.QQw
+  wwQwQpPPpQwQww
+  wwQwwQPPQwwQww
+  .wQwwPQQPwwQw.
+  ..w.pPQQPp.w..
+  ....pPPPPp....
+  .....pPPp.....
+  ....B.pp.B....
+  ...B...pp.B...
+`);
+const FIEND_UP_B = img(`
+  ..............
+  ..............
+  ..............
+  ..............
+  ..............
+  ..b........b..
+  ..Bb......bB..
+  ...Bb....bB...
+  ...bPPPPPPb...
+  ..PQRRQQQQPP..
+  ..PQQQQQQQPp..
+  QQ.PQQQQQPp.QQ
+  wQQQpPPPPpQQQw
+  wwwQQpPPpQQwww
+  .wwwwQPPQwwww.
+  ..w.wPQQPw.w..
+  ....pPQQPp....
+  .....pPPp.....
+  .....B.pB.....
+  ....B..pp.B...
+`);
+// Side view (facing right): the near wing is pinned at the shoulder blade and flaps between
+// raised and swept back, with a light leading-edge bone so it never melts into the body.
+const FIEND_RIGHT_A = img(`
+  ..............
+  ..............
+  ..............
+  Q.............
+  QP...b........
+  QwP..Bb...b...
+  QwwP..Bb.bB...
+  QwPwP.PPPbB...
+  QwPwwPQRRQQP..
+  pwPwPQRQQQQQP.
+  .pwPPQQQQQYYZP
+  ..pPPQQQQQYKYP
+  ..pPQQQQQYYQPp
+  ..pPPQQQQmNmNp
+  ...pPPQQQQmmP.
+  ...ppPQQQQPPB.
+  .p.ppPPPPPPBN.
+  pP.pp.ppPp....
+  .p.....B.B....
+  ......B...B...
+`);
+const FIEND_RIGHT_B = img(`
+  ..............
+  ..............
+  ..............
+  ..............
+  ..............
+  .....b........
+  .....Bb...b...
+  ......Bb.bB...
+  QQQP..PPPbB...
+  wwwPPPQRRQQP..
+  pwPwPQRQQQQQP.
+  .pwPPQQQQQYYZP
+  ..pPPQQQQQYKYP
+  ..pPQQQQQYYQPp
+  ..pPPQQQQmNmNp
+  ...pPPQQQQmmP.
+  ...ppPQQQQPPB.
+  .p.ppPPPPPPBN.
+  pP.pp.ppPp....
+  .p....B..B....
+`);
+
+function fiendFrames(): Img[] {
+  const f = (i: Img) => crop(outline(i, 'K'), 0, -2, MAP_SPRITE_W, MAP_SPRITE_H);
+  return assemble({
+    down: [f(FIEND_DOWN_A), f(FIEND_DOWN_B)],
+    up: [f(FIEND_UP_A), f(FIEND_UP_B)],
+    right: [f(FIEND_RIGHT_A), f(FIEND_RIGHT_B)],
+  });
+}
+
+
+// ---------------------------------------------------------------- battle frames (64x64, facing left)
+
+
+/** Torso-local joints relative to the belly centre T. Near = its left side (image right). */
+const GJ = {
+  neck: [-1, -9] as Pt,
+  shoulderNear: [7, -5] as Pt,
+  shoulderFar: [-7.5, -5] as Pt,
+  hipNear: [3.5, 7.5] as Pt,
+  hipFar: [-4, 7.5] as Pt,
+  wingNear: [5, -6] as Pt,
+  wingFar: [-4, -7] as Pt,
+  tail: [6, 7] as Pt,
+};
+const G_ARM = { upper: 6.5, lower: 4.5 };
+const G_LEG = { thigh: 4.6, shin: 3.4 };
+const BODY = 'pPQR';
+
+const G_EYE_FAR = st(
+  `
+  KK...
+  KYKKK
+  KYZYK
+  KKYYK
+  .KyyK
+  ..KK.
+`,
+  0,
+  0,
+);
+const G_EYE_NEAR = st(
+  `
+  ......KK
+  ...KKKYK
+  .KKYZYYK
+  KYKKYYYK
+  KYKKYYyK
+  .KyyyyK.
+  ..KKKK..
+`,
+  0,
+  0,
+);
+const G_SHUT_FAR = st(
+  `
+  KK...
+  .KK..
+  ..KK.
+  .KK..
+  KK...
+`,
+  0,
+  0,
+);
+const G_SHUT_NEAR = st(
+  `
+  ....KK
+  ..KK..
+  KK....
+  ..KK..
+  ....KK
+`,
+  0,
+  0,
+);
+const G_GRIN = st(
+  `
+  KK..........K
+  .KKKKKKKKKKK.
+  ..NN.....NN..
+  ...N......N..
+`,
+  0,
+  0,
+);
+const G_ROAR = st(
+  `
+  KKKKKKKKKKKKK
+  KNmNmmmmmNmNK
+  .KmmmmmmmmmK.
+  ..KNmmmmmNK..
+  ...KKKKKKK...
+`,
+  0,
+  0,
+);
+const G_OUCH = st(
+  `
+  .KK.KK.KK.KK.
+  K..K..K..K..K
+`,
+  0,
+  0,
+);
+const G_FOOT = st(
+  `
+  ...pPPp.
+  ..pPQPPp
+  pPPQPPPp
+  BNBNpppp
+`,
+  5,
+  0,
+);
+/** Claw stamps for each forearm direction: down, left, up, right. */
+const G_CLAWS = [F_CLAW, turn(F_CLAW, 1), turn(F_CLAW, 2), turn(F_CLAW, 3)];
+const clawFor = (from: Pt, to: Pt) => {
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
+  if (Math.abs(dy) >= Math.abs(dx)) return dy >= 0 ? G_CLAWS[0] : G_CLAWS[2];
+  return dx < 0 ? G_CLAWS[1] : G_CLAWS[3];
+};
+
+interface FiendPose {
+  T: V;
+  head: 'grin' | 'roar' | 'hurt';
+  neck?: Pt; // extra head offset (thrust / snap back)
+  nearWrist: V;
+  farWrist: V;
+  nearAnkle: V;
+  farAnkle: V;
+  wing: number; // degrees, + flaps down
+}
+
+const FIEND: Record<BattleFrame, FiendPose> = {
+  idle0: { T: [33, 42], head: 'grin', nearWrist: [41, 48], farWrist: [23, 47], nearAnkle: [37, 57], farAnkle: [28, 57], wing: 0 },
+  idle1: { T: [33, 43], head: 'grin', nearWrist: [41, 49], farWrist: [23, 48], nearAnkle: [37, 57], farAnkle: [28, 57], wing: 14 },
+  attack0: { T: [36, 41], head: 'grin', neck: [1, 0], nearWrist: [46, 30], farWrist: [25, 45], nearAnkle: [39, 57], farAnkle: [30, 57], wing: -16 },
+  attack1: { T: [29, 43], head: 'roar', neck: [-1, 1], nearWrist: [12, 40], farWrist: [32, 50], nearAnkle: [34, 57], farAnkle: [25, 57], wing: 18 },
+  attack2: { T: [27, 44], head: 'grin', neck: [-1, 1], nearWrist: [16, 53], farWrist: [31, 51], nearAnkle: [32, 57], farAnkle: [23, 57], wing: 6 },
+  cast0: { T: [35, 41], head: 'roar', neck: [0, -1], nearWrist: [44, 30], farWrist: [18, 33], nearAnkle: [38, 57], farAnkle: [29, 57], wing: -22 },
+  cast1: { T: [30, 43], head: 'roar', neck: [-3, 1], nearWrist: [44, 47], farWrist: [30, 51], nearAnkle: [35, 57], farAnkle: [26, 57], wing: 16 },
+  hurt: { T: [37, 41], head: 'hurt', neck: [2, -1], nearWrist: [48, 33], farWrist: [20, 34], nearAnkle: [40, 57], farAnkle: [30, 57], wing: 26 },
+};
+
+function fiendHead(l: Img, neck: Pt, kind: FiendPose['head']) {
+  const cx = neck[0] - 1;
+  const cy = neck[1] - 12;
+  blob(l, [
+    { cx, cy, rx: 12, ry: 11 },
+    { cx: cx - 2, cy: cy + 4.5, rx: 10.5, ry: 8 },
+  ], BODY);
+  const at = (s: Stamp, x: number, y: number) => pin(l, s, [Math.round(x), Math.round(y)]);
+  if (kind === 'hurt') {
+    at(G_SHUT_FAR, cx - 10, cy - 2);
+    at(G_SHUT_NEAR, cx - 2, cy - 3);
+    at(G_OUCH, cx - 11, cy + 7);
+  } else {
+    at(G_EYE_FAR, cx - 10, cy - 3);
+    at(G_EYE_NEAR, cx - 3, cy - 4);
+    at(kind === 'roar' ? G_ROAR : G_GRIN, cx - 11, cy + 6);
+  }
+}
+
+function fiendFrame(p: FiendPose): Img {
+  const T = p.T;
+  const neck = add(add(T, GJ.neck), p.neck ?? [0, 0]);
+  const cx = neck[0] - 1;
+  const cy = neck[1] - 12;
+  const sN = add(T, GJ.shoulderNear);
+  const sF = add(T, GJ.shoulderFar);
+  const armN = ik(sN, p.nearWrist, G_ARM.upper, G_ARM.lower, -1);
+  const armF = ik(sF, p.farWrist, G_ARM.upper, G_ARM.lower, -1);
+  const legN = ik(add(T, GJ.hipNear), p.nearAnkle, G_LEG.thigh, G_LEG.shin, 1);
+  const legF = ik(add(T, GJ.hipFar), p.farAnkle, G_LEG.thigh, G_LEG.shin, 1);
+  const cols = { membrane: 'w', bone: 'P', boneHi: 'Q', claw: 'B' };
+  const wingAt = (root: Pt, wrist: Pt, tips: Pt[], deg: number) =>
+    (l: Img) =>
+      wing(
+        l,
+        root,
+        add(root, rotPt(wrist, deg)),
+        tips.map((t) => add(root, rotPt(t, deg))),
+        cols,
+      );
+  const rootN = add(T, GJ.wingNear);
+  const rootF = add(T, GJ.wingFar);
+  const tailRoot = add(T, GJ.tail);
+  const tailOffsets: Pt[] = [
+    [0, 0],
+    [6, 5],
+    [13, 6],
+    [18, 3],
+    [20, -2],
+    [20, -6],
+  ];
+  const tail: Pt[] = tailOffsets.map((d) => add(tailRoot, d));
+
+  const arm = (l: Img, s: Pt, a: { mid: V; end: V }) => {
+    capsule(l, s, a.mid, 2.5, 2.1, BODY);
+    capsule(l, a.mid, a.end, 2.1, 1.9, BODY);
+    pin(l, clawFor(a.mid, a.end), a.end);
+  };
+  const leg = (l: Img, h: Pt, g: { mid: V; end: V }) => {
+    capsule(l, h, g.mid, 3.2, 2.7, BODY);
+    capsule(l, g.mid, g.end, 2.7, 2.4, BODY);
+    pin(l, G_FOOT, g.end);
+  };
+
+  const layers: RigLayer[] = [
+    layer('K', wingAt(rootF, [-11, -13], [[-17, -3], [-15, 4], [-9, 6]], -p.wing)),
+    layer('K', wingAt(rootN, [14, -14], [[20, -4], [18, 5], [11, 8]], p.wing)),
+    layer('K', (l) => {
+      chain(l, tail, 2.0, 1.1, BODY);
+      pin(l, F_TAIL_TIP, tail[tail.length - 1]);
+    }),
+    layer('K', (l) => arm(l, sF, armF)),
+    layer('K', (l) => leg(l, add(T, GJ.hipFar), legF)),
+    layer('K', (l) => leg(l, add(T, GJ.hipNear), legN)),
+    layer('K', (l) => {
+      blob(l, [{ cx: T[0], cy: T[1], rx: 9.5, ry: 9 }], BODY);
+      lighten(l, { cx: T[0] - 2.5, cy: T[1] + 3, rx: 6, ry: 5 }, { p: 'P', P: 'Q', Q: 'R' });
+    }),
+    layer('K', (l) => {
+      pin(l, F_HORN_L, [Math.round(cx - 6), Math.round(cy - 8)]);
+      pin(l, flipStamp(F_HORN_L), [Math.round(cx + 5), Math.round(cy - 9)]);
+      pin(l, flipStamp(F_EAR_L), [Math.round(cx + 11), Math.round(cy)]);
+    }),
+    layer('K', (l) => fiendHead(l, neck, p.head)),
+    layer('K', (l) => arm(l, sN, armN)),
+  ];
+  return compose(S, S, layers);
+}
+
+export function fiendBattleFrames(): Img[] {
+  return BATTLE_FRAMES.map((f) => fiendFrame(FIEND[f]));
+}
+
+
+
+// ---------------------------------------------------------------- 16x16 face
+
+const FIEND_MINI = img(`
+  .N.........N..
+  .BN.......NB..
+  ..bB.RQQ..Bb..
+  ...bRQQQQPb...
+  ..RQQQQQQQPp..
+  .RQKKKQQKKKKPp
+  .QKYZKQKYYZKPp
+  .QKKYKQKKYYKPp
+  .QQKKQQQKKKKPp
+  .QQQQQQQQQQPPp
+  .QKNKKKKKNKPPp
+  ..PPNPPPPNPpp.
+  ...pppppppp...
+`);
+
+// ---------------------------------------------------------------- the eight monsters (palettes)
+
+const pal = (o: Record<string, number>): Palette => o;
+
+/**
+ * One palette per monster art id. Colours are 15-bit. Chosen to read at a glance on the grid: lemures
+ * mud-grey, imps red, spined devils violet with pale spines, death dogs ash grey, hellhounds ember
+ * orange on black, divine wisps white-gold, Vessan rotted celestial gold-green, ogres tan.
+ */
+export const MONSTER_PALETTES: Readonly<Record<string, Palette>> = {
+  lemure: pal({ K: 0x201810, p: 0x504030, P: 0x786048, Q: 0xa08868, R: 0xc8b090, w: 0x483828, y: 0xd8c880, Y: 0xf0e8b0, Z: 0xf8f8f8, b: 0x403028, B: 0x685848, N: 0x988878, m: 0x302018 }),
+  imp: pal({ K: 0x200810, p: 0x701018, P: 0xa81820, Q: 0xd83830, R: 0xf87060, w: 0x481018, y: 0xf8d020, Y: 0xf8f080, Z: 0xf8f8f8, b: 0x401018, B: 0x782028, N: 0xc87060, m: 0xf8c040 }),
+  'spined-devil': pal({ K: 0x100818, p: 0x382050, P: 0x583878, Q: 0x7858a0, R: 0xa088c8, w: 0x281838, y: 0xe03020, Y: 0xf88060, Z: 0xf8f8f8, b: 0x786858, B: 0xc8b8a0, N: 0xf0e8d8, m: 0x601020 }),
+  'death-dog': pal({ K: 0x181820, p: 0x383840, P: 0x585860, Q: 0x808088, R: 0xa8a8b0, w: 0x303038, y: 0xe8c020, Y: 0xf8e870, Z: 0xf8f8f8, b: 0x585048, B: 0x988878, N: 0xe0d8c8, m: 0x501818 }),
+  hellhound: pal({ K: 0x180808, p: 0x401810, P: 0x802810, Q: 0xd05818, R: 0xf8a030, w: 0x601808, y: 0xf8c020, Y: 0xf8e870, Z: 0xf8f8f8, b: 0x302018, B: 0x584038, N: 0xc89038, m: 0xf8d060 }),
+  'divine-wisp': pal({ K: 0x886838, p: 0xc8b868, P: 0xf0e098, Q: 0xf8f0c8, R: 0xf8f8f8, w: 0xe0f0f8, y: 0x8898f8, Y: 0xc8d8f8, Z: 0xf8f8f8, b: 0xd0c080, B: 0xf0e0a0, N: 0xf8f8f0, m: 0xf8e070 }),
+  vessan: pal({ K: 0x201820, p: 0x586038, P: 0x889058, Q: 0xc0b878, R: 0xf0e8b0, w: 0xa8a878, y: 0x60c040, Y: 0xa8f070, Z: 0xf8f8f8, b: 0x908860, B: 0xd8d0a8, N: 0xf8f0d8, m: 0x405020 }),
+  ogre: pal({ K: 0x201008, p: 0x683820, P: 0x985830, Q: 0xc08850, R: 0xe8b888, w: 0x402818, y: 0xe03020, Y: 0xf88060, Z: 0xf8f8f8, b: 0x504030, B: 0x887858, N: 0xc8b890, m: 0x401810 }),
+};
+export const MONSTER_IDS = Object.keys(MONSTER_PALETTES);
+
+/** The Gloomling's frames as index data (identical for every monster; only the palette differs). */
+export const monsterFrames = () => {
+  const mini = blank(16, 16);
+  const o = outline(FIEND_MINI, 'K');
+  for (let y = 0; y < o.h; y++) for (let x = 0; x < o.w; x++) mini.set(x, y + 1, o.get(x, y));
+  return { map: fiendFrames(), battle: fiendBattleFrames(), face: mini };
+};
+
+export function generatePlaceholderMonsters(scene: Phaser.Scene): void {
+  const f = monsterFrames();
+  for (const [id, p] of Object.entries(MONSTER_PALETTES)) {
+    sheetFromFrames(scene, MonsterKey.map(id), f.map, p, MAP_SPRITE_W, MAP_SPRITE_H);
+    sheetFromFrames(scene, MonsterKey.battle(id), f.battle, p, BATTLE_SPRITE_SIZE, BATTLE_SPRITE_SIZE);
+    sheetFromFrames(scene, MonsterKey.face(id), [f.face], p, 16, 16);
+  }
+}

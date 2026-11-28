@@ -27,3 +27,41 @@ export const HeroKey = {
   face: (id: string) => `face-${id}`,
   portrait: (id: string) => `face-${id}-lg`,
 } as const;
+
+/** Tileset: one texture, a horizontal strip of 16x16 tiles in TILE_INDEX order (tiles.ts, placeholder). */
+export const TILESET_KEY = 'tileset';
+export const TILE_INDEX = {
+  grass: 0,
+  grassFlowers: 1,
+  path: 2,
+  forest: 3,
+  rubble: 4,
+  holy: 5,
+  water0: 6,
+  water1: 7,
+  tree: 8,
+  rock: 9,
+  bridge: 10,
+  shrineFloor: 11,
+  cobble: 12,
+  wall: 13,
+  roof: 14,
+  door: 15,
+  floor: 16,
+  caveFloor: 17,
+  caveWall: 18,
+} as const;
+export type TileName = keyof typeof TILE_INDEX;
+
+/** Cutaway backdrops, 256x112 (backdrops.ts, placeholder copies of the slice's). */
+export const BackdropKey = { field: 'bg-field', forest: 'bg-forest' } as const;
+
+/** Static overworld objects (objects.ts, placeholder). */
+export const ObjectKey = { shrine: 'obj-shrine', sign: 'obj-sign', offering: 'obj-offering' } as const;
+
+/** Placeholder monster art (monsters.ts): map-<id>, bat-<id>, face-<id> per monster art id. */
+export const MonsterKey = {
+  map: (id: string) => `map-${id}`,
+  battle: (id: string) => `bat-${id}`,
+  face: (id: string) => `face-${id}`,
+} as const;

@@ -1,0 +1,228 @@
+{
+  "id": "ishetar-town",
+  "name": "Ishetar",
+  "kind": "hub",
+  "rows": [
+    "TTTTT.TT.TT.RTT==TTRTTTRTTTTTT.T",
+    "TTRTTTT.R.TTTTT==.TTTTTTTTTTTTTT",
+    "TTTTTTTTTTTRTTT==..RTTTTTRTTTTTT",
+    "TTTWWWWWWWWWWWWDDWWWWWWWWWWWWTTT",
+    "TTTW..TTTT,....::...OOOOOOO.WT.T",
+    "T.TW.~~~~~~....::...OOOOOOO.WTRT",
+    ".T.W.~~~~~~....::...WWWWWWW.WTTT",
+    "TTRW.~~~~~~....::...WWWDWWW.WTTT",
+    "TTTW.hhhhhh::::::::::::::::.WRTR",
+    "TTTW.hhhhhh:...::...........WTRT",
+    "TTTW...,...::::::::::.......WTTT",
+    "TTTWOOOOOOO:sss::::::.OOOOOOW.RT",
+    "TTTWOOOOOOO:sss::::::.OOOOOOWTTT",
+    ".TTWWWWWWWW:hhh::::::.WWWWWWWTT.",
+    ".T.WWWWDWWW::::::::::.WWDWWWWTTT",
+    "TTTW,:::::::::::::::::::::::WRTT",
+    "RRRW......,::::::::::.......WTTT",
+    "TTTWOOOOO......::.....OOOOOOWRTT",
+    "TTTWOOOOO......::.....OOOOOOWTTR",
+    "TTTWWWWWW.TT...::..T..WWWWWWWRTT",
+    "TR.WWWDWW,TT...::..,..WWDWWWWTTT",
+    "TTTW,,..,,.....::.........T.WTTT",
+    "TTTWWWWWWWWWWWWDDWWWWWWWWWWWWTTT",
+    "TTT.TTTTTTTTTTT==.TTTTTTTTTTTTTT",
+    "TTTRTTTTTTTTTTR==TTTTRTTTTTTTTTT",
+    "TRT.TTTTTTTT.TT==TTTTTT.TTTTTTTT"
+  ],
+  "entities": [
+    {
+      "id": "shrine",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 13,
+        "y": 11
+      }
+    },
+    {
+      "id": "sign-gerty",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 9,
+        "y": 15
+      }
+    },
+    {
+      "id": "sign-forge",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 22,
+        "y": 15
+      }
+    },
+    {
+      "id": "sign-library",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 21,
+        "y": 8
+      }
+    }
+  ],
+  "spots": {
+    "start": {
+      "x": 15,
+      "y": 20,
+      "facing": "up"
+    },
+    "gate-inside": {
+      "x": 15,
+      "y": 21,
+      "facing": "up"
+    },
+    "gate-outside": {
+      "x": 15,
+      "y": 23,
+      "facing": "down"
+    },
+    "north-exit": {
+      "x": 15,
+      "y": 1,
+      "facing": "up"
+    },
+    "north-gate": {
+      "x": 15,
+      "y": 4,
+      "facing": "up"
+    },
+    "square": {
+      "x": 15,
+      "y": 13,
+      "facing": "down"
+    },
+    "monument": {
+      "x": 18,
+      "y": 13,
+      "facing": "down"
+    },
+    "shrine-front": {
+      "x": 13,
+      "y": 14,
+      "facing": "up"
+    },
+    "maple": {
+      "x": 7,
+      "y": 10,
+      "facing": "up"
+    },
+    "surgery-1": {
+      "x": 5,
+      "y": 9,
+      "facing": "up"
+    },
+    "surgery-2": {
+      "x": 6,
+      "y": 9,
+      "facing": "up"
+    },
+    "surgery-3": {
+      "x": 8,
+      "y": 9,
+      "facing": "up"
+    },
+    "surgery-4": {
+      "x": 9,
+      "y": 9,
+      "facing": "up"
+    },
+    "surgery-5": {
+      "x": 10,
+      "y": 9,
+      "facing": "up"
+    },
+    "sombra": {
+      "x": 7,
+      "y": 9,
+      "facing": "down"
+    },
+    "library-door": {
+      "x": 23,
+      "y": 8,
+      "facing": "up"
+    },
+    "vignette-rooker": {
+      "x": 22,
+      "y": 8,
+      "facing": "right"
+    },
+    "vignette-sombra": {
+      "x": 24,
+      "y": 8,
+      "facing": "left"
+    },
+    "gerty-door": {
+      "x": 7,
+      "y": 15,
+      "facing": "up"
+    },
+    "hrothgar-gerty": {
+      "x": 8,
+      "y": 15,
+      "facing": "left"
+    },
+    "meris-gerty": {
+      "x": 6,
+      "y": 15,
+      "facing": "right"
+    },
+    "vignette-lyra": {
+      "x": 10,
+      "y": 16,
+      "facing": "left"
+    },
+    "forge-door": {
+      "x": 24,
+      "y": 15,
+      "facing": "up"
+    },
+    "hrothgar-forge": {
+      "x": 25,
+      "y": 15,
+      "facing": "left"
+    },
+    "vignette-vicas": {
+      "x": 6,
+      "y": 21,
+      "facing": "up"
+    },
+    "vignette-thump": {
+      "x": 9,
+      "y": 18,
+      "facing": "right"
+    },
+    "house-door": {
+      "x": 24,
+      "y": 21,
+      "facing": "up"
+    },
+    "vespa": {
+      "x": 14,
+      "y": 12,
+      "facing": "left"
+    },
+    "rowena": {
+      "x": 18,
+      "y": 14,
+      "facing": "left"
+    },
+    "quetzi-bed": {
+      "x": 8,
+      "y": 8,
+      "facing": "down"
+    },
+    "mickell": {
+      "x": 11,
+      "y": 8,
+      "facing": "left"
+    }
+  }
+}

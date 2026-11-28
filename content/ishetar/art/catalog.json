@@ -63,12 +63,158 @@
         "top": 10
       },
       "placeholder": true
+    },
+    "lemure": {
+      "map": "map-lemure",
+      "battle": "bat-lemure",
+      "face": "face-lemure",
+      "body": {
+        "x": 33,
+        "y": 40,
+        "top": 10
+      },
+      "placeholder": true
+    },
+    "imp": {
+      "map": "map-imp",
+      "battle": "bat-imp",
+      "face": "face-imp",
+      "body": {
+        "x": 33,
+        "y": 40,
+        "top": 10
+      },
+      "placeholder": true
+    },
+    "spined-devil": {
+      "map": "map-spined-devil",
+      "battle": "bat-spined-devil",
+      "face": "face-spined-devil",
+      "body": {
+        "x": 33,
+        "y": 40,
+        "top": 10
+      },
+      "placeholder": true
+    },
+    "death-dog": {
+      "map": "map-death-dog",
+      "battle": "bat-death-dog",
+      "face": "face-death-dog",
+      "body": {
+        "x": 33,
+        "y": 40,
+        "top": 10
+      },
+      "placeholder": true
+    },
+    "hellhound": {
+      "map": "map-hellhound",
+      "battle": "bat-hellhound",
+      "face": "face-hellhound",
+      "body": {
+        "x": 33,
+        "y": 40,
+        "top": 10
+      },
+      "placeholder": true
+    },
+    "divine-wisp": {
+      "map": "map-divine-wisp",
+      "battle": "bat-divine-wisp",
+      "face": "face-divine-wisp",
+      "body": {
+        "x": 33,
+        "y": 40,
+        "top": 10
+      },
+      "placeholder": true
+    },
+    "vessan": {
+      "map": "map-vessan",
+      "battle": "bat-vessan",
+      "face": "face-vessan",
+      "body": {
+        "x": 33,
+        "y": 40,
+        "top": 10
+      },
+      "placeholder": true
+    },
+    "ogre": {
+      "map": "map-ogre",
+      "battle": "bat-ogre",
+      "face": "face-ogre",
+      "body": {
+        "x": 33,
+        "y": 40,
+        "top": 10
+      },
+      "placeholder": true
     }
   },
-  "objects": {},
-  "tiles": {},
-  "backdrops": {},
-  "fx": {},
+  "objects": {
+    "shrine": {
+      "key": "obj-shrine",
+      "width": 16,
+      "height": 32
+    },
+    "sign": {
+      "key": "obj-sign",
+      "width": 16,
+      "height": 16
+    },
+    "offering": {
+      "key": "obj-offering",
+      "width": 16,
+      "height": 16
+    }
+  },
+  "tiles": {
+    "grass": 0,
+    "grassFlowers": 1,
+    "path": 2,
+    "forest": 3,
+    "rubble": 4,
+    "holy": 5,
+    "water0": 6,
+    "water1": 7,
+    "tree": 8,
+    "rock": 9,
+    "bridge": 10,
+    "shrineFloor": 11,
+    "cobble": 12,
+    "wall": 13,
+    "roof": 14,
+    "door": 15,
+    "floor": 16,
+    "caveFloor": 17,
+    "caveWall": 18
+  },
+  "backdrops": {
+    "field": {
+      "key": "bg-field",
+      "ground": "bg-field-ground"
+    },
+    "forest": {
+      "key": "bg-forest",
+      "ground": "bg-forest-ground"
+    }
+  },
+  "fx": {
+    "slash": {
+      "key": "fx-slash",
+      "size": 32
+    },
+    "bolt": {
+      "key": "fx-bolt",
+      "size": 32
+    },
+    "burst": {
+      "key": "fx-burst",
+      "size": 48
+    }
+  },
   "icons": {},
   "overlays": {},
   "illustrations": {

@@ -160,7 +160,7 @@ describe('validation errors', () => {
       const r = compileBuilding(buildingFiles());
       const gap = r.warnings.filter((w) => w.includes('not drawn yet'));
       expect(gap).toHaveLength(1);
-      expect(gap[0]).toContain('tile art "grass"');
+      expect(gap[0]).toContain('icon art "slowed"');
     });
 
     it('still checks its content and every reference like a playable campaign', () => {
@@ -192,7 +192,7 @@ describe('validation errors', () => {
       // with a start state it is a playable manifest, and undrawn art is an error, not a warning
       const { notes: _notes, ...manifest } = f['campaign.json'] as Record<string, unknown>;
       const art = compileBuilding({ ...buildingFiles(), 'campaign.json': { ...manifest, start: { map: 'm', spot: 's', party: [{ hero: 'h', level: 1 }] }, defeatSpot: { map: 'm', spot: 's' } } });
-      expect(art.errors.join('\n')).toContain('unknown tile art "grass"');
+      expect(art.errors.join('\n')).toContain('unknown icon art "slowed"');
     });
 
     it('carries the power-curve rules base (Q-1)', () => {

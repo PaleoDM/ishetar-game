@@ -1,0 +1,169 @@
+{
+  "id": "shrine-road",
+  "name": "The Shrine Road",
+  "kind": "overland",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTRRRRRRRRTTTTTTTT",
+    "TTTTTTT.sss::sss,TTTTTTT",
+    "TTTTTTT.sss::sss.TTTTTTT",
+    "TTTTTTT.sss::sss.TTTTTTT",
+    "TTTTTTThhhh::hhhhTTTTTTT",
+    "TTTTTTThhhh::hhhhTTTTTTT",
+    "TTTTTTT....::..,.TTTTTTT",
+    "TTTTTTT....==....TTTTTTT",
+    "TTTTTTT....==...fTTTTTTT",
+    "TTTTTTT.f,.==f...TTTTTTT",
+    "TTTTTTT..,.==,...TTTTTTT",
+    "TTTTTTT..,.==,...TTTTTTT",
+    "TTTTTTTRRR..==RRRTTTTTTT",
+    "TTTTTTTRRR..==RRRTTTTTTT",
+    "TTTTTTT.....==f.RTTTTTTT",
+    "TTTf.......f==..RRRRRTTT",
+    "TTT......f..==..RRRRRTTT",
+    "TTT.f......f==..RRRRRTTT",
+    "TTTf...f....==..RRRRRTTT",
+    "TTTff.f,....=======cXTTT",
+    "TTT...f..f.========cXTTT",
+    "TTTf.......==...RRRRRTTT",
+    "TTT.....,..==.f.RRRRRTTT",
+    "TTT..========.f.RRRRRTTT",
+    "TTT.f=...fr==rf.RRRRRTTT",
+    "TTTff=..fr.==.r......TTT",
+    "TTT..=...r.==.r......TTT",
+    "TTT~~b~~~~~bb~~~~~~~~TTT",
+    "TTT~~b~~~~~bb~~~~~~~~TTT",
+    "TTT..=......==.....f.TTT",
+    "TTT..=......==.,,.f..TTT",
+    "TTT..==..ff.==...f.f.TTT",
+    "TTT....=======...,...TTT",
+    "TTT...ff.f.,==..f..,.TTT",
+    "TTT.f.......==.f.f...TTT",
+    "TTTTTT......==....TTTTTT",
+    "TTTTTT...,.===,...TTTTTT",
+    "TTTTTT...,.==.,...TTTTTT",
+    "TTTTTT.....==f.,..TTTTTT",
+    "TTTTTT.....==.f...TTTTTT",
+    "TTTTTT...f.==..f..TTTTTT",
+    "TTTTTT..,..==.....TTTTTT",
+    "TTTTTT.....==.....TTTTTT"
+  ],
+  "entities": [
+    {
+      "id": "offering-1",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 13,
+        "y": 39
+      }
+    },
+    {
+      "id": "offering-2",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 13,
+        "y": 12
+      }
+    },
+    {
+      "id": "sign-fork",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 10,
+        "y": 32
+      }
+    },
+    {
+      "id": "sign-den",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 14,
+        "y": 19
+      }
+    },
+    {
+      "id": "ogre-toll",
+      "kind": "marker",
+      "art": "ogre",
+      "at": {
+        "x": 11,
+        "y": 26
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "o1_cleared"
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 11,
+      "y": 42,
+      "facing": "up"
+    },
+    "to-town": {
+      "x": 11,
+      "y": 43,
+      "facing": "down"
+    },
+    "offering-1-front": {
+      "x": 12,
+      "y": 39,
+      "facing": "up"
+    },
+    "toll-front": {
+      "x": 11,
+      "y": 30,
+      "facing": "up"
+    },
+    "toll-bridge": {
+      "x": 11,
+      "y": 29,
+      "facing": "up"
+    },
+    "ogre-toll": {
+      "x": 11,
+      "y": 26,
+      "facing": "down"
+    },
+    "bypass-west": {
+      "x": 5,
+      "y": 30,
+      "facing": "up"
+    },
+    "bypass-north": {
+      "x": 5,
+      "y": 25,
+      "facing": "up"
+    },
+    "den-approach": {
+      "x": 15,
+      "y": 20,
+      "facing": "right"
+    },
+    "den-mouth": {
+      "x": 19,
+      "y": 20,
+      "facing": "right"
+    },
+    "offering-2-front": {
+      "x": 12,
+      "y": 12,
+      "facing": "up"
+    },
+    "oracle-steps": {
+      "x": 11,
+      "y": 5,
+      "facing": "up"
+    },
+    "oracle-gate": {
+      "x": 11,
+      "y": 2,
+      "facing": "up"
+    }
+  }
+}
