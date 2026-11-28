@@ -36,6 +36,7 @@ CHARS = {
     "dark-wisp": ("ch1_divine_wisp", "Divine Wisp Dark", "PAL_DARK", "the dark smoke (enemies/dark-smoke.png)"),
     "death-dog": ("ch1_death_dog", "Death Dog", None, "the hell hound (enemies/hell-hound.png)"),
     "hell-hound": ("ch1_hell_hound", "Hell Hound", None, "the hell hound (enemies/hell-hound.png)"),
+    "vessan": ("ch1_vessan", "Vessan", None, "the necromancer (enemies/necromancer.png)"),
 }
 
 
