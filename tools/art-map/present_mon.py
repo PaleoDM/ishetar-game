@@ -340,6 +340,18 @@ MONSTERS = {
             "  Chapter 1's imp (red, big crimson wings). SF2's Lesser Demon for size.",
         ],
     },
+    "brimstone-lemure": {
+        "name": "Brimstone Lemure", "study": "mud-man",
+        "note": "An original design on Chapter 1's lemure: the same slumped lump, its flesh turned to an ash-and-sulphur crust with burning orange cracks, sulphur crystals broken over the crust, and three small flames licking off its head.",
+        "sources": [
+            "monsters.json: a lump of the lowest devil, called up and left to burn.",
+            "  Brute; Brimstone Fist. Two of Assam's four devils at B12 (canal-shrine).",
+            "c6-canal: his shadow stands up without him, and four devils climb off",
+            "  its edges.",
+            "On mon_lemure.py's frames: ash and sulphur after the game's placeholder,",
+            "  so it reads apart from Chapter 1's orange lemure. SF2's Mud Man for size.",
+        ],
+    },
 }
 
 

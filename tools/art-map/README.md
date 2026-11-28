@@ -925,3 +925,10 @@ The Duchess's two other healers, who carry from Chapter 5 into Chapter 6, and Ch
 - **Design:** `monsters.json` ("The Duchess's healer of the Sun, bargained into a devil. He did all of it of his own free will."; boss, Dawnfire Mace and Infernal Pact) and `c6-canal.json` ("Horns push through his hood. His shadow stands up without him"; "The sun is a furnace. I serve a better one!").
 - **The drawing:** the priest's own eight frames, so the turn reads as the same man: two dark horns with a lit ridge pushed out through the hood's sides (in profile one curls forward over the brow), their own outlined layers riding the B frames' bob; the upper half of each eye burning yellow (`E`); `DEVIL_PAL` turns the saffron to devil's red, the skin ashen and the white trim to a scorched cream. Red follows the game's placeholder for the boss. The censer stays in his hand.
 - **Measured:** 10–12 colours, ink share 45% (40–50), cluster 2.8 px. Same base overlap as the priest (the horns only add pixels).
+
+### Brimstone lemure (`mon_brimstone_lemure.py`), on the Chapter 1 lemure
+
+- **Design:** `monsters.json` ("A lump of the lowest devil, called up and left to burn."; brute, Brimstone Fist); two of the four devils that climb off Assam's shadow at B12 (`canal-shrine`, `c6-canal.json`).
+- **The drawing:** `mon_lemure.py`'s frames (the slumped lump, eye pits, drooping mouth, the base melting into a puddle), its keys kept and its palette turned to an ash crust in three tones with burning orange cracks and a sulphur-white hottest crack, after the game's placeholder for it (ash browns and a sulphur glow). `crust()` breaks sulphur crystals over the lit crust with `mon_kit.mottle()`; three small flame tongues lick off its head (pasted before the lemure's 2 px drop, so the B frame's squash carries them).
+- **Apart from the Chapter 1 lemure:** ash and sulphur with a flame crown, against its molten orange.
+- **Measured:** 7 colours, ink share 30% (the Chapter 1 lemure's weakness: a blob has few parts for ink to separate), cluster 2.7 px.
