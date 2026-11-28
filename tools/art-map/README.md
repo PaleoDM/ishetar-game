@@ -1009,3 +1009,20 @@ The Firewatch island: the guest hero, the sky-ship's triton guards and captain, 
 - **Trident:** three steel tines on a gold collar and a brass shaft, its own layer, upright in the hand on the viewer's left (the right from behind); in profile the near arm (its own layer) holds it upright in front, the tines above the brow.
 
 **Measured:** silhouette IoU 0.57–0.67 and ink IoU 0.24–0.34 against Gerhalt r1, inside the range for two different SF2 characters (the side frames sit under the silhouette's p10 of 0.63 and over its minimum of 0.54: Gerhalt's side frames carry his blade forward and low). 11 colours, ink share 50% (47–52), cluster 3.4 px (over SF2's p90: the mail and the skin of the legs), highlight L 236.
+
+### Uthe (`npc_uthe.py`), who counts the tides and the dead
+
+**Base:** Zynk, row 0 (the lean upright figure, arms held out from the body). The down and up pairs run low then high, the stepping foot swapping; the side pair is a pass (high) then a stride (low).
+
+**Design sources:** `npcs.json` ("Dagas's partner among the triton guards. Reads the water the way other people read faces."), canon-reference (S21), `c7-ship.json` ("Uthe. I count the tides and the dead. Today I counted both, and the numbers did not agree.").
+
+**Assumptions (P-34; no pronouns in the sources, none used here):** a triton like Dagas (green-teal skin, fin ears), but long-haired and robed rather than armoured, so the pair read apart by build as well as hue. The circlet of shells, the driftwood tally cord with three shell knots (the counting) and the tide staff topped with a nautilus are mine. The placeholder's green-teal skin and dark green hair are kept; its sea-green tunic ran into the skin at 1x, so the tunic is coral.
+
+**Kept from the base:** the lean, upright build with the arms held a little out from the body, the long legs, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** Zynk's crested robot head is gone. Long dark sea-green hair, parted and lit across the crown, falling behind the shoulders (from behind, down the back to the belt in ink strands, tied off with a shell), a cream shell circlet across the brow, fin ears through the hair; Lyra A's face.
+- **Body:** a coral tunic to the knee, lit by `mon_kit.light()`, the driftwood tally cord for a belt with three shell knots hanging from it, bare legs to webbed feet.
+- **Tide staff:** a tall driftwood staff topped with a cream nautilus (an ink spiral, a white lip), its own layer, in the hand on the viewer's right from the front (opposite Dagas's trident), the left from behind; in profile the near arm (its own layer) holds it upright in front, the shell above the head.
+
+**Measured:** silhouette IoU 0.59–0.64 and ink IoU 0.20–0.30 against Zynk r0, inside the range for two different SF2 characters (mostly under the silhouette's p10 and over its minimum of 0.54; the side frames' ink sits at the minimum, 0.20). 11 colours, ink share 48% (47–49), cluster 3.0 px (over SF2's p90), highlight L 248.

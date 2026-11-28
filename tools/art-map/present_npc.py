@@ -432,6 +432,20 @@ NPCS = {
             "  game's placeholder. Drawn as an armoured guard, apart from Uthe's robe.",
         ],
     },
+    "uthe": {
+        "name": "Uthe", "base": ("zynk", 0), "base_name": "Zynk (the lean upright figure)",
+        "note": "Uthe, Dagas's partner among the triton guards: green-teal skin and fin ears, long dark sea-green hair under a circlet of shells, a coral tunic, a driftwood tally cord with three shell knots (the tides counted), and a tall staff topped with a nautilus shell.",
+        "sources": [
+            "canon-reference: Dagas, Uthe, triton guards serving Tidemark Janus (S21).",
+            "npcs.json: Dagas's partner among the triton guards. Reads the water the way",
+            "  other people read faces.",
+            "c7-ship: \"Uthe. I count the tides and the dead. Today I counted both, and",
+            "  the numbers did not agree.\"",
+            "No portrait exists: a fresh design (P-34: sex and look open, no pronouns).",
+            "  The tally knots and the tide staff are mine, for the counting. Skin and hair",
+            "  follow the placeholder; the tunic is pushed to coral to read apart at 1x.",
+        ],
+    },
 }
 
 
