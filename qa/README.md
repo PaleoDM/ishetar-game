@@ -7,11 +7,18 @@ means pass, 1 means a gated step failed. A full run takes about a minute.
 ```
 npm run verify                          everything
 npm run verify -- --quick               static only (also: npm run verify:quick), a couple of seconds
+npm run verify:head                     the whole gate on a clean copy of HEAD (also: verify -- --head, combinable with --quick/--only)
 npm run verify -- --only balance        one or more steps: static, balance, powercurve, screens (comma list)
 npm run verify -- --campaign ishetar    balance for one campaign folder only
 npm run baselines                       accept the current screenshots as the new baselines (see below)
 npm run balance / npm run powercurve    the balance runner / the power-curve report on their own
 ```
+
+**`--head` is the mode for per-item checks.** The checkout is shared, so another agent's half-written files can fail your run, and your
+own uncommitted files can hide a bad HEAD. `--head` makes a temporary `git worktree` of HEAD outside the project folder, links this
+checkout's `node_modules` into it (no install), runs the gate there, copies the copy's `qa/out` back here (same summary and diff paths),
+and always removes the worktree, also on failure or Ctrl-C. It adds about a second. So commit first, then run `verify:head`:
+it checks what you committed, not what is on disk. `--update-baselines` is refused with it (baselines come from the working tree).
 
 Only one verify runs at a time per working tree (agents share it): a second one waits for the first
 (`qa/out/.verify.lock`). Never use, restart or kill the dev server on port 5174: verify starts its own Vite on 5199
