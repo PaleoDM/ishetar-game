@@ -1,0 +1,484 @@
+[
+  {
+    "id": "c8-town-arrive",
+    "lines": [
+      {
+        "text": "Ishetar in the deep of winter is full to its rafters. Vegepygmies in knitted mufflers sell root-bread on the cobbles, Hrothgar's militia drills on the green, and every chimney is working."
+      },
+      {
+        "text": "By the monument, Lady Rowena stands waiting with the look of a woman holding a letter."
+      }
+    ]
+  },
+  {
+    "id": "c8-rowena-barons",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "My brothers are at war and the ships are not coming. Firewatch has no lord. I can make you barons of it, all five. A title is a wall."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Barons. Of a lighthouse and a lot of drowned dead."
+      },
+      {
+        "speaker": "rowena",
+        "text": "Of whatever you make it. I had to ask, and you need not answer today."
+      },
+      {
+        "speaker": "vicas",
+        "text": "We will think on it."
+      },
+      {
+        "speaker": "rowena",
+        "text": "Do. Vicas asked for the hearth by the maple. He did not say why."
+      }
+    ]
+  },
+  {
+    "id": "c8-rowena-hearth",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "He is at the fire by the maple. Go on."
+      }
+    ]
+  },
+  {
+    "id": "c8-hearth-wait",
+    "lines": [
+      {
+        "text": "The fire ring under the maple is banked and cold. Rowena wanted a word first."
+      }
+    ]
+  },
+  {
+    "id": "c8-hearth-story",
+    "lines": [
+      {
+        "text": "Vicas has built a fire in the stone ring under the maple. He waits until all five are sitting, which takes a while, because Rooker is arguing with his own sleeve."
+      },
+      {
+        "speaker": "vicas",
+        "text": "I had a wife. Shallah. A warrior, better at it than I am at anything, and then she was ill in a way no one could mend."
+      },
+      {
+        "speaker": "vicas",
+        "text": "A priest of the Dawnfather, Kato, said there was a mercy. We took it: tea, and a toxin, and my hand in hers. I thought it was kindness. Kato called it murder, and the temple agreed, and I was sent away."
+      },
+      {
+        "speaker": "vicas",
+        "text": "For years I wanted a hero's death. To be useful once, and then to be nowhere. That was the plan. It was a bad plan, and I tell you so that you can stop me following it."
+      },
+      {
+        "speaker": "thump",
+        "text": "That is a great deal to carry alone."
+      },
+      {
+        "speaker": "azrael",
+        "text": "You are not alone with it now. We stay until the cart comes apart, Vicas. Then we walk."
+      },
+      {
+        "speaker": "lyra",
+        "text": "The tea was a kindness. I do not say it to be kind."
+      },
+      {
+        "speaker": "rooker",
+        "text": "I have done worse for less, and been thanked for neither."
+      },
+      {
+        "speaker": "vicas",
+        "text": "...Pass the pot."
+      },
+      {
+        "text": "The fire burns low and nobody gets up. Across the rooftops, the town's new bells ring the hour."
+      }
+    ]
+  },
+  {
+    "id": "c8-hearth-after",
+    "lines": [
+      {
+        "text": "Embers, a teapot and five dents in the grass. Vicas was here, and was not alone."
+      }
+    ]
+  },
+  {
+    "id": "c8-amaq",
+    "lines": [
+      {
+        "speaker": "amaq",
+        "text": "Forgive the damp. The dead walk the sea floor, and my people have called a conclave at Ahanabai. We would be honoured if you came."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Under the sea. In winter. I will think about it from here."
+      }
+    ]
+  },
+  {
+    "id": "c8-babs",
+    "lines": [
+      {
+        "speaker": "babs",
+        "text": "The schoolhouse is moving into Rooker's library, shelves and children. Do not look at the boy with the frog."
+      },
+      {
+        "speaker": "rooker",
+        "text": "They are putting a frog in the library."
+      },
+      {
+        "speaker": "babs",
+        "text": "Sombra and you have swapped credit on each other's books, I hear. The children find it hilarious."
+      }
+    ]
+  },
+  {
+    "id": "c8-hrothgar-winter",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "The militia is forty strong and half of them are vegetables. I have never been so proud. What do you need fitted?"
+      }
+    ]
+  },
+  {
+    "id": "c8-jora-wait",
+    "lines": [
+      {
+        "speaker": "jora",
+        "text": "The store is yours, once the family business is done. Rowena first, then the hearth. I will keep."
+      }
+    ]
+  },
+  {
+    "id": "c8-jora-gift",
+    "lines": [
+      {
+        "speaker": "jora",
+        "text": "Eight hundred rations. Thump told every vegepygmy, and now I have a queue and a cough."
+      },
+      {
+        "speaker": "lyra",
+        "text": "I grew the frame. Jora found the leaf."
+      },
+      {
+        "text": "Lyra drapes a cloak over Thump's shoulders: living leaf, damp and green and quietly pleased with him. Nature's Mantle."
+      },
+      {
+        "speaker": "thump",
+        "text": "It hugs back."
+      }
+    ]
+  },
+  {
+    "id": "c8-jora-again",
+    "lines": [
+      {
+        "speaker": "jora",
+        "text": "Anything else you need, you take. The shelves are full and the militia eats the rest."
+      }
+    ]
+  },
+  {
+    "id": "c8-swift-wait",
+    "lines": [
+      {
+        "speaker": "swift-quick",
+        "text": "I have a delivery. I also have manners. Settle in first, and then I will bother you."
+      }
+    ]
+  },
+  {
+    "id": "c8-swift-gift",
+    "lines": [
+      {
+        "speaker": "swift-quick",
+        "text": "Lord Crescendo sends two blink dogs, with his compliments, for the one with the sword and the grin."
+      },
+      {
+        "speaker": "azrael",
+        "text": "He does not know me."
+      },
+      {
+        "speaker": "swift-quick",
+        "text": "He knows you. They answer to 'come here' and sometimes to 'no'. I am told the 'no' is the better word."
+      },
+      {
+        "text": "Two blue hounds sit down at Azrael's feet and are, in the next breath, somewhere slightly to the left."
+      }
+    ]
+  },
+  {
+    "id": "c8-swift-again",
+    "lines": [
+      {
+        "speaker": "swift-quick",
+        "text": "They are well behaved. Mostly in other places."
+      }
+    ]
+  },
+  {
+    "id": "c8-dogs",
+    "lines": [
+      {
+        "text": "The blink dogs flicker, then settle. One of them yawns, and is briefly on the roof of the barracks."
+      }
+    ]
+  },
+  {
+    "id": "c8-vero-wait",
+    "lines": [
+      {
+        "speaker": "vero",
+        "text": "I am between experiments. Come back when your family business is done, and I will tell you what I have built."
+      }
+    ]
+  },
+  {
+    "id": "c8-vero-gift",
+    "lines": [
+      {
+        "speaker": "vero",
+        "text": "Janore's mace shaft, Deft's magic and my crucible. It is a morningstar, and it sings when it hits. I did not plan the singing."
+      },
+      {
+        "text": "The Sun Morningstar goes to Lyra. It is warm in the hand, and it hums one low note."
+      },
+      {
+        "speaker": "vero",
+        "text": "And Rooker: the Kip Vogels Foundation sent a case for you. A mimic. It learns."
+      },
+      {
+        "text": "Vero fits the mimic arm. It flexes once, thinks about it, and then does Rooker's own rude gesture back at him."
+      },
+      {
+        "speaker": "rooker",
+        "text": "It is already better at that than I am."
+      },
+      {
+        "speaker": "vero",
+        "text": "Last thing. I built a pit behind the barracks, with things in it to hit. Hrothgar volunteered to fight beside you. He is mistaken about who is the dummy."
+      }
+    ]
+  },
+  {
+    "id": "c8-vero-again",
+    "lines": [
+      {
+        "speaker": "vero",
+        "text": "The pit is open whenever you are bored. Poison does nothing to them, by the way. They have nothing to poison."
+      }
+    ]
+  },
+  {
+    "id": "c8-tea-wait",
+    "lines": [
+      {
+        "speaker": "th0l",
+        "text": "I will get to the tea. Not until the fire by the maple has been lit, and it is not my place to hurry it."
+      }
+    ]
+  },
+  {
+    "id": "c8-tea",
+    "lines": [
+      {
+        "speaker": "th0l",
+        "text": "He has been staring into that cup an hour."
+      },
+      {
+        "speaker": "azrael",
+        "text": "I was a Vessel, for the Order of the Celestial Seed. I ran, and I have not stopped listening for them since."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Then learn something they do not have. Sit. Warm the pot first."
+      },
+      {
+        "text": "Lyra shows Azrael the whole of it: the kettle, the leaves, the patient steep. He burns the first pot. The second is nearly good."
+      },
+      {
+        "speaker": "th0l",
+        "text": "He smiles when he thinks nobody is looking."
+      },
+      {
+        "speaker": "azrael",
+        "text": "I am looking, Th0l."
+      }
+    ]
+  },
+  {
+    "id": "c8-tea-again",
+    "lines": [
+      {
+        "speaker": "th0l",
+        "text": "Tea, a warm room and a person who stays. I did not expect to like any of it."
+      }
+    ]
+  },
+  {
+    "id": "c8-dirge-wait",
+    "lines": [
+      {
+        "speaker": "banshee",
+        "text": "The living grieve in order. Rowena first, then the fire by the maple. I will wait."
+      }
+    ]
+  },
+  {
+    "id": "c8-dirge",
+    "lines": [
+      {
+        "speaker": "bucephalus",
+        "text": "I swore an oath in the Red Vale, and it does not break. I would like to be useful, even now."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Then we make you something to be useful in."
+      },
+      {
+        "text": "Lyra's ritual, the banshee's dirge, and Bucephalus's stubborn patience: a long note, a cold wind, and two tall riders step out of the dark. Headless, courteous, and ready to patrol."
+      },
+      {
+        "speaker": "banshee",
+        "text": "They will walk the walls while you are away. They do not sleep. Do not let the militia teach them cards."
+      }
+    ]
+  },
+  {
+    "id": "c8-dirge-again",
+    "lines": [
+      {
+        "speaker": "banshee",
+        "text": "The Dullahans are at their posts. Go and finish what you came for."
+      }
+    ]
+  },
+  {
+    "id": "c8-bucephalus",
+    "lines": [
+      {
+        "speaker": "bucephalus",
+        "text": "North wall, on patrol. I have nothing else on, and neither does the wall."
+      }
+    ]
+  },
+  {
+    "id": "c8-dullahan",
+    "lines": [
+      {
+        "text": "A Dullahan stands its post, headless and attentive. It does not speak. It salutes, very slightly."
+      }
+    ]
+  },
+  {
+    "id": "c8-pit-closed",
+    "lines": [
+      {
+        "text": "A barred gate in the barracks yard. On it, in chalk: CLOSED, BY ORDER OF THE ALCHEMIST."
+      }
+    ]
+  },
+  {
+    "id": "c8-pit-go",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "I take the front. Do not heal me. I enjoy it."
+      },
+      {
+        "speaker": "vero",
+        "text": "The levers are on the left. Please do not touch the levers."
+      }
+    ]
+  },
+  {
+    "id": "c8-pit-no",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Come back when you want a proper beating."
+      }
+    ]
+  },
+  {
+    "id": "c8-pit-after",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Not bad. You can come back when you are bored."
+      },
+      {
+        "speaker": "vero",
+        "text": "I need the data. And a new boiler."
+      }
+    ]
+  },
+  {
+    "id": "c8-pit-defeat",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Up. On your feet. We do it again when you can stand."
+      }
+    ]
+  },
+  {
+    "id": "c8-council-intro",
+    "lines": [
+      {
+        "text": "Everyone is in the hall above the barracks: Rowena, Hrothgar with a map and an axe, and a brown bird on the window ledge, looking smug."
+      }
+    ]
+  },
+  {
+    "id": "c8-council",
+    "lines": [
+      {
+        "text": "The bird has a roll of paper tied to its leg. Brenna Tolvane proposes a parley at the Lily, in four days."
+      },
+      {
+        "speaker": "hrothgar",
+        "text": "Two hundred and forty souls and thirty fighters. They are not an army. They are a machine and the few people running it."
+      },
+      {
+        "speaker": "thump",
+        "text": "The beasts call the logging machines the metal-skeleton monsters. They do not like them, either."
+      },
+      {
+        "speaker": "vicas",
+        "text": "A parley in four days means she wants us standing still for four days."
+      },
+      {
+        "speaker": "rooker",
+        "text": "So we do not stand. We strike in one."
+      },
+      {
+        "speaker": "rowena",
+        "text": "One day, one road, and the roots under the maple. I will keep Ishetar standing."
+      },
+      {
+        "text": "By the time the lamps are lit, the plan is on the table. Outside, the Dullahans light their lanterns, and the snow starts again."
+      }
+    ]
+  },
+  {
+    "id": "c8-council-wait",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "Not yet. The family business first, then the council."
+      }
+    ]
+  },
+  {
+    "id": "c8-council-after",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "One day, one road, and the roots under the maple. Go when you are ready."
+      }
+    ]
+  }
+]

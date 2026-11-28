@@ -330,6 +330,10 @@
               {
                 "do": "setFlag",
                 "flag": "ch8_hook"
+              },
+              {
+                "do": "run",
+                "event": "c8-turn-back"
               }
             ]
           },

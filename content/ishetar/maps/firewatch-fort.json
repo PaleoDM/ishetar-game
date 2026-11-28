@@ -194,7 +194,7 @@
             "flag": "c8_lit"
           },
           {
-            "notFlag": "c8_b15_done"
+            "notFlag": "b15_done"
           }
         ]
       }
@@ -214,7 +214,7 @@
             "flag": "c8_turned"
           },
           {
-            "notFlag": "c8_b15_done"
+            "notFlag": "b15_done"
           }
         ]
       }
@@ -233,7 +233,10 @@
             "flag": "c8_banshee"
           },
           {
-            "notFlag": "c8_b15_done"
+            "flag": "c8_news"
+          },
+          {
+            "notFlag": "b15_done"
           }
         ]
       }
