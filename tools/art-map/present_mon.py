@@ -72,6 +72,17 @@ MONSTERS = {
             "The flap follows Luke's (wings up in A, down in B), as the winged Azrael does.",
         ],
     },
+    "lemure": {
+        "name": "Lemure", "study": "mud-man",
+        "note": "An original lump of molten-looking flesh: one lumpy head-and-body, two eye pits and a sagging mouth, stubby arms, a base melting into a puddle, hot cracks of glow. Its walk is an ooze: tall, then squashed.",
+        "sources": [
+            "monsters.json: the lowest of the devils: a slow lump of molten-looking",
+            "  flesh that follows orders and nothing else. Brute; speed 1.",
+            "monsters.json, spined devil: when it goes down it bursts, and lemures crawl",
+            "  out of the husk.",
+            "B1 at the South Gate: devils chasing Meris.",
+        ],
+    },
 }
 
 

@@ -466,3 +466,11 @@ The monsters are drawn from scratch, not reskinned. The enemy sheets' 24×24 fra
 - **Flight:** the walk is a flap. The wings are raised in each pair's A frame and swept down in its B frame, as Luke's are, and the body rides 1 px lower on the downstroke, over a small detached shadow.
 - **Layers:** the body and wings are separately outlined layers, stacked as the winged Azrael is. Wings go behind the body from the front and in profile, and over its back from behind.
 - **Measured:** 6 colours. Ink share 50%, inside the heroes' p10–p90. Cluster 2.9 px (the membrane is flat crimson). Area 188 px, a small devil's.
+
+### Lemure (`mon_lemure.py`)
+
+- **Design:** from `monsters.json` ("the lowest of the devils: a slow lump of molten-looking flesh that follows orders and nothing else"; speed 1). It's also what crawls out of a spined devil's husk.
+- **The drawing:** one lumpy head-and-body with two eye pits and a sagging mouth, stubby arms, and a base melting into a puddle. Its flesh cools through three tones, with hot cracks of glow.
+- **Walk:** it has no legs, so it oozes: tall in each A frame, squashed 2 px lower and wider in each B frame. In profile it leans forward with an arm reaching.
+- **Folds:** a `melt()` pass lays sag folds, drip lines and dabs only where a pixel is flesh, so the outline stays intact.
+- **Measured:** 6 colours, cluster 2.8 px. Ink share 31%, under even the heroes' minimum: as a solid blob it has few parts for ink to separate.
