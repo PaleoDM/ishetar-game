@@ -47,6 +47,14 @@ CHARS = {
                 "with clawed hands, a lumpy mass spreading to the ground like a skirt. The walk: the mound bobs and its "
                 "base ripples.",
     },
+    "imp": {
+        "name": "Imp", "module": "ch1_imp", "orig": "Imp", "hero": "thump",
+        "base": ("npcs", 195, 224, 350, 430), "base_name": "the fairy (the NPC sheet, band 4)",
+        "note": "A small hovering devil with pale teal skin: a big bald head, long pointed ears swept out from its "
+                "sides, yellow eyes with black pupils under a wicked brow, a wide toothy grin, a skinny body, clawed "
+                "hands, dangling legs, two pairs of insect wings in white with lavender veins. It flies: its shadow "
+                "lies apart on the ground. The walk: it bobs 1 px and its wings beat.",
+    },
 }
 
 

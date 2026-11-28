@@ -1134,6 +1134,7 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 |---|---|---|---|---|---|
 | Pelor's statue | `ch1_pelor.py` | the golem (`enemies/golem.png`, map-size frames) | SF2's stone man: a stocky body, arms hanging at its sides | 0.79-0.80 / 0.18-0.23 | 9 |
 | Lemure | `ch1_lemure.py` | the mud man (`enemies/mud-man.png`, map-size frames) | SF2's mud monster: a lumpy brown body, arms hanging clear of it (the golem's sprite in another palette) | 0.66-0.79 / 0.17-0.23 | 6 |
+| Imp | `ch1_imp.py` | the fairy (NPC sheet, band 4, x 195-224, y 350-430) | SF2's small winged flyer: the hover, the dangling legs, wings spread from the back | 0.21-0.30 / 0.10-0.14 | 6-8 |
 
 ### Pelor's statue (`ch1_pelor.py`)
 
@@ -1151,4 +1152,11 @@ Pass 1 of Chapter 1's monsters and characters was the PM's guesses, drawn before
 - **Drawn by hand:** the hump and the face, the lumps (lit tops, dark seams), the skirt of flesh, the arms and the clawed hands (claws split by ink), the back's lumps up over the hump, the side's forward lean with the near hand reaching in front and the far hand in shade past it.
 - **The walk:** the mound bobs 1 px and its base, which stays on the ground, ripples 1 px (`shamble()`); the arms ride the bob, and in profile the near hand reaches 1 px further.
 - **6 colours and 31% ink, under SF2's range:** the user drew it in one brown with brown seams, so the seams stay brown, not ink.
+
+### Imp (`ch1_imp.py`)
+
+- **Design source:** `Imp *.png`: a small hovering devil with pale blue-teal skin, a big bald head, long pointed ears swept out from its sides, yellow eyes with black pupils, a wide toothy grin, a skinny body, clawed hands, dangling legs, two pairs of insect wings in white with lavender veins, its shadow apart on the ground.
+- **Kept from the base:** the hover (no feet on the ground, the shadow apart), the legs dangling, the wings spread from the back in two pairs, and the walk's timing. It is drawn far bigger than the fairy, at the user's proportions (the big head), so the overlap is well under the two-character range: nothing of the fairy's drawing is in it.
+- **Drawn by hand:** the bald dome and the ears (ink at their roots so they part from the head), the brows over the yellow eyes with their pupils turned in, the grin's teeth split by ink, the body, the bent arms with their claws, the legs, and the wings with a lavender vein down each (the far pair's tips in a greyer white in profile). The left wings are drawn and the right ones mirrored.
+- **The walk:** it bobs 1 px and its wings beat: the upper pair swing down level and the lower pair up.
 
