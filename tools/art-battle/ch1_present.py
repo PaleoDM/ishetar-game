@@ -29,6 +29,9 @@ CHARS = {
     "lemure": ("ch1_lemure", "Lemure", None, "the mud man (enemies/mud-man.png)"),
     "imp": ("ch1_imp", "Imp", None, "the demon (enemies/demon.png)"),
     "spined-devil": ("ch1_spined_devil", "Spined Devil", None, "the gargoyle (enemies/gargoyle.png)"),
+    "ogre-club": ("ch1_ogre_club", "Ogre Club", None, "the cyclops (enemies/cyclops.png)"),
+    "ogre-crossbow": ("ch1_ogre_crossbow", "Ogre Crossbow", None, "the cyclops (enemies/cyclops.png)"),
+    "ogre-mage": ("ch1_ogre_mage", "Ogre Mage", None, "the cyclops (enemies/cyclops.png)"),
 }
 
 
