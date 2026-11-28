@@ -873,3 +873,11 @@ The two drawing fixes are shared, so the Chapter 1 NPC (`PAL`) changes too: same
 - **Apart from the giant crocodile,** the other low four-legged beast: gold, arched and round-backed with antennae, against the crocodile's flat olive length.
 - **Walk:** the body rides 1 px up over the legs (front and back); in profile the legs shuffle a column. The sparks change places between A and B.
 - **Measured:** 6–7 colours, ink share 47–55% and cluster 1.9 px, inside SF2's range. Height 18–20, under the heroes' (a low beast), width 23.
+
+### Fire mephit (`mon_fire_mephit.py`), original
+
+- **Design:** `monsters.json` ("a cinder imp with a message to carry, and no wish to stay for the reply"; skirmisher, flying, flees at zero; Cinder Claws) and `c5-goldwarren.json` ("it spits a fistful of cinders and is gone up the shaft"; one is left blinded and spitting).
+- **The drawing:** a small imp of fire: a crest of three flame tongues, white-hot eyes and a toothy grin, an ember body (orange, lit to yellow and shaded to red by `mon_kit.light()`) with its arms in and legs tucked, little charcoal bat wings with a lit rib. Its message is a rolled cream scroll with a red seal, clutched in its right hand (the viewer's left from the front); in profile it's held to its chest as it flies forward, the crest flaring back and the legs trailing. It hovers over a small detached shadow.
+- **Layers:** the wings are their own layer behind the body, so the B frame can flap them: each B frame rides 1 px higher with the wings raised.
+- **Apart from Chapter 1's imp:** smaller, orange and yellow with charcoal wings, against the imp's red body and big crimson spread wings.
+- **Measured:** 7 colours, ink share 42–54%, cluster 2.0 px, height 20–21 (a small flyer).

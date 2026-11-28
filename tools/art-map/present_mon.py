@@ -328,6 +328,18 @@ MONSTERS = {
             "  SF2's Evil Beast (right) for size.",
         ],
     },
+    "fire-mephit": {
+        "name": "Fire Mephit", "study": "lesser-demon",
+        "note": "An original cinder imp: a crest of three flame tongues, white-hot eyes and a toothy grin, a small ember body with its legs tucked, little charcoal bat wings, and its message, a rolled scroll with a red seal, clutched in one hand. It hovers over a small shadow.",
+        "sources": [
+            "monsters.json: a cinder imp with a message to carry, and no wish to stay",
+            "  for the reply. Skirmisher, flying, flees at zero; Cinder Claws.",
+            "c5-goldwarren: it spits a fistful of cinders and is gone up the shaft. /",
+            "  One mephit is still in the cavern, blinded, backed against a wall.",
+            "The scroll is the message. Small, orange and charcoal-winged, apart from",
+            "  Chapter 1's imp (red, big crimson wings). SF2's Lesser Demon for size.",
+        ],
+    },
 }
 
 
