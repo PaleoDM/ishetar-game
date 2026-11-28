@@ -18,7 +18,9 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `npc_<id>.py` | The characters' 8 frames as keyed grids, one file each (`npc_meris.py`, ...; Chapters 2 and 3 from `npc_sprigg.py` on). Each writes `out/npc-<id>-map.png`; add a frame name to print it. |
 | `present_npc.py` | Their review sheets (`python3 -I present_npc.py meris` writes `.snaps/art/map/npc-meris-pass1.png`; `--all` writes every one; an entry can name another module, palette or `mon` prefix for a variant): sprite and base at 8x, 4x and 1x, grass, the old portrait where one exists, the canon and dialogue lines it was designed from, and the measure table. |
 | `mon_<id>.py` | The monsters' 8 frames as keyed grids, one file each. Chapter 1's are original designs; the cursed founders (`mon_cursed_sylvari.py`, `mon_cursed_solara.py`) are reskins on Taya, presented by `present_npc.py` with the base check. Each writes `out/mon-<id>-map.png`. |
-| `present_mon.py` | Their review sheets (`python3 -I present_mon.py hellhound` writes `.snaps/art/map/mon-hellhound-pass1.png`): sprite at 8x, 4x and 1x, grass, design lines, the measure table, and an SF2 enemy's map-size frames beside it for size study only. |
+| `present_mon.py` | Their review sheets (`python3 -I present_mon.py hellhound` writes `.snaps/art/map/mon-hellhound-pass1.png`; `--all` writes every one, Chapters 1–4): sprite at 8x, 4x and 1x, grass, design lines, the measure table, and an SF2 enemy's map-size frames beside it for size study only. |
+| `mon_kit.py` | Helpers for the Chapter 2–4 monsters: layers (`rows`, `sym`, `stack`), edits (`touch`, `cut`, `paste_rows`), the B frames (`legs`, `bob`), the light pass (`light`), texture (`mottle`, `streaks`) and the command line. |
+| `obj_cave_mouth.py` | The cave-mouth object draft for the Shrine Road's den (48×48, in the tile palette). Writes `out/obj-cave-mouth.png` and `.json` (palette, rows, placement) and `.snaps/art/map/obj-cave-mouth-draft1.png` (before and after on the real map). |
 | `present_upfix.py` | The winged up-view fix sheet (`azrael-winged-up-fix.png`): old against new up A and up B. |
 | `cmp.py` | Scratch check while drawing: base and Lyra frames side by side at 8x, 3x and 1x. |
 
@@ -737,3 +739,14 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **Coat:** a `mottle()` pass adds spots and shade dabs to the lit fur.
 - **Walk:** the side pair is a stride and a gather (1 px higher, the legs under it); the front and back pairs sink 1 px with a foot lifted.
 - **Measured:** 6–9 colours, ink share 40–45% and cluster 2.7 px, lighter on ink than SF2's heroes (broad tawny areas).
+
+## The cave mouth on the Shrine Road, draft 1 (`obj_cave_mouth.py`)
+
+The tile pass left the den entrance as a brown square beside a grey one: one `c` (cave floor) and one `X` (cave wall) per row at x 19–20, y 20–21, at the east end of the road between two rock outcrops (`.snaps/art/tiles/NIGHT-SUMMARY.md`, item 3).
+
+- **An object, not a tile.** A new tile would need a new terrain id and map char, and the maps are another lane's. So this is an object draft, as the brief allows.
+- **Placement (for the coder):** an entity on `shrine-road`, kind `object`, art `cave-mouth`, at `{x: 19, y: 20}`, drawn 48×48 from that cell's top-left over the four cells. The `den-mouth` spot (19, 20) then stands in the opening. The terrain under it stays `c` and `X`, so walking is unchanged. `out/obj-cave-mouth.json` holds the palette, the 48 rows and this placement. It isn't wired in: `objects.ts` and the map aren't this lane's.
+- **Drawn in the tile artist's style,** using `tools/art-tiles` read-only: the shared tile palette, their grass and cave-floor tiles for the ground, their `shade_balls` for the rock (the rock ramp `opqrs`, with bigger lumps so it reads as a crag rather than one more boulder), a 1 px ink outline as objects take, moss on the top rim, ink cracks, and a contact shadow on the grass.
+- **The drawing:** a rock mass with an arched opening facing west, toward the road. The dark deepens from the cave floor's brown at the lip to black at the back; a dark band runs under the overhang, with a lit lip on its edge. On the threshold, a scorch and a few outlined bones and a skull: the hellhounds' den.
+- **Colours:** 18 across the object, 8–14 in each 24×24 cell (the tile rule is at most 15 per tile).
+- **Seen:** on the real map with the exported tiles and their edges, before and after, at 2x, in the draft sheet.
