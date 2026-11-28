@@ -1,0 +1,247 @@
+{
+  "title": "Chapter 1, Help the Caldrows",
+  "flags": {
+    "alarm_sounded": "the gate alarm has already sounded"
+  },
+  "scenes": [
+    { "part": "Part 1. A morning in Ishetar" },
+    {
+      "key": "opening",
+      "title": "The opening: Ishetar from the monument",
+      "when": "Plays when a new game starts, before the town appears: a full-screen picture of the sea-star monument with the narration, then one line in town.",
+      "items": ["event:c1-opening"]
+    },
+    {
+      "key": "vig-vicas",
+      "title": "Vicas's clinic (Azrael drops by)",
+      "when": "Optional morning scene. Walk past the clinic in the south-west corner of town.",
+      "items": ["event:c1-vignette-vicas"]
+    },
+    {
+      "key": "vig-rooker",
+      "title": "Rooker and Sombra at the library",
+      "when": "Optional morning scene. Walk up to the library door in the north-east of town.",
+      "items": ["event:c1-vignette-rooker"]
+    },
+    {
+      "key": "vig-lyra",
+      "title": "Lyra's tea cart",
+      "when": "Optional morning scene. Walk past Lyra's tea cart, just south of Dirty Gerty's.",
+      "items": ["event:c1-vignette-lyra"]
+    },
+    {
+      "key": "vig-thump",
+      "title": "Thump and the autumn leaves",
+      "when": "Optional morning scene. Walk past Thump and the drying leaves below Dirty Gerty's.",
+      "items": ["event:c1-vignette-thump"]
+    },
+    {
+      "key": "signs",
+      "title": "Signs around town, and the barred north gate",
+      "when": "Optional. Read the signs outside Dirty Gerty's, the forge and the library; or walk to the north gate before Meris has been heard (the way is barred).",
+      "items": ["event:c1-sign-gerty", "event:c1-sign-forge", "event:c1-sign-library", "event:c1-leave-town-early"]
+    },
+    {
+      "key": "hrothgar-pre",
+      "title": "Hrothgar, before the gate battle",
+      "when": "Talk to Hrothgar at Dirty Gerty's before the gate battle.",
+      "items": ["event:c1-hrothgar-pre"]
+    },
+
+    { "part": "Part 2. The South Gate and Meris's plea" },
+    {
+      "key": "alarm",
+      "title": "The alarm at the South Gate",
+      "when": "Walk south toward the South Gate (at any time; no morning scene is needed). The bell rings and the party is moved outside the gate. The gate battle (B1) follows.",
+      "items": ["event:c1-gate-approach", "event:c1-alarm-script"]
+    },
+    {
+      "key": "b1-burst",
+      "title": "The spined devil bursts (during the gate battle)",
+      "when": "During the gate battle (B1), the moment the spined devil goes down.",
+      "items": ["event:c1-b1-burst"]
+    },
+    {
+      "key": "b1-defeat",
+      "title": "If the party falls at the gate",
+      "when": "Only if the whole party is beaten in the gate battle (B1). They get back up and the battle starts again.",
+      "items": ["event:c1-b1-defeat"]
+    },
+    {
+      "key": "gate-after",
+      "title": "After the gate battle: Kivan",
+      "when": "Right after the gate battle (B1) is won, at the South Gate.",
+      "items": [{ "event": "c1-b1-victory", "from": 0, "to": 1 }]
+    },
+    {
+      "key": "plea",
+      "title": "Meris's plea at Dirty Gerty's",
+      "when": "Straight after the gate scene: the party is moved to Dirty Gerty's door. This opens the north gate.",
+      "items": [{ "event": "c1-b1-victory", "from": 2, "to": 6 }]
+    },
+
+    { "part": "Part 3. The north gate and the shrine road" },
+    {
+      "key": "road-start",
+      "title": "Onto the shrine road",
+      "when": "The first time the party walks through the north gate onto the shrine road (open once Meris's plea has been heard).",
+      "items": ["event:c1-paths-start"]
+    },
+    {
+      "key": "road-signs",
+      "title": "Signs on the road",
+      "when": "Optional. Read the signpost at the fork and the one by the den path.",
+      "items": ["event:c1-sign-fork", "event:c1-sign-den"]
+    },
+    {
+      "key": "ogre",
+      "title": "The ogre's toll (a choice)",
+      "when": "Optional. Walk up to the ogre on the toll road, or talk to him. A three-way choice follows: pay in words, refuse and fight, or turn back.",
+      "items": ["event:c1-ogre-toll"]
+    },
+    {
+      "key": "ogre-after",
+      "title": "After beating the ogre",
+      "when": "Only if the player chose to fight the ogre and won.",
+      "items": ["event:c1-o1-victory"]
+    },
+    {
+      "key": "marker-1",
+      "title": "The first offering marker (a rest point)",
+      "when": "Talk to the first roadside offering marker, near the south end of the road. It rests the party. Every marker later uses these same lines.",
+      "items": ["event:c1-offering-1"]
+    },
+    {
+      "key": "den-before",
+      "title": "The Hellhound Den, before the battle",
+      "when": "Walk to the cave mouth east of the road. The den battle (B2) follows.",
+      "items": ["event:c1-den-enter"]
+    },
+    {
+      "key": "den-fae",
+      "title": "The Thornsong fae",
+      "when": "Right after the den battle (B2) is won.",
+      "items": [{ "event": "c1-b2-victory", "from": 0, "to": 0 }]
+    },
+    {
+      "key": "den-harvest",
+      "title": "Harvesting the hounds' hearts",
+      "when": "Straight after the fae leave.",
+      "items": [{ "event": "c1-b2-victory", "from": 1, "to": 3 }]
+    },
+    {
+      "key": "marker-2",
+      "title": "The second offering marker: Quetzi's boon",
+      "when": "Talk to the marker near the north end of the road, after the den is cleared. Plays once; the party is rested.",
+      "items": ["event:c1-offering-2-first"]
+    },
+    {
+      "key": "shrine-early",
+      "title": "Heading for the shrine too early",
+      "when": "Optional. Walk up the shrine steps before the den is cleared, or before the second marker has been visited. The party is turned back.",
+      "items": ["event:c1-oracle-not-den", "event:c1-oracle-not-boon"]
+    },
+
+    { "part": "Part 4. The Oracle's Shrine" },
+    {
+      "key": "shrine-arrival",
+      "title": "The cliff-top dais: Vessan",
+      "when": "Walk up the shrine steps once the den is cleared and Quetzi's boon is received. It ends on Azrael's strike, which starts the shrine battle (B3).",
+      "items": ["event:c1-oracle-go"]
+    },
+    {
+      "key": "vessan-phase2",
+      "title": "Vessan changes shape (during the shrine battle)",
+      "when": "During the shrine battle (B3), at the start of round 3.",
+      "items": ["event:c1-b3-phase2"]
+    },
+    {
+      "key": "vessan-down",
+      "title": "Vessan falls; the Caldrows are freed",
+      "when": "Right after the shrine battle (B3) is won. The rune of resolve is given.",
+      "items": [{ "event": "c1-b3-victory", "from": 0, "to": 3 }]
+    },
+    {
+      "key": "quetzi-mickell",
+      "title": "Quetzi explains; Mickell's trees",
+      "when": "Straight after, on the shrine dais. The party then carries Quetzi and the Caldrows home.",
+      "items": [{ "event": "c1-b3-victory", "from": 4, "to": 8 }]
+    },
+
+    { "part": "Part 5. Back in town: the surgery and Rowena" },
+    {
+      "key": "surgery-plan",
+      "title": "Sombra's plan, under the maple",
+      "when": "The party arrives at the maple in Thump's grove, with Quetzi, the Caldrows and Sombra.",
+      "items": [{ "event": "c1-b3-victory", "from": 9, "to": 11 }]
+    },
+    {
+      "key": "surgery-steps",
+      "title": "The five-step soul surgery",
+      "when": "Under the maple, one short scene per hero: Vicas (arcane), Thump (primal), Lyra (divine, with tea), Vicas (the surgeon's sight), Azrael (the soul-blade). Rooker watches.",
+      "items": [{ "event": "c1-b3-victory", "from": 12, "to": 20 }]
+    },
+    {
+      "key": "surgery-done",
+      "title": "The surgery is done",
+      "when": "Right after the fifth step. The party is rested and Sombra's relearner opens at the library.",
+      "items": [{ "event": "c1-b3-victory", "from": 21, "to": 24 }]
+    },
+    {
+      "key": "rowena",
+      "title": "Rowena's briefing, then the harbor picture",
+      "when": "Right after the surgery: the party is moved to the monument, where Lady Rowena briefs them. A full-screen picture of the harbor closes the chapter.",
+      "items": [{ "event": "c1-b3-victory", "from": 25, "to": 28 }]
+    },
+
+    { "part": "Part 6. Repeat visits and services" },
+    {
+      "key": "meris-wait",
+      "title": "Meris, while the Caldrows are still missing",
+      "when": "Talk to Meris at Dirty Gerty's after the plea, until the shrine is cleared.",
+      "items": ["event:c1-meris-wait"]
+    },
+    {
+      "key": "meris-after",
+      "title": "Meris, once they are home",
+      "when": "Talk to Meris at Dirty Gerty's after the shrine is cleared.",
+      "items": ["event:c1-meris-after"]
+    },
+    {
+      "key": "vespa",
+      "title": "Keeper Vespa and the lighthouse shrine",
+      "when": "Talk to Vespa, or the shrine, at the lighthouse temple in the middle of town. A Yes/No question: rest and save.",
+      "items": ["event:c1-vespa-rest"]
+    },
+    {
+      "key": "hrothgar-first",
+      "title": "Hrothgar at the forge, the first time",
+      "when": "Talk to Hrothgar after the gate battle, the first time. Then the blacksmith menu opens.",
+      "items": ["event:c1-hrothgar-first"]
+    },
+    {
+      "key": "hrothgar-later",
+      "title": "Hrothgar at the forge, later",
+      "when": "Talk to Hrothgar on any later visit. Then the blacksmith menu opens.",
+      "items": ["event:c1-hrothgar"]
+    },
+    {
+      "key": "sombra-first",
+      "title": "Sombra at the library, the first time",
+      "when": "Talk to Sombra at the library after the surgery, the first time. Then the relearner menu opens.",
+      "items": ["event:c1-sombra-first"]
+    },
+    {
+      "key": "sombra-later",
+      "title": "Sombra at the library, later",
+      "when": "Talk to Sombra on any later visit. Then the relearner menu opens.",
+      "items": ["event:c1-sombra"]
+    },
+    {
+      "key": "marker-again",
+      "title": "Offering markers, later visits",
+      "when": "Talk to the north offering marker again after its first scene. It only rests the party.",
+      "items": ["event:c1-offering-2"]
+    }
+  ]
+}
