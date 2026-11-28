@@ -54,7 +54,7 @@ export interface StoryHost {
   /** Story state changed: re-check entity and patch conditions, republish the panel. */
   refresh(): void;
   illustration(id: string): Promise<void>;
-  /** The end of the game: roll the credits and return to the title (D-129). Absent in headless hosts. */
+  /** The end of the game: roll the credits and return to the title (D-132). Absent in headless hosts. */
   ending?(): Promise<void>;
   field?: FieldHost;
   battle?: BattleHost;

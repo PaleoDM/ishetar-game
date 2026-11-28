@@ -327,7 +327,7 @@ Validation checks content against the catalog; boot checks the catalog against t
 | Battle | `Battle` | The grid battle: the turn loop on the rules engine, the command menus, aiming with area previews, enemy turns, cutaways, battle story events, the end-of-battle sequence. |
 | Cutaway | `Cutaway` | Plays one already-resolved action (D-009). Launched over the battle by contract. |
 | Cutscene | `Cutscene` | A full-screen illustration with narration (D-075). Launched over the field or a battle by a story action. |
-| Credits | `Credits` | The `ending` action's credits roll (D-129), then the title. |
+| Credits | `Credits` | The `ending` action's credits roll (D-132), then the title. |
 | Companion panel | `HudBoot`, `Hud` (second Phaser game) | Party cards and the turn order, fed only through `hudBus` (D-063). On the title and save-select screens it shows a quiet idle card (`mode: 'other'`) and no party. |
 
 Flow: **Title → Saves → Field** (New Game starts the field with the `newGame` trigger, Continue loads the slot and runs `enterMap`; B on Saves goes back to the title). **Field → (startBattle) → Battle ⇄ Cutaway → Field** with the result, which runs the encounter's `victory` or `defeat` event. Cutscenes play on top of whatever is running and return to it.
@@ -429,7 +429,7 @@ Run in order; each waits for the previous one (a `say` waits for the player's pr
 | `service` `{ service }` | Opens an NPC service: `rest`, `save`, `blacksmith`, `relearner` (§3.6). When an NPC's own `interact` event runs it, that NPC speaks the service's lines; run from anywhere else, the lines have no speaker. To give a service its own voice, `say` first and then `service`. | field |
 | `startBattle` `{ encounter }` | Ends the event and starts the battle; its `victory`/`defeat` events carry on. | field |
 | `illustration` `{ id }` | Plays an illustrated cutscene. | both |
-| `ending` | The end of the game (D-129): fades out, rolls the manifest's `credits` (`[{ heading?, lines }]`) in the Credits scene, then returns to the title. Ends the event; there is no end-of-game save. | field |
+| `ending` | The end of the game (D-132): fades out, rolls the manifest's `credits` (`[{ heading?, lines }]`) in the Credits scene, then returns to the title. Ends the event; there is no end-of-game save. | field |
 | `wait` `{ ms }` | A pause. | both |
 | `run` `{ event }` | Runs another event's actions (shared scripts). | both |
 | `spawnWave` `{ wave }`, `defeatTag` `{ tag }` | Battle choreography (reinforcements, a hive mind collapsing). | battle |

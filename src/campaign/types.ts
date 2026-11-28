@@ -702,7 +702,7 @@ export type StoryAction =
   | { do: 'service'; service: ServiceKind }
   | { do: 'startBattle'; encounter: string }
   | { do: 'illustration'; id: string }
-  /** The end of the game (D-129): rolls the manifest's credits, then returns to the title. It ends the event. */
+  /** The end of the game (D-132): rolls the manifest's credits, then returns to the title. It ends the event. */
   | { do: 'ending' }
   | { do: 'wait'; ms: number }
   /** Run another event's actions (shared scripts). */
@@ -759,7 +759,7 @@ export interface CampaignManifest {
   panelTitle: string;
   /** Music track ids by role: the title theme and the victory and level-up jingles (all optional). */
   music?: { title?: string; victory?: string; levelUp?: string };
-  /** The credits the `ending` story action rolls before the title (D-129). */
+  /** The credits the `ending` story action rolls before the title (D-132). */
   credits?: { heading?: string; lines: string[] }[];
 }
 

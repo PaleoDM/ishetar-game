@@ -1,4 +1,4 @@
-/** The `ending` story action and the manifest's credits (D-129): the runner hands the end to the host and stops; the schema takes both. */
+/** The `ending` story action and the manifest's credits (D-132): the runner hands the end to the host and stops; the schema takes both. */
 import { describe, expect, it } from 'vitest';
 import { ActionSchema, ManifestSchema } from '../campaign/schema';
 import { creditLines } from './credits';

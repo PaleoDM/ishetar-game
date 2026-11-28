@@ -100,7 +100,7 @@ const manifestCommon = {
   panelTitle: z.string().default(''),
   /** Audio the engine plays by role (D-114): the title theme and the two jingles, by track id (content/<id>/audio/music/). */
   music: z.strictObject({ title: Id.optional(), victory: Id.optional(), levelUp: Id.optional() }).optional(),
-  /** The credits the `ending` story action rolls (D-129): blocks of an optional heading and plain lines, in order. Absent: the ending goes straight to the title. */
+  /** The credits the `ending` story action rolls (D-132): blocks of an optional heading and plain lines, in order. Absent: the ending goes straight to the title. */
   credits: z.array(z.strictObject({ heading: z.string().min(1).optional(), lines: z.array(z.string().min(1)).min(1) })).optional(),
 };
 

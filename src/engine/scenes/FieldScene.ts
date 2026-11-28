@@ -536,7 +536,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     });
   }
 
-  /** The end of the game (D-129): fade out, then the credits scene takes over and returns to the title. */
+  /** The end of the game (D-132): fade out, then the credits scene takes over and returns to the title. */
   ending(): Promise<void> {
     return new Promise((resolve) => {
       this.cameras.main.fadeOut(900, 0, 0, 0);

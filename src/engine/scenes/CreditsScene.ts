@@ -1,5 +1,5 @@
 /**
- * CREDITS (D-129): the `ending` story action's last stop. The manifest's credit blocks scroll up over black, the title theme plays,
+ * CREDITS (D-132): the `ending` story action's last stop. The manifest's credit blocks scroll up over black, the title theme plays,
  * and the scene returns to the title when the last line has gone by (or on a tap or confirm held for a skip). There is no
  * end-of-game save: the player comes back to the title with their saves as they were.
  */
