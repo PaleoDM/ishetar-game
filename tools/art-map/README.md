@@ -670,7 +670,7 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **Layers:** the flames behind, then the body, then the sword arm and the fire hand, each outlined on its own. In profile the sword is held upright in front of his face and the fireball back at his hip.
 - **Assumption:** the stream drops his blackened spear (Verity's Edge, Kareth's relic), but his abilities name a sword, so the sprite carries the sword; the spear isn't drawn.
 - **Walk:** the front and back pairs bob 1 px with the feet swapped; the side pair is a stride and a pass.
-- **Measured:** 10 colours, ink share 44–52%, cluster 2.2 px. Height 24 with the flames.
+- **Measured:** 10 colours, ink share 44–52%, cluster 2.4 px. Height 24 with the flames.
 - `present_mon.py` entries may now set `mod` when the art id differs from the module name (not needed here: the sheet is `mon-lieutenant-pass1.png`, after the art id).
 
 ### Giant crocodile (`mon_giant_crocodile.py`)
@@ -686,7 +686,7 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **The drawing:** a python lying in two coils, banded in gold with ink either side of every band, its neck rising in an S to a wedge head with red eyes. The throat and the front of the neck show the cream belly; from behind, the crown and neck carry gold marks instead. In profile the coils lie low and the neck rises to a head facing forward, with a forked red tongue.
 - **Colour:** teal rather than grass green, so it reads on the grass tile at 1x (a first green pass blended into it). It shares only a coil with Solara the lamia, who has a woman's torso and a gold tail with dark diamonds.
 - **Sway:** it doesn't walk; each B frame sways the head and neck a column to the side (and back and up in profile) with the tongue drawn in.
-- **Measured:** 6–8 colours, ink share 41–44% (lighter on ink than SF2's heroes: the coils are broad), cluster 2.5 px.
+- **Measured:** 6–8 colours, ink share 41–44% (lighter on ink than SF2's heroes: the coils are broad), cluster 2.6 px.
 
 ### Greensong (`mon_greensong.py`), boss
 
