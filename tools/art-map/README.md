@@ -902,3 +902,26 @@ The Duchess's two other healers, who carry from Chapter 5 into Chapter 6, and Ch
 - **Staff:** a white crescent moon on a moon-grey shaft, its own layer, the hand closing over the shaft as another; from behind it's on the viewer's left; in profile the near arm (its own layer) holds it upright in front of her.
 
 **Measured:** silhouette IoU 0.69–0.77 and ink IoU 0.21–0.28 against Sarah r0, inside the range for two different SF2 characters (the ink sits under the p10 and over the minimum). 10 colours, ink share 49% (44–53), cluster 2.7 px (just over SF2's p90: the robe's broad blue), highlight L 248.
+
+### Father Assam (`npc_assam.py`)
+
+**Base:** Kazin, row 2 (the robed mage with a staff). The down and up pairs run low then high; the side pair is a stride then a pass.
+
+**Design sources:** `npcs.json` ("A priest of the Dawnfather, the Duchess's healer of the Sun. Bitter, and angrier than he should be."), canon-reference (S15), `c5-palace.json` ("The sun heals what the gods have not yet taken. Do not look at me."), `c6-canal.json` ("The censer drops from his hand"; "Horns push through his hood"; "the horns are only a priest's grey hair again"), the gear `assams-censer`.
+
+**Assumptions (no portrait):** a man past middle age; a saffron robe and hood with white trim after the game's placeholder palette for him (its hair is brown; the canal scene's grey hair wins); a short grey beard and heavy brows for the bitterness; the censer as his signature, carried in the hand Kazin leaves empty. The mace he fights with (`dawnfire-mace`) isn't drawn.
+
+**Kept from the base:** the robed build to the ground, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** a raised saffron hood with a white rim over the brow and deep shade inside at the cheeks, grey temples, heavy brows over 1×2 eyes, a short grey beard with a three-pixel mouth line in it. Kazin's bare blond head is gone. From behind the hood falls to a point between the shoulder blades over a white V.
+- **Robe:** saffron (lit by `mon_kit.light()`), a white V from the neck to a gold sun clasp at the breast and on below it, white cuffs, a gold rope belt, the hem belled a little in ink folds (belled further at the back to keep the back view clear of the base). Kazin's white collar and blue robe are gone.
+- **Censer:** gold, on a short chain from his right hand (the viewer's left from the front, the right from behind), a coal showing in its window; the hand and censer are one layer. In the B frames it swings a column out. In profile the near arm (its own layer) holds it out in front of him. Kazin's staff is gone.
+
+**Measured:** silhouette IoU 0.75–0.85 and ink IoU 0.26–0.31 against Kazin r2, inside the range for two different SF2 characters (the back view, first at 0.86, the range's p90, had its hem belled out; it now sits at 0.85). 8–9 colours, ink share 44% (39–49; under SF2's p10: the robe and hood are broad), cluster 3.1 px (over SF2's p90), highlight L 247.
+
+### Father Assam, boss form (`npc_assam.py`, `build_devil()`; art id `father-assam`)
+
+- **Design:** `monsters.json` ("The Duchess's healer of the Sun, bargained into a devil. He did all of it of his own free will."; boss, Dawnfire Mace and Infernal Pact) and `c6-canal.json` ("Horns push through his hood. His shadow stands up without him"; "The sun is a furnace. I serve a better one!").
+- **The drawing:** the priest's own eight frames, so the turn reads as the same man: two dark horns with a lit ridge pushed out through the hood's sides (in profile one curls forward over the brow), their own outlined layers riding the B frames' bob; the upper half of each eye burning yellow (`E`); `DEVIL_PAL` turns the saffron to devil's red, the skin ashen and the white trim to a scorched cream. Red follows the game's placeholder for the boss. The censer stays in his hand.
+- **Measured:** 10–12 colours, ink share 45% (40–50), cluster 2.8 px. Same base overlap as the priest (the horns only add pixels).
