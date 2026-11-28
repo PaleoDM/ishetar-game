@@ -50,6 +50,17 @@ MONSTERS = {
             "SF2's Cerberus (right) is shown for size only.",
         ],
     },
+    "divine-wisp": {
+        "name": "Divine Wisp", "study": "dark-smoke",
+        "note": "An original floating spark: a white core in pale gold light, tarnished at the edge and mossy with rot, Vessan's blue glow, two dark eyes; motes flicker around it. It bobs over a small detached shadow.",
+        "sources": [
+            "monsters.json: a spark of Vessan's rotten divinity. It mends its master, and",
+            "  hunts anything that threatens him. Flying; touch and mend.",
+            "storyboard B3: four sparks drift up to tend the elk; \"kill the healers first\".",
+            "c1-shrine: \"Four sparks of light drift up to tend it.\"",
+            "The rot and tarnish tie it to Vessan's palette; the eyes make it a hunter.",
+        ],
+    },
 }
 
 

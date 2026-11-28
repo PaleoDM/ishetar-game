@@ -451,3 +451,10 @@ The monsters are drawn from scratch, not reskinned. The enemy sheets' 24×24 fra
 - **The drawing:** dun mangy fur in two tones with ragged tufts where the hellhound has embers, red eyes, pink gums, bone fangs and claws, a hint of ribs, festering green drool.
 - **Two heads:** in the front view they sit side by side. In the back view, two pairs of ears. In profile the far head rides higher and further forward, laid behind the near one with its own ink.
 - **Measured:** 7 colours, height 19–22, cluster 2.8 px, ink share 40%. The size study is SF2's Cerberus.
+
+### Divine wisp (`mon_divine_wisp.py`)
+
+- **Design:** from `monsters.json` (a spark of Vessan's rotten divinity that mends its master and hunts anything that threatens him; it flies) and B3 in the storyboard and `c1-shrine.json` (four sparks drift up to tend the elk: kill the healers first).
+- **The drawing:** a white core in pale gold light, tarnished at the edge and mossy with rot (Vessan's own rot and tarnish), his blue glow, two dark eyes so it reads as a hunter, and flickering motes. In profile it streams a comet's tail of light.
+- **Flight:** the spark bobs 1 px over a small detached shadow, and the motes move between the A and B frames (a flicker). The back view is the front without its eyes.
+- **Measured:** 6 colours. Cluster 1.8 px and ink share 49%, both inside the heroes' p10–p90. Its area (138 px) is far under a hero's, as a small spark's should be.
