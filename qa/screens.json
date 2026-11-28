@@ -636,6 +636,15 @@
         "razr"
       ],
       "script": "ishetarPlaythrough"
+    },
+    {
+      "id": "ishetar-chapter2-playthrough",
+      "description": "Chapter 2 on the default campaign, played as a phone player plays it (tap-to-walk and Enter, no teleports) from a seeded end-of-Chapter-1 town: Pinto's cart (Not yet, then Set out), the Red Vale (the banner's dead, the crater stone), the village and Sprigg's oath, Pike Field, the obelisk and the skyrock, the pool and B4 with Sprigg as a guest, the night camp, the Braided Stream and B5, Kareth's rest and the ending. A flow test, not a balance test. Any stall fails the case.",
+      "url": "/?scene=field&map=ishetar-town&spot=monument&seed=7",
+      "profiles": [
+        "razr"
+      ],
+      "script": "ishetarChapter2Playthrough"
     }
   ]
 }

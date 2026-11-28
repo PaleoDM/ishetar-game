@@ -181,7 +181,7 @@ async function walk(s, target, { label = 'the walk', maxTaps = 40 } = {}) {
       const path = [];
       for (let c = end; c; c = prev.get(key(c[0], c[1]))) path.unshift(c);
       // the farthest tile of the route that is fully on screen (the goal itself is always tapped when it is)
-      const onScreen = ([x, y]) => x * T >= wv.x + 2 && (x + 1) * T <= wv.x + wv.width - 2 && y * T >= wv.y + 2 && (y + 1) * T <= wv.y + wv.height - 2;
+      const onScreen = ([x, y]) => x * T >= wv.x - 0.5 && (x + 1) * T <= wv.x + wv.width + 0.5 && y * T >= wv.y - 0.5 && (y + 1) * T <= wv.y + wv.height + 0.5;
       let pick = null;
       for (const c of path.slice(1)) if (onScreen(c)) pick = c;
       if (!pick) return { offscreen: true };
@@ -220,6 +220,8 @@ async function walkOn(s, target, opts = {}) {
   for (let i = 0; i < 12; i++) {
     const r = await walk(s, target, opts);
     if (r !== 'busy' || (await active(s, 'Battle'))) return r;
+    const at = await fieldInfo(s);
+    if (target.talk && Math.abs(at.x - target.talk[0]) + Math.abs(at.y - target.talk[1]) === 1) return 'busy'; // the talk we walked up for
     const texts = (await textsOnScreen(s)).slice(0, 3).join(' | ');
     (opts.seen ??= []).push(`${opts.label ?? 'walk'}: a scene started on the way at ${JSON.stringify(await fieldInfo(s))}: ${texts}`);
     if (opts.shotOnScene && i === 0) { await s.advance(3500); await s.shot(opts.shotOnScene); }
@@ -470,6 +472,104 @@ export const scripts = {
       await s.shot(shotName);
       await talkThrough(s, who);
     }
+  },
+
+  /**
+   * Chapter 2 as a player walks it, from a seeded end-of-Chapter-1 state (the flags the chapter's start needs; a jump, not a replay of
+   * Chapter 1): Pinto's cart in town ("Not yet", then "Set out"), the Red Vale (the banner's dead, the crater rune), the village and
+   * Sprigg's oath, Pike Field, the obelisk and the skyrock, the pool and B4 with Sprigg as a guest, the night camp, the Braided Stream and
+   * B5, Kareth's rest and the ending. Tap-to-walk and Enter only. Any stall (a blocked path, a softlock, a silent person) throws.
+   */
+  async ishetarChapter2Playthrough(s) {
+    // the route starts a new game, so the opening plays first (its picture, then one line in town); a player's Enter gets past it
+    await s.until(`window.game.scene.isActive('Cutscene') || window.game.scene.isActive('Field')`, { timeout: 60000, what: 'the opening or the town' });
+    await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 60);
+    await s.advance(600);
+    await s.eval(`import('/src/engine/session.ts').then((m) => { Object.assign(m.session.flags, { gate_cleared: true, plea_heard: true, oracle_cleared: true, surgery_begun: true, surgery_done: true, ch1_done: true }); ${FIELD}.refresh(); })`);
+    await s.advance(800);
+    await s.shot('01-town-after-chapter-1');
+    const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
+    const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
+
+    // ---- the cart: "Not yet" first, then "Set out"
+    need(await walk(s, { talk: [19, 14] }, { label: 'the walk to Pinto' }), ['talked', 'busy'], 'tapping Pinto at the cart did nothing');
+    await sawText('the send-off');
+    await s.shot('02-send-off');
+    await pressUntilText(s, 'Set out', 'the cart question');
+    await s.shot('03-cart-question');
+    await s.key('ArrowDown', { after: 300 });
+    await s.key('Enter', { after: 400 }); // Not yet
+    await talkThrough(s, 'Not yet at the cart');
+    need(await walk(s, { talk: [19, 14] }, { label: 'the walk back to Pinto' }), ['talked', 'busy'], 'tapping Pinto again did nothing');
+    await pressUntilText(s, 'Set out', 'the cart question, again');
+    await s.key('Enter', { after: 400 }); // Set out
+    await talkThrough(s, 'setting out', { stopOnBattle: false });
+    if ((await fieldInfo(s)).map !== 'red-vale') throw new Error(`setting out did not reach the Red Vale: ${JSON.stringify(await fieldInfo(s))}`);
+    await s.advance(3500);
+    await s.shot('04-red-vale-arrival');
+
+    // ---- the south road: the marker, the banner's dead, the crater stone
+    need(await walk(s, { talk: [10, 36] }, { label: 'the walk to the Vale marker', maxTaps: 40 }), ['talked', 'busy'], 'the Vale marker did nothing');
+    await talkThrough(s, 'the Vale marker');
+    const banner = await walk(s, { to: [12, 30] }, { label: 'the walk to the banner dead', maxTaps: 40 });
+    need(banner, ['busy', 'arrived'], 'the banner walk');
+    await sawText('the banner dead');
+    await s.shot('05-banner-dead');
+    await talkThrough(s, 'the banner dead');
+    need(await walkOn(s, { talk: [7, 24] }, { label: 'the walk to the crater stone', maxTaps: 60 }), ['talked', 'busy'], 'the crater stone did nothing');
+    await sawText("the crater stone", 4000);
+    await s.shot('06-crater-stone');
+    await talkThrough(s, 'the crater stone');
+
+    // ---- the village: the arrival, Sprigg's deal
+    const toVillage = await walkOn(s, { to: [25, 24] }, { label: 'the walk to the village road', maxTaps: 60 });
+    if (toVillage !== 'map:vegepygmy-village') throw new Error(`the village road did not lead to the village (${toVillage})`);
+    await talkThrough(s, 'the village arrival');
+    await s.shot('07-village');
+    need(await walkOn(s, { talk: [8, 8] }, { label: 'the walk to Sprigg', maxTaps: 40 }), ['talked', 'busy'], 'Sprigg did nothing');
+    await sawText("Sprigg's deal");
+    await s.shot('08-sprigg-deal');
+    await talkThrough(s, "Sprigg's deal");
+    need(await walkOn(s, { talk: [3, 6] }, { label: 'the walk to a young vegepygmy', maxTaps: 40 }), ['talked', 'busy'], 'the young vegepygmy said nothing');
+    await talkThrough(s, 'the young vegepygmy');
+    const leave = await walkOn(s, { to: [11, 12] }, { label: 'the walk out of the village', maxTaps: 40 });
+    if (leave !== 'map:red-vale') throw new Error(`the village exit did not lead to the Vale (${leave})`);
+
+    // ---- Pike Field: the devils, Kareth, the obelisk and the skyrock
+    const pike = await walk(s, { to: [12, 19] }, { label: 'the walk to Pike Field', maxTaps: 80 });
+    need(pike, ['busy', 'arrived'], 'the walk to Pike Field');
+    await sawText('Pike Field');
+    await s.shot('09-pike-field');
+    await talkThrough(s, 'Pike Field');
+    need(await walkOn(s, { talk: [15, 14] }, { label: 'the walk to the obelisk', maxTaps: 60 }), ['talked', 'busy'], 'the obelisk did nothing');
+    await sawText('the obelisk');
+    await s.shot('10-obelisk');
+    await talkThrough(s, 'the obelisk and the skyrock');
+    await s.shot('11-after-the-skyrock');
+
+    // ---- the pool, Sprigg joins, B4
+    const pool = await walk(s, { to: [12, 12] }, { label: 'the walk to the pool', maxTaps: 60 });
+    need(pool, ['busy', 'arrived'], 'the walk to the pool');
+    await sawText('the pool');
+    await s.shot('12-pool');
+    await pressThrough(s, 'the pool and Sprigg joining', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B4', { menuShot: '13-b4-hero-menu', endShot: '14-b4-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
+    await talkThrough(s, 'the Hollow victory and the night camp', { stopOnBattle: false, max: 200 });
+    await s.advance(800);
+    await s.shot('15-night-camp');
+
+    // ---- the Braided Stream, B5, Kareth's rest
+    const stream = await walk(s, { to: [12, 5] }, { label: 'the walk to the Braided Stream', maxTaps: 60 });
+    need(stream, ['busy', 'arrived'], 'the walk to the stream');
+    await sawText('the stream');
+    await s.shot('16-stream');
+    await pressThrough(s, 'the stream approach', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B5', { menuShot: '17-b5-hero-menu', endShot: '18-b5-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
+    await talkThrough(s, "Kareth's rest and the ending", { stopOnBattle: false, max: 300 });
+    await s.advance(3500);
+    await s.shot('19-chapter-2-end');
+    const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b4: !!m.session.flags.b4_done, b5: !!m.session.flags.b5_done, ch2: !!m.session.flags.ch2_done, guest: m.session.guest }))`);
+    if (!done.b4 || !done.b5 || !done.ch2 || done.guest) throw new Error(`Chapter 2 did not finish cleanly: ${JSON.stringify(done)}`);
   },
 
 };
