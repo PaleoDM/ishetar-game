@@ -1337,4 +1337,113 @@ export const scripts = {
     if (!done.b16 || !done.b17 || !done.ch9 || !done.hook || !done.rune || done.guest) throw new Error(`Chapter 9 did not finish cleanly: ${JSON.stringify(done)}`);
   },
 
+  /**
+   * Chapter 10 as a player walks it, from a seeded end-of-Chapter-9 library (the circle home, the party at level 9: a jump, not a replay of
+   * Chapters 1 to 9): the siege and its five walk-ups, the South Gate and B18 with Hrothgar, the dash, the pit and B19, Thump and the
+   * juggernaut's voice, the hull (two traps and the spore bloom), B20 Sallow, the epilogues, and spring under the maple through the
+   * credits to the title. Tap-to-walk and Enter only. Any stall (a blocked path, a softlock, a silent person) throws.
+   */
+  async ishetarChapter10Playthrough(s) {
+    await s.until(`window.game.scene.isActive('Cutscene') || window.game.scene.isActive('Field')`, { timeout: 60000, what: 'the opening or the town' });
+    await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 60);
+    await s.advance(600);
+    await s.eval(`Promise.all([import('/src/engine/session.ts'), import('/src/rules/index.ts')]).then(([m, r]) => { Object.assign(m.session.flags, { gate_cleared: true, plea_heard: true, oracle_cleared: true, surgery_begun: true, surgery_done: true, ch1_done: true, alarm_sounded: true, send_off_seen: true, ch2_started: true, oath_sworn: true, pinto_stays: true, pike_done: true, skyrock: true, b4_done: true, b5_done: true, ch2_done: true, bastions_open: true, lily_found: true, ford_ready: true, b6_done: true, satyrs_a_done: true, satyrs_b_done: true, gate_done: true, sombra_missing: true, ch3_done: true, b7_done: true, plan_made: true, b8_done: true, sombra_found: true, rootlink: true, ch4_done: true, ch5_hook: true, festival_on: true, joy_restored: true, ch5_go: true, b9_done: true, duchess_asked: true, b10_done: true, azrael_winged: true, ch5_done: true, ch6_hook: true, c6_arrived: true, passages_open: true, vicas_confessed: true, augury_done: true, b11_done: true, b12_done: true, duchess_back: true, duchess_spoke: true, ch6_done: true, ch7_hook: true, c7_aboard: true, assam_spoken: true, dagas_met: true, uthe_met: true, landed: true, bells_heard: true, harpies_done: true, dwarf_found: true, peryton_seen: true, fort_open: true, fort_seen: true, b13_done: true, logs_read: true, charts_read: true, buoy_seen: true, cellar_seen: true, cellar_done: true, survivors_ferried: true, pyre_lit: true, survivors_aboard: true, dusk_done: true, siege_begun: true, b14_done: true, dawn_seen: true, letter_read: true, syrgaul_named: true, archais_spoken: true, ch7_done: true, ch8_hook: true, c8_turned: true, c8_lit: true, c8_news: true, c8_banshee: true, b15_done: true, c8_home: true, c8_town_seen: true, c8_barons: true, c8_vicas_told: true, c8_mantle: true, c8_dogs: true, c8_morningstar: true, c8_tea: true, c8_dullahans: true, c8_pit_open: true, ch8_done: true, ch9_hook: true, b16_done: true, b17_done: true, c9_mindflayer: true, ch9_done: true, ch10_hook: true }); m.session.party = m.session.party.map((h) => r.newHeroProgress(h.id, 9)); m.session.heroArt = { azrael: 'azrael-winged', rooker: 'rooker-arm' }; m.session.vars['stage:ishetar-town'] = 4; ${FIELD}.refresh(); })`);
+    await s.advance(800);
+    const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
+    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
+    const typing = { tolerance: { maxDiffRatio: 0.006 } };
+    const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
+    const talkTo = async (label, at, shotName, maxTaps = 80) => {
+      need(await walkOn(s, { talk: at }, { label: `the walk to ${label}`, maxTaps }), ['talked', 'busy'], `${label} said nothing`);
+      await sawText(label, 3500);
+      if (shotName) await s.shot(shotName, typing);
+    };
+    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName, typing); await s.key('Enter', { after: 400 }); };
+    const onMap = async (map, what) => { await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === '${map}'`, { timeout: 15000, what }); await s.advance(800); };
+
+    // ---- the circle in the library: the siege is told on arrival
+    await s.eval(`void ${FIELD}.fire({ on: 'enterMap', map: 'ishetar-town' })`); // not awaited: the arrival waits for Enter
+    await talkThrough(s, 'the siege arrival', { max: 60 });
+    await s.shot('01-arrive', typing);
+
+    // ---- the walk-ups: Meris, Rowena, Drev, the creeper, the gate (not yet), the North Gate and the East wall
+    await talkTo('Meris', [22, 8], '02-meris');
+    await talkThrough(s, 'Meris');
+    await talkTo('Rowena', [18, 14], '03-rowena');
+    await talkThrough(s, 'Rowena and the plan', { max: 80 });
+    await talkTo('Drev', [19, 13]);
+    await talkThrough(s, 'Drev');
+    await talkTo('the creeper', [27, 16], '04-creeper');
+    await talkThrough(s, "Thump's mind-link", { max: 100 });
+    await talkTo('Hrothgar at the gate', [14, 21], '05-gate-wait');
+    await talkThrough(s, 'the gate waits', { max: 60 });
+    await talkTo('Vero', [17, 5], '06-vero');
+    await talkThrough(s, 'Vero');
+    await talkTo('Sombra', [13, 5]);
+    await talkThrough(s, 'Sombra');
+    await talkTo('the militia', [26, 10], '07-east');
+    await talkThrough(s, 'the East wall');
+
+    // ---- the South Gate: Hrothgar opens it, and B18 begins
+    need(await walkOn(s, { talk: [14, 21] }, { label: 'the walk back to the gate', maxTaps: 80 }), ['talked', 'busy'], 'Hrothgar said nothing');
+    await ask('open the gate?', '08-gate-question');
+    await pressThrough(s, 'the gate', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B18', { menuShot: '09-b18-hero-menu', menuTolerance: tolerant, endShot: '10-b18-end', endTolerance: tolerant });
+    await talkThrough(s, 'the juggernaut rises and the dash', { stopOnBattle: false, max: 200 });
+    await onMap('siege-field', 'the battlefield');
+    await s.shot('11-battlefield', typing);
+
+    // ---- the pit, the roots, and B19
+    await talkTo('Hrothgar in the pit', [12, 10], '12-pit');
+    await talkThrough(s, 'Hrothgar in the pit');
+    need(await walkOn(s, { talk: [13, 8] }, { label: 'the walk to the awakened trees', maxTaps: 80 }), ['talked', 'busy'], 'the trees said nothing');
+    await ask('into the roots?', '13-roots-question');
+    await pressThrough(s, 'the roots', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B19', { menuShot: '14-b19-hero-menu', menuTolerance: tolerant, endShot: '15-b19-end', endTolerance: tolerant });
+    await talkThrough(s, 'Lay on Hands', { stopOnBattle: false, max: 120 });
+    await onMap('siege-field', 'the battlefield after the roots');
+    await s.shot('16-lay-on-hands', typing);
+
+    // ---- the juggernaut's voice, and the way in
+    await talkTo('the hull', [11, 14], '17-voice');
+    await talkThrough(s, "Thump and the juggernaut's voice", { max: 120 });
+    need(await walkOn(s, { talk: [11, 14] }, { label: 'the walk back to the hull', maxTaps: 40 }), ['talked', 'busy'], 'the hull said nothing');
+    await ask('into the juggernaut?', '18-hull-question');
+    await talkThrough(s, 'the way in', { max: 60 });
+    await onMap('juggernaut-hull', 'the hull');
+    await s.shot('19-hull', typing);
+
+    // ---- the hall: the barred door, two traps, the bloom, a rest, and the command door
+    await talkTo('the door before the traps', [10, 1]);
+    await talkThrough(s, 'the barred door');
+    await talkTo('the west trap', [3, 9], '20-trap-west');
+    await talkThrough(s, 'the west trap');
+    await talkTo('the east trap', [18, 9]);
+    await talkThrough(s, 'the east trap');
+    await talkTo('the spore bloom', [3, 3], '21-spore');
+    await talkThrough(s, 'the spore bloom');
+    await talkTo('the offering', [11, 3]);
+    await talkThrough(s, 'the rest');
+    need(await walkOn(s, { talk: [10, 1] }, { label: 'the walk to the command door', maxTaps: 80 }), ['talked', 'busy'], 'the command door said nothing');
+    await ask('command door?', '22-door-question');
+    await pressThrough(s, 'the command deck', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B20', { menuShot: '23-b20-hero-menu', menuTolerance: tolerant, endShot: '24-b20-end', endTolerance: tolerant });
+
+    // ---- the ending: the epilogues, spring, and under the maple, through the credits to the title
+    await talkThrough(s, 'Sallow, Ellie and the epilogues', { stopOnBattle: false, max: 400 });
+    await onMap('ishetar-town', 'the town in spring');
+    await s.shot('25-spring', typing);
+    await talkTo('the maple', [5, 9], '26-maple');
+    await ask('under the maple?', '27-maple-question');
+    await pressThrough(s, 'the closing picture', async () => await active(s, 'Credits'), 80);
+    await s.advance(3000);
+    await s.shot('28-credits', typing);
+    await s.key('Enter');
+    await s.until(`window.game.scene.isActive('Title')`, { timeout: 90000, what: 'the title after the credits' });
+    await s.advance(2000);
+    await s.shot('29-title');
+    const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b18: !!m.session.flags.b18_done, b19: !!m.session.flags.b19_done, b20: !!m.session.flags.b20_done, peace: !!m.session.flags.c10_peace, ch10: !!m.session.flags.ch10_done, seed: m.session.bag['myreshade-seed'], guest: m.session.guest }))`);
+    if (!done.b18 || !done.b19 || !done.b20 || !done.peace || !done.ch10 || done.seed !== 1 || done.guest) throw new Error(`Chapter 10 did not finish cleanly: ${JSON.stringify(done)}`);
+  },
+
 };

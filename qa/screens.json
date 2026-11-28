@@ -708,6 +708,15 @@
         "razr"
       ],
       "script": "ishetarChapter9Playthrough"
+    },
+    {
+      "id": "ishetar-chapter10-playthrough",
+      "description": "Chapter 10 on the default campaign, played as a phone player plays it (tap-to-walk and Enter, no teleports) from a seeded end-of-Chapter-9 library with the party at level 9: the siege and its five walk-ups, the South Gate and B18 with Hrothgar, the dash, the pit and B19, Thump and the juggernaut's voice, the hull's traps and spore bloom, B20 Sallow, the epilogues, and spring under the maple through the credits to the title. A flow test, not a balance test. Any stall fails the case.",
+      "url": "/?scene=field&map=ishetar-town&spot=library-door&seed=7",
+      "profiles": [
+        "razr"
+      ],
+      "script": "ishetarChapter10Playthrough"
     }
   ]
 }
