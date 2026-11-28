@@ -1,0 +1,37 @@
+[
+  {
+    "id": "c1-opening",
+    "art": "monument-sea-star",
+    "motion": "pan-up",
+    "narration": [
+      {
+        "text": "Autumn, 1136 TA. Fifty-four years since a stubborn colony put down roots on the wild Ekkorai coast."
+      },
+      {
+        "text": "High above the misty cliffs, five heroes of granite stand locked against a sea star, and look down at what they started."
+      },
+      {
+        "text": "Ishetar has grown strong. Strong enough to dream of standing on its own."
+      },
+      {
+        "text": "But the Empire's princes have gone to war, and the supply ships have stopped coming."
+      }
+    ]
+  },
+  {
+    "id": "c1-rowena-harbor",
+    "art": "harbor-meat-cart",
+    "motion": "none",
+    "narration": [
+      {
+        "text": "Lady Rowena stands at the harbor wall beside a loaded cart. The bay is empty of sails."
+      },
+      {
+        "text": "First frost has touched the maple. The Empire has turned inward."
+      },
+      {
+        "text": "Ishetar will have to make its own friends before winter."
+      }
+    ]
+  }
+]

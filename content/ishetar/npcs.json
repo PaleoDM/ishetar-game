@@ -1,0 +1,120 @@
+[
+  {
+    "id": "meris",
+    "name": "Meris",
+    "art": "meris",
+    "description": "A Caldrow mother and a quick, curious mind. Her family went north for a cure and did not come back. She later learns magic from Rooker."
+  },
+  {
+    "id": "talene",
+    "name": "Talene",
+    "art": "talene",
+    "description": "A Caldrow woman, steady and tired, who keeps the children together."
+  },
+  {
+    "id": "kivan",
+    "name": "Kivan",
+    "art": "kivan",
+    "description": "A nine-year-old Caldrow, stung by an imp at the gate and trying to be brave about it."
+  },
+  {
+    "id": "ellie",
+    "name": "Ellie",
+    "art": "ellie",
+    "description": "An infant aasimar with a strange birthmark. Divine magic stirs her."
+  },
+  {
+    "id": "gertrude",
+    "name": "Gertrude",
+    "art": "gertrude",
+    "description": "Keeps Dirty Gerty's, the tavern by the South Gate. Gruff, warm, and knows everyone's tab."
+  },
+  {
+    "id": "sombra",
+    "name": "Sombra",
+    "art": "sombra",
+    "services": [
+      "relearner"
+    ],
+    "description": "A tabaxi librarian at the mage academy and Rooker's foil. Precise, amused, and always counting overdue books. The relearner: she helps heroes recall what they have learned."
+  },
+  {
+    "id": "hrothgar",
+    "name": "Hrothgar",
+    "art": "hrothgar",
+    "services": [
+      "blacksmith"
+    ],
+    "description": "A retired dwarf general, founder of Ishetar, a fixture at Dirty Gerty's. He fits gear and runes."
+  },
+  {
+    "id": "vespa",
+    "name": "Keeper Vespa",
+    "art": "vespa",
+    "services": [
+      "rest",
+      "save"
+    ],
+    "description": "Keeper of the lighthouse and its temple of Pelor. The shrine where the party rests and saves."
+  },
+  {
+    "id": "minor-key",
+    "name": "Minor Key",
+    "art": "minor-key",
+    "description": "A Thornsong agent, not mostly fae, poisoned in the hounds' den. Courteous to a fault, and careful never to owe anyone."
+  },
+  {
+    "id": "major-chord",
+    "name": "Major Chord",
+    "art": "major-chord",
+    "description": "Minor Key's partner in the Thornsong. Quieter and blunter."
+  },
+  {
+    "id": "vessan",
+    "name": "Vessan",
+    "art": "vessan",
+    "description": "A celestial champion left alone so long it rotted. Gaunt, eyes of light, patient and wrong."
+  },
+  {
+    "id": "quetzi",
+    "name": "Quetzi",
+    "art": "quetzi",
+    "description": "A couatl, the shrine's guardian, dying as its well of divinity leaks. Formal, warm, tired."
+  },
+  {
+    "id": "dalrick",
+    "name": "Dalrick",
+    "art": "dalrick",
+    "description": "A captive Caldrow, bound at the dais. Dazed and grateful."
+  },
+  {
+    "id": "bran",
+    "name": "Bran",
+    "art": "bran",
+    "description": "A captive Caldrow, bound at the dais. Says little."
+  },
+  {
+    "id": "jora",
+    "name": "Jora",
+    "art": "jora",
+    "description": "A captive Caldrow who later shadows Azrael with a machete and runs the quartermaster's store."
+  },
+  {
+    "id": "mickell",
+    "name": "Mickell",
+    "art": "mickell",
+    "description": "A young Caldrow who can feel the trees, and will one day find his own elemental magic."
+  },
+  {
+    "id": "rowena",
+    "name": "Lady Rowena",
+    "art": "rowena",
+    "description": "A paladin of the Lawbearer, a daughter of the late Emperor, and Ishetar's voice to the Empire."
+  },
+  {
+    "id": "ogre",
+    "name": "Ogre",
+    "art": "ogre",
+    "description": "One of the ogres of the hunting paths, branded with celestial and infernal marks. Wants his toll."
+  }
+]

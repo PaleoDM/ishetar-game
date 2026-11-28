@@ -1,0 +1,57 @@
+[
+  {
+    "id": "c1-offering-flower",
+    "lines": [
+      {
+        "text": "A weathered marker stands beside the shrine path, a shallow bowl at its foot."
+      },
+      {
+        "speaker": "thump",
+        "text": "Someone has left offerings here for years. I'll add mine."
+      },
+      {
+        "text": "Thump lays a single flower in the bowl."
+      }
+    ]
+  },
+  {
+    "id": "c1-offering-quetzi",
+    "lines": [
+      {
+        "speaker": "quetzi",
+        "text": "...Travelers. Please. Hurry."
+      },
+      {
+        "speaker": "quetzi",
+        "text": "I am held, and I am failing. The well is leaking. The ones you seek are close."
+      },
+      {
+        "speaker": "lyra",
+        "text": "We're coming. Hold on."
+      }
+    ]
+  },
+  {
+    "id": "c1-offering-boon",
+    "lines": [
+      {
+        "speaker": "quetzi",
+        "text": "Take this. It is not much. Use it when it matters most."
+      },
+      {
+        "text": "A warmth settles over Lyra. She has Quetzi's boon: one blessing, kept for when it is needed."
+      }
+    ]
+  },
+  {
+    "id": "c1-marker-rest",
+    "lines": [
+      {
+        "text": "The marker's bowl is still warm with offerings. A quiet falls over the party."
+      },
+      {
+        "text": "Rested. Health and Mana restored."
+      }
+    ]
+  }
+]

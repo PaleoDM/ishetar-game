@@ -1,0 +1,99 @@
+[
+  {
+    "id": "c1-surgery-start",
+    "lines": [
+      {
+        "text": "Beneath the maple, the couatl lies on a bed of leaves. The hearts glow in a ring around her."
+      },
+      {
+        "speaker": "sombra",
+        "text": "Step one. Arcane. Vicas, trace the weave. Slowly."
+      },
+      {
+        "speaker": "rooker",
+        "text": "I'm not in the order. Of course I'm not. I'll watch the borders."
+      }
+    ]
+  },
+  {
+    "id": "c1-surgery-1",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "Left thread. Right thread. Cross at the base. Steady hands, old man."
+      },
+      {
+        "text": "The weave of arcane power settles into place."
+      }
+    ]
+  },
+  {
+    "id": "c1-surgery-2",
+    "lines": [
+      {
+        "speaker": "thump",
+        "text": "Primal now. Come up through the roots. The maple knows you, little one."
+      },
+      {
+        "text": "Green warmth rises through the ground and into the couatl's wounds."
+      }
+    ]
+  },
+  {
+    "id": "c1-surgery-3",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "Divine. Warm tea first. A cup for the healer, a cup for the healed."
+      },
+      {
+        "text": "Lyra's light is soft and slow. The hearts burn bright."
+      }
+    ]
+  },
+  {
+    "id": "c1-surgery-4",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "Now the cut. I can see where the pain lives."
+      },
+      {
+        "text": "Vicas guides the light into what was broken, and closes it behind him."
+      }
+    ]
+  },
+  {
+    "id": "c1-surgery-5",
+    "lines": [
+      {
+        "speaker": "azrael",
+        "text": "The soul-blade. I'll go in as lightly as I can."
+      },
+      {
+        "text": "A psychic edge slides across the last of the leak and seals it."
+      }
+    ]
+  },
+  {
+    "id": "c1-surgery-done",
+    "lines": [
+      {
+        "speaker": "quetzi",
+        "text": "It is closed. I am whole. I did not think I would say so."
+      },
+      {
+        "speaker": "lyra",
+        "text": "You'll mend in the bakery ovens. Warm, and no one asks questions."
+      },
+      {
+        "speaker": "sombra",
+        "text": "I can help whoever wants to relearn their craft, now that this is done."
+      },
+      {
+        "speaker": "rooker",
+        "text": "A practical use for a ritual. At last."
+      }
+    ]
+  }
+]

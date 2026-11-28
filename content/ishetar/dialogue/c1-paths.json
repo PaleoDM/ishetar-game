@@ -1,0 +1,61 @@
+[
+  {
+    "id": "c1-paths-start",
+    "lines": [
+      {
+        "speaker": "thump",
+        "text": "The shrine road floods in the open. The hunting paths run over the cliffs. I know them."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Do the paths know you?"
+      },
+      {
+        "speaker": "thump",
+        "text": "Oh, they're old friends. Mind the roots, they like to trip the proud."
+      }
+    ]
+  },
+  {
+    "id": "c1-ogre-toll",
+    "lines": [
+      {
+        "speaker": "ogre",
+        "text": "Halt. This is the toll road. We want a toll."
+      },
+      {
+        "speaker": "vicas",
+        "text": "How much?"
+      },
+      {
+        "speaker": "ogre",
+        "text": "Two. Two of you. Pick."
+      },
+      {
+        "speaker": "azrael",
+        "text": "That's not a price, that's a threat."
+      },
+      {
+        "speaker": "ogre",
+        "text": "Same thing, small one."
+      }
+    ]
+  },
+  {
+    "id": "c1-ogre-after",
+    "lines": [
+      {
+        "speaker": "ogre",
+        "text": "Ow. You hit hard. ...The brands on us were not our idea."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Brands? Hm. Celestial. Infernal. Both. That should not be possible."
+      },
+      {
+        "speaker": "thump",
+        "text": "Let's keep that thought and keep walking."
+      }
+    ]
+  }
+]

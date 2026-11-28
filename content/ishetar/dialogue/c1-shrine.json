@@ -1,0 +1,79 @@
+[
+  {
+    "id": "c1-shrine-arrival",
+    "lines": [
+      {
+        "text": "On the cliff-top dais, the Caldrows are bound in a ring around a great, wounded couatl."
+      },
+      {
+        "speaker": "vessan",
+        "text": "Visitors. How tiresome. I only wanted the child."
+      },
+      {
+        "speaker": "rooker",
+        "text": "You came all this way for an infant? Tell me why. I'm quite curious."
+      },
+      {
+        "speaker": "vessan",
+        "text": "The well must break. The land should be soaked in what I was, not what I became."
+      },
+      {
+        "speaker": "lyra",
+        "text": "(softly) Vicas. The ropes. Now."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Now."
+      }
+    ]
+  },
+  {
+    "id": "c1-vessan-phase2",
+    "lines": [
+      {
+        "speaker": "vessan",
+        "text": "Enough. I was a champion before your grandmothers were born."
+      },
+      {
+        "text": "Vessan's shape tears and unfolds into a vast elk. Four sparks of light drift up to tend it."
+      },
+      {
+        "speaker": "lyra",
+        "text": "The sparks are healing it! Take them first!"
+      }
+    ]
+  },
+  {
+    "id": "c1-vessan-defeat",
+    "lines": [
+      {
+        "speaker": "vessan",
+        "text": "So. That is all it takes."
+      },
+      {
+        "text": "The light leaves Vessan's eyes. A small rune glimmers where it fell."
+      }
+    ]
+  },
+  {
+    "id": "c1-shrine-after",
+    "lines": [
+      {
+        "speaker": "dalrick",
+        "text": "We thought no one would come."
+      },
+      {
+        "speaker": "bran",
+        "text": "Thank you."
+      },
+      {
+        "speaker": "jora",
+        "text": "Is that the soul-blade? The one who struck first? ...Can you teach me?"
+      },
+      {
+        "speaker": "azrael",
+        "text": "Later. After we help her."
+      }
+    ]
+  }
+]

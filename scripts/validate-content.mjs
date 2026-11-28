@@ -24,7 +24,7 @@ function readFolder(id, parseErrors) {
   for (const p of walk(dir)) {
     const rel = relative(dir, p).split(sep).join('/');
     if (!rel.endsWith('.json')) {
-      if (!rel.startsWith('art/') && !rel.endsWith('.DS_Store')) parseErrors.push(`${rel}: not a .json file (content folders hold JSON; art packs live in art/)`);
+      if (!rel.startsWith('art/') && !rel.endsWith('.DS_Store') && !rel.endsWith('/README.md')) parseErrors.push(`${rel}: not a .json file (content folders hold JSON; art packs live in art/)`);
       continue;
     }
     try {

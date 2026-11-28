@@ -1,0 +1,69 @@
+[
+  {
+    "id": "c1-den-before",
+    "lines": [
+      {
+        "speaker": "thump",
+        "text": "The ground's wrong here. Something mean has made a home."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Dogs. Big ones. I smell them."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Stay close. Spread out when it starts."
+      }
+    ]
+  },
+  {
+    "id": "c1-den-fae",
+    "lines": [
+      {
+        "speaker": "minor-key",
+        "text": "Please, no more blades. We were only passing through. The bites were not kind."
+      },
+      {
+        "speaker": "lyra",
+        "text": "You're poisoned. Hold still."
+      },
+      {
+        "speaker": "major-chord",
+        "text": "We are the Thornsong. Do not owe us. We would rather owe you nothing, too."
+      },
+      {
+        "speaker": "minor-key",
+        "text": "Vessan was once a champion of the Archeart. Remember that when you see what it is now."
+      },
+      {
+        "speaker": "major-chord",
+        "text": "Take the hounds' hearts. That shrine will want a flame that burns holy."
+      },
+      {
+        "speaker": "minor-key",
+        "text": "We will speak well of Ishetar when we are asked."
+      }
+    ]
+  },
+  {
+    "id": "c1-den-harvest",
+    "lines": [
+      {
+        "speaker": "thump",
+        "text": "Steady. Cut along the sternum. There. Oh, look at that."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Clean work. Wrap them. They'll stay warm a while."
+      },
+      {
+        "speaker": "rooker",
+        "text": "I'd like it noted that I do not enjoy this part."
+      },
+      {
+        "speaker": "thump",
+        "text": "Noted. Next time you can hold the lantern."
+      }
+    ]
+  }
+]
