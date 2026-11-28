@@ -6,11 +6,11 @@ import { campaign, setActiveCampaign, tuning } from '../../src/campaign/index.ts
 import { compileCampaign } from '../../src/campaign/compile.ts';
 import { createBattle, createRng, newHeroProgress, runEnemyTurn, startNextTurn } from '../../src/rules/index.ts';
 
-/** Compile a campaign from raw files and make it active. Returns { errors } (campaign null if it does not compile). */
+/** Compile a campaign from raw files and make it active. Returns { ok, stub, building, status, errors }. Only a playable campaign is made active: a stub or a building campaign (status "building") is reported, never run. */
 export function loadCampaign(id, files, catalog) {
   const r = compileCampaign(id, files, catalog);
   if (r.campaign) setActiveCampaign(r.campaign);
-  return { ok: !!r.campaign, stub: !!r.stub, errors: r.errors, warnings: r.warnings };
+  return { ok: !!r.campaign, stub: !!r.stub, building: !!r.building, status: r.status, errors: r.errors, warnings: r.warnings };
 }
 
 export const activeCampaign = () => campaign();

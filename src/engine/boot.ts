@@ -52,8 +52,9 @@ export async function boot(): Promise<void> {
   settings.attach(browserStorage());
   setTypingSpeed(() => CHARS_PER_TICK[settings.get().textSpeed]);
   const id = await pickCampaign(route.campaign);
-  if (!id) return showErrors('No playable campaign', [route.campaign ? `content/${route.campaign}/ is missing or a stub` : 'every campaign folder is a stub or fails to compile']);
+  if (!id) return showErrors('No playable campaign', [route.campaign ? `content/${route.campaign}/ is missing or a stub` : 'every campaign folder is a stub, still being built or fails to compile']);
   const loaded = await loadCampaign(id);
+  if (loaded.status === 'stub' || loaded.status === 'building') return showErrors('Campaign not playable yet', [`content/${id}/ is ${loaded.status === 'stub' ? 'a stub' : 'still being built (status "building")'}; set its status to "playable" to boot it`]);
   if (!loaded.campaign || !loaded.catalog) return showErrors(`Campaign "${id}" does not compile`, loaded.errors);
   for (const w of loaded.warnings) console.warn(`[ishetar] content: ${w}`);
   setActiveCampaign(loaded.campaign);

@@ -77,7 +77,7 @@ const LegendSchema = z.record(z.string().length(1), Id);
 // Singletons: campaign.json, rules.json, movement.json
 // ---------------------------------------------------------------------------------------------
 
-/** A campaign folder that exists but isn't built yet: only campaign.json, never compiled or played. */
+/** A campaign folder that exists but isn't built yet: only campaign.json (and its art pack), never compiled or played. */
 export const StubManifestSchema = z.strictObject({
   id: Id,
   name: z.string().min(1),
@@ -86,8 +86,8 @@ export const StubManifestSchema = z.strictObject({
   notes: z.string().default(''),
 });
 
-export const ManifestSchema = z.strictObject({
-  status: z.literal('playable').default('playable'),
+/** The fields a campaign manifest has in every status. */
+const manifestCommon = {
   id: Id,
   name: z.string().min(1),
   formatVersion: z.literal(1),
@@ -96,6 +96,11 @@ export const ManifestSchema = z.strictObject({
   partySize: z.number().int().min(1).max(8),
   guestSeats: z.number().int().min(0).max(2),
   panelTitle: z.string().default(''),
+};
+
+export const ManifestSchema = z.strictObject({
+  status: z.literal('playable').default('playable'),
+  ...manifestCommon,
   start: z.strictObject({
     map: Id,
     spot: Id,
@@ -105,6 +110,22 @@ export const ManifestSchema = z.strictObject({
   }),
   defeatSpot: z.strictObject({ map: Id, spot: Id }),
 });
+
+/**
+ * A campaign folder that is being built (architecture 3.2): whatever content exists is fully validated
+ * and compiled, but the folder is never booted as the default campaign and never counts as playable.
+ * It has no `start` or `defeatSpot` (nowhere to start yet); art ids it points at may not be drawn yet.
+ * Setting the status to "playable" turns every one of those allowances into an error.
+ */
+export const BuildingManifestSchema = z.strictObject({
+  status: z.literal('building'),
+  ...manifestCommon,
+  notes: z.string().default(''),
+});
+
+/** Every campaign status, in the order a folder moves through them. */
+export const CAMPAIGN_STATUSES = ['stub', 'building', 'playable'] as const;
+export type CampaignStatus = (typeof CAMPAIGN_STATUSES)[number];
 
 const AiProfileSchema = z.strictObject({
   damage: z.number(),

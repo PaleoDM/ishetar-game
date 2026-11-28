@@ -149,6 +149,7 @@ if (bal) {
   md.push('## Balance', '', '| Campaign / encounter | Result | Win rate (95% CI) | Target | Rounds | KOs | HP left (wins) |', '| --- | --- | --- | --- | --- | --- | --- |');
   for (const c of bal.campaigns) {
     if (c.stub) md.push(`| ${c.id} | stub | | no encounters yet | | | |`);
+    if (c.building) md.push(`| ${c.id} | building | | not playable, not run | | | |`);
     for (const r of c.encounters) {
       const s = r.summary, p = (x) => `${(x * 100).toFixed(0)}%`;
       md.push(`| ${c.id}/${r.id} | ${r.status === 'measure' ? 'measure-only' : r.status} | ${p(s.winRate)} (${p(s.winCi[0])}-${p(s.winCi[1])}), n = ${s.n} | ${r.target?.winRate ? `${p(r.target.winRate[0])}-${p(r.target.winRate[1])}${r.target.tier ? ` ${r.target.tier}` : ' pin'}` : 'none'} | ${s.rounds.toFixed(1)} | ${s.kos.toFixed(2)} | ${p(s.hpLeftWins)} |`);

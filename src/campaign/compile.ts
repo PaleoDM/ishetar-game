@@ -21,8 +21,10 @@ import {
   COLLECTIONS,
   SINGLETONS,
   ArtCatalogSchema,
+  BuildingManifestSchema,
   StubManifestSchema,
   type ArtCatalog,
+  type CampaignStatus,
   type CollectionName,
   type AbilitySchema,
   type ConditionSchema,
@@ -42,6 +44,7 @@ import {
 import type {
   AbilityDef,
   Campaign,
+  BuildingCampaign,
   Condition,
   ConditionDef,
   ConditionRider,
@@ -64,11 +67,20 @@ import type {
 export type CampaignFiles = Record<string, unknown>;
 
 export interface CompileResult {
+  /**
+   * The compiled campaign, only when it is playable (status "playable" and no errors). Null for a stub, for a
+   * building campaign (see `building`) and for anything that fails. Everything that boots or counts campaigns
+   * reads this field, so a folder that is not playable can never be booted by accident.
+   */
   campaign: Campaign | null;
+  /** The folder's status as read from campaign.json (null if it could not be read). */
+  status: CampaignStatus | null;
   errors: string[];
   warnings: string[];
   /** True for a stub folder (campaign.json with status "stub"): checked, not compiled. */
   stub?: boolean;
+  /** A campaign with status "building", compiled without errors: validated but never playable. */
+  building?: BuildingCampaign;
 }
 
 type Raw<T extends z.ZodType> = z.output<T>;
@@ -87,6 +99,8 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
 
   // ---- stub folders --------------------------------------------------------------------------
   const head = files['campaign.json'] as { status?: unknown } | undefined;
+  const building = head?.status === 'building';
+  const status: CampaignStatus | null = head?.status === 'stub' ? 'stub' : building ? 'building' : head?.status === undefined || head.status === 'playable' ? 'playable' : null;
   if (head?.status === 'stub') {
     const r = StubManifestSchema.safeParse(head);
     if (!r.success) for (const i of r.error.issues) err(`campaign.json ${i.path.join('.')}`, i.message);
@@ -99,7 +113,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       const cat = ArtCatalogSchema.safeParse(files['art/catalog.json']);
       if (!cat.success) for (const i of cat.error.issues) err(`art/catalog.json ${i.path.join('.')}`, i.message);
     }
-    return { campaign: null, errors, warnings: errors.length ? warnings : [...warnings, 'stub campaign: checked, not compiled'], stub: true };
+    return { campaign: null, errors, warnings: errors.length ? warnings : [...warnings, 'stub campaign: checked, not compiled'], stub: true, status: 'stub' };
   }
 
   // ---- art catalog ---------------------------------------------------------------------------
@@ -115,13 +129,15 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       err(path, 'missing (required)');
       return null;
     }
-    const r = SINGLETONS[name].safeParse(files[path]);
+    const schema = (name === 'campaign' && building ? BuildingManifestSchema : SINGLETONS[name]) as z.ZodType;
+    const r = schema.safeParse(files[path]);
     if (!r.success) {
       for (const i of r.error.issues) err(`${path} ${i.path.join('.')}`, i.message);
       return null;
     }
     return r.data as Raw<(typeof SINGLETONS)[K]>;
   }
+  // A building campaign's manifest has no start state; the playable-only checks at the end are skipped for it.
   const manifest = single('campaign') as Raw<typeof ManifestSchema> | null;
   const rules = single('rules') as Raw<typeof RulesSchema> | null;
   const movementRaw = single('movement') as Raw<typeof MovementSchema> | null;
@@ -167,7 +183,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     });
   }
 
-  if (!manifest || !rules || !movementRaw || !catalog) return { campaign: null, errors, warnings };
+  if (!manifest || !rules || !movementRaw || !catalog) return { campaign: null, status, errors, warnings };
   if (manifest.id !== folderId) err('campaign.json id', `"${manifest.id}" must match the folder name "${folderId}"`);
   const art = catalog;
 
@@ -199,13 +215,17 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   for (const p of Object.keys(rules.xp.killBonusByProfile)) if (!(p in rules.ai.profiles)) err(`rules.json xp.killBonusByProfile.${p}`, `unknown AI profile "${p}"`);
 
   // ---- art helpers ---------------------------------------------------------------------------
+  // In a building campaign the art is drawn after the content: a missing art id is collected into one
+  // warning instead of an error. In a playable campaign it is always an error.
+  const artGaps: string[] = [];
+  const artErr = (where: string, msg: string) => void (building ? artGaps.push(msg.replace(/^unknown /, '').replace(' in the art catalog', '')) : err(where, msg));
   const charArt = (id: string, where: string, need: ('map' | 'battle' | 'face' | 'portrait')[]) => {
     const c = art.characters[id];
-    if (!c) return err(where, `unknown character art "${id}" in the art catalog`);
-    for (const n of need) if (!c[n]) err(where, `character art "${id}" has no ${n} sprite`);
+    if (!c) return artErr(where, `unknown character art "${id}" in the art catalog`);
+    for (const n of need) if (!c[n]) artErr(where, `character art "${id}" has no ${n} sprite`);
   };
   const tileArt = (id: string, where: string) => {
-    if (!(id in art.tiles)) err(where, `unknown tile art "${id}"`);
+    if (!(id in art.tiles)) artErr(where, `unknown tile art "${id}"`);
   };
 
   // ---- terrain -------------------------------------------------------------------------------
@@ -245,7 +265,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   // ---- conditions ----------------------------------------------------------------------------
   const conditions: Campaign['conditions'] = {};
   for (const [id, { where, value: c }] of raw.conditions as Map<string, { where: string; value: Raw<typeof ConditionSchema> }>) {
-    if (!(c.icon in art.icons)) err(`${where} icon`, `unknown icon art "${c.icon}"`);
+    if (!(c.icon in art.icons)) artErr(`${where} icon`, `unknown icon art "${c.icon}"`);
     for (const g of c.grantsImmunity) ref('conditions', g, `${where} grantsImmunity`, 'condition');
     if (c.bossWeakensTo) ref('conditions', c.bossWeakensTo.id, `${where} bossWeakensTo`, 'condition');
     if (c.moveTypeOverride) moveTypeRef(c.moveTypeOverride, `${where} moveTypeOverride`);
@@ -273,7 +293,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   // ---- zones ---------------------------------------------------------------------------------
   const zones: Campaign['zones'] = {};
   for (const [id, { where, value: z }] of raw.zones as Map<string, { where: string; value: Raw<typeof ZoneSchema> }>) {
-    if (!(z.overlay in art.overlays)) err(`${where} overlay`, `unknown overlay art "${z.overlay}"`);
+    if (!(z.overlay in art.overlays)) artErr(`${where} overlay`, `unknown overlay art "${z.overlay}"`);
     const def: ZoneDef = {
       id, name: z.name, overlay: z.overlay, landDefense: z.landDefense, landResilience: z.landResilience,
       extraMoveCost: z.extraMoveCost, groundOnly: z.groundOnly, save: z.save, affects: z.affects, aiAvoid: z.aiAvoid, description: z.description,
@@ -287,7 +307,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   // ---- abilities -----------------------------------------------------------------------------
   const abilities: Campaign['abilities'] = {};
   for (const [id, { where, value: a }] of raw.abilities as Map<string, { where: string; value: Raw<typeof AbilitySchema> }>) {
-    if (a.fx !== 'none' && !(a.fx in art.fx)) err(`${where} fx`, `unknown fx art "${a.fx}"`);
+    if (a.fx !== 'none' && !(a.fx in art.fx)) artErr(`${where} fx`, `unknown fx art "${a.fx}"`);
     if (a.verb === 'damage' && !a.damage && !a.damageByLevel) err(where, 'a damage ability needs damage or damageByLevel');
     if (a.verb === 'heal' && !a.heal) err(where, 'a heal ability needs heal');
     if (a.verb === 'restore' && !a.restore && !a.cleanse) err(where, 'a restore ability needs restore or cleanse');
@@ -407,14 +427,14 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   for (const [id, { where, value: d }] of raw.dialogue) dialogue[id] = { id, lines: d.lines.map((l, i) => line(l, `${where} lines[${i}]`)) };
   const illustrations: Campaign['illustrations'] = {};
   for (const [id, { where, value: il }] of raw.illustrations) {
-    if (!(il.art in art.illustrations) && !(il.art in art.backdrops)) err(`${where} art`, `unknown illustration art "${il.art}"`);
+    if (!(il.art in art.illustrations) && !(il.art in art.backdrops)) artErr(`${where} art`, `unknown illustration art "${il.art}"`);
     illustrations[id] = { id, art: il.art, motion: il.motion, narration: il.narration.map((l, i) => line(l, `${where} narration[${i}]`)) };
   }
 
   // ---- encounters ----------------------------------------------------------------------------
   const encounters: Campaign['encounters'] = {};
   for (const [id, { where, value: e }] of raw.encounters as Map<string, { where: string; value: Raw<typeof EncounterSchema> }>) {
-    if (!(e.backdrop in art.backdrops)) err(`${where} backdrop`, `unknown backdrop art "${e.backdrop}"`);
+    if (!(e.backdrop in art.backdrops)) artErr(`${where} backdrop`, `unknown backdrop art "${e.backdrop}"`);
     const tiles = grid(e.rows, e.legend, where);
     const height = tiles.length;
     const width = tiles[0]?.length ?? 0;
@@ -470,7 +490,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
         if (artId) charArt(artId, `${w2} art`, ['map']);
       } else if (en.kind === 'object') {
         if (!en.art) err(w2, 'an object entity needs "art"');
-        else if (!(en.art in art.objects)) err(`${w2} art`, `unknown object art "${en.art}"`);
+        else if (!(en.art in art.objects)) artErr(`${w2} art`, `unknown object art "${en.art}"`);
       } else {
         if (!en.art) err(w2, 'a marker entity needs "art"');
         else charArt(en.art, `${w2} art`, ['map']);
@@ -637,21 +657,32 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   }
 
   // ---- manifest ------------------------------------------------------------------------------
-  const startMap = maps[manifest.start.map];
-  if (!startMap) err('campaign.json start.map', `unknown map "${manifest.start.map}"`);
-  else if (!startMap.spots[manifest.start.spot]) err('campaign.json start.spot', `no spot "${manifest.start.spot}" on map "${manifest.start.map}"`);
-  manifest.start.party.forEach((p, i) => {
-    const h = heroes[p.hero];
-    if (!h) err(`campaign.json start.party[${i}]`, `unknown hero "${p.hero}"`);
-    else if (p.level > h.growth.length) err(`campaign.json start.party[${i}]`, `level ${p.level} is past ${p.hero}'s growth table`);
-  });
-  if (manifest.start.party.length > manifest.partySize) err('campaign.json start.party', `more heroes than partySize ${manifest.partySize}`);
-  for (const it of Object.keys(manifest.start.bag)) ref('items', it, 'campaign.json start.bag', 'item');
-  const dm = maps[manifest.defeatSpot.map];
-  if (!dm) err('campaign.json defeatSpot.map', `unknown map "${manifest.defeatSpot.map}"`);
-  else if (!dm.spots[manifest.defeatSpot.spot]) err('campaign.json defeatSpot.spot', `no spot "${manifest.defeatSpot.spot}" on map "${manifest.defeatSpot.map}"`);
+  // A building campaign has no start state to check (it has none yet); a playable one must.
+  if (!building) {
+    const startMap = maps[manifest.start.map];
+    if (!startMap) err('campaign.json start.map', `unknown map "${manifest.start.map}"`);
+    else if (!startMap.spots[manifest.start.spot]) err('campaign.json start.spot', `no spot "${manifest.start.spot}" on map "${manifest.start.map}"`);
+    manifest.start.party.forEach((p, i) => {
+      const h = heroes[p.hero];
+      if (!h) err(`campaign.json start.party[${i}]`, `unknown hero "${p.hero}"`);
+      else if (p.level > h.growth.length) err(`campaign.json start.party[${i}]`, `level ${p.level} is past ${p.hero}'s growth table`);
+    });
+    if (manifest.start.party.length > manifest.partySize) err('campaign.json start.party', `more heroes than partySize ${manifest.partySize}`);
+    for (const it of Object.keys(manifest.start.bag)) ref('items', it, 'campaign.json start.bag', 'item');
+    const dm = maps[manifest.defeatSpot.map];
+    if (!dm) err('campaign.json defeatSpot.map', `unknown map "${manifest.defeatSpot.map}"`);
+    else if (!dm.spots[manifest.defeatSpot.spot]) err('campaign.json defeatSpot.spot', `no spot "${manifest.defeatSpot.spot}" on map "${manifest.defeatSpot.map}"`);
+  }
 
-  if (errors.length) return { campaign: null, errors, warnings };
+  if (errors.length) return { campaign: null, status, errors, warnings };
+  if (building) {
+    const m = manifest as unknown as BuildingCampaign['manifest'];
+    const gaps = [...new Set(artGaps)];
+    if (gaps.length) warnings.push(`building campaign: ${gaps.length} art id${gaps.length === 1 ? '' : 's'} not drawn yet (${gaps.join('; ')})`);
+    const bm: BuildingCampaign['manifest'] = { id: m.id, name: m.name, formatVersion: m.formatVersion, artPack: m.artPack, levelCap: m.levelCap, partySize: m.partySize, guestSeats: m.guestSeats, panelTitle: m.panelTitle, notes: m.notes };
+    const built: BuildingCampaign = { id: m.id, manifest: bm, tuning: rules, movement, terrain, conditions, zones, abilities, items, gear, runes, heroes, monsters, dropTables, encounters, maps, npcs, dialogue, illustrations, events };
+    return { campaign: null, status, building: built, errors, warnings: [...warnings, 'building campaign: validated and compiled, not playable'] };
+  }
   const campaign: Campaign = {
     id: manifest.id,
     manifest: { ...manifest, start: { ...manifest.start } },
@@ -674,7 +705,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     illustrations,
     events,
   };
-  return { campaign, errors, warnings };
+  return { campaign, status, errors, warnings };
 }
 
 /** The art catalog a compiled campaign was checked against, for the engine's boot check. */

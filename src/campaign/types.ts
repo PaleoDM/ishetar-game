@@ -707,6 +707,9 @@ export interface CampaignManifest {
   panelTitle: string;
 }
 
+/** The manifest of a campaign that is still being built: no start state yet (architecture 3.2). */
+export type BuildingManifest = Omit<CampaignManifest, 'start' | 'defeatSpot'> & { notes: string };
+
 export interface Campaign {
   id: string;
   manifest: CampaignManifest;
@@ -730,3 +733,10 @@ export interface Campaign {
   /** In file order (files sorted by path). Triggers match in this order. */
   events: StoryEvent[];
 }
+
+/**
+ * A campaign with status "building": all the content it has so far, validated and compiled like a playable
+ * one, but with no start state. It is not a `Campaign`, so nothing can boot it by accident; QA and
+ * tools that want its numbers (rules, terrain, conditions) read it from `CompileResult.building`.
+ */
+export type BuildingCampaign = Omit<Campaign, 'manifest'> & { manifest: BuildingManifest };

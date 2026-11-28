@@ -49,6 +49,13 @@ export async function runBalance(opts = {}) {
     const { files, catalog } = readCampaign(id);
     const loaded = sim.loadCampaign(id, files, catalog);
     if (loaded.stub) { out.campaigns.push({ id, stub: true, encounters: [] }); continue; }
+    // A building campaign is validated by `validate-content` but is not playable, so there is nothing to battle yet.
+    if (loaded.building) {
+      const stale = Object.keys(targets.campaigns?.[id] ?? {});
+      if (stale.length) { out.errors.push(`targets.json: ${id} is a building campaign (not playable), so its targets (${stale.join(', ')}) cannot run yet`); out.ok = false; }
+      out.campaigns.push({ id, stub: false, building: true, encounters: [] });
+      continue;
+    }
     if (!loaded.ok) { out.errors.push(`campaign "${id}" does not compile (npm run validate-content shows why)`); out.ok = false; continue; }
     const encIds = sim.encounterIds();
     const known = new Set(encIds);
@@ -80,7 +87,7 @@ export function formatBalance(res) {
   const lines = [];
   for (const e of res.errors) lines.push(`  ERROR ${e}`);
   for (const c of res.campaigns) {
-    lines.push(`  campaign ${c.id}${c.stub ? ' (stub: no encounters yet)' : ''}`);
+    lines.push(`  campaign ${c.id}${c.stub ? ' (stub: no encounters yet)' : c.building ? ' (building: not playable, not run)' : ''}`);
     for (const r of c.encounters) {
       const s = r.summary;
       const tag = r.status === 'measure' ? 'measure-only' : r.status.toUpperCase();

@@ -62,6 +62,13 @@ for (const id of ids.sort()) {
     for (const e of errors) console.error(`    ${e}`);
   } else if (result.stub) {
     console.log(`○ ${id}: stub (campaign.json and its art pack; not compiled)`);
+  } else if (result.building) {
+    const c = result.building;
+    const count = (o) => Object.keys(o).length;
+    console.log(
+      `◐ ${id}: building, validated and compiled, not playable · ${n} files · ${count(c.terrain)} terrain · ${count(c.conditions)} conditions · ${count(c.zones)} zones · ` +
+        `${count(c.heroes)} heroes · ${count(c.monsters)} monsters · ${count(c.abilities)} abilities · ${count(c.encounters)} encounters · ${count(c.maps)} maps`,
+    );
   } else {
     const c = result.campaign;
     const count = (o) => Object.keys(o).length;
@@ -70,6 +77,6 @@ for (const id of ids.sort()) {
         `${count(c.items)} items · ${count(c.encounters)} encounters · ${count(c.maps)} maps · ${c.events.length} events`,
     );
   }
-  for (const w of result.warnings.filter((w) => !w.startsWith('stub campaign'))) console.log(`    warning: ${w}`);
+  for (const w of result.warnings.filter((w) => !w.startsWith('stub campaign') && w !== 'building campaign: validated and compiled, not playable')) console.log(`    warning: ${w}`);
 }
 process.exit(failed ? 1 : 0);

@@ -42,7 +42,7 @@ export interface LoadedCampaign extends CompileResult {
 
 /** Load, validate and compile campaign `id`. Its art pack's catalog comes from content/<artPack>/art/. */
 export async function loadCampaign(id: string): Promise<LoadedCampaign> {
-  if (!campaignIds().includes(id)) return { campaign: null, catalog: null, errors: [`no campaign folder "content/${id}/" with a campaign.json`], warnings: [] };
+  if (!campaignIds().includes(id)) return { campaign: null, status: null, catalog: null, errors: [`no campaign folder "content/${id}/" with a campaign.json`], warnings: [] };
   const files = await folderFiles(id);
   const pack = (files['campaign.json'] as { artPack?: unknown } | undefined)?.artPack;
   const packId = typeof pack === 'string' ? pack : id;

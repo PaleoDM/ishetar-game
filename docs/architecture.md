@@ -66,7 +66,7 @@ ishetar/
     module-review.md  the porter's review of the prototype modules
   content/
     slice/            the test campaign (frozen values; see §3.10)
-    ishetar/          the real campaign (a stub until Chapter 1 is built)
+    ishetar/          the real campaign (status "building": its rules base exists; not playable until Chapter 1 is built)
   src/
     main.ts           entry: calls engine/boot
     config.ts
@@ -108,7 +108,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 - **Dice** are strings: `"1d8"`, `"4+1d4"`, `"2d6+3"`, or a whole number (`10`).
 - **Stat rows** are an object (`{ "maxHp": 26, "maxMana": 12, "attack": 5, "defense": 14, "magic": 13, "resilience": 3, "speed": 2 }`) or the array `[HP, Pool, Attack, Defense, Magic, Resilience, Speed]`. Attack, Resilience and Speed are modifiers; Defense and Magic are target numbers (D-043).
 - **Map rows** are strings, one character per tile, read through a legend. Every terrain may declare a default `char`; a map's `legend` adds or overrides characters.
-- A **stub** campaign (`"status": "stub"` in `campaign.json`, and nothing else in the folder but its art pack) is checked but not compiled or played. Its art pack may come first (designs awaiting approval, title art); with no content to check it against, its `art/catalog.json` is checked for shape only.
+- A campaign folder has a **status** (§3.2): `stub`, `building` or `playable`. A **stub** (`"status": "stub"`, and nothing else in the folder but `campaign.json` and its art pack) is checked but not compiled or played. Its art pack may come first (designs awaiting approval, title art); with no content to check it against, its `art/catalog.json` is checked for shape only. A **building** campaign holds whatever content exists so far and is validated and compiled in full, but is never played (§3.2).
 
 ### 3.2 `campaign.json` (manifest)
 
@@ -116,17 +116,33 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 |---|---|
 | `id`, `name` | Folder id; display name. |
 | `formatVersion` | `1`. Bumped when the format changes incompatibly (§10.3). |
-| `status = "playable"` | Or `"stub"`. |
+| `status = "playable"` | `"stub"`, `"building"` or `"playable"`; see the status table below. |
 | `artPack` | Campaign folder whose `art/` this campaign draws with (usually its own id). |
 | `levelCap` | Hero level cap (D-068: 7 to 10 for Ishetar). Growth tables shorter than this warn. |
 | `partySize`, `guestSeats` | Five heroes and one guest seat for Ishetar (storyboard §4.6). |
 | `panelTitle = ""` | Companion-panel title when nothing better applies. |
-| `start` | `{ map, spot, party: [{ hero, level }], bag: { item: count }, flags }`: the new-game state. |
-| `defeatSpot` | `{ map, spot }`: where the party wakes after a defeat if no defeat event moves it. |
+| `start` | `{ map, spot, party: [{ hero, level }], bag: { item: count }, flags }`: the new-game state. Playable only. |
+| `defeatSpot` | `{ map, spot }`: where the party wakes after a defeat if no defeat event moves it. Playable only. |
+| `notes = ""` | Free text. Stub and building only. |
+
+**Status.** A campaign folder moves through three statuses. Only the compiler's `CompileResult.campaign` is ever booted, counted or battled, and it is non-null for `playable` alone, so a folder that is not playable cannot be run by accident.
+
+| Status | Holds | Validated | Compiled | Booted (default or `?campaign=`) | Balance runner |
+|---|---|---|---|---|---|
+| `stub` | `campaign.json` and `art/` only | the manifest, and the art catalog's shape | no | no | reported as a stub, skipped |
+| `building` | any content that exists, with no `start` or `defeatSpot` | every file, every reference (as `playable`) | yes: `CompileResult.building` (`campaign` stays `null`) | no: skipped by the default boot, refused by `?campaign=` | reported as building, skipped; a `targets.json` entry for it fails the run |
+| `playable` | a full campaign | everything, including the start state | yes: `CompileResult.campaign` | yes | runs |
+
+- **Why `building` exists.** A campaign's rules base (rules, movement, terrain, conditions, zones) and later its heroes, abilities and monsters are authored chapter by chapter, long before there is a map to start on. A `stub` may not hold them; `playable` would demand a start state and every art id. `building` lets the content be validated and tested as it is written without ever being booted half-finished.
+- **What is relaxed.** A building manifest has no `start` or `defeatSpot`, and an art id that is not in the art catalog yet (tiles, icons, overlays, effects, characters, backdrops, objects, illustrations) is **one warning** listing the missing ids, not an error. Everything else is checked as for `playable`: unknown keys, duplicate ids, every cross-reference, map and encounter shape, story actions.
+- **Going live.** Set `"status": "playable"` (or remove it), add `start` and `defeatSpot`, and drop `notes`. Every relaxation above becomes an error, so a campaign cannot go live with art undrawn or nowhere to start.
+- **The default boot** (`DEFAULT_CAMPAIGNS` in `engine/routes.ts`) tries `ishetar`, then `slice`, and takes the first that compiles as playable: the slice runs until `content/ishetar` is `playable`. `npm run validate-content` prints a building campaign as `◐`.
 
 ### 3.3 Rules tuning: `rules.json` and `movement.json`
 
 `rules.json` holds every balance number the rules engine uses. Nothing balance-related lives in engine code. A new campaign copies one and retunes it from `planning/design/power-curve.md`.
+
+**What moves hit and save chances.** Neither `rules.json` nor any other tuning file holds a hit or save scale: the odds are fixed by the d20 formulas (power-curve §3.1) and by the Attack, Defense, Magic and Resilience numbers on the heroes' growth tables and the monsters. Retuning the odds means editing those stat tables (power-curve §2). What `rules.json` does shape is the XP table (`xp.valueByEnemyLevel`, `killBonusByProfile`), the AI's guess at stats it cannot see (`ai.guess`), and the caps (`conditions`, `landEffectCap`). `content/ishetar` is tuned to the guide: its XP table is §12.2 at a density of 2 battles per level, its land effects are +1 (§9), its condition magnitudes are ±2 with damage over time scaled by the rider (§7.2), and its `ai.guess` is the level-5 hero (power-curve §2.2).
 
 | Section | Fields |
 |---|---|

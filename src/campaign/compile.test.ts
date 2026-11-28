@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compileCampaign } from './compile';
+import { compileCampaign, type CampaignFiles } from './compile';
 import { testCampaignFiles, useSliceCampaign } from './testing';
 import { enemyXpValue, getAbility, getHero, getMonster, levelGapMultiplier, moveCost, terrainOf, tuning } from './index';
 
@@ -102,16 +102,113 @@ describe('validation errors', () => {
     expect(r.warnings.join('\n')).toContain('can never run on interact: event "sign-read"');
   });
 
+  /** A stub folder: campaign.json and the art pack only. */
+  const stubFiles = (): CampaignFiles => ({
+    'campaign.json': { id: 'ishetar', name: 'Ishetar', formatVersion: 1, status: 'stub', notes: '' },
+    'art/catalog.json': testCampaignFiles('ishetar')['art/catalog.json'],
+  });
+  /** A building folder: the real rules base of content/ishetar. */
+  const buildingFiles = (): CampaignFiles => structuredClone(testCampaignFiles('ishetar'));
+
   it('checks a stub campaign without compiling it', () => {
-    const r = compileCampaign('ishetar', testCampaignFiles('ishetar'), undefined);
-    expect(r).toMatchObject({ campaign: null, errors: [], stub: true });
+    const r = compileCampaign('ishetar', stubFiles(), undefined);
+    expect(r).toMatchObject({ campaign: null, errors: [], stub: true, status: 'stub' });
   });
 
   it('lets a stub carry its art pack, checking only the catalog shape', () => {
-    const files = { ...testCampaignFiles('ishetar') };
+    const files = stubFiles();
     expect(files['art/catalog.json']).toBeDefined();
     expect(compileCampaign('ishetar', files, undefined).errors).toEqual([]);
     expect(compileCampaign('ishetar', { ...files, 'art/catalog.json': { tilesetKey: '' } }, undefined).errors.join('\n')).toContain('art/catalog.json');
     expect(compileCampaign('ishetar', { ...files, 'heroes.json': [] }, undefined).errors.join('\n')).toContain('a stub campaign holds only campaign.json and its art pack');
+  });
+
+  describe('a building campaign (content/ishetar)', () => {
+    const compileBuilding = (files: CampaignFiles) => compileCampaign('ishetar', files, files['art/catalog.json']);
+
+    it('is validated and compiled, but is never a playable campaign', () => {
+      const r = compileBuilding(buildingFiles());
+      expect(r.errors).toEqual([]);
+      expect(r.status).toBe('building');
+      expect(r.campaign).toBeNull(); // what boot, routes and QA read: not playable
+      expect(r.building?.id).toBe('ishetar');
+      expect(r.building?.tuning.xp.valueByEnemyLevel.length).toBeGreaterThan(0);
+      expect(Object.keys(r.building?.conditions ?? {})).toContain('held');
+      expect(r.stub).toBeUndefined();
+    });
+
+    it('collects art that is not drawn yet into one warning instead of errors', () => {
+      const r = compileBuilding(buildingFiles());
+      const gap = r.warnings.filter((w) => w.includes('not drawn yet'));
+      expect(gap).toHaveLength(1);
+      expect(gap[0]).toContain('tile art "grass"');
+    });
+
+    it('still checks its content and every reference like a playable campaign', () => {
+      const bad = buildingFiles();
+      (bad['conditions.json'] as { bossWeakensTo?: unknown }[])[0].bossWeakensTo = { id: 'nope', turns: 1 };
+      expect(compileBuilding(bad).errors.join('\n')).toContain('unknown condition "nope"');
+      const dup = buildingFiles();
+      (dup['terrain.json'] as { id: string }[])[1].id = 'grass';
+      expect(compileBuilding(dup).errors.join('\n')).toContain('duplicate terrain id "grass"');
+      const typo = buildingFiles();
+      (typo['rules.json'] as Record<string, unknown>).xpp = 1;
+      expect(compileBuilding(typo).campaign).toBeNull();
+      expect(compileBuilding(typo).errors.length).toBeGreaterThan(0);
+    });
+
+    it('rejects a start state: it has nowhere to start yet', () => {
+      const f = buildingFiles();
+      (f['campaign.json'] as Record<string, unknown>).start = { map: 'm', spot: 's', party: [] };
+      expect(compileBuilding(f).errors.join('\n')).toContain('campaign.json');
+    });
+
+    it('turns every allowance into an error once it is playable', () => {
+      const f = buildingFiles();
+      (f['campaign.json'] as Record<string, unknown>).status = 'playable';
+      const r = compileBuilding(f);
+      expect(r.campaign).toBeNull();
+      expect(r.status).toBe('playable');
+      expect(r.errors.join('\n')).toContain('campaign.json');
+      // with a start state it is a playable manifest, and undrawn art is an error, not a warning
+      const { notes: _notes, ...manifest } = f['campaign.json'] as Record<string, unknown>;
+      const art = compileBuilding({ ...buildingFiles(), 'campaign.json': { ...manifest, start: { map: 'm', spot: 's', party: [{ hero: 'h', level: 1 }] }, defeatSpot: { map: 'm', spot: 's' } } });
+      expect(art.errors.join('\n')).toContain('unknown tile art "grass"');
+    });
+
+    it('carries the power-curve rules base (Q-1)', () => {
+      const b = compileBuilding(buildingFiles()).building!;
+      const t = b.tuning;
+      // 12.2, d = 2 battles per level: X(L) for enemy levels 1 to 9 (a level-10 enemy repeats the last), boss kill x4
+      expect(t.xp.valueByEnemyLevel).toEqual([0.54, 0.54, 0.44, 0.38, 0.34, 0.31, 0.31, 0.33, 0.34]);
+      expect(t.xp.killBonusByProfile).toEqual({ boss: 4, caster: 1.2, support: 1.5 });
+      expect(t.xp.perLevel).toBe(100); // D-051
+      // 7.2 and 7.3: stat shifts cap at 3, a boss caps weak conditions at 2 turns and gains 2 turns of resolve
+      expect(t.conditions).toEqual({ statShiftCap: 3, bossWeakTurnCap: 2, bossResolveTurns: 2 });
+      // 9 and D-046: map land effects are +1 and never more than +2
+      expect(t.landEffectCap).toBe(2);
+      for (const tile of Object.values(b.terrain)) expect(Math.max(tile.defense ?? 0, tile.resilience ?? 0)).toBeLessThanOrEqual(1);
+      // 7.1: one-stat shifts are +/-2 (Bless is two stats at 2); damage over time starts at 2 (scaled by the rider with level)
+      for (const c of Object.values(b.conditions)) expect([0, 2]).toContain(c.magnitude);
+      expect(b.conditions.burning.magnitude).toBe(2);
+      // 7.3: the boss-weakening table
+      expect(b.conditions.held.bossWeakensTo).toEqual({ id: 'rooted', turns: 1 });
+      expect(b.conditions.asleep.bossWeakensTo).toEqual({ id: 'slowed', turns: 2 });
+      expect(b.conditions.rooted.bossWeakensTo).toEqual({ id: 'slowed', turns: 1 });
+      // D-045: everyone's Move is 6
+      expect(b.movement.baseMove).toBe(6);
+    });
+
+    it('is skipped by the default boot, which falls through to the slice', async () => {
+      const { loadCampaign } = await import('./load');
+      const { DEFAULT_CAMPAIGNS } = await import('../engine/routes');
+      const picked: string[] = [];
+      for (const id of DEFAULT_CAMPAIGNS) if ((await loadCampaign(id)).campaign) picked.push(id);
+      expect(DEFAULT_CAMPAIGNS).toContain('ishetar');
+      expect(picked[0]).toBe('slice');
+      expect(picked).not.toContain('ishetar');
+      const ishetar = await loadCampaign('ishetar');
+      expect(ishetar).toMatchObject({ campaign: null, status: 'building', errors: [] });
+    });
   });
 });

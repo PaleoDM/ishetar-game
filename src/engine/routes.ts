@@ -19,7 +19,11 @@ export interface Route {
   slot: number | null;
 }
 
-/** Until content/ishetar is built (status "playable"), the slice is what runs by default. */
+/**
+ * The campaigns the default boot tries, in order; the first that compiles as playable wins. Only a
+ * "playable" campaign compiles to a `Campaign`, so a stub or a "building" folder (architecture 3.2) is skipped
+ * and the slice runs until content/ishetar is set to "playable".
+ */
 export const DEFAULT_CAMPAIGNS = ['ishetar', 'slice'];
 
 export function readRoute(search: string = typeof window === 'undefined' ? '' : window.location.search): Route {
