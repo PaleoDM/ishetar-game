@@ -856,3 +856,11 @@ The two drawing fixes are shared, so the Chapter 1 NPC (`PAL`) changes too: same
 - **Apart from Kareth's lieutenant,** the other burning swordsman: the lieutenant is a bone skeleton in a bronze helm and crimson, sword held upright; this is dark, bulky and faceless with the blade held low.
 - **Walk:** the front and back pairs bob 1 px with the legs swapped; the side pair is a stride and a pass.
 - **Measured:** 8 colours, ink share 41–49%, cluster 2.0 px, height 22–24.
+
+### Earth elemental knight (`mon_earth_elemental_knight.py`), original
+
+- **Design:** `monsters.json` ("fitted stone in the shape of a knight. It waited in the wall until the party was past"; guard, Stone Hammer, "a fist of fitted stone"); in `goldwarren-cavern` it's the one enemy that starts asleep.
+- **The drawing:** a blocky knight of fitted sandstone in three warm tones (lit by `mon_kit.light()`), every block set off by an ink mortar line, with moss in a few joints. A bucket helm with a vented chin guard and amber eyes in the visor slit, broad block pauldrons, a torso and belt of blocks, block legs. Its right arm ends in a huge stone fist (the viewer's left from the front), and a kite shield with a moss inlay rides its left arm; both are their own layers. From behind the shield's back shows on the viewer's left; in profile its rim shows behind the knight and the near arm swings the fist forward.
+- **Apart from the cavern's other elementals and the gargoyle:** warm sandstone and moss, against the elemental warrior's black slag and fire and the gargoyle's grey.
+- **Walk:** the front and back pairs bob 1 px with one foot lifted; the side pair is a stride and a pass.
+- **Measured:** 5–6 colours (it's all one stone), ink share 40–49%, cluster 2.0 px, height 23–24.

@@ -304,6 +304,18 @@ MONSTERS = {
             "  bulky and faceless, the blade held low. SF2's Golem (right) for size.",
         ],
     },
+    "earth-elemental-knight": {
+        "name": "Earth Elemental Knight", "study": "golem",
+        "note": "An original knight of fitted sandstone, every block set off by an ink mortar line: a bucket helm with amber eyes in the visor slit, broad block pauldrons, a huge stone fist, a kite shield inlaid with moss.",
+        "sources": [
+            "monsters.json: fitted stone in the shape of a knight. It waited in the",
+            "  wall until the party was past. Guard; Stone Hammer (a fist of fitted",
+            "  stone).",
+            "goldwarren-cavern: one knight, asleep until the party comes near.",
+            "Warm sandstone, apart from the gargoyle's grey and the elemental",
+            "  warrior's black slag. SF2's Golem (right) for size.",
+        ],
+    },
 }
 
 
