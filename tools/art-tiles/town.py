@@ -94,8 +94,7 @@ def dock(seed):
         jy = (k * 7 + 3 + seed) % 20 + 2
         for dx in range(4):
             t.set(k * 4 + dx, jy, "J")
-        t.set(k * 4 + 1, jy - 1, "L")
-        t.set(k * 4 + 1, jy + 1, "L")
+        t.set(k * 4 + 1, jy + 1, "M")
         for _ in range(2):  # grain
             gx, gy = k * 4 + r.choice((1, 2)), r.randrange(N)
             for dy in range(r.randint(2, 4)):
@@ -347,55 +346,77 @@ def arrow_slit():
 
 
 def gate_arch():
-    """The gate through the town wall, face on: a round arch of lit voussoirs, the raised portcullis's teeth,
-    the dark passage and the cobbled threshold you walk over."""
+    """The gate through the town wall, face on: a tall round arch of lit voussoirs with a keystone, the raised
+    portcullis's iron grille and spikes in the crown, the dark passage framing daylight on the road beyond, and
+    the cobbled threshold you walk over. The battlements stop at its shoulders (gate_cap)."""
     t = rampart(171)
-    cx, cy, ra = 11.5, 9.5, 7.0
+    cx, cy, ra, rr = 11.5, 9.0, 7.6, 10.2
     for y in range(N):
         for x in range(N):
             px, py = x + 0.5, y + 0.5
             if py <= cy:
                 d = math.hypot(px - cx, py - cy)
-                inside = d <= ra
-                ring = ra < d <= ra + 2.6
+                inside, ring = d <= ra, ra < d <= rr
             else:
-                inside = 5 <= x <= 18
-                ring = x in (3, 4, 19, 20)
+                d = 0
+                inside, ring = 4 <= x <= 19, x in (1, 2, 3, 20, 21, 22)
             if inside:
-                if y >= 18:
-                    c = "q" if (x + (y // 3) * 2) % 5 else "o"
-                    if y == 18:
+                if y >= 20:  # the threshold: big lit setts
+                    c = "q" if (x + (y % 2) * 2) % 4 else "o"
+                    if y == 20:
                         c = "n"
-                    if y >= 21 and (x + y) % 4 == 0:
+                    elif (x + y) % 5 == 0 and c == "q":
                         c = "r"
-                elif y >= 14:
-                    c = "n" if (x + y) % 3 else "o"
+                elif 8 <= x <= 15 and 10 <= y:  # daylight on the road beyond the passage
+                    c = "l" if 10 <= x <= 13 and y < 17 else "k"
+                    if y == 10:
+                        c = "j"
+                    elif (x * 7 + y * 3) % 11 == 0:
+                        c = "j"
+                elif y >= 16:
+                    c = "o" if x in (6, 7, 16, 17) else "n"
                 else:
                     c = "U"
+                    if x in (4, 19) or (x in (5, 18) and y > 6):
+                        c = "n"
                 t.set(x, y, c)
             elif ring:
                 if py <= cy:
-                    a = math.degrees(math.atan2(py - cy, px - cx))  # -180..0 over the top
-                    seg = int((a + 180) // 30)
-                    joint = abs(((a + 180) % 30)) < 4
-                    c = "n" if joint else ("s" if seg in (2, 3) and d <= ra + 1.3 else ("r" if px < cx else "q"))
-                    if d > ra + 1.6:
-                        c = "o" if not joint else "n"
-                else:
-                    c = {3: "r", 4: "q", 19: "o", 20: "p"}[x]
-                    if y % 6 == 5:
+                    a = math.degrees(math.atan2(py - cy, px - cx)) + 180  # 0..180 over the top, left to right
+                    joint = (a % 20) < 3.2
+                    if joint:
                         c = "n"
+                    elif d > rr - 0.9:
+                        c = "o"
+                    elif d < ra + 1.0:
+                        c = "x" if a < 100 else "q"
+                    else:
+                        c = "s" if a < 100 else "r"
+                else:
+                    c = {1: "o", 2: "s", 3: "r", 20: "q", 21: "p", 22: "o"}[x]
+                    if y % 5 == 4:
+                        c = "n" if x in (2, 3, 20, 21) else c
                 t.set(x, y, c)
-    # the raised portcullis: bar ends and spikes under the arch's crown
-    for x in range(6, 18):
-        t.set(x, 5 if 8 <= x <= 15 else 7, "o")
-    for x in range(6, 18, 3):
-        top = 4 if 8 <= x <= 15 else 6
-        for y in range(top, 9):
-            if t.get(x, y) == "U":
-                t.set(x, y, "o")
-        t.set(x, 9, "q")
-    t.set(11, 2, "x"); t.set(12, 2, "x"); t.set(11, 3, "s")  # keystone
+    # the raised portcullis: an iron grille in the crown, its spiked bottom rail just showing
+    for y in range(2, 8):
+        for x in range(6, 18):
+            if t.get(x, y) == "U" and (x % 2 == 0 or y in (3, 6)):
+                t.set(x, y, "o" if y != 6 else "p")
+    for x in range(6, 18, 2):
+        t.set(x, 7, "q")
+        t.set(x, 8, "o")
+    for (x, y, c) in ((10, 0, "n"), (11, 0, "S"), (12, 0, "x"), (13, 0, "n"), (11, 1, "x"), (12, 1, "r"), (11, 2, "r"), (12, 2, "q")):
+        t.set(x, y, c)  # keystone
+    return t
+
+
+def gate_cap():
+    """The battlements for the gate tile: only at its shoulders, so the arch's crown shows."""
+    full = battlement()
+    t = T(".")
+    for y in range(N):
+        for x in list(range(0, 1)) + list(range(23, N)):
+            t.set(x, y, full.get(x, y))
     return t
 
 
@@ -430,24 +451,27 @@ def roof_courses(seed, ramp, tw=4, th=4, weather=0.12):
 
 
 def thatch(seed):
-    """Straw in layers 6 high: lit strands, a shadowed lip under each layer, a few dark gaps. No tile grid."""
+    """Weathered straw in thick layers 6 high: combed strands (lit, mid, shade), each layer's lower lip rounded over
+    a deep shadow, a few loose straws. No tile grid. Kept browner than the wheat so a roof never reads as a field."""
     r = rng(seed)
     t = T("N")
     for y0 in range(0, N, 6):
         for x in range(N):
-            lip = 4 + ((x * 7 + y0) % 3 == 0)
+            lip = 4 if (x * 5 + y0) % 7 else 5
             for dy in range(6):
                 if dy >= lip:
                     c = "L" if dy == 5 else "M"
-                elif (x + dy // 2) % 3 == 0:
+                elif dy == lip - 1:
+                    c = "N" if x % 2 else "M"
+                elif (x * 3 + dy) % 4 == 0:
                     c = "O"
-                elif (x + dy) % 5 == 4:
+                elif (x + dy) % 4 == 2:
                     c = "M"
                 else:
                     c = "N"
                 t.set(x, y0 + dy, c)
-        for _ in range(4):
-            t.set(r.randrange(N), y0 + r.randint(0, 3), r.choice("QQJ"))
+        for _ in range(3):
+            t.set(r.randrange(N), y0 + r.randint(0, 2), r.choice("OOQ"))
     return t
 
 
@@ -457,24 +481,64 @@ def slate(seed):
 
 
 def shingle(seed):
-    """Dark wooden shingles, 6 x 5 in courses offset 3, with a grain line."""
-    t = roof_courses(seed, ("J", "J", "L", "M", "N"), tw=6, th=4, weather=0.1)
-    r = rng(seed + 1)
-    for _ in range(10):
-        x, y = r.randrange(N), r.randrange(N)
-        if t.get(x, y) == "L" and y % 4 in (1, 2):
-            t.set(x, y, "M" if r.random() < 0.4 else "J")
+    """Dark wooden shingles: courses 4 high, each a lit butt edge over split boards 3 px wide with dark gaps,
+    and the shadow of the course above; boards staggered course to course."""
+    r = rng(seed)
+    t = T("L")
+    for ci in range(6):
+        y0 = ci * 4
+        off = (ci * 2) % 3
+        for x in range(N):
+            k = (x + off) % 3
+            for dy in range(4):
+                if dy == 0:
+                    c = "J"                     # shadow under the course above
+                elif dy == 1:
+                    c = "N" if k == 0 else "M"  # the lit butt end
+                else:
+                    c = "J" if k == 2 else ("M" if k == 0 else "L")
+                t.set(x, y0 + dy, c)
+        for _ in range(3):  # a split or a pale board
+            x = r.randrange(N)
+            t.set(x, y0 + 2, r.choice("JN"))
+            t.set(x, y0 + 3, r.choice("JM"))
     return t
 
 
 def roof_holy(seed):
-    """Pale stone tiles for Pelor's shrine: cream courses, a gold ridge (the edge) and gold finials on the verges."""
-    return roof_courses(seed, ("u", "v", "w", "x", "S"), tw=4, th=4, weather=0.08)
+    """Pelor's shrine: pale stone tiles cut as fish scales (rounded butts, offset each course) with dark gaps
+    under each scale, so it reads as roof, not wall; a few gilded scales."""
+    r = rng(seed)
+    t = T("w")
+    for ci in range(6):
+        y0 = ci * 4
+        off = 0 if ci % 2 == 0 else 3
+        for j in range(4):
+            x0 = off + j * 6
+            gilt = r.random() < 0.04
+            for dy in range(4):
+                for dx in range(6):
+                    if dy == 3:
+                        c = "u" if dx in (0, 5) else "v"
+                    elif dy == 2 and dx in (0, 5):
+                        c = "u"
+                    elif dx == 5:
+                        c = "v"
+                    elif dy == 0 and dx in (1, 2):
+                        c = "S"
+                    elif dx == 0 or dy == 0:
+                        c = "x"
+                    else:
+                        c = "w"
+                    if gilt and c in ("w", "x"):
+                        c = "P" if c == "x" else "Q"
+                    t.set(x0 + dx, y0 + dy, c, wrap=True)
+    return t
 
 
 ROOF_EDGE_KEYS = {
     # id: (ridge n, eave s, verge w, verge e) as functions of i
-    "thatch": (lambda i: ["J", "O" if i % 3 else "N", "N", "M", "L"], lambda i: ["#", "J" if i % 2 else "L", "M" if i % 3 else "L"],
+    "thatch": (lambda i: ["L", "O" if i % 3 else "Q", "Q" if i % 2 else "N", "M", "L"], lambda i: ["#" if i % 3 else ".", "J" if i % 3 else "#", "L" if i % 2 else "M", "M" if i % 4 == 1 else "."],
                lambda i: ["J", "O"], lambda i: ["J", "L"]),
     "slate": (lambda i: ["K", "Z" if i % 4 == 1 else "Y", "Y" if i % 4 != 3 else "V", "V", "K"], lambda i: ["#", "K", "V"],
               lambda i: ["K", "Z" if i % 4 == 0 else "Y"], lambda i: ["K", "V"]),
@@ -765,7 +829,7 @@ def build():
                               {"side": "e", "whenNot": RAMPARTY + tl.ROOFS, "rows": rampart_side("e").rows()}],
                     "note": "the town wall: grey fieldstone, battlements on top; under a roof it is a tower with an arrow slit"}
     S["gateArch"] = {"variants": [gate_arch()],
-                     "edges": [{"side": "n", "whenNot": tl.WALLY, "rows": cap_rampart.rows()},
+                     "edges": [{"side": "n", "whenNot": tl.WALLY, "rows": gate_cap().rows()},
                                {"side": "n", "when": tl.ROOFS, "rows": eave(("n", "o")).rows()}],
                      "note": "the gate through the town wall (north and south gates): an arch, the raised portcullis, a cobbled threshold"}
     S["thatch"] = {"variants": [thatch(231), thatch(232)], "edges": roof_edges("thatch"), "note": "straw thatch in layers (the fishermen's cottages)"}

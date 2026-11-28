@@ -260,7 +260,7 @@ def town_sheet(S):
     objs = load_objects()
     pad, k = 14, 3
     cell_w = k * N + 6 + N + 14
-    cols = 8
+    cols = 9
     items = []
     for tid in TOWN_TILES:
         for i, v in enumerate(S[tid]["variants"]):
@@ -271,8 +271,8 @@ def town_sheet(S):
         ("shore: sea ~, shallows -, sand ;, dock +", ["~~~~-;;..", "~~~--;;..", "~+++++;..", "~~~~-;;..", "~~~-;;;..", "~~~~-;;.."]),
         ("the square: 1ooo2 / ooooo x3 / 3ooo4, roads :", ["...:...", ".1ooo2.", ".ooooo.", ":ooooo:", ".ooooo.", ".3ooo4.", "...:..."]),
         ("farm: fence F, wheat y, crops v, soil u", ["FFFFF.", "yyvvu.", "yyvvu.", "vvyyu.", "vvyyu.", "......"]),
-        ("north gate: L.L over gAg in the town wall #", ["...=...", "..L=L..", "##gAg##", "...=...", "...=..."]),
-        ("east gate: L/g/gap/L/# down the wall", ["..#...", "..L...", "..g...", "::::==", "..L...", "..#...", "..#..."]),
+        ("north gate: LL=LL over g#A#g in the town wall #", ["...=...", ".LL=LL.", "#g#A#g#", "...:...", "...:..."]),
+        ("east gate: L/L/g/gap/L/L/# down the wall", ["..#...", "..L...", "..L...", "..g...", "::::==", "..L...", "..L...", "..#..."]),
         ("shrine P/M/p, house O/I/d, library L/W/D", ["PPP.OOO.LL", "PPP.OOO.LL", "MpM.IdI.DW", "=:=.===.=="]),
         ("cottages H/J/j, smithy K/W/D, tavern K/I/d", ["HH.HHH.KKK", "Jj.JjJ.KKK", "==.===.WDW", "...KKKK...", "...IdII...", "...=====.."]),
     ]
@@ -294,12 +294,19 @@ def town_sheet(S):
         if i in asm_things:
             draw_things(im, asm_things[i], objs, {})
     rows_a = (len(items) + cols - 1) // cols
-    ocols = 6
-    ocell_w = 3 * 72 + 6 + 72 + 10
-    rows_o = (len(oitems) + ocols - 1) // ocols
-    asm_h = sum(max(3 * im.height, 0) + 28 for (_, _, im) in asm)
-    W = pad * 2 + max(cols * cell_w, ocols * ocell_w)
-    H = 30 + rows_a * (k * N + 20) + 30 + rows_o * (3 * 32 + 20) + 30 + asm_h + pad
+    W = pad * 2 + cols * cell_w
+    # objects flow left to right, wrapping at the sheet's width
+    oplace, ox, oy, orow_h = [], pad, 0, 0
+    for (oid, im) in oitems:
+        w = 3 * im.width + 6 + im.width + 16
+        if ox + w > W - pad:
+            ox, oy, orow_h = pad, oy + orow_h, 0
+        oplace.append((oid, im, ox, oy))
+        ox += w
+        orow_h = max(orow_h, 3 * im.height + 20)
+    objs_h = oy + orow_h
+    asm_h = sum(max(3 * im.height, im.height + 22 + 11 * len(rows)) + 28 for (_, rows, im) in asm)
+    H = 30 + rows_a * (k * N + 20) + 30 + objs_h + 30 + asm_h + pad
     c = Image.new("RGBA", (W, H), BG + (255,))
     d = ImageDraw.Draw(c)
     label(d, (pad, 8), "Ishetar town tiles (Q-23) - every new tile variant at 3x with its 1x beside it (%d grids); objects; small assemblies with edges" % len(items))
@@ -313,22 +320,23 @@ def town_sheet(S):
     y0 += rows_a * (k * N + 20) + 8
     label(d, (pad, y0), "Objects (anchored bottom-centre on their cell) at 3x and 1x, on a mid grey")
     y0 += 20
-    for i, (oid, im) in enumerate(oitems):
-        x = pad + (i % ocols) * ocell_w
-        y = y0 + (i // ocols) * (3 * 32 + 20)
+    for (oid, im, x, oy) in oplace:
+        y = y0 + oy
         bg = Image.new("RGBA", (im.width, im.height), (96, 104, 96, 255))
         bg.alpha_composite(im)
         c.paste(up(bg, 3), (x, y))
         c.paste(bg, (x + 3 * im.width + 6, y))
         label(d, (x, y + 3 * im.height + 3), "%s %dx%d" % (oid, im.width, im.height))
-    y0 += rows_o * (3 * 32 + 20) + 8
+    y0 += objs_h + 8
     label(d, (pad, y0), "Assemblies (edges on): the map rows are printed with each; 1x left, 3x right")
     y0 += 20
     for (name, rows, im) in asm:
+        label(d, (pad, y0), name)
+        for i, r in enumerate(rows):
+            label(d, (pad, y0 + 16 + im.height + 6 + i * 11), r, fill=(160, 160, 170))
         c.paste(im, (pad, y0 + 14))
-        c.paste(up(im, 3), (pad + im.width + 16, y0 + 14))
-        label(d, (pad, y0), name + "   rows: " + " / ".join(rows))
-        y0 += 3 * im.height + 28
+        c.paste(up(im, 3), (pad + max(im.width, 70) + 16, y0 + 14))
+        y0 += max(3 * im.height, im.height + 22 + 11 * len(rows)) + 28
     c = c.crop((0, 0, W, y0 + pad))
     c.save(os.path.join(OUT, "town-tiles-pass1.png"))
     print("wrote", os.path.join(OUT, "town-tiles-pass1.png"), c.size)

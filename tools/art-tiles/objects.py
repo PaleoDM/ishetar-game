@@ -130,40 +130,53 @@ def well():
 # ---------------------------------------------------------------- the boat
 
 def boat():
-    """A rowboat moored bow-west, 48x24 on a 72 px sheet: planked hull, two thwarts, oars shipped along the side."""
+    """A rowboat moored bow-west, 48x24 on a 72 px sheet: a broad planked hull (lit gunwale, shaded lower strakes),
+    ribs and two thwarts inside, an oar laid across as in the original, a dark waterline and ripples."""
     c = C(48, 24)
-    hull = lambda x, y: (y + 0.5 - 12) ** 2 / 36 + (max(0, 34 - (x + 0.5)) / 32) ** 2 * 1.0 + (max(0, (x + 0.5) - 40) / 6) ** 2 <= 1
-    inner = lambda x, y: (y + 0.5 - 11.5) ** 2 / 16 + (max(0, 33 - (x + 0.5)) / 26) ** 2 + (max(0, (x + 0.5) - 38) / 5) ** 2 <= 1
-    for y in range(24):
-        for x in range(48):
-            if hull(x, y):
-                if inner(x, y):
-                    k = "L" if (y % 3) else "J"
-                    if y < 9:
-                        k = "M"
-                else:
-                    k = "N" if y < 12 else ("M" if y < 16 else "L")
-                    if y < 8 or (y < 10 and x < 12):
-                        k = "O"
-                c.set(x, y, k)
-    for x0 in (18, 30):  # thwarts
-        for y in range(7, 17):
-            if inner(x0, y):
+
+    def half(x):
+        t = (x + 0.5 - 2) / 43
+        if t < 0 or t > 1:
+            return -1
+        w = 8.0 * (1 - (1 - min(t / 0.5, 1)) ** 2)
+        if t > 0.93:
+            w *= 0.85
+        return w
+    cy = 11.5
+    hull = {(x, y) for x in range(48) for y in range(24) if abs(y + 0.5 - cy) <= half(x)}
+    inner = {(x, y) for (x, y) in hull if abs(y + 0.5 - (cy - 0.5)) <= half(x) - 2.2 and 7 <= x <= 43}
+    for (x, y) in hull:
+        if (x, y) in inner:
+            k = "L"
+            if x % 4 == 0:
+                k = "M"
+            if y + 0.5 > cy + 2:
+                k = "J" if x % 4 else "L"
+        else:
+            if y + 0.5 < cy:
+                k = "O" if (x, y + 1) in inner or y + 0.5 < cy - half(x) + 1.2 else "N"
+            else:
+                k = "N" if (x, y - 1) in inner else ("M" if y + 0.5 < cy + half(x) - 1.5 else "L")
+        c.set(x, y, k)
+    for x0 in (19, 32):  # thwarts
+        for y in range(24):
+            if (x0, y) in inner:
                 c.set(x0, y, "O"); c.set(x0 + 1, y, "N"); c.set(x0 + 2, y, "L")
-    # oars shipped along the near side
-    for x in range(10, 42):
-        if c.get(x, 15) not in (".", None):
-            c.set(x, 15, "N"); c.set(x, 16, "M")
-    for x in range(36, 44):
-        c.set(x, 17, "N"); c.set(x, 18, "M")
+    for i in range(22):  # an oar laid across, its blade past the near gunwale
+        x, y = 27 + i // 5, 1 + i
+        if y < 23:
+            c.set(x, y, "N"); c.set(x + 1, y, "M")
+    for (x, y) in ((31, 19), (32, 19), (31, 20), (32, 20), (32, 21), (33, 21)):
+        c.set(x, y, "O" if x == 31 else "N")
     c.outline()
-    # the hull sits in the water: a dark band along its waterline and a ripple
-    for x in range(4, 46):
-        for y in range(16, 24):
-            if c.get(x, y) == "#" and c.get(x, y - 1) not in (".", "#") and c.get(x, y + 1) == ".":
-                c.set(x, y + 1, "E")
-                if x % 5 == 0:
-                    c.set(x, y + 2, "H")
+    for x in range(48):  # the hull sits in the water
+        col = [y for y in range(24) if c.get(x, y) == "#"]
+        if col:
+            yb = max(col)
+            if yb + 1 < 24:
+                c.set(x, yb + 1, "E")
+            if x % 6 == 2 and yb + 2 < 24:
+                c.set(x, yb + 2, "H")
     return c.pad_left(24)
 
 
