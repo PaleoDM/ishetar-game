@@ -5,7 +5,7 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | File | What it does |
 |---|---|
 | `lyra.py` (one per character) | The portrait: a palette, `BASE` (hair, face, ears, neck, clothes as a 64-row grid) and feature stamps (brows, eyes, nose, mouth, freckles) pasted per expression. Writes `out/<key>-portrait.png` (neutral, talking, eyes closed). `python3 -I lyra.py neutral` prints one expression as ruled ASCII. |
-| `pgrid.py` | Grids to pixels: parse, stamps, patches, the banded backdrop with dithered seams, previews, ruled ASCII, and `fill_cols`: hair and beard strands drawn one column at a time into a placeholder mass. `grid` reads rows typed in groups of eight (spaces dropped); `dither` turns hand-placed dither keys into a 50% checker of two palette tones. |
+| `pgrid.py` | Grids to pixels: parse, stamps, patches, the banded backdrop with dithered seams, previews, ruled ASCII, and `fill_cols`: hair and beard strands drawn one column at a time into a placeholder mass. `grid` reads rows typed in groups of eight (spaces dropped); `dither` turns hand-placed dither keys into a 50% checker of two palette tones; `leaf` paints one hand-placed leaf, frond, plait, ear or lock (a root, a tip and a width, lit from the top-left), placed back to front. |
 | `harness.py` | The run harness for the Chapter 1 portraits (`meris.py` on): frames, images, the strip and the ASCII view. It draws nothing. |
 | `sheet.py` | Finds and reads the three portraits on a full SF2 sheet (`art-reference/sf2/full/`), as keyed grids or images. It reads the local reference at run time and stores no SEGA pixels. |
 | `study.py` | The measurements behind the grammar doc. `study.py masks` draws the hand labels for checking. |
@@ -13,7 +13,7 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | `kit.py` | A fast kit, tried on the first Rooker and set aside: its cel-shaded polygons came out far below SF2's detail. Not used for heroes. Its parts are polygons and ellipses, one cel-shading rule (light from the top-left), outlines against whatever is behind, and a shared stamp library (eyes in six kinds, closed eyes). |
 | `draft.py` | Lays out Lyra's large masses (hair, face, ears) as a first grid. It's the starting block that was pasted into `lyra.py` and then edited by hand. |
 | `snes.py` | A stand-in dialogue box for review sheets. It uses the real layout from `src/ui/dialogue.ts`, the window frame and fill rules, and the game font parsed from `src/art/font.ts`, all read at run time. |
-| `present.py` | The review sheet: `python3 -I present.py lyra` writes `.snaps/art/portrait/lyra-portrait-pass1.png` (outside git), with the measure table and the base-overlap check. |
+| `present.py` | The review sheet: `python3 -I present.py lyra` writes `.snaps/art/portrait/lyra-portrait-pass1.png` (outside git), with the measure table and the base-overlap check. A module's `SHEET_KEY` renames the sheet (the Chapter 2-4 cast: `npc-<id>`). |
 | `cmp.py` | Scratch check while drawing: `python3 -I cmp.py meris` puts the base beside ours at 6x and 2x and prints the measure rows and the base overlap. |
 
 ## Provenance: Lyra, pass 1 (D-103)
