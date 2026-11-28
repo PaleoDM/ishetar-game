@@ -367,3 +367,12 @@ Further from Luke than most pairs of different characters, as expected, since on
 - **Head:** a broad skull and heavy muzzle, the jaw dropped on the furnace in its throat (orange, the gold light deep in it), fangs, short ears laid back, a heavy brow over a red eye with a hot pupil.
 - **Fire:** tongues of flame standing off the spine, leaning back, each a gold core in an orange body with a red rim at its base and its own ink ring; a burning tail tip; embers floating off its back.
 - **Attack (hellhound-bite and hellhound-breath in one key frame):** braced and crouched, the head thrust low at the heroes, the jaws wide and a cone of fire let out toward them.
+
+### Divine wisp, pass 1
+
+**Map sprite:** `tools/art-map/mon_divine_wisp.py`. **Size reference:** SF2's soulsower (sprites 0 and 3), a small floating thing.
+
+- **Palette:** 8 colours: the light in five steps (Vessan's blue deep and pale, tarnished gold, pale gold, the white core) and the rot in two mossy tones.
+- **Body:** a shape of light, an orb with tongues of flame off its rim, banded inward by each pixel's depth from its own edge (`light`), so every tongue has a blue rim and a gold heart; checkered between the bands, the white core flickering with gold. Two dark eyes in the core, turned toward the heroes. The rot clings to its lower edge as mossy crust and three uneven drips. Motes round it; a small detached shadow.
+- **Attack (divine-wisp-touch):** stretched into a comet darting at the heroes, its light streaming back in tongues, the eyes narrowed to slits.
+- **Cast (divine-wisp-mend):** it flares, eight spokes of light round it (long and short in turn), motes rising, the eyes closed.

@@ -43,6 +43,10 @@ MONSTERS = {
     "hellhound": ("hellhound", "mon-hellhound-map.png", None, "Hellhound",
                   "A heavy black hound on the hounds' shared body (heavier than the death dog): one big blunt head with a furnace in its throat, a red eye with a hot pupil, "
                   "a crest of flames standing off its spine, a burning tail tip, embers. Attack (hellhound-bite and -breath in one key frame): braced low, jaws wide, the furnace let out."),
+    "divine_wisp": ("divine-wisp", "mon-divine-wisp-map.png", None, "Divine wisp",
+                    "A spark of Vessan's rotten divinity floating over a detached shadow: light banded inward from Vessan's blue at the rim through tarnished and pale gold "
+                    "to a flickering white core with two dark eyes, tongues of flame off its rim, the rot clinging to its lower edge in crust and drips, motes. "
+                    "Attack (divine-wisp-touch): a comet darting at the heroes, eyes narrowed. Cast (divine-wisp-mend): it flares in spokes of light, eyes closed, motes rising."),
 }
 
 
