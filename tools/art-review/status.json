@@ -239,6 +239,42 @@
    ]
   },
   {
+   "name": "Chapter 1 monsters, drawn to your designs (Q-30)",
+   "items": [
+    {
+     "name": "Lemure (pass B)",
+     "png": "tools/art-battle/out/ch1-lemure-battle.png",
+     "status": "approved",
+     "note": "the rest paused (D-172)"
+    },
+    {
+     "name": "Imp",
+     "png": "tools/art-battle/out/ch1-imp-battle.png",
+     "status": "review"
+    },
+    {
+     "name": "Spined Devil",
+     "png": "tools/art-battle/out/ch1-spined-devil-battle.png",
+     "status": "review"
+    },
+    {
+     "name": "Ogre (club)",
+     "png": "tools/art-battle/out/ch1-ogre-club-battle.png",
+     "status": "review"
+    },
+    {
+     "name": "Ogre (crossbow)",
+     "png": "tools/art-battle/out/ch1-ogre-crossbow-battle.png",
+     "status": "review"
+    },
+    {
+     "name": "Ogre (mage)",
+     "png": "tools/art-battle/out/ch1-ogre-mage-battle.png",
+     "status": "review"
+    }
+   ]
+  },
+  {
    "name": "Monsters in the game (drafts, not reviewed)",
    "glob": "json:*-battle.json",
    "status": "in-game-draft"
