@@ -73,16 +73,20 @@ async function anyHeroTurn(s) {
     for (const f of foes) f.hp = Math.min(f.hp, 2);
     const dist = (p, q) => Math.abs(p.x - q.x) + Math.abs(p.y - q.y);
     const target = foes.find((f) => dist(me, f) === 1);
-    if (!target && !b.state.turn.moved && foes.length) {
+    if (!target && !b.state.turn.moved && foes.length && window.__skipMove !== me.id) {
       b.onCommand('move', 0);
       const f = foes.slice().sort((p, q) => dist(me, p) - dist(me, q))[0];
       const best = b.reach.slice().sort((p, q) => dist(p, f) - dist(q, f))[0];
-      if (best) { b.setCursor(best.x, best.y); b.confirmCursor(); return 'moved'; }
+      if (best && (best.x !== me.x || best.y !== me.y)) { b.setCursor(best.x, best.y); b.confirmCursor(); return 'moved'; }
+      window.__skipMove = me.id; // boxed in: back out of the move menu and wait (a crowded corridor)
+      return 'cancel';
     }
+    window.__skipMove = null;
     if (target && !b.state.turn.acted) return `attack:${target.x},${target.y}`;
     b.onCommand('wait', 0);
     return 'wait';
   });
+  if (act === 'cancel') await s.key('Escape', { after: 300 });
   if (act.startsWith('attack')) {
     const [x, y] = act.split(':')[1].split(',').map(Number);
     await s.eval(() => window.__battle.onCommand('ability', 1));
@@ -247,7 +251,7 @@ async function talkThrough(s, label, { max = 120, stopOnBattle = true } = {}) {
 /** Fight the battle on screen with the flow-test heroes and press through the victory screens, back to the field (or a cutscene). */
 async function fightBattle(s, label, { menuShot, menuTolerance, cutShot, endShot, endTolerance } = {}) {
   await s.until(`window.game.scene.isActive('Battle') && window.__battle?.state`, { timeout: 15000, what: `${label} to load` });
-  let turns = 0, cutShots = 0, shotMenu = false;
+  let turns = 0, cutShots = 0, shotMenu = false, modeStuck = 0;
   for (let i = 0; i < 4000; i++) {
     const b = await battleInfo(s);
     if (b.outcome !== 'ongoing') break;
@@ -267,6 +271,10 @@ async function fightBattle(s, label, { menuShot, menuTolerance, cutShot, endShot
       continue;
     }
     if (b.mode === 'busy' || b.mode === 'loading') { await s.key('Enter', { after: 250 }); continue; }
+    // a move or aim prompt that never resolves (a crowded corridor: no tile gets the hero closer): back out and let the hero wait
+    if (b.mode === 'move' || b.mode === 'aim') {
+      if (++modeStuck > 3) { modeStuck = 0; await s.eval((id) => { window.__skipMove = id; }, b.turn); await s.key('Escape', { after: 300 }); }
+    } else modeStuck = 0;
     await s.advance(400);
   }
   const end = await battleInfo(s);
@@ -979,6 +987,139 @@ export const scripts = {
     await s.shot('23-chapter-6-end');
     const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b11: !!m.session.flags.b11_done, b12: !!m.session.flags.b12_done, ch6: !!m.session.flags.ch6_done, hook: !!m.session.flags.ch7_hook, scarab: m.session.bag['golden-scarab'], papers: m.session.bag['xonas-papers'], rune: m.session.runes.includes('rune-of-the-passages'), guest: m.session.guest, map: m.session.position?.map }))`);
     if (!done.b11 || !done.b12 || !done.ch6 || !done.hook || done.scarab !== 1 || done.papers !== 1 || !done.rune || done.guest) throw new Error(`Chapter 6 did not finish cleanly: ${JSON.stringify(done)}`);
+  },
+
+  /**
+   * Chapter 7 as a player walks it, from a seeded end-of-Chapter-6 palace (the Duchess alive, the party at level 7: a jump, not a replay of
+   * Chapters 1 to 6): Captain Alba and the Shooting Star, the hold, the guards and the landing, the beach (the harpies, the dwarf's vision,
+   * the peryton), the monastery and B13, the logs, charts and meat buoy, the cellar, the pyre, Dawn and Water Walk, B14, and the dawn on the
+   * deck (the crystal, Deft's gift, Archais, Speak with Dead) and the hand-off to Chapter 8. Tap-to-walk and Enter only. Any stall (a blocked
+   * path, a softlock, a silent person) throws.
+   */
+  async ishetarChapter7Playthrough(s) {
+    await s.until(`window.game.scene.isActive('Cutscene') || window.game.scene.isActive('Field')`, { timeout: 60000, what: 'the opening or the palace' });
+    await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 60);
+    await s.advance(600);
+    await s.eval(`Promise.all([import('/src/engine/session.ts'), import('/src/rules/index.ts')]).then(([m, r]) => { Object.assign(m.session.flags, { gate_cleared: true, plea_heard: true, oracle_cleared: true, surgery_begun: true, surgery_done: true, ch1_done: true, alarm_sounded: true, send_off_seen: true, ch2_started: true, oath_sworn: true, pinto_stays: true, pike_done: true, skyrock: true, b4_done: true, b5_done: true, ch2_done: true, bastions_open: true, lily_found: true, ford_ready: true, b6_done: true, satyrs_a_done: true, satyrs_b_done: true, gate_done: true, sombra_missing: true, ch3_done: true, b7_done: true, plan_made: true, b8_done: true, sombra_found: true, rootlink: true, ch4_done: true, ch5_hook: true, festival_on: true, joy_restored: true, ch5_go: true, b9_done: true, duchess_asked: true, b10_done: true, azrael_winged: true, ch5_done: true, ch6_hook: true, c6_arrived: true, passages_open: true, vicas_confessed: true, augury_done: true, b11_done: true, b12_done: true, duchess_back: true, duchess_spoke: true }); m.session.party = m.session.party.map((h) => r.newHeroProgress(h.id, 7)); m.session.heroArt = { azrael: 'azrael-winged' }; ${FIELD}.refresh(); })`);
+    await s.advance(800);
+    await s.shot('01-palace-gate');
+    const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
+    const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
+    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
+    const typing = { tolerance: { maxDiffRatio: 0.006 } };
+    const talkTo = async (label, at, shotName, maxTaps = 80) => {
+      need(await walkOn(s, { talk: at }, { label: `the walk to ${label}`, maxTaps }), ['talked', 'busy'], `${label} said nothing`);
+      await sawText(label, 3500);
+      if (shotName) await s.shot(shotName, typing);
+    };
+    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName, typing); await s.key('Enter', { after: 400 }); };
+    const onMap = async (map, what) => { await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === '${map}'`, { timeout: 15000, what }); await s.advance(800); };
+
+    // ---- Captain Alba, and the Shooting Star (Chapter 6's boarding, then the voyage)
+    await talkTo('Captain Alba', [16, 20]);
+    await ask('Board the Shooting Star');
+    await talkThrough(s, 'the lift-off and the voyage', { max: 160 });
+    await onMap('shooting-star', 'the deck');
+    await s.shot('02-deck');
+
+    // ---- the hold, the guards and the landing
+    await talkTo('Assam in the hold', [16, 7], '03-assam-hold');
+    await talkThrough(s, 'Assam', { max: 120 });
+    await talkTo('Dagas', [4, 4]);
+    await talkThrough(s, 'Dagas');
+    await talkTo('Uthe', [15, 4]);
+    await talkThrough(s, 'Uthe');
+    need(await walkOn(s, { talk: [9, 2] }, { label: 'the walk to the helm', maxTaps: 80 }), ['talked', 'busy'], 'Alba said nothing');
+    await ask('Land at Firewatch', '04-land-question');
+    await talkThrough(s, 'the landing', { max: 80 });
+    await onMap('firewatch-beach', 'the beach');
+    await talkThrough(s, 'the bells', { max: 60 });
+    await s.shot('05-beach-bells');
+
+    // ---- the beach: the harpies, the dwarf and his vision, the peryton
+    need(await walkOn(s, { to: [10, 12] }, { label: 'the walk up the pier', maxTaps: 80 }), ['arrived', 'busy'], 'the harpies never came');
+    await talkThrough(s, 'the harpies', { max: 80 });
+    await s.shot('06-harpies', typing);
+    await talkTo('the dead dwarf', [7, 9], '07-dwarf');
+    await talkThrough(s, 'the vision', { max: 120 });
+    need(await walkOn(s, { to: [10, 4] }, { label: 'the walk to the peryton', maxTaps: 80 }), ['arrived', 'busy'], 'the peryton never came');
+    await talkThrough(s, 'the peryton', { max: 80 });
+    await s.shot('08-peryton', typing);
+    const gate = await walkOn(s, { to: [10, 0] }, { label: 'the walk to the fort', maxTaps: 80 });
+    await arrived(s, 'firewatch-fort', gate, 'the path north');
+    await talkThrough(s, 'the monastery', { max: 60 });
+    await s.advance(800);
+    await s.shot('09-fort');
+
+    // ---- B13: the vines, the flower and the tyrannosaur
+    need(await walkOn(s, { talk: [12, 12] }, { label: 'the walk to the vines', maxTaps: 80 }), ['talked', 'busy'], 'the vines said nothing');
+    await ask('Push through the courtyard', '10-courtyard-question');
+    await pressThrough(s, 'the courtyard', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B13', { menuShot: '11-b13-hero-menu', menuTolerance: tolerant, endShot: '12-b13-end', endTolerance: tolerant });
+    await talkThrough(s, 'the courtyard falls quiet', { stopOnBattle: false, max: 120 });
+    await onMap('firewatch-fort', 'the fort after B13');
+    await s.shot('13-fort-after-b13');
+
+    // ---- the logs, the charts and the meat buoy
+    await talkTo('the Admiral\'s logs', [12, 3], '14-logs');
+    await talkThrough(s, 'the logs');
+    await talkTo('the prior\'s charts', [4, 3]);
+    await talkThrough(s, 'the charts');
+    await talkTo('the meat buoy', [22, 13], '15-buoy');
+    await talkThrough(s, 'the buoy');
+    await talkTo('the cellar door', [3, 15]);
+    await talkThrough(s, 'the cellar door', { max: 60 });
+    await onMap('firewatch-cellar', 'the cellar');
+    await s.shot('16-cellar');
+
+    // ---- the cellar and the pyre
+    await talkTo('Deft', [4, 4]);
+    await talkThrough(s, 'Deft');
+    await talkTo('Janore', [6, 3], '17-janore');
+    await talkThrough(s, 'Janore', { max: 120 });
+    need(await walkOn(s, { talk: [9, 4] }, { label: 'the walk to Tallos', maxTaps: 80 }), ['talked', 'busy'], 'Tallos said nothing');
+    await ask('Carry the survivors to the ship', '18-ferry-question');
+    await talkThrough(s, 'the ferry', { max: 100 });
+    await onMap('firewatch-beach', 'the beach at dusk');
+    await talkTo('the pyre', [5, 14], '19-pyre');
+    await talkThrough(s, 'the pyre', { max: 100 });
+    const pier = await walkOn(s, { to: [10, 22] }, { label: 'the walk to the pier', maxTaps: 80 });
+    await arrived(s, 'shooting-star', pier, 'the pier');
+    await talkThrough(s, 'Dawn and Water Walk', { max: 100 });
+    await s.advance(800);
+    await s.shot('20-dusk-deck', typing);
+
+    // ---- B14
+    const door = await walkOn(s, { to: [10, 10] }, { label: 'the walk to the gangway', maxTaps: 80 });
+    await arrived(s, 'firewatch-fort', door, 'the gangway');
+    await talkThrough(s, 'the walk across the water', { max: 40 });
+    await s.advance(800);
+    await s.shot('21-fort-night');
+    need(await walkOn(s, { talk: [12, 16] }, { label: 'the walk to the barricade', maxTaps: 80 }), ['talked', 'busy'], 'the barricade said nothing');
+    await ask('Hold the fort', '22-barricade-question');
+    await pressThrough(s, 'the siege', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B14', { menuShot: '23-b14-hero-menu', menuTolerance: tolerant, endShot: '24-b14-end', endTolerance: tolerant });
+    await talkThrough(s, 'the hive falls and Janore\'s miracle', { stopOnBattle: false, max: 200 });
+    await onMap('shooting-star', 'the deck at dawn');
+    await talkThrough(s, 'the dawn', { max: 40 });
+    await s.shot('25-dawn-deck');
+
+    // ---- the dawn: the crystal and its letter, Deft, Archais, Speak with Dead, home
+    await talkTo('Janore\'s crystal', [9, 5], '26-crystal');
+    await talkThrough(s, 'the letter', { max: 100 });
+    await talkTo('Deft', [5, 6]);
+    await talkThrough(s, 'Deft\'s gift');
+    await talkTo('Archais', [11, 7]);
+    await talkThrough(s, 'Archais');
+    await talkTo('the drowned master', [12, 4], '27-master');
+    await talkThrough(s, 'Speak with Dead', { max: 100 });
+    need(await walkOn(s, { talk: [9, 2] }, { label: 'the walk to Captain Alba', maxTaps: 80 }), ['talked', 'busy'], 'Alba said nothing');
+    await ask('Sail for Ishetar', '28-sail-question');
+    await talkThrough(s, 'the voyage home', { max: 100 });
+    await s.advance(1500);
+    await s.shot('29-chapter-7-end', typing); // idle-animation phase moves when a line of text before it changes length
+    const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b13: !!m.session.flags.b13_done, b14: !!m.session.flags.b14_done, ch7: !!m.session.flags.ch7_done, hook: !!m.session.flags.ch8_hook, letter: m.session.bag['janores-letter'], scrimshaw: m.session.bag['deft-scrimshaw'], logs: m.session.bag['syrgauls-logs'], gear: m.session.gear.includes('masters-trident'), dawn: m.session.party.find((h) => h.id === 'lyra')?.equipped?.includes('dawn'), guest: m.session.guest, map: m.session.position?.map }))`);
+    if (!done.b13 || !done.b14 || !done.ch7 || !done.hook || done.letter !== 1 || done.scrimshaw !== 1 || done.logs !== 1 || !done.gear || !done.dawn || done.guest) throw new Error(`Chapter 7 did not finish cleanly: ${JSON.stringify(done)}`);
   },
 
 };

@@ -681,6 +681,15 @@
         "razr"
       ],
       "script": "ishetarChapter6Playthrough"
+    },
+    {
+      "id": "ishetar-chapter7-playthrough",
+      "description": "Chapter 7 on the default campaign, played as a phone player plays it (tap-to-walk and Enter, no teleports) from a seeded end-of-Chapter-6 palace with the party at level 7: Captain Alba and the Shooting Star, the hold, the guards and the landing, the beach (the harpies, the dwarf's vision, the peryton), the monastery and B13, the logs, charts and meat buoy, the cellar, the pyre, Dawn and Water Walk, B14, and the dawn on the deck (Janore's crystal and letter, Deft's gift, Archais, Speak with Dead) and the hand-off to Chapter 8. A flow test, not a balance test. Any stall fails the case.",
+      "url": "/?scene=field&map=emberspost-palace&spot=gate-inside&seed=7",
+      "profiles": [
+        "razr"
+      ],
+      "script": "ishetarChapter7Playthrough"
     }
   ]
 }
