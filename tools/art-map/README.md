@@ -710,4 +710,12 @@ Drawn the Chapter 1 monsters' way: original designs, no SF2 base and so no overl
 - **The drawing:** small and hunched. A rose beret cocked to one side over bushy plum curls (lifted a step from the portrait's so her head reads against the ink), a mauve face with gold eyes, a long nose and a toothy grin. A rose smock with folds, spattered with white and gold paint and a few ink drips. A long gold-handled brush raised like a wand, white bristles at its tip, and in the other hand a wooden palette with dabs of paint. In profile the beret cocks forward, the brush is raised forward and the palette is held back behind her.
 - **Apart from her sisters:** the smallest body of the three, with the brush's long diagonal for her silhouette, against Greensong's wide bell and Azirsa's raised arms.
 - **Walk:** the front and back pairs sink 1 px; the side pair is a stride and a pass. The brush and palette ride with her.
-- **Measured:** 12 colours, ink share 35–49% (the back of the curls and smock is the lightest), cluster 2.6 px.
+- **Measured:** 12 colours, ink share 35–49% (the back of the curls and smock is the lightest), cluster 2.2 px.
+
+### Morty (`mon_morty.py`), on the hellhound's body
+
+- **Design:** `monsters.json` ("Greensong's hellhound, and a very good boy to anyone she likes"; brute, Morty's Bite, "a good dog, in the worst sense", and Hellhound Breath) and `c4-lily.json` ("Morty growls").
+- **Body:** the Chapter 1 hellhound's grids (`mon_hellhound.py`, imported), edited with `touch`, and its B-frame legs; the hellhound itself still builds pixel-identical. He's a hellhound, so the kinship is the point; what sets him apart is what Greensong gave him.
+- **What makes him Morty:** a pink frilled collar in Greensong's apron pink, with a gold tag; his tongue lolling pink out of the furnace mouth; a tail held up and wagging with an ember at its tip (from behind it rises over his rump as its own outlined layer, swinging between A and B; in profile it curls up off his rump; from the front it pokes up behind his shoulder); and fur a step lighter than the hellhound's, the Chapter 1 fix for dark heads lost in the outline (as Sombra's guest look).
+- **Not wired:** `monsters.json` gives Morty the art id `hellhound`, so the game shows the Chapter 1 hellhound for him. Using this sheet would need his art id changed to `morty` (not done: content is outside this tool's lane).
+- **Measured:** 8–10 colours, ink share 37–44% and cluster 2.4 px, the hellhound's figures (it was light on ink too).

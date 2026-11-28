@@ -232,6 +232,17 @@ MONSTERS = {
             "  plum curls, the gold, the brush.",
         ],
     },
+    "morty": {
+        "name": "Morty", "study": "hell-hound",
+        "note": "Greensong's hellhound, on the Chapter 1 hellhound's body: a pink frilled collar in her apron pink with a gold tag, his tongue lolling out of the furnace, a tail held up and wagging with an ember at its tip, and fur a step lighter so his head reads against the outline.",
+        "sources": [
+            "monsters.json: Greensong's hellhound, and a very good boy to anyone she",
+            "  likes. Brute; Morty's Bite (a good dog, in the worst sense); Hellhound",
+            "  Breath; immune to burning. Its art id is 'hellhound': this sheet needs 'morty'.",
+            "c4-lily: Morty growls. On the mantel, a stone gargoyle opens its eyes.",
+            "The body and walk are mon_hellhound.py's, which still builds unchanged.",
+        ],
+    },
 }
 
 
