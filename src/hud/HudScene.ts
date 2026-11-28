@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { NATIVE_WIDTH } from '../config';
 import { PORTRAIT_FACE } from '../art/keys';
 import { StatBar, UiColor, addText, addWindow } from '../ui';
+import { onQaSettleScene } from '../platform/qa';
 import { planXpBar, type XpState } from './xpbar';
 import { PARTY_SLOTS, hudBus, type HudCondition, type HudPartyMember, type HudState, type HudTurnEntry } from './bus';
 
@@ -58,6 +59,7 @@ export class HudScene extends Phaser.Scene {
   private hits: Hit[] = [];
   private sig = '';
   private unsub: (() => void) | null = null;
+  private qaFrozen = false;
 
   constructor() {
     super('Hud');
@@ -76,10 +78,23 @@ export class HudScene extends Phaser.Scene {
       this.scale.off(Phaser.Scale.Events.RESIZE, onResize);
       this.input.off('pointerdown');
     });
+    // QA only (src/platform/qa.ts): this panel is a second game, so the harness settles it here: the gold pulse held at full, the clock paused.
+    onQaSettleScene(this, () => {
+      this.qaFrozen = true;
+      for (const p of this.pulsers) (p as Phaser.GameObjects.Rectangle).setAlpha(1);
+      this.time.paused = true;
+      this.tweens.paused = true;
+      return () => {
+        this.qaFrozen = false;
+        this.time.paused = false;
+        this.tweens.paused = false;
+      };
+    });
     this.refresh(true);
   }
 
   update(time: number): void {
+    if (this.qaFrozen) return;
     const a = 0.55 + 0.45 * Math.sin(time / 260);
     for (const p of this.pulsers) (p as Phaser.GameObjects.Rectangle).setAlpha(a);
   }
