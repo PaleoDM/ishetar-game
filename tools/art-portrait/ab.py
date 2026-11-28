@@ -1,15 +1,15 @@
-"""The A/B sheet for one portrait: version A above version B, beside the player's portrait. Under 1600 px tall
-and laid out to be read on a phone.
+"""The A/B (or A/B/C) sheet for one portrait: the versions stacked, beside the player's portrait. Under 1600 px
+tall and laid out to be read on a phone.
 
-    python3 -I ab.py lyra             # lyra.py (A) and lyra_b.py (B) -> .snaps/art/portrait/lyra-portrait-AB.png
-    python3 -I ab.py azrael
-    python3 -I ab.py miss_tibbets
+    python3 -I ab.py lyra             # lyra.py (A), lyra_b.py (B) -> .snaps/art/portrait/lyra-portrait-AB.png
+    python3 -I ab.py lyra abc         # adds lyra_c.py (C) -> lyra-portrait-ABC.png
+    python3 -I ab.py miss_tibbets ac  # A and C only -> miss-tibbets-portrait-AC.png
 
 Laid out:
   - A's three expressions (neutral, talking, eyes closed) at 4x, then 1x; B's below them
   - the player's portrait (B's first REFS entry) on the right, with a detail of the head when the head is
     small in it (B's HEAD_CROP)
-  - the dialogue mock for A and for B (snes.py, the real layout) at 2x
+  - the dialogue mock for each version (snes.py, the real layout) at 2x, cropped to the box and portrait
   - a line of measure.py numbers under each version
 """
 import importlib
@@ -35,19 +35,28 @@ def stats(mod):
         r["colours"], r["cluster px"], r["orphans"], r["talk px"], r["closed px"])
 
 
-def build(key):
+def build(key, which="ab"):
     A = importlib.import_module(key)
     A = getattr(A, "PORTRAIT", A)
-    B = importlib.import_module(key + "_b")
-    for m in (A, B):
+    mods = {"a": A}
+    for v in which[1:]:
+        mods[v] = importlib.import_module("%s_%s" % (key, v))
+    for m in mods.values():
         m.main()
+    ref = mods.get("b", mods[which[-1]])
+    B = ref
     f22, f18, f15 = font(22), font(18), font(15)
-    W, H = 1380, 1240
+    W, H = 1640, 1600
     sh = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(sh)
-    d.text((20, 12), "%s portrait: A (current) above B (from the player's portrait)" % B.NAME, fill=INK, font=f22)
+    title = {"ab": "A (current) above B (from the player's portrait)", "abc": "A (current), B (from the player's portrait), C (the middle ground)",
+             "ac": "A (current) above C (the middle-ground style)"}[which]
+    d.text((20, 12), "%s portrait: %s" % (B.NAME, title), fill=INK, font=f22)
     y = 52
-    for tag, m, note in (("A", A, getattr(B, "A_NOTE", "")), ("B", B, getattr(B, "B_NOTE", ""))):
+    notes = {"a": getattr(B, "A_NOTE", getattr(mods.get("c"), "A_NOTE", "")), "b": getattr(B, "B_NOTE", ""),
+             "c": getattr(mods.get("c"), "C_NOTE", "")}
+    for v in which:
+        tag, m, note = v.upper(), mods[v], notes[v]
         ims = m.images()
         d.text((20, y), "%s  %s" % (tag, note), fill=INK, font=f18)
         y += 26
@@ -78,19 +87,21 @@ def build(key):
         flat.paste(c, (0, 0), c)
         sh.paste(flat, (rx, 52 + ph + 28))
         d.text((rx, 52 + ph + 28 + 292), "the same, the head in detail", fill=DIM, font=f15)
-    # dialogue mocks, A then B, at 2x
-    y2 = y + 6
-    for i, (tag, m) in enumerate((("A", A), ("B", B))):
-        scr = snes.dialogue(m.images()["neutral"], m.NAME, m.LINES)
-        sh.paste(scr.resize((512, 448), Image.NEAREST), (20 + i * 540, y2))
-        d.text((20 + i * 540, y2 + 450), "%s in the dialogue box (2x)" % tag, fill=DIM, font=f15)
-    sh = sh.crop((0, 0, W, y2 + 476))
+    # dialogue mocks at 2x, cropped to the box and the portrait frame (the field above them is empty)
+    y2 = max(y, 52 + (600 if not crop else 640)) + 6
+    for i, v in enumerate(which):
+        m = mods[v]
+        scr = snes.dialogue(m.images()["neutral"], m.NAME, m.LINES).crop((0, 92, 256, 224))
+        sh.paste(scr.resize((512, 264), Image.NEAREST), (20 + i * 540, y2))
+        d.text((20 + i * 540, y2 + 266), "%s in the dialogue box (2x)" % v.upper(), fill=DIM, font=f15)
+    used_w = max(rx + im.width + 20, 20 + len(which) * 540)
+    sh = sh.crop((0, 0, min(W, used_w), y2 + 292))
     os.makedirs(SNAPS, exist_ok=True)
-    out = os.path.join(SNAPS, "%s-portrait-AB.png" % A.KEY)
+    out = os.path.join(SNAPS, "%s-portrait-%s.png" % (A.KEY, which.upper()))
     sh.save(out)
     print(out, sh.size)
     return out
 
 
 if __name__ == "__main__":
-    build(sys.argv[1] if len(sys.argv) > 1 else "lyra")
+    build(sys.argv[1] if len(sys.argv) > 1 else "lyra", sys.argv[2] if len(sys.argv) > 2 else "ab")

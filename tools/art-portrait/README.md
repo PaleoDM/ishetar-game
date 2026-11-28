@@ -17,7 +17,8 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | `cmp.py` | Scratch check while drawing: `python3 -I cmp.py meris` puts the base beside ours at 6x and 2x and prints the measure rows and the base overlap. |
 | `lyra_b.py`, `azrael_b.py` (version B) | The same three expressions drawn by the version-B method (below). `KEY` is `<name>-b`; `GUIDE` names the underlay's crop, `A_NOTE` and `B_NOTE` label the A/B sheet, `HEAD_CROP` picks a head detail when the head is small in the player's portrait. |
 | `guide.py` | The version-B underlay: `python3 -I guide.py lyra_b` downscales the player's portrait to the module's 48×64 crop and writes it at 1x and ruled at 9x to `out/`. It is checked against, never pasted. |
-| `ab.py` | The A/B sheet: `python3 -I ab.py lyra` writes `.snaps/art/portrait/lyra-portrait-AB.png` (outside git): A's three expressions above B's at 4x and 1x, the player's portrait, both dialogue mocks and a line of measure numbers each. |
+| `lyra_c.py`, `azrael_c.py` (version C) | The middle ground (below): A's grid and stamps, changed by hand. `KEY` is `<name>-c`; `C_NOTE` labels the sheet. |
+| `ab.py` | The comparison sheet: `python3 -I ab.py lyra` writes `.snaps/art/portrait/lyra-portrait-AB.png` (outside git), `ab.py lyra abc` adds C (`-ABC.png`), `ab.py miss_tibbets ac` shows A and C only. Each version's three expressions at 4x and 1x, the player's portrait, each dialogue mock (2x, cropped to the box) and a line of measure numbers. |
 
 ## Version B: drawn from the player's portrait (the method change)
 
@@ -48,6 +49,26 @@ Version A of each portrait is a reskin on an SF2 face (D-103). The user's review
 - **The turn:** he faces away from the text box, as in the portrait. Mirroring him would also mirror the light to the right; B keeps the portrait's pose and light together.
 - **Palette:** 15 colours. The hair's pale sheen is the eye white, the catchlight and the rim's hottest tone; the armour's dark is the cowl and the backdrop's lower band.
 - **How it was drawn:** a scratch draft laid out the masses (the face and armour keyed as hand-written runs per row, the ear row by row) and the hair as 21 spikes placed by hand with `pgrid.leaf`, back to front; the grid was pasted into `azrael_b.py` and finished by hand: the locks and rim behind the ear, the eye sockets, a t/u checker along the jaw's core shadow, the cheekbone's checkers, the cowl's folds.
+
+## Version C: the middle ground
+
+The user's verdict on the A/B: B's faces were too wide and too shaded, and B fell into the uncanny valley, while A looked deliberately in style. C keeps A's look and takes from B only what helped, lightly.
+
+- **Start from A:** A's grid, palette and stamps (crisp clusters, readable eyes, no speckled skin), so C is A edited by hand, not a redraw. A's provenance (the SF2 base, the reskin record) still holds for C.
+- **Width between A and B:** the jaw fuller and the chin a row higher, the cheeks a pixel further out on each side.
+- **Modest form shading:** one shadow side of two tones down the far cheek and jaw, in clean shapes; no terminator band across the face and no dither.
+- **The game's light and facing:** light from the top-left, and both face the text box, as A does.
+- **Likeness, lightly:** Lyra's age and fullness, and Azrael as an adult rather than gaunt.
+
+### Provenance: Lyra C
+
+- **From A:** everything above row 37, the ears, the hair, the eyes, the nose, the freckles, the armour.
+- **Changed by hand:** rows 37–55. The cheek runs 2 px wider (the hair curtains lose a pixel each side), and the jaw is rounder and 3–4 px wider, curving to the chin at row 53 instead of A's long V to row 55. The far cheek and jaw carry a two-tone shadow (A's skin mid, then shadow) that widens under the cheekbone, the chin's underside is in the mid tone, and the neck sits in the jaw's shadow. The brows are a row heavier and the lower lip is in the lip tone, after the player's portrait.
+
+### Provenance: Azrael C
+
+- **From A:** the hair, the eyes, the brows, the nose, the mouth, the collar and armour, and A's palette (his skin is not warmed).
+- **Changed by hand:** rows 35–54. The cheeks run out to the hair, straight down to a jaw corner at row 44, then a diagonal to a flat chin at row 51 (A's chin was at row 52 at the end of a long V), so the jaw is about 4–6 px wider than A's through rows 40–50 but narrower and softer-cornered than B's square face. A's half-face split into mid and shadow becomes a clean band down the far cheek and jaw, with a small wedge under the cheekbone; A's two ticks from the nose's wing toward the mouth are kept; the neck sits in the jaw's shadow.
 
 ## Provenance: Lyra, pass 1 (D-103)
 
