@@ -43,7 +43,7 @@
   "patches": [
     {
       "when": {
-        "flag": "ford_ready"
+        "flag": "b6_done"
       },
       "at": {
         "x": 1,

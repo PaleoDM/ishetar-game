@@ -1,0 +1,174 @@
+[
+  {
+    "id": "c3-town-return",
+    "lines": [
+      {
+        "text": "At dawn Kareth Varn's armor lay empty on its pike, and the Vale's wind carried the last of him away."
+      },
+      {
+        "text": "Ishetar has grown while the party was gone. Vegepygmy lanterns line the wall, and a new roofline rises on the east side."
+      },
+      {
+        "text": "Lady Rowena waits by the monument, a ledger under her arm."
+      }
+    ]
+  },
+  {
+    "id": "c3-bastions",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "The Empire hears 'vegepygmies' and reaches for a sword. I say they have signed our ledger, and I will tell the Emperor so myself."
+      },
+      {
+        "speaker": "rowena",
+        "text": "You have earned more than thanks. Ishetar is yours to shape. Pick your corners."
+      },
+      {
+        "text": "By evening the bastions stand open, one for each of them."
+      },
+      {
+        "speaker": "azrael",
+        "text": "A smithy. Jora has already hung a machete on the wall. I did not ask her to."
+      },
+      {
+        "speaker": "vicas",
+        "text": "A barracks, and Hrothgar to drill it. Gerty will miss her best customer."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Herbs, and a tea table by the garden wall. Come as you are."
+      },
+      {
+        "speaker": "rooker",
+        "text": "A library of my own. At last, a place where nothing can be overdue."
+      },
+      {
+        "speaker": "thump",
+        "text": "Food gardens, and room for a maple's grove. The soil is eager."
+      },
+      {
+        "speaker": "rowena",
+        "text": "Sombra and Meris have been in the old records all week. They found something to the south. Ask them."
+      }
+    ]
+  },
+  {
+    "id": "c3-rowena-wait",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "The library, east side. Sombra and Meris have found something, and they will not say it twice."
+      }
+    ]
+  },
+  {
+    "id": "c3-rowena-after",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "Come back in one piece. All of you. And bring the librarian back with her books."
+      }
+    ]
+  },
+  {
+    "id": "c3-hrothgar-intro",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Walls, bunks, a rack of spears. Not bad for a week. The armory is mine now."
+      },
+      {
+        "speaker": "hrothgar",
+        "text": "Bring me gear and runes, and I will fit them."
+      }
+    ]
+  },
+  {
+    "id": "c3-hrothgar-greet",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Speak up. What needs fitting?"
+      }
+    ]
+  },
+  {
+    "id": "c3-jora-first",
+    "lines": [
+      {
+        "speaker": "jora",
+        "text": "Quartermaster's counter. Azrael said you would forget supplies. He was right."
+      },
+      {
+        "text": "Jora hands over two potions and an ether."
+      }
+    ]
+  },
+  {
+    "id": "c3-jora-talk",
+    "lines": [
+      {
+        "speaker": "jora",
+        "text": "Sign for it, or I will know. I always know."
+      }
+    ]
+  },
+  {
+    "id": "c3-sombra-early",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "Lady Rowena has a word for you first. She has the ledger. I have the interesting part."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-records",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "Found it. A bed and breakfast across the Myreshade. Forty years old, and every notice calls it perfect."
+      },
+      {
+        "speaker": "meris",
+        "text": "Every notice. Not one complaint. Nobody ever writes back."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Gentle. Suspiciously gentle."
+      },
+      {
+        "speaker": "sombra",
+        "text": "The south road runs to the river. A bridge or a ford, depending on whose map. I will meet you at the bank."
+      }
+    ]
+  },
+  {
+    "id": "c3-meris-wait",
+    "lines": [
+      {
+        "speaker": "meris",
+        "text": "Sombra has the map. I have the questions."
+      }
+    ]
+  },
+  {
+    "id": "c3-meris-after",
+    "lines": [
+      {
+        "speaker": "meris",
+        "text": "Cross carefully. The river is older than the town."
+      }
+    ]
+  },
+  {
+    "id": "c3-south-early",
+    "lines": [
+      {
+        "label": "South Road",
+        "text": "Nothing down here has a name yet. Sombra and Meris are in the library with the records."
+      }
+    ]
+  }
+]

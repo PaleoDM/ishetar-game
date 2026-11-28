@@ -1,0 +1,326 @@
+[
+  {
+    "id": "c3-river-arrive",
+    "trigger": {
+      "on": "enterMap",
+      "map": "myreshade"
+    },
+    "when": {
+      "notFlag": "ford_ready"
+    },
+    "once": true,
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-river-arrive"
+      }
+    ]
+  },
+  {
+    "id": "c3-leave-river-north",
+    "trigger": {
+      "on": "step",
+      "map": "myreshade",
+      "tiles": [
+        {
+          "x": 11,
+          "y": 0
+        },
+        {
+          "x": 12,
+          "y": 0
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "south-road"
+      }
+    ]
+  },
+  {
+    "id": "c3-sign-bridge",
+    "trigger": {
+      "on": "interact",
+      "map": "myreshade",
+      "entity": "sign-bridge"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Sign",
+            "text": "Old Bridge. Closed since the Armistice. Ford at your own risk."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-offering-myreshade",
+    "trigger": {
+      "on": "interact",
+      "map": "myreshade",
+      "entity": "offering-myreshade"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "A weathered marker, warm under the hand. The party rests."
+          }
+        ]
+      },
+      {
+        "do": "rest"
+      }
+    ]
+  },
+  {
+    "id": "c3-bank-debate",
+    "trigger": {
+      "on": "interact",
+      "map": "myreshade",
+      "entity": "sombra-bank"
+    },
+    "when": {
+      "notFlag": "ford_ready"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "sombra-bank",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-bank-debate"
+      },
+      {
+        "do": "setFlag",
+        "flag": "ford_ready"
+      },
+      {
+        "do": "guestJoin",
+        "hero": "sombra",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": "c3-b6-start",
+    "triggers": [
+      {
+        "on": "approach",
+        "map": "myreshade",
+        "entity": "croc-pack"
+      },
+      {
+        "on": "interact",
+        "map": "myreshade",
+        "entity": "croc-pack"
+      },
+      {
+        "on": "approach",
+        "map": "myreshade",
+        "entity": "snake-pack"
+      },
+      {
+        "on": "interact",
+        "map": "myreshade",
+        "entity": "snake-pack"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "ford_ready"
+        },
+        {
+          "notFlag": "b6_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-b6-start"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "myreshade-river"
+      }
+    ]
+  },
+  {
+    "id": "c3-ford-early",
+    "triggers": [
+      {
+        "on": "approach",
+        "map": "myreshade",
+        "entity": "croc-pack"
+      },
+      {
+        "on": "interact",
+        "map": "myreshade",
+        "entity": "croc-pack"
+      },
+      {
+        "on": "approach",
+        "map": "myreshade",
+        "entity": "snake-pack"
+      },
+      {
+        "on": "interact",
+        "map": "myreshade",
+        "entity": "snake-pack"
+      }
+    ],
+    "when": {
+      "notFlag": "ford_ready"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-ford-early"
+      }
+    ]
+  },
+  {
+    "id": "c3-b6-save",
+    "trigger": {
+      "on": "round",
+      "encounter": "myreshade-river",
+      "round": 2
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-b6-save"
+      }
+    ]
+  },
+  {
+    "id": "c3-b6-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "myreshade-river"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "b6_done"
+      },
+      {
+        "do": "rest"
+      },
+      {
+        "do": "warp",
+        "map": "myreshade",
+        "spot": "south-bank"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-b6-after"
+      }
+    ]
+  },
+  {
+    "id": "c3-b6-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "myreshade-river"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-b6-defeat"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "myreshade-river"
+      }
+    ]
+  },
+  {
+    "id": "c3-satyrs-a",
+    "triggers": [
+      {
+        "on": "approach",
+        "map": "myreshade",
+        "entity": "satyrs-a"
+      },
+      {
+        "on": "interact",
+        "map": "myreshade",
+        "entity": "satyrs-a"
+      }
+    ],
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-satyrs-a"
+      },
+      {
+        "do": "setFlag",
+        "flag": "satyrs_a_done"
+      }
+    ]
+  },
+  {
+    "id": "c3-satyrs-b",
+    "triggers": [
+      {
+        "on": "approach",
+        "map": "myreshade",
+        "entity": "satyrs-b"
+      },
+      {
+        "on": "interact",
+        "map": "myreshade",
+        "entity": "satyrs-b"
+      }
+    ],
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-satyrs-b"
+      },
+      {
+        "do": "setFlag",
+        "flag": "satyrs_b_done"
+      }
+    ]
+  },
+  {
+    "id": "c3-to-lily",
+    "trigger": {
+      "on": "step",
+      "map": "myreshade",
+      "tiles": [
+        {
+          "x": 11,
+          "y": 35
+        },
+        {
+          "x": 12,
+          "y": 35
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "restful-lily",
+        "spot": "from-town"
+      }
+    ]
+  }
+]

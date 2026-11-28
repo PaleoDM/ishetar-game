@@ -1,0 +1,420 @@
+[
+  {
+    "id": "c3-town-return",
+    "trigger": {
+      "on": "enterMap",
+      "map": "ishetar-town"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "ch2_done"
+        },
+        {
+          "notFlag": "bastions_open"
+        }
+      ]
+    },
+    "once": true,
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-town-return"
+      }
+    ]
+  },
+  {
+    "id": "c3-rowena-bastions",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "rowena-c3"
+    },
+    "when": {
+      "notFlag": "bastions_open"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "rowena-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-bastions"
+      },
+      {
+        "do": "setFlag",
+        "flag": "bastions_open"
+      },
+      {
+        "do": "setStage",
+        "map": "ishetar-town",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "c3-rowena-wait",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "rowena-c3"
+    },
+    "when": {
+      "notFlag": "lily_found"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "rowena-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-rowena-wait"
+      }
+    ]
+  },
+  {
+    "id": "c3-rowena-after",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "rowena-c3"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "rowena-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-rowena-after"
+      }
+    ]
+  },
+  {
+    "id": "c3-hrothgar-first",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "hrothgar-barracks"
+    },
+    "once": true,
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-hrothgar-intro"
+      },
+      {
+        "do": "service",
+        "service": "blacksmith"
+      }
+    ]
+  },
+  {
+    "id": "c3-hrothgar-barracks",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "hrothgar-barracks"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-hrothgar-greet"
+      },
+      {
+        "do": "service",
+        "service": "blacksmith"
+      }
+    ]
+  },
+  {
+    "id": "c3-jora-first",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "jora-c3"
+    },
+    "once": true,
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "jora-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-jora-first"
+      },
+      {
+        "do": "giveItem",
+        "item": "potion",
+        "count": 2
+      },
+      {
+        "do": "giveItem",
+        "item": "ether"
+      }
+    ]
+  },
+  {
+    "id": "c3-jora-talk",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "jora-c3"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "jora-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-jora-talk"
+      }
+    ]
+  },
+  {
+    "id": "c3-sombra-early",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sombra-c3"
+    },
+    "when": {
+      "notFlag": "bastions_open"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "sombra-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-sombra-early"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-records",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "sombra-c3"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "meris-c3"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "bastions_open"
+        },
+        {
+          "notFlag": "lily_found"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-records"
+      },
+      {
+        "do": "setFlag",
+        "flag": "lily_found"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "sombra",
+          "text": "Anything to recall before the road?"
+        },
+        "choices": [
+          {
+            "label": "Relearn skills",
+            "then": [
+              {
+                "do": "service",
+                "service": "relearner"
+              }
+            ]
+          },
+          {
+            "label": "On our way",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-meris-wait",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "meris-c3"
+    },
+    "when": {
+      "notFlag": "lily_found"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "meris-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-meris-wait"
+      }
+    ]
+  },
+  {
+    "id": "c3-meris-after",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "meris-c3"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "meris-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-meris-after"
+      }
+    ]
+  },
+  {
+    "id": "c3-sign-barracks",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sign-barracks"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Sign",
+            "text": "Barracks. Armory within. Hrothgar drills at dawn."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-sign-garden",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sign-garden"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Sign",
+            "text": "Lyra's herb garden and tea table. Help yourself, and sit."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-sign-maple",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sign-maple"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Sign",
+            "text": "Thump's food gardens, and room for a maple's grove."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-south-early",
+    "trigger": {
+      "on": "step",
+      "map": "ishetar-town",
+      "tiles": [
+        {
+          "x": 15,
+          "y": 25
+        },
+        {
+          "x": 16,
+          "y": 25
+        }
+      ]
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "ch2_done"
+        },
+        {
+          "notFlag": "lily_found"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-south-early"
+      }
+    ]
+  },
+  {
+    "id": "c3-south-road",
+    "trigger": {
+      "on": "step",
+      "map": "ishetar-town",
+      "tiles": [
+        {
+          "x": 15,
+          "y": 25
+        },
+        {
+          "x": 16,
+          "y": 25
+        }
+      ]
+    },
+    "when": {
+      "flag": "lily_found"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "myreshade",
+        "spot": "from-town"
+      }
+    ]
+  }
+]

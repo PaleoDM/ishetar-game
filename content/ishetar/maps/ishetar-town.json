@@ -253,7 +253,7 @@
             "flag": "ch2_done"
           },
           {
-            "notFlag": "ford_ready"
+            "notFlag": "lily_found"
           }
         ]
       }
