@@ -433,6 +433,12 @@ def attack():
     morningstar(part, ox + 11, oy + 17, 14, 57)
     B.layer(g, part)
     B.paste(g, FIST_FWD, ox + 1, oy + 16)
+    # Lyra's own strike (the D-103 overlap fix): a longer lunge, the trailing leg swung 5 px further
+    # back, and the whole upper body leaning 5 px further into the blow
+    g = B.shift(g, -5, 0)  # room for the longer stride inside the frame
+    g = B.shear(g, 64, 91, 5, 55, 95)
+    g = B.lean(g, 62, 30, -5)
+    B.reshadow(g, [(39, 93), (35, 95), (39, 91), (47, 85)])
     return g
 
 

@@ -455,3 +455,87 @@ def grow(g, pts, n, k, limit=None):
             g[y][x] = k
         region |= ring
     return region
+
+
+def lean(g, pivot, top, dx, x_min=0, x_max=N - 1):
+    """Change the lean: rows above `pivot` slide sideways, 0 at the pivot rising to dx at row `top`
+    (dx < 0 leans toward the enemy). Only columns x_min..x_max move. The ring is re-closed after."""
+    out = copy(g)
+    for y in range(0, pivot):
+        s = int(round(dx * min(1.0, (pivot - y) / max(1, pivot - top))))
+        if not s:
+            continue
+        row = g[y]
+        new = row[:]
+        for x in range(x_min, x_max + 1):
+            new[x] = "."
+        for x in range(x_min, x_max + 1):
+            if row[x] != ".":
+                a = x + s
+                if 0 <= a < N:
+                    new[a] = row[x]
+        out[y] = new
+    return outline(out, colour_only=True)
+
+
+def move(g, pts, dx, dy):
+    """Move a part (the pixels at pts) by (dx, dy); what it uncovers becomes transparent."""
+    vals = {(x, y): g[y][x] for x, y in pts if inside(x, y) and g[y][x] != "."}
+    for x, y in vals:
+        g[y][x] = "."
+    for (x, y), k in vals.items():
+        if inside(x + dx, y + dy):
+            g[y + dy][x + dx] = k
+    return outline(g, colour_only=True)
+
+
+def shear(g, y0, y1, dx, x_min=0, x_max=N - 1):
+    """Swing a limb: rows y0..y1 slide sideways, 0 at y0 rising to dx at y1 (columns x_min..x_max only),
+    so a leg stays joined at the hip while its foot moves. The ring is re-closed after."""
+    out = copy(g)
+    for y in range(y0, min(N, y1 + 1)):
+        s = int(round(dx * (y - y0) / max(1, y1 - y0)))
+        if not s:
+            continue
+        row = g[y]
+        new = row[:]
+        for x in range(x_min, x_max + 1):
+            new[x] = "."
+        for x in range(x_min, x_max + 1):
+            if row[x] != "." and 0 <= x + s < N:
+                new[x + s] = row[x]
+        out[y] = new
+    return outline(out, colour_only=True)
+
+
+def flare(g, xc, y0, y1, dx):
+    """Widen cloth below y0: each row duplicates column xc, 0 times at y0 rising to |dx| at y1; dx > 0
+    pushes the part right of xc outward, dx < 0 the part left of it. The hem flares, no slit opens."""
+    for y in range(y0, min(N, y1 + 1)):
+        n = int(round(abs(dx) * (y - y0) / max(1, y1 - y0)))
+        if not n:
+            continue
+        row = g[y]
+        if dx > 0:
+            g[y] = (row[:xc] + [row[xc]] * n + row[xc:])[:N]
+        else:
+            g[y] = (["."] * N + row[:xc + 1])[-(xc + 1) - n:][n:] if False else (row[n:xc + 1] + [row[xc]] * n + row[xc + 1:])
+    return outline(g, colour_only=True)
+
+
+def reshadow(g, spans, y0=88):
+    """Drop the old shadow (ink under the feet touching no colour) and lay a new one."""
+    for _ in range(2):
+        low = [(x, y) for x in range(N) for y in range(84, N) if g[y][x] == "#" and not any(
+            inside(x + a, y + b) and g[y + b][x + a] not in ".#" for a, b in NB4)]
+        erase(g, low)
+    return shadow(g, y0, spans)
+
+
+def trim_front(g, y0, y1, xa, xb):
+    """Cut a hem's forward flare: on rows y0..y1 everything left of a line from xa to xb goes."""
+    for y in range(y0, y1 + 1):
+        e = int(round(xa + (xb - xa) * (y - y0) / max(1, y1 - y0)))
+        for x in range(0, e):
+            g[y][x] = "."
+    return outline(g, colour_only=True)

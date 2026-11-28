@@ -44,12 +44,13 @@ Sarah over Karna and Frayja: Karna's monk row is the same body under another pal
 | Frame | Silhouette IoU vs base | Ink IoU vs base |
 |---|---|---|
 | idle (Sarah 8) | 0.65 | 0.21 |
-| attack (Sarah 12) | 0.58 | 0.18 |
+| attack (Sarah 12) | 0.51 | 0.13 |
 | cast (Sarah 8) | 0.61 | 0.21 |
 
 - **Two different SF2 characters:** idle frames sit at silhouette p10–p90 0.33–0.67 and ink 0.10–0.19. Each idle frame's closest other character is at 0.59–0.84 and 0.15–0.27.
 - **Attack frames:** pairs sit at 0.30–0.54 and 0.08–0.14. The closest other character is at 0.46–0.64 (max 0.67) and ink 0.11–0.16 (max 0.18).
 - **Reading:** Lyra is as close to Sarah as an SF2 character is to another character in a similar pose. The kept pose accounts for that, and the line work inside is new.
+- **The attack's own pose (the D-103 overlap fix):** a longer lunge (the trailing leg swung 5 px further back), the upper body leaning 5 px further into the blow, the frame moved 5 px left to fit the stride, and a new shadow. It was 0.58 and 0.18, at the range's limit. It's now inside the pairs' range for two different characters.
 
 ## Provenance: Rooker, pass 1 (D-103)
 
@@ -77,11 +78,12 @@ Sarah over Karna and Frayja: Karna's monk row is the same body under another pal
 | Frame | Silhouette IoU vs base | Ink IoU vs base |
 |---|---|---|
 | idle (Kazin 0) | 0.72 | 0.19 |
-| attack (Kazin 3) | 0.70 | 0.20 |
+| attack (Kazin 3) | 0.61 | 0.15 |
 | cast (Kazin 2) | 0.65 | 0.20 |
 
 - **Idle:** inside the range for an SF2 character's closest other character in a similar pose (silhouette 0.59–0.84, ink 0.15–0.27).
-- **Attack:** slightly closer than that range's maximum (0.67 and 0.18). The robe's outline follows Kazin's forward lean and its flared hem; that's the weakest point of the reskin.
+- **Attack, after the D-103 overlap fix:** inside that range. The gaunt robe loses 4 more columns, its forward flare is cut so it hangs straight, and he leans 5 px further into the spell. It was 0.70 and 0.20.
+- **Cast:** still outside it (0.65 and 0.20, against Kazin's arms-up frame). It wasn't in the fix's scope and is open.
 
 ## Provenance: Azrael, pass 1, no wings (D-103)
 
@@ -158,11 +160,11 @@ Further from Luke than most pairs of different characters, as expected, since on
 | Frame | Silhouette IoU vs base | Ink IoU vs base |
 |---|---|---|
 | idle (Jaha 0) | 0.66 | 0.21 |
-| attack (Jaha 4) | 0.67 | 0.23 |
+| attack (Jaha 4) | 0.58 | 0.15 |
 | cast (Jaha 0) | 0.62 | 0.20 |
 
 - **Idle and cast:** inside the range for an SF2 character's closest other character in a similar pose.
-- **Attack:** silhouette at that range's maximum (0.67), and ink above it (0.18). The swing's legs and arms keep Jaha's outline. That's the weakest point.
+- **Attack, after the D-103 overlap fix:** inside that range. The stride is wider (the front foot 3 px forward, the back foot 5 px back), the body leans 5 px further into the swing, and there's a new shadow. It was 0.67 and 0.23.
 
 ## Provenance: Vicas, pass 1 (D-103)
 
@@ -186,4 +188,4 @@ Further from Luke than most pairs of different characters, as expected, since on
 
 **Measured** (`python3 -I measure.py vicas`):
 - idle against Gerhalt 0: silhouette 0.67, ink 0.23, inside the range for an SF2 character's closest other character in a similar pose.
-- attack against Gerhalt 3: silhouette 0.71, ink 0.24, above that range's maximum (0.67 and 0.18). The leaping legs and the punching arm keep Gerhalt's outline. Before the robe was loosened, both frames sat at 0.86–0.90 and 0.49–0.50, which is why it was.
+- attack against Gerhalt 3, after the D-103 overlap fix: silhouette 0.64, ink 0.13, inside that range. The body leans 7 px further into the punch, the kicked leg swings 5 px further back, and there's a new shadow. It was 0.71 and 0.24. Before the robe was loosened, both frames sat at 0.86–0.90 and 0.49–0.50.

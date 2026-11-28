@@ -260,6 +260,11 @@ def attack():
     B.outline(g, colour_only=True)
     B.paste(g, SATCHEL, 63, 60)
     head(g, 29, 31)
+    # Vicas's own lunge (the D-103 overlap fix): the body leans 7 px further into the punch, and the
+    # kicked leg swings 5 px further back
+    g = B.lean(g, 62, 30, -7)
+    g = B.shear(g, 60, 91, 5, 60, 95)
+    B.reshadow(g, [(42, 80), (38, 84), (40, 82), (48, 74)])
     return finish(g, "attack")
 
 

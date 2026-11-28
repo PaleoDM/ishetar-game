@@ -309,6 +309,12 @@ def attack():
         x, y = 35 + dx, 43 + dy
         if g[y][x] == ".":
             g[y][x] = k
+    # Rooker's own robe and lean (the D-103 overlap fix): the gaunt robe loses 4 more columns, its
+    # forward flare is cut so it hangs straight, and he leans 5 px further into the spell
+    g = narrow(g, 64, 60, 4)
+    g = B.trim_front(g, 74, 90, 50, 56)
+    g = B.lean(g, 62, 30, -5)
+    B.reshadow(g, [(50, 84), (46, 86), (48, 84), (56, 78)])
     return g
 
 

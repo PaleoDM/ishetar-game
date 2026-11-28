@@ -268,6 +268,12 @@ def attack():
     B.layer(g, mop(61, 41, 8, 6.5))
     B.paste(g, EAR, 50, 40)
     B.paste(g, SQUIRREL, 72, 40)
+    # Thump's own swing (the D-103 overlap fix): a wider stride, the front foot 3 px forward and the back
+    # foot 5 px back, and the body leaning 5 px further into the swing
+    g = B.shear(g, 72, 91, -3, 0, 58)
+    g = B.shear(g, 70, 91, 5, 60, 95)
+    g = B.lean(g, 70, 40, -5)
+    B.reshadow(g, [(36, 90), (32, 92), (34, 90), (42, 84)])
     return finish(g, "attack")
 
 
