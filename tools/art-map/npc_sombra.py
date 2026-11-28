@@ -28,6 +28,10 @@ PAL = {
     "r": 0x3A2820,  # robe shadow
     "L": 0x9C6C3C,  # belt, pouch, the scroll's shade
 }
+# Her guest-hero look ('sombra-guest', Chapter 3): the same pixels with the fur lifted two steps, so her head
+# separates from the ink outline beside the heroes at 1x (the Chapter 1 pass lost it into the black). Still a black
+# cat: a slate fur with a cool sheen, as SF2 draws its dark characters in greys.
+GUEST_PAL = dict(PAL, K=0x9C94BC, k=0x544C6C)
 ORDER = ["up_a", "up_b", "right_a", "right_b", "left_a", "left_b", "down_a", "down_b"]
 SHADOW = {21: (5, 19), 22: (5, 19), 23: (6, 18)}
 

@@ -5,7 +5,8 @@ dialogue lines it was designed from), and the measure.py table with the base-ove
     python3 -I present_npc.py meris        ->  ishetar/.snaps/art/map/npc-meris-pass1.png
     python3 -I present_npc.py --all        ->  every entry in NPCS
 
-Each character is one entry in NPCS. The base frames and the portraits are read at run time and only shown
+Each character is one entry in NPCS. Optional keys: "module", "build" and "pal" (a variant drawn in another
+file or palette, such as Sombra's guest look) and "prefix" ("mon" for the cursed founders, who are monsters). The base frames and the portraits are read at run time and only shown
 for comparison; the sheet lives in .snaps/ (outside git).
 """
 import contextlib
@@ -188,18 +189,35 @@ NPCS = {
             "  mop; the mouth is one flat ink line; the box's hum is one pixel of glow.",
         ],
     },
+    "sombra-guest": {
+        "name": "Sombra (guest)", "module": "npc_sombra", "pal": "GUEST_PAL",
+        "base": ("kazin", 0), "base_name": "Kazin (the hooded mage)",
+        "portrait": os.path.join(PORTRAITS, "Sombra Portrait.png"),
+        "note": "Sombra as Chapter 3's guest hero ('sombra-guest'): the Chapter 1 sprite pixel for pixel, with the fur lifted two steps (a slate fur with a cool sheen) so her head reads apart from the ink outline beside the heroes at 1x.",
+        "sources": [
+            "heroes/sombra.json: Archivist, guest; \"quick on her feet and quicker with a",
+            "  blade.\" The Myreshade's guest (storyboard: B6, Sombra).",
+            "c3-river: \"Sombra's blade finds the hinge of its jaw, and it lets go.\"",
+            "Known weakness of the Chapter 1 pass: black fur on black ink, the head lost",
+            "  into the outline at 1x. Only the two fur tones change here.",
+            "Open question: as a guest she fights with a blade, but she still carries the",
+            "  librarian's orb staff and scroll. A blade would be a redraw of the hands.",
+        ],
+    },
 }
 
 
 def main(npc):
     h = NPCS[npc]
-    mod = importlib.import_module("npc_" + npc.replace("-", "_"))
-    fr = mod.build()
-    frames = [G.to_image(fr[k], mod.PAL) for k in mod.ORDER]
+    mod = importlib.import_module(h.get("module", "npc_" + npc.replace("-", "_")))
+    fr = getattr(mod, h.get("build", "build"))()
+    pal = getattr(mod, h.get("pal", "PAL"))
+    frames = [G.to_image(fr[k], pal) for k in mod.ORDER]
+    pre = h.get("prefix", "npc")
     name, row = h["base"]
     base = [B.base_image(name, row, f) for f in range(8)]
     hs, bs = strip_of(frames), strip_of(base)
-    tmp = os.path.join(HERE, "out", "npc-%s-map.png" % npc)
+    tmp = os.path.join(HERE, "out", "%s-%s-map.png" % (pre, npc))
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
     hs.save(tmp)
     buf = io.StringIO()
@@ -266,7 +284,7 @@ def main(npc):
         d.text((x0, ty + 20 + i * 15), line, fill=INK, font=mf)
     bottom = max(ty + 20 + len(lines) * 15 + 20, sy + 330, sy + 126 + len(h["sources"]) * 15 + 20)
     sheet = sheet.crop((0, 0, W, min(H, bottom)))
-    out = os.path.join(GAME, ".snaps", "art", "map", "npc-%s-pass1.png" % npc)
+    out = os.path.join(GAME, ".snaps", "art", "map", "%s-%s-pass1.png" % (pre, npc))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     sheet.save(out)
     print("wrote", out, sheet.size)

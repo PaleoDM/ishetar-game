@@ -16,7 +16,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`; `azrael-winged` writes the winged sheet; `thump-b` writes Thump B's sheet on Kiwi). |
 | `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker`, `thump-map-AB.png` with `thump` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with what changed. Thump's also shows both bases. |
 | `npc_<id>.py` | The characters' 8 frames as keyed grids, one file each (`npc_meris.py`, ...; Chapters 2 and 3 from `npc_sprigg.py` on). Each writes `out/npc-<id>-map.png`; add a frame name to print it. |
-| `present_npc.py` | Their review sheets (`python3 -I present_npc.py meris` writes `.snaps/art/map/npc-meris-pass1.png`; `--all` writes every one): sprite and base at 8x, 4x and 1x, grass, the old portrait where one exists, the canon and dialogue lines it was designed from, and the measure table. |
+| `present_npc.py` | Their review sheets (`python3 -I present_npc.py meris` writes `.snaps/art/map/npc-meris-pass1.png`; `--all` writes every one; an entry can name another module, palette or `mon` prefix for a variant): sprite and base at 8x, 4x and 1x, grass, the old portrait where one exists, the canon and dialogue lines it was designed from, and the measure table. |
 | `mon_<id>.py` | The Chapter 1 monsters' 8 frames as keyed grids, one file each (original designs, not reskins). Each writes `out/mon-<id>-map.png`. |
 | `present_mon.py` | Their review sheets (`python3 -I present_mon.py hellhound` writes `.snaps/art/map/mon-hellhound-pass1.png`): sprite at 8x, 4x and 1x, grass, design lines, the measure table, and an SF2 enemy's map-size frames beside it for size study only. |
 | `present_upfix.py` | The winged up-view fix sheet (`azrael-winged-up-fix.png`): old against new up A and up B. |
@@ -549,3 +549,11 @@ Drawn the Chapter 1 way: an SF2 base body for pose, proportions and walk, everyt
 - **Feet:** big and bare.
 
 **Measured:** silhouette IoU 0.77–0.84 and ink IoU 0.29–0.37 against Rohde r0, inside the range for two different SF2 characters (the upper half: a short stout man is the base's shape). 8–11 colours per frame (12 in all), cluster 2.6 px (SF2's p90), ink share 45%, a little under SF2's p10.
+
+### Sombra, the guest look (`npc_sombra.py`, `GUEST_PAL`)
+
+Sombra joins as Chapter 3's guest (`heroes/sombra.json`, art id `sombra-guest`; B6 on the Myreshade). Checked as a party member beside Lyra and Azrael on grass at 1x, the Chapter 1 sprite loses her head into the ink outline, the known weakness from the first night. Her silhouette, the gold eyes, the staff and the robe read fine.
+
+**The fix is palette-only.** `GUEST_PAL` lifts her two fur tones, `k` from `#383044` to `#544C6C` and `K` from `#6C6484` to `#9C94BC`: a slate fur with a cool sheen, as SF2 draws its dark characters in greys. The pixels are the Chapter 1 sprite's, untouched, and the Chapter 1 palette and build are unchanged. The sheet is `npc-sombra-guest-pass1.png`.
+
+**Open question, not drawn:** as a guest she "strikes true" with a blade (`heroes/sombra.json`, `c3-river.json`), but the sprite still carries the librarian's orb staff and scroll. Giving her a blade means redrawing her hands and the staff layer.
