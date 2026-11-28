@@ -250,6 +250,21 @@ NPCS = {
             "  left of the body, so hair covered one cheek).",
         ],
     },
+    "duchess": {
+        "name": "Duchess Lyla", "base": ("karna", 1), "base_name": "Karna (the long-robed woman)",
+        "note": "Duchess Lyla O'Rin of Emberspost: dark hair up in a bun under a gold coronet with a pearl, a crimson gown with puffed sleeves, a pearled gold neckline, gold lacing and girdle, the skirt to the ground in folds, and a gold cup with something green in it hanging from her right hand.",
+        "sources": [
+            "canon-reference: Duchess Lyla O'Rin and Dukes Simbon and Kirin, Emberspost's",
+            "  rulers (S14).",
+            "npcs.json: Lyla O'Rin, Duchess of Emberspost, a woman with a poisoned cup",
+            "  and a plan.",
+            "session digest: she is poisoned with heavy metal in her wine; Vicas purges",
+            "  it. She later fakes her death.",
+            "c5-palace: \"Walk the palace. The truth is in a cup somewhere.\"",
+            "No portrait exists: a fresh design. The cup is the signature; the green",
+            "  in it is the poison. Crimson and gold follow the game's placeholder.",
+        ],
+    },
     "sombra-guest": {
         "name": "Sombra (guest)", "module": "npc_sombra", "pal": "GUEST_PAL",
         "base": ("kazin", 0), "base_name": "Kazin (the hooded mage)",

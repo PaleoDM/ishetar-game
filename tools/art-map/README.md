@@ -764,3 +764,20 @@ Rowena fights with the party in the palace garden (`heroes/lady-rowena.json`, `e
 - **`GUEST_PAL`:** the locs become a deep navy with a blue sheen (`h` `#2A3A6C`, `H` `#5C74B4`), the 16-bit way of drawing black hair; the skin comes up one step (`S` `#C08A5A`, `s` `#7C4A30`) so the face is the lightest thing on her head. The plate, tabard and gold are unchanged.
 
 The two drawing fixes are shared, so the Chapter 1 NPC (`PAL`) changes too: same face fix and strands, its own near-black locs. Its sheet `npc-rowena-pass1.png` was rewritten. **Measured (guest):** silhouette IoU 0.59–0.75 and ink IoU 0.24–0.28 against Lemon r0 (unchanged, inside the range for two different SF2 characters), 11 colours, ink share 44% (the back view 37%, just under SF2's minimum, as before), cluster 2.2 px.
+
+### Duchess Lyla O'Rin (`npc_duchess.py`)
+
+**Base:** Karna, row 1 (the long-robed woman with a staff). The down and up pairs run low then high; the side pair is a stride then a pass, as Karna's do.
+
+**Design sources:** `npcs.json` ("Lyla O'Rin, Duchess of Emberspost, a woman with a poisoned cup and a plan"), canon-reference (Emberspost's rulers, S14), the session digest (heavy metal in her wine; she later fakes her death), `c5-palace.json` ("The truth is in a cup somewhere").
+
+**Assumptions (no portrait):** a court gown in crimson and gold, after the game's placeholder palette for her; dark hair up under a coronet; the cup as her signature, with one green pixel for what is in it.
+
+**Kept from the base:** the long robe to the ground, the build and the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** dark plum hair up in a bun, a lit arc on the crown rather than a checker (the lesson from Rowena), a gold coronet with a pearl, a curl at each temple, Lyra A's face. Row 1 is left clear so the B frames' lift keeps an outline above the bun.
+- **Gown:** crimson with puffed sleeves, a pearled gold neckline, gold lacing and girdle, gold cuffs, and a skirt belled out at the hem in ink folds. The crimson's three tones come from `mon_kit.light()`, the first character lit by it.
+- **The cup:** a gold goblet in her right hand, the viewer's left from the front, its own outlined layer. From behind it moves to the viewer's right (shifted a column, since the mirror turns about 11.5). In profile the near arm is its own layer and holds the cup forward. Karna's staff is gone.
+
+**Measured:** silhouette IoU 0.74–0.84 and ink IoU 0.28–0.34 against Karna r1, inside the range for two different SF2 characters (the first front frames sat at 0.86, the range's p90, so the hem was belled out). 10–11 colours, ink share 47% (the back view 40%), cluster 2.2 px, highlight L 193–241 (the pearls are the only near-white).
