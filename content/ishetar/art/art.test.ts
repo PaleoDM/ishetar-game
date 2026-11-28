@@ -3,7 +3,7 @@ import { BATTLE_SPRITE_SIZE, MAP_SPRITE_H, MAP_SPRITE_W, PORTRAIT_H, PORTRAIT_W,
 import type { Img, Palette } from '../../../src/art/pixel';
 import catalog from './catalog.json';
 import npcsJson from '../npcs.json';
-import { BackdropKey, HeroKey, MonsterKey, ObjectKey, PortraitKey, TILESET_KEY, TILE_INDEX, TitleKey } from './keys';
+import { BackdropKey, HeroKey, IconKey, IllustrationKey, MonsterKey, OverlayKey, ObjectKey, PortraitKey, TILESET_KEY, TILE_INDEX, TitleKey } from './keys';
 import { NPC_IDS, NPC_WALKERS, npcFrames, npcPalette } from './npcs';
 import { tileImg } from './tiles';
 import { MONSTER_IDS, MONSTER_PALETTES, monsterFrames } from './monsters';
@@ -112,6 +112,9 @@ describe('ishetar title art and portraits', () => {
       ...Object.values(PortraitKey),
       ...HEROES.flatMap((h) => Object.values(heroPlaceholderKeys(h.id))),
       TILESET_KEY,
+      ...Object.values(IllustrationKey),
+      ...Object.values(IconKey),
+      ...Object.keys(catalog.overlays).map((id) => OverlayKey.of(id)),
       ...Object.values(BackdropKey),
       ...Object.values(ObjectKey),
       ...NPC_IDS.map((id) => HeroKey.portrait(id)),

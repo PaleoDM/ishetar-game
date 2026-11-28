@@ -21,8 +21,8 @@ export interface Route {
 
 /**
  * The campaigns the default boot tries, in order; the first that compiles as playable wins. Only a
- * "playable" campaign compiles to a `Campaign`, so a stub or a "building" folder (architecture 3.2) is skipped
- * and the slice runs until content/ishetar is set to "playable".
+ * "playable" campaign compiles to a `Campaign`, so a stub or a "building" folder (architecture 3.2) is skipped.
+ * content/ishetar is playable (Q-17), so it is the game; the slice is reached with ?campaign=slice.
  */
 export const DEFAULT_CAMPAIGNS = ['ishetar', 'slice'];
 

@@ -107,8 +107,17 @@ describe('validation errors', () => {
     'campaign.json': { id: 'ishetar', name: 'Ishetar', formatVersion: 1, status: 'stub', notes: '' },
     'art/catalog.json': testCampaignFiles('ishetar')['art/catalog.json'],
   });
-  /** A building folder: the real rules base of content/ishetar. */
-  const buildingFiles = (): CampaignFiles => structuredClone(testCampaignFiles('ishetar'));
+  /**
+   * A building folder: content/ishetar's real files turned back into a "building" campaign (Q-17 made the folder playable):
+   * no start or defeat spot, and one icon left undrawn so the not-drawn-yet allowance has something to collect.
+   */
+  const buildingFiles = (): CampaignFiles => {
+    const f = structuredClone(testCampaignFiles('ishetar'));
+    const { start: _start, defeatSpot: _defeat, ...manifest } = f['campaign.json'] as Record<string, unknown>;
+    f['campaign.json'] = { ...manifest, status: 'building', notes: 'test' };
+    delete (f['art/catalog.json'] as { icons: Record<string, string> }).icons.slowed;
+    return f;
+  };
 
   it('carries an encounter difficulty and party, and checks them', () => {
     const ok = compileWith((f) => {
@@ -239,16 +248,16 @@ describe('validation errors', () => {
       for (const a of Object.values(b.abilities)) if (a.zone) expect(b.zones[a.zone.id]).toBeDefined();
     });
 
-    it('is skipped by the default boot, which falls through to the slice', async () => {
+    it('is the default boot since Q-17, and the slice stays reachable by id', async () => {
       const { loadCampaign } = await import('./load');
       const { DEFAULT_CAMPAIGNS } = await import('../engine/routes');
       const picked: string[] = [];
       for (const id of DEFAULT_CAMPAIGNS) if ((await loadCampaign(id)).campaign) picked.push(id);
       expect(DEFAULT_CAMPAIGNS).toContain('ishetar');
-      expect(picked[0]).toBe('slice');
-      expect(picked).not.toContain('ishetar');
-      const ishetar = await loadCampaign('ishetar');
-      expect(ishetar).toMatchObject({ campaign: null, status: 'building', errors: [] });
+      expect(picked[0]).toBe('ishetar');
+      expect(picked).toContain('slice');
+      expect((await loadCampaign('ishetar')).errors).toEqual([]);
+      expect((await loadCampaign('slice')).campaign).not.toBeNull();
     });
   });
 });

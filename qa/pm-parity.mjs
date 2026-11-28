@@ -23,7 +23,7 @@ const key = async (k, hold = 60) => { await page.keyboard.down(k); await wait(ho
 const log = [];
 
 // ---- Field: spawn, the Sage, the shrine prompt
-await page.goto(`${BASE}/?scene=field`);
+await page.goto(`${BASE}/?scene=field&campaign=slice`);
 await wait(3500);
 await shot('01-field');
 await key('ArrowRight'); await wait(300); await key('Enter'); await wait(1400);
@@ -32,7 +32,7 @@ for (let i = 0; i < 10; i++) { await key('Enter'); await wait(350); }
 await shot('03-after-sage');
 
 // ---- Battle: drive Wren through the scene's own command functions; Enter advances everything else
-await page.goto(`${BASE}/?scene=battle&seed=7`);
+await page.goto(`${BASE}/?scene=battle&seed=7&campaign=slice`);
 await wait(3500);
 const info = () => page.evaluate(() => {
   const s = window.__battle;

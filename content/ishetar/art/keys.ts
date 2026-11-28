@@ -65,3 +65,16 @@ export const MonsterKey = {
   battle: (id: string) => `bat-${id}`,
   face: (id: string) => `face-${id}`,
 } as const;
+
+/** Condition icons (icons.ts, placeholder): icon-<condition id>. */
+export const IconKey = {
+  slowed: 'icon-slowed', burning: 'icon-burning', guarded: 'icon-guarded', held: 'icon-held', rooted: 'icon-rooted', asleep: 'icon-asleep',
+  exposed: 'icon-exposed', hidden: 'icon-hidden', poisoned: 'icon-poisoned', blessed: 'icon-blessed',
+  frail: 'icon-frail', 'bear-form': 'icon-bear-form', purity: 'icon-purity', blinking: 'icon-blinking', winged: 'icon-winged',
+} as const;
+
+/** Zone overlays (overlays.ts, placeholder): overlay-<zone id>, one tile (24x24). */
+export const OverlayKey = { of: (id: string) => `overlay-${id}` } as const;
+
+/** Cutscene illustrations (illustrations.ts, placeholder): the sea-star monument and the harbor cart. */
+export const IllustrationKey = { monument: 'ill-monument-sea-star', harbor: 'ill-harbor-meat-cart' } as const;

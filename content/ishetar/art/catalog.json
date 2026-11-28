@@ -297,12 +297,36 @@
       "size": 48
     }
   },
-  "icons": {},
-  "overlays": {},
+  "icons": {
+    "slowed": "icon-slowed",
+    "burning": "icon-burning",
+    "guarded": "icon-guarded",
+    "held": "icon-held",
+    "rooted": "icon-rooted",
+    "asleep": "icon-asleep",
+    "exposed": "icon-exposed",
+    "hidden": "icon-hidden",
+    "poisoned": "icon-poisoned",
+    "blessed": "icon-blessed",
+    "frail": "icon-frail",
+    "bear-form": "icon-bear-form",
+    "purity": "icon-purity",
+    "blinking": "icon-blinking",
+    "winged": "icon-winged"
+  },
+  "overlays": {
+    "thorns": "overlay-thorns",
+    "darkness": "overlay-darkness",
+    "hunger-of-hadar": "overlay-hunger-of-hadar",
+    "dawn": "overlay-dawn",
+    "black-tentacles": "overlay-black-tentacles"
+  },
   "illustrations": {
     "title-logo": "title-logo",
     "title-backdrop": "title-backdrop",
     "title-leaves": "title-leaves",
-    "title-shimmer": "title-shimmer"
+    "title-shimmer": "title-shimmer",
+    "monument-sea-star": "ill-monument-sea-star",
+    "harbor-meat-cart": "ill-harbor-meat-cart"
   }
 }

@@ -136,7 +136,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 - **Why `building` exists.** A campaign's rules base (rules, movement, terrain, conditions, zones) and later its heroes, abilities and monsters are authored chapter by chapter, long before there is a map to start on. A `stub` may not hold them; `playable` would demand a start state and every art id. `building` lets the content be validated and tested as it is written without ever being booted half-finished.
 - **What is relaxed.** A building manifest may have no `start` or `defeatSpot` yet; once it has them (both together) they are checked exactly as a playable one's, so flipping the status is the last step. An art id that is not in the art catalog yet (tiles, icons, overlays, effects, characters, backdrops, objects, illustrations) is **one warning** listing the missing ids, not an error. Everything else is checked as for `playable`: unknown keys, duplicate ids, every cross-reference, map and encounter shape, story actions.
 - **Going live.** Set `"status": "playable"` (or remove it), add `start` and `defeatSpot`, and drop `notes`. Every relaxation above becomes an error, so a campaign cannot go live with art undrawn or nowhere to start.
-- **The default boot** (`DEFAULT_CAMPAIGNS` in `engine/routes.ts`) tries `ishetar`, then `slice`, and takes the first that compiles as playable: the slice runs until `content/ishetar` is `playable`. `npm run validate-content` prints a building campaign as `◐`.
+- **The default boot** (`DEFAULT_CAMPAIGNS` in `engine/routes.ts`) tries `ishetar`, then `slice`, and takes the first that compiles as playable. Since Q-17 `content/ishetar` is `playable`, so the bare URL plays Ishetar (title, save select, Chapter 1); the slice stays one param away at `?campaign=slice`, and every slice route and screenshot case names it. `npm run validate-content` prints a building campaign as `◐`.
 
 ### 3.3 Rules tuning: `rules.json` and `movement.json`
 
@@ -346,7 +346,7 @@ Each scene that runs story events implements `StoryHost` (§7.4): the field impl
 
 | Param | Effect |
 |---|---|
-| `?campaign=<id>` | Which campaign folder to play. |
+| `?campaign=<id>` | Which campaign folder to play (default: Ishetar, the first playable in `DEFAULT_CAMPAIGNS`). The slice is `?campaign=slice`: put it on every slice shortcut, such as `/?scene=battle&encounter=ridge&campaign=slice`. |
 | `?scene=title` (default), `saves`, `field`, `battle`, `cutaway`, `cutscene` | First scene. With no `?scene=` the game starts at the title. An older URL that names a map, spot, encounter, id or slot but no scene still goes straight to the field. An unknown scene name falls back to the field. |
 | `&map=<id>&spot=<spot>` | Field: start on that map and spot. |
 | `&encounter=<id>` | Battle: which encounter (default: the first). |

@@ -2,12 +2,11 @@
   "id": "ishetar",
   "name": "Ishetar",
   "formatVersion": 1,
-  "status": "building",
+  "status": "playable",
   "artPack": "ishetar",
   "levelCap": 10,
   "partySize": 5,
   "guestSeats": 1,
-  "notes": "The real campaign, being built from the chapter pipeline (PLAN.md Production 2), starting with Chapter 1 (Arc 1, the Caldrows). Status \"building\": what exists is validated and compiled, but this folder is never booted as the default campaign. Rules base (rules, movement, terrain, conditions, zones) is retuned from planning/design/power-curve.md (Q-1). Add heroes, maps and the rest as they are made; the start and defeatSpot are set for Chapter 1; set status \"playable\" when it can be played (Q-17).",
   "start": {
     "map": "ishetar-town",
     "spot": "start",

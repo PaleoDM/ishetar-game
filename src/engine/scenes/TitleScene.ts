@@ -14,6 +14,9 @@ import { SceneKey } from './keys';
 
 export const TITLE_BACKDROP = 'title-backdrop';
 export const TITLE_LOGO = 'title-logo';
+/** The maple title's motion layers (D-085): falling leaves (256x224, wraps both ways) and a two-frame water shimmer. */
+export const TITLE_LEAVES = 'title-leaves';
+export const TITLE_SHIMMER = 'title-shimmer';
 
 const SKY: readonly number[] = [0x0c1038, 0x141a4c, 0x1e2460, 0x2c2c72, 0x403a82, 0x5a4a90, 0x7a5c98, 0xa070a0, 0xc88aa0, 0xe8a898, 0xf8c8a0];
 const lerp = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
@@ -62,6 +65,7 @@ export class TitleScene extends Phaser.Scene {
 
     if (this.textures.exists(TITLE_BACKDROP)) this.add.image(NATIVE_WIDTH / 2, NATIVE_HEIGHT / 2, TITLE_BACKDROP);
     else drawFallbackBackdrop(this);
+    this.addMotion();
 
     if (this.textures.exists(TITLE_LOGO)) {
       this.add.image(NATIVE_WIDTH / 2, 68, TITLE_LOGO);
@@ -83,6 +87,26 @@ export class TitleScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       off();
       this.input.off('pointerdown', onTap);
+    });
+  }
+
+  /**
+   * The backdrop's light motion, when the pack draws it: the water shimmer swaps its two frames about every 400 ms, and the
+   * leaves fall (down and to the left) one pixel every 80 ms on a layer that wraps. Stepped by timers, so a paused clock
+   * (the screenshot gate) holds it still.
+   */
+  private addMotion(): void {
+    const shimmer = this.textures.exists(TITLE_SHIMMER) ? this.add.sprite(NATIVE_WIDTH / 2, NATIVE_HEIGHT / 2, TITLE_SHIMMER, 0) : null;
+    const leaves = this.textures.exists(TITLE_LEAVES) ? this.add.tileSprite(0, 0, NATIVE_WIDTH, NATIVE_HEIGHT, TITLE_LEAVES).setOrigin(0) : null;
+    let tick = 0;
+    this.time.addEvent({
+      delay: 80,
+      loop: true,
+      callback: () => {
+        tick++;
+        shimmer?.setFrame(Math.floor(tick / 5) % 2);
+        leaves?.setTilePosition(tick % NATIVE_WIDTH, -(tick % NATIVE_HEIGHT));
+      },
     });
   }
 
