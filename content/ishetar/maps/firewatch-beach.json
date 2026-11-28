@@ -1,0 +1,133 @@
+{
+  "id": "firewatch-beach",
+  "name": "Firewatch Beach",
+  "music": "overland",
+  "kind": "overland",
+  "rows": [
+    "TTTTTTTTTT==TTTTTTTTTT",
+    "TT........==........TT",
+    "TT...RR...==..RR....TT",
+    "TT..f.....==...f....TT",
+    "TT...f....==...,....TT",
+    "TTR....,..==.......RTT",
+    "TT.R....,.==....f...TT",
+    "TT........==........TT",
+    "TT...rr...==......R.TT",
+    "TT.f.r....==.,......TT",
+    "TT........==..,.....TT",
+    "TT......,.==........TT",
+    "TT..,.....==.....f..TT",
+    "TT....f...==..rr....TT",
+    "TT........==........TT",
+    "TT........==........TT",
+    "TT........bb........TT",
+    "TT~~~~~~~~bb~~~~~~~~TT",
+    "TT~~~~~~~~bb~~~~~~~~TT",
+    "TT~~~~~~~~bb~~~~~~~~TT",
+    "TT~~~~~~~~bb~~~~~~~~TT",
+    "TT~~~~~~~~bb~~~~~~~~TT",
+    "TT~~~~~~~~bb~~~~~~~~TT",
+    "TT~~~~~~~~~~~~~~~~~~TT"
+  ],
+  "entities": [
+    {
+      "id": "sign-beach",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 9,
+        "y": 15
+      }
+    },
+    {
+      "id": "offering-beach",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 13,
+        "y": 14
+      }
+    },
+    {
+      "id": "dwarf-body",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 7,
+        "y": 9
+      }
+    },
+    {
+      "id": "elf-body",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 14,
+        "y": 5
+      }
+    },
+    {
+      "id": "pyre",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 5,
+        "y": 14
+      },
+      "when": {
+        "all": [
+          {
+            "flag": "survivors_ferried"
+          },
+          {
+            "notFlag": "pyre_lit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyre-ash",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 5,
+        "y": 14
+      },
+      "when": {
+        "flag": "pyre_lit"
+      }
+    }
+  ],
+  "spots": {
+    "arrive": {
+      "x": 10,
+      "y": 20,
+      "facing": "up"
+    },
+    "from-ship": {
+      "x": 10,
+      "y": 20,
+      "facing": "up"
+    },
+    "pier": {
+      "x": 10,
+      "y": 20,
+      "facing": "up"
+    },
+    "from-fort": {
+      "x": 10,
+      "y": 2,
+      "facing": "down"
+    },
+    "pyre": {
+      "x": 6,
+      "y": 14,
+      "facing": "left"
+    },
+    "from-town": {
+      "x": 10,
+      "y": 20,
+      "facing": "up"
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "id": "firewatch-fort",
+  "name": "The Firewatch Monastery",
+  "music": "overland",
+  "kind": "hub",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TWWWWWWWWWWWWWWWWWWWWWWWWT",
+    "TWssssssWW______WWssssssWT",
+    "TWssssssWW______WWssssssWT",
+    "TWssssssWW______WWssssssWT",
+    "TWssssssWW______WWssssssWT",
+    "TWssssssWW______WWssssssWT",
+    "TWWWDWWWWWWWDDWWWWWWWDWWWT",
+    "TW::::::::::::::::::::::WT",
+    "TW::::::rr::::::rr::::::WT",
+    "TW:...::::::::::::::::::WT",
+    "TW:...::::::::::::::::::WT",
+    "TW:...:::RR::::RR:::::::WT",
+    "TW::::::::::::::::::::::WT",
+    "TW:::::::::::::::::...::WT",
+    "TW::::rr:::::::::::...::WT",
+    "TW:::::::::::::::::...::WT",
+    "TW::::::::r::::r:::...::WT",
+    "TW::::::::::::::::::::::WT",
+    "TWWWWWWWWWWWDDWWWWWWWWWWWT"
+  ],
+  "entities": [
+    {
+      "id": "vines-gate",
+      "kind": "object",
+      "at": {
+        "x": 12,
+        "y": 12
+      },
+      "when": {
+        "all": [
+          {
+            "flag": "fort_open"
+          },
+          {
+            "notFlag": "b13_done"
+          }
+        ]
+      },
+      "art": "cave-mouth"
+    },
+    {
+      "id": "flower-b13",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 14,
+        "y": 11
+      },
+      "when": {
+        "all": [
+          {
+            "flag": "fort_open"
+          },
+          {
+            "notFlag": "b13_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "breach",
+      "kind": "object",
+      "art": "cave-mouth",
+      "at": {
+        "x": 21,
+        "y": 9
+      },
+      "when": {
+        "flag": "b13_done"
+      }
+    },
+    {
+      "id": "barricade",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 12,
+        "y": 16
+      },
+      "when": {
+        "all": [
+          {
+            "flag": "siege_begun"
+          },
+          {
+            "notFlag": "b14_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syrgaul-logs",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 12,
+        "y": 3
+      },
+      "when": {
+        "flag": "b13_done"
+      }
+    },
+    {
+      "id": "rift-charts",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 4,
+        "y": 3
+      },
+      "when": {
+        "flag": "b13_done"
+      }
+    },
+    {
+      "id": "bell-tower",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 21,
+        "y": 3
+      }
+    },
+    {
+      "id": "meat-buoy",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 22,
+        "y": 13
+      },
+      "when": {
+        "flag": "b13_done"
+      }
+    },
+    {
+      "id": "cellar-door",
+      "kind": "object",
+      "art": "cave-mouth",
+      "at": {
+        "x": 3,
+        "y": 15
+      }
+    },
+    {
+      "id": "offering-fort",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 18,
+        "y": 16
+      }
+    },
+    {
+      "id": "sign-fort",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 11,
+        "y": 18
+      }
+    }
+  ],
+  "spots": {
+    "arrive": {
+      "x": 12,
+      "y": 18,
+      "facing": "up"
+    },
+    "from-beach": {
+      "x": 12,
+      "y": 18,
+      "facing": "up"
+    },
+    "from-cellar": {
+      "x": 3,
+      "y": 16,
+      "facing": "down"
+    },
+    "night": {
+      "x": 12,
+      "y": 17,
+      "facing": "up"
+    },
+    "from-town": {
+      "x": 12,
+      "y": 18,
+      "facing": "up"
+    }
+  }
+}

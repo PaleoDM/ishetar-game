@@ -831,6 +831,113 @@
         "battle",
         "face"
       ]
+    },
+    "dagas": {
+      "map": "map-dagas",
+      "portrait": "face-dagas-lg",
+      "placeholder": true
+    },
+    "uthe": {
+      "map": "map-uthe",
+      "portrait": "face-uthe-lg",
+      "placeholder": true
+    },
+    "deft": {
+      "map": "map-deft",
+      "portrait": "face-deft-lg",
+      "placeholder": true
+    },
+    "tallos": {
+      "map": "map-tallos",
+      "portrait": "face-tallos-lg",
+      "placeholder": true
+    },
+    "janore": {
+      "map": "map-janore",
+      "portrait": "face-janore-lg",
+      "placeholder": true
+    },
+    "archais": {
+      "map": "map-archais",
+      "portrait": "face-archais-lg",
+      "placeholder": true
+    },
+    "assassin-vine": {
+      "map": "map-assassin-vine",
+      "battle": "bat-assassin-vine",
+      "face": "face-assassin-vine",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "corpse-flower": {
+      "map": "map-corpse-flower",
+      "battle": "bat-corpse-flower",
+      "face": "face-corpse-flower",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "drowned-trooper": {
+      "map": "map-drowned-trooper",
+      "battle": "bat-drowned-trooper",
+      "face": "face-drowned-trooper",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "drowned-assassin": {
+      "map": "map-drowned-assassin",
+      "battle": "bat-drowned-assassin",
+      "face": "face-drowned-assassin",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "drowned-master": {
+      "map": "map-drowned-master",
+      "battle": "bat-drowned-master",
+      "face": "face-drowned-master",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "undead-tyrannosaur": {
+      "map": "map-undead-tyrannosaur",
+      "battle": "bat-undead-tyrannosaur",
+      "face": "face-undead-tyrannosaur",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "peryton": {
+      "map": "map-peryton",
+      "battle": "bat-peryton",
+      "face": "face-peryton",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
     }
   },
   "objects": {

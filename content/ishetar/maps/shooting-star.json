@@ -1,0 +1,222 @@
+{
+  "id": "shooting-star",
+  "name": "The Shooting Star",
+  "music": "overland",
+  "kind": "hub",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTT",
+    "TWWWWWWWWWWWWWWWWWWT",
+    "TW________________WT",
+    "TW________________WT",
+    "TW________________WT",
+    "TW________________WT",
+    "TW________________WT",
+    "TW________________WT",
+    "TW________________WT",
+    "TW________________WT",
+    "TWWWWWWWWDDWWWWWWWWT",
+    "TTTTTTTTTTTTTTTTTTTT"
+  ],
+  "entities": [
+    {
+      "id": "alba-helm",
+      "kind": "npc",
+      "npc": "alba",
+      "at": {
+        "x": 9,
+        "y": 2
+      },
+      "facing": "down"
+    },
+    {
+      "id": "dagas",
+      "kind": "npc",
+      "npc": "dagas",
+      "at": {
+        "x": 4,
+        "y": 4
+      },
+      "facing": "right"
+    },
+    {
+      "id": "uthe",
+      "kind": "npc",
+      "npc": "uthe",
+      "at": {
+        "x": 15,
+        "y": 4
+      },
+      "facing": "left"
+    },
+    {
+      "id": "assam-hold",
+      "kind": "npc",
+      "npc": "assam",
+      "at": {
+        "x": 16,
+        "y": 7
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "ch7_hook"
+          },
+          {
+            "notFlag": "ch7_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vero-ship",
+      "kind": "npc",
+      "npc": "vero",
+      "at": {
+        "x": 14,
+        "y": 8
+      },
+      "facing": "left",
+      "when": {
+        "flag": "ch7_hook"
+      }
+    },
+    {
+      "id": "bunk",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 3,
+        "y": 8
+      }
+    },
+    {
+      "id": "chart-table",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 5,
+        "y": 8
+      }
+    },
+    {
+      "id": "sign-ship",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 8,
+        "y": 9
+      }
+    },
+    {
+      "id": "deft-ship",
+      "kind": "npc",
+      "npc": "deft",
+      "at": {
+        "x": 5,
+        "y": 6
+      },
+      "facing": "right",
+      "when": {
+        "all": [
+          {
+            "flag": "survivors_aboard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tallos-ship",
+      "kind": "npc",
+      "npc": "tallos",
+      "at": {
+        "x": 12,
+        "y": 6
+      },
+      "facing": "left",
+      "when": {
+        "all": [
+          {
+            "flag": "survivors_aboard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "janore-cot",
+      "kind": "npc",
+      "npc": "janore",
+      "at": {
+        "x": 8,
+        "y": 6
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "flag": "survivors_aboard"
+          },
+          {
+            "notFlag": "b14_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "janore-crystal",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 9,
+        "y": 5
+      },
+      "when": {
+        "all": [
+          {
+            "flag": "b14_done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "archais-ship",
+      "kind": "npc",
+      "npc": "archais",
+      "at": {
+        "x": 11,
+        "y": 7
+      },
+      "facing": "left",
+      "when": {
+        "flag": "b14_done"
+      }
+    }
+  ],
+  "spots": {
+    "arrive": {
+      "x": 9,
+      "y": 7,
+      "facing": "up"
+    },
+    "deck": {
+      "x": 9,
+      "y": 7,
+      "facing": "up"
+    },
+    "gangway": {
+      "x": 9,
+      "y": 8,
+      "facing": "up"
+    },
+    "night": {
+      "x": 9,
+      "y": 8,
+      "facing": "up"
+    },
+    "from-town": {
+      "x": 9,
+      "y": 7,
+      "facing": "up"
+    }
+  }
+}

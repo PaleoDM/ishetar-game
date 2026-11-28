@@ -1,0 +1,89 @@
+{
+  "id": "firewatch-cellar",
+  "name": "The Monastery Cellar",
+  "music": "overland",
+  "kind": "hub",
+  "rows": [
+    "XXXXXXXXXXXXXX",
+    "XXXXccccccXXXX",
+    "XXXXccccccXXXX",
+    "XccccccccccccX",
+    "XccccccccccccX",
+    "XccccccccccccX",
+    "XccccccccccccX",
+    "XccccccccccccX",
+    "XccccccccccccX",
+    "XXXXXXccXXXXXX"
+  ],
+  "entities": [
+    {
+      "id": "deft",
+      "kind": "npc",
+      "npc": "deft",
+      "at": {
+        "x": 4,
+        "y": 4
+      },
+      "facing": "right",
+      "when": {
+        "notFlag": "cellar_done"
+      }
+    },
+    {
+      "id": "tallos",
+      "kind": "npc",
+      "npc": "tallos",
+      "at": {
+        "x": 9,
+        "y": 4
+      },
+      "facing": "left",
+      "when": {
+        "notFlag": "cellar_done"
+      }
+    },
+    {
+      "id": "janore",
+      "kind": "npc",
+      "npc": "janore",
+      "at": {
+        "x": 6,
+        "y": 3
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "cellar_done"
+      }
+    },
+    {
+      "id": "cots",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 7,
+        "y": 5
+      }
+    },
+    {
+      "id": "offering-cellar",
+      "kind": "object",
+      "art": "offering",
+      "at": {
+        "x": 2,
+        "y": 7
+      }
+    }
+  ],
+  "spots": {
+    "arrive": {
+      "x": 6,
+      "y": 8,
+      "facing": "up"
+    },
+    "from-town": {
+      "x": 6,
+      "y": 8,
+      "facing": "up"
+    }
+  }
+}

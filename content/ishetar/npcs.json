@@ -303,5 +303,41 @@
     "name": "Captain Alba Skylar",
     "art": "alba",
     "description": "Captain of the Shooting Star, a sky-ship with a weathered hull and an impatient schedule."
+  },
+  {
+    "id": "dagas",
+    "name": "Dagas",
+    "art": "dagas",
+    "description": "A triton guard of Tidemark Janus, sent to sail with the ship. He keeps one hand on his trident and one on the rail."
+  },
+  {
+    "id": "uthe",
+    "name": "Uthe",
+    "art": "uthe",
+    "description": "Dagas's partner among the triton guards. She reads the water the way other people read faces."
+  },
+  {
+    "id": "deft",
+    "name": "Deft",
+    "art": "deft",
+    "description": "A young sorcerer of the monastery, with shadow magic he does not yet trust. Small, thin and very much alive."
+  },
+  {
+    "id": "tallos",
+    "name": "Tallos",
+    "art": "tallos",
+    "description": "A monk of Ioun who kept the cellar door shut for three nights."
+  },
+  {
+    "id": "janore",
+    "name": "Brother Janore",
+    "art": "janore",
+    "description": "An old monk of Ioun, sick with bluerot, who held the others together with his faith."
+  },
+  {
+    "id": "archais",
+    "name": "Archais",
+    "art": "archais",
+    "description": "A wizard of the monastery, lost at the bell tower and found again."
   }
 ]
