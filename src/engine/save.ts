@@ -12,8 +12,9 @@ const FACINGS = ['up', 'down', 'left', 'right'];
 /**
  * 2: settings moved out of the session to the device-wide store (engine/settings.ts); see MIGRATIONS[1].
  * 3: `session.entities`, where story events left moved NPCs and objects (Q-4); see MIGRATIONS[2].
+ * 4: `session.heroArt`, the art ids story events gave heroes (`setHeroArt`); see MIGRATIONS[3].
  */
-export const SAVE_FORMAT = 3;
+export const SAVE_FORMAT = 4;
 export const SAVE_SLOTS = 3;
 
 export interface SaveStorage {
@@ -57,6 +58,8 @@ const MIGRATIONS: Record<number, (file: Record<string, unknown>) => Record<strin
   },
   // 2 -> 3: remembered entity moves. An older save never recorded any, so every entity stands where its map puts it.
   2: (file) => ({ ...file, session: { ...(file.session as Record<string, unknown>), entities: {} } }),
+  // 3 -> 4: hero art overrides. An older save never changed anyone's art, so every hero wears the art in its own file.
+  3: (file) => ({ ...file, session: { ...(file.session as Record<string, unknown>), heroArt: {} } }),
 };
 
 /** The campaign's chapter name for this session, or null (no campaign has chapters yet; see SaveSummary.chapter). */
@@ -271,6 +274,14 @@ export function sanitizeSession(input: Session, c: Campaign): { session: Session
     else kept[key] = { x: p.x, y: p.y, facing: p.facing };
   }
   s.entities = kept;
+
+  // Hero art overrides: keep the ones for heroes that still exist.
+  const art: Session['heroArt'] = {};
+  for (const [hero, id] of Object.entries(s.heroArt ?? {})) {
+    if (c.heroes[hero] && typeof id === 'string' && id) art[hero] = id;
+    else repairs.push(`heroArt: "${hero}" no longer exists; its art override was dropped`);
+  }
+  s.heroArt = art;
   const map = c.maps[s.position?.map];
   const startSpot = () => {
     const st = c.manifest.start;

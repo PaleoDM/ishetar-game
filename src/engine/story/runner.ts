@@ -197,6 +197,10 @@ export class StoryRunner {
         s.guest = newHeroProgress(a.hero, clampLevel(a.hero, a.level ?? partyLevel(s)));
         changed();
         return 'go';
+      case 'setHeroArt':
+        s.heroArt[a.hero] = a.art;
+        changed();
+        return 'go';
       case 'guestLeave':
         s.guest = null;
         changed();

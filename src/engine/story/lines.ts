@@ -4,6 +4,7 @@
  */
 import { campaign, type DialogueLine } from '../../campaign';
 import { portraitKey } from '../art';
+import { heroArtId } from '../session';
 
 export interface UiLine {
   speaker?: string;
@@ -18,7 +19,7 @@ export function resolveLine(l: DialogueLine): UiLine {
     const npc = c.npcs[l.speaker];
     const hero = c.heroes[l.speaker];
     out.speaker = npc?.name ?? hero?.name ?? l.speaker;
-    const art = npc ? npc.portrait : hero?.art;
+    const art = npc ? npc.portrait : hero ? heroArtId(l.speaker) : undefined;
     const key = art ? portraitKey(art) : undefined;
     if (key) out.portrait = key;
   } else if (l.label) out.speaker = l.label;

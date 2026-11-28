@@ -3,6 +3,7 @@
  * Content names art by id; only this module knows texture keys. docs/architecture.md §5.3.
  */
 import { campaign, getCondition, terrainOf, type ArtCatalog } from '../campaign';
+import { heroArtId } from './session';
 
 let active: ArtCatalog | null = null;
 
@@ -43,7 +44,7 @@ export const portraitKey = (artId: string): string | undefined => artCatalog().c
 /** Art id of a hero or monster. */
 export function unitArt(kind: 'hero' | 'monster', defId: string): string {
   const c = campaign();
-  return kind === 'hero' ? c.heroes[defId].art : c.monsters[defId].art;
+  return kind === 'hero' ? heroArtId(defId) : c.monsters[defId].art;
 }
 
 export const tilesetKey = (): string => artCatalog().tilesetKey;

@@ -3,14 +3,14 @@ import { campaign } from '../campaign';
 import { hudBus, type HudPartyMember } from '../hud/bus';
 import type { HeroProgress } from '../rules';
 import { conditionIconKey, faceKey } from './art';
-import { partyMembers, session } from './session';
+import { heroArtId, partyMembers, session } from './session';
 
 export function hudMember(h: HeroProgress): HudPartyMember {
   const def = campaign().heroes[h.id];
   return {
     id: h.id,
     name: def?.name ?? h.id,
-    portraitKey: def ? faceKey(def.art) : '',
+    portraitKey: def ? faceKey(heroArtId(h.id)) : '',
     level: h.level,
     hp: h.knockedOut ? 0 : h.hp,
     maxHp: h.maxHp,

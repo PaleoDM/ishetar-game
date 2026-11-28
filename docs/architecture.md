@@ -288,6 +288,7 @@ interface Session {
   flags: Record<string, boolean>; // story flags, including event:<id> for once-events
   vars: Record<string, number>;   // story vars, including stage:<map>
   entities: Record<string, { x: number; y: number; facing: Facing }>; // where story events left moved NPCs, by "<map>/<entity>" (Q-4)
+  heroArt: Record<string, string>; // art ids story events gave heroes (`setHeroArt`), by hero id
   dropPity: number;               // bad-luck protection between battles (D-053)
   playMs: number;                 // play time; the field and the battle both add to it
 }
@@ -412,6 +413,7 @@ Run in order; each waits for the previous one (a `say` waits for the player's pr
 | `giveGear` `{ gear }`, `giveRune` `{ rune }` | Into the unequipped pool (the blacksmith equips). | field |
 | `heroJoin`, `heroLeave` `{ hero, level? }` | The roster. A joining hero comes at the party's level unless `level` is given. | field |
 | `guestJoin` `{ hero, level? }`, `guestLeave` | The guest seat (one guest at a time). | field |
+| `setHeroArt` `{ hero, art }` | Changes which art id a hero wears from now on (map, battle, face, portrait), for a transformation or a costume change such as Azrael's wings. Stored in `session.heroArt` (hero id -> art id; save format 4), so it survives saves and loads. The field swaps the leader's sprite at once. `art` must be a catalog character with map, battle and face sprites. | field |
 | `moveEntity` `{ entity, path }`, `faceEntity` `{ entity, facing or "player" }` | Field choreography. **A `moveEntity` is remembered** (Q-4): where the entity ends up, and which way it faces, is stored in `session.entities` (key `<map>/<entity>`), so the map shows it there on every later visit and in every save. Moving it again replaces the record; to put an NPC back, move it back. A `faceEntity` is not remembered (a turn toward the player is not a move). | field |
 | `warp` `{ map, spot or at, facing? }` | Moves the party, on the same map or another (in place: the event keeps running). | field |
 | `setStage` `{ map, stage }` | Sets `stage:<map>` (hub stages). | field |

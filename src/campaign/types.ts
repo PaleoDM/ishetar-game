@@ -665,6 +665,8 @@ export type StoryAction =
   | { do: 'heroLeave'; hero: string }
   | { do: 'guestJoin'; hero: string; level?: number }
   | { do: 'guestLeave' }
+  /** Change which art id a hero wears from now on (kept in the session). */
+  | { do: 'setHeroArt'; hero: string; art: string }
   /** Field: move or turn an entity, turn it to face the player, move the player. */
   | { do: 'moveEntity'; entity: string; path: Point[] }
   | { do: 'faceEntity'; entity: string; facing: Facing | 'player' }

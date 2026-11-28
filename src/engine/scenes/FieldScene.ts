@@ -16,7 +16,7 @@ import { hudBus } from '../../hud/bus';
 import { mapKey, objectArt, terrainFrames, terrainTileIndex, tilesetKey } from '../art';
 import { DIR_VEC, dirToward, findFieldPath, opposite, type Step } from '../field/path';
 import { browserStorage, writeSave } from '../save';
-import { partyMembers, placedEntity, restParty, session, type EntityPlace } from '../session';
+import { heroArtId, partyMembers, placedEntity, restParty, session, type EntityPlace } from '../session';
 import { evalCondition } from '../story/conditions';
 import type { UiLine } from '../story/lines';
 import { StoryRunner, findEvent, type FieldHost, type StoryHost, type TriggerEvent } from '../story/runner';
@@ -240,7 +240,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     this.ty = y;
     this.facing = facing;
     const leader = partyMembers()[0];
-    this.heroKey = mapKey(campaign().heroes[leader.id].art);
+    this.heroKey = mapKey(heroArtId(leader.id));
     if (!this.hero) this.hero = this.add.sprite(0, 0, this.heroKey, mapFrameIndex(this.frameName(facing, 0))).setOrigin(0.5, 1);
     else this.hero.setTexture(this.heroKey, mapFrameIndex(this.frameName(facing, 0)));
     this.heroSprite.setPosition(x * TILE + TILE / 2, y * TILE + TILE);
@@ -536,6 +536,11 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
       }),
     );
     if (changed) this.collectAnimated();
+    const leaderKey = mapKey(heroArtId(partyMembers()[0].id)); // a story `setHeroArt` may have changed the leader's art
+    if (leaderKey !== this.heroKey) {
+      this.heroKey = leaderKey;
+      this.hero?.setTexture(leaderKey, mapFrameIndex(this.frameName(this.facing, 0)));
+    }
     this.refreshEntities(true);
   }
 

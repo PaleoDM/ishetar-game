@@ -604,6 +604,10 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
           case 'heroLeave':
             ref('heroes', a.hero, w2, 'hero');
             break;
+          case 'setHeroArt':
+            ref('heroes', a.hero, w2, 'hero');
+            charArt(a.art, `${w2} art`, ['map', 'battle', 'face']);
+            break;
           case 'guestJoin':
             ref('heroes', a.hero, w2, 'hero');
             if (heroes[a.hero] && !heroes[a.hero].guest) warn(w2, `"${a.hero}" is not marked guest: true`);

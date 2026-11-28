@@ -43,6 +43,8 @@ export interface Session {
    * one with an entry is placed there every time the map is entered, and in every save (Q-4, D-079).
    */
   entities: Record<string, EntityPlace>;
+  /** Art ids a story event gave heroes (`setHeroArt`): hero id -> art id. A hero with no entry wears the art in its own file. */
+  heroArt: Record<string, string>;
   /** Story flags, including `event:<id>` for once-events. */
   flags: Record<string, boolean>;
   /** Story vars, including `stage:<map>` for hub stages. */
@@ -63,6 +65,7 @@ export function blankSession(): Session {
     runes: [],
     position: { map: '', x: 0, y: 0, facing: 'down' },
     entities: {},
+    heroArt: {},
     flags: {},
     vars: {},
     dropPity: 0,
@@ -106,6 +109,9 @@ export function rememberEntity(s: Session, map: string, entity: string, place: E
 
 /** Where an entity was left by a story event, or null if it was never moved (it stands where its map puts it). */
 export const placedEntity = (s: Session, map: string, entity: string): EntityPlace | null => s.entities[entityKey(map, entity)] ?? null;
+
+/** The art id a hero wears now: a story override (`setHeroArt`), else the art in its hero file. */
+export const heroArtId = (heroId: string, s: Session = session, c: Campaign = campaign()): string => s.heroArt?.[heroId] ?? c.heroes[heroId].art;
 
 /** Everyone in the party, guest last. */
 export const partyMembers = (s: Session = session): HeroProgress[] => (s.guest ? [...s.party, s.guest] : [...s.party]);
