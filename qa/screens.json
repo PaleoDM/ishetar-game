@@ -1,0 +1,239 @@
+{
+  "profiles": {
+    "razr": {
+      "viewport": {
+        "width": 412,
+        "height": 900
+      },
+      "deviceScaleFactor": 2.625,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "desktop": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1
+    }
+  },
+  "defaults": {
+    "profiles": [
+      "razr",
+      "desktop"
+    ],
+    "tolerance": {
+      "pixelThreshold": 0.1,
+      "maxDiffRatio": 0.0005
+    }
+  },
+  "cases": [
+    {
+      "id": "field-spawn",
+      "description": "The overworld at the start spot.",
+      "url": "/?scene=field",
+      "steps": [
+        {
+          "waitFor": "scene:Field"
+        },
+        {
+          "advance": 1200
+        },
+        {
+          "shot": "spawn"
+        }
+      ]
+    },
+    {
+      "id": "field-sage-dialogue",
+      "description": "Talk to the Sage: dialogue box with portrait.",
+      "url": "/?scene=field",
+      "steps": [
+        {
+          "waitFor": "scene:Field"
+        },
+        {
+          "advance": 800
+        },
+        {
+          "key": "ArrowRight"
+        },
+        {
+          "advance": 300
+        },
+        {
+          "key": "Enter"
+        },
+        {
+          "waitFor": "window.game.scene.getScene('Field').ui === true"
+        },
+        {
+          "advance": 2500
+        },
+        {
+          "shot": "dialogue"
+        }
+      ]
+    },
+    {
+      "id": "field-pause-menu",
+      "description": "The pause menu over the field.",
+      "url": "/?scene=field",
+      "steps": [
+        {
+          "waitFor": "scene:Field"
+        },
+        {
+          "advance": 800
+        },
+        {
+          "key": "Tab"
+        },
+        {
+          "waitFor": "window.game.scene.getScene('Field').ui === true"
+        },
+        {
+          "advance": 600
+        },
+        {
+          "shot": "menu"
+        }
+      ]
+    },
+    {
+      "id": "battle-ridge-hero-menu",
+      "description": "The ridge battle (seeded) at Wren's first command menu.",
+      "url": "/?scene=battle&seed=7",
+      "steps": [
+        {
+          "waitFor": "scene:Battle"
+        },
+        {
+          "pressUntil": "battle:hero-menu"
+        },
+        {
+          "advance": 400
+        },
+        {
+          "shot": "menu"
+        }
+      ]
+    },
+    {
+      "id": "battle-ridge-abilities",
+      "description": "Wren's ability list, then the aim cursor with the area preview.",
+      "url": "/?scene=battle&seed=7",
+      "steps": [
+        {
+          "waitFor": "scene:Battle"
+        },
+        {
+          "pressUntil": "battle:hero-menu"
+        },
+        {
+          "eval": "window.__battle.onCommand('ability', 1)"
+        },
+        {
+          "advance": 500
+        },
+        {
+          "shot": "ability-list"
+        },
+        {
+          "key": "ArrowDown"
+        },
+        {
+          "advance": 300
+        },
+        {
+          "shot": "ability-list-2"
+        }
+      ]
+    },
+    {
+      "id": "battle-waves-hero-menu",
+      "description": "The test-waves encounter (a different map and party start) at the first hero command menu.",
+      "url": "/?scene=battle&encounter=test-waves&seed=3",
+      "steps": [
+        {
+          "waitFor": "scene:Battle"
+        },
+        {
+          "pressUntil": "battle:menu",
+          "max": 60
+        },
+        {
+          "advance": 400
+        },
+        {
+          "shot": "menu"
+        }
+      ]
+    },
+    {
+      "id": "cutscene-slice-dawn",
+      "description": "A standalone illustrated cutscene.",
+      "url": "/?scene=cutscene&id=slice-dawn",
+      "steps": [
+        {
+          "waitFor": "scene:Cutscene"
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "shot": "cutscene"
+        }
+      ]
+    },
+    {
+      "id": "title-screen",
+      "description": "Title screen (menus builder). Switches on once its commit lands.",
+      "url": "/?scene=title",
+      "waitsFor": [
+        "src/engine/scenes/TitleScene.ts",
+        "src/engine/routes.ts::'title'"
+      ],
+      "steps": [
+        {
+          "waitFor": "scene:Title"
+        },
+        {
+          "advance": 1500
+        },
+        {
+          "shot": "title"
+        }
+      ]
+    },
+    {
+      "id": "save-select-screen",
+      "description": "Save-select screen (menus builder). Switches on once its commit lands.",
+      "url": "/?scene=saves",
+      "waitsFor": [
+        "src/engine/scenes/SaveSelectScene.ts",
+        "src/engine/routes.ts::'saves'"
+      ],
+      "steps": [
+        {
+          "waitFor": "scene:Saves"
+        },
+        {
+          "advance": 1500
+        },
+        {
+          "shot": "saves"
+        }
+      ]
+    },
+    {
+      "id": "slice-playthrough",
+      "description": "Smoke flow from the PM parity check: field, Sage, pause menu, walk into the ridge, battle to victory, back on the field.",
+      "url": "/?scene=field&seed=7",
+      "profiles": [
+        "razr"
+      ],
+      "script": "slicePlaythrough"
+    }
+  ]
+}
