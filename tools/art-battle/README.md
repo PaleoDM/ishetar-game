@@ -461,3 +461,23 @@ The sun morningstar on a long pole read as a staff, and her hands read as square
 - cast against Sarah 8: silhouette 0.65, ink 0.23
 
 All are inside the range for an SF2 character's closest other character in a similar pose. `measure.py` now compares each frame with the range for its base frame's kind, so a cast drawn on an idle body is checked against idle frames.
+
+## Q-30: Chapter 1's monsters redrawn to the user's own designs (D-103)
+
+The pass 1 monsters above were original designs made with `mkit.py`'s generated shading (volumes rounded by their distance to their own edge), the method `portrait-grammar.md` section 10 now rules out. These are redrawn to the user's own sprites from the original game (`Archive/Ishetar Web Game/Art Assets/Monster Sprites/<name> *.png`, read only), facing right as SF2's enemies stand, on an SF2 enemy's own battle frames for pose and proportion. New files (`ch1_<id>.py`); the pass 1 files and the exported `*-battle.json` are untouched, and nothing is wired in until the user approves.
+
+**The method** (`ch1_kit.py`): every mass is a polygon or an ellipse whose points are chosen by hand, filled flat in one tone; every lump is placed one by one (its lit cap, the shade band over its lower rim, an ink seam along that rim; a later lump cuts an earlier one); faces, hands and claws are keyed patches drawn by hand; parts in front are their own layer with their own ink ring; the silhouette gets SF2's 1 px outline and the drop shadow. Nothing is shaded by formula or filled with texture.
+
+**Sheets:** `.snaps/art/battle/ch1-<id>-battle.png` (`python3 -I ch1_present.py <id>`): our idle and attack at 3x and 1x, the SF2 base's battle frames, the user's four views, and `measure.py`'s table with the base overlap (`BASE_FRAMES`).
+
+| Monster | File | Base (SF2 battle frames) | Silhouette / ink IoU | Colours |
+|---|---|---|---|---|
+| Lemure | `ch1_lemure.py` | the mud man, idle 0 and attack 4 | 0.54 / 0.09, 0.64 / 0.09 | 7 |
+
+### Lemure (`ch1_lemure.py`)
+
+- **Design source:** `Lemure *.png`, the three-quarter view: a mound of brown flesh, a hump of a head with a melting face (big hollow eyes, a moaning open mouth), sloped shoulders, long arms hanging at its sides with clawed hands, cobbled lumps with dark seams, the mass spreading to the ground.
+- **From the base:** the mud man's heaped bulk and its attack's thrown arm. The lemure stands taller than the mud man's crouch, at the user's proportions.
+- **Drawn by hand:** the silhouette's points; about forty lumps packed from the crown down (lit caps, shaded rims, ink seams); the face (24 x 22: the hollows with their dark depths, the open mouth and throat); both arms as their own layers, with the near hand's four clawed fingers and the far hand behind. **The attack:** the same points and lumps moved by hand (`slump()`: the upper body toward the heroes and down, the base put). The near arm swings out level with its claws spread at the end of the reach, and the far arm trails.
+- **Measured:** 7 colours, 22% ink and 7.5 px clusters, all short of SF2's density (12-15, 28-44%, 1.6-3.0). The lumps are broad, with few inner lines. Its 87 px width sits near the references' top, a wide mound.
+
