@@ -352,13 +352,13 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 **Lyra:** He has been waiting for you to stand down. <!-- d:c2-stream-before.5 -->
 
-## 25. The douse (during B5) <!-- scene:douse -->
+## 25. The holy-water hint (start of B5) <!-- scene:douse -->
 
-*During B5, when the lieutenant goes down: Lyra uses the holy water.*
+*When B5 begins: Lyra and Vespa point out that the lieutenant knits himself whole, and what to do about it.*
 
-**Narration:** The lieutenant knits himself together once more. Lyra steps in under his blade and pours out Vespa's last holy water. <!-- d:c2-douse.1 -->
+**Lyra:** Look at the flames. Every round he knits himself whole. <!-- d:c2-douse-hint.1 -->
 
-**Narration:** The flames hiss, and do not return. <!-- d:c2-douse.2 -->
+**Keeper Vespa:** Pour the font on him. Close, and quickly: he must be next to you. <!-- d:c2-douse-hint.2 -->
 
 ## 26. If the party falls at the stream <!-- scene:b5-defeat -->
 

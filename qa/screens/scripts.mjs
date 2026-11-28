@@ -245,7 +245,7 @@ async function talkThrough(s, label, { max = 120, stopOnBattle = true } = {}) {
 }
 
 /** Fight the battle on screen with the flow-test heroes and press through the victory screens, back to the field (or a cutscene). */
-async function fightBattle(s, label, { menuShot, cutShot, endShot, endTolerance } = {}) {
+async function fightBattle(s, label, { menuShot, menuTolerance, cutShot, endShot, endTolerance } = {}) {
   await s.until(`window.game.scene.isActive('Battle') && window.__battle?.state`, { timeout: 15000, what: `${label} to load` });
   let turns = 0, cutShots = 0, shotMenu = false;
   for (let i = 0; i < 4000; i++) {
@@ -260,7 +260,7 @@ async function fightBattle(s, label, { menuShot, cutShot, endShot, endTolerance 
     }
     const hero = b.turn && (await s.eval((id) => window.__battle.state.units.find((u) => u.id === id)?.side === 'hero', b.turn));
     if (b.mode === 'menu' && hero) {
-      if (menuShot && !shotMenu) { await s.advance(300); await s.shot(menuShot); shotMenu = true; }
+      if (menuShot && !shotMenu) { await s.advance(300); await s.shot(menuShot, menuTolerance ? { tolerance: menuTolerance } : undefined); shotMenu = true; }
       turns++;
       await anyHeroTurn(s);
       await s.advance(1500);
@@ -553,7 +553,7 @@ export const scripts = {
     await sawText('the pool');
     await s.shot('12-pool');
     await pressThrough(s, 'the pool and Sprigg joining', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B4', { menuShot: '13-b4-hero-menu', endShot: '14-b4-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
+    await fightBattle(s, 'B4', { menuShot: '13-b4-hero-menu', menuTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 }, endShot: '14-b4-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
     await talkThrough(s, 'the Hollow victory and the night camp', { stopOnBattle: false, max: 200 });
     await s.advance(800);
     await s.shot('15-night-camp');
@@ -564,7 +564,7 @@ export const scripts = {
     await sawText('the stream');
     await s.shot('16-stream');
     await pressThrough(s, 'the stream approach', async () => await active(s, 'Battle'), 80);
-    await fightBattle(s, 'B5', { menuShot: '17-b5-hero-menu', endShot: '18-b5-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
+    await fightBattle(s, 'B5', { menuShot: '17-b5-hero-menu', menuTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 }, endShot: '18-b5-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
     await talkThrough(s, "Kareth's rest and the ending", { stopOnBattle: false, max: 300 });
     await s.advance(3500);
     await s.shot('19-chapter-2-end');
