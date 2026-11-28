@@ -291,9 +291,9 @@ describe('Chapter 3 plays start to finish', () => {
     said.length = 0;
     await new StoryRunner(host()).fire({ on: 'round', encounter: 'shrine-cellar', round: 3 });
     expect(saidHas('hurls a lamp')).toBe(true);
-    // no Chapter 3 event starts it: it is the first beat of Chapter 4
+    // only the Chapter 3 'tracks' signpost (through Chapter 4's descent event) starts it, and its own retry after a defeat
     const starters = c.events.filter((e) => JSON.stringify(e.actions).includes('"startBattle","encounter":"shrine-cellar"'));
-    expect(starters.map((e) => e.id)).toEqual(['c3-b7-defeat']); // only its own retry after a defeat
+    expect(starters.map((e) => e.id)).toEqual(['c3-b7-defeat', 'c4-shrine-descent']);
   });
 
   it('Sombra is a guest hero who crits on 19, the crocodiles root what they bite, and Water Walk is walkable', () => {

@@ -1,0 +1,215 @@
+[
+  {
+    "id": "c4-root-town",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "root-town"
+    },
+    "when": {
+      "flag": "rootlink"
+    },
+    "actions": [
+      {
+        "do": "ask",
+        "line": {
+          "label": "Roots",
+          "text": "Step into the roots and walk to the Restful Lily?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "warp",
+                "map": "restful-lily",
+                "spot": "roots"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c4-town-return",
+    "trigger": {
+      "on": "enterMap",
+      "map": "ishetar-town"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "ch4_done"
+        },
+        {
+          "notFlag": "ch5_hook"
+        }
+      ]
+    },
+    "once": true,
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c4-town-return"
+      }
+    ]
+  },
+  {
+    "id": "c4-rowena-letter",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "rowena-c3"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "ch4_done"
+        },
+        {
+          "notFlag": "ch5_hook"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "rowena-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-rowena-letter"
+      },
+      {
+        "do": "setFlag",
+        "flag": "ch5_hook"
+      }
+    ]
+  },
+  {
+    "id": "c4-rowena-after",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "rowena-c3"
+    },
+    "when": {
+      "flag": "ch5_hook"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "rowena-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-rowena-after"
+      }
+    ]
+  },
+  {
+    "id": "c4-sombra-first",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sombra-c4"
+    },
+    "when": {
+      "flag": "sombra_found"
+    },
+    "once": true,
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c4-sombra-back"
+      },
+      {
+        "do": "service",
+        "service": "relearner"
+      }
+    ]
+  },
+  {
+    "id": "c4-sombra-talk",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sombra-c4"
+    },
+    "when": {
+      "flag": "sombra_found"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c4-sombra-greet"
+      },
+      {
+        "do": "service",
+        "service": "relearner"
+      }
+    ]
+  },
+  {
+    "id": "c4-meris-standin",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "meris-c3"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "sombra_missing"
+        },
+        {
+          "notFlag": "sombra_found"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "meris-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-meris-relearn"
+      },
+      {
+        "do": "service",
+        "service": "relearner"
+      }
+    ]
+  },
+  {
+    "id": "c4-meris-back",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "meris-c3"
+    },
+    "when": {
+      "flag": "sombra_found"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "meris-c3",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-meris-back"
+      }
+    ]
+  }
+]

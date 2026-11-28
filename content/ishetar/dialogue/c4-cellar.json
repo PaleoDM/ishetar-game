@@ -1,0 +1,125 @@
+[
+  {
+    "id": "c4-tracks-door",
+    "lines": [
+      {
+        "text": "The prints end at an old shrine door in the garden wall. A fresh white lily lies on the step."
+      },
+      {
+        "speaker": "rooker",
+        "text": "No lock. Everything in this house opens for a guest."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Quietly, then."
+      },
+      {
+        "text": "Stone stairs run down into the cold, and something down there is breathing."
+      }
+    ]
+  },
+  {
+    "id": "c4-cellar-enter",
+    "lines": [
+      {
+        "text": "A cellar of broken pews, and a portrait of two smiling women on the far wall. In front of it, a medusa and a lamia turn their heads."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Eyes down! Watch her hands, not her face."
+      }
+    ]
+  },
+  {
+    "id": "c4-b7-victory",
+    "lines": [
+      {
+        "text": "The medusa folds, and the lamia with her. Scales flake away like old paint."
+      },
+      {
+        "speaker": "solara",
+        "text": "...Is it morning?"
+      },
+      {
+        "speaker": "sylvari",
+        "text": "Whoever you are, thank you. Please. Thank you."
+      },
+      {
+        "text": "Two elf women kneel on the cellar floor, thin and tired and human again."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Rest. Then tell us everything."
+      }
+    ]
+  },
+  {
+    "id": "c4-founders-story",
+    "lines": [
+      {
+        "speaker": "sylvari",
+        "text": "We built the Lily as a place to heal. Three sisters came to stay, and never left."
+      },
+      {
+        "speaker": "solara",
+        "text": "They fed on what we feared about ourselves. When we said no, they hung us in a portrait."
+      },
+      {
+        "speaker": "sylvari",
+        "text": "Greensong cooks. Azirsa hosts. Morgana paints, and everyone sits for Morgana."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Sombra sat for her."
+      },
+      {
+        "speaker": "solara",
+        "text": "Then she is still in the house, and happier than she should be."
+      }
+    ]
+  },
+  {
+    "id": "c4-founders-plan",
+    "lines": [
+      {
+        "speaker": "rooker",
+        "text": "Morgana is the youngest and the vainest. She might step aside if she is flattered the right way."
+      },
+      {
+        "speaker": "vicas",
+        "text": "I'll sit for her portrait. Someone has to keep her looking at me."
+      },
+      {
+        "speaker": "thump",
+        "text": "And Sombra?"
+      },
+      {
+        "text": "Sombra, they learn, has been gathering the broken stone of Th0l's partner, Joy, for a mistress who admires her."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Then we fight on ground they can't spoil."
+      },
+      {
+        "speaker": "sylvari",
+        "text": "The shrine is holy again, now that we are free. Fight in its light."
+      },
+      {
+        "text": "Morgana has set up her easel on the Lily's lawn. Her sitter's chair is empty."
+      }
+    ]
+  },
+  {
+    "id": "c4-founders-again",
+    "lines": [
+      {
+        "speaker": "sylvari",
+        "text": "Be careful. The portraits listen."
+      },
+      {
+        "speaker": "solara",
+        "text": "Come back when it's done. The mosaic will want its sun and its moon."
+      }
+    ]
+  }
+]

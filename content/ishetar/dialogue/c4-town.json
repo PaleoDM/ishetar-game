@@ -1,0 +1,76 @@
+[
+  {
+    "id": "c4-town-return",
+    "lines": [
+      {
+        "text": "Ishetar hums under its maple. Lady Rowena is crossing the square at a run, a sealed letter in her hand."
+      }
+    ]
+  },
+  {
+    "id": "c4-rowena-letter",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "A courier from Emberspost came at dawn. Duchess Lyla calls in a debt Ishetar owes her."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Of course we owe someone."
+      },
+      {
+        "speaker": "rowena",
+        "text": "The letter is short. A poison, a plea, and a way to get there. Rest first. I will have the seal ready when you are."
+      }
+    ]
+  },
+  {
+    "id": "c4-rowena-after",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "The Duchess's letter is on my desk. I'll not send you off tired."
+      }
+    ]
+  },
+  {
+    "id": "c4-sombra-back",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "Back at the books, and in plain clothes. Don't mention the portrait."
+      },
+      {
+        "speaker": "sombra",
+        "text": "What shall I help you relearn?"
+      }
+    ]
+  },
+  {
+    "id": "c4-sombra-greet",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "The shelves are in order. What can I help you recall?"
+      }
+    ]
+  },
+  {
+    "id": "c4-meris-relearn",
+    "lines": [
+      {
+        "speaker": "meris",
+        "text": "Sombra's gone and I know her shelf. I'll teach what I can. What do you want to recall?"
+      }
+    ]
+  },
+  {
+    "id": "c4-meris-back",
+    "lines": [
+      {
+        "speaker": "meris",
+        "text": "Sombra's back at her shelves. I'm grateful. She's meaner than the river when she's rested."
+      }
+    ]
+  }
+]

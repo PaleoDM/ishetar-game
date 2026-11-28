@@ -1,0 +1,540 @@
+[
+  {
+    "id": "c4-sombra-vain",
+    "trigger": {
+      "on": "interact",
+      "map": "restful-lily",
+      "entity": "sombra-lily"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "b7_done"
+        },
+        {
+          "notFlag": "sombra_seen"
+        },
+        {
+          "notFlag": "b8_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "sombra-lily",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-sombra-vain"
+      },
+      {
+        "do": "setFlag",
+        "flag": "sombra_seen"
+      }
+    ]
+  },
+  {
+    "id": "c4-sombra-vain-again",
+    "trigger": {
+      "on": "interact",
+      "map": "restful-lily",
+      "entity": "sombra-lily"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "sombra-lily",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-sombra-vain-again"
+      }
+    ]
+  },
+  {
+    "id": "c4-b8-start",
+    "trigger": {
+      "on": "interact",
+      "map": "restful-lily",
+      "entity": "morgana"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "plan_made"
+        },
+        {
+          "notFlag": "b8_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "morgana",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-sitting"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "portrait-sitting"
+      }
+    ]
+  },
+  {
+    "id": "c4-b8-open",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "portrait-sitting"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c4-b8-start"
+      }
+    ]
+  },
+  {
+    "id": "c4-b8-greensong",
+    "trigger": {
+      "on": "unitDown",
+      "encounter": "portrait-sitting",
+      "tag": "greensong"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c4-b8-greensong"
+      }
+    ]
+  },
+  {
+    "id": "c4-b8-azirsa",
+    "trigger": {
+      "on": "unitDown",
+      "encounter": "portrait-sitting",
+      "tag": "azirsa"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c4-b8-azirsa"
+      }
+    ]
+  },
+  {
+    "id": "c4-b8-morgana",
+    "trigger": {
+      "on": "unitDown",
+      "encounter": "portrait-sitting",
+      "tag": "morgana"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c4-b8-morgana"
+      }
+    ]
+  },
+  {
+    "id": "c4-b8-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "portrait-sitting"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-b8-defeat"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "portrait-sitting"
+      }
+    ]
+  },
+  {
+    "id": "c4-b8-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "portrait-sitting"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c4-b8-victory"
+      },
+      {
+        "do": "giveItem",
+        "item": "joys-shards"
+      },
+      {
+        "do": "setFlag",
+        "flag": "b8_done"
+      },
+      {
+        "do": "setFlag",
+        "flag": "sombra_found"
+      },
+      {
+        "do": "warp",
+        "map": "lily-shrine",
+        "spot": "altar-front"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-mosaic"
+      },
+      {
+        "do": "giveRune",
+        "rune": "rune-of-the-mosaic"
+      },
+      {
+        "do": "warp",
+        "map": "restful-lily",
+        "spot": "shrine-door"
+      }
+    ]
+  },
+  {
+    "id": "c4-ambrosia",
+    "trigger": {
+      "on": "interact",
+      "map": "restful-lily",
+      "entity": "ambrosia"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "b8_done"
+        },
+        {
+          "notFlag": "gift_ambrosia"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "ambrosia",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-ambrosia-gift"
+      },
+      {
+        "do": "giveGear",
+        "gear": "ambrosia-boomerang"
+      },
+      {
+        "do": "setFlag",
+        "flag": "gift_ambrosia"
+      },
+      {
+        "do": "addVar",
+        "name": "gifts",
+        "amount": 1
+      },
+      {
+        "do": "if",
+        "cond": {
+          "var": "gifts",
+          "gte": 3
+        },
+        "then": [
+          {
+            "do": "run",
+            "event": "c4-roots-open"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c4-cyrena",
+    "trigger": {
+      "on": "interact",
+      "map": "restful-lily",
+      "entity": "cyrena"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "b8_done"
+        },
+        {
+          "notFlag": "gift_cyrena"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "cyrena",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-cyrena-gift"
+      },
+      {
+        "do": "giveGear",
+        "gear": "anglers-armor"
+      },
+      {
+        "do": "setFlag",
+        "flag": "gift_cyrena"
+      },
+      {
+        "do": "addVar",
+        "name": "gifts",
+        "amount": 1
+      },
+      {
+        "do": "if",
+        "cond": {
+          "var": "gifts",
+          "gte": 3
+        },
+        "then": [
+          {
+            "do": "run",
+            "event": "c4-roots-open"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c4-th0l",
+    "trigger": {
+      "on": "interact",
+      "map": "restful-lily",
+      "entity": "th0l"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "b8_done"
+        },
+        {
+          "notFlag": "gift_th0l"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "th0l",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-th0l-gift"
+      },
+      {
+        "do": "setFlag",
+        "flag": "gift_th0l"
+      },
+      {
+        "do": "addVar",
+        "name": "gifts",
+        "amount": 1
+      },
+      {
+        "do": "if",
+        "cond": {
+          "var": "gifts",
+          "gte": 3
+        },
+        "then": [
+          {
+            "do": "run",
+            "event": "c4-roots-open"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c4-ambrosia-after",
+    "trigger": {
+      "on": "interact",
+      "map": "restful-lily",
+      "entity": "ambrosia"
+    },
+    "when": {
+      "flag": "b8_done"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "ambrosia",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-ambrosia-after"
+      }
+    ]
+  },
+  {
+    "id": "c4-cyrena-after",
+    "trigger": {
+      "on": "interact",
+      "map": "restful-lily",
+      "entity": "cyrena"
+    },
+    "when": {
+      "flag": "b8_done"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "cyrena",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-cyrena-after"
+      }
+    ]
+  },
+  {
+    "id": "c4-th0l-after",
+    "trigger": {
+      "on": "interact",
+      "map": "restful-lily",
+      "entity": "th0l"
+    },
+    "when": {
+      "flag": "b8_done"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "th0l",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c4-th0l-after"
+      }
+    ]
+  },
+  {
+    "id": "c4-springs",
+    "trigger": {
+      "on": "interact",
+      "map": "restful-lily",
+      "entity": "springs"
+    },
+    "when": {
+      "flag": "b8_done"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c4-springs-after"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "label": "Springs",
+          "text": "Rest, and have your progress recorded?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "rest"
+              },
+              {
+                "do": "service",
+                "service": "save"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c4-roots-open",
+    "trigger": {
+      "on": "step",
+      "map": "restful-lily",
+      "tiles": [
+        {
+          "x": 1,
+          "y": 0
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c4-roots"
+      },
+      {
+        "do": "setFlag",
+        "flag": "rootlink"
+      },
+      {
+        "do": "setFlag",
+        "flag": "ch4_done"
+      }
+    ]
+  },
+  {
+    "id": "c4-root-lily",
+    "trigger": {
+      "on": "interact",
+      "map": "restful-lily",
+      "entity": "root-lily"
+    },
+    "when": {
+      "flag": "rootlink"
+    },
+    "actions": [
+      {
+        "do": "ask",
+        "line": {
+          "label": "Roots",
+          "text": "Step into the roots and walk home to Ishetar?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "warp",
+                "map": "ishetar-town",
+                "spot": "maple"
+              }
+            ]
+          },
+          {
+            "label": "Not yet",
+            "then": []
+          }
+        ]
+      }
+    ]
+  }
+]

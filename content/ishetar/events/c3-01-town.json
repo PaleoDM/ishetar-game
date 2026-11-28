@@ -93,7 +93,10 @@
         "do": "say",
         "dialogue": "c3-rowena-after"
       }
-    ]
+    ],
+    "when": {
+      "notFlag": "ch4_done"
+    }
   },
   {
     "id": "c3-hrothgar-first",
@@ -298,7 +301,10 @@
         "do": "say",
         "dialogue": "c3-meris-after"
       }
-    ]
+    ],
+    "when": {
+      "notFlag": "sombra_missing"
+    }
   },
   {
     "id": "c3-sign-barracks",
