@@ -88,10 +88,7 @@
         "y": 15
       },
       "facing": "left",
-      "npc": "hrothgar",
-      "when": {
-        "flag": "gate_cleared"
-      }
+      "npc": "hrothgar"
     },
     {
       "id": "sombra-library",

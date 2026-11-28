@@ -2,7 +2,7 @@
  * CHAPTER 1 AS DATA, END TO END without Phaser (Q-16b): the story runner drives every beat of content/ishetar in story order,
  * on the real maps, events, dialogue and encounters. Battles are resolved as won by a helper that plays the battle triggers
  * (battleStart, round, unitDown) through the same runner and rules the battle scene uses. The campaign is still "building"
- * (Q-17 flips it), so it is promoted to a playable Campaign here, in memory, from its own start and defeatSpot.
+ * (Q-17 flips it), so until then it is promoted to a playable Campaign here, in memory, from its own start and defeatSpot.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { setActiveCampaign, type Campaign, type StoryAction } from '../campaign';
@@ -47,10 +47,13 @@ const host = (): StoryHost => ({
 beforeAll(() => {
   const files = testCampaignFiles('ishetar');
   const r = compileCampaign('ishetar', files, files['art/catalog.json']);
-  expect(r.errors).toEqual([]);
-  expect(r.status).toBe('building'); // not playable yet: Q-17 flips it
-  const b = r.building!;
-  c = { ...b, manifest: { ...b.manifest, start: b.manifest.start!, defeatSpot: b.manifest.defeatSpot! } } as Campaign;
+  if (r.campaign) c = r.campaign; // playable (Q-17 flipped it)
+  else {
+    // still "building": promote it in memory from its own start and defeatSpot
+    expect(r.errors).toEqual([]);
+    const b = r.building!;
+    c = { ...b, manifest: { ...b.manifest, start: b.manifest.start!, defeatSpot: b.manifest.defeatSpot! } } as Campaign;
+  }
   setActiveCampaign(c);
   setArtCatalog(ArtCatalogSchema.parse(files['art/catalog.json']));
 });
@@ -129,6 +132,12 @@ describe('Chapter 1 plays start to finish', () => {
     expect(saidHas('Devils at the South Gate')).toBe(true);
     expect(warps.at(-1)).toBe('ishetar-town 15,23');
     expect(shown('meris')).toBe(false);
+    expect(shown('hrothgar')).toBe(true); // he has been in Gerty's all along
+    said.length = 0;
+    await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'hrothgar' });
+    expect(saidHas('Not now, lad')).toBe(true);
+    expect(services).toEqual([]); // no forge until the gate is held
+    said.length = 0;
     const b1 = await fightNext(r, 'south-gate');
     expect(b1.units.filter((u) => u.defId === 'lemure')).toHaveLength(8); // 5 + the 3 that burst from the spined devil
     expect(saidHas('bursts apart')).toBe(true);

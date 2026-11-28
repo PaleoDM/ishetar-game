@@ -1,5 +1,27 @@
 [
   {
+    "id": "c1-hrothgar-pre",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "hrothgar"
+    },
+    "when": {
+      "notFlag": "gate_cleared"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "hrothgar",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-hrothgar-pre"
+      }
+    ]
+  },
+  {
     "id": "c1-vespa-rest",
     "triggers": [
       {
