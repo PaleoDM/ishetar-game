@@ -1,0 +1,53 @@
+/**
+ * The settings list (D-081): battle animations, auto-advance messages, text speed. One builder for
+ * the save-select screen and the field's pause menu, so both edit the same device-wide store
+ * (engine/settings.ts). Confirm or right changes the highlighted value, left steps a speed back.
+ */
+import type Phaser from 'phaser';
+import { Menu, UI_DEPTH } from '../../ui';
+import { cycleTextSpeed, settings } from '../settings';
+
+const onOff = (v: boolean) => (v ? 'ON' : 'OFF');
+
+/** Opens the list at (x, y); calls `onClose` after it is destroyed (B or Back). */
+export function openSettingsMenu(scene: Phaser.Scene, x: number, y: number, onClose: () => void, depth = UI_DEPTH + 10): { destroy(): void } {
+  let menu: Menu | null = null;
+  const close = () => {
+    menu?.destroy();
+    menu = null;
+    onClose();
+  };
+  const change = (i: number, step: 1 | -1) => {
+    const s = settings.get();
+    if (i === 0) settings.set({ skipCutaways: !s.skipCutaways });
+    else if (i === 1) settings.set({ autoMessages: !s.autoMessages });
+    else if (i === 2) settings.set({ textSpeed: cycleTextSpeed(s.textSpeed, step) });
+    else return close();
+    build(i);
+  };
+  const build = (start: number) => {
+    menu?.destroy();
+    const s = settings.get();
+    menu = new Menu(
+      scene,
+      x,
+      y,
+      [
+        { label: 'Battle animations', detail: onOff(!s.skipCutaways) },
+        { label: 'Auto-advance text', detail: onOff(s.autoMessages) },
+        { label: 'Text speed', detail: s.textSpeed.toUpperCase() },
+        { label: 'Back' },
+      ],
+      {
+        width: 176,
+        startIndex: start,
+        onCancel: close,
+        onSelect: (i) => change(i, 1),
+        onSide: (i, d) => i < 3 && change(i, d),
+      },
+    );
+    menu.setDepth(depth);
+  };
+  build(0);
+  return { destroy: () => menu?.destroy() };
+}

@@ -47,6 +47,12 @@ export class BootScene extends Phaser.Scene {
     }
     const r = d.route;
     switch (r.scene) {
+      case 'title':
+        this.scene.start(SceneKey.Title);
+        break;
+      case 'saves':
+        this.scene.start(SceneKey.Saves);
+        break;
       case 'battle':
         this.scene.start(SceneKey.Battle, { encounterId: r.encounter ?? undefined });
         break;

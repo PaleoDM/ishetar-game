@@ -6,6 +6,7 @@ import Phaser from 'phaser';
 import { HUD_HEIGHT, NATIVE_HEIGHT, NATIVE_WIDTH } from '../config';
 import { campaign, setActiveCampaign } from '../campaign';
 import { campaignIds, loadCampaign } from '../campaign/load';
+import { setTypingSpeed } from '../ui';
 import { HudBootScene } from '../hud/HudBootScene';
 import { HudScene } from '../hud/HudScene';
 import { attachKeyboard, attachTouchPad } from '../platform/input';
@@ -15,12 +16,15 @@ import { loadArtPack } from './artPack';
 import { attachPartyProvider } from './party';
 import { DEFAULT_CAMPAIGNS, readRoute } from './routes';
 import { browserStorage, loadSave } from './save';
+import { CHARS_PER_TICK, settings } from './settings';
 import { newGameSession, replaceSession } from './session';
 import { BattleScene } from './scenes/BattleScene';
 import { BootScene } from './scenes/BootScene';
 import { CutawayScene } from './scenes/CutawayScene';
 import { CutsceneScene } from './scenes/CutsceneScene';
 import { FieldScene } from './scenes/FieldScene';
+import { SaveSelectScene } from './scenes/SaveSelectScene';
+import { TitleScene } from './scenes/TitleScene';
 
 /** Show boot errors where the game would be: a broken campaign is loud, never a blank screen. */
 function showErrors(title: string, lines: string[]): void {
@@ -44,6 +48,9 @@ async function pickCampaign(requested: string | null): Promise<string | null> {
 
 export async function boot(): Promise<void> {
   const route = readRoute();
+  // Player settings are device-wide (settings.ts): load them once, and let the text box read the typing speed.
+  settings.attach(browserStorage());
+  setTypingSpeed(() => CHARS_PER_TICK[settings.get().textSpeed]);
   const id = await pickCampaign(route.campaign);
   if (!id) return showErrors('No playable campaign', [route.campaign ? `content/${route.campaign}/ is missing or a stub` : 'every campaign folder is a stub or fails to compile']);
   const loaded = await loadCampaign(id);
@@ -82,7 +89,7 @@ export async function boot(): Promise<void> {
     roundPixels: true,
     scale: { mode: Phaser.Scale.NONE },
     input: { activePointers: 2 },
-    scene: [BootScene, FieldScene, BattleScene, CutawayScene, CutsceneScene],
+    scene: [BootScene, TitleScene, SaveSelectScene, FieldScene, BattleScene, CutawayScene, CutsceneScene],
   });
 
   // The companion panel (party cards + turn order, src/hud/bus.ts) is a second small game at the

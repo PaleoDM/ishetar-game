@@ -1,6 +1,8 @@
 /** Scene keys and cross-scene event names. Every scene registers with one of these. */
 export const SceneKey = {
   Boot: 'Boot',
+  Title: 'Title',
+  Saves: 'Saves',
   Field: 'Field',
   Battle: 'Battle',
   Cutaway: 'Cutaway',

@@ -9,6 +9,8 @@
  *   it shows `state.party`.)
  * - The battle scene publishes live data with hudBus.set({ mode: 'battle', party, turnOrder, ... })
  *   whenever it changes, and calls hudBus.reset() on shutdown. In battle mode `state.party` wins.
+ * - Screens with no party (title, save select) set { mode: 'other', title, subtitle } and the panel
+ *   shows a quiet idle card with no party data.
  * - Tapping a party card fires hudBus.onCardTap listeners with that member's id. The field opens
  *   that hero's status; the battle moves the cursor to that unit.
  */
@@ -57,6 +59,8 @@ export interface HudState {
   mode: HudMode;
   /** Header text, e.g. a location name or 'Ridge · Round 2'. */
   title: string;
+  /** 'other' mode only: a second, quieter line under the title (e.g. a controls hint). */
+  subtitle?: string;
   round?: number;
   /** Battle only: this round's turn order, first to last. */
   turnOrder?: HudTurnEntry[];

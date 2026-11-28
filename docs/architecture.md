@@ -72,19 +72,22 @@ ishetar/
     config.ts
     campaign/         types.ts schema.ts compile.ts index.ts load.ts testing.ts dice.ts
     rules/            the rules engine (porter)
-    art/ ui/ platform/ hud/   promoted modules (porter)
+    art/ ui/ platform/ hud/   promoted modules (porter); ui/ also has the DOM overlays (domOverlay.ts)
     engine/
       boot.ts         load the campaign, start both Phaser games
       routes.ts       URL shortcuts
       art.ts          art ids -> texture keys (through the catalog), the boot texture check
       artPack.ts      loads content/<pack>/art/index.ts by glob and pack id
-      session.ts      the running game's state, new game, rest, battle write-back
+      session.ts      the running game's state, new game, rest, battle write-back, play time
       save.ts         save slots, versioned, migrations, sanitizing
+      saveCode.ts     save export/import: the text code, the checksum, the import checks
+      slots.ts        the save-select data: slot listing, newest slot, time formatting
+      settings.ts     the device-wide player settings store (not save data)
       party.ts        the party as the companion panel sees it (the panel's provider)
       story/          conditions, the runner, dialogue line resolution
       field/          field-map helpers (path finding)
       battle/         cutaway bridge, battle messages, the result log, battle URL params
-      scenes/         Boot, Field, Battle, Cutaway, Cutscene, the pause menu
+      scenes/         Boot, Title, Saves (save select), Field, Battle, Cutaway, Cutscene, the pause menu, the settings list
 ```
 
 ---
@@ -243,8 +246,9 @@ At boot the engine also checks that every texture key in the art catalog was gen
 1. Read the URL (§6.5). Pick the campaign: `?campaign=<id>`, else the default (the first playable folder; `slice` until `ishetar` is built).
 2. `loadCampaign(id)`: fetch that folder's JSON, compile it, and stop with the error list on screen if it doesn't compile.
 3. `setActiveCampaign()` and `setArtCatalog()`.
-4. Make the session: a new game from the manifest, or `?slot=N` to load a save.
-5. Start the two Phaser games (the game screen and the companion panel, D-063) and attach integer scaling. The boot scene generates textures, runs the catalog texture check, then starts the requested scene.
+4. Load the device-wide settings (§9.3) and give the text box its typing speed.
+5. Make the session: a new game from the manifest, or `?slot=N` to load a save. (For the title and save-select routes this session is only a placeholder: New Game and Continue replace it.)
+6. Start the two Phaser games (the game screen and the companion panel, D-063) and attach integer scaling. The boot scene generates textures, runs the catalog texture check, then starts the requested scene: **the title** when the URL names none (§6.5).
 
 ### 5.2 The session (`src/engine/session.ts`)
 
@@ -261,10 +265,11 @@ interface Session {
   flags: Record<string, boolean>; // story flags, including event:<id> for once-events
   vars: Record<string, number>;   // story vars, including stage:<map>
   dropPity: number;               // bad-luck protection between battles (D-053)
-  settings: { skipCutaways: boolean; autoMessages: boolean };
-  playMs: number;
+  playMs: number;                 // play time; the field and the battle both add to it
 }
 ```
+
+Settings are **not** in the session: they are device-wide player preferences (§9.3). `activeSlot` (also in `session.ts`, not saved) remembers which slot this run belongs to, so the pause menu's Save starts on it.
 
 `HeroProgress` (from `src/rules`) carries a hero's level, XP, current HP and pool, conditions and knock-out between battles (D-047, Pokémon-style), plus the equipped abilities, gear and rune. Battles copy it in and write it back. Shrine rest restores everything (D-047).
 
@@ -286,13 +291,15 @@ Validation checks content against the catalog; boot checks the catalog against t
 | Scene | Key | What it does |
 |---|---|---|
 | Boot | `Boot` | Generates textures, checks the catalog, routes to the first scene. |
+| Title | `Title` | The campaign's `title-backdrop` and `title-logo` (a code-drawn dusk sky and the word ISHETAR until they exist), a pulsing PRESS START and a credit line. Any confirm or a tap goes on. |
+| Save select | `Saves` | Hosted by Miss Tibbets (§9.4): three slot cards, New Game, Continue, Delete, Export, Import and Settings. Starts the field. |
 | Field | `Field` | Hubs and overland maps (D-055): walking (D-pad, keys, tap-to-walk), entities, story triggers, the pause menu (Status, Items, Save, Settings). Switches maps in place, so a story event can warp the party and keep running. |
 | Battle | `Battle` | The grid battle: the turn loop on the rules engine, the command menus, aiming with area previews, enemy turns, cutaways, battle story events, the end-of-battle sequence. |
 | Cutaway | `Cutaway` | Plays one already-resolved action (D-009). Launched over the battle by contract. |
 | Cutscene | `Cutscene` | A full-screen illustration with narration (D-075). Launched over the field or a battle by a story action. |
-| Companion panel | `HudBoot`, `Hud` (second Phaser game) | Party cards and the turn order, fed only through `hudBus` (D-063). |
+| Companion panel | `HudBoot`, `Hud` (second Phaser game) | Party cards and the turn order, fed only through `hudBus` (D-063). On the title and save-select screens it shows a quiet idle card (`mode: 'other'`) and no party. |
 
-Flow: **Field → (startBattle) → Battle ⇄ Cutaway → Field** with the result, which runs the encounter's `victory` or `defeat` event. Cutscenes play on top of whatever is running and return to it.
+Flow: **Title → Saves → Field** (New Game starts the field with the `newGame` trigger, Continue loads the slot and runs `enterMap`; B on Saves goes back to the title). **Field → (startBattle) → Battle ⇄ Cutaway → Field** with the result, which runs the encounter's `victory` or `defeat` event. Cutscenes play on top of whatever is running and return to it.
 
 ### 6.2 Contracts between scenes
 
@@ -305,7 +312,7 @@ Flow: **Field → (startBattle) → Battle ⇄ Cutaway → Field** with the resu
 
 - **One text box (D-060).** Every message (dialogue, battle results, round starts, victory, XP, drops, item use, system notices) goes through the dialogue box (`showDialogue` / `askDialogue` in `src/ui`) or, in a battle, the battle's message box, which is the same box. Nothing else draws text over the playfield. Menus and status displays are not messages.
 - **Each result shown once (D-061).** When an action plays a cutaway, the cutaway shows its whole result and the closing XP line; the battle's box shows only what happened outside cutaways. With battle animations off, the box carries the full result.
-- **Press to advance** is the default for every message; `autoMessages` is a setting.
+- **Press to advance** is the default for every message; `autoMessages` is a setting. **Text speed** (slow, normal, fast, instant) is a setting too and drives the typing of both the dialogue box and the battle's message box (`CHARS_PER_TICK` in `settings.ts`; the UI kit reads it through `setTypingSpeed`).
 
 ### 6.4 Story hosts
 
@@ -316,11 +323,11 @@ Each scene that runs story events implements `StoryHost` (§7.4): the field impl
 | Param | Effect |
 |---|---|
 | `?campaign=<id>` | Which campaign folder to play. |
-| `?scene=field` (default), `battle`, `cutaway`, `cutscene` | First scene. |
+| `?scene=title` (default), `saves`, `field`, `battle`, `cutaway`, `cutscene` | First scene. With no `?scene=` the game starts at the title. An older URL that names a map, spot, encounter, id or slot but no scene still goes straight to the field. An unknown scene name falls back to the field. |
 | `&map=<id>&spot=<spot>` | Field: start on that map and spot. |
 | `&encounter=<id>` | Battle: which encounter (default: the first). |
 | `&id=<illustration>` | Cutscene: which illustration (default: the first). |
-| `&slot=N` | Load save slot N instead of a new game. |
+| `&slot=N` | Field: load save slot N instead of a new game. |
 | `&seed=N`, `&debug=1`, `&cutaways=0` | Battle RNG seed, the AI overlay, cutaways off. |
 | `&pad=1`, `&dpr=N` | Touch pad on desktop; device pixel ratio override (D-058). |
 
@@ -456,18 +463,50 @@ Start: build units from the session's party and guest, publish the panel, fire `
 
 ```ts
 interface SaveFile {
-  format: number;          // the save format version (SAVE_FORMAT)
+  format: number;          // the save format version (SAVE_FORMAT, now 2)
   campaign: string;        // campaign id; a save never loads into another campaign
   savedAt: string;         // ISO time
-  summary: { level: number; map: string; mapName: string; playMs: number };  // for the slot menu
+  summary: { level: number; map: string; mapName: string; playMs: number; chapter?: string };  // for the slot cards
   session: Session;
 }
 ```
 
-- **Versioned with migrations.** `SAVE_FORMAT` is bumped whenever the session shape changes; `MIGRATIONS[n]` upgrades a format-n file to n+1, applied in order. A save from a newer format is refused, never guessed at.
-- **Sanitized against the content on load.** Content changes between versions (an item renamed, a map redrawn), so loading drops what no longer exists and repairs what can be repaired: unknown items, gear, runes and conditions are removed; unknown heroes leave the party; equipped abilities the hero no longer knows are dropped; HP and pool are clamped to the hero's current maxima; a position on a missing map or a blocked tile moves to the manifest's start. Each repair is reported, so a save never crashes the game.
+- **Versioned with migrations.** `SAVE_FORMAT` is bumped whenever the session shape changes; `MIGRATIONS[n]` upgrades a format-n file to n+1, applied in order. A save from a newer format is refused, never guessed at. Format 2 removed `session.settings` (§9.3); `MIGRATIONS[1]` drops it.
+- **Sanitized against the content on load.** Content changes between versions (an item renamed, a map redrawn), so loading drops what no longer exists and repairs what can be repaired: unknown items, gear, runes and conditions are removed; unknown heroes leave the party; equipped abilities the hero no longer knows are dropped; HP and pool are clamped to the hero's current maxima; a position on a missing map or a blocked tile moves to the manifest's start. Each repair is reported, so a save never crashes the game. A stray legacy `settings` field is stripped here too.
 - **Load results are explicit:** `{ ok: true, session, repairs }` or `{ ok: false, reason: 'empty' | 'corrupt' | 'newer' | 'other-campaign' }`, so the slot menu can tell "empty" from "broken" (the prototype could not).
-- **Phone storage** can be cleared by the browser (D-056). Export/import of a save file is a later addition (§11).
+- **One judge for every save.** `parseSaveFile` (shape, migration, campaign) and `sanitizeSession` are used by slot loading and by import alike. The summary of an imported file is rebuilt from its sanitized session, never trusted.
+- **Phone storage** can be cleared by the browser (D-056), which is what export is for (§9.2).
+
+### 9.1 Slots and the chapter seam
+
+`src/engine/slots.ts` lists a campaign's slots as `empty`, `filled` or `broken` (unreadable: corrupt, newer, another campaign's), picks the newest filled slot (that is "Continue"), and formats play time and the saved-at time. Delete empties a slot (`deleteSave`).
+
+The save-select card can show a chapter, but **the campaign format has no chapters yet**, so none is shown. The seam is `chapterLabel(campaign, session)` in `save.ts`: it returns `null` today. When a campaign defines chapters, make it return the label; `summary.chapter` is then written and the card shows it. Nothing else changes.
+
+### 9.2 Export and import
+
+`src/engine/saveCode.ts` (pure, tested) and `src/ui/domOverlay.ts` (the DOM parts).
+
+- **A text code**: `ISH1.<z|j>.<payload>.<crc32>`. `ISH1` is the envelope version. `z` = the SaveFile JSON deflated (`CompressionStream('deflate-raw')`) then base64url; `j` = plain JSON then base64url, written only by a browser without `CompressionStream` (both always read back). The CRC-32 covers the payload text, so a lost or changed character is caught before decoding.
+- **A `.json` file**: the SaveFile as stored (migrated), pretty-printed. Import accepts either; pasted codes may have whitespace, line breaks or wrapping quotes.
+- **Refusals** (shown by Miss Tibbets in the one text box, D-060): `empty`, `checksum`, `corrupt`, `newer` (written by a newer game) and `other-campaign`. Nothing is written until a code decodes, migrates, matches the campaign and passes the sanitizer; then the player picks a slot (confirming before replacing a save).
+- **The DOM overlay** is a real textarea and real buttons styled like the game windows (16 px text, 44 px buttons) so Android Chrome's keyboard, long-press paste and file picker work. Buttons: Copy (Clipboard API, with a select-and-copy fallback), Save file (Blob download), Paste (Clipboard API), Choose file (`<input type=file>`). The overlay stops `keydown` at its root so the game's input hub does not swallow Space and Backspace while typing; it leaves `keyup` alone (otherwise the key that opened it would stay "held").
+
+### 9.3 Settings are not save data
+
+`src/engine/settings.ts`. **PM call (D-081): settings are device-wide player preferences, so they live in one storage key, `ishetar:settings`, shared by every campaign and slot.** A player who turns battle animations off should not have to do it again per save, and an imported save must not overwrite the preferences of the device it lands on.
+
+```ts
+interface Settings { skipCutaways: boolean; autoMessages: boolean; textSpeed: 'slow' | 'normal' | 'fast' | 'instant' }
+```
+
+`settings.get()` is read by the scenes at the moment they need it (battle, cutaway, the text box); `settings.set(patch)` persists and notifies. The save-select list and the field's pause menu are the same builder (`scenes/settingsMenu.ts`), so they edit the same store. Bad or missing stored values fall back to the defaults.
+
+**Migration choice:** a save-format bump, not a documented legacy field. `SAVE_FORMAT` went 1 to 2; `MIGRATIONS[1]` removes `session.settings` from older files (on load and on import), and `sanitizeSession` strips it from any session object. Old per-save settings are not carried over to the device store (there were only two toggles, and the player sets them once more). Tests: `settings.test.ts`, `slots.test.ts` (migration), `saveCode.test.ts`.
+
+### 9.4 Save select (Miss Tibbets)
+
+`scenes/SaveSelectScene.ts`. Her large portrait is the catalog `portrait` of the art id `miss-tibbets` (`face-miss-tibbets-lg`); with no portrait the left column is just Settings and Import. Her words are in `scenes/menuText.ts` (interface lines, not story). An empty slot offers New Game (she asks first); a filled slot opens Continue, Export and Delete (she confirms, cancelling to "No"); a broken slot offers Delete. New Game starts whatever the campaign's data says: `newGameSession` from the manifest's `start`, then the field fires the `newGame` trigger (§7.2), so an opening narration over an illustration is content, not engine code.
 
 ---
 
@@ -504,9 +543,9 @@ Adding an optional field with a default is not a format change. Renaming or remo
 | # | Question | Notes |
 |---|---|---|
 | A1 | **Bosses act once per round** (power-curve §15.2). | If bosses need more than escorts and area abilities, the engine needs a second initiative slot or an "extra action" trait for monsters. `extra-action-if-stationary` is close; a plain `extra-action` trait kind would be a small building block. Wait for the first boss playtest. |
-| A2 | **Title screen and Continue.** | The slice (like the prototype) starts a new game on load; saves are written but only `?slot=N` loads them. A title screen with New and Continue is a small scene to add before Chapter 1's playtest. |
+| A2 | **Title screen and Continue.** | Done (D-081): the title, save select, Continue and New Game are built (§6, §9.4). What remains is content: the opening narration, fired by the `newGame` trigger. |
 | A3 | **Blacksmith and relearner menus.** | The `service` action and NPC `services` exist in the format; the menus themselves are the next engine pieces (needed by Chapter 1: Hrothgar, Sombra). |
-| A4 | **Save export/import** for phones that clear storage (D-056). | A JSON download/upload from the save menu. |
+| A4 | **Save export/import** for phones that clear storage (D-056). | Done (§9.2): a text code and a `.json` file, from save select. |
 | A5 | **Mid-battle saves.** | Not planned: saves happen on the field. Battle state is not serializable by design (no need). |
 | A6 | **Shared texture memory between the two Phaser games.** | The panel generates its own copy of the textures (module review). Fine at this art size; revisit if boot time grows with the real cast. |
 | A7 | **Entity moves don't persist.** | `moveEntity` moves an NPC for the current visit only; a lasting change is a `when` variant of the entity (the hub-stage pattern). Add persisted positions only if a chapter needs them. |

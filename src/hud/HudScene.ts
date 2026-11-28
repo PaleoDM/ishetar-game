@@ -29,6 +29,7 @@ const SIDE_COLOR = { hero: 0x3a68d8, monster: 0xc84848 } as const;
 interface PanelData {
   mode: HudState['mode'];
   title: string;
+  subtitle?: string;
   round?: number;
   order: HudTurnEntry[];
   party: HudPartyMember[];
@@ -81,7 +82,8 @@ export class HudScene extends Phaser.Scene {
 
   private current(): PanelData {
     const s = hudBus.get();
-    const party = hudBus.currentParty().slice(0, PARTY_SLOTS);
+    const party = s.mode === 'other' ? [] : hudBus.currentParty().slice(0, PARTY_SLOTS);
+    if (s.mode === 'other') return { mode: s.mode, title: s.title, subtitle: s.subtitle, order: [], party: [] };
     if (s.mode === 'battle') return { mode: s.mode, title: s.title, round: s.round, order: s.turnOrder ?? [], party };
     return { mode: s.mode, title: s.title, order: [], party };
   }
@@ -111,6 +113,7 @@ export class HudScene extends Phaser.Scene {
   private build(d: PanelData): void {
     this.clear();
     const H = this.scale.height;
+    if (d.mode === 'other') return this.buildIdle(d, H);
     const battle = d.mode === 'battle' && d.order.length > 0;
     const roomy = H >= 2 * 72 + 24 + 2 * M + G;
     const headerH = !roomy ? 20 : battle ? 36 : 24;
@@ -133,6 +136,18 @@ export class HudScene extends Phaser.Scene {
       // Slots 1-5 are the party; slot 6 is the rotating guest seat (open when no guest travels with you).
       else this.buildEmpty(x, y, cardH, i === PARTY_SLOTS - 1 ? 'GUEST' : 'EMPTY');
     }
+  }
+
+  /** Title and save-select screens: no party yet, so one quiet card with the title (and a hint) and nothing else. */
+  private buildIdle(d: PanelData, H: number): void {
+    const w = NATIVE_WIDTH - 2 * M;
+    const h = Math.min(H - 2 * M, d.subtitle ? 44 : 32);
+    const y = Math.floor((H - h) / 2);
+    this.put(addWindow(this, M, y, w, h));
+    const lines = d.subtitle ? 2 : 1;
+    const top = y + Math.floor((h - (lines * LINE + (lines - 1) * 5)) / 2);
+    this.put(addText(this, NATIVE_WIDTH / 2, top, d.title, { align: 'center', color: UiColor.gold }));
+    if (d.subtitle) this.put(addText(this, NATIVE_WIDTH / 2, top + LINE + 5, d.subtitle, { align: 'center', color: UiColor.gray }));
   }
 
   private buildHeader(d: PanelData, h: number, battle: boolean, roomy: boolean): void {

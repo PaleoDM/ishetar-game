@@ -14,3 +14,4 @@ export * from './dialogue';
 export * from './statbar';
 export * from './effects';
 export { wrapText } from './wrap';
+export * from './domOverlay';

@@ -18,6 +18,8 @@ export interface MenuOptions {
   onSelect: (index: number) => void;
   /** Called on B / cancel. Omit to make the menu uncancellable. */
   onCancel?: () => void;
+  /** Left / right on the highlighted row (value pickers, e.g. settings). Held keys don't repeat it. */
+  onSide?: (index: number, direction: -1 | 1) => void;
   /** Called whenever the highlighted index changes (for help text / previews). */
   onHighlight?: (index: number) => void;
   startIndex?: number;
@@ -70,7 +72,7 @@ export class Menu extends Phaser.GameObjects.Container {
     this.moveCursor(0);
     this.setScrollFactor(0).setDepth(UI_DEPTH + 10);
     scene.add.existing(this);
-    this.unsubscribe = input.onPress((a) => this.handle(a));
+    this.unsubscribe = input.onPress((a, repeat) => this.handle(a, repeat));
     this.once(Phaser.GameObjects.Events.DESTROY, () => {
       this.unsubscribe();
       this.bob.remove();
@@ -92,9 +94,10 @@ export class Menu extends Phaser.GameObjects.Container {
     return this.index;
   }
 
-  private handle(a: Action) {
+  private handle(a: Action, repeat = false) {
     if (!this.enabled || !this.visible) return;
-    if (a === 'up') this.moveCursor(-1);
+    if ((a === 'left' || a === 'right') && !repeat) this.opts.onSide?.(this.index, a === 'left' ? -1 : 1);
+    else if (a === 'up') this.moveCursor(-1);
     else if (a === 'down') this.moveCursor(1);
     else if (a === 'confirm') {
       if (!this.items[this.index].disabled) this.opts.onSelect(this.index);

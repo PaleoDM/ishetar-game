@@ -27,17 +27,29 @@ export function showDialogue(scene: Phaser.Scene, lines: DialogueLine[]): Promis
 /**
  * Ask a question in the dialogue box (D-060: questions go through the one text box too).
  * The question types out in the box; on its last page a small choice menu opens just above the
- * box's right corner. Resolves with the chosen index. B / cancel picks the last choice ("No").
+ * box's right corner. Resolves with the chosen index. B / cancel picks the last choice ("No"),
+ * or `opts.cancel` when given (a destructive question lists the safe answer first and cancels to it).
+ * `opts.start` is the index the cursor starts on.
  */
-export function askDialogue(scene: Phaser.Scene, line: DialogueLine | string, choices: string[] = ['Yes', 'No']): Promise<number> {
+export function askDialogue(scene: Phaser.Scene, line: DialogueLine | string, choices: string[] = ['Yes', 'No'], opts: { cancel?: number; start?: number } = {}): Promise<number> {
   const l = typeof line === 'string' ? { text: line } : line;
-  return runDialogue(scene, [l], choices.length ? choices : ['OK']);
+  return runDialogue(scene, [l], choices.length ? choices : ['OK'], opts);
+}
+
+/**
+ * How many characters the box types per 22 ms tick (1 = the classic pace; Infinity = a whole page
+ * at once). The engine registers the player's text-speed setting here, read every tick so a change
+ * applies at once. The UI kit knows nothing about settings.
+ */
+let charsPerTick: () => number = () => 1;
+export function setTypingSpeed(provider: () => number): void {
+  charsPerTick = provider;
 }
 
 const DLG_W = NATIVE_WIDTH - 8;
 const DLG_H = 52;
 
-function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: string[]): Promise<number> {
+function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: string[], opts: { cancel?: number; start?: number } = {}): Promise<number> {
   return new Promise((resolve) => {
     const W = DLG_W;
     const H = DLG_H;
@@ -82,6 +94,7 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
     let shown = 0;
     let full = '';
     let blink = 0;
+    let budget = 0;
     let menu: Menu | undefined;
     let finished = false;
     const onLastPage = () => i === pages.length - 1;
@@ -102,8 +115,9 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
       const height = choices.length * Menu.ROW_H + UiWindow.PAD * 2;
       menu = new Menu(scene, 4 + W - width, boxY - height, choices.map((label) => ({ label })), {
         width,
+        startIndex: opts.start,
         onSelect: (k) => finish(k),
-        onCancel: () => finish(choices.length - 1),
+        onCancel: () => finish(opts.cancel ?? choices.length - 1),
       });
       menu.setDepth(UI_DEPTH + 25);
     };
@@ -113,9 +127,14 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
       loop: true,
       callback: () => {
         if (shown < full.length) {
-          shown++;
-          // newlines and spaces are free so the rhythm follows the letters
-          while (shown < full.length && (full[shown - 1] === '\n' || full[shown - 1] === ' ')) shown++;
+          budget += charsPerTick();
+          while (budget >= 1 && shown < full.length) {
+            budget -= 1;
+            shown++;
+            // newlines and spaces are free so the rhythm follows the letters
+            while (shown < full.length && (full[shown - 1] === '\n' || full[shown - 1] === ' ')) shown++;
+          }
+          if (shown >= full.length) budget = 0;
           body.setText(full.slice(0, shown));
           if (shown >= full.length && choices && onLastPage()) openChoices();
         }
@@ -140,7 +159,13 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
       shown = 0;
       body.setText('');
       more.setVisible(false);
-      if (full.length === 0 && choices && onLastPage()) openChoices();
+      budget = 0;
+      if (!Number.isFinite(charsPerTick())) {
+        // "Instant": the whole page at once, no waiting for the next tick.
+        shown = full.length;
+        body.setText(full);
+      }
+      if (shown >= full.length && choices && onLastPage()) openChoices();
     };
     const off = input.onPress((a) => {
       if (menu || finished) return; // the choice menu owns input once it is open

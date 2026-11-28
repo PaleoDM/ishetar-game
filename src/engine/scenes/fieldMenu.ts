@@ -7,7 +7,9 @@ import { campaign, type CleanseSpec, getCondition } from '../../campaign';
 import { createRng, rollDice, type HeroProgress } from '../../rules';
 import { Menu, StatBar, UiColor, UI_DEPTH, addText, addWindow, showDialogue } from '../../ui';
 import { SAVE_SLOTS, browserStorage, slotInfo, writeSave } from '../save';
-import { partyMembers, session } from '../session';
+import { activeSlot, partyMembers, session } from '../session';
+import { formatSavedAt } from '../slots';
+import { openSettingsMenu } from './settingsMenu';
 
 const Z = UI_DEPTH + 10;
 
@@ -211,11 +213,6 @@ function openItems(host: FieldMenuHost, back: () => void): void {
   build(0);
 }
 
-function formatWhen(iso: string): string {
-  const d = new Date(iso);
-  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-}
-
 /** The save-slot menu (also used by the `save` story action with no slot). */
 export function openSave(host: FieldMenuHost, back: () => void): void {
   const scene = host.scene;
@@ -223,11 +220,12 @@ export function openSave(host: FieldMenuHost, back: () => void): void {
   const c = campaign();
   const entries = Array.from({ length: SAVE_SLOTS }, (_, i) => {
     const s = slotInfo(storage, c.id, i + 1);
-    const detail = !s ? 'Empty' : 'error' in s ? `(${s.error})` : `Lv${s.summary.level} ${formatWhen(s.savedAt)}`;
+    const detail = !s ? 'Empty' : 'error' in s ? `(${s.error})` : `Lv${s.summary.level} ${formatSavedAt(s.savedAt)}`;
     return { label: `Slot ${i + 1}`, detail };
   });
   const menu = new Menu(scene, 8, 24, entries, {
     width: 170,
+    startIndex: activeSlot.value ? activeSlot.value - 1 : 0,
     onCancel: () => {
       menu.destroy();
       back();
@@ -236,6 +234,7 @@ export function openSave(host: FieldMenuHost, back: () => void): void {
       menu.destroy();
       host.syncPosition();
       writeSave(storage, session, c, i + 1);
+      activeSlot.value = i + 1;
       host.setModal(null);
       void showDialogue(scene, [{ text: `Progress saved to slot ${i + 1}.` }]).then(() => back());
     },
@@ -244,28 +243,5 @@ export function openSave(host: FieldMenuHost, back: () => void): void {
 }
 
 function openSettings(host: FieldMenuHost, back: () => void): void {
-  let menu: Menu | null = null;
-  const build = (start: number) => {
-    menu?.destroy();
-    const off = session.settings.skipCutaways;
-    menu = new Menu(host.scene, 8, 24, [{ label: `Battle animations: ${off ? 'OFF' : 'ON'}` }, { label: 'Back' }], {
-      width: 164,
-      startIndex: start,
-      onCancel: () => {
-        menu?.destroy();
-        back();
-      },
-      onSelect: (i) => {
-        if (i === 0) {
-          session.settings.skipCutaways = !session.settings.skipCutaways;
-          build(0);
-        } else {
-          menu?.destroy();
-          back();
-        }
-      },
-    });
-    menu.setDepth(Z);
-  };
-  build(0);
+  openSettingsMenu(host.scene, 8, 24, back, Z);
 }
