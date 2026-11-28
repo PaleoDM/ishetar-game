@@ -17,6 +17,7 @@ Every dialogue is one `{ "id", "lines" }` object, used through a `say` action (`
 | `c1-surgery.json` | `c1-surgery-start`, then `c1-surgery-1` Vicas (arcane), `-2` Thump (primal), `-3` Lyra (divine, with tea), `-4` Vicas (the surgeon's sight), `-5` Azrael (the soul-blade), then `c1-surgery-done` | The five-step soul surgery. Rooker takes no step and watches. Each step is one short scene; the event can show the hero's roll as flavor between them. `c1-surgery-done` is where Sombra's relearner opens. |
 | `c1-rowena.json` | `c1-rowena-briefing` | Rowena's briefing (war, no ships, the meat cart for the Red Vale). |
 | `c1-services.json` | `c1-vespa-greet`, `c1-vespa-rest-done` (the shrine at the lighthouse temple; the Yes/No question is inline in the event); `c1-hrothgar-pre` (before B1: he stands in Gerty's from the start and sends the party away), `c1-hrothgar-intro` (first visit after B1), `c1-hrothgar-greet` (later); `c1-sombra-intro` (first visit after the surgery), `c1-sombra-greet` (later) | The service NPCs. For each NPC's talk event: `say` the intro or greet, then the `service` action (`rest`, `blacksmith`, `relearner`). The menus themselves speak as the NPC in the one text box (Q-6); only these opening lines are content. |
+| `c1-townfolk.json` | `c1-mickell-talk`, `c1-quetzi-talk`, `c1-rowena-talk` | What Mickell, Quetzi (resting by the maple) and Lady Rowena say when spoken to after the surgery (added from the browser playthrough: they stood in town and said nothing). |
 
 ## Notes for the wiring
 

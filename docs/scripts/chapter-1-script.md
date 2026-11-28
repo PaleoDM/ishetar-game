@@ -542,7 +542,23 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 **Sombra:** Back so soon? Choose carefully. Books are cheaper than regret. <!-- d:c1-sombra-greet.1 -->
 
-## 38. Offering markers, later visits <!-- scene:marker-again -->
+## 38. Mickell, Quetzi and Rowena, after the surgery <!-- scene:townfolk -->
+
+*Talk to Mickell, Quetzi (resting by the maple) or Lady Rowena in town once the surgery is done. They only chat; nothing changes.*
+
+**Mickell:** The maple's humming again. It likes having her under it. <!-- d:c1-mickell-talk.1 -->
+
+**Mickell:** I told the trees you'd win. They said they knew. <!-- d:c1-mickell-talk.2 -->
+
+**Quetzi:** The warmth helps. I am tired, but it is the good kind. <!-- d:c1-quetzi-talk.1 -->
+
+**Quetzi:** Thank you. I will keep my watch from here. <!-- d:c1-quetzi-talk.2 -->
+
+**Lady Rowena:** The cart is loaded and the road is cold. Go when you're ready. <!-- d:c1-rowena-talk.1 -->
+
+**Lady Rowena:** Ishetar will still be here when you come back. <!-- d:c1-rowena-talk.2 -->
+
+## 39. Offering markers, later visits <!-- scene:marker-again -->
 
 *Talk to the north offering marker again after its first scene. It only rests the party.*
 

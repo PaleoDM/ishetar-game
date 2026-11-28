@@ -238,6 +238,12 @@
       "items": ["event:c1-sombra"]
     },
     {
+      "key": "townfolk",
+      "title": "Mickell, Quetzi and Rowena, after the surgery",
+      "when": "Talk to Mickell, Quetzi (resting by the maple) or Lady Rowena in town once the surgery is done. They only chat; nothing changes.",
+      "items": ["event:c1-mickell-talk", "event:c1-quetzi-talk", "event:c1-rowena-talk"]
+    },
+    {
       "key": "marker-again",
       "title": "Offering markers, later visits",
       "when": "Talk to the north offering marker again after its first scene. It only rests the party.",

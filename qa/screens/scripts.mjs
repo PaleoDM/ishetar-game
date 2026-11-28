@@ -103,6 +103,176 @@ async function pressThrough(s, label, done, max = 80) {
   throw new Error(`${label}: not done after ${max} presses`);
 }
 
+
+/** Everything a player could see of the field right now: where the party is, and whether it can be moved. */
+const fieldInfo = (s) =>
+  s.eval(() => {
+    const f = window.game.scene.getScene('Field');
+    const on = window.game.scene.isActive('Field');
+    return { on, map: on ? f.map?.id : null, x: f.tx, y: f.ty, ui: f.ui === true, running: !!f.runner?.running, moving: !!f.moving, transitioning: !!f.transitioning, queued: (f.pathQueue?.length ?? 0) + (f.tapInteract ? 1 : 0), battle: window.game.scene.isActive('Battle') };
+  });
+
+/** True when a player could press a direction now: the field is up, nothing is talking, nothing is walking. */
+const fieldFree = async (s) => {
+  const i = await fieldInfo(s);
+  return i.on && !i.ui && !i.running && !i.moving && !i.transitioning && !i.battle && i.queued === 0;
+};
+
+/**
+ * Walk the way a phone player does: tap a tile on the screen and the party walks there (tap-to-walk). Long trips are made of several
+ * taps, each on the farthest tile of the route that is on screen. `to` stands on the tile; `talk` taps an entity (walk up and speak).
+ * Returns why it stopped: 'arrived', 'talked', 'busy' (a line, menu or battle took over, the way a trigger does), 'map:<id>' (a warp),
+ * or throws when the party stops moving with nowhere to go (a blocked path, which is a finding).
+ */
+/** Every piece of text drawn on any scene right now (dialogue, menus, labels). */
+const textsOnScreen = (s) =>
+  s.eval(() => {
+    const out = [];
+    const visit = (o) => {
+      if (!o || o.visible === false) return;
+      if (typeof o.text === 'string' && o.text) out.push(o.text);
+      if (Array.isArray(o.list)) o.list.forEach(visit);
+    };
+    for (const sc of window.game.scene.scenes) if (window.game.scene.isActive(sc.sys.settings.key)) sc.children.list.forEach(visit);
+    return out;
+  });
+const textShown = async (s, needle) => (await textsOnScreen(s)).some((t) => t.includes(needle));
+
+/** Press Enter until some drawn text contains `needle` (a menu or a question), then let it settle. */
+async function pressUntilText(s, needle, what, max = 60) {
+  for (let i = 0; i < max; i++) {
+    if (await textShown(s, needle)) { await s.advance(700); return; }
+    await s.key('Enter', { after: 350 });
+  }
+  throw new Error(`${what}: "${needle}" never appeared after ${max} presses; on screen: ${(await textsOnScreen(s)).slice(0, 12).join(' | ')}`);
+}
+
+async function walk(s, target, { label = 'the walk', maxTaps = 40 } = {}) {
+  const goal = target.to ?? target.talk;
+  const startMap = (await fieldInfo(s)).map;
+  let lastPos = null, still = 0;
+  for (let tap = 0; tap < maxTaps; tap++) {
+    const i = await fieldInfo(s);
+    if (i.battle || i.ui || i.running || i.transitioning) return 'busy';
+    if (i.map !== startMap) return `map:${i.map}`;
+    if (target.to && i.x === goal[0] && i.y === goal[1]) return 'arrived';
+    const plan = await s.eval(([goal, talk]) => {
+      const f = window.game.scene.getScene('Field');
+      const cam = f.cameras.main, wv = cam.worldView, rect = window.game.canvas.getBoundingClientRect(), T = 24;
+      const W = f.map.width, H = f.map.height;
+      const open = (x, y) => !f.blockedTile(x, y);
+      const key = (x, y) => y * W + x;
+      const prev = new Map([[key(f.tx, f.ty), null]]);
+      const q = [[f.tx, f.ty]];
+      let end = null;
+      for (let k = 0; k < q.length && !end; k++) {
+        const [cx, cy] = q[k];
+        for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) {
+          const nx = cx + dx, ny = cy + dy;
+          if (nx < 0 || ny < 0 || nx >= W || ny >= H || prev.has(key(nx, ny))) continue;
+          const isGoal = nx === goal[0] && ny === goal[1];
+          if (!open(nx, ny) && !(talk && isGoal)) continue;
+          prev.set(key(nx, ny), [cx, cy]);
+          if (isGoal) { end = [nx, ny]; break; }
+          q.push([nx, ny]);
+        }
+      }
+      if (!end) return { noPath: true };
+      const path = [];
+      for (let c = end; c; c = prev.get(key(c[0], c[1]))) path.unshift(c);
+      // the farthest tile of the route that is fully on screen (the goal itself is always tapped when it is)
+      const onScreen = ([x, y]) => x * T >= wv.x + 2 && (x + 1) * T <= wv.x + wv.width - 2 && y * T >= wv.y + 2 && (y + 1) * T <= wv.y + wv.height - 2;
+      let pick = null;
+      for (const c of path.slice(1)) if (onScreen(c)) pick = c;
+      if (!pick) return { offscreen: true };
+      const gx = cam.x + ((pick[0] * T + T / 2) - wv.x) * cam.zoom, gy = cam.y + ((pick[1] * T + T / 2) - wv.y) * cam.zoom;
+      const k = rect.width / window.game.scale.width;
+      return { cx: rect.left + gx * k, cy: rect.top + gy * (rect.height / window.game.scale.height), pick, steps: path.length - 1 };
+    }, [goal, !!target.talk]);
+    if (plan.noPath) throw new Error(`${label}: no walkable route from ${i.map} ${i.x},${i.y} to ${goal} (a blocked path)`);
+    if (plan.offscreen) throw new Error(`${label}: the next tile of the route is not on screen from ${i.x},${i.y}`);
+    await s.page.mouse.click(plan.cx, plan.cy);
+    // let the walk run: until the party is free again, or something takes over
+    for (let t = 0; t < 400; t++) {
+      await s.advance(100);
+      const j = await fieldInfo(s);
+      if (j.battle || j.ui || j.running || j.transitioning || j.map !== startMap) break;
+      if (!j.moving && j.queued === 0) break;
+    }
+    const j = await fieldInfo(s);
+    if (j.map !== startMap && j.map) return `map:${j.map}`;
+    if (j.battle || j.ui || j.running || j.transitioning) return 'busy';
+    if (target.talk && plan.steps === 1 && !j.moving) { await s.advance(400); const k2 = await fieldInfo(s); return k2.ui || k2.running ? 'talked' : 'talked-nothing'; }
+    const pos = `${j.x},${j.y}`;
+    still = pos === lastPos ? still + 1 : 0;
+    lastPos = pos;
+    if (still >= 2) throw new Error(`${label}: stuck at ${j.map} ${pos} trying to reach ${goal} (a blocked path)`);
+  }
+  throw new Error(`${label}: not there after ${maxTaps} taps`);
+}
+
+/**
+ * `walk`, but a scene that starts on the way (a morning vignette on a step tile, a sign line) is played through and the walk goes on,
+ * the way a player would. Returns what `walk` returns once the walk itself ends. `seen` collects the scene lines met on the way.
+ */
+async function walkOn(s, target, opts = {}) {
+  const startMap = (await fieldInfo(s)).map;
+  for (let i = 0; i < 12; i++) {
+    const r = await walk(s, target, opts);
+    if (r !== 'busy' || (await active(s, 'Battle'))) return r;
+    const texts = (await textsOnScreen(s)).slice(0, 3).join(' | ');
+    (opts.seen ??= []).push(`${opts.label ?? 'walk'}: a scene started on the way at ${JSON.stringify(await fieldInfo(s))}: ${texts}`);
+    if (opts.shotOnScene && i === 0) { await s.advance(3500); await s.shot(opts.shotOnScene); }
+    await talkThrough(s, `${opts.label ?? 'walk'} (a scene on the way)`);
+    const now = (await fieldInfo(s)).map;
+    if (now !== startMap) return `map:${now}`;
+  }
+  throw new Error(`${opts.label ?? 'walk'}: scenes kept interrupting the walk`);
+}
+
+/** Advance dialogue (press Enter) until the party is free to walk again. Returns how many presses it took. */
+async function talkThrough(s, label, { max = 120, stopOnBattle = true } = {}) {
+  let n = 0;
+  for (let i = 0; i < max; i++) {
+    if ((await fieldFree(s)) && (await s.advance(700), await fieldFree(s))) return n;
+    if (stopOnBattle && (await active(s, 'Battle'))) return n;
+    await s.key('Enter', { after: 350 });
+    n++;
+  }
+  throw new Error(`${label}: the party was still locked after ${max} presses (a softlock)`);
+}
+
+/** Fight the battle on screen with the flow-test heroes and press through the victory screens, back to the field (or a cutscene). */
+async function fightBattle(s, label, { menuShot, cutShot, endShot, endTolerance } = {}) {
+  await s.until(`window.game.scene.isActive('Battle') && window.__battle?.state`, { timeout: 15000, what: `${label} to load` });
+  let turns = 0, cutShots = 0, shotMenu = false;
+  for (let i = 0; i < 4000; i++) {
+    const b = await battleInfo(s);
+    if (b.outcome !== 'ongoing') break;
+    if (b.cut) {
+      await s.advance(1900);
+      if (cutShot && cutShots < 1) await s.shot(cutShot);
+      cutShots++;
+      await s.key('Enter', { after: 500 });
+      continue;
+    }
+    const hero = b.turn && (await s.eval((id) => window.__battle.state.units.find((u) => u.id === id)?.side === 'hero', b.turn));
+    if (b.mode === 'menu' && hero) {
+      if (menuShot && !shotMenu) { await s.advance(300); await s.shot(menuShot); shotMenu = true; }
+      turns++;
+      await anyHeroTurn(s);
+      await s.advance(1500);
+      continue;
+    }
+    if (b.mode === 'busy' || b.mode === 'loading') { await s.key('Enter', { after: 250 }); continue; }
+    await s.advance(400);
+  }
+  const end = await battleInfo(s);
+  if (end.outcome !== 'victory') throw new Error(`${label} ended as "${end.outcome}", not victory (round ${end.round}, ${turns} hero turns)`);
+  await s.advance(800);
+  if (endShot) await s.shot(endShot, endTolerance ? { tolerance: endTolerance } : undefined);
+}
+
 export const scripts = {
   /** Field, the Sage, the pause menu, a walk into the ridge marker, the battle to victory, and back on the field. */
   async slicePlaythrough(s) {
@@ -170,9 +340,11 @@ export const scripts = {
     if (!gone) throw new Error('back on the field, but the ridge marker is still there (ridge_cleared flag not set)');
   },
   /**
-   * The default campaign (Ishetar) from the bare URL: title, save select, New Game, the opening cutscene, the town, the four
-   * vignettes (stepping on their tiles, the way the party walks into them), then the alarm and the South Gate battle (B1) driven
-   * through window.__battle like the parity check, to victory, and Meris's plea at Dirty Gerty's.
+   * The default campaign (Ishetar) from the bare URL, played the way a phone player plays it: the title, New Game, the opening, then
+   * ALL of Chapter 1 by tap-to-walk and Enter, with no teleports: the South Gate alarm and B1, Meris's plea, the north gate and the shrine
+   * road (offering markers, the ogre's toll choice), the Hellhound Den (B2) and the fae, Quetzi's boon, the Oracle's Shrine (B3), and
+   * back in town the surgery, Rowena and the harbor picture. Battles are driven through window.__battle (a flow test, not a balance test:
+   * heroes never fall, foes are cut down). Every place the walk can stall (an invisible trigger, a blocked path, a softlock) throws.
    */
   async ishetarPlaythrough(s) {
     // ---- the front door
@@ -198,55 +370,106 @@ export const scripts = {
     await s.advance(800);
     await s.shot('04-town');
 
-    // ---- the alarm: walk toward the South Gate (a test teleport to the tile above it, then a real step down)
+    // ---- the alarm: the party starts just inside the South Gate; tap the road beyond it
     await s.until(`${FIELD}.ui === false`, { what: 'the field to be free before the walk to the gate' });
-    await s.eval(`${FIELD}.placeHero(15, 20, 'down')`);
-    await s.advance(400);
-    const landed = [];
-    for (let t = 0; t < 4 && !(await s.eval(`${FIELD}.ui === true`)); t++) await s.key('ArrowDown', { after: 500 });
-    landed.push(await s.eval(`${FIELD}.tx + ',' + ${FIELD}.ty + ' ui=' + ${FIELD}.ui`));
+    const first = await walk(s, { to: [15, 22] }, { label: 'the walk to the South Gate' });
+    if (first !== 'busy') throw new Error(`walking toward the South Gate did not start the alarm (${first})`);
     await s.until(`${FIELD}.ui === true`, { what: 'the line before the alarm' });
     await s.advance(2500);
     await s.shot('05-gate-alarm-line');
     await pressThrough(s, 'the alarm', async () => await active(s, 'Battle'), 120);
-    await s.until(`window.game.scene.isActive('Battle') && window.__battle?.state`, { timeout: 15000, what: `the South Gate battle (B1); the walk to the gate landed on ${landed.join(' | ')}; vars ${JSON.stringify(await s.eval(`import('/src/engine/session.ts').then((m) => ({ v: m.session.vars, f: Object.keys(m.session.flags ?? {}) }))`))}` });
 
-    // ---- B1: drive the five heroes to victory
-    let turns = 0, cutShots = 0, shotMenu = false;
-    for (let i = 0; i < 4000; i++) {
-      const b = await battleInfo(s);
-      if (b.outcome !== 'ongoing') break;
-      if (b.cut) {
-        await s.advance(1900);
-        if (cutShots < 1) await s.shot('07-cutaway');
-        cutShots++;
-        await s.key('Enter', { after: 500 });
-        continue;
-      }
-      const hero = b.turn && (await s.eval((id) => window.__battle.state.units.find((u) => u.id === id)?.side === 'hero', b.turn));
-      if (b.mode === 'menu' && hero) {
-        if (!shotMenu) { await s.advance(300); await s.shot('06-battle-hero-menu'); shotMenu = true; }
-        turns++;
-        await anyHeroTurn(s);
-        await s.advance(1500);
-        continue;
-      }
-      if (b.mode === 'busy' || b.mode === 'loading') {
-        await s.key('Enter', { after: 250 });
-        continue;
-      }
-      await s.advance(400);
-    }
-    const end = await battleInfo(s);
-    if (end.outcome !== 'victory') throw new Error(`B1 ended as "${end.outcome}", not victory (round ${end.round}, ${turns} hero turns)`);
-    await s.advance(800);
-    // the closing cutaway's last frame still has a fade running when the outcome flips: a wide tolerance, not a mask
-    await s.shot('08-battle-end', { tolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
+    // ---- B1
+    await fightBattle(s, 'B1', { menuShot: '06-battle-hero-menu', cutShot: '07-cutaway', endShot: '08-battle-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
 
     // ---- victory: the aftermath at the gate, then Dirty Gerty's and Meris's plea, back on the free field
     await pressThrough(s, 'the victory and the plea', async () => (await active(s, 'Field')) && !(await active(s, 'Battle')) && !(await s.eval(`${FIELD}.ui === true`)), 200);
     await s.advance(1000);
     await s.shot('09-after-the-plea');
+
+    // ---- the town after the plea: Hrothgar's forge opens (the blacksmith menu), then the north gate
+    const toHrothgar = await walk(s, { talk: [8, 15] }, { label: 'the walk to Hrothgar' });
+    if (toHrothgar !== 'busy' && toHrothgar !== 'talked') throw new Error(`tapping Hrothgar did nothing (${toHrothgar})`);
+    await s.until(`${FIELD}.ui === true`, { what: "Hrothgar's first line" });
+    await s.advance(3500);
+    await s.shot('10-hrothgar');
+    await pressUntilText(s, 'needs fitting', 'the forge menu');
+    await s.advance(2500);
+    await s.key('Enter', { after: 1500 }); // the line is read; the hero list opens under it
+    await s.shot('11-forge-menu');
+    for (let k = 0; k < 8 && !(await fieldFree(s)); k++) await s.key('Escape', { after: 500 });
+    await s.advance(700);
+    if (!(await fieldFree(s))) throw new Error('the forge menu would not close with Escape (a softlock for a player)');
+
+    const north = await walkOn(s, { to: [15, 1] }, { label: 'the walk to the north gate', maxTaps: 60, shotOnScene: '11b-a-scene-on-the-way' });
+    if (north !== 'map:shrine-road') throw new Error(`the north gate did not lead to the shrine road (${north}); on screen: ${(await textsOnScreen(s)).join(' ; ')}; at ${JSON.stringify(await fieldInfo(s))}`);
+    await talkThrough(s, 'the shrine road opening');
+    await s.advance(600);
+    await s.shot('12-shrine-road');
+
+    // ---- the road: the first offering marker (a rest point), the ogre's toll as a choice
+    const m1 = await walk(s, { talk: [13, 39] }, { label: 'the walk to the first offering marker' });
+    if (m1 !== 'talked' && m1 !== 'busy') throw new Error(`the first offering marker did nothing (${m1})`);
+    await s.advance(3500);
+    await s.shot('13-offering-marker');
+    await talkThrough(s, 'the first offering marker');
+
+    const toll = await walk(s, { to: [11, 27] }, { label: 'the walk up to the ogre', maxTaps: 60 });
+    if (toll !== 'busy') throw new Error(`the ogre did not stop the party (${toll})`);
+    await s.until(`${FIELD}.ui === true`, { what: "the ogre's challenge" });
+    await s.advance(3500);
+    await s.shot('14-ogre-challenge');
+    // the question: press until the choice menu shows, shoot it, then take "Pay in words" (the first choice)
+    await pressUntilText(s, 'Pay in words', "the ogre's question");
+    await s.shot('15-ogre-choice');
+    await talkThrough(s, 'the ogre toll (pay in words)');
+    await s.advance(500);
+    await s.shot('16-past-the-ogre');
+
+    // ---- the den: walk to the cave mouth, B2, the fae and the harvest
+    const den = await walk(s, { to: [19, 20] }, { label: 'the walk to the den', maxTaps: 60 });
+    if (den !== 'busy') throw new Error(`the den mouth did not start the den scene (${den})`);
+    await s.until(`${FIELD}.ui === true || window.game.scene.isActive('Battle')`, { what: 'the den line' });
+    await s.advance(3500);
+    await s.shot('17-den-before');
+    await pressThrough(s, 'the den approach', async () => await active(s, 'Battle'), 60);
+    await fightBattle(s, 'B2', { endShot: '18-den-battle-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
+    await talkThrough(s, 'the den victory (the fae and the harvest)', { stopOnBattle: false });
+    await s.advance(800);
+    await s.shot('19-after-the-den');
+
+    // ---- Quetzi's marker, then up the shrine steps
+    const m2 = await walk(s, { talk: [13, 12] }, { label: 'the walk to the second offering marker', maxTaps: 60 });
+    if (m2 !== 'talked' && m2 !== 'busy') throw new Error(`the second offering marker did nothing (${m2})`);
+    await s.until(`${FIELD}.ui === true`, { what: "the second marker's first line" });
+    await s.advance(3500);
+    await s.shot('20-quetzi-marker');
+    await talkThrough(s, "Quetzi's boon");
+    await s.shot('21-after-the-boon');
+    const steps = await walk(s, { to: [11, 5] }, { label: "the walk to the Oracle's Shrine", maxTaps: 40 });
+    if (steps !== 'busy') throw new Error(`the shrine steps did not start the shrine scene (${steps})`);
+    await s.until(`${FIELD}.ui === true || window.game.scene.isActive('Battle')`, { what: 'the shrine arrival' });
+    await s.advance(3500);
+    await s.shot('22-shrine-arrival');
+    await pressThrough(s, 'the shrine arrival', async () => await active(s, 'Battle'), 60);
+
+    // ---- B3, then Mickell, the surgery and Rowena
+    await fightBattle(s, 'B3', { endShot: '23-shrine-battle-end', endTolerance: { pixelThreshold: 0.1, maxDiffRatio: 0.006 } });
+    await talkThrough(s, 'the shrine victory, the surgery and Rowena', { stopOnBattle: false, max: 300 });
+    await s.advance(1000);
+    await s.shot('24-chapter-end');
+    const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ ch1: !!m.session.flags.ch1_done, surgery: !!m.session.flags.surgery_done, oracle: !!m.session.flags.oracle_cleared, map: m.session.position?.map }))`);
+    if (!done.ch1 || !done.surgery || !done.oracle) throw new Error(`Chapter 1 did not finish: ${JSON.stringify(done)}`);
+
+    // ---- town again: the people who are standing there answer
+    for (const [who, at, shotName] of [['Mickell', [11, 8], '25-mickell'], ['Quetzi', [8, 8], '26-quetzi'], ['Lady Rowena', [18, 14], '27-rowena']]) {
+      const r = await walk(s, { talk: at }, { label: `the walk to ${who}`, maxTaps: 60 });
+      if (r !== 'talked' && r !== 'busy') throw new Error(`${who} stands in town but says nothing when spoken to (${r})`);
+      await s.until(`${FIELD}.ui === true`, { what: `${who}'s line` });
+      await s.advance(3500);
+      await s.shot(shotName);
+      await talkThrough(s, who);
+    }
   },
 
 };

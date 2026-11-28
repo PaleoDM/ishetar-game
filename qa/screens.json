@@ -630,7 +630,7 @@
     },
     {
       "id": "ishetar-playthrough",
-      "description": "Smoke flow on the default campaign: the bare URL, the title, New Game, the opening, the town, a walk to the South Gate that sounds the alarm, the South Gate battle (B1) to victory, and Meris's plea. Heroes never fall and foes are cut down once the first turns are shown: a flow test, not a balance test.",
+      "description": "All of Chapter 1 on the default campaign, played as a phone player plays it (tap-to-walk and Enter, no teleports): the title, New Game, the opening, the South Gate alarm and B1, Meris, Hrothgar's forge, the north gate and shrine road (offering markers, the ogre toll choice), the den (B2) and the fae, Quetzi's boon, the Oracle's Shrine (B3), the surgery and Rowena, then Mickell, Quetzi and Rowena speak. Heroes never fall and foes are cut down once the first turns are shown: a flow test, not a balance test. Any stall (a blocked path, a softlock, a person who says nothing) fails the case.",
       "url": "/?seed=7",
       "profiles": [
         "razr"
