@@ -438,3 +438,20 @@ def settle(g, pal):
                 g[y][x] = c.most_common(1)[0][0] if c else "#"
                 n += 1
     return n
+
+
+def grow(g, pts, n, k, limit=None):
+    """Grow a region n px (4-connected) into transparent pixels and ink, painting key k; returns the
+    grown region. limit (a set) bounds the growth. Used to loosen a costume past the base's outline."""
+    region = {(x, y) for x, y in pts if inside(x, y) and g[y][x] != "."}
+    for _ in range(n):
+        ring = set()
+        for x, y in region:
+            for a, b in NB4:
+                q = (x + a, y + b)
+                if inside(*q) and q not in region and g[q[1]][q[0]] in ".#" and (limit is None or q in limit):
+                    ring.add(q)
+        for x, y in ring:
+            g[y][x] = k
+        region |= ring
+    return region

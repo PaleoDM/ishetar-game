@@ -163,3 +163,27 @@ Further from Luke than most pairs of different characters, as expected, since on
 
 - **Idle and cast:** inside the range for an SF2 character's closest other character in a similar pose.
 - **Attack:** silhouette at that range's maximum (0.67), and ink above it (0.18). The swing's legs and arms keep Jaha's outline. That's the weakest point.
+
+## Provenance: Vicas, pass 1 (D-103)
+
+**Base:** Shining Force II, Gerhalt, the wolfman row (`art-reference/sf2/full/gerhalt.png`).
+
+| Vicas frame | Base sprite |
+|---|---|
+| idle | Gerhalt 0 (the unarmed fighting stance) |
+| attack (key) | Gerhalt 3 (the leaping punch, the back leg kicked out) |
+
+**Why Gerhalt over Sheela:** Sheela's monk is the same body as Sarah's monk row, which is already Lyra's base. Gerhalt is an unarmed beast-man fighter with a muzzle, the closest body to a dragonborn monk.
+
+**Kept from the base:** the stance and the leaping punch, the legs' and the punching arm's outline.
+
+**Repainted or drawn new:**
+- **Palette:** 12 colours after his map-sprite draft, on the Mega Drive's 8 levels. The pale throat is also the snout tip and the claws, and the bandage tones are the rope. Only the ink is shared with the base.
+- **Head:** a dragon head, drawn new: the scaled skull lit on the left, the snout reaching well past it with a nostril, a mouth line and the pale jaw, and the orange eye under a brow ridge. The ivory horns swept back and the spiked neck crest are code-drawn parts. They replace Gerhalt's bandana and wolf ears.
+- **Robe:** an olive wrap robe, flat-filled with the base's inner lines removed and grown 3 px past the wolfman's outline (Vicas is the broadest of the five). It's lit left with a dithered shadow and has my own diagonal wrap folds. A twisted rope belt and the satchel on its leather strap across the back sit on it.
+- **Limbs:** bandaged forearms (slanting light and shade bands) and bare green clawed hands. The olive trousers are loosened 2 px. The shins and clawed feet are scaled, with each scale a lit dab over a shadow dab.
+- **Shadow:** new.
+
+**Measured** (`python3 -I measure.py vicas`):
+- idle against Gerhalt 0: silhouette 0.67, ink 0.23, inside the range for an SF2 character's closest other character in a similar pose.
+- attack against Gerhalt 3: silhouette 0.71, ink 0.24, above that range's maximum (0.67 and 0.18). The leaping legs and the punching arm keep Gerhalt's outline. Before the robe was loosened, both frames sat at 0.86–0.90 and 0.49–0.50, which is why it was.

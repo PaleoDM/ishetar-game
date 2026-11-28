@@ -154,6 +154,10 @@ HEROES = {
               "Base body: Shining Force II Jaha, warrior row (pose and the squat proportions only; Thump B)",
               "Repainted: a curly orange mop where Jaha's helmet was (no beard), a pointed ear, the red squirrel on his far shoulder, the layered leaf mantle, "
               "a green tunic, striped arm wraps, brown trousers and boots, the leafy branch staff. Cast: the idle body with the front arm redrawn, the staff raised, green sparks."),
+    "vicas": ("Vicas attack-scene sprite, reskin pass 1 (96x96, facing left, three-quarters from behind). "
+              "Base body: Shining Force II Gerhalt, wolfman row (pose and proportions only)",
+              "Repainted: a dragon head with the snout reaching past the skull, the orange eye, ivory horns swept back and a spiked neck crest (Gerhalt's bandana and wolf ears are gone), "
+              "the olive wrap robe with new folds, a rope belt, the satchel on its strap, bandaged forearms, bare green clawed hands, olive trousers, scaled shins and clawed feet."),
 }
 
 if __name__ == "__main__":
