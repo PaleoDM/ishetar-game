@@ -1,8 +1,8 @@
 """Rooker's 24x24 map sprite, pass 1: a reskin of Shining Force II's Sir Astral (D-103), drawn as keyed grids
 to the map-sprite grammar (planning/design/map-sprite-grammar.md). Provenance: README.md.
 
-    python3 -I rooker.py            # writes out/rooker-map.png (SF2 order)
-    python3 -I rooker.py down_a     # ASCII of one frame
+    python3 -I rooker.py            # writes out/rooker-map.png (set A) and out/rooker-map-B.png (set B, skinnier)
+    python3 -I rooker.py down_a     # ASCII of one frame (add --b for set B)
 """
 import os
 import sys
@@ -239,19 +239,67 @@ RIGHT_A = touch(RIGHT_A, ink=vline(15, 16, 20) + vline(10, 18, 21))
 FRAMES = {"up_a": UP_A, "up_b": UP_B, "right_a": RIGHT_A, "right_b": RIGHT_B, "down_a": DOWN_A, "down_b": DOWN_B}
 
 
-def build():
-    out = {k: finish(G.norm(v)) for k, v in FRAMES.items()}
+# ================================================================ set B (A/B test): a skinnier Rooker
+# The user pictures him gaunt, like his portrait. B is A with only the width changed: per row band, a few
+# plain robe columns are cut on each side and the edges close in toward the centre, so the face, beard,
+# hat style, casting hand, colours and walk all stay as drawn. Bands are (first row, last row,
+# columns cut left of centre, columns cut right of centre).
+NARROW = {
+    "down": [(4, 6, [4], [19]), (7, 10, [4, 5], [18, 19]), (11, 14, [3, 4], [18, 19]),
+             (15, 21, [4, 5], [17, 18]), (22, 22, [9, 10], [12, 13])],
+    "up": [(4, 6, [4], [19]), (7, 13, [4, 5], [18, 19]), (14, 15, [5, 6], [18, 19]),
+           (16, 21, [3, 4], [18, 19]), (22, 22, [9, 10], [12, 13])],
+}
+
+
+def narrow(rows, bands):
+    g = list(G.norm(rows))
+    for y0, y1, left, right in bands:
+        for y in range(y0, y1 + 1):
+            cut = set(left) | set(right)
+            kept = "".join(ch for x, ch in enumerate(g[y]) if x not in cut)
+            g[y] = "." * len(left) + kept + "." * len(right)
+    return g
+
+
+def side_bands(dy):
+    """The side frames: two columns off the back of the robe, one off the brim's back edge."""
+    return [(5, 6 + dy, [4], []), (12 + dy, 21 + dy, [4, 5], [])]
+
+
+def set_b():
+    out = {}
+    for k, v in FRAMES.items():
+        if k.startswith("down"):
+            out[k] = narrow(v, NARROW["down"])
+        elif k.startswith("up"):
+            out[k] = narrow(v, NARROW["up"])
+        else:
+            out[k] = narrow(v, side_bands(1 if k == "right_a" else 0))
+    return out
+
+
+SETS = {"A": FRAMES, "B": set_b()}
+
+
+def build(which="A"):
+    out = {k: finish(G.norm(v)) for k, v in SETS[which].items()}
     out["left_a"] = G.mirror(out["right_a"])
     out["left_b"] = G.mirror(out["right_b"])
     return {k: out[k] for k in ORDER}
 
 
 if __name__ == "__main__":
-    fr = build()
-    if sys.argv[1:]:
-        for k in sys.argv[1:]:
-            print(G.ascii(fr[k], k))
+    args = sys.argv[1:]
+    which = "B" if "--b" in args else "A"
+    args = [a for a in args if a != "--b"]
+    if args:
+        fr = build(which)
+        for k in args:
+            print(G.ascii(fr[k], "%s (set %s)" % (k, which)))
         sys.exit()
     os.makedirs(OUT, exist_ok=True)
-    G.strip([fr[k] for k in ORDER], PAL).save(os.path.join(OUT, "rooker-map.png"))
-    print("wrote", os.path.join(OUT, "rooker-map.png"), "(SF2 order: " + ", ".join(ORDER) + ")")
+    for w in ("A", "B"):
+        name = "rooker-map.png" if w == "A" else "rooker-map-B.png"
+        G.strip([build(w)[k] for k in ORDER], PAL).save(os.path.join(OUT, name))
+        print("wrote", os.path.join(OUT, name), "(set %s, SF2 order: %s)" % (w, ", ".join(ORDER)))

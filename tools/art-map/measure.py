@@ -58,6 +58,15 @@ def load_frames(path):
     return out
 
 
+def load_frames_from(im):
+    """Like load_frames, from an in-memory image."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "s.png")
+        im.save(path)
+        return load_frames(path)
+
+
 def metrics(f):
     cols = {c for row in f for c in row if c}
     ink = min(cols, key=lum)

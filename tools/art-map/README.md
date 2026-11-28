@@ -11,7 +11,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `base.py` | Reads an SF2 sheet's frames as keyed text, for study and for this provenance record. It reads the local reference at run time and stores no SEGA pixels. |
 | `present.py` | The review sheet, written to `.snaps/art/map/lyra-map-reskin-pass1.png` (outside git). |
 | `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`). |
-| `present_ab.py` | The A/B sheet (`.snaps/art/map/lyra-map-AB.png`): set A against set B at 8x, 4x and 1x, on grass, with an exact pixel-change count. |
+| `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with an exact pixel-change count. |
 | `cmp.py` | Scratch check while drawing: base and Lyra frames side by side at 8x, 3x and 1x. |
 
 The rules these follow are in `planning/design/map-sprite-grammar.md`.
@@ -98,3 +98,22 @@ Set A is pass 1, unchanged: `lyra.py` builds it pixel-identical to the pass 1 co
 **Measured** (`python3 -I measure.py out/rooker-map.png --base sir-astral:0`):
 - Rooker against Sir Astral: silhouette IoU 0.76–0.85, inside the range for two different SF2 characters (p10–p90 0.63–0.86).
 - Ink-line IoU 0.23–0.30, inside that range's min–max (0.20–0.53). Three frames sit just under its p10 (0.24), which means further from the base, not closer.
+
+## Rooker, set B (the A/B test: skinnier)
+
+The user pictures Rooker gaunt, like the man in his portrait. **Set A** is pass 1, unchanged, and builds pixel-identical. **Set B** changes only his width.
+
+How: `narrow()` in `rooker.py` cuts a few plain robe columns per row band, and the edges close in toward the centre. Because the bands are chosen per row group, the casting hand stays on its sleeve and the feet move in under the hem. The hat style, face, beard, colours, hand and walk are all A's.
+
+| Frames | What's cut |
+|---|---|
+| down and up | 4 px of robe (2 a side), 2 px of brim |
+| side | 2 px off the robe's back, 1 px off the brim's back edge |
+
+| | Mean opaque area | Mean width |
+|---|---|---|
+| A | 389 px (363–416) | 22.1 |
+| B | 347 px (341–353) | 19.5 |
+| SF2 references | median 293 (p10–p90 239–353) | median 19 |
+
+`python3 -I rooker.py --b down_a` prints a B frame.
