@@ -17,7 +17,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker`, `thump-map-AB.png` with `thump` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with what changed. Thump's also shows both bases. |
 | `npc_<id>.py` | The characters' 8 frames as keyed grids, one file each (`npc_meris.py`, ...; Chapters 2 and 3 from `npc_sprigg.py` on). Each writes `out/npc-<id>-map.png`; add a frame name to print it. |
 | `present_npc.py` | Their review sheets (`python3 -I present_npc.py meris` writes `.snaps/art/map/npc-meris-pass1.png`; `--all` writes every one; an entry can name another module, palette or `mon` prefix for a variant): sprite and base at 8x, 4x and 1x, grass, the old portrait where one exists, the canon and dialogue lines it was designed from, and the measure table. |
-| `mon_<id>.py` | The monsters' 8 frames as keyed grids, one file each. Chapter 1's are original designs; the cursed founders (`mon_cursed_sylvari.py`, `mon_cursed_solara.py`) are reskins on Taya, presented by `present_npc.py` with the base check. Chapter 6's minions (`mon_brimstone_lemure.py`, `mon_pit_imp.py`) stand on the Chapter 1 lemure's and imp's frames; Assam's boss form is `npc_assam.build_devil()`. Each writes `out/mon-<id>-map.png`. |
+| `mon_<id>.py` | The monsters' 8 frames as keyed grids, one file each. Chapter 1's are original designs; the cursed founders (`mon_cursed_sylvari.py`, `mon_cursed_solara.py`) are reskins on Taya, presented by `present_npc.py` with the base check. Chapter 6's minions (`mon_brimstone_lemure.py`, `mon_pit_imp.py`) stand on the Chapter 1 lemure's and imp's frames; Assam's boss form is `npc_assam.build_devil()`. The Seven Eyes cultists (`mon_seven_eyes.py`, three art ids from one body) are reskins on Slade, presented by `present_npc.py` with the base check. Each writes `out/mon-<id>-map.png`. |
 | `present_mon.py` | Their review sheets (`python3 -I present_mon.py hellhound` writes `.snaps/art/map/mon-hellhound-pass1.png`; `--all` writes every one, Chapters 1–6): sprite at 8x, 4x and 1x, grass, design lines, the measure table, and an SF2 enemy's map-size frames beside it for size study only. |
 | `mon_kit.py` | Helpers for the Chapter 2–5 monsters (and, from Chapter 5, the characters' layers, B frames and light): layers (`rows`, `sym`, `stack`), edits (`touch`, `cut`, `paste_rows`), the B frames (`legs`, `bob`), the light pass (`light`), texture (`mottle`, `streaks`) and the command line. |
 | `obj_cave_mouth.py` | The cave-mouth object draft for the Shrine Road's den (48×48, in the tile palette). Writes `out/obj-cave-mouth.png` and `.json` (palette, rows, placement) and `.snaps/art/map/obj-cave-mouth-draft1.png` (before and after on the real map). |
@@ -939,3 +939,33 @@ The Duchess's two other healers, who carry from Chapter 5 into Chapter 6, and Ch
 - **The drawing:** `mon_imp.py`'s frames, its keys kept: a charcoal hide in two tones cracked with embers (`mon_kit.mottle()`), the wing membrane a glowing ember red, the horns, claws, teeth and stinger a burning pale, yellow eyes; the front's fanged mouth opens into a full row of teeth for the laugh. The placeholder's crimson is kept only in the wings.
 - **Apart from the Chapter 1 imp and the fire mephit:** charcoal body with ember wings, against the imp's red body and crimson wings and the mephit's orange body and charcoal wings.
 - **Measured:** 5–7 colours, ink share 50%, cluster 2.6 px.
+
+### The Seven Eyes cultists (`mon_seven_eyes.py`; art ids `seven-eyes-assassin`, `seven-eyes-crossbow`, `seven-eyes-hexer`)
+
+The Majilis cell (B11, `mushin-majilis`). One hooded body with three weapons and three palettes, as the cell is one order with three jobs. Presented by `present_npc.py` (`seven-eyes-assassin`, `seven-eyes-crossbow`, `seven-eyes-hexer`) with the base check.
+
+**Base:** Slade, row 1 (the hooded ninja). The down pair runs high (f6) then low (f7), the up pair low (f0) then high (f1), and the side pair is a stride (f2, low) and a pass (f3, high). The robed hexer keeps the timing; its hem stands in for the legs.
+
+**Design sources:** `monsters.json` ("A cultist in grey, with seven pale eyes stitched on the hood. They strike from the benches."; "A gallery sniper, patient as a moth at a lantern."; "The cell's voice. It prays to something that has no name, and the moon looks away."), `c6-majilis.json` ("Every bench in the chamber unfolds into a grey figure with seven pale eyes stitched on its hood"; "seven moon-phases burned on its wrist"), `c6-palace.json` (the seven-eyed sigil burned on the dock).
+
+**Assumptions (no portrait):** the seven eyes are single pale pixels: from the front they ring the hood's opening, and from behind they make a rosette, one in the middle and six round it, which doubles as the sigil. The face is in the hood's shadow (skin shade with ink eyes, the nose and chin lit). The moon-knife is drawn as a crescent blade, the marksman carries a crossbow (the art id), and the hexer's staff is topped with an eclipse (a black disc in a pale corona) for "the moon looks away". The palettes follow the game's placeholders: grey with a violet cast, teal-grey, indigo.
+
+**Kept from the base:** the small, slight build (a 9-row head on a short body), the crouched stance with the knees out, the walk timing.
+
+**Repainted or redrawn:**
+- **Head:** a soft-pointed cowl where Slade's ninja hood and rat ears were; an ink line parts it from the mantle (from behind it falls to a point on the back). The face in shadow inside it, and the seven eyes.
+- **Body:** a short mantle over the shoulders with a V hem, a dark tunic, a leather belt with the cell's buckle in the accent colour, dark trousers and small leather boots. The arms are their own layer. Slade's blue gi, sash and grey legs are gone. Lit by `mon_kit.light()`.
+- **Assassin:** two crescent moon-knives, pale blades with steel backs, held low in both hands and curving out; in profile the near one is held forward and the far one shows behind the hip.
+- **Marksman:** a crossbow held across the chest, a steel prod on a leather stock, the arms drawn in to hold it; in profile it's aimed forward with a pale bolt tip. From behind, a quiver of bolts with gold fletching rides the back over the far shoulder, and the prod's ends show either side.
+- **Hexer:** the robe let down to the ground over the legs in ink folds, and the eclipse staff in the hand on the viewer's right (left from behind, in front in profile), taller than the hood.
+
+**Measured** (against Slade r1, inside the range for two different SF2 characters; silhouette p10–p90 0.63–0.86, ink 0.24–0.39, minimum 0.20):
+
+| Kind | Silhouette IoU | Ink IoU | Colours | Ink share | Cluster |
+|---|---|---|---|---|---|
+| assassin | 0.67–0.74 | 0.26–0.29 | 9–11 | 51% | 2.5 px |
+| marksman | 0.69–0.75 | 0.27–0.35 | 9–10 | 53% | 2.9 px (over SF2's p90: the broad teal hood) |
+| hexer | 0.65–0.75 | 0.20–0.30 | 8–10 | 47% | 2.6 px |
+
+The hexer's back view sits at the ink minimum (0.20), further from the base: its robe hides Slade's legs.
+

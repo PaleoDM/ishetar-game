@@ -362,6 +362,47 @@ NPCS = {
             "  librarian's orb staff and scroll. A blade would be a redraw of the hands.",
         ],
     },
+    # Chapter 6, the Seven Eyes cell at the Majilis (B11): one hooded body, three weapons and palettes
+    "seven-eyes-assassin": {
+        "name": "Seven Eyes assassin", "module": "mon_seven_eyes", "build": "build_assassin", "pal": "PAL_ASSASSIN", "prefix": "mon",
+        "base": ("slade", 1), "base_name": "Slade (the hooded ninja)",
+        "note": "A Seven Eyes cultist (art id seven-eyes-assassin): a grey hood with seven pale eyes stitched round its opening, the face in shadow, a short mantle, a dark tunic and trousers, leather boots; two crescent moon-knives held low, one in each hand.",
+        "sources": [
+            "monsters.json: a cultist in grey, with seven pale eyes stitched on the hood.",
+            "  They strike from the benches. Skirmisher; Moon Knife.",
+            "c6-majilis: \"Every bench in the chamber unfolds into a grey figure with",
+            "  seven pale eyes stitched on its hood.\"",
+            "One hooded body for the cell; the weapon and palette tell the three apart.",
+            "  The seven eyes ring the hood's opening (a rosette on its back: the sigil).",
+            "  Grey with a violet cast after the game's placeholder.",
+        ],
+    },
+    "seven-eyes-crossbow": {
+        "name": "Seven Eyes marksman", "module": "mon_seven_eyes", "build": "build_marksman", "pal": "PAL_MARKSMAN", "prefix": "mon",
+        "base": ("slade", 1), "base_name": "Slade (the hooded ninja)",
+        "note": "A Seven Eyes cultist (art id seven-eyes-crossbow): the cell's hooded body in teal-grey, a crossbow held across the chest (a steel prod on a leather stock), a quiver of bolts with gold fletching on the back.",
+        "sources": [
+            "monsters.json: a gallery sniper, patient as a moth at a lantern. Hunter;",
+            "  Moon Bolt.",
+            "c6-majilis: \"Seven Eyes assassins come off the benches and the galleries",
+            "  all at once.\"",
+            "The crossbow says the gallery sniper (the art id is seven-eyes-crossbow).",
+            "  Teal-grey after the game's placeholder.",
+        ],
+    },
+    "seven-eyes-hexer": {
+        "name": "Seven Eyes hexer", "module": "mon_seven_eyes", "build": "build_hexer", "pal": "PAL_HEXER", "prefix": "mon",
+        "base": ("slade", 1), "base_name": "Slade (the hooded ninja)",
+        "note": "A Seven Eyes cultist (art id seven-eyes-hexer): the cell's hooded body in indigo, its robe let down to the ground over the legs, and a staff topped with an eclipse (a black disc in a pale corona) taller than its head.",
+        "sources": [
+            "monsters.json: the cell's voice. It prays to something that has no name, and",
+            "  the moon looks away. Caster; Eclipse Hex, Hexer Staff.",
+            "c6-majilis: \"The last hexer falls with an order in its sleeve and seven",
+            "  moon-phases burned on its wrist.\"",
+            "The eclipse staff says the moon looking away; the long robe sets the voice",
+            "  apart from the two fighters. Indigo after the game's placeholder.",
+        ],
+    },
 }
 
 
