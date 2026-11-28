@@ -552,3 +552,24 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.00-0.01, against 0.00-0.23 (p10-p90 0.02-0.15) for two different SF2 faces: her outline is the hair's own dark.
 - **Dark lines (L < 70):** 0.08-0.09, against 0.13-0.29 (min 0.10).
 - **Density:** mean cluster 3.7 px, 431 one-pixel clusters. **Contrast:** the luminance spread is 61.4, under SF2's p10 (64.8) and inside its range.
+
+## Provenance: Ambrosia, pass 1 (D-103, by hand; Chapters 3-4)
+
+**Base:** Shining Force II, Karna, `art-reference/sf2/full/karna.png`, not mirrored (frontal; Keeper Vespa stands on the same base, and the two share only the construction). No character art and no map sprite exist; the design follows the stand-in palette (`ambrosia`: leaf greens, bark-brown skin, gold) and the canon: the Sun Tree's spirit, rooted in the grove, who sets three trials ("The first is stillness") and later holds the road to the maple.
+
+**Kept from the base (construction only):**
+- a frontal woman's head, a band across the crown with a mass framing the face down to the jaw
+- big eyes low in the frame (rows 27-31), the chin at row 50
+
+**Repainted or redrawn (all of it):**
+- **Palette:** 13 colours of her own, after the stand-in. The leaves' darkest is the robe's shade; the bark's line is the twigs; the gold is her eyes, the blossoms and the robe's trim; the sunlight through the canopy is the backdrop and the leaves' young light.
+- **Mane:** leaves placed by hand back to front (`pgrid.leaf`): nine dark ones fanning behind the head, eight falling past the jaw to the shoulders, six standing up from the crown, each with a vein, a lit rim and a young tip; gold blossoms scattered through it, and a knotted band of twigs across the brow. Karna wears a purple jester's headdress over purple hair.
+- **Face:** a tree spirit's, in bark: light-brown skin grained with broken lines running down it, serene arched brows, calm gold eyes under a heavy lid, a small nose, a serene, knowing smile. Karna is a girl with round red eyes and blush spots.
+- **Expressions:** the talking mouth (teeth, a dark interior) and the closed eyes (lids in bark, the lash a downward arc: stillness) are new drawings.
+- **Below:** a slender neck and a robe of leaves at the shoulders with a gold trim at the neckline.
+- **Backdrop:** sunlight through the canopy over the grove's green. Karna's is a lilac field.
+
+**Measured** (`python3 -I measure.py out/ambrosia-portrait.png --base karna`):
+- **Ink only (L < 30):** 0.02, against 0.02-0.15 (median 0.10) for two different SF2 faces.
+- **Dark lines (L < 70):** 0.13-0.14, against 0.13-0.29.
+- **Density:** mean cluster 4.7 px, 376 one-pixel clusters. **Contrast:** the luminance spread is 68.9.
