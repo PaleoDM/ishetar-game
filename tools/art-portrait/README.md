@@ -15,6 +15,39 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | `snes.py` | A stand-in dialogue box for review sheets. It uses the real layout from `src/ui/dialogue.ts`, the window frame and fill rules, and the game font parsed from `src/art/font.ts`, all read at run time. |
 | `present.py` | The review sheet: `python3 -I present.py lyra` writes `.snaps/art/portrait/lyra-portrait-pass1.png` (outside git), with the measure table and the base-overlap check. A module's `SHEET_KEY` renames the sheet (the Chapter 2-4 cast: `npc-<id>`). |
 | `cmp.py` | Scratch check while drawing: `python3 -I cmp.py meris` puts the base beside ours at 6x and 2x and prints the measure rows and the base overlap. |
+| `lyra_b.py`, `azrael_b.py` (version B) | The same three expressions drawn by the version-B method (below). `KEY` is `<name>-b`; `GUIDE` names the underlay's crop, `A_NOTE` and `B_NOTE` label the A/B sheet, `HEAD_CROP` picks a head detail when the head is small in the player's portrait. |
+| `guide.py` | The version-B underlay: `python3 -I guide.py lyra_b` downscales the player's portrait to the module's 48×64 crop and writes it at 1x and ruled at 9x to `out/`. It is checked against, never pasted. |
+| `ab.py` | The A/B sheet: `python3 -I ab.py lyra` writes `.snaps/art/portrait/lyra-portrait-AB.png` (outside git): A's three expressions above B's at 4x and 1x, the player's portrait, both dialogue mocks and a line of measure numbers each. |
+
+## Version B: drawn from the player's portrait (the method change)
+
+Version A of each portrait is a reskin on an SF2 face (D-103). The user's review of the heroes: the faces copied SF2's long, narrow, youthful construction and came out too skinny and flat next to the players' own portraits (D-067). Version B tests another split: **Shining Force II for the size and the craft, the player's portrait for the likeness.**
+
+- **Same frame and expressions:** 48×64, neutral, talking (mouth only) and eyes closed (eyes only), so A and B swap in dialogue.
+- **No SF2 base.** There is no `BASE_SHEET`; the face's construction comes from the player's portrait instead.
+- **The guide:** `guide.py` downscales the player's portrait to the 48×64 crop as an underlay for the face's width, the jaw, the age, the build, the pose, the head turn and the light. It is never shipped, pasted or quantized: every pixel of a B grid is keyed by hand, under the grammar's craft rules (15 colours on the Genesis grid, coloured outlines, SF2-sized clusters).
+- **Against the flatness:** one key light from the side the player's portrait is lit from, a real shadow side with a terminator that follows the form, form shadows under the brow, nose, cheekbone, jaw and hair, a 4–5 tone skin ramp, hand-placed 50% checkers at the tone edges (`DITHER`), and a rim light where the portrait has one.
+- **A tighter crop:** the face fills more of the frame, with the shoulders and armour below.
+- **The light rule:** B follows each player's portrait, so a B portrait may be lit from the right where the portrait is (Lyra), against the game's top-left rule (style guide §6). That is part of what the A/B tests.
+
+### Provenance: Lyra B
+
+- **Source of the likeness:** `Archive/Ishetar Web Game/Art Assets/Character Portraits/Lyra Portrait.png` (read-only), guide crop x 296, y 62, width 320 (`GUIDE`).
+- **Taken from the portrait:** the full, round face (about 31 px across the cheeks, against A's narrower V jaw), the soft wide jaw and the chin at row 53, the three-quarter turn toward the text box, the long near ear sweeping up and out, the freckles, the arched copper brows, the full lips and the grey-green collar over a gold gorget and pauldrons. Her eyes are open in the neutral frame (the portrait's are closed over her tea; the closed frame keeps that look).
+- **The light:** the portrait's own, a soft key from the upper right, the side she turns to (measured on the guide: the near cheek at L 115–135, the lit plane at 170–190). The near cheek, the ear and the near hair are the shadow side; the nose throws its shadow onto the near cheek.
+- **Kept from the approved design, not the portrait:** the jaw-length copper bob parted near the centre (the map sprite's hair, D-107), not the portrait's long hair; the copper ramp of version A's palette.
+- **Palette:** 15 colours. The copper's dark is the skin's line tone; the copper's light is the skin's deep shadow and the lips; the skin's mid is the copper's sheen; the greens are the greenhouse, the irises and the collar.
+- **How it was drawn:** the grid typed by hand row by row, the face's tones then re-keyed as hand-written runs per row (shadow, mid band, lit plane, the far contour), the terminator and the far contour's turning edge then broken with hand-placed checkers, and strand ends and sheen dabs placed one by one in the hair.
+
+### Provenance: Azrael B
+
+- **Source of the likeness:** `Archive/Ishetar Web Game/Art Assets/Character Portraits/Azrael Portrait.png` (read-only), guide crop x 420, y 214, width 72 (`GUIDE`); the head is about 50 px wide in the source, so the guide is an enlargement and only its proportions are used.
+- **Taken from the portrait:** a broad, square-jawed adult face (about 30 px across, the jaw's corner at row 45, the chin flat at row 54), heavy low brows angled into a scowl, the head turned a quarter toward the viewer's left, the visible near ear, warm skin, a black high collar rising to the jaw and dark plate at the shoulders.
+- **The light:** the portrait's: a key from the upper left with the near (right) cheek, the ear and the jaw's underside in shadow (short lighting), and the wings' cyan glow as a rim on the hair behind the ear, the armour's edge and a few feather glints beyond.
+- **Kept from the approved design:** the bright blue spiked hair and the red eyes (the map sprite's colours).
+- **The turn:** he faces away from the text box, as in the portrait. Mirroring him would also mirror the light to the right; B keeps the portrait's pose and light together.
+- **Palette:** 15 colours. The hair's pale sheen is the eye white, the catchlight and the rim's hottest tone; the armour's dark is the cowl and the backdrop's lower band.
+- **How it was drawn:** a scratch draft laid out the masses (the face and armour keyed as hand-written runs per row, the ear row by row) and the hair as 21 spikes placed by hand with `pgrid.leaf`, back to front; the grid was pasted into `azrael_b.py` and finished by hand: the locks and rim behind the ear, the eye sockets, a t/u checker along the jaw's core shadow, the cheekbone's checkers, the cowl's folds.
 
 ## Provenance: Lyra, pass 1 (D-103)
 
