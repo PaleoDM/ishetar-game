@@ -27,6 +27,8 @@ BG, INK, DIM = (88, 94, 104, 255), (236, 236, 228, 255), (170, 176, 186, 255)
 # id -> (module, the user's sprite name, a palette variant in the module or None, the base's name)
 CHARS = {
     "lemure": ("ch1_lemure", "Lemure", None, "the mud man (enemies/mud-man.png)"),
+    "imp": ("ch1_imp", "Imp", None, "the demon (enemies/demon.png)"),
+    "spined-devil": ("ch1_spined_devil", "Spined Devil", None, "the gargoyle (enemies/gargoyle.png)"),
 }
 
 
