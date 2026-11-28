@@ -678,6 +678,72 @@
       "map": "map-alba",
       "portrait": "face-alba-lg",
       "placeholder": true
+    },
+    "seven-eyes-assassin": {
+      "map": "map-seven-eyes-assassin",
+      "battle": "bat-seven-eyes-assassin",
+      "face": "face-seven-eyes-assassin",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "seven-eyes-crossbow": {
+      "map": "map-seven-eyes-crossbow",
+      "battle": "bat-seven-eyes-crossbow",
+      "face": "face-seven-eyes-crossbow",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "seven-eyes-hexer": {
+      "map": "map-seven-eyes-hexer",
+      "battle": "bat-seven-eyes-hexer",
+      "face": "face-seven-eyes-hexer",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "father-assam": {
+      "map": "map-father-assam",
+      "battle": "bat-father-assam",
+      "face": "face-father-assam",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "brimstone-lemure": {
+      "map": "map-brimstone-lemure",
+      "battle": "bat-brimstone-lemure",
+      "face": "face-brimstone-lemure",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
+    },
+    "pit-imp": {
+      "map": "map-pit-imp",
+      "battle": "bat-pit-imp",
+      "face": "face-pit-imp",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": true
     }
   },
   "objects": {

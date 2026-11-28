@@ -764,5 +764,157 @@
     "drops": "mephit-drops",
     "fleesAtZero": true,
     "description": "A cinder imp with a message to carry, and no wish to stay for the reply."
+  },
+  {
+    "id": "seven-eyes-assassin",
+    "name": "Seven Eyes Assassin",
+    "level": 6,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "seven-eyes-assassin",
+    "stats": {
+      "maxHp": 20,
+      "maxMana": 0,
+      "attack": 8,
+      "defense": 13,
+      "magic": 11,
+      "resilience": 1,
+      "speed": 4
+    },
+    "abilities": [
+      "moon-knife"
+    ],
+    "traits": [],
+    "drops": "seven-eyes-drops",
+    "description": "A cultist in grey, with seven pale eyes stitched on the hood. They strike from the benches."
+  },
+  {
+    "id": "seven-eyes-crossbow",
+    "name": "Seven Eyes Marksman",
+    "level": 6,
+    "profile": "hunter",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "seven-eyes-crossbow",
+    "stats": {
+      "maxHp": 18,
+      "maxMana": 0,
+      "attack": 8,
+      "defense": 12,
+      "magic": 11,
+      "resilience": 1,
+      "speed": 3
+    },
+    "abilities": [
+      "moon-bolt"
+    ],
+    "traits": [],
+    "drops": "seven-eyes-drops",
+    "description": "A gallery sniper, patient as a moth at a lantern."
+  },
+  {
+    "id": "seven-eyes-hexer",
+    "name": "Seven Eyes Hexer",
+    "level": 6,
+    "profile": "caster",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "seven-eyes-hexer",
+    "stats": {
+      "maxHp": 22,
+      "maxMana": 12,
+      "attack": 5,
+      "defense": 12,
+      "magic": 15,
+      "resilience": 3,
+      "speed": 3
+    },
+    "abilities": [
+      "eclipse-hex",
+      "hexer-staff"
+    ],
+    "traits": [],
+    "drops": "seven-eyes-drops",
+    "description": "The cell's voice. It prays to something that has no name, and the moon looks away."
+  },
+  {
+    "id": "father-assam",
+    "name": "Father Assam",
+    "level": 6,
+    "profile": "boss",
+    "tier": "tactical",
+    "moveType": "foot",
+    "art": "father-assam",
+    "stats": {
+      "maxHp": 64,
+      "maxMana": 12,
+      "attack": 8,
+      "defense": 14,
+      "magic": 15,
+      "resilience": 4,
+      "speed": 3
+    },
+    "abilities": [
+      "dawnfire-mace",
+      "infernal-pact"
+    ],
+    "traits": [
+      {
+        "kind": "extra-turn",
+        "slots": 1
+      }
+    ],
+    "drops": "assam-drops",
+    "description": "The Duchess's healer of the Sun, bargained into a devil. He did all of it of his own free will.",
+    "boss": true
+  },
+  {
+    "id": "brimstone-lemure",
+    "name": "Brimstone Lemure",
+    "level": 6,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "brimstone-lemure",
+    "stats": {
+      "maxHp": 24,
+      "maxMana": 0,
+      "attack": 7,
+      "defense": 12,
+      "magic": 11,
+      "resilience": 0,
+      "speed": 1
+    },
+    "abilities": [
+      "brimstone-fist"
+    ],
+    "traits": [],
+    "drops": "devil-drops",
+    "description": "A lump of the lowest devil, called up and left to burn."
+  },
+  {
+    "id": "pit-imp",
+    "name": "Pit Imp",
+    "level": 6,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "flying",
+    "art": "pit-imp",
+    "stats": {
+      "maxHp": 14,
+      "maxMana": 0,
+      "attack": 7,
+      "defense": 13,
+      "magic": 12,
+      "resilience": 0,
+      "speed": 4
+    },
+    "abilities": [
+      "pit-sting"
+    ],
+    "traits": [],
+    "drops": "devil-drops",
+    "description": "A cinder with wings and a sting. It is the one that laughs."
   }
 ]

@@ -26,5 +26,12 @@
     "stat": "magic",
     "amount": 1,
     "description": "+1 Magic. The sun-and-moon mosaic at the Lily, given by Sylvari and Solara."
+  },
+  {
+    "id": "rune-of-the-passages",
+    "name": "Rune of the Passages",
+    "stat": "speed",
+    "amount": 1,
+    "description": "+1 Speed. Scratched into a nook of the Duchess's spy passages, where someone once waited to run."
   }
 ]

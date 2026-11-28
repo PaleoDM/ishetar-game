@@ -74,5 +74,21 @@
     },
     "field": false,
     "description": "Read it in battle: +2 Attack and Resilience for 3 turns. Found among the palace garden's ruined spoils and the mine's dead."
+  },
+  {
+    "id": "golden-scarab",
+    "name": "Golden Scarab",
+    "kind": "key",
+    "rarity": "rare",
+    "field": false,
+    "description": "A palm-sized scarab of gold, warm as a pocket watch. It stretches Feign Death from a night to three days."
+  },
+  {
+    "id": "xonas-papers",
+    "name": "Xona's Papers",
+    "kind": "key",
+    "rarity": "rare",
+    "field": false,
+    "description": "A satchel of sermons, ledgers and a courier's route, tied in moon-grey ribbon. Half of it is the Seven Eyes. The other half is Assam."
   }
 ]

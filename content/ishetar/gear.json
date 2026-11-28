@@ -58,5 +58,31 @@
       }
     ],
     "description": "Carved from the Sun Tree's bough. It always finds its way back, and the target, on 19 or 20."
+  },
+  {
+    "id": "moonweavers-cord",
+    "name": "Moonweaver's Cord",
+    "traits": [
+      {
+        "kind": "immune",
+        "conditions": [
+          "rooted"
+        ]
+      }
+    ],
+    "description": "The spider-silk cord from the Anis Academy. Cut free, it will not bind the wearer."
+  },
+  {
+    "id": "assams-censer",
+    "name": "Assam's Censer",
+    "traits": [
+      {
+        "kind": "immune",
+        "conditions": [
+          "poisoned"
+        ]
+      }
+    ],
+    "description": "A brass sun on a chain, still smoking. The fire in it burns out poison, which is a joke he never saw."
   }
 ]
