@@ -1122,4 +1122,97 @@ export const scripts = {
     if (!done.b13 || !done.b14 || !done.ch7 || !done.hook || done.letter !== 1 || done.scrimshaw !== 1 || done.logs !== 1 || !done.gear || !done.dawn || done.guest) throw new Error(`Chapter 7 did not finish cleanly: ${JSON.stringify(done)}`);
   },
 
+  /**
+   * Chapter 8 as a player walks it, from a seeded end-of-Chapter-7 deck (Janore's crystal and letter done, the party at level 8: a jump, not a
+   * replay of Chapters 1 to 7): the ship turns back, Janore's lantern, Archais's news, the banshee, Rooker's ritual and B15 with Deft, the circle
+   * home, winter in Ishetar (Rowena's offer, Vicas's story at the hearth, the gifts, the tea, the Dullahans, Vero's pit), the Training Pit with
+   * Hrothgar, and the war council and the hand-off to Chapter 9. Tap-to-walk and Enter only. Any stall (a blocked path, a softlock, a silent
+   * person) throws.
+   */
+  async ishetarChapter8Playthrough(s) {
+    await s.until(`window.game.scene.isActive('Cutscene') || window.game.scene.isActive('Field')`, { timeout: 60000, what: 'the opening or the deck' });
+    await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 60);
+    await s.advance(600);
+    await s.eval(`Promise.all([import('/src/engine/session.ts'), import('/src/rules/index.ts')]).then(([m, r]) => { Object.assign(m.session.flags, { gate_cleared: true, plea_heard: true, oracle_cleared: true, surgery_begun: true, surgery_done: true, ch1_done: true, alarm_sounded: true, send_off_seen: true, ch2_started: true, oath_sworn: true, pinto_stays: true, pike_done: true, skyrock: true, b4_done: true, b5_done: true, ch2_done: true, bastions_open: true, lily_found: true, ford_ready: true, b6_done: true, satyrs_a_done: true, satyrs_b_done: true, gate_done: true, sombra_missing: true, ch3_done: true, b7_done: true, plan_made: true, b8_done: true, sombra_found: true, rootlink: true, ch4_done: true, ch5_hook: true, festival_on: true, joy_restored: true, ch5_go: true, b9_done: true, duchess_asked: true, b10_done: true, azrael_winged: true, ch5_done: true, ch6_hook: true, c6_arrived: true, passages_open: true, vicas_confessed: true, augury_done: true, b11_done: true, b12_done: true, duchess_back: true, duchess_spoke: true, ch6_done: true, ch7_hook: true, c7_aboard: true, assam_spoken: true, dagas_met: true, uthe_met: true, landed: true, bells_heard: true, harpies_done: true, dwarf_found: true, peryton_seen: true, fort_open: true, fort_seen: true, b13_done: true, logs_read: true, charts_read: true, buoy_seen: true, cellar_seen: true, cellar_done: true, survivors_ferried: true, pyre_lit: true, survivors_aboard: true, dusk_done: true, siege_begun: true, b14_done: true, dawn_seen: true, letter_read: true, syrgaul_named: true, archais_spoken: true }); m.session.party = m.session.party.map((h) => r.newHeroProgress(h.id, 8)); m.session.heroArt = { azrael: 'azrael-winged' }; ${FIELD}.refresh(); })`);
+    await s.advance(800);
+    await s.shot('01-deck');
+    const need = (r, ok, what) => { if (!ok.includes(r)) throw new Error(`${what} (${r})`); };
+    const sawText = async (needle, ms = 6000) => { await s.until(`${FIELD}.ui === true`, { what: needle }); await s.advance(ms); };
+    const tolerant = { pixelThreshold: 0.1, maxDiffRatio: 0.006 };
+    const typing = { tolerance: { maxDiffRatio: 0.006 } };
+    const talkTo = async (label, at, shotName, maxTaps = 80) => {
+      need(await walkOn(s, { talk: at }, { label: `the walk to ${label}`, maxTaps }), ['talked', 'busy'], `${label} said nothing`);
+      await sawText(label, 3500);
+      if (shotName) await s.shot(shotName, typing);
+    };
+    const ask = async (needle, shotName) => { await pressUntilText(s, needle, `the question "${needle}"`); if (shotName) await s.shot(shotName, typing); await s.key('Enter', { after: 400 }); };
+    const onMap = async (map, what) => { await s.until(`window.game.scene.isActive('Field') && ${FIELD}.map?.id === '${map}'`, { timeout: 15000, what }); await s.advance(800); };
+
+    // ---- the ship turns back, and the hill
+    need(await walkOn(s, { talk: [9, 2] }, { label: 'the walk to the helm', maxTaps: 80 }), ['talked', 'busy'], 'Alba said nothing');
+    await ask('Sail for Ishetar');
+    await talkThrough(s, 'the voyage and the turn-back', { max: 120 });
+    await onMap('firewatch-fort', 'the hill');
+    await s.shot('02-hill', typing);
+    await talkTo("Janore's lantern", [21, 5]);
+    await talkThrough(s, 'the lantern', { max: 100 });
+    await s.shot('03-lantern', typing);
+    await talkTo('Archais', [23, 4]);
+    await talkThrough(s, 'Archais');
+    await talkTo('the banshee', [19, 4], '04-banshee');
+    await talkThrough(s, 'the banshee and the vision', { max: 120 });
+
+    // ---- Rooker's ritual and B15, with Deft
+    need(await walkOn(s, { talk: [12, 12] }, { label: 'the walk to the circle', maxTaps: 80 }), ['talked', 'busy'], 'the circle said nothing');
+    await ask('Begin the ritual', '05-ritual-question');
+    await pressThrough(s, 'the ritual', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'B15', { menuShot: '06-b15-hero-menu', menuTolerance: tolerant, endShot: '07-b15-end', endTolerance: tolerant });
+    await talkThrough(s, 'the arm and the circle home', { stopOnBattle: false, max: 200 });
+    await onMap('ishetar-town', 'Ishetar in winter');
+    await talkThrough(s, 'the town in winter', { max: 40 });
+    await s.shot('08-winter-town', typing);
+
+    // ---- Rowena, the hearth, and Vicas's story
+    await talkTo('Amaq', [17, 10]);
+    await talkThrough(s, 'Amaq');
+    await talkTo('Babs', [22, 9]);
+    await talkThrough(s, 'Babs');
+    await talkTo('Rowena', [18, 14], '09-rowena');
+    await talkThrough(s, 'the barons', { max: 100 });
+    await talkTo('the hearth', [8, 10]);
+    await talkThrough(s, "Vicas's story", { max: 200 });
+    await s.shot('10-hearth', typing);
+
+    // ---- the gifts, the tea and the Dullahans
+    await talkTo('Jora', [25, 16], '11-jora');
+    await talkThrough(s, 'Jora and the mantle', { max: 100 });
+    await talkTo('Swift Quick', [13, 9]);
+    await talkThrough(s, 'Swift Quick and the blink dogs', { max: 100 });
+    await s.shot('12-blink-dogs', typing);
+    await talkTo('Th0l', [9, 16], '13-tea');
+    await talkThrough(s, 'the tea', { max: 100 });
+    await talkTo('the banshee', [6, 9]);
+    await talkThrough(s, 'the dirge', { max: 100 });
+    await s.shot('14-dullahans', typing);
+    await talkTo('Vero', [20, 21], '15-vero');
+    await talkThrough(s, 'the morningstar and the arm', { max: 120 });
+
+    // ---- the Training Pit, with Hrothgar
+    need(await walkOn(s, { talk: [18, 21] }, { label: 'the walk to the pit gate', maxTaps: 80 }), ['talked', 'busy'], 'the pit gate said nothing');
+    await ask('Spar in the pit', '16-pit-question');
+    await pressThrough(s, 'the pit', async () => await active(s, 'Battle'), 80);
+    await fightBattle(s, 'the Training Pit', { menuShot: '17-pit-hero-menu', menuTolerance: tolerant, endShot: '18-pit-end', endTolerance: tolerant });
+    await talkThrough(s, 'the pit after', { stopOnBattle: false, max: 100 });
+    await onMap('ishetar-town', 'the barracks yard');
+    await s.shot('19-pit-door', typing);
+
+    // ---- the war council, and the hand-off to Chapter 9
+    await talkTo('Rowena', [18, 14]);
+    await talkThrough(s, 'the war council', { max: 200 });
+    await s.advance(1500);
+    await s.shot('20-chapter-8-end', typing);
+    const done = await s.eval(`import('/src/engine/session.ts').then((m) => ({ b15: !!m.session.flags.b15_done, ch8: !!m.session.flags.ch8_done, hook: !!m.session.flags.ch9_hook, rune: m.session.runes.includes('rune-of-the-lantern'), gear: ['natures-mantle', 'sun-morningstar', 'mimic-arm'].every((g) => m.session.gear.includes(g)), art: m.session.heroArt.rooker, guest: m.session.guest, map: m.session.position?.map }))`);
+    if (!done.b15 || !done.ch8 || !done.hook || !done.rune || !done.gear || done.art !== 'rooker-arm' || done.guest) throw new Error(`Chapter 8 did not finish cleanly: ${JSON.stringify(done)}`);
+  },
+
 };

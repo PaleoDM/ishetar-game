@@ -690,6 +690,15 @@
         "razr"
       ],
       "script": "ishetarChapter7Playthrough"
+    },
+    {
+      "id": "ishetar-chapter8-playthrough",
+      "description": "Chapter 8 on the default campaign, played as a phone player plays it (tap-to-walk and Enter, no teleports) from a seeded end-of-Chapter-7 deck with the party at level 8: the ship turns back to Firewatch, Janore's lantern (R6), Archais's news, the banshee and Shallah, Rooker's ritual and B15 with Deft, the circle home, Ishetar in deep winter (Rowena's offer, Vicas's story at the hearth, the gifts, the tea, the Dullahans, Vero's morningstar and arm), the optional Training Pit with Hrothgar, and the war council with the hand-off to Chapter 9. A flow test, not a balance test. Any stall fails the case.",
+      "url": "/?scene=field&map=shooting-star&spot=deck&seed=7",
+      "profiles": [
+        "razr"
+      ],
+      "script": "ishetarChapter8Playthrough"
     }
   ]
 }
