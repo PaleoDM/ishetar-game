@@ -87,6 +87,7 @@ async function winBattle(id: string) {
   }
   expect(checkOutcome(s)).toBe('victory');
   const done = concludeBattle(s, createRng(11), session.dropPity);
+  await r.fire({ on: 'victoryScene', encounter: id }); // the scene plays on the battle map, after the result lines and before the screen leaves
   drops.push(done.drops.map((d) => d.itemId));
   applyHeroProgress(done.heroes);
   Object.assign(session.bag, done.bag);
@@ -178,12 +179,11 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     said.length = 0;
     expect(await r.fire({ on: 'step', map: 'ishetar-town', x: 21, y: 20 })).toBe(true);
     expect(session.flags.alarm_sounded).toBe(true);
-    expect(said.slice(0, 2)).toEqual(['To Arms! Monsters at the South Gate!', "They're chasing someone! Quick, somebody help her!"]);
-    expect(said.slice(2)).toEqual(['Our heroes step outside to find vicious devils bearing down on a young woman.', 'The guards marshal their forces, but our heroes are faster.', 'Roll for Initiative!']);
+    expect(said).toEqual(['To Arms! Monsters at the South Gate!', "They're chasing someone! Quick, somebody help her!"]); // in town; the narrator waits for the battle map (note 19)
     expect(warps.at(-1)).toBe(spotAt('gate-outside'));
     said.length = 0;
     await fightNext(r, 'south-gate');
-    expect(said).toEqual(['The last devil falls. The townspeople cheer.', 'Thank you so much for rescuing me and Ellie.', 'Please, I desperately need to speak to Lady Rowena!']);
+    expect(said).toEqual(['Our heroes step outside to find vicious devils bearing down on a young woman.', 'The guards marshal their forces, but our heroes are faster.', 'Roll for Initiative!', 'The last devil falls. The townspeople cheer.', 'Thank you so much for rescuing me and Ellie.', 'Please, I desperately need to speak to Lady Rowena!']);
     expect(warps.at(-1)).toBe(spotAt('gate-inside')); // back in Ishetar, no exploring
     expect(session.flags).toMatchObject({ gate_cleared: true, plea_heard: true });
 
@@ -239,10 +239,10 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     // 6. the Hunting Paths: the ogres are required (the bridge stops the party)
     said.length = 0;
     await r.fire({ on: 'step', map: 'world-map', x: 7, y: 18 });
-    expect(said).toEqual(["These old hunting trails are well worn.", "But that doesn't mean they're safe...", 'A band of ogres has made camp on the hunting paths.', 'Two massive brutes guard the front, clubs at the ready.', 'Behind them, hunters with crossbows take aim while shamans mutter arcane words.', 'Roll for Initiative!']);
+    expect(said).toEqual(["These old hunting trails are well worn.", "But that doesn't mean they're safe..."]); // the arrival text stays on the world map
     said.length = 0;
     await fightNext(r, 'ogre-toll');
-    expect(said).toEqual(['The way forward lies clear once again.']);
+    expect(said).toEqual(['A band of ogres has made camp on the hunting paths.', 'Two massive brutes guard the front, clubs at the ready.', 'Behind them, hunters with crossbows take aim while shamans mutter arcane words.', 'Roll for Initiative!', 'The way forward lies clear once again.']);
     expect(session.flags.o1_cleared).toBe(true);
     expect(shown('ogre-toll', 'world-map')).toBe(false);
     said.length = 0;
@@ -252,12 +252,13 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     // 7. Quetzi's Shrine (1A's end)
     said.length = 0;
     await r.fire({ on: 'step', map: 'world-map', x: 5, y: 14 });
-    expect(said.map((t) => t.slice(0, 22))).toEqual([
-      'You arrive at the anci', 'It is a sacred place, ', "There's a divine prese", 'I can feel a spirit. A', 'Look! Civilians! That ', 'This is dredging up so', 'Look at those runes on', 'Three hundred years I ', 'And now you come to un', 'Roll for Initiative!',
-    ]);
+    expect(said.map((t) => t.slice(0, 22))).toEqual(['You arrive at the anci', 'It is a sacred place, ']);
     said.length = 0;
     await fightNext(r, 'oracles-shrine');
-    expect(said).toEqual([
+    expect(said.slice(0, 8).map((t) => t.slice(0, 22))).toEqual([
+      "There's a divine prese", 'I can feel a spirit. A', 'Look! Civilians! That ', 'This is dredging up so', 'Look at those runes on', 'Three hundred years I ', 'And now you come to un', 'Roll for Initiative!',
+    ]);
+    expect(said.slice(8)).toEqual([
       'Vessan is defeated, and the spirits begin to settle.', 'You touch Quetzi, but her scales are colder than the oncoming winter.', 'She saved me and poppa.',
       'We came to burn her an offering. She kept Vessan from hurting us.', 'We owe her, and you all, everything.', "We've got to get her back to Ishetar, and fast!",
     ]);
@@ -294,10 +295,10 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     // 9. the Hellhound Den
     said.length = 0;
     await r.fire({ on: 'step', map: 'world-map', x: 15, y: 20 });
-    expect(said).toEqual(['...growl...', 'Something large is hunting you. No, somethings!', "We've got a family waiting on us. Let's not do anything too crazy.", "These beasts don't belong this close to Ishetar.", "If we leave them, they'll just cause trouble later.", 'Monster parts are powerful spell components...', "Then let's do this. By the book. No mistakes.", 'Roll for Initiative!']);
+    expect(said).toEqual(['...growl...', 'Something large is hunting you. No, somethings!']); // the cave mouth on the travel map; the heroes' lines wait for the battle map
     said.length = 0;
     await fightNext(r, 'hellhound-den');
-    expect(said).toEqual(['The monsters are felled, and all is quiet once more...', "The heroes take the hounds' hearts."]);
+    expect(said).toEqual(["We've got a family waiting on us. Let's not do anything too crazy.", "These beasts don't belong this close to Ishetar.", "If we leave them, they'll just cause trouble later.", 'Monster parts are powerful spell components...', "Then let's do this. By the book. No mistakes.", 'Roll for Initiative!', 'The monsters are felled, and all is quiet once more...', "The heroes take the hounds' hearts."]);
     expect(session.flags.den_cleared).toBe(true);
     expect(session.bag['hound-heart']).toBe(2);
     said.length = 0;
@@ -307,15 +308,14 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     // 10. the Old Maple Tree: the ritual, the fight, Quetzi wakes
     said.length = 0;
     await r.fire({ on: 'interact', map: 'world-map', entity: 'maple-tree' });
-    expect(said).toHaveLength(9);
+    expect(said).toEqual([]); // the ritual plays on the battle map
+    await fightNext(r, 'maple-tree');
+    expect(said).toHaveLength(19);
     expect(said[0]).toBe("Our heroes place Quetzi amidst the roots of the ancient Maple Tree, the hounds' hearts burning around her...");
     expect(said[7]).toBe('...and the shadows that cling to Quetzi rise up!');
     expect(said[8]).toBe('Roll for Initiative!');
-    said.length = 0;
-    await fightNext(r, 'maple-tree');
-    expect(said).toHaveLength(10);
-    expect(said[0]).toBe('The shadows dissipate, and Quetzi stirs...');
-    expect(said[9]).toMatch(/^When I recover/);
+    expect(said[9]).toBe('The shadows dissipate, and Quetzi stirs...');
+    expect(said[18]).toMatch(/^When I recover/);
     expect(said.join(' ')).not.toMatch(/TO BE CONTINUED/i);
     expect(session.bag['hound-heart']).toBeUndefined();
 

@@ -737,6 +737,15 @@
       "description": "Hrothgar's and Sombra's menus from the start: the Combat Guide's general pages and a hero page.",
       "url": "/?scene=field&map=ishetar-town&spot=start&seed=7",
       "script": "ishetarNpcMenus"
+    },
+    {
+      "id": "battle-scene-stage",
+      "description": "A scene on the battle map (Q-34a): a line and the Sage standing up before initiative; after the win the victory scene walks her out the left edge.",
+      "url": "/?scene=battle&encounter=test-scene&seed=3&campaign=slice",
+      "profiles": [
+        "razr"
+      ],
+      "script": "battleSceneStage"
     }
   ]
 }

@@ -1600,4 +1600,31 @@ export const scripts = {
     if (!done.b18 || !done.b19 || !done.b20 || !done.peace || !done.ch10 || done.seed !== 1 || done.guest) throw new Error(`Chapter 10 did not finish cleanly: ${JSON.stringify(done)}`);
   },
 
+  /**
+   * Scenes on the battle map (Q-34a): the test-scene encounter. Before initiative a line plays and the Sage, lying on her side, stands up (the
+   * `stage` action); after the win the victory scene plays on the same map: she walks along her row, waits, and leaves by the left edge.
+   */
+  async battleSceneStage(s) {
+    const prop = (expr) => s.eval(`(() => { const sp = window.__battle?.propSprites?.get('sage-lying'); return sp ? (${expr}) : null; })()`);
+    await s.until(`window.game.scene.isActive('Battle') && window.__battle?.propSprites?.size`);
+    if ((await prop('sp.angle')) !== 90) throw new Error('the Sage should start lying on her side');
+    await s.until(`document.querySelector('canvas') && window.__battle?.mode === 'busy'`, { timeout: 4000, what: 'the intro line' });
+    await s.advance(1500);
+    await s.shot('1-intro-line');
+    await s.key('Enter', { after: 100 });
+    await s.until(`window.__battle.propSprites.get('sage-lying').angle === 0`, { timeout: 4000, what: 'the Sage standing up' });
+    await s.shot('2-upright');
+    await pressThrough(s, 'the first command menu (initiative begins after the scene)', () => s.eval(`window.__battle?.mode === 'menu'`), 30);
+    // the win: run the victory scene as the end of a battle does
+    await s.eval(`(() => { const b = window.__battle; b.closeMenu(); b.clearOverlays(); b.setHelp(null); b.mode = 'busy'; void window.__battle.story({ on: 'victoryScene', encounter: 'test-scene' }).then(() => { window.__vsDone = true; }); })()`);
+    await s.advance(1200);
+    await s.key('Enter', { after: 100 });
+    await s.advance(400);
+    await s.shot('3-walking');
+    await s.until(`window.__battle.propSprites.get('sage-lying').x < 0`, { timeout: 6000, what: 'the Sage leaving by the left edge' });
+    await s.until(`window.__vsDone === true`, { timeout: 3000, what: 'the victory scene ending' });
+    if (await prop('sp.visible')) throw new Error('the Sage should be hidden after she leaves');
+    await s.shot('4-gone');
+  },
+
 };

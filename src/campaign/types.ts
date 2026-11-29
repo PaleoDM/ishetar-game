@@ -523,6 +523,8 @@ export interface WaveDef {
 export interface EncounterProp {
   /** Character art id (art catalog `characters`) whose map sprite is drawn. */
   art: string;
+  /** What a `stage` action calls it. Default: its art id. */
+  id?: string;
   x: number;
   y: number;
 }
@@ -675,6 +677,8 @@ export type Trigger =
   | { on: 'battleStart'; encounter: string }
   | { on: 'round'; encounter: string; round: number }
   | { on: 'unitDown'; encounter: string; tag?: string; monster?: string }
+  /** After a win, on the battle map, after the result lines and before the screen leaves it (the victory scene). The field's `victory` event runs after it. */
+  | { on: 'victoryScene'; encounter: string }
   /** Back on the field after a battle (the field scene runs these on arrival). */
   | { on: 'victory'; encounter: string }
   | { on: 'defeat'; encounter: string };
@@ -725,7 +729,22 @@ export type StoryAction =
   /** Put a condition on every living enemy with that tag (a portrait destroyed mid-fight weakens the founders, B7). */
   | { do: 'applyCondition'; tag: string; condition: string; turns: number }
   /** Reveal every concealed enemy with that tag for good (B9: the stalker shows itself). Battle only. */
-  | { do: 'reveal'; tag: string };
+  | { do: 'reveal'; tag: string }
+  /** Battle scenes (battleStart, victoryScene and the other battle triggers): stage actors on the battle map. All the moves run together; the action ends when the slowest does. */
+  | { do: 'stage'; moves: StageMove[] };
+
+/** One actor's part in a `stage` action: a pose change, a walk, or both (the pose first). */
+export interface StageMove {
+  /** Who: a prop's `id` (or its art id), else an enemy's `tag`, else a unit id (a hero's id, or `monster-n`). */
+  actor: string;
+  /** `upright` stands a prop that lies on its side (0.5 s of `ms` at most turns it); `lying` lays it down again. */
+  pose?: 'upright' | 'lying';
+  /** Walk in a straight line along its row or column. A tile (it may be off the map) or an edge to leave by (the actor is hidden when it gets there). Give one of `to` and `exit`. */
+  to?: Point;
+  exit?: 'left' | 'right' | 'up' | 'down';
+  /** How long the move takes. Default 500. */
+  ms?: number;
+}
 
 export interface StoryEvent {
   id: string;

@@ -1,3 +1,5 @@
+import { dialogueProblem } from '../lib/dialogueCheck.mjs';
+
 // A headless-browser session driven by a fake clock. Phaser's loop runs on requestAnimationFrame and its tweens
 // and timers on the page clock, so with Playwright's clock installed at time 0 and advanced by hand the game
 // renders the same frames every run: no fixed real-time sleeps, no flaky tween phases. Waiting is on game
@@ -56,6 +58,13 @@ export class Session {
     if (settle) {
       await this.page.evaluate(() => window.__qa.settle());
       await this.page.clock.runFor(40);
+    }
+    // D-194: a dialogue shot fails when the box is hiding its speaker (or the scene's focus).
+    const dialogue = await this.page.evaluate(() => window.__dialogue ?? null);
+    const hidden = dialogue ? dialogueProblem(dialogue, name) : null;
+    if (hidden) {
+      await this.page.screenshot({ animations: 'disabled', caret: 'initial' }).then((b) => this.shots.push({ name: `${name}--HIDES-SPEAKER`, buf: b })).catch(() => {});
+      throw new Error(hidden);
     }
     let buf;
     try {

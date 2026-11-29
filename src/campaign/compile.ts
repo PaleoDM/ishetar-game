@@ -90,7 +90,7 @@ type Raw<T extends z.ZodType> = z.output<T>;
 type RawEntity = { id: string } & Record<string, unknown>;
 
 /** Battle-scoped triggers run inside the battle scene; everything else runs on the field. */
-const BATTLE_TRIGGERS = new Set<Trigger['on']>(['battleStart', 'round', 'unitDown']);
+const BATTLE_TRIGGERS = new Set<Trigger['on']>(['battleStart', 'round', 'unitDown', 'victoryScene']);
 /** Terrain ids of a building's roof, wall and door cells (the floating-wall rule in the map checks). */
 const BUILDING_ROOFS = ['roof', 'thatch', 'slate', 'shingle', 'roofHoly'];
 const BUILDING_WALLS = ['wall', 'timber', 'plank', 'marble'];
@@ -103,8 +103,8 @@ const BUILDING_DOORS = ['door', 'doorTimber', 'doorPlank', 'doorHoly'];
 const FLOATING_CHECKED = new Set(['timber', 'plank', 'marble', 'doorTimber', 'doorPlank', 'doorHoly']);
 const BUILDING_CELLS = new Set([...BUILDING_ROOFS, ...BUILDING_WALLS, ...BUILDING_DOORS]);
 
-const BATTLE_ACTIONS = new Set<StoryAction['do']>(['say', 'ask', 'if', 'setFlag', 'clearFlag', 'setVar', 'addVar', 'giveItem', 'takeItem', 'spawnWave', 'defeatTag', 'applyCondition', 'reveal', 'wait', 'run']);
-const FIELD_ONLY_FORBIDDEN = new Set<StoryAction['do']>(['spawnWave', 'defeatTag', 'applyCondition', 'reveal']);
+const BATTLE_ACTIONS = new Set<StoryAction['do']>(['say', 'ask', 'if', 'setFlag', 'clearFlag', 'setVar', 'addVar', 'giveItem', 'takeItem', 'spawnWave', 'defeatTag', 'applyCondition', 'reveal', 'stage', 'wait', 'run']);
+const FIELD_ONLY_FORBIDDEN = new Set<StoryAction['do']>(['spawnWave', 'defeatTag', 'applyCondition', 'reveal', 'stage']);
 
 export function compileCampaign(folderId: string, files: CampaignFiles, catalogInput: unknown): CompileResult {
   const errors: string[] = [];
@@ -528,6 +528,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       if (!(p.art in art.characters)) artErr(`${where} props[${i}] art`, `unknown character art "${p.art}"`);
       else if (!art.characters[p.art].map) artErr(`${where} props[${i}] art`, `character art "${p.art}" has no map sprite`);
       place(p, `prop ${p.art}`, `${where} props[${i}]`);
+      if (e.props.findIndex((q) => (q.id ?? q.art) === (p.id ?? p.art)) !== i) err(`${where} props[${i}]`, `two props are called "${p.id ?? p.art}" (give one an id)`);
     });
     const waveIds = new Set<string>();
     const def: EncounterDef = {
@@ -624,7 +625,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     const triggers: Trigger[] = [...(ev.trigger ? [ev.trigger] : []), ...(ev.triggers ?? [])];
     if (!triggers.length) err(where, 'needs "trigger" or "triggers"');
     const battle = triggers.some((t) => BATTLE_TRIGGERS.has(t.on));
-    if (battle && triggers.some((t) => !BATTLE_TRIGGERS.has(t.on))) err(where, 'mixes battle triggers (battleStart, round, unitDown) with field triggers');
+    if (battle && triggers.some((t) => !BATTLE_TRIGGERS.has(t.on))) err(where, 'mixes battle triggers (battleStart, round, unitDown, victoryScene) with field triggers');
     const encs = new Set<string>();
     const mapIds = new Set<string>();
     triggers.forEach((t, i) => {
@@ -652,7 +653,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     const check = (acts: StoryAction[], w: string) =>
       acts.forEach((a, i) => {
         const w2 = `${w}[${i}] ${a.do}`;
-        if (battle && !BATTLE_ACTIONS.has(a.do)) err(w2, 'not allowed in a battle event (battleStart, round, unitDown)');
+        if (battle && !BATTLE_ACTIONS.has(a.do)) err(w2, 'not allowed in a battle event (battleStart, round, unitDown, victoryScene)');
         if (!battle && FIELD_ONLY_FORBIDDEN.has(a.do)) err(w2, 'only allowed in a battle event');
         switch (a.do) {
           case 'say':
@@ -730,6 +731,16 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
             break;
           case 'defeatTag':
             if (![...encs].some((e) => encounterTags(e).has(a.tag))) err(w2, `no enemy tagged "${a.tag}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);
+            break;
+          case 'stage':
+            a.moves.forEach((m, j) => {
+              const w3 = `${w2} moves[${j}]`;
+              if (m.to && m.exit) err(w3, 'give "to" or "exit", not both');
+              if (!m.pose && !m.to && !m.exit) err(w3, 'needs a "pose", a "to" or an "exit"');
+              const known = [...encs].some((e) => (encounters[e]?.props ?? []).some((p) => (p.id ?? p.art) === m.actor) || encounterTags(e).has(m.actor)) || !!heroes[m.actor] || /^[a-z0-9-]+-\d+$/.test(m.actor);
+              if (!known) err(w3, `unknown actor "${m.actor}" (a prop id, an enemy tag, a hero id or a unit id) in ${[...encs].join(', ') || 'this event\'s encounter'}`);
+              if (m.pose && !(encs.size && [...encs].some((e) => (encounters[e]?.props ?? []).some((p) => (p.id ?? p.art) === m.actor))) && !heroes[m.actor]) warn(w3, `"pose" only changes a prop's angle; "${m.actor}" is not a prop`);
+            });
             break;
           case 'reveal':
             if (![...encs].some((e) => encounterTags(e).has(a.tag))) err(w2, `no enemy tagged "${a.tag}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);

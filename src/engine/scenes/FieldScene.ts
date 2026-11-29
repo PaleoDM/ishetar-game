@@ -13,7 +13,8 @@ import { NATIVE_HEIGHT, NATIVE_WIDTH, TILE } from '../../config';
 import { campaign, getMap, type Facing, type MapDef, type MapEntity, type Point, type ServiceKind } from '../../campaign';
 import { input, type Action, type Direction } from '../../platform/input';
 import { mapFrameIndex, type MapFrame } from '../../art/keys';
-import { askDialogue, fadeTo, showDialogue } from '../../ui';
+import { askDialogue, fadeTo, showDialogue, type DialogueLine, type ScreenRect } from '../../ui';
+import { textOf } from '../text';
 import { hudBus } from '../../hud/bus';
 import { mapKey, objectArt } from '../art';
 import { TerrainLayer } from '../terrainLayer';
@@ -74,6 +75,8 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   private modal: ((a: Action) => void) | null = null;
   /** The NPC id whose interaction is running (null for anything else); a service they open speaks as them. */
   private talkingTo: string | null = null;
+  /** The entity the player is talking to (its id), the scene's focus for lines nobody in particular speaks (D-194). */
+  private talkingEntity: string | null = null;
   private pathQueue: Step[] = [];
   private tapInteract: Point | null = null;
   private runner!: StoryRunner;
@@ -476,10 +479,12 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     this.pathQueue = [];
     // The NPC who is talking: a service they open (the blacksmith, the relearner) speaks in their voice.
     this.talkingTo = v.def.kind === 'npc' ? (v.def.npc ?? null) : null;
+    this.talkingEntity = v.def.id;
     try {
       await this.fire({ on: 'interact', map: this.map.id, entity: v.def.id });
     } finally {
       this.talkingTo = null;
+      this.talkingEntity = null;
     }
   }
 
@@ -508,16 +513,32 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     }
   }
 
+  /**
+   * Where the speaker is on screen, so the box never covers them (D-194). A named speaker is found among the map's entities (by npc or entity id);
+   * a hero is the party's sprite; anyone else (a narrator, a sign) falls back to the entity being talked to, then to the party.
+   */
+  private dialogueFocus = (line: DialogueLine): ScreenRect | null => {
+    const who = line.who;
+    const named = who ? [...this.entities.values()].find((e) => e.obj?.visible && (e.def.npc === who || e.def.id === who)) : undefined;
+    const talked = this.talkingEntity ? this.entities.get(this.talkingEntity) : undefined;
+    const isHero = !!who && !!campaign().heroes[who];
+    const sprite = isHero ? this.hero : (named?.obj ?? talked?.obj ?? this.hero);
+    if (!sprite) return null;
+    const b = sprite.getBounds();
+    const cam = this.cameras.main;
+    return { x: b.x - cam.scrollX, y: b.y - cam.scrollY, w: b.width, h: b.height };
+  };
+
   async say(lines: UiLine[]): Promise<void> {
     await this.ready;
     if (!this.scene.isActive()) return;
-    await this.lockUi(() => showDialogue(this, lines));
+    await this.lockUi(() => showDialogue(this, lines, { focus: this.dialogueFocus }));
   }
 
   async ask(line: UiLine, choices: string[]): Promise<number> {
     await this.ready;
     // D-060: the question is asked in the dialogue box, with a choice menu above its corner.
-    return this.lockUi(() => askDialogue(this, line, choices));
+    return this.lockUi(() => askDialogue(this, line, choices, {}, { focus: this.dialogueFocus }));
   }
 
   wait(ms: number): Promise<void> {
@@ -660,7 +681,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     if (kind === 'save') return this.saveTo();
     if (kind === 'rest') {
       restParty();
-      return this.say([{ text: 'The party rests. HP and MP restored.' }]);
+      return this.say([{ text: textOf('field.rest') }]);
     }
     await this.ready;
     if (!this.scene.isActive()) return;

@@ -7,7 +7,7 @@
  * whose `when` holds and that isn't a spent `once` event. While an event runs, new triggers are
  * ignored (the scene is locked anyway).
  */
-import { campaign, getHero, type Facing, type ServiceKind, type StoryAction, type StoryEvent, type Trigger } from '../../campaign';
+import { campaign, getHero, type Facing, type ServiceKind, type StageMove, type StoryAction, type StoryEvent, type Trigger } from '../../campaign';
 import { equipLearned, newHeroProgress } from '../../rules';
 import { partyLevel, rememberEntity, restParty, session as liveSession, type EntityPlace, type Session } from '../session';
 import { evalCondition } from './conditions';
@@ -19,7 +19,7 @@ export type TriggerEvent =
   | { on: 'step'; map: string; x: number; y: number }
   | { on: 'enterMap'; map: string }
   | { on: 'newGame' }
-  | { on: 'battleStart' | 'victory' | 'defeat'; encounter: string }
+  | { on: 'battleStart' | 'victoryScene' | 'victory' | 'defeat'; encounter: string }
   | { on: 'round'; encounter: string; round: number }
   | { on: 'unitDown'; encounter: string; tag?: string; monster?: string };
 
@@ -43,6 +43,8 @@ export interface BattleHost {
   applyCondition?(tag: string, condition: string, turns: number): Promise<void>;
   /** Optional building block: reveal every concealed enemy with a tag (rules/hidden.ts). */
   reveal?(tag: string): Promise<void>;
+  /** Optional building block: stage actors on the battle map (poses and walks, all together). Resolves when the slowest move is done. */
+  stage?(moves: StageMove[]): Promise<void>;
 }
 
 export interface StoryHost {
@@ -73,6 +75,7 @@ export function triggerMatches(t: Trigger, e: TriggerEvent): boolean {
     case 'newGame':
       return true;
     case 'battleStart':
+    case 'victoryScene':
     case 'victory':
     case 'defeat':
       return 'encounter' in e && t.encounter === e.encounter;
@@ -286,6 +289,9 @@ export class StoryRunner {
         return 'go';
       case 'reveal':
         if (h.battle?.reveal) await h.battle.reveal(a.tag);
+        return 'go';
+      case 'stage':
+        if (h.battle?.stage) await h.battle.stage(a.moves);
         return 'go';
     }
   }

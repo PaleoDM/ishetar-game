@@ -15,14 +15,6 @@
         "flag": "plea_heard"
       },
       {
-        "do": "say",
-        "dialogue": "c1-gate-win"
-      },
-      {
-        "do": "say",
-        "dialogue": "c1-gate-meris"
-      },
-      {
         "do": "warp",
         "map": "ishetar-town",
         "spot": "gate-inside",
@@ -48,6 +40,36 @@
       {
         "do": "startBattle",
         "encounter": "south-gate"
+      }
+    ]
+  },
+  {
+    "id": "c1-b1-intro",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "south-gate"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-gate-intro"
+      }
+    ]
+  },
+  {
+    "id": "c1-b1-scene",
+    "trigger": {
+      "on": "victoryScene",
+      "encounter": "south-gate"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-gate-win"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-gate-meris"
       }
     ]
   }

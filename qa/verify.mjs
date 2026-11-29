@@ -64,7 +64,7 @@ async function timed(id, title, gated, fn) {
 // ---- 1. static --------------------------------------------------------------------------------------------------
 async function staticStep() {
   mkdirSync(LOGS, { recursive: true });
-  const names = ['typecheck', 'test', 'validate-content', 'guide:check'];
+  const names = ['typecheck', 'test', 'validate-content', 'check:text', 'guide:check'];
   const subs = await Promise.all(names.map(async (name) => {
     const s = Date.now();
     const r = await sh('npm', ['run', '--silent', name]);

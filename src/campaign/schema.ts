@@ -385,6 +385,7 @@ const EncounterEnemySchema = z.strictObject({
 /** Scenery lying on a battle map (Q-26b): a character's map sprite, laid on its side. It never acts, can't be targeted, and its tile can't be entered. */
 const EncounterPropSchema = z.strictObject({
   art: Id,
+  id: Id.optional(),
   x: z.number().int().nonnegative(),
   y: z.number().int().nonnegative(),
 });
@@ -446,6 +447,7 @@ export const TriggerSchema: z.ZodType<Trigger> = z.discriminatedUnion('on', [
   z.strictObject({ on: z.literal('battleStart'), encounter: Id }),
   z.strictObject({ on: z.literal('round'), encounter: Id, round: z.number().int().positive() }),
   z.strictObject({ on: z.literal('unitDown'), encounter: Id, tag: Id.optional(), monster: Id.optional() }),
+  z.strictObject({ on: z.literal('victoryScene'), encounter: Id }),
   z.strictObject({ on: z.literal('victory'), encounter: Id }),
   z.strictObject({ on: z.literal('defeat'), encounter: Id }),
 ]);
@@ -500,6 +502,20 @@ export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
     z.strictObject({ do: z.literal('defeatTag'), tag: Id }),
     z.strictObject({ do: z.literal('applyCondition'), tag: Id, condition: Id, turns: z.number().int().positive().max(10) }),
     z.strictObject({ do: z.literal('reveal'), tag: Id }),
+    z.strictObject({
+      do: z.literal('stage'),
+      moves: z
+        .array(
+          z.strictObject({
+            actor: Id,
+            pose: z.enum(['upright', 'lying']).optional(),
+            to: PointSchema.optional(),
+            exit: z.enum(['left', 'right', 'up', 'down']).optional(),
+            ms: z.number().int().positive().max(10000).optional(),
+          }),
+        )
+        .min(1),
+    }),
   ]),
 );
 

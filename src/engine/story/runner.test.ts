@@ -33,6 +33,35 @@ function fakeHost(answers: number[] = [], moved = false) {
   return { host, log, said };
 }
 
+describe('scripted battle-map scenes: the stage action and the victoryScene trigger (Q-34a)', () => {
+  beforeEach(() => useTestEngine());
+
+  it('a battle scene says its lines and stages its actors, in order, on the battle host', async () => {
+    const { host, log, said } = fakeHost();
+    const staged: string[] = [];
+    host.battle = {
+      spawnWave: async () => undefined,
+      defeatTag: async () => undefined,
+      stage: async (moves) => void staged.push(JSON.stringify(moves)),
+    };
+    const r = new StoryRunner(host);
+    expect(await r.fire({ on: 'battleStart', encounter: 'test-scene' })).toBe(true); // a prop lying on its side stands up
+    expect(staged).toEqual([JSON.stringify([{ actor: 'sage-lying', pose: 'upright', ms: 500 }])]);
+    said.length = 0;
+    staged.length = 0;
+    expect(await r.fire({ on: 'victoryScene', encounter: 'test-scene' })).toBe(true); // it walks along its row, pauses, then leaves by the left edge
+    expect(said[0][0].text).toBe('The Sage walks along the row, then leaves.');
+    expect(staged).toEqual([JSON.stringify([{ actor: 'sage-lying', to: { x: 4, y: 1 }, ms: 800 }]), JSON.stringify([{ actor: 'sage-lying', exit: 'left', ms: 1500 }])]);
+    expect(log).toContain('wait 300');
+  });
+
+  it('a host with no stage building block ignores the action instead of failing', async () => {
+    const { host } = fakeHost();
+    host.battle = { spawnWave: async () => undefined, defeatTag: async () => undefined };
+    expect(await new StoryRunner(host).fire({ on: 'victoryScene', encounter: 'test-scene' })).toBe(true);
+  });
+});
+
 describe('the slice story beats run as data', () => {
   beforeEach(() => useTestEngine());
 

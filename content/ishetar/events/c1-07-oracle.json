@@ -36,10 +36,6 @@
         "dialogue": "c1-world-shrine"
       },
       {
-        "do": "say",
-        "dialogue": "c1-shrine-intro"
-      },
-      {
         "do": "startBattle",
         "encounter": "oracles-shrine"
       }
@@ -88,12 +84,34 @@
     },
     "actions": [
       {
-        "do": "say",
-        "dialogue": "c1-shrine-win"
-      },
-      {
         "do": "setFlag",
         "flag": "oracle_cleared"
+      }
+    ]
+  },
+  {
+    "id": "c1-b3-intro",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "oracles-shrine"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-shrine-intro"
+      }
+    ]
+  },
+  {
+    "id": "c1-b3-scene",
+    "trigger": {
+      "on": "victoryScene",
+      "encounter": "oracles-shrine"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-shrine-win"
       }
     ]
   }

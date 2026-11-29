@@ -86,10 +86,6 @@
         "dialogue": "c1-world-paths"
       },
       {
-        "do": "say",
-        "dialogue": "c1-ogres-intro"
-      },
-      {
         "do": "startBattle",
         "encounter": "ogre-toll"
       }
@@ -127,7 +123,29 @@
       {
         "do": "setFlag",
         "flag": "o1_cleared"
-      },
+      }
+    ]
+  },
+  {
+    "id": "c1-o1-intro",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "ogre-toll"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-ogres-intro"
+      }
+    ]
+  },
+  {
+    "id": "c1-o1-scene",
+    "trigger": {
+      "on": "victoryScene",
+      "encounter": "ogre-toll"
+    },
+    "actions": [
       {
         "do": "say",
         "dialogue": "c1-ogres-win"

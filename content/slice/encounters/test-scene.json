@@ -1,0 +1,36 @@
+{
+  "id": "test-scene",
+  "name": "Test: Scenes on the battle map",
+  "backdrop": "forest",
+  "rows": [
+    "TT......ffTT",
+    "T....,....fT",
+    "..rr....h...",
+    "......~~....",
+    "..f...~~..r.",
+    "T.....,....T",
+    "TT....ff..TT"
+  ],
+  "heroStarts": [
+    {
+      "x": 1,
+      "y": 3
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "gloomling",
+      "x": 10,
+      "y": 3,
+      "tag": "gloom"
+    }
+  ],
+  "props": [
+    {
+      "art": "sage",
+      "id": "sage-lying",
+      "x": 5,
+      "y": 1
+    }
+  ]
+}

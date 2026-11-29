@@ -366,7 +366,7 @@ Each scene that runs story events implements `StoryHost` (§7.4): the field impl
 | `&encounter=<id>` | Battle: which encounter (default: the first). |
 | `&id=<illustration>` | Cutscene: which illustration (default: the first). |
 | `&slot=N` | Field: load save slot N instead of a new game. |
-| `&seed=N`, `&debug=1`, `&cutaways=0` | Battle RNG seed, the AI overlay, cutaways off. |
+| `&seed=N`, `&debug=1`, `&ai=1`, `&cutaways=0` | Battle RNG seed, Auto win in a dev build (`debug`), the enemy AI's trace overlay (`ai`, off unless asked for), cutaways off. |
 | `&pad=1`, `&dpr=N` | Touch pad on desktop; device pixel ratio override (D-058). |
 
 `dev.html` previews desktop and the Razr side by side and forwards these params.
@@ -403,10 +403,11 @@ Story beats are data (D-055): which NPC says what, what a shrine asks, what star
 | `step` `{ map, tiles }` | The player ends a step on one of the tiles. |
 | `enterMap` `{ map }` | The party arrives on the map (new game, warp, return from battle). |
 | `newGame` | A new game starts, before the first map is shown. |
-| `battleStart` `{ encounter }` | Battle-scoped: after the battle is set up, before round 1. |
+| `battleStart` `{ encounter }` | Battle-scoped: after the battle is set up, with the units placed, before initiative. **The pre-battle scene plays here, on the battle map (playtest note 19, Q-34a).** |
 | `round` `{ encounter, round }` | Battle-scoped: at the start of that round. |
 | `unitDown` `{ encounter, tag?, monster? }` | Battle-scoped: a unit with that tag (or of that monster) goes down. |
-| `victory` / `defeat` `{ encounter }` | Back on the field after that battle. |
+| `victoryScene` `{ encounter }` | Battle-scoped: after a win, once the result lines (Victory, XP, drops) are said and before the screen leaves the battle map. **The victory scene plays here, on the battle map.** The field's `victory` event follows on arrival. |
+| `victory` / `defeat` `{ encounter }` | Back on the field after that battle: flags, items, the warp. |
 
 ### 7.3 Conditions
 
@@ -442,6 +443,7 @@ Run in order; each waits for the previous one (a `say` waits for the player's pr
 | `spawnWave` `{ wave }`, `defeatTag` `{ tag }` | Battle choreography (reinforcements, a hive mind collapsing). | battle |
 | `applyCondition` `{ tag, condition, turns }` | Puts a condition on every living enemy with that tag (a portrait destroyed mid-fight weakens the founders, B7). Battle hosts may omit it. | battle |
 | `reveal` `{ tag }` | Reveals every concealed enemy with that tag for good (B9's stalker). Battle hosts may omit it. See "Hidden units" below. | battle |
+| `stage` `{ moves }` | Stages actors on the battle map for a scene (Q-34a). `moves` is a list that runs **together**, the action ending when the slowest move does; use `wait` between steps. A move is `{ actor, pose?, to? \| exit?, ms? }`: `actor` is a prop's `id` (else its art id), an enemy's `tag`, or a unit id (a hero's id); `pose` `upright` turns a prop that lies on its side upright and `lying` lays it down (props only); `to` walks it in a straight line to a tile (it may be off the map); `exit` `left`/`right`/`up`/`down` walks it off that edge and hides it (a unit that exits is out of the battle). A pose comes first, then the walk, each taking `ms` (default 500). The camera first frames where the actors are and go. Battle hosts may omit it. Example, the original's rescue: step 1 `[{actor:"dalrick",pose:"upright",ms:500},{actor:"mickell",pose:"upright",ms:500}]`; step 2 both `to` Quetzi's column, 800; `wait` 300; step 3 all three `exit: "left"`, 1500. | battle |
 
 The pure actions (state, bag, party, rest) are done by the runner on the session. The rest go to the scene's `StoryHost`:
 
@@ -452,7 +454,7 @@ interface StoryHost {
   wait(ms: number): Promise<void>;
   refresh(): void;                       // re-check entity and patch conditions
   field?: { moveEntity, faceEntity, warp, startBattle, openSaveMenu, openService, illustration };
-  battle?: { spawnWave, defeatTag, applyCondition?, reveal?, illustration };
+  battle?: { spawnWave, defeatTag, applyCondition?, reveal?, stage?, illustration };
 }
 ```
 
@@ -517,7 +519,13 @@ From D-070, D-072 and power-curve.md §7 to §9 and §15.6. The content shapes a
 
 ### 8.3 The battle scene's loop
 
-Start: build units from the session's party and guest, publish the panel, fire `battleStart`. Loop: `startNextTurn` → show its events in the box (round start, waking, damage over time, conditions wearing off, skipped turns, waves) → fire `round` events at a round start → hero turn (menus) or enemy turn (AI) → each action resolved, then shown (cutaway, or the box when cutaways are off) → fire `unitDown` events for anything that went down. End: the end-of-battle sequence in the box (victory or defeat, XP, level-ups, drops), write the party back to the session, return to the field with the outcome.
+Start: build units from the session's party and guest, publish the panel, fire `battleStart`. Loop: `startNextTurn` → show its events in the box (round start, waking, damage over time, conditions wearing off, skipped turns, waves) → fire `round` events at a round start → hero turn (menus) or enemy turn (AI) → each action resolved, then shown (cutaway, or the box when cutaways are off) → fire `unitDown` events for anything that went down. End: the end-of-battle sequence in the box (victory or defeat, XP, level-ups, drops), then, after a win, the `victoryScene` event on the battle map, write the party back to the session, return to the field with the outcome (and its `victory` event).
+
+**The battle camera (Q-34a, note 10).** It matches the original's: it never teleports and never moves without a reason. It stays still while the acting unit, and the target of its action, are comfortably in view; when one would be off-screen or under the panels (the message box and the info bar along the bottom) it glides the shortest way, 200 to 300 ms, and the turn waits for it. An enemy that holds its ground (D-196) never moves it. Speakers in a battle scene are brought into view the same way.
+
+**Where the text box sits (D-194, SF2's rule).** The dialogue box is at the bottom unless that would hide the speaker. The scene passes `showDialogue` / `askDialogue` a `focus` function (`DialogueOptions` in `src/ui/dialogue.ts`) that says where the line's speaker is on screen (the field finds the entity by npc or entity id, a hero as the party's sprite, and falls back to the entity being talked to; a battle finds a hero, an enemy tag or a prop). For each page the box tries bottom, top, then bottom and top with the portrait frame on the other corner, and takes the first arrangement that hides nothing. QA: the box records what it covers in `window.__dialogue`, and `Session.shot` fails any screenshot where the box covers more than 5% of the speaker's sprite (`qa/lib/dialogueCheck.mjs`).
+
+**Player text lives in content (note 34).** `npm run check:text` (part of verify's static step) fails any player-facing string literal in `src/`; words come from `content/<campaign>/text.json` through `textOf` (`{name}`-style placeholders). The few leftovers waiting to move are listed in `scripts/player-text-debt.json`, which can only shrink.
 
 ---
 

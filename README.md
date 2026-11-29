@@ -23,7 +23,7 @@ npm run validate-content  # every campaign folder against the schemas and its re
 
 ## URL shortcuts
 
-`?campaign=<id>` · `?scene=field` (default) `| battle | cutaway | cutscene` · `&map=<id>&spot=<spot>` · `&encounter=<id>` · `&id=<illustration>` · `&slot=N` (load a save) · `&seed=N` · `&debug=1` · `&cutaways=0` · `&pad=1` · `&dpr=N`. Details in architecture.md §6.5.
+`?campaign=<id>` · `?scene=field` (default) `| battle | cutaway | cutscene` · `&map=<id>&spot=<spot>` · `&encounter=<id>` · `&id=<illustration>` · `&slot=N` (load a save) · `&seed=N` · `&debug=1` (Auto win, dev build) · `&ai=1` (the AI trace overlay) · `&cutaways=0` · `&pad=1` · `&dpr=N`. Details in architecture.md §6.5.
 
 ## Layout
 

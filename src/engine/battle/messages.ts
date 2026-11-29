@@ -4,6 +4,7 @@
  */
 import { getAbility, getCondition, getItem, getZone } from '../../campaign';
 import type { ActionResult, TargetResult } from '../../rules';
+import { textOf } from '../text';
 
 /** Greedy word wrap for the fixed-width font (explicit line breaks, so typewriter text never reflows). */
 export function wrapLines(text: string, perLine: number): string[] {
@@ -35,64 +36,66 @@ export function fit(text: string, max: number): string {
 }
 
 const condName = (id: string) => getCondition(id).name;
-const turnsText = (n: number) => `${n} turn${n === 1 ? '' : 's'}`;
+const turnsText = (n: number) => textOf(n === 1 ? 'battle.turns-one' : 'battle.turns-many', { n });
 
 /** Lines for one target's result (also used for zone hits, which never have a cutaway). */
 export function targetLines(actorName: string, t: TargetResult): string[] {
-  const n = t.name;
+  const name = t.name;
   const out: string[] = [];
+  const say = (id: string, v: Record<string, string | number> = {}) => out.push(textOf(id, { name, ...v }));
   switch (t.outcome) {
     case 'hit':
-      out.push(`${n} took ${t.damage} damage.`);
+      say('battle.hit', { damage: t.damage });
       break;
     case 'crit':
-      out.push(`Critical hit! ${n} took ${t.damage} damage!`);
+      say('battle.crit', { damage: t.damage });
       break;
     case 'miss':
-      out.push(t.roll?.autoMiss ? `${actorName} fumbled. The attack missed ${n}.` : `The attack missed ${n}.`);
+      say(t.roll?.autoMiss ? 'battle.miss-fumble' : 'battle.miss', { actor: actorName });
       break;
     case 'fail':
-      out.push(t.damage > 0 ? `${n} failed the save and took ${t.damage} damage.` : `${n} failed the save.`);
+      say(t.damage > 0 ? 'battle.fail-damage' : 'battle.fail', { damage: t.damage });
       break;
     case 'saved':
-      out.push(t.damage > 0 ? `${n} resisted, taking only ${t.damage} damage.` : `${n} resisted.`);
+      say(t.damage > 0 ? 'battle.saved-damage' : 'battle.saved', { damage: t.damage });
       break;
     case 'heal':
-      out.push(t.healed > 0 ? `${n} recovered ${t.healed} HP.` : `${n} is already healthy.`);
-      if (t.revived) out.push(`${n} is back on their feet!`);
+      if (t.healed > 0) say('battle.heal', { healed: t.healed });
+      else say('battle.heal-full');
+      if (t.revived) say('battle.revived');
       break;
     case 'douse':
-      out.push(`${n} can no longer regenerate.`);
+      say('battle.douse');
       break;
     case 'restore':
-      if (t.manaRestored > 0) out.push(`${n} recovered ${t.manaRestored} MP.`);
-      else if (!t.conditionsRemoved.length) out.push(`${n} has nothing to restore.`);
+      if (t.manaRestored > 0) say('battle.mana', { mana: t.manaRestored });
+      else if (!t.conditionsRemoved.length) say('battle.restore-none');
       break;
     default:
-      if (t.damage > 0) out.push(`${n} took ${t.damage} damage.`);
+      if (t.damage > 0) say('battle.hit', { damage: t.damage });
       break;
   }
-  for (const id of t.conditionsRemoved) out.push(`${n} is no longer ${condName(id)}.`);
-  for (const id of t.conditionsEnded) out.push(`${n}'s ${condName(id)} ended.`);
-  for (const c of t.conditionsApplied) out.push(`${n} is ${condName(c.id)} for ${turnsText(c.turns)}.`);
-  for (const id of t.conditionsCancelled) out.push(`${n} shrugged off ${condName(id)}.`);
-  if (t.knockedOut) out.push(`${n} was knocked out!`);
+  for (const id of t.conditionsRemoved) say('battle.cond-removed', { condition: condName(id) });
+  for (const id of t.conditionsEnded) say('battle.cond-ended', { condition: condName(id) });
+  for (const c of t.conditionsApplied) say('battle.cond-applied', { condition: condName(c.id), turns: turnsText(c.turns) });
+  for (const id of t.conditionsCancelled) say('battle.cond-shrugged', { condition: condName(id) });
+  if (t.knockedOut) say('battle.knocked-out');
   return out;
 }
 
 export function xpLines(xp: { unitId: string; amount: number }[], nameOf: (id: string) => string): string[] {
   const per = new Map<string, number>();
   for (const a of xp) per.set(a.unitId, (per.get(a.unitId) ?? 0) + a.amount);
-  return [...per].filter(([, n]) => n > 0).map(([id, n]) => `${nameOf(id)} gained ${n} XP.`);
+  return [...per].filter(([, n]) => n > 0).map(([id, n]) => textOf('battle.xp', { name: nameOf(id), xp: n }));
 }
 
 export function levelUpLines(r: Pick<ActionResult, 'levelUps'>): string[] {
   const out: string[] = [];
   for (const l of r.levelUps) {
-    out.push(`${l.name} reached level ${l.to}!`);
+    out.push(textOf('battle.level-up', { name: l.name, level: l.to }));
     const g = l.gains;
     out.push([`HP+${g.maxHp}`, `MP+${g.maxMana}`, g.attack ? `ATK+${g.attack}` : '', g.defense ? `DEF+${g.defense}` : '', g.magic ? `MAG+${g.magic}` : '', g.resilience ? `RES+${g.resilience}` : '', g.speed ? `SPD+${g.speed}` : ''].filter(Boolean).join(' '));
-    for (const a of l.learned) out.push(`${l.name} learned ${getAbility(a).name}!`);
+    for (const a of l.learned) out.push(textOf('battle.learned', { name: l.name, ability: getAbility(a).name }));
   }
   return out;
 }
@@ -107,16 +110,16 @@ export function messagesFor(r: ActionResult, nameOf: (id: string) => string, sho
   const out: string[] = [];
   const rest = r.targets.filter((t) => !shown.has(t.unitId));
   if (rest.length > 0 || r.targets.length === 0) {
-    if (r.itemId) out.push(`${r.actorName} used ${getItem(r.itemId).name}.`);
-    else if (r.abilityId) out.push(`${r.actorName} used ${getAbility(r.abilityId).name}!`);
+    if (r.itemId) out.push(textOf('battle.used-item', { actor: r.actorName, item: getItem(r.itemId).name }));
+    else if (r.abilityId) out.push(textOf('battle.used-ability', { actor: r.actorName, ability: getAbility(r.abilityId).name }));
   }
-  if (r.zonePlaced) out.push(`${getZone(r.zonePlaced.zoneId).name} covers the ground for ${turnsText(r.zonePlaced.turns)}.`);
+  if (r.zonePlaced) out.push(textOf('battle.zone-covers', { zone: getZone(r.zonePlaced.zoneId).name, turns: turnsText(r.zonePlaced.turns) }));
   for (const t of rest) {
     if (t.roll) out.push(`${t.name}: ${t.roll.text}`);
     out.push(...targetLines(r.actorName, t));
   }
-  for (const id of r.userLost) out.push(`${r.actorName} is no longer ${condName(id)}.`);
-  for (const c of r.userGained) out.push(`${r.actorName} is ${condName(c.id)} for ${turnsText(c.turns)}.`);
+  for (const id of r.userLost) out.push(textOf('battle.cond-removed', { name: r.actorName, condition: condName(id) }));
+  for (const c of r.userGained) out.push(textOf('battle.cond-applied', { name: r.actorName, condition: condName(c.id), turns: turnsText(c.turns) }));
   if (!xpShown) out.push(...xpLines(r.xp, nameOf));
   out.push(...levelUpLines(r));
   return out;

@@ -11,9 +11,9 @@ import { NATIVE_HEIGHT, NATIVE_WIDTH, TILE } from '../../config';
 import { input, type Action as InputAction, type Direction } from '../../platform/input';
 import { UiKey, mapFrameIndex, type MapFrame } from '../../art/keys';
 import { FONT_LINE_H } from '../../art/font';
-import { Menu, PixelText, UI_DEPTH, UiColor, UiWindow, addText, addWindow, askDialogue, fadeTo, showDialogue, type MenuItem, type MenuOptions } from '../../ui';
+import { Menu, PixelText, UI_DEPTH, UiColor, UiWindow, addText, addWindow, askDialogue, fadeTo, showDialogue, type DialogueLine, type MenuItem, type MenuOptions, type ScreenRect } from '../../ui';
 import { hudBus } from '../../hud/bus';
-import { campaign, getAbility, getCondition, getItem, getZone, terrainOf, type AbilityDef } from '../../campaign';
+import { campaign, getAbility, getCondition, getItem, getZone, terrainOf, type AbilityDef, type StageMove } from '../../campaign';
 import { abilityInfoLine } from '../guide';
 import {
   checkOutcome,
@@ -54,6 +54,7 @@ import { BattleLog } from '../battle/log';
 import { fit, levelUpLines as levelUpText, messagesFor, targetLines, wrapLines, xpLines } from '../battle/messages';
 import { addPlayTime, applyHeroProgress, battleParty, session } from '../session';
 import { CHARS_PER_TICK, settings } from '../settings';
+import { textOf } from '../text';
 import type { UiLine } from '../story/lines';
 import { StoryRunner, type StoryHost, type TriggerEvent } from '../story/runner';
 import { CUTSCENE_DONE, SceneKey } from './keys';
@@ -105,7 +106,14 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     defeatTag: (tag: string) => this.storyDefeatTag(tag),
     applyCondition: (tag: string, condition: string, turns: number) => this.storyApplyCondition(tag, condition, turns),
     reveal: (tag: string) => this.storyReveal(tag),
+    stage: (moves: StageMove[]) => this.storyStage(moves),
   };
+  /** Scenery by name (a prop's id, else its art id), for `stage` actions. */
+  private propSprites = new Map<string, Phaser.GameObjects.Sprite>();
+  /** The camera's glide: where it is heading, and how to finish it at once. */
+  private camGoal: Point | null = null;
+  private camTween: Phaser.Tweens.Tween | null = null;
+  private camDone: (() => void) | null = null;
 
   private overlay!: Phaser.GameObjects.Graphics;
   private hpGfx!: Phaser.GameObjects.Graphics;
@@ -154,6 +162,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.rng = createRng(this.params.seed ?? Date.now());
     this.log = new BattleLog();
     this.views = new Map();
+    this.propSprites = new Map();
+    this.sceneFocus = null;
+    this.camGoal = null;
+    this.camTween = null;
+    this.camDone = null;
     this.zoneGfx = [];
     this.runner = new StoryRunner(this);
     this.infoIcons = [];
@@ -185,6 +198,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const first = this.state.units.find((u) => u.side === 'hero') as Unit;
     this.cursor = this.add.sprite(0, 0, UiKey.tileCursor, 0).setOrigin(0).setDepth(500);
     this.setCursor(first.x, first.y);
+    this.finishGlide(); // the first view is set, not glided to
     this.time.addEvent({ delay: 280, loop: true, callback: () => this.cursor.setFrame((this.cursorFrame ^= 1)) });
     this.time.addEvent({ delay: 420, loop: true, callback: () => this.idleStep() });
     this.time.addEvent({
@@ -241,11 +255,12 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   /** Scenery (Q-26b): a character's map sprite lying on its side (not greyed: it is not a fallen fighter), under the standing units. Never acted on. */
   private drawProps(): void {
     for (const p of this.state.props) {
-      this.add
+      const sprite = this.add
         .sprite(tilePx(p.x) + HALF, tilePy(p.y) + HALF + 1, mapKey(p.art), mapFrameIndex('down0'))
         .setOrigin(0.5, 0.5)
         .setAngle(90)
         .setDepth(tilePy(p.y) + 1);
+      this.propSprites.set(p.id ?? p.art, sprite);
     }
   }
 
@@ -293,6 +308,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   /** QA only (src/platform/qa.ts): the tile cursor, every standing unit and the tile shimmer on their first frames. */
   private qaRest(): void {
+    this.finishGlide();
     this.cursorFrame = 0;
     this.cursor.setFrame(0);
     this.beat = 0;
@@ -450,9 +466,9 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       const hp = `${subject.hp}/${subject.maxHp}`;
       const text =
         subject.side === 'hero'
-          ? `${subject.name} L${subject.level} ${hp}HP ${subject.mana}/${subject.maxMana}MP`
-          : `${subject.name} ${(subject.profile ?? '').replace(/^./, (c) => c.toUpperCase())} ${hp}HP`;
-      const shown = fit(subject.knockedOut ? `${subject.name} is down` : text, leftMax);
+          ? textOf('battle.info-hero', { name: subject.name, level: subject.level, hp, mana: `${subject.mana}/${subject.maxMana}` })
+          : textOf('battle.info-foe', { name: subject.name, profile: (subject.profile ?? '').replace(/^./, (c) => c.toUpperCase()), hp });
+      const shown = fit(subject.knockedOut ? textOf('battle.down', { name: subject.name }) : text, leftMax);
       this.infoLeft.setText(shown).setColor(subject.side === 'hero' ? UiColor.white : UiColor.orange);
       if (!subject.knockedOut) {
         const baseX = 6 + shown.length * CH + 6;
@@ -472,9 +488,9 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   /** What the help line says for the current cursor mode. */
   private modeHint(): string | null {
-    if (this.mode === 'move') return 'Pick a blue tile. A: go, B: back';
-    if (this.mode === 'aim' && this.pendingAbility) return `${getAbility(this.pendingAbility).name}: A to use, B to go back`;
-    if (this.mode === 'itemTarget') return 'Pick yourself or an adjacent ally';
+    if (this.mode === 'move') return textOf('battle.hint.move');
+    if (this.mode === 'aim' && this.pendingAbility) return textOf('battle.hint.aim', { ability: getAbility(this.pendingAbility).name });
+    if (this.mode === 'itemTarget') return textOf('battle.hint.item');
     return null;
   }
 
@@ -489,31 +505,77 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   // ------------------------------------------------------------------ cursor & overlays
 
-  private setCursor(x: number, y: number): void {
+  private setCursor(x: number, y: number): Promise<void> {
     this.cur = { x: Phaser.Math.Clamp(x, 0, this.state.width - 1), y: Phaser.Math.Clamp(y, 0, this.state.height - 1) };
     this.cursor.setPosition(tilePx(this.cur.x), tilePy(this.cur.y));
-    this.scrollTo(this.cur);
+    const moved = this.scrollTo([this.cur]);
     this.updateInfo();
+    return moved;
   }
 
   /**
-   * The grid is bigger than the screen at 24 px tiles (a 20x12 map is 480x288 px), so the camera scrolls to keep
-   * `p` in view: it moves only when the tile gets within a tile and a half of the edge, and never past the map.
+   * The battle camera (Q-34a, playtest note 10; the original's rule). It never teleports and never moves without a reason:
+   * it stays still while every point is comfortably in view, and only when one would be off-screen or under the panels
+   * (the message box and the info bar along the bottom) does it glide, the shortest way, in 200 to 300 ms. When the points
+   * can't all fit, the first one wins. The grid is bigger than the screen at 24 px tiles, and the camera never goes past the map.
+   * Resolves when the glide is over (at once if there is none).
    */
-  private scrollTo(p: Point): void {
+  private scrollTo(points: Point[]): Promise<void> {
     const cam = this.cameras.main;
-    const m = TILE * 1.5;
-    const cx = tilePx(p.x) + HALF;
-    const cy = tilePy(p.y) + HALF;
-    let sx = cam.scrollX;
-    let sy = cam.scrollY;
-    if (cx - sx < m) sx = cx - m;
-    else if (cx - sx > NATIVE_WIDTH - m) sx = cx - (NATIVE_WIDTH - m);
-    if (cy - sy < m) sy = cy - m;
-    else if (cy - sy > VIEW_H - m) sy = cy - (VIEW_H - m);
+    const from = this.camGoal ?? { x: cam.scrollX, y: cam.scrollY };
+    const m = TILE; // padding to the left, right and top
+    const mb = TILE * 1.5; // the bottom has the message box over it
+    const fit = (s: number, vals: number[], size: number, lo: number, hi: number): number => {
+      const min = Math.min(...vals);
+      const max = Math.max(...vals);
+      if (max - min > size - lo - hi) vals = [vals[0]]; // they can't all fit: the first one wins
+      const a = Math.min(...vals);
+      const b = Math.max(...vals);
+      if (a - s < lo) return a - lo;
+      if (b - s > size - hi) return b - (size - hi);
+      return s;
+    };
     const maxX = Math.max(0, this.state.width * TILE - NATIVE_WIDTH);
     const maxY = Math.max(0, this.state.height * TILE + GRID_Y - VIEW_H);
-    cam.setScroll(Phaser.Math.Clamp(Math.round(sx), 0, maxX), Phaser.Math.Clamp(Math.round(sy), 0, maxY));
+    const goal = {
+      x: Phaser.Math.Clamp(Math.round(fit(from.x, points.map((p) => tilePx(p.x) + HALF), NATIVE_WIDTH, m, m)), 0, maxX),
+      y: Phaser.Math.Clamp(Math.round(fit(from.y, points.map((p) => tilePy(p.y) + HALF), VIEW_H, m, mb)), 0, maxY),
+    };
+    if (goal.x === Math.round(from.x) && goal.y === Math.round(from.y)) return Promise.resolve();
+    return this.glide(goal);
+  }
+
+  private glide(goal: Point): Promise<void> {
+    const cam = this.cameras.main;
+    this.finishGlide(false);
+    this.camGoal = goal;
+    const dist = Math.hypot(goal.x - cam.scrollX, goal.y - cam.scrollY);
+    const duration = Phaser.Math.Clamp(Math.round(160 + dist * 0.6), 200, 300);
+    const pos = { x: cam.scrollX, y: cam.scrollY };
+    return new Promise<void>((res) => {
+      this.camDone = res;
+      this.camTween = this.tweens.add({
+        targets: pos,
+        x: goal.x,
+        y: goal.y,
+        duration,
+        ease: 'Sine.easeInOut',
+        onUpdate: () => cam.setScroll(Math.round(pos.x), Math.round(pos.y)),
+        onComplete: () => this.finishGlide(),
+      });
+    });
+  }
+
+  /** End the camera's glide where it was going (QA settles it the same way). `snap` false: only drop the tween, as a new glide takes over. */
+  private finishGlide(snap = true): void {
+    const goal = this.camGoal;
+    this.camTween?.stop();
+    this.camTween = null;
+    if (snap && goal) this.cameras.main.setScroll(goal.x, goal.y);
+    if (snap) this.camGoal = null;
+    const done = this.camDone;
+    this.camDone = null;
+    done?.();
   }
 
   private drawOverlays(): void {
@@ -570,8 +632,31 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   /** StoryHost: story dialogue (speakers, portraits) through the dialogue box, after queued messages. */
   async say(lines: UiLine[]): Promise<void> {
     await this.msgChain;
-    if (this.alive) await showDialogue(this, lines);
+    if (!this.alive) return;
+    // Anyone speaking who is on the map is brought into view first (the camera moves only if they are off-screen or under the panels).
+    const who = lines.map((l) => this.sceneSprite(l.who)).filter((x): x is NonNullable<typeof x> => !!x);
+    if (who.length) await this.scrollTo(who.map((w) => w.tile));
+    if (this.alive) await showDialogue(this, lines, { focus: this.dialogueFocus });
   }
+
+  /** The sprite of a speaker or actor on the battle map, by hero or unit id, enemy tag or prop name. */
+  private sceneSprite(name: string | undefined): { sprite: Phaser.GameObjects.Sprite; tile: Point } | null {
+    if (!name) return null;
+    const a = this.stageActor(name);
+    return a ? { sprite: a.sprite, tile: a.tile } : null;
+  }
+
+  /** Where the speaker is on screen, so the box never covers them (D-194). Narration with nobody named uses the last scene focus (the last actors staged). */
+  private dialogueFocus = (line: DialogueLine): ScreenRect | null => {
+    const found = this.sceneSprite(line.who);
+    const sprite = found?.sprite ?? this.sceneFocus;
+    if (!sprite?.visible) return null;
+    const b = sprite.getBounds();
+    const cam = this.cameras.main;
+    return { x: b.x - cam.scrollX, y: b.y - cam.scrollY, w: b.width, h: b.height };
+  };
+  /** The sprite a battle scene last staged: the focus for lines nobody in particular speaks. */
+  private sceneFocus: Phaser.GameObjects.Sprite | null = null;
 
   private sayAll(lines: string[]): Promise<void> {
     for (const l of lines) this.sayText(l);
@@ -709,7 +794,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       switch (e.type) {
         case 'round':
           this.refreshStrip();
-          await this.sayText(`Round ${e.round} begins.`);
+          await this.sayText(textOf('battle.round', { round: e.round }));
           await this.story({ on: 'round', encounter: this.encounterId, round: e.round });
           break;
         case 'regen':
@@ -717,7 +802,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
             this.setCursor(view.unit.x, view.unit.y);
             view.hp = e.hpAfter;
             this.sync(view);
-            await this.sayText(`${view.unit.name} regenerates ${e.healed} HP.`);
+            await this.sayText(textOf('battle.regen', { name: view.unit.name, healed: e.healed }));
           }
           break;
         case 'dot':
@@ -725,9 +810,9 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
             this.setCursor(view.unit.x, view.unit.y);
             view.hp = e.hpAfter;
             if (e.knockedOut) this.sync(view);
-            await this.sayText(`${view.unit.name} took ${e.damage} damage from ${getCondition(e.conditionId).name}.`);
-            for (const id of e.conditionsEnded) await this.sayText(`${view.unit.name}'s ${getCondition(id).name} ended.`);
-            if (e.knockedOut) await this.sayText(`${view.unit.name} was knocked out!`);
+            await this.sayText(textOf('battle.dot', { name: view.unit.name, damage: e.damage, condition: getCondition(e.conditionId).name }));
+            for (const id of e.conditionsEnded) await this.sayText(textOf('battle.cond-ended', { name: view.unit.name, condition: getCondition(id).name }));
+            if (e.knockedOut) await this.sayText(textOf('battle.knocked-out', { name: view.unit.name }));
             this.tallyXp(e.xp);
             this.log.levelUps.push(...e.levelUps);
             for (const l of xpLines(e.xp, this.nameOf)) await this.sayText(l);
@@ -751,17 +836,17 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
           break;
         case 'zone-expired':
           this.drawZones();
-          await this.sayText(`The ${getZone(e.zoneId).name} fades.`);
+          await this.sayText(textOf('battle.zone-fades', { zone: getZone(e.zoneId).name }));
           break;
         case 'held':
-          if (view) await this.sayText(`${view.unit.name} is ${getCondition(e.conditionId).name} and loses the turn!`);
+          if (view) await this.sayText(textOf('battle.held', { name: view.unit.name, condition: getCondition(e.conditionId).name }));
           break;
         case 'expired':
-          await this.sayText(`${this.nameOf(e.unitId)}'s ${getCondition(e.conditionId).name} wore off.`);
+          await this.sayText(textOf('battle.wore-off', { name: this.nameOf(e.unitId), condition: getCondition(e.conditionId).name }));
           break;
         case 'wave':
           this.syncAll();
-          await this.sayText(`${e.unitIds.length > 1 ? 'Reinforcements arrive' : `${this.nameOf(e.unitIds[0])} joins the fight`}!`);
+          await this.sayText(this.arrivalText(e.unitIds));
           break;
         case 'skipped':
           break;
@@ -770,6 +855,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       }
     }
     this.syncAll();
+  }
+
+  /** The line for units arriving mid-fight: one name, or "Reinforcements arrive!" for several. */
+  private arrivalText(ids: string[]): string {
+    return ids.length > 1 ? textOf('battle.reinforcements') : textOf('battle.joins', { name: this.nameOf(ids[0]) });
   }
 
   private tallyXp(xp: { unitId: string; amount: number }[]): void {
@@ -791,11 +881,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     await this.present(r);
     if (r.waveSpawned) {
       this.syncAll();
-      await this.sayText('Reinforcements arrive!');
+      await this.sayText(textOf('battle.reinforcements'));
     }
     if (r.revealed?.length) {
       this.syncAll();
-      await this.sayText(r.revealed.length > 1 ? 'Hidden foes are revealed!' : `${this.nameOf(r.revealed[0])} is revealed!`);
+      await this.sayText(r.revealed.length > 1 ? textOf('battle.revealed-many') : textOf('battle.revealed', { name: this.nameOf(r.revealed[0]) }));
     }
     await this.unitsDown(r.knockedOut);
     return r;
@@ -877,13 +967,13 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       const turn = this.state.turn;
       if (!turn || turn.unitId !== u.id || u.knockedOut || (step > 0 && turn.acted)) break;
       const choice = chooseAction(this.state, u.id, this.rng);
-      if (this.params.debug) this.showDebug(u, choice);
+      if (this.params.ai) this.showDebug(u, choice);
       if (choice.idle || (!choice.moveTo && choice.action.type !== 'ability')) {
         this.hideDebug();
         break;
       }
       const v = this.views.get(u.id) as UnitView;
-      this.setCursor(u.x, u.y);
+      await this.setCursor(u.x, u.y);
       await this.delay(140);
       if (choice.moveTo) {
         const path = findPath(this.state, u, choice.moveTo);
@@ -895,7 +985,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         this.setCursor(u.x, u.y);
       }
       if (choice.action.type === 'ability' && !u.knockedOut) {
-        if (choice.target) this.setCursor(choice.target.x, choice.target.y);
+        // Show the actor and its target together, if they fit; the camera stays put if they are already in view.
+        if (choice.target) await this.scrollTo([{ x: u.x, y: u.y }, choice.target]);
         await this.perform(u.id, choice.action);
       }
       await this.delay(120);
@@ -921,7 +1012,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     for (const l of this.levelUpLines(m)) await this.sayText(l);
     if (m.waves.length) {
       this.syncAll();
-      await this.sayText('Reinforcements arrive!');
+      await this.sayText(textOf('battle.reinforcements'));
     }
     await this.unitsDown(m.zoneHits.filter((t) => t.knockedOut).map((t) => t.unitId));
     this.syncAll();
@@ -984,14 +1075,14 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.clearOverlays();
     this.setCursor(u.x, u.y);
     const entries: { id: 'move' | 'ability' | 'item' | 'wait' | 'autowin'; item: MenuItem }[] = [];
-    if (!turn.moved) entries.push({ id: 'move', item: { label: 'Move' } });
+    if (!turn.moved) entries.push({ id: 'move', item: { label: textOf('battle.cmd.move') } });
     if (!turn.acted) {
-      entries.push({ id: 'ability', item: { label: 'Ability' } });
+      entries.push({ id: 'ability', item: { label: textOf('battle.cmd.ability') } });
       const stock = Object.values(this.state.bag).some((n) => n > 0);
-      entries.push({ id: 'item', item: { label: 'Item', disabled: !stock } });
+      entries.push({ id: 'item', item: { label: textOf('battle.cmd.item'), disabled: !stock } });
     }
-    entries.push({ id: 'wait', item: { label: 'Wait' } });
-    if (devWinEnabled(this.params.debug)) entries.push({ id: 'autowin', item: { label: 'Auto win (dev)' } }); // dev mode only (Q-32)
+    entries.push({ id: 'wait', item: { label: textOf('battle.cmd.wait') } });
+    if (devWinEnabled(this.params.debug)) entries.push({ id: 'autowin', item: { label: textOf('battle.cmd.autowin') } }); // dev mode only (Q-32)
     this.mode = 'menu';
     this.menu = this.makeMenu(entries.map((e) => e.item), {
       startIndex: Math.min(startIndex, entries.length - 1),
@@ -1020,7 +1111,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       this.reach = reachableTiles(this.state, u).filter((t) => !(t.x === u.x && t.y === u.y));
       this.drawOverlays();
       this.mode = 'move';
-      this.setHelp('Pick a blue tile. A: go, B: back');
+      this.setHelp(textOf('battle.hint.move'));
       this.setCursor(u.x, u.y);
       return;
     }
@@ -1041,8 +1132,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     return u.abilities.map((aid) => {
       const def = getAbility(aid);
       const gate = gateError(u, def, !!this.state.turn?.moved);
-      const reason = gate ?? (u.mana < def.cost ? 'Not enough MP' : validTargets(this.state, u.id, aid).length === 0 ? 'No target in range' : null);
-      return { def, reason, item: { label: def.name, detail: def.cost ? `${def.cost}MP` : 'free', disabled: reason !== null } };
+      const reason = gate ?? (u.mana < def.cost ? textOf('battle.no-mp') : validTargets(this.state, u.id, aid).length === 0 ? textOf('battle.no-target') : null);
+      return { def, reason, item: { label: def.name, detail: def.cost ? `${def.cost}MP` : textOf('battle.free'), disabled: reason !== null } };
     });
   }
 
@@ -1069,7 +1160,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.aimTiles = validTargets(this.state, u.id, def.id);
     this.drawOverlays();
     this.mode = 'aim';
-    this.setHelp(`${def.name}: A to use, B to go back`);
+    this.setHelp(textOf('battle.hint.aim', { ability: def.name }));
     // start on the legal tile that would hit the most enemies, nearest first
     let best = this.aimTiles[0];
     let bestScore = -1;
@@ -1095,7 +1186,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         const verb = getAbility(this.pendingAbility).verb;
         const friends = verb === 'damage' || verb === 'debuff' ? p.allyIds.map(this.nameOf) : [];
         if (friends.length) {
-          this.setHelp(`WARNING: hits ${friends.join(', ')}!`, p.allyIds.includes(u.id) ? UiColor.red : UiColor.orange);
+          this.setHelp(textOf('battle.warning-friendly', { names: friends.join(', ') }), p.allyIds.includes(u.id) ? UiColor.red : UiColor.orange);
           this.drawOverlays();
           return;
         }
@@ -1130,7 +1221,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       .map((v) => ({ x: v.x, y: v.y }));
     this.drawOverlays();
     this.mode = 'itemTarget';
-    this.setHelp(douse ? 'Pick an adjacent enemy that regenerates' : 'Pick yourself or an adjacent ally');
+    this.setHelp(textOf(douse ? 'battle.hint.douse' : 'battle.hint.item'));
     this.setCursor(u.x, u.y);
   }
 
@@ -1200,11 +1291,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const at = (list: Point[]) => list.some((t) => t.x === this.cur.x && t.y === this.cur.y);
     if (this.mode === 'move') {
       if (this.cur.x === u.x && this.cur.y === u.y) return this.openCommand(this.cmdIndex);
-      if (!at(this.reach)) return this.flashMsg('Out of reach');
+      if (!at(this.reach)) return this.flashMsg(textOf('battle.out-of-reach'));
       const dest = { ...this.cur };
       const path = findPath(this.state, u, dest);
       const moved = path ? moveUnit(this.state, u.id, dest, this.rng) : null;
-      if (!path || !moved?.ok) return this.flashMsg('Cannot go there');
+      if (!path || !moved?.ok) return this.flashMsg(textOf('battle.cannot-go'));
       this.mode = 'busy';
       this.clearOverlays();
       void this.walk(this.views.get(u.id) as UnitView, path, 90)
@@ -1215,13 +1306,13 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
           else this.openCommand(0);
         });
     } else if (this.mode === 'aim') {
-      if (!at(this.aimTiles) || !this.pendingAbility) return this.flashMsg('Not a valid target');
+      if (!at(this.aimTiles) || !this.pendingAbility) return this.flashMsg(textOf('battle.bad-target'));
       const aim = { ...this.cur };
       const aid = this.pendingAbility;
       this.runHeroAction(() => this.perform(u.id, { type: 'ability', abilityId: aid, target: aim }), () => this.updateAimPreview());
     } else if (this.mode === 'itemTarget') {
       const target = this.subjectAt(this.cur);
-      if (!at(this.itemTiles) || !target || !this.pendingItem) return this.flashMsg(this.pendingItem && getItem(this.pendingItem).douse ? 'Pick an adjacent enemy that regenerates' : 'Pick yourself or an adjacent ally');
+      if (!at(this.itemTiles) || !target || !this.pendingItem) return this.flashMsg(textOf(this.pendingItem && getItem(this.pendingItem).douse ? 'battle.hint.douse' : 'battle.hint.item'));
       const item = this.pendingItem;
       this.runHeroAction(() => this.perform(u.id, { type: 'item', itemId: item, targetId: target.id }), () => undefined);
     }
@@ -1234,7 +1325,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       if (!this.alive) return;
       if (!r.ok) {
         this.mode = prev;
-        this.flashMsg(r.error ?? 'Cannot do that');
+        this.flashMsg(r.error ?? textOf('battle.cannot'));
         onFail();
         return;
       }
@@ -1267,7 +1358,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     await this.delay(700);
 
     const heroes = s.units.filter((u) => u.side === 'hero').map((u) => u.name);
-    const partyName = heroes.length <= 2 ? heroes.join(' and ') : 'The party';
+    const partyName = heroes.length <= 2 ? heroes.join(' and ') : textOf('battle.party');
     if (outcome === 'victory') {
       audio.stopMusic();
       const fanfare = campaign().manifest.music?.victory;
@@ -1275,6 +1366,9 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     }
     const lines = this.log.resultLines(outcome, partyName, c.drops, (id) => getItem(id).name);
     await this.sayAll(lines);
+    // The victory scene plays here, on the battle map, before the screen leaves it (note 19). The field's `victory` event follows on arrival.
+    if (outcome === 'victory') await this.story({ on: 'victoryScene', encounter: this.encounterId });
+    if (!this.alive) return;
     const back: FieldData = { battle: { encounterId: this.encounterId, outcome } };
     fadeTo(this, SceneKey.Field, back, 300);
   }
@@ -1303,7 +1397,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   async ask(line: UiLine, choices: string[]): Promise<number> {
     await this.msgChain;
-    return askDialogue(this, line, choices);
+    return askDialogue(this, line, choices, {}, { focus: this.dialogueFocus });
   }
 
   wait(ms: number): Promise<void> {
@@ -1330,28 +1424,90 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     takeWaveReports(this.state);
     if (!units.length) return;
     this.syncAll();
-    await this.sayText(units.length > 1 ? 'Reinforcements arrive!' : `${units[0].name} joins the fight!`);
+    await this.sayText(this.arrivalText(units.map((u) => u.id)));
   }
 
   private async storyReveal(tag: string): Promise<void> {
     const ids = revealTag(this.state, tag);
     if (!ids.length) return;
     this.syncAll();
-    for (const id of ids) await this.sayText(`${this.nameOf(id)} is revealed!`);
+    for (const id of ids) await this.sayText(textOf('battle.revealed', { name: this.nameOf(id) }));
+  }
+
+  /** The `stage` action: every move starts together; resolves when the slowest ends. The camera first frames where the actors are and where they go. */
+  private async storyStage(moves: StageMove[]): Promise<void> {
+    const actors = moves.map((m) => ({ m, a: this.stageActor(m.actor) }));
+    const marks: Point[] = [];
+    for (const { m, a } of actors) {
+      if (!a) continue;
+      marks.push(a.tile);
+      if (m.to && m.to.x >= 0 && m.to.y >= 0 && m.to.x < this.state.width && m.to.y < this.state.height) marks.push(m.to);
+    }
+    this.sceneFocus = actors.find((x) => x.a)?.a?.sprite ?? this.sceneFocus;
+    if (marks.length) await this.scrollTo(marks);
+    await Promise.all(actors.map(({ m, a }) => (a ? this.stageOne(m, a) : Promise.resolve())));
+    this.syncAll();
+  }
+
+  private stageActor(name: string): { sprite: Phaser.GameObjects.Sprite; tile: Point; view?: UnitView } | null {
+    const prop = this.propSprites.get(name);
+    if (prop) return { sprite: prop, tile: { x: Math.floor(prop.x / TILE), y: Math.floor((prop.y - GRID_Y) / TILE) } };
+    const unit = this.state.units.find((u) => u.tag === name) ?? this.state.units.find((u) => u.id === name);
+    const view = unit && this.views.get(unit.id);
+    return view ? { sprite: view.sprite, tile: { x: view.unit.x, y: view.unit.y }, view } : null;
+  }
+
+  private async stageOne(m: StageMove, a: NonNullable<ReturnType<BattleScene['stageActor']>>): Promise<void> {
+    const ms = m.ms ?? 500;
+    const s = a.sprite;
+    if (m.pose && !a.view) await this.tween({ targets: s, angle: m.pose === 'upright' ? 0 : 90, duration: ms, ease: 'Power2' });
+    if (!this.alive || (!m.to && !m.exit)) return;
+    const v = a.view;
+    const unitLift = v && this.isFlyer(v.unit) ? FLYER_LIFT : 0;
+    // A prop is centred on its tile (it lay on its side); a unit stands with its feet on the tile's lower edge.
+    const cx = (tx: number) => tilePx(tx) + HALF;
+    const cy = (ty: number) => (v ? tilePy(ty) + TILE - unitLift : tilePy(ty) + HALF + 1);
+    let x = s.x;
+    let y = s.y;
+    if (m.to) {
+      x = cx(m.to.x);
+      y = cy(m.to.y);
+    } else if (m.exit === 'left') x = -TILE;
+    else if (m.exit === 'right') x = (this.state.width + 1) * TILE;
+    else if (m.exit === 'up') y = GRID_Y - TILE;
+    else if (m.exit === 'down') y = GRID_Y + (this.state.height + 1) * TILE;
+    if (v) {
+      v.moving = true;
+      v.facing = this.dirTo({ x: s.x, y: s.y }, { x, y });
+      v.sprite.setFrame(mapFrameIndex(`${v.facing}0` as MapFrame));
+    }
+    await this.tween({ targets: s, x, y, duration: ms, ease: 'Power1' });
+    if (!this.alive) return;
+    if (m.exit) {
+      s.setVisible(false);
+      if (v) v.unit.fled = true;
+    } else if (v && m.to) {
+      v.unit.x = m.to.x;
+      v.unit.y = m.to.y;
+    }
+    if (v) {
+      v.moving = false;
+      if (!m.exit) this.place(v, v.unit.x, v.unit.y);
+    }
   }
 
   private async storyApplyCondition(tag: string, condition: string, turns: number): Promise<void> {
     const ids = conditionTag(this.state, tag, condition, turns);
     if (!ids.length) return;
     this.syncAll();
-    for (const id of ids) await this.sayText(`${this.nameOf(id)} is ${getCondition(condition).name}!`);
+    for (const id of ids) await this.sayText(textOf('battle.cond-now', { name: this.nameOf(id), condition: getCondition(condition).name }));
   }
 
   private async storyDefeatTag(tag: string): Promise<void> {
     const ids = defeatTag(this.state, tag);
     if (!ids.length) return;
     this.syncAll();
-    for (const id of ids) await this.sayText(`${this.nameOf(id)} collapses!`);
+    for (const id of ids) await this.sayText(textOf('battle.collapses', { name: this.nameOf(id) }));
     checkOutcome(this.state);
     await this.showWaveReports();
   }
@@ -1361,6 +1517,6 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const reports = takeWaveReports(this.state);
     if (!reports.length) return;
     this.syncAll();
-    for (const w of reports) await this.sayText(w.unitIds.length > 1 ? 'Reinforcements arrive!' : `${this.nameOf(w.unitIds[0])} joins the fight!`);
+    for (const w of reports) await this.sayText(this.arrivalText(w.unitIds));
   }
 }

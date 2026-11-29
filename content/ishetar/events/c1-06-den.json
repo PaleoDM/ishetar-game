@@ -27,10 +27,6 @@
         "dialogue": "c1-den-enter"
       },
       {
-        "do": "say",
-        "dialogue": "c1-den-intro"
-      },
-      {
         "do": "startBattle",
         "encounter": "hellhound-den"
       }
@@ -85,10 +81,6 @@
     },
     "actions": [
       {
-        "do": "say",
-        "dialogue": "c1-den-win"
-      },
-      {
         "do": "giveItem",
         "item": "hound-heart",
         "count": 2
@@ -96,6 +88,32 @@
       {
         "do": "setFlag",
         "flag": "den_cleared"
+      }
+    ]
+  },
+  {
+    "id": "c1-b2-intro",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "hellhound-den"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-den-intro"
+      }
+    ]
+  },
+  {
+    "id": "c1-b2-scene",
+    "trigger": {
+      "on": "victoryScene",
+      "encounter": "hellhound-den"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-den-win"
       }
     ]
   }

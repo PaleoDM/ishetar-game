@@ -49,10 +49,6 @@
         "spot": "gate-outside"
       },
       {
-        "do": "say",
-        "dialogue": "c1-gate-intro"
-      },
-      {
         "do": "startBattle",
         "encounter": "south-gate"
       }

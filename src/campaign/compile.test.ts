@@ -123,6 +123,18 @@ describe('validation errors', () => {
     expect(r.warnings.join('\n')).toContain('awake is ignored (D-196)');
   });
 
+  it('stage and victoryScene are battle-only and checked', () => {
+    const stage = (moves: unknown[], trigger: unknown = { on: 'victoryScene', encounter: 'test-scene' }) =>
+      compileWith((f) => f['events/test-scene.json'].push({ id: 'stage-test', trigger, actions: [{ do: 'stage', moves }] }));
+    expect(stage([{ actor: 'sage-lying', pose: 'upright' }]).errors).toEqual([]);
+    expect(stage([{ actor: 'gloom', exit: 'right' }]).errors).toEqual([]); // an enemy tag
+    expect(stage([{ actor: 'wren', to: { x: 3, y: 3 } }]).errors).toEqual([]); // a hero
+    expect(stage([{ actor: 'sage-lying', pose: 'upright' }], { on: 'enterMap', map: 'outskirts' }).errors.join('\n')).toMatch(/only allowed in a battle event|not allowed/);
+    expect(stage([{ actor: 'nobody-here' }]).errors.join('\n')).toContain('needs a "pose"');
+    expect(stage([{ actor: 'sage-lying', to: { x: 1, y: 1 }, exit: 'left' }]).errors.join('\n')).toContain('"to" or "exit", not both');
+    expect(stage([{ actor: 'Ghost', pose: 'upright' }]).errors.join('\n')).toContain('unknown actor "Ghost"');
+  });
+
   it('warns when an event can never run (shadowed by an unconditional one with the same trigger)', () => {
     const r = compileWith((f) => f['events/outskirts.json'].push({ id: 'sign-again', trigger: { on: 'interact', map: 'outskirts', entity: 'sign' }, actions: [{ do: 'say', lines: [{ text: 'x' }] }] }));
     expect(r.errors).toEqual([]);

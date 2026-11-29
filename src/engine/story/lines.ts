@@ -8,6 +8,8 @@ import { heroArtId, session, type Session } from '../session';
 import { expandRef, fillVars, heroNameOf } from '../text';
 
 export interface UiLine {
+  /** The raw speaker id (an npc or a hero), so the scene can find the speaker on screen (D-194). */
+  who?: string;
   speaker?: string;
   portrait?: string;
   text: string;
@@ -25,6 +27,7 @@ export function resolveLine(l: DialogueLine): UiLine {
   const c = campaign();
   const out: UiLine = { text: fillTokens(l.text) };
   if (l.speaker) {
+    out.who = l.speaker;
     const npc = c.npcs[l.speaker];
     const hero = c.heroes[l.speaker];
     out.speaker = npc?.name ?? hero?.name ?? l.speaker;

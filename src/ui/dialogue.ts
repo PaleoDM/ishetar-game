@@ -10,7 +10,17 @@ import { PixelText, UI_DEPTH, UiColor } from './text';
 import { UiWindow } from './window';
 import { wrapText } from './wrap';
 
+/** A rectangle in native screen pixels (the camera's scroll already taken off). */
+export interface ScreenRect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 export interface DialogueLine {
+  /** Who is talking, by id, so the scene can find them on screen (see `DialogueOptions.focus`). Not shown. */
+  who?: string;
   speaker?: string;
   /** A portrait texture key from art/keys.ts PortraitKey (32x32 *Large keys). */
   portrait?: string;
@@ -18,12 +28,35 @@ export interface DialogueLine {
 }
 
 /**
+ * Options the scene gives the box (D-194, SF2's rule): `focus` says where the line's speaker, or the scene's focus when nobody
+ * in particular is speaking, is on screen. The box (and its portrait frame) then sits where it hides nobody: it flips to the top
+ * when the focus is in the lower part of the view, and its portrait goes to the other side if the first side would cover the focus.
+ * No focus (a title or menu screen): the box sits at the bottom as always.
+ */
+export interface DialogueOptions {
+  focus?: (line: DialogueLine) => ScreenRect | null;
+}
+
+/** What the box is covering right now, for the QA gate's "the speaker is never under the box" check (src/platform/qa.ts reads it in the page). */
+export interface DialogueDebug {
+  pos: 'top' | 'bottom';
+  /** The box and the portrait frame, if any. */
+  covers: ScreenRect[];
+  focus: ScreenRect | null;
+  speaker: string | null;
+}
+
+const overlap = (a: ScreenRect, b: ScreenRect): number => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+/** How much of the focus the covers hide, in pixels squared. */
+export const hiddenArea = (focus: ScreenRect, covers: ScreenRect[]): number => covers.reduce((n, c) => n + overlap(focus, c), 0);
+
+/**
  * Bottom-of-screen dialogue box with typewriter text. A/confirm finishes the line,
  * then advances. Resolves when the last line is dismissed, then destroys itself.
  * Long lines are word-wrapped to the box and split into extra pages automatically.
  */
-export function showDialogue(scene: Phaser.Scene, lines: DialogueLine[]): Promise<void> {
-  return runDialogue(scene, lines).then(() => undefined);
+export function showDialogue(scene: Phaser.Scene, lines: DialogueLine[], dopts: DialogueOptions = {}): Promise<void> {
+  return runDialogue(scene, lines, undefined, {}, dopts).then(() => undefined);
 }
 
 /**
@@ -33,9 +66,9 @@ export function showDialogue(scene: Phaser.Scene, lines: DialogueLine[]): Promis
  * or `opts.cancel` when given (a destructive question lists the safe answer first and cancels to it).
  * `opts.start` is the index the cursor starts on.
  */
-export function askDialogue(scene: Phaser.Scene, line: DialogueLine | string, choices: string[] = ['Yes', 'No'], opts: { cancel?: number; start?: number } = {}): Promise<number> {
+export function askDialogue(scene: Phaser.Scene, line: DialogueLine | string, choices: string[] = ['Yes', 'No'], opts: { cancel?: number; start?: number } = {}, dopts: DialogueOptions = {}): Promise<number> {
   const l = typeof line === 'string' ? { text: line } : line;
-  return runDialogue(scene, [l], choices.length ? choices : ['OK'], opts);
+  return runDialogue(scene, [l], choices.length ? choices : ['OK'], opts, dopts);
 }
 
 /**
@@ -51,23 +84,26 @@ export function setTypingSpeed(provider: () => number): void {
 const DLG_W = NATIVE_WIDTH - 8;
 const DLG_H = 52;
 
-function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: string[], opts: { cancel?: number; start?: number } = {}): Promise<number> {
+function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: string[], opts: { cancel?: number; start?: number } = {}, dopts: DialogueOptions = {}): Promise<number> {
   return new Promise((resolve) => {
     const W = DLG_W;
     const H = DLG_H;
-    const boxY = NATIVE_HEIGHT - H - 4;
+    const BOTTOM_Y = NATIVE_HEIGHT - H - 4;
+    const TOP_Y = 4;
+    let boxY = BOTTOM_Y;
     const box = new UiWindow(scene, 4, boxY, W, H);
     box.setDepth(UI_DEPTH + 20);
 
     // Portrait frame (D-098: 48x64, Shining Force II's): it stands on the box's top-left corner, above the text,
     // so the box keeps its height. Dark outer line, light bevel, then the portrait.
-    const PX = 6;
-    const PY = -(PORTRAIT_H + 6);
+    // At the top of the screen the frame hangs below the box, and on the right corner it can sit on either side (see placeBox).
+    let PX = 6;
+    let PY = -(PORTRAIT_H + 6);
     const pFrame = scene.add.graphics();
-    pFrame.fillStyle(C.winInk).fillRect(PX, PY, PORTRAIT_W + 4, PORTRAIT_H + 4);
-    pFrame.fillStyle(C.winLt).fillRect(PX + 1, PY + 1, PORTRAIT_W + 2, PORTRAIT_H + 2);
-    pFrame.fillStyle(C.winMid).fillRect(PX + 2, PY + 2, PORTRAIT_W + 1, PORTRAIT_H + 1);
-    pFrame.fillStyle(C.winDeep).fillRect(PX + 2, PY + 2, PORTRAIT_W, PORTRAIT_H);
+    pFrame.fillStyle(C.winInk).fillRect(0, 0, PORTRAIT_W + 4, PORTRAIT_H + 4);
+    pFrame.fillStyle(C.winLt).fillRect(1, 1, PORTRAIT_W + 2, PORTRAIT_H + 2);
+    pFrame.fillStyle(C.winMid).fillRect(2, 2, PORTRAIT_W + 1, PORTRAIT_H + 1);
+    pFrame.fillStyle(C.winDeep).fillRect(2, 2, PORTRAIT_W, PORTRAIT_H);
     box.add(pFrame);
 
     const name = new PixelText(scene, 0, 7, '', { color: UiColor.gold });
@@ -84,7 +120,7 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
     let portrait: Phaser.GameObjects.Image | undefined;
     let portraitKey: string | undefined;
     let animTick = 0;
-    type Page = { speaker?: string; portrait?: string; text: string };
+    type Page = { who?: string; speaker?: string; portrait?: string; text: string; line?: DialogueLine };
     const pages: Page[] = [];
     for (const line of lines) {
       const hasPortrait = !!(line.portrait && scene.textures.exists(line.portrait));
@@ -92,7 +128,7 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
       const maxLines = line.speaker ? 3 : 4;
       const wrapped = wrapText(line.text, W - tx - 8).split('\n');
       for (let i = 0; i < wrapped.length; i += maxLines) {
-        pages.push({ speaker: line.speaker, portrait: hasPortrait ? line.portrait : undefined, text: wrapped.slice(i, i + maxLines).join('\n') });
+        pages.push({ who: line.who, speaker: line.speaker, portrait: hasPortrait ? line.portrait : undefined, text: wrapped.slice(i, i + maxLines).join('\n'), line });
       }
     }
     if (pages.length === 0) pages.push({ text: '' });
@@ -115,6 +151,7 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
       timer.remove();
       menu?.destroy();
       box.destroy();
+      if (typeof window !== 'undefined') (window as unknown as { __dialogue?: DialogueDebug | null }).__dialogue = null;
       resolve(result);
     };
     // Question mode: once the last page is fully shown, the choices open above the box corner.
@@ -122,7 +159,7 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
       if (!choices || menu || finished) return;
       const width = Math.max(...choices.map((c) => c.length)) * FONT_CELL_W + 26;
       const height = choices.length * Menu.ROW_H + UiWindow.PAD * 2;
-      menu = new Menu(scene, 4 + W - width, boxY - height, choices.map((label) => ({ label })), {
+      menu = new Menu(scene, 4 + W - width, boxY === TOP_Y ? boxY + H : boxY - height, choices.map((label) => ({ label })), {
         width,
         startIndex: opts.start,
         onSelect: (k) => finish(k),
@@ -193,8 +230,51 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
         animatePortrait();
       };
     });
+    // Where the box goes for this page (D-194): the bottom unless that hides the speaker (or the scene's focus), then the top; the portrait frame
+    // tries the left corner first and the right one next. The first arrangement that hides nothing wins, else the one that hides least.
+    const placeBox = (page: Page) => {
+      const focus = page.line && dopts.focus ? dopts.focus(page.line) : null;
+      const hasPortrait = !!page.portrait;
+      const arrangements: { top: boolean; right: boolean }[] = [
+        { top: false, right: false },
+        { top: true, right: false },
+        { top: false, right: true },
+        { top: true, right: true },
+      ];
+      const coversOf = (a: { top: boolean; right: boolean }): ScreenRect[] => {
+        const y = a.top ? TOP_Y : BOTTOM_Y;
+        const out: ScreenRect[] = [{ x: 4, y, w: W, h: H }];
+        if (hasPortrait) {
+          const fx = a.right ? 4 + W - 6 - (PORTRAIT_W + 4) : 4 + 6;
+          const fy = a.top ? y + H + 2 : y - (PORTRAIT_H + 6);
+          out.push({ x: fx, y: fy, w: PORTRAIT_W + 4, h: PORTRAIT_H + 4 });
+        }
+        return out;
+      };
+      let best = arrangements[0];
+      if (focus) {
+        let bestHidden = Infinity;
+        for (const a of arrangements) {
+          if (!hasPortrait && a.right) continue;
+          const hidden = hiddenArea(focus, coversOf(a));
+          if (hidden < bestHidden) {
+            bestHidden = hidden;
+            best = a;
+          }
+          if (hidden === 0) break;
+        }
+      }
+      boxY = best.top ? TOP_Y : BOTTOM_Y;
+      box.setY(boxY);
+      PX = best.right ? W - 6 - (PORTRAIT_W + 4) : 6;
+      PY = best.top ? H + 2 : -(PORTRAIT_H + 6);
+      pFrame.setPosition(PX, PY);
+      const covers = coversOf(best);
+      if (typeof window !== 'undefined') (window as unknown as { __dialogue?: DialogueDebug | null }).__dialogue = { pos: best.top ? 'top' : 'bottom', covers, focus, speaker: page.speaker ?? page.who ?? null };
+    };
     const render = () => {
       const page = pages[i];
+      placeBox(page);
       portrait?.destroy();
       portrait = undefined;
       portraitKey = undefined;

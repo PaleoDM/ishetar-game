@@ -1,0 +1,75 @@
+[
+  {
+    "id": "test-scene-intro",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "test-scene"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Test",
+            "text": "A scene before initiative: the Sage lies in the road."
+          }
+        ]
+      },
+      {
+        "do": "stage",
+        "moves": [
+          {
+            "actor": "sage-lying",
+            "pose": "upright",
+            "ms": 500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-scene-victory-scene",
+    "trigger": {
+      "on": "victoryScene",
+      "encounter": "test-scene"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Test",
+            "text": "The Sage walks along the row, then leaves."
+          }
+        ]
+      },
+      {
+        "do": "stage",
+        "moves": [
+          {
+            "actor": "sage-lying",
+            "to": {
+              "x": 4,
+              "y": 1
+            },
+            "ms": 800
+          }
+        ]
+      },
+      {
+        "do": "wait",
+        "ms": 300
+      },
+      {
+        "do": "stage",
+        "moves": [
+          {
+            "actor": "sage-lying",
+            "exit": "left",
+            "ms": 1500
+          }
+        ]
+      }
+    ]
+  }
+]

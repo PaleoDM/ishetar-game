@@ -13,10 +13,6 @@
     },
     "actions": [
       {
-        "do": "say",
-        "dialogue": "c1-maple-ritual"
-      },
-      {
         "do": "startBattle",
         "encounter": "maple-tree"
       }
@@ -54,10 +50,6 @@
         "count": 2
       },
       {
-        "do": "say",
-        "dialogue": "c1-maple-win"
-      },
-      {
         "do": "warp",
         "map": "ishetar-town",
         "spot": "east-gate",
@@ -74,6 +66,32 @@
       {
         "do": "setFlag",
         "flag": "ch1_done"
+      }
+    ]
+  },
+  {
+    "id": "c1-maple-intro",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "maple-tree"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-maple-ritual"
+      }
+    ]
+  },
+  {
+    "id": "c1-maple-scene",
+    "trigger": {
+      "on": "victoryScene",
+      "encounter": "maple-tree"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-maple-win"
       }
     ]
   }
