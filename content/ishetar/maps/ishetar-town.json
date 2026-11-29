@@ -119,21 +119,11 @@
       "id": "vespa",
       "kind": "npc",
       "at": {
-        "x": 9,
-        "y": 6
+        "x": 12,
+        "y": 20
       },
       "facing": "left",
-      "npc": "vespa",
-      "when": {
-        "any": [
-          {
-            "flag": "ch2_started"
-          },
-          {
-            "flag": "ch2_done"
-          }
-        ]
-      }
+      "npc": "vespa"
     },
     {
       "id": "rowena",
@@ -1154,25 +1144,6 @@
       }
     },
     {
-      "id": "maple-tree",
-      "kind": "object",
-      "art": "offering",
-      "at": {
-        "x": 28,
-        "y": 10
-      },
-      "when": {
-        "all": [
-          {
-            "notFlag": "ch2_started"
-          },
-          {
-            "notFlag": "ch2_done"
-          }
-        ]
-      }
-    },
-    {
       "id": "well",
       "kind": "object",
       "art": "well",
@@ -1358,8 +1329,8 @@
       "facing": "left"
     },
     "vespa": {
-      "x": 9,
-      "y": 6,
+      "x": 12,
+      "y": 20,
       "facing": "left"
     },
     "rowena": {

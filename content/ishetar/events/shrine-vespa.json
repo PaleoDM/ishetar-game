@@ -1,12 +1,21 @@
 [
   {
+    "id": "vespa-gatekeeper",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "vespa"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "vespa-gatekeeper"
+      }
+    ]
+  },
+  {
     "id": "shrine-vespa-rest",
     "triggers": [
-      {
-        "on": "interact",
-        "map": "ishetar-town",
-        "entity": "vespa"
-      },
       {
         "on": "interact",
         "map": "ishetar-town",

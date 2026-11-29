@@ -3,10 +3,10 @@
     "id": "c1-den-enter",
     "trigger": {
       "on": "step",
-      "map": "shrine-road",
+      "map": "world-map",
       "tiles": [
         {
-          "x": 19,
+          "x": 15,
           "y": 20
         }
       ]
@@ -40,10 +40,10 @@
     "id": "c1-den-cleared",
     "trigger": {
       "on": "step",
-      "map": "shrine-road",
+      "map": "world-map",
       "tiles": [
         {
-          "x": 19,
+          "x": 15,
           "y": 20
         }
       ]
@@ -62,10 +62,10 @@
     "id": "c1-den-sealed",
     "trigger": {
       "on": "step",
-      "map": "shrine-road",
+      "map": "world-map",
       "tiles": [
         {
-          "x": 19,
+          "x": 15,
           "y": 20
         }
       ]

@@ -51,11 +51,8 @@
     "id": "vespa",
     "name": "Keeper Vespa",
     "art": "vespa",
-    "services": [
-      "rest",
-      "save"
-    ],
-    "description": "Keeper of the lighthouse and its temple of Pelor. The shrine where the party rests and saves."
+    "services": [],
+    "description": "Keeper of the Gatekeeper's rites. She stands by the south-west houses and has one thing to say."
   },
   {
     "id": "minor-key",

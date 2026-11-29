@@ -133,7 +133,7 @@
     "actions": [
       {
         "do": "warp",
-        "map": "shrine-road",
+        "map": "world-map",
         "spot": "from-town"
       }
     ]

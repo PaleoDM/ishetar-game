@@ -1,0 +1,110 @@
+{
+  "id": "world-map",
+  "name": "The Ishetar Coast",
+  "music": "overland",
+  "kind": "overland",
+  "rows": [
+    "~~~~-;RRR=RRRRRRTTTTTTTT",
+    "~~~~-;RRR=RRRRRRTTTTTTTT",
+    "~~~~-;R.==....RTTTTTTTTT",
+    "~~~~-;R.==.ff..RTTTTTTTT",
+    "~~~~-;R.=f.....RRTTTTTTT",
+    "~~~~-;Rf=.f.....RRTTTTTT",
+    "~~~~-;R.=...,....RRRTTTT",
+    "~~-;;...=....f....RRRTTT",
+    "~~-;;..f=,.........RRTTT",
+    "~~-;;...=..f........RRRR",
+    "~~-;;...=...f......RRRRR",
+    "~~-RRRR,=..........RRRRR",
+    "~~-RRRR.=..,.,....RRRRRR",
+    "~~-;sss==.f.........RRRR",
+    "~~-;sss=.....f......RRRR",
+    "~~-;;===.f,.f.......RRRR",
+    "~~-;;==.,..........RRRRR",
+    "~~-RR.=.TTTTTTTTTTTRRRRR",
+    "~~-RR.=.TTTTTTTTTTRRRRRR",
+    "~~-RR==.TTTTTTTTTTRRRRRR",
+    "~~-;;=....TT...cXRRRRRRR",
+    "~~-;;=....TT...cXRRRRRRR",
+    "~~-HH::.........RRRRRRRR",
+    "~~-II::.........RRRRRRRR"
+  ],
+  "entities": [
+    {
+      "id": "ogre-toll",
+      "kind": "marker",
+      "art": "ogre",
+      "at": {
+        "x": 6,
+        "y": 18
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "o1_cleared"
+      }
+    },
+    {
+      "id": "quetzi-shrine",
+      "kind": "object",
+      "art": "shrine",
+      "at": {
+        "x": 5,
+        "y": 13
+      }
+    },
+    {
+      "id": "den-mouth-rock",
+      "kind": "object",
+      "art": "cave-mouth",
+      "at": {
+        "x": 15,
+        "y": 21
+      }
+    },
+    {
+      "id": "maple-tree",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 12,
+        "y": 21
+      }
+    },
+    {
+      "id": "red-vale-sign",
+      "kind": "object",
+      "art": "sign",
+      "at": {
+        "x": 9,
+        "y": 0
+      }
+    }
+  ],
+  "spots": {
+    "from-town": {
+      "x": 5,
+      "y": 21,
+      "facing": "up"
+    },
+    "to-town": {
+      "x": 5,
+      "y": 23,
+      "facing": "down"
+    },
+    "shrine-front": {
+      "x": 5,
+      "y": 14,
+      "facing": "up"
+    },
+    "red-vale-back": {
+      "x": 8,
+      "y": 4,
+      "facing": "down"
+    },
+    "paths-front": {
+      "x": 6,
+      "y": 19,
+      "facing": "up"
+    }
+  }
+}

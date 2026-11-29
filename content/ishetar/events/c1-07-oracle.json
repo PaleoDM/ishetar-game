@@ -3,15 +3,27 @@
     "id": "c1-oracle-go",
     "trigger": {
       "on": "step",
-      "map": "shrine-road",
+      "map": "world-map",
       "tiles": [
         {
-          "x": 11,
-          "y": 5
+          "x": 4,
+          "y": 13
         },
         {
-          "x": 12,
-          "y": 5
+          "x": 6,
+          "y": 13
+        },
+        {
+          "x": 4,
+          "y": 14
+        },
+        {
+          "x": 5,
+          "y": 14
+        },
+        {
+          "x": 6,
+          "y": 14
         }
       ]
     },
@@ -19,6 +31,10 @@
       "notFlag": "oracle_cleared"
     },
     "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-world-shrine"
+      },
       {
         "do": "say",
         "dialogue": "c1-shrine-intro"
@@ -33,15 +49,27 @@
     "id": "c1-oracle-cleared",
     "trigger": {
       "on": "step",
-      "map": "shrine-road",
+      "map": "world-map",
       "tiles": [
         {
-          "x": 11,
-          "y": 5
+          "x": 4,
+          "y": 13
         },
         {
-          "x": 12,
-          "y": 5
+          "x": 6,
+          "y": 13
+        },
+        {
+          "x": 4,
+          "y": 14
+        },
+        {
+          "x": 5,
+          "y": 14
+        },
+        {
+          "x": 6,
+          "y": 14
         }
       ]
     },

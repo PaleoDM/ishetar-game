@@ -1,11 +1,6 @@
 [
   {
     "id": "c1-maple-ritual",
-    "trigger": {
-      "on": "interact",
-      "map": "ishetar-town",
-      "entity": "maple-tree"
-    },
     "when": {
       "all": [
         {
@@ -25,21 +20,26 @@
         "do": "startBattle",
         "encounter": "maple-tree"
       }
-    ]
+    ],
+    "trigger": {
+      "on": "interact",
+      "map": "world-map",
+      "entity": "maple-tree"
+    }
   },
   {
     "id": "c1-maple-quiet",
-    "trigger": {
-      "on": "interact",
-      "map": "ishetar-town",
-      "entity": "maple-tree"
-    },
     "actions": [
       {
         "do": "say",
         "dialogue": "c1-maple-quiet"
       }
-    ]
+    ],
+    "trigger": {
+      "on": "interact",
+      "map": "world-map",
+      "entity": "maple-tree"
+    }
   },
   {
     "id": "c1-maple-victory",

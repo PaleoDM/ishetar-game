@@ -508,7 +508,7 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 **Vicas:** Lie still. <!-- d:c5-azrael-wakes.5 -->
 
-**Wings of Dawn:** The sun's gift, kept for him since the first fight. At level 6 Azrael can carry it in a slot; Hiccup's temple will fit it in. <!-- d:c5-azrael-wakes.6 -->
+**Wings of Dawn:** The sun's gift, kept for him since the first fight. At level 6 it is his, already slotted in place of his last pick: no trip to the temple needed. <!-- d:c5-azrael-wakes.6 -->
 
 **Narration:** In the ash by the warrior: two Scrolls of Bless, a few potions, and a black glass sting that Rooker pockets, whistling. <!-- d:c5-b10-loot.1 -->
 

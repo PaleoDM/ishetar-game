@@ -129,11 +129,11 @@ describe('Chapter 5 plays start to finish', () => {
     expect(saidHas('Duchess\'s letter is on my desk')).toBe(true); // Chapter 4's line, until the party has rested
     expect(battles).toEqual([]);
     answers = [1]; // "No": nothing starts
-    await fireAt(r, 'ishetar-town', 'interact', 'vespa');
+    await fireAt(r, 'ishetar-town', 'interact', 'shrine');
     expect(session.flags.festival_on).toBeUndefined();
     answers = [0];
     said.length = 0;
-    await fireAt(r, 'ishetar-town', 'interact', 'vespa');
+    await fireAt(r, 'ishetar-town', 'interact', 'shrine');
     expect(services.at(-1)).toBe('save');
     expect(saidHas('hung with lanterns')).toBe(true);
     expect(session.flags.festival_on).toBe(true);

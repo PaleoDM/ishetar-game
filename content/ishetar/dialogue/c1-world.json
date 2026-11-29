@@ -1,0 +1,51 @@
+[
+  {
+    "id": "c1-world-ishetar",
+    "lines": [
+      {
+        "text": "The village of Ishetar lies ahead."
+      },
+      {
+        "text": "Smoke rises gently from the chimneys. Home."
+      }
+    ]
+  },
+  {
+    "id": "c1-world-paths",
+    "lines": [
+      {
+        "text": "These old hunting trails are well worn."
+      },
+      {
+        "text": "But that doesn't mean they're safe..."
+      }
+    ]
+  },
+  {
+    "id": "c1-world-paths-cleared",
+    "lines": [
+      {
+        "text": "The path is now safe, thanks to you!"
+      }
+    ]
+  },
+  {
+    "id": "c1-world-shrine",
+    "lines": [
+      {
+        "text": "You arrive at the ancient shrine on the coastal cliff."
+      },
+      {
+        "text": "It is a sacred place, but something feels terribly wrong..."
+      }
+    ]
+  },
+  {
+    "id": "c1-world-redvale",
+    "lines": [
+      {
+        "text": "This pass leads to the Red Vale. It's much too dangerous!"
+      }
+    ]
+  }
+]

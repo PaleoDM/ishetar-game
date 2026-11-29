@@ -16,6 +16,7 @@ Every dialogue is one `{ "id", "lines" }` object, used through a `say` action. S
 | | `c1-end-*` | The end of the chapter: Rowena, guards, Azzana, Gertrude, the children, Pelor's shrine. |
 | `c1-den.json` | `c1-den-sealed`, `c1-den-enter`, `c1-den-intro`, `c1-den-win`, `c1-den-cleared` | The Hellhound Den. |
 | `c1-maple.json` | `c1-maple-quiet`, `c1-maple-ritual`, `c1-maple-win` | The Old Maple Tree: the sealed description, the ritual, Quetzi wakes. |
-| `shrine-vespa.json` | `shrine-vespa-greet`, `shrine-vespa-rest-done` | Keeper Vespa at Pelor's shrine from Chapter 2 on (not Chapter 1). |
+| `c1-world.json` | `c1-world-ishetar`, `c1-world-paths`, `c1-world-paths-cleared`, `c1-world-shrine`, `c1-world-redvale` | The world map's arrival descriptions (the original's `travel.json` lines) and the cleared line. |
+| `shrine-vespa.json` | `vespa-gatekeeper`, `shrine-vespa-greet`, `shrine-vespa-rest-done` | Keeper Vespa's one Gatekeeper line (in Ishetar from the start, D-189), and the shrine's rest lines from Chapter 2 on. |
 
 Cut from Chapter 1 (in git history): Kivan and the gate scene, Dirty Gerty's plea, the ogre toll, the offering markers and Quetzi's boon, the Thornsong fae, the heart harvest, the elk phase, the captives, the rune of resolve, the five-step surgery, Rowena's meat-cart briefing and the harbor picture.

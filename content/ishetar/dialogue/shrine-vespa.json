@@ -1,5 +1,14 @@
 [
   {
+    "id": "vespa-gatekeeper",
+    "lines": [
+      {
+        "speaker": "vespa",
+        "text": "The Gatekeeper watches over the door between this life and the next. Don't forget your offerings for the departed."
+      }
+    ]
+  },
+  {
     "id": "shrine-vespa-greet",
     "lines": [
       {

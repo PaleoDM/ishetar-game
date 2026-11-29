@@ -290,9 +290,23 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 # Part 4. The Hunting Paths and Quetzi's Shrine (Chapter 1A)
 
-## 14. The ogres on the Hunting Paths <!-- scene:ogres -->
+## 14. The world map: Ishetar and the Red Vale <!-- scene:world-map -->
 
-*Walk the shrine road north and cross the river (any bridge). The ogres stop the party and the ogre battle begins; it ends with the way forward clear.*
+*Out the north gate onto the world map. Walking back onto Ishetar's marker shows the village lines and returns to the north gate; the Red Vale pass at the top turns the party back.*
+
+**Narration:** The village of Ishetar lies ahead. <!-- d:c1-world-ishetar.1 -->
+
+**Narration:** Smoke rises gently from the chimneys. Home. <!-- d:c1-world-ishetar.2 -->
+
+**Narration:** This pass leads to the Red Vale. It's much too dangerous! <!-- d:c1-world-redvale.1 -->
+
+## 15. The ogres on the Hunting Paths <!-- scene:ogres -->
+
+*Walk the trail north from Ishetar to the neck of the Hunting Paths. The ogres stop the party and the ogre battle begins; it ends with the way forward clear, and the marker afterwards says the path is safe.*
+
+**Narration:** These old hunting trails are well worn. <!-- d:c1-world-paths.1 -->
+
+**Narration:** But that doesn't mean they're safe... <!-- d:c1-world-paths.2 -->
 
 **Narration:** A band of ogres has made camp on the hunting paths. <!-- d:c1-ogres-intro.1 -->
 
@@ -304,23 +318,29 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 **Narration:** The way forward lies clear once again. <!-- d:c1-ogres-win.1 -->
 
-## 15. The sealed cave <!-- scene:den-sealed -->
+**Narration:** The path is now safe, thanks to you! <!-- d:c1-world-paths-cleared.1 -->
 
-*Walk to the cave mouth east of the road before Sombra has named the hounds' cave.*
+## 16. The sealed cave <!-- scene:den-sealed -->
+
+*Walk to the cave mouth on the world map before Sombra has named the hounds' cave.*
 
 **Narration:** A powerful stench of fire and brimstone permeates this cave. <!-- d:c1-den-sealed.1 -->
 
-## 16. The Old Maple Tree, before the ritual <!-- scene:maple-sealed -->
+## 17. The Old Maple Tree, before the ritual <!-- scene:maple-sealed -->
 
-*Talk to the maple marker outside the town's east gate before the hounds' hearts are won (or after the chapter is done).*
+*Talk to the maple marker on the world map before the hounds' hearts are won (or after the chapter is done).*
 
 **Narration:** A quiet place where an ancient maple tree stands, its trunk wider than a house. <!-- d:c1-maple-quiet.1 -->
 
 **Narration:** Thump visits often, and tends to the spirits here. It is peaceful here. <!-- d:c1-maple-quiet.2 -->
 
-## 17. Quetzi's Shrine <!-- scene:shrine -->
+## 18. Quetzi's Shrine <!-- scene:shrine -->
 
-*Walk up the shrine steps. The five heroes speak, Vessan answers, and the shrine battle begins; after the win the family speaks. This ends Chapter 1A. Afterwards the steps say the shrine is cleansed.*
+*Walk to the shrine on the world map. The arrival lines play first. The five heroes speak, Vessan answers, and the shrine battle begins; after the win the family speaks. This ends Chapter 1A. Afterwards the shrine says the shrine is cleansed.*
+
+**Narration:** You arrive at the ancient shrine on the coastal cliff. <!-- d:c1-world-shrine.1 -->
+
+**Narration:** It is a sacred place, but something feels terribly wrong... <!-- d:c1-world-shrine.2 -->
 
 **Lyra:** There's a divine presence here. But it feels...corrupted. Profane, even. <!-- d:c1-shrine-intro.1 -->
 
@@ -354,7 +374,7 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 # Part 5. Quetzi is back in Ishetar (Chapter 1B)
 
-## 18. The town with Quetzi in the bakery <!-- scene:quetzi-town -->
+## 19. The town with Quetzi in the bakery <!-- scene:quetzi-town -->
 
 *Back in Ishetar after Quetzi's Shrine. Lady Rowena and the four heroes at the well talk about Quetzi.*
 
@@ -372,7 +392,7 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 **Thump:** She's a spirit at heart. We should get her to the Old Maple Tree as soon as possible. <!-- d:c1-quetzi-hero-thump.1 -->
 
-## 19. Sombra and the hounds' hearts <!-- scene:quetzi-sombra -->
+## 20. Sombra and the hounds' hearts <!-- scene:quetzi-sombra -->
 
 *Talk to Sombra once Quetzi is back in Ishetar. She names the hellhounds' cave, which opens it. Her menu follows.*
 
@@ -396,9 +416,9 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 **Choice 5:** Close <!-- e:c1-sombra-quetzi.6 -->
 
-## 20. The Hellhound Den <!-- scene:den -->
+## 21. The Hellhound Den <!-- scene:den -->
 
-*Walk to the cave mouth east of the road after Sombra's word. The wilderness growls, the heroes speak, and the den battle begins; the heroes take the hounds' hearts. Afterwards the cave says the path is safe.*
+*Walk to the cave mouth on the world map after Sombra's word. The wilderness growls, the heroes speak, and the den battle begins; the heroes take the hounds' hearts. Afterwards the cave says the path is safe.*
 
 **Wilderness:** ...growl... <!-- d:c1-den-enter.1 -->
 
@@ -422,9 +442,9 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 **Narration:** The path is now safe, thanks to you! <!-- d:c1-den-cleared.1 -->
 
-## 21. The Old Maple Tree: the ritual <!-- scene:maple -->
+## 22. The Old Maple Tree: the ritual <!-- scene:maple -->
 
-*Talk to the maple marker outside the east gate once the hearts are won. The ritual, the shadows rise, and the maple battle begins; after the win Quetzi wakes and the party is back inside the east gate. This ends Chapter 1.*
+*Talk to the maple marker on the world map once the hearts are won. The ritual, the shadows rise, and the maple battle begins; after the win Quetzi wakes and the party is back inside Ishetar's east gate. This ends Chapter 1.*
 
 **Narration:** Our heroes place Quetzi amidst the roots of the ancient Maple Tree, the hounds' hearts burning around her... <!-- d:c1-maple-ritual.1 -->
 
@@ -466,7 +486,7 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 # Part 6. Ishetar at the end of Chapter 1
 
-## 22. The people of Ishetar, at the end of the chapter <!-- scene:end-town -->
+## 23. The people of Ishetar, at the end of the chapter <!-- scene:end-town -->
 
 *Talk to everyone in town after the maple battle: Lady Rowena, the guards, Azzana, Gertrude, the Young Boy and Young Girl.*
 
@@ -496,7 +516,7 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 **Young Girl:** And a dragon too! Well... a little dragon. She's so pretty! <!-- d:c1-end-girl.2 -->
 
-## 23. Pelor's shrine, at the end of the chapter <!-- scene:end-shrine -->
+## 24. Pelor's shrine, at the end of the chapter <!-- scene:end-shrine -->
 
 *Talk to Pelor's shrine after the maple battle. The party rests; the same save question follows.*
 
@@ -508,7 +528,7 @@ Lines are in play order. The italic line under each scene name says where and wh
 
 **Choice 2:** No <!-- e:c1-shrine-flame.3 -->
 
-## 24. Sombra, at the end of the chapter <!-- scene:end-sombra -->
+## 25. Sombra, at the end of the chapter <!-- scene:end-sombra -->
 
 *Talk to Sombra after the maple battle. Her menu follows.*
 

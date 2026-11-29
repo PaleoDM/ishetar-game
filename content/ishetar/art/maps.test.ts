@@ -49,7 +49,7 @@ const encounters = Object.values(import.meta.glob('../encounters/*.json', { eage
 
 describe('ishetar maps and battle layouts', () => {
   it('has the Chapter 1 to 10 field maps', () => {
-    expect(maps.map((m) => m.id).sort()).toEqual(['anis-academy', 'emberspost-canal', 'emberspost-palace', 'emberspost-road', 'firewatch-beach', 'firewatch-cellar', 'firewatch-fort', 'goldwarren', 'ishetar-town', 'juggernaut-hull', 'lily-shrine', 'logging-road', 'majilis-lobby', 'manor-harsk', 'myreshade', 'palace-passages', 'red-vale', 'restful-lily', 'shooting-star', 'shrine-road', 'siege-field', 'ttt-compound', 'vegepygmy-village']);
+    expect(maps.map((m) => m.id).sort()).toEqual(['anis-academy', 'emberspost-canal', 'emberspost-palace', 'emberspost-road', 'firewatch-beach', 'firewatch-cellar', 'firewatch-fort', 'goldwarren', 'ishetar-town', 'juggernaut-hull', 'lily-shrine', 'logging-road', 'majilis-lobby', 'manor-harsk', 'myreshade', 'palace-passages', 'red-vale', 'restful-lily', 'shooting-star', 'shrine-road', 'siege-field', 'ttt-compound', 'vegepygmy-village', 'world-map']);
   });
 
   for (const l of [...maps, ...encounters]) {
@@ -71,7 +71,7 @@ describe('ishetar maps and battle layouts', () => {
     for (const m of maps) {
       const start = m.id === 'ishetar-town' ? m.spots!.start : m.spots!['from-town'];
       // story gates (a marker with a `when`) are open once their beat is done; the Red Vale's own test holds them shut
-      const gated = m.id === 'red-vale' || m.id === 'myreshade' || m.id === 'goldwarren'; // the Myreshade's gates hold in their own test below; the mine's signs open one by one in Chapter 5's flow test
+      const gated = m.id === 'world-map' || m.id === 'red-vale' || m.id === 'myreshade' || m.id === 'goldwarren'; // the Myreshade's gates hold in their own test below; the mine's signs open one by one in Chapter 5's flow test
       const solid = new Set((m.entities ?? []).filter((e) => e.kind !== 'npc' && !(gated && e.when)).map((e) => `${e.at.x},${e.at.y}`));
       const r = reach(patched(m), start, solid);
       for (const [id, p] of Object.entries(m.spots!)) {
@@ -81,14 +81,24 @@ describe('ishetar maps and battle layouts', () => {
     }
   });
 
-  it('the shrine road can be walked to the shrine with the ogre toll in the way (the toll is optional)', () => {
-    const m = maps.find((x) => x.id === 'shrine-road')!;
+  it('the world map funnels the party: the ogres hold the only way north, and the sealed places lie on the near side', () => {
+    const m = maps.find((x) => x.id === 'world-map')!;
+    const at = (id: string) => `${m.entities!.find((e) => e.id === id)!.at.x},${m.entities!.find((e) => e.id === id)!.at.y}`;
     const ogre = m.entities!.find((e) => e.id === 'ogre-toll')!;
-    // the toll holds the bridge on the main path: hold it and the whole bridge span
-    const held = new Set<string>();
-    for (let y = ogre.at.y; y <= ogre.at.y + 3; y++) for (const x of [ogre.at.x, ogre.at.x + 1]) held.add(`${x},${y}`);
-    const r = reach(m, m.spots!['from-town'], held);
-    for (const id of ['oracle-gate', 'den-mouth', 'offering-2-front']) expect(r.has(`${m.spots![id].x},${m.spots![id].y}`), id).toBe(true);
+    const solid = new Set((m.entities ?? []).filter((e) => e.kind !== 'npc').map((e) => `${e.at.x},${e.at.y}`));
+    // the ogres' trigger tiles span the whole neck (the marker and the two tiles beside it): hold them and the shrine and the Red Vale fork are out of reach; the den and the maple are not
+    const neck = [-1, 0, 1].map((dx) => `${ogre.at.x + dx},${ogre.at.y}`);
+    const held = reach(m, m.spots!['from-town'], new Set([...solid, ...neck]));
+    const front = (x: number, y: number) => held.has(`${x},${y}`);
+    expect(front(15, 20), 'den mouth tile').toBe(true);
+    expect(front(12, 20), 'beside the maple').toBe(true);
+    expect(front(5, 14), 'shrine front').toBe(false);
+    expect(front(9, 1), 'Red Vale fork').toBe(false);
+    // the neck is the only gap: with the ogres gone every place is reachable
+    solid.delete(`${ogre.at.x},${ogre.at.y}`);
+    const open = reach(m, m.spots!['from-town'], solid);
+    for (const [x, y] of [[5, 14], [9, 1], [15, 20], [12, 20]]) expect(open.has(`${x},${y}`), `${x},${y}`).toBe(true);
+    expect(at('quetzi-shrine')).toBe('5,13');
   });
 
   it('battle layouts: heroes and enemies start on walkable tiles and can reach each other', () => {

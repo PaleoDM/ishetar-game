@@ -5,11 +5,6 @@
       {
         "on": "interact",
         "map": "ishetar-town",
-        "entity": "vespa"
-      },
-      {
-        "on": "interact",
-        "map": "ishetar-town",
         "entity": "shrine"
       }
     ],
