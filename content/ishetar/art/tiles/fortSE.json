@@ -1,0 +1,50 @@
+{
+ "id": "fortSE",
+ "size": 24,
+ "source": "tools/art-tiles/tiles.py",
+ "note": "a quarter of the Hunting Paths' palisade fort (2x2: fortNW fortNE / fortSW fortSE): stakes, a hide tent, the gate, a red pennant",
+ "palette": {
+  "#": "#000000",
+  "A": "#B8442C",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "O": "#E8BC70",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "j": "#A07C48",
+  "k": "#C4A068",
+  "z": "#842818"
+ },
+ "variants": [
+  [
+   "############kkkk#MLJ#ddd",
+   "kkkkk#JAAAAz#jkk#LJJ#ddd",
+   "kkkkk#JAAAz#kkkk#NMJ#ddd",
+   "kkkkk#JAz##kkkkk#MLJ#ddd",
+   "kkkkj#J##kkkkkkk#LJJ#ddd",
+   "kkkkk#J#kkkjkkkk#NMJ#ddd",
+   "kkkk#O#kkkkkkkkk#MLJ#ddd",
+   "kkkk#ON#kkkkkkjk#LJJ#ddd",
+   "kkkk#NM#kkkkkkkk#NMJ#ddd",
+   "#####NM#kk#kk#kk#MLJ#dcd",
+   "JJJJJLJO##O##O##OLJO#ddd",
+   "MLMLJNMON#ON#ON#ONMO#ddd",
+   "MLMLJNMNMLNMLNMLNMLN#ddd",
+   "MLMLJNMNMLNMLNMLNMLN#ddd",
+   "JJJJJLJLLJLLJLLJLLJL#ddd",
+   "MLMLJNMNMLNMLNMLNMLN#ddd",
+   "MLMLJNMNMLNMLNMLNMLN#ddd",
+   "JJJJJNMNMLNMLNMLNMLN#ddd",
+   "MLMLJNMLLJLLJLLJLLJL#ddd",
+   "MLMLJLJNMLNMLNMLNMLN#ddd",
+   "JJJJJNMJJJJJJJJJJJJJ#ded",
+   "#####NM#############dddd",
+   "ddddd##ddcdddddddddddddd",
+   "dddddddddddddddddddddddd"
+  ]
+ ],
+ "edges": []
+}

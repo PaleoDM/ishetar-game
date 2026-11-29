@@ -1,0 +1,46 @@
+{
+ "id": "mapleNE",
+ "size": 24,
+ "source": "tools/art-tiles/tiles.py",
+ "note": "a quarter of the Old Maple (2x2: mapleNW mapleNE / mapleSW mapleSE): an autumn crown on a twisting bole",
+ "palette": {
+  "#": "#000000",
+  "A": "#B8442C",
+  "B": "#E0703C",
+  "C": "#F8A868",
+  "P": "#F8E070",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "y": "#481410",
+  "z": "#842818"
+ },
+ "variants": [
+  [
+   "#ddddddddddddddddddddddd",
+   "B##ddddddddddddddddddddd",
+   "BAA######ddddddddddddddd",
+   "AAAzyCCBB##ddddddddddedd",
+   "AAzzCCPBBAA#dddddddddddd",
+   "AzzCCBBBAAAz#ddddddddddd",
+   "CCBBBBBAAAzz####dddddddd",
+   "CBBBAAAAAzzyBBAA##dddddd",
+   "BBBAAAzzzzyBBAAAzz#ddddd",
+   "BBAAAzzzyCCBBAAzzzy#dddd",
+   "AAAAzzyyCCBBBAAzzyy#dddd",
+   "AAzzzyACCBBBAAAzyyyz##dd",
+   "yzzyyAABBBBAAAzzyyzzzz#d",
+   "yyBBAAAzBAAAAzzyyzzzzzy#",
+   "yyAAAAzzzAAzzzyzzzzzzyy#",
+   "AAyAzzzzyyzzyyyBBAAzyyy#",
+   "AAzyzzyyyyyyyyBBAAAzzy#d",
+   "AzzyyyyyyBAAyBBAAAzzzy#d",
+   "zzyyyyyBBAAAzAAAAzzzyy#d",
+   "zyyyyyBBAAAzzzAzzzzyyy#d",
+   "yAzzyyAAAAzzzyyzzyyyyz#d",
+   "AzzzyyyAzzzzyyyAyyyyzzy#",
+   "zzzyyyBBAAyyyyzzzzzzzyy#",
+   "zzyyyBBAAAzzyyyzzzzzyyy#"
+  ]
+ ],
+ "edges": []
+}

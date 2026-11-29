@@ -59,7 +59,24 @@
   "doorTimber",
   "doorPlank",
   "doorHoly",
-  "doorRampart"
+  "doorRampart",
+  "shore",
+  "shoreRock",
+  "ridge",
+  "highland",
+  "hills",
+  "townNW",
+  "townNE",
+  "townSW",
+  "townSE",
+  "fortNW",
+  "fortNE",
+  "fortSW",
+  "fortSE",
+  "mapleNW",
+  "mapleNE",
+  "mapleSW",
+  "mapleSE"
  ],
  "animate": {
   "water0": [

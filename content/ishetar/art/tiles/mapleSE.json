@@ -1,0 +1,50 @@
+{
+ "id": "mapleSE",
+ "size": 24,
+ "source": "tools/art-tiles/tiles.py",
+ "note": "a quarter of the Old Maple (2x2: mapleNW mapleNE / mapleSW mapleSE): an autumn crown on a twisting bole",
+ "palette": {
+  "#": "#000000",
+  "A": "#B8442C",
+  "B": "#E0703C",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "b": "#2C5C1C",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "y": "#481410",
+  "z": "#842818"
+ },
+ "variants": [
+  [
+   "yyyyBBAAAzzzyzyyzzyyyy#d",
+   "yyyzAAAAzzzyyzyyyyyyy#dd",
+   "AzzzzAzzzzyyyyy######ddd",
+   "zzJLzzzzyyyyyyy#dddddddd",
+   "zJMLzyyyyyyyyy#ddddddddd",
+   "JMLzyyyyyyyyy#dddddddddd",
+   "MMJyyy#######ddddddddddd",
+   "MLJyy#dddddddddddddddddd",
+   "MLJ##ddddddddddddddddddd",
+   "LLJ#dddddddddddddddddddd",
+   "LJJ#dddddddddddddddddddd",
+   "MLJ#dddddddddddddddddddd",
+   "MLJ#ddddddddddddddddcddd",
+   "LLJ#dddddddddddddddddddd",
+   "MLJ#dddddddddddddddddddd",
+   "JMLJ#ddddddddddddddddddd",
+   "JMLJ#ddddddddddddddddddd",
+   "JMMLJ#ccdddddddddddddddd",
+   "#NMLJ#bbcBcddddddddddddd",
+   "b#NMLJ#bbbccAddddddddddd",
+   "bb#NLJJ#bbbbccdddddcdddd",
+   "bbb####bbbcccddddddddddd",
+   "bbbbbAcccccddddddddddded",
+   "dddddddddddddddddddddddd"
+  ]
+ ],
+ "edges": []
+}

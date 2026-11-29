@@ -80,6 +80,24 @@ export const TILE_INDEX = {
   doorPlank: 42,
   doorHoly: 43,
   doorRampart: 44,
+  // the world map (D-188, tools/art-tiles/coast.py)
+  shore: 45,
+  shoreRock: 46,
+  ridge: 47,
+  highland: 48,
+  hills: 49,
+  townNW: 50,
+  townNE: 51,
+  townSW: 52,
+  townSE: 53,
+  fortNW: 54,
+  fortNE: 55,
+  fortSW: 56,
+  fortSE: 57,
+  mapleNW: 58,
+  mapleNE: 59,
+  mapleSW: 60,
+  mapleSE: 61,
 } as const;
 export type TileName = keyof typeof TILE_INDEX;
 
@@ -91,6 +109,8 @@ export const ObjectKey = {
   shrine: 'obj-shrine', sign: 'obj-sign', offering: 'obj-offering', 'cave-mouth': 'obj-cave-mouth', 'pelor-statue': 'obj-pelor-statue',
   // the town's objects (Q-23): tools/art-tiles/objects.py, exported to tiles/objects/*.json, registered in objects.ts
   anvil: 'obj-anvil', banner: 'obj-banner', barrels: 'obj-barrels', boat: 'obj-boat', chimney: 'obj-chimney', nets: 'obj-nets', 'sign-bakery': 'obj-sign-bakery', 'sign-library': 'obj-sign-library', 'sign-smithy': 'obj-sign-smithy', 'sign-tavern': 'obj-sign-tavern', 'sun-emblem': 'obj-sun-emblem', well: 'obj-well',
+  // the world map's signpost (D-188): tools/art-tiles/coast.py, exported with the town's
+  signpost: 'obj-signpost',
 } as const;
 
 /** Placeholder monster art (monsters.ts): map-<id>, bat-<id>, face-<id> per monster art id. */

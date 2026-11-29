@@ -2,6 +2,7 @@
 
     python3 -I mock.py           # tiles-pass1.png, town-mock.png, road-mock.png
     python3 -I mock.py town-sheet town-original    # Q-23: town-tiles-pass1.png, town-original-mock.png
+    python3 -I mock.py coast-sheet coast-map       # D-188: world-map-tiles.png, ../../q26c/world-map-dressed.png
 
 The maps are read from content/ishetar/maps/*.json and the legend from terrain.json; the heroes are
 the approved map sprites from content/ishetar/art/sprites/*-map.json. Tiles are read from the exported
@@ -375,6 +376,94 @@ TOWN_CELLS = [("lyra", "down0", 15, 9), ("rooker", "right0", 13, 10), ("azrael",
 ROAD_CELLS = [("lyra", "down0", 11, 24), ("rooker", "up0", 12, 29), ("azrael", "down0", 9, 21),
               ("rooker", "left0", 11, 4)]
 
+# ---------------------------------------------------------------- the world map (D-188, coast.py)
+
+COAST_TILES = ["shore", "shoreRock", "ridge", "highland", "hills"]
+TRAVEL = os.path.normpath(os.path.join(ROOT, "..", "Archive", "Ishetar Web Game", "ishetar-game", "public", "assets", "maps", "travel.jpg"))
+
+
+def coast_sheet(S):
+    """world-map-tiles.png: every new world-map piece at 3x with its 1x beside it, the 2x2 town, fort and maple, the
+    signpost, and three small assemblies with their edges (a ridge run with its face, hills behind their skirt,
+    the shore with its rocks)."""
+    objs = load_objects()
+    pad, k = 12, 3
+    canvas = Image.new("RGBA", (1600, 900), BG + (255,))
+    d = ImageDraw.Draw(canvas)
+    label(d, (pad, 4), "The Ishetar Coast (D-188): the world map's new pieces at 3x with 1x beside each; drawn by hand in coast.py")
+    x, y = pad, 22
+    for tid in COAST_TILES:
+        for i, v in enumerate(S[tid]["variants"]):
+            im = to_image(v.rows())
+            if x + N * k + N + pad > canvas.width:
+                x, y = pad, y + N * k + 26
+            canvas.paste(up(im, k), (x, y))
+            canvas.paste(im, (x + N * k + 4, y))
+            label(d, (x, y + N * k + 2), "%s v%d" % (tid, i + 1))
+            x += N * k + N + 4 + pad
+    x, y = pad, y + N * k + 30
+    label(d, (x, y - 12), "2x2 pieces (tiles) and objects, on grass")
+    for pfx in ("town", "fort", "maple"):
+        im = Image.new("RGBA", (48, 48))
+        for (q, qx, qy) in (("NW", 0, 0), ("NE", 1, 0), ("SW", 0, 1), ("SE", 1, 1)):
+            im.paste(to_image(S[pfx + q]["variants"][0].rows()), (qx * N, qy * N))
+        canvas.paste(up(im, k), (x, y))
+        canvas.paste(im, (x + 48 * k + 4, y))
+        label(d, (x, y + 48 * k + 2), "%sNW %sNE / %sSW %sSE" % (pfx, pfx, pfx, pfx))
+        x += 48 * k + 48 + 4 + pad * 2
+    for oid in ("signpost",):
+        o = objs[oid]
+        bg = Image.new("RGBA", o.size, (0x58, 0xA0, 0x30, 255))
+        bg.alpha_composite(o)
+        canvas.paste(up(bg, k), (x, y))
+        canvas.paste(bg, (x + o.width * k + 4, y))
+        label(d, (x, y + o.height * k + 2), "%s %dx%d (object)" % (oid, o.width, o.height))
+        x += o.width * k + o.width + 4 + pad * 2
+    y += 60 * k + 30
+    label(d, (pad, y - 12), "assemblies with edges, 3x: the Red Vale ridge and pass; hills behind the highland skirt; the shore, its rocks and the town")
+    x = pad
+    for rows in (["G.GGG=GG", "G.......", "G.,..e..", "......f."],
+                 ["eeEEEE", ".eeEEE", "..eEEE", "TTTEEE"],
+                 ["~-qqQQ.", "~-qqq..", "~-56::.", "~-78::."]):
+        im = up(render_map(S, grid_of(rows)), k)
+        canvas.paste(im, (x, y))
+        x += im.width + pad * 2
+    canvas = canvas.crop((0, 0, canvas.width, y + 4 * N * k + pad))
+    canvas.save(os.path.join(OUT, "world-map-tiles.png"))
+    print("wrote", os.path.join(OUT, "world-map-tiles.png"), canvas.size)
+
+
+def coast_map(S, out=os.path.join(ROOT, ".snaps", "q26c", "world-map-dressed.png")):
+    """world-map-dressed.png: the dressed world map at 3x with its objects (anchored as the game does), beside the
+    user's painted original (travel.jpg, reference only) at the same size. Placeholder art drawn in TypeScript (the
+    shrine, the cave mouth) and the ogre marker are shown as labelled boxes, since this tool cannot draw them."""
+    grid, m = load_map("world-map")
+    objs = load_objects()
+    im = render_map(S, grid)
+    real = [e for e in m["entities"] if e.get("kind") == "object" and e.get("art") in objs]
+    draw_things(im, [{"at": e["at"], "art": e["art"]} for e in real], objs, {})
+    k = 3
+    big = up(im, k)
+    d = ImageDraw.Draw(big)
+    for e in m["entities"]:
+        if e in real:
+            continue
+        x, y = e["at"]["x"] * N * k, e["at"]["y"] * N * k
+        d.rectangle((x + 6, y + 6, x + N * k - 6, y + N * k - 6), outline=(250, 240, 120), width=2)
+        label(d, (x + 8, y + 8), "%s (placeholder)" % e["art"], fill=(250, 240, 120))
+    ref = Image.open(TRAVEL).convert("RGBA").resize(big.size, Image.LANCZOS)
+    pad = 16
+    canvas = Image.new("RGBA", (big.width * 2 + pad * 3, big.height + pad * 2 + 16), BG + (255,))
+    dd = ImageDraw.Draw(canvas)
+    label(dd, (pad, 6), "world-map (The Ishetar Coast) dressed in the D-188 tiles, 3x; walkability unchanged")
+    label(dd, (big.width + pad * 2, 6), "the user's painted original, travel.jpg (reference only), scaled to the same size")
+    canvas.paste(big, (pad, pad + 16))
+    canvas.paste(ref, (big.width + pad * 2, pad + 16))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    canvas.save(out)
+    print("wrote", out, canvas.size)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     S = load_exported()
@@ -393,3 +482,7 @@ if __name__ == "__main__":
         town_sheet(S)
     if "town-original" in what:
         town_original(S)
+    if "coast-sheet" in what:
+        coast_sheet(S)
+    if "coast-map" in what:
+        coast_map(S)

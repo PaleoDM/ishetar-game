@@ -426,8 +426,9 @@ OBJECTS = {
 
 
 def build():
+    import coast  # D-188: the world map's signpost (coast.py)
     out = {}
-    for oid, (fn, note) in OBJECTS.items():
+    for oid, (fn, note) in list(OBJECTS.items()) + list(coast.OBJECTS.items()):
         cv = fn()
         out[oid] = {"canvas": cv, "note": note}
     return out

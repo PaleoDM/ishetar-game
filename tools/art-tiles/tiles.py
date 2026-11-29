@@ -752,6 +752,8 @@ def build():
                      "note": "lumpy dark rock; a lit face where floor lies below"}
     import town  # Q-23: the town's shore, docks, farm, square, gates and building materials (town.py)
     S.update(town.build())
+    import coast  # D-188: the world map's shore, ridge, highland, hills, town and fort (coast.py)
+    S.update(coast.build())
     return S
 
 

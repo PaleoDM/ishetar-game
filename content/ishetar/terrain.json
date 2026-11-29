@@ -43,5 +43,22 @@
   {"id": "doorTimber", "kind": "open", "label": "Door", "tile": "doorTimber", "char": "d"},
   {"id": "doorPlank", "kind": "open", "label": "Door", "tile": "doorPlank", "char": "j"},
   {"id": "doorHoly", "kind": "open", "label": "Temple door", "tile": "doorHoly", "char": "p"},
-  {"id": "doorRampart", "kind": "open", "label": "Guard house door", "tile": "doorRampart", "char": "g"}
+  {"id": "doorRampart", "kind": "open", "label": "Guard house door", "tile": "doorRampart", "char": "g"},
+  {"id": "shore", "kind": "open", "label": "Rocky shore", "tile": "shore", "char": "q"},
+  {"id": "shoreRock", "kind": "blocked", "label": "Shore rocks", "tile": "shoreRock", "char": "Q"},
+  {"id": "ridge", "kind": "blocked", "label": "Ridge", "tile": "ridge", "char": "G"},
+  {"id": "highland", "kind": "open", "label": "Highland", "tile": "highland", "char": "e"},
+  {"id": "hills", "kind": "blocked", "label": "Hills", "tile": "hills", "char": "E"},
+  {"id": "townNW", "kind": "blocked", "label": "Ishetar", "tile": "townNW", "char": "5"},
+  {"id": "townNE", "kind": "blocked", "label": "Ishetar", "tile": "townNE", "char": "6"},
+  {"id": "townSW", "kind": "blocked", "label": "Ishetar", "tile": "townSW", "char": "7"},
+  {"id": "townSE", "kind": "blocked", "label": "Ishetar", "tile": "townSE", "char": "8"},
+  {"id": "fortNW", "kind": "blocked", "label": "Palisade fort", "tile": "fortNW", "char": "["},
+  {"id": "fortNE", "kind": "blocked", "label": "Palisade fort", "tile": "fortNE", "char": "]"},
+  {"id": "fortSW", "kind": "blocked", "label": "Palisade fort", "tile": "fortSW", "char": "{"},
+  {"id": "fortSE", "kind": "blocked", "label": "Palisade fort", "tile": "fortSE", "char": "}"},
+  {"id": "mapleNW", "kind": "blocked", "label": "Old Maple", "tile": "mapleNW", "char": "("},
+  {"id": "mapleNE", "kind": "blocked", "label": "Old Maple", "tile": "mapleNE", "char": ")"},
+  {"id": "mapleSW", "kind": "blocked", "label": "Old Maple", "tile": "mapleSW", "char": "<"},
+  {"id": "mapleSE", "kind": "blocked", "label": "Old Maple", "tile": "mapleSE", "char": ">"}
 ]

@@ -4,30 +4,30 @@
   "music": "overland",
   "kind": "overland",
   "rows": [
-    "~~~~-;RRR=RRRRRRTTTTTTTT",
-    "~~~~-;RRR=RRRRRRTTTTTTTT",
-    "~~~~-;R.==....RTTTTTTTTT",
-    "~~~~-;R.==.ff..RTTTTTTTT",
-    "~~~~-;R.=f.....RRTTTTTTT",
-    "~~~~-;Rf=.f.....RRTTTTTT",
-    "~~~~-;R.=...,....RRRTTTT",
-    "~~-;;...=....f....RRRTTT",
-    "~~-;;..f=,.........RRTTT",
-    "~~-;;...=..f........RRRR",
-    "~~-;;...=...f......RRRRR",
-    "~~-RRRR,=..........RRRRR",
-    "~~-RRRR.=..,.,....RRRRRR",
-    "~~-;sss==.f.........RRRR",
-    "~~-;sss=.....f......RRRR",
-    "~~-;;===.f,.f.......RRRR",
-    "~~-;;==.,..........RRRRR",
-    "~~-RR.=.TTTTTTTTTTTRRRRR",
-    "~~-RR.=.TTTTTTTTTTRRRRRR",
-    "~~-RR==.TTTTTTTTTTRRRRRR",
-    "~~-;;=....TT...cXRRRRRRR",
-    "~~-;;=....TT...cXRRRRRRR",
-    "~~-HH::.........RRRRRRRR",
-    "~~-II::.........RRRRRRRR"
+    "~~~~-qGGG=GGGGGGTTTTTTTT",
+    "~~~~-qGGG=GGGGGGTTTTTTTT",
+    "~~~~-qG.==....GTTTTTTTTT",
+    "~~~~-qG.==.ff..GTTTTTTTT",
+    "~~~~-qG.=f.....GGTTTTTTT",
+    "~~~~-qGf=.f.....GGTTTTTT",
+    "~~~~-qG.=...,....GGGTTTT",
+    "~~-qq...=....f...eEEETTT",
+    "~~-qq..f=,........eEETTT",
+    "~~-qq...=..f......eeEEEE",
+    "~~-qq...=...f.....eEEEEE",
+    "~~-QQQQ,=........eeEEEEE",
+    "~~-QQQQ.=..,.,...eEEEEEE",
+    "~~-qsss==.f.......eeEEEE",
+    "~~-qsss=.....f.....eEEEE",
+    "~~-qq===.f,.f.....eeEEEE",
+    "~~-qq==.,.........eEEEEE",
+    "~~-QQ.=.[]TTTTTTTTTEEEEE",
+    "~~-QQ.=.{}TTTTTTTTEEEEEE",
+    "~~-QQ==.TTTTTTTTTTEEEEEE",
+    "~~-qq=....()...cXEEEEEEE",
+    "~~-qq=....<>...cXEEEEEEE",
+    "~~-56::.......eeEEEEEEEE",
+    "~~-78::.......eeEEEEEEEE"
   ],
   "entities": [
     {
@@ -64,7 +64,7 @@
     {
       "id": "maple-tree",
       "kind": "object",
-      "art": "sign",
+      "art": "signpost",
       "at": {
         "x": 12,
         "y": 21
@@ -73,7 +73,7 @@
     {
       "id": "red-vale-sign",
       "kind": "object",
-      "art": "sign",
+      "art": "signpost",
       "at": {
         "x": 9,
         "y": 0

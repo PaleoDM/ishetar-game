@@ -1511,6 +1511,11 @@
       "key": "obj-pelor-statue",
       "width": 24,
       "height": 24
+    },
+    "signpost": {
+      "key": "obj-signpost",
+      "width": 24,
+      "height": 24
     }
   },
   "tiles": {
@@ -1558,7 +1563,24 @@
     "doorTimber": 41,
     "doorPlank": 42,
     "doorHoly": 43,
-    "doorRampart": 44
+    "doorRampart": 44,
+    "shore": 45,
+    "shoreRock": 46,
+    "ridge": 47,
+    "highland": 48,
+    "hills": 49,
+    "townNW": 50,
+    "townNE": 51,
+    "townSW": 52,
+    "townSE": 53,
+    "fortNW": 54,
+    "fortNE": 55,
+    "fortSW": 56,
+    "fortSE": 57,
+    "mapleNW": 58,
+    "mapleNE": 59,
+    "mapleSW": 60,
+    "mapleSE": 61
   },
   "backdrops": {
     "field": {

@@ -8,8 +8,9 @@ This folder holds the terrain tiles, drawn as palette-keyed grids by code. It us
 | `tiles.py` | Every tile id the maps use, with its variants and edge overlays. `python3 -I tiles.py` prints the colour counts; `python3 -I tiles.py grass 0` prints one variant as rows. |
 | `town.py` | The town of Ishetar's tiles (Q-23): sand, shallows, dock, soil, wheat, crops, fence, the round square, the town wall and its gate arch, four roofs, three walls and four doors. `tiles.build()` adds them. |
 | `objects.py` | The town's objects (Q-23): the well, the rowboat, four hanging signs, Pelor's sun, Rowena's banner, the forge chimney, an anvil, barrels and nets. Outlined like the sprites, in the tileset's palette. |
+| `coast.py` | The world map's pieces (D-188): the grey rocky shore and its rocks, the ridge, the dry highland and its hills, and three 2x2 pieces (the town of Ishetar, the Hunting Paths' palisade fort, the Old Maple); the signpost object. Drawn by hand: literal rows, run-length rows (`"j8 k l3"`) and hand-placed stamps, no rng. `tiles.build()` and `objects.build()` add them. |
 | `export.py` | Writes `content/ishetar/art/tiles/<tile>.json` (palette, variants, edges), `index.json` (the variant hash and the edge rules) and `objects/<id>.json` (each object as a whole sheet: key, size, palette, rows). |
-| `mock.py` | Writes the review images to `.snaps/art/tiles/`, reading the exported JSON: `tiles-pass1.png`, `town-mock.png` and `road-mock.png`. `python3 -I mock.py map:<id>` writes a 2x scratch render of any map or encounter. `python3 -I mock.py town-sheet town-original` writes `town-tiles-pass1.png` and `town-original-mock.png` (the latter from the scratch map `.snaps/art/tiles/town-original.json`, with objects and heroes). |
+| `mock.py` | Writes the review images to `.snaps/art/tiles/`, reading the exported JSON: `tiles-pass1.png`, `town-mock.png` and `road-mock.png`. `python3 -I mock.py map:<id>` writes a 2x scratch render of any map or encounter. `python3 -I mock.py town-sheet town-original` writes `town-tiles-pass1.png` and `town-original-mock.png` (the latter from the scratch map `.snaps/art/tiles/town-original.json`, with objects and heroes). `python3 -I mock.py coast-sheet coast-map` writes `world-map-tiles.png` and `.snaps/q26c/world-map-dressed.png` (the world map with its objects beside the original `travel.jpg`). |
 | `study.py` | Measures the reference tiles in `art-reference/sf2/tiles/`, or ours with `--ours`. It reads the references at run time and stores no SEGA pixels. |
 
 **Order:** `tiles.py` → `export.py` → `mock.py`.
@@ -33,3 +34,12 @@ Laid out with the legend chars in `content/ishetar/terrain.json`. Pieces with a 
 - **East gate (a north–south wall):** down the wall column `L`, `L`, `g`, the road, `L`, `L`, `#`.
 - **Docks** run east–west into the sea; their front beam, piles and end draw where water touches them. **Boats** are objects two cells wide.
 - **Buildings** are roof rows over a wall row with a door; a wall row under a roof gets a window when another wall row is below it.
+
+## The world map (D-188)
+
+`maps/world-map.json` (The Ishetar Coast) is dressed with `coast.py`'s pieces. The layout reference is the user's painted original (`Archive/Ishetar Web Game/ishetar-game/public/assets/maps/travel.jpg`), read for placement, colour and mood only. Every piece keeps the kind of the stand-in it replaced, so the walkable routes, the funnel and the gates are unchanged.
+- **Shore** `q` (open) replaces sand; **shore rocks** `Q` replace the rocks on the shore strip.
+- **Ridge** `G` (blocked): a raised rock spine with a lit lip north and west, a dark lip east and a cliff face where its south neighbour isn't ridge, so a run of ridge cells draws its own escarpment.
+- **Highland** `e` (open) is the dry skirt at the hills' foot; **hills** `E` (blocked) sit on the same ground, so they meet it without a seam.
+- **The 2x2 pieces** are laid out `56`/`78` (the town), `[]`/`{}` (the fort) and `()`/`<>` (the Old Maple).
+- **The signpost** object stands for the Old Maple's and the Red Vale Pass's signs.
