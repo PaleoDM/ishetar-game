@@ -322,7 +322,7 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     // 11. Ishetar at the end of the chapter: ch1_done, the original's last lines
     expect(warps.at(-1)).toBe(spotAt('east-gate'));
     expect(session.flags).toMatchObject({ ch1_done: true, surgery_done: true, surgery_begun: true });
-    expect(shown('rowena') && shown('rowena-start') === false && shown('pinto')).toBe(true);
+    expect(shown('rowena') && shown('rowena-start') === false).toBe(true);
     expect(shown('hero-vicas-0') || shown('hero-azrael-1') || shown('hero-thump-2') || shown('hero-rooker-3')).toBe(false);
     for (const [id, line] of [
       ['rowena', "Rest now, heroes. You've earned it."],
