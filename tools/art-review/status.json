@@ -250,52 +250,62 @@
     {
      "name": "Imp",
      "png": "tools/art-battle/out/ch1-imp-battle.png",
-     "status": "review"
+     "status": "approved",
+     "note": "wiring: Q-33"
     },
     {
      "name": "Spined Devil",
      "png": "tools/art-battle/out/ch1-spined-devil-battle.png",
-     "status": "review"
+     "status": "approved",
+     "note": "wiring: Q-33"
     },
     {
      "name": "Ogre (club)",
      "png": "tools/art-battle/out/ch1-ogre-club-battle.png",
-     "status": "review"
+     "status": "approved",
+     "note": "wiring: Q-33"
     },
     {
      "name": "Ogre (crossbow)",
      "png": "tools/art-battle/out/ch1-ogre-crossbow-battle.png",
-     "status": "review"
+     "status": "approved",
+     "note": "wiring: Q-33"
     },
     {
      "name": "Ogre (mage)",
      "png": "tools/art-battle/out/ch1-ogre-mage-battle.png",
-     "status": "review"
+     "status": "approved",
+     "note": "wiring: Q-33"
     },
     {
      "name": "Divine Wisp",
      "png": "tools/art-battle/out/ch1-divine-wisp-battle.png",
-     "status": "review"
+     "status": "approved",
+     "note": "wiring: Q-33"
     },
     {
      "name": "Divine Wisp, dark",
      "png": "tools/art-battle/out/ch1-dark-wisp-battle.png",
-     "status": "review"
+     "status": "approved",
+     "note": "wiring: Q-33"
     },
     {
      "name": "Death Dog",
      "png": "tools/art-battle/out/ch1-death-dog-battle.png",
-     "status": "review"
+     "status": "approved",
+     "note": "wiring: Q-33"
     },
     {
      "name": "Hell Hound",
      "png": "tools/art-battle/out/ch1-hell-hound-battle.png",
-     "status": "review"
+     "status": "approved",
+     "note": "wiring: Q-33"
     },
     {
      "name": "Vessan",
      "png": "tools/art-battle/out/ch1-vessan-battle.png",
-     "status": "review"
+     "status": "approved",
+     "note": "wiring: Q-33"
     }
    ]
   },
@@ -347,8 +357,8 @@
     {
      "name": "Sombra (hand pass)",
      "png": "tools/art-portrait/out/sombra-portrait.png",
-     "status": "set-aside",
-     "note": "your verdict pending"
+     "status": "approved",
+     "note": "wiring: Q-33"
     }
    ]
   },
@@ -358,14 +368,14 @@
     {
      "name": "Meris",
      "png": "tools/art-portrait/out/meris-portrait.png",
-     "status": "review",
-     "note": "base turns her head; yours is frontal"
+     "status": "approved",
+     "note": "wiring: Q-33"
     },
     {
      "name": "Vessan",
      "png": "tools/art-portrait/out/vessan-portrait.png",
-     "status": "review",
-     "note": "silver hair (sprite) vs dark (painting)"
+     "status": "approved",
+     "note": "wiring: Q-33"
     }
    ]
   },
