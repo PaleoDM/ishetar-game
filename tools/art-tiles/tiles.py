@@ -754,6 +754,8 @@ def build():
     S.update(town.build())
     import coast  # D-188: the world map's shore, ridge, highland, hills, town and fort (coast.py)
     S.update(coast.build())
+    import battle  # Q-36: Chapter 1's battle maps (battle.py)
+    S.update(battle.build())
     return S
 
 

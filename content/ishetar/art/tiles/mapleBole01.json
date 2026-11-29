@@ -1,0 +1,50 @@
+{
+ "id": "mapleBole01",
+ "size": 24,
+ "source": "tools/art-tiles/tiles.py",
+ "note": "the Old Maple's bole, cell 0,1 of 4x2: the trunk in front of the crown",
+ "palette": {
+  "A": "#B8442C",
+  "B": "#E0703C",
+  "C": "#F8A868",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "O": "#E8BC70",
+  "P": "#F8E070",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "y": "#481410",
+  "z": "#842818"
+ },
+ "variants": [
+  [
+   "AAAAAAAAACCBBAAAAAAAAAAA",
+   "AAAAAAACCPCBBAAAAAAAAAAA",
+   "AAABBACCCBBBBAAzAAAAAAAA",
+   "ACCBAACBBBBAAAAzzBBAAAAJ",
+   "CCBBAzBBBBAAAAzzyBBAAAAJ",
+   "BBBAAzyBAAAAAzzyBBAAAzJN",
+   "ABAAzyyAAAAzzzyBBAAAzJNO",
+   "AAzzyAAAAAzyyABAAAAzJNOO",
+   "AAACCBBAAAAAAAAAAzzJNOON",
+   "ACCPCBBAAAAAAACCBJNOONNM",
+   "CCCBBBBAAzAAACCJNOONNMMM",
+   "CBBBBAAAAzzAAJNOONNMMMML",
+   "BBBCCBBAzzyJNOONNMMMMLMM",
+   "ABCCBBBAAJNOONNMMMMLMMcd",
+   "ACCBBBAJNOONNMMMMLMMJMMN",
+   "ABBBBJNOONNMMMLMMJMMNMLJ",
+   "AABAJNONNMMMLMMJMNMLJJAA",
+   "AAAJNONMMMLMcdNMLJJBBAAA",
+   "AAJNONMMLMJMNLJJCBBBAAAz",
+   "AAJNNMMLJMLJJAzBBBBAAAzz",
+   "AJNNMLJLJJAAzzzyBAAAAzzy",
+   "AJNMLJJJzzyzzyyzzAAzzzyA",
+   "AJMLJJzzyyyyAAAAyyzzyyAA",
+   "AAJJJAAyyyyAAAAAAAAAAAAA"
+  ]
+ ],
+ "edges": []
+}

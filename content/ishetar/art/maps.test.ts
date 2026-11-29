@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import catalog from './catalog.json';
 import terrain from '../terrain.json';
+import monsters from '../monsters.json';
 
 /**
  * Chapter 1 maps and battle layouts (Q-14): rectangular, only terrain this pack knows, and walkable end to end
@@ -10,6 +11,7 @@ import terrain from '../terrain.json';
 interface Layout {
   id: string;
   rows: string[];
+  legend?: Record<string, string>;
   entities?: { id: string; kind: string; art?: string; at: { x: number; y: number }; when?: unknown }[];
   spots?: Record<string, { x: number; y: number }>;
   patches?: { at: { x: number; y: number }; rows: string[] }[];
@@ -18,7 +20,11 @@ interface Layout {
   waves?: { enemies: { monster: string; x: number; y: number }[] }[];
 }
 const KIND: Record<string, string> = Object.fromEntries((terrain as { char?: string; kind: string }[]).filter((t) => t.char).map((t) => [t.char as string, t.kind]));
-const walkable = (l: Layout, x: number, y: number) => ['open', 'rough'].includes(KIND[l.rows[y]?.[x] ?? ''] ?? '');
+const KIND_OF_ID: Record<string, string> = Object.fromEntries((terrain as { id: string; kind: string }[]).map((t) => [t.id, t.kind]));
+/** A cell's terrain kind: the layout's own legend first (Q-36's battle maps name their terrain there), then terrain.json's chars. */
+const kindAt = (l: Layout, ch: string): string | undefined => (l.legend?.[ch] ? KIND_OF_ID[l.legend[ch]] : KIND[ch]);
+const walkable = (l: Layout, x: number, y: number) => ['open', 'rough'].includes(kindAt(l, l.rows[y]?.[x] ?? '') ?? '');
+const FLIES = new Set((monsters as { id: string; moveType: string }[]).filter((m) => m.moveType === 'flying').map((m) => m.id));
 
 function reach(l: Layout, from: { x: number; y: number }, blocked: ReadonlySet<string> = new Set()): Set<string> {
   const seen = new Set([`${from.x},${from.y}`]);
@@ -55,7 +61,7 @@ describe('ishetar maps and battle layouts', () => {
   for (const l of [...maps, ...encounters]) {
     it(`${l.id}: is rectangular and uses only known terrain`, () => {
       expect(new Set(l.rows.map((r) => r.length)).size).toBe(1);
-      for (const row of l.rows) for (const ch of row) expect(KIND[ch], `${l.id} uses "${ch}"`).toBeDefined();
+      for (const row of l.rows) for (const ch of row) expect(kindAt(l, ch), `${l.id} uses "${ch}"`).toBeDefined();
     });
   }
 
@@ -107,7 +113,9 @@ describe('ishetar maps and battle layouts', () => {
       expect(e.heroStarts!.length, e.id).toBeGreaterThanOrEqual(5);
       const r = reach(e, e.heroStarts![0]);
       for (const p of e.heroStarts!) expect(r.has(`${p.x},${p.y}`), `${e.id} hero start ${p.x},${p.y}`).toBe(true);
-      for (const f of foes) expect(r.has(`${f.x},${f.y}`) || walkable(e, f.x, f.y), `${e.id} ${f.monster} ${f.x},${f.y}`).toBe(true);
+      // a flyer may start over ground only flyers cross (the Old Maple's wisps start in its crown, as in the original)
+      const flyable = (f: { monster: string; x: number; y: number }) => FLIES.has(f.monster) && kindAt(e, e.rows[f.y][f.x]) === 'water';
+      for (const f of foes) expect(r.has(`${f.x},${f.y}`) || walkable(e, f.x, f.y) || flyable(f), `${e.id} ${f.monster} ${f.x},${f.y}`).toBe(true);
     }
   });
 

@@ -3,23 +3,29 @@
   "name": "Quetzi's Shrine",
   "music": "battle",
   "backdrop": "field",
+  "legend": {
+    "-": "stepsH",
+    "B": "ruinWall",
+    "o": "dais",
+    "|": "stepsV"
+  },
   "rows": [
-    "RR~~~~~~~~~~~~~~RRRRRRRR",
-    "RR~~~~~~~~rrr~~~........",
-    "RRRRRRRRRRrrr........R..",
-    ".R...................R..",
-    ".R........rrr.........r.",
-    ".R........rsss........r.",
-    ".R........sssss.........",
-    ".rsss..rrsssssss...sss..",
-    ".rsss..rrsssssss...sss..",
-    ".rsss..rrsssssss...ssR..",
-    ".R........sssss......RR.",
-    ".R.....R..rsss.R.....RR.",
-    ".R.....RR.....RR.....RR.",
-    "RR...................RRR",
-    "RRR........rr.......RRRR",
-    "RRR........rr..RRRRRRRRR"
+    "~~~~~~~~~~~~~~~~~~~~~~~~",
+    "GGGGGGG.....GGG---GGG...",
+    "GGGGGGG.....GGG---...G..",
+    ".B.......,..........,B..",
+    ".B..,..........---....|.",
+    ".B............o---oo..|.",
+    ".B............oooooo....",
+    ".||ooo...ooo||oooooo||,.",
+    ".||ooo...ooo||oooooo||..",
+    ".||ooo...ooo||oooooo|B..",
+    ".B............oooooo.BB.",
+    ".B......,...B..---..BBB.",
+    ".B....,.....BB.....BBBB.",
+    "GG.,.........,.......GGG",
+    "GGG........G....--...GGG",
+    "GGG....GGGGG....--..GGGG"
   ],
   "heroStarts": [
     {
@@ -69,49 +75,44 @@
   "enemies": [
     {
       "monster": "vessan",
-      "x": 11,
-      "y": 8,
-      "awake": true
+      "x": 16,
+      "y": 8
     },
     {
       "monster": "divine-wisp",
-      "x": 10,
-      "y": 7,
-      "awake": true
+      "x": 15,
+      "y": 7
     },
     {
       "monster": "divine-wisp",
-      "x": 10,
-      "y": 9,
-      "awake": true
+      "x": 15,
+      "y": 9
     },
     {
       "monster": "divine-wisp",
-      "x": 13,
-      "y": 7,
-      "awake": true
+      "x": 18,
+      "y": 7
     },
     {
       "monster": "divine-wisp",
-      "x": 13,
-      "y": 9,
-      "awake": true
+      "x": 18,
+      "y": 9
     }
   ],
   "props": [
     {
       "art": "quetzi",
-      "x": 12,
+      "x": 17,
       "y": 8
     },
     {
       "art": "villager-male",
-      "x": 14,
+      "x": 19,
       "y": 7
     },
     {
       "art": "young-boy",
-      "x": 14,
+      "x": 19,
       "y": 9
     }
   ]

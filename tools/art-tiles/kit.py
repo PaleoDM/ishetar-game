@@ -4,7 +4,7 @@ from PIL import Image
 
 N = 24
 
-# One shared palette for the whole tileset: 52 keys in 11 ramps, dark to light, lit from the upper left.
+# One shared palette for the whole tileset: 56 keys in 12 ramps (the teal added for Q-36), dark to light, lit from the upper left.
 PAL = {
     "#": 0x000000,                                                   # ink: object outlines only (as the sprites)
     # greens: grass, leaves
@@ -27,6 +27,8 @@ PAL = {
     "S": 0xFCF8E8, "U": 0x241C18, "W": 0xE8506C, "X": 0x9068D8,
     # slate (Q-23, the town): the gate and guard-house roofs, the library roof; muted blue like the original's gatehouses
     "K": 0x262C48, "V": 0x3C4C7C, "Y": 0x5A70A8, "Z": 0x8CA4D4,
+    # teal (Q-36, the Old Maple's pond): clear shallow water over a sandy bottom, as the painted original has it
+    "0": 0x1C5A5C, "1": 0x2C8080, "2": 0x5AAAA0, "3": 0xA8DCCC,
 }
 
 

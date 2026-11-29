@@ -1,0 +1,52 @@
+{
+ "id": "denFire",
+ "size": 24,
+ "source": "tools/art-tiles/tiles.py",
+ "note": "the hellhound's fire in a niche at the foot of the den's back wall (blocked)",
+ "palette": {
+  "#": "#000000",
+  "A": "#B8442C",
+  "B": "#E0703C",
+  "C": "#F8A868",
+  "P": "#F8E070",
+  "S": "#FCF8E8",
+  "U": "#241C18",
+  "o": "#444C54",
+  "p": "#687078",
+  "q": "#909AA0",
+  "t": "#483830",
+  "u": "#786658",
+  "v": "#A89480",
+  "y": "#481410",
+  "z": "#842818"
+ },
+ "variants": [
+  [
+   "UUUUUUUUUUUUUUUUUUUUUUUU",
+   "UUUtUUUUUUUtUUUUUtUUUUUU",
+   "UUtutUUUUUtutUUUtutUUUUU",
+   "UtuvutUUUtuvutUtuvutUUUU",
+   "UtuvvutUUtuuvttuuvutUUUU",
+   "UUtuutUUttUUUtuutUtUtUUU",
+   "UUUttUUU##########UttutU",
+   "UUUUUU##############ttUU",
+   "UUUU#################UUU",
+   "UUU##################UUU",
+   "UU#########B##########UU",
+   "UU########BC####B#####UU",
+   "U######B##BCB##BC######U",
+   "U######BC#ACPB#BCB##y##U",
+   "U##y##BCPBACPCBACB#####U",
+   "U#####ACPPCSPPCPCA#####U",
+   "#####zACPSSSSPPCAz######",
+   "#####zAACPSSPCCAAz######",
+   "#####yzAACCCCAAzzy######",
+   "######ypyzyzyzyzp####z##",
+   "##z###qp#pq#pqp#qp######",
+   "#######o#oo#ooo#oo#y####",
+   "########################",
+   "########################"
+  ]
+ ],
+ "edges": []
+}

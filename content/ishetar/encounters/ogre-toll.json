@@ -3,60 +3,58 @@
   "name": "The Hunting Paths",
   "music": "battle",
   "backdrop": "forest",
+  "legend": {
+    "P": "pines",
+    "k": "logE",
+    "l": "logW",
+    "u": "undergrowth"
+  },
   "rows": [
-    "TTTTTTTTTTTTTT.==.TTTTTTTTTTTTTT",
-    "T.TTTTTTTTTTTT.==.TTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTT.==.TTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTff.==.fffTTTTTTTTTTT",
-    "TTTTTTTTTTfff..==..ffTTTTTTTTTTT",
-    "TTTTTTffffff...==...ffffffTTTTTT",
-    "TTTfffffff.....==..RR...fffTTTTT",
-    "TTTfff~~~~f....==..RRR...ffTTTTT",
-    "TTTff~~~~~~....==..RRRR...fTTTTT",
-    "TTTff~~~~~~....==..RRRRf.ffTTTTT",
-    "TTTffTTTTTf....==....ffffffTTTTT",
-    "TTTTTTf........==...ff.fffTTTTTT",
-    "TTTTTT...fff...==..ffffffTTTTTTT",
-    "TTTTTTTfffff...==.fTTTTTTTTTTTTT",
-    "TTTTTTTTfffff..==.fTTTTTTTTTTTTT",
-    "TTTTTTTTTTTff..==.fTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTT..==.fffTTTTTTTTTTT",
-    "TTTTTTTTTTTTTf.==..fffTTTTTTTTTT",
-    "TTTTTTTTTTTTff==...RRfffTTTTTTTT",
-    "TTTTTTTTffffff==...RRRffffTTTTTT",
-    "TTTTTfffffffff==...RRRffffffTTTT",
-    "TTTTfffff.fff.==...RR..ffffffTTT",
-    "TTTffff....TTT==...RR..ff.fffTTT",
-    "TTTff......TTT==......fff.fffTTT",
-    "TTTff.TTf.....==.....fff..fffTTT",
-    "TTTTffTfff.....==........ffffTTT",
-    "TTTTTfffffff...==.fffffffffTTTTT",
-    "TTTTTTffTTTf...==.fffTTTTTTTTTTT",
-    "TTTTTTTTTTTfff.==.ffTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTf.==.fTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTf.==.fTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTf.==.fTTTTTTTTTTTTT"
+    "~~~~u.....=..RRR...u",
+    "~~~~~.....=..RRRR...",
+    "~~~~~.....=..RRRRu.u",
+    "~~~~u....==....lkuuu",
+    "u........==...uu.uuu",
+    "...uuu...=...uuuuuuP",
+    "Puuuuu...=..uPPPPPPP",
+    "PPuuuuu..=..uPPPPPPP",
+    "PPPPPuu..=..uPPPPPPP",
+    "PPPPPPP..==.uuuPPPPP",
+    "PPPPPPPu..=..uuuPPPP",
+    "PPPPPPuu..=..RRuuuPP",
+    "PPuuuulk..=..RRRuuuu",
+    "uuulkuuu..=..RRRuuuu",
+    "uuu.uuu...=..RR..uuu",
+    "u....RRR..=..PP..uu.",
+    ".....RRR..=.....uuu.",
+    "RRu.......=....ulk..",
+    "Ruuu.....=.........u",
+    "uuuuuu...=..uuuuuuuu",
+    "uuPPPu...=..uuuPPPPP",
+    "PPPPPuuu.==.uuPPPPPP",
+    "PPPPPPPu.==.uPPPPPPP",
+    "PPPPPPPu.==.uPPPPPPP"
   ],
   "heroStarts": [
     {
-      "x": 14,
-      "y": 28
+      "x": 8,
+      "y": 21
     },
     {
-      "x": 15,
-      "y": 28
+      "x": 9,
+      "y": 21
     },
     {
-      "x": 16,
-      "y": 28
+      "x": 10,
+      "y": 21
     },
     {
-      "x": 17,
-      "y": 28
+      "x": 11,
+      "y": 21
     },
     {
-      "x": 18,
-      "y": 28
+      "x": 12,
+      "y": 21
     }
   ],
   "difficulty": "normal",
@@ -85,33 +83,33 @@
   "enemies": [
     {
       "monster": "ogre",
-      "x": 13,
-      "y": 18
-    },
-    {
-      "monster": "ogre",
-      "x": 19,
-      "y": 17
-    },
-    {
-      "monster": "ogre-crossbow",
-      "x": 11,
-      "y": 14
-    },
-    {
-      "monster": "ogre-crossbow",
-      "x": 18,
-      "y": 13
-    },
-    {
-      "monster": "ogre-mage",
-      "x": 10,
+      "x": 7,
       "y": 11
     },
     {
-      "monster": "ogre-mage",
-      "x": 18,
+      "monster": "ogre",
+      "x": 13,
       "y": 10
+    },
+    {
+      "monster": "ogre-crossbow",
+      "x": 5,
+      "y": 7
+    },
+    {
+      "monster": "ogre-crossbow",
+      "x": 12,
+      "y": 6
+    },
+    {
+      "monster": "ogre-mage",
+      "x": 4,
+      "y": 4
+    },
+    {
+      "monster": "ogre-mage",
+      "x": 12,
+      "y": 3
     }
   ]
 }

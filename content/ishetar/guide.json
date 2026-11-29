@@ -70,7 +70,7 @@
         "move.kinds",
         "terrain"
       ],
-      "stamp": "1d5b78526c2997",
+      "stamp": "18e6d5a24f4fc1",
       "screens": [
         [
           "A hero walks up to {move.baseMove} points a turn. Open ground costs {move.cost.foot.open} each. Rough ground, such as forest and rubble, costs {move.cost.foot.rough}.",

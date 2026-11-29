@@ -69,6 +69,8 @@ def load_map(name):
     if not os.path.exists(path):
         path = os.path.join(CONTENT, "encounters", name + ".json")
     m = json.load(open(path))
+    tile = {t["id"]: t["tile"] for t in terr}
+    char.update({c: tile[tid] for c, tid in m.get("legend", {}).items()})  # an encounter's own legend (Q-36)
     return [[char[c] for c in row] for row in m["rows"]], m
 
 

@@ -445,20 +445,22 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     const at = (id: string, monster: string) => c.encounters[id].enemies.filter((e) => e.monster === monster).map((e) => `${e.x},${e.y}`);
     const size = (id: string) => [c.encounters[id].width, c.encounters[id].height];
 
-    // the South Gate: 32x32, the gate at the top (an arch in the wall line), the party above the wall, the devils coming up the road
-    expect(size('south-gate')).toEqual([32, 32]);
+    // the South Gate: 21x26, only the outside of the gate (notes 11, 12, Q-36): the wall along the top with one gate arch, the
+    // party just outside it, the devils coming up the road, everyone at the original's distances from one another
+    expect(size('south-gate')).toEqual([21, 26]);
     expect(count('south-gate')).toEqual({ lemure: 4, imp: 4, 'spined-devil': 1 });
     expect(c.encounters['south-gate'].waves).toEqual([]); // no burst
-    expect(c.encounters['south-gate'].heroStarts.map((p) => `${p.x},${p.y}`)).toEqual(['15,9', '13,10', '17,10', '12,11', '19,11']);
-    expect(at('south-gate', 'spined-devil')).toEqual(['16,29']);
-    expect(c.encounters['south-gate'].props).toEqual([{ art: 'meris', x: 15, y: 14 }]);
-    expect(c.encounters['south-gate'].tiles[15].slice(13, 19)).toEqual(['gateArch', 'gateArch', 'gateArch', 'gateArch', 'gateArch', 'gateArch']);
+    expect(c.encounters['south-gate'].heroStarts.map((p) => `${p.x},${p.y}`)).toEqual(['10,4', '8,5', '12,5', '7,6', '14,6']);
+    expect(at('south-gate', 'spined-devil')).toEqual(['11,24']);
+    expect(c.encounters['south-gate'].props).toEqual([{ art: 'meris', x: 10, y: 9 }]);
+    expect(c.encounters['south-gate'].tiles.flat().filter((t) => t === 'gateArch')).toHaveLength(1);
+    expect(c.encounters['south-gate'].tiles[1][10]).toBe('gateArch');
     expect(c.encounters['south-gate'].difficulty).toBe('normal');
 
     // the Hunting Paths: a long forest path, 2 club, 2 crossbow and 2 mage ogres with the original's abilities
-    expect(size('ogre-toll')).toEqual([32, 32]);
+    expect(size('ogre-toll')).toEqual([20, 24]); // the original's window x 6-25, y 7-30 (note 20, Q-36)
     expect(count('ogre-toll')).toEqual({ ogre: 2, 'ogre-crossbow': 2, 'ogre-mage': 2 });
-    expect(c.encounters['ogre-toll'].heroStarts.map((p) => p.y)).toEqual([28, 28, 28, 28, 28]);
+    expect(c.encounters['ogre-toll'].heroStarts.map((p) => p.y)).toEqual([21, 21, 21, 21, 21]);
     expect(c.monsters.ogre.abilities).toEqual(['club-smash']);
     expect(c.monsters['ogre-crossbow'].abilities).toEqual(['crossbow-bolt']);
     expect(c.monsters['ogre-mage'].abilities).toEqual(['arcane-bolt', 'hold', 'ogre-shatter']);
@@ -466,17 +468,17 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(c.abilities['crossbow-bolt']).toMatchObject({ range: 3, damage: { fixed: 0, count: 1, sides: 8 } });
     expect(c.encounters['ogre-toll'].difficulty).toBe('normal');
 
-    // Quetzi's Shrine: 24x16, the heroes west, Vessan plus 4 wisps from round 1, Quetzi, Dalrick and Mickell lying there
+    // Quetzi's Shrine: 24x16, the heroes west, the shrine with Vessan, 4 wisps, Quetzi, Dalrick and Mickell on the far side (note 23, Q-36)
     expect(size('oracles-shrine')).toEqual([24, 16]);
     expect(count('oracles-shrine')).toEqual({ vessan: 1, 'divine-wisp': 4 });
     expect(c.encounters['oracles-shrine'].waves).toEqual([]); // no elk phase, no second wave
-    expect(at('oracles-shrine', 'vessan')).toEqual(['11,8']);
-    expect(c.encounters['oracles-shrine'].props?.map((p) => `${p.art} ${p.x},${p.y}`)).toEqual(['quetzi 12,8', 'villager-male 14,7', 'young-boy 14,9']);
+    expect(at('oracles-shrine', 'vessan')).toEqual(['16,8']);
+    expect(c.encounters['oracles-shrine'].props?.map((p) => `${p.art} ${p.x},${p.y}`)).toEqual(['quetzi 17,8', 'villager-male 19,7', 'young-boy 19,9']);
     expect(c.monsters.vessan.abilities).toEqual(['arcane-bolt', 'hold', 'celestial-storm']);
     expect(c.encounters['oracles-shrine'].difficulty).toBe('boss');
 
-    // the Hellhound Den: 16x16 cave running north, 1 hellhound deep inside and 4 death dogs along the sides
-    expect(size('hellhound-den')).toEqual([16, 16]);
+    // the Hellhound Den: 16x18 cave running north (two rows deeper, note 33), 1 hellhound deep inside and 4 death dogs along the sides
+    expect(size('hellhound-den')).toEqual([16, 18]);
     expect(count('hellhound-den')).toEqual({ hellhound: 1, 'death-dog': 4 });
     expect(at('hellhound-den', 'hellhound')).toEqual(['7,5']);
     expect(c.encounters['hellhound-den'].difficulty).toBe('hard');

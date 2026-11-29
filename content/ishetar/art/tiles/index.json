@@ -76,7 +76,34 @@
   "mapleNW",
   "mapleNE",
   "mapleSW",
-  "mapleSE"
+  "mapleSE",
+  "wallWalk",
+  "towerTop",
+  "pines",
+  "undergrowth",
+  "logW",
+  "logE",
+  "dais",
+  "stepsH",
+  "stepsV",
+  "ruinWall",
+  "denFloor",
+  "denRocks",
+  "denWall",
+  "denFire",
+  "canopy",
+  "mapleBole00",
+  "mapleBole10",
+  "mapleBole20",
+  "mapleBole30",
+  "mapleBole01",
+  "mapleBole11",
+  "mapleBole21",
+  "mapleBole31",
+  "roots",
+  "spring",
+  "pond",
+  "mossRocks"
  ],
  "animate": {
   "water0": [
@@ -96,5 +123,5 @@
    "shallows0"
   ]
  },
- "paletteKeys": 52
+ "paletteKeys": 56
 }

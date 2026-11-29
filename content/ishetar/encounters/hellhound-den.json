@@ -3,17 +3,25 @@
   "name": "The Hellhound Den",
   "music": "battle",
   "backdrop": "forest",
+  "legend": {
+    "F": "denFire",
+    "X": "denWall",
+    "c": "denFloor",
+    "r": "denRocks"
+  },
   "rows": [
     "XXXXXXXXXXXXXXXX",
     "XXXXXXXXXXXXXXXX",
     "XXXrrXXXXXXrrXXX",
-    "XXXrrrXXXXrrrXXX",
+    "XXXrrrXFXXrrrXXX",
     "XXXrrrccccrrrXXX",
     "XXXrrrccccccrXXX",
     "XXXrrrccccccrXXX",
     "XXXrccrcccrcrXXX",
     "XXXrccrccccrrXXX",
     "XXXrccccccccrXXX",
+    "XXXrcccccccrrXXX",
+    "XXXrcccccccrrXXX",
     "XXXrcccccccrrXXX",
     "XXXXrrcccccrXXXX",
     "XXXXXXccccXXXXXX",
@@ -24,23 +32,23 @@
   "heroStarts": [
     {
       "x": 7,
-      "y": 14
+      "y": 16
     },
     {
       "x": 8,
-      "y": 14
+      "y": 16
     },
     {
       "x": 7,
-      "y": 15
+      "y": 17
     },
     {
       "x": 8,
-      "y": 15
+      "y": 17
     },
     {
       "x": 6,
-      "y": 15
+      "y": 17
     }
   ],
   "difficulty": "hard",

@@ -1,0 +1,51 @@
+{
+ "id": "spring",
+ "size": 24,
+ "source": "tools/art-tiles/tiles.py",
+ "note": "the spring falling from between the maple's roots (blocked)",
+ "palette": {
+  "0": "#1C5A5C",
+  "1": "#2C8080",
+  "2": "#5AAAA0",
+  "3": "#A8DCCC",
+  "H": "#94C8F4",
+  "I": "#F0F8F8",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "O": "#E8BC70",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40"
+ },
+ "variants": [
+  [
+   "ddJNOMLJddcddJNOMLJddedd",
+   "dcJNOMLJdddddJNOMLJdcddd",
+   "dddJNOMLJdeddcJNOMLJdddc",
+   "ddcJNOMLJJ3333JJOMLJdddd",
+   "dddeJNOMJ3HI3H3JNOMLJddd",
+   "ddddJNOMJ33H3I3JNOMLJdcd",
+   "cdddJNOMJ3H33H3JJNOMLJdd",
+   "dddJNOMLJ3I3H33JJNOMLJdd",
+   "ddcJNOMLJ33H3I3JJNOMLJdd",
+   "ddJNOMLJJ3H33H3JJNOMLJdc",
+   "dcJNOMLJJ3I3H33JJNOMLJdd",
+   "ccJLMLJcJ33H3H3JJLMLJccc",
+   "JcJJLJJJJ3H3I33JJJLJJJcJ",
+   "00JLLJ000J3H33J0JLLJ0000",
+   "110JJ01103I3H3I003J01111",
+   "111001311I3IH3I110011111",
+   "111111111HIIIIH111111211",
+   "1121111113IHI3I111211111",
+   "11111211113I3H1121111111",
+   "111111211113H11111111111",
+   "111111111111311111111121",
+   "121111111111111111211111",
+   "111111121111111111111111",
+   "111111111111111211111111"
+  ]
+ ],
+ "edges": []
+}
