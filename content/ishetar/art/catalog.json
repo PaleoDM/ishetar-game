@@ -272,10 +272,7 @@
     },
     "hrothgar": {
       "map": "map-hrothgar",
-      "portrait": "face-hrothgar-lg",
-      "placeholder": [
-        "portrait"
-      ]
+      "portrait": "face-hrothgar-lg"
     },
     "vespa": {
       "map": "map-vespa",
@@ -294,10 +291,7 @@
     },
     "quetzi": {
       "map": "map-quetzi",
-      "portrait": "face-quetzi-lg",
-      "placeholder": [
-        "portrait"
-      ]
+      "portrait": "face-quetzi-lg"
     },
     "dalrick": {
       "map": "map-dalrick",

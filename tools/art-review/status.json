@@ -376,6 +376,18 @@
      "png": "tools/art-portrait/out/vessan-portrait.png",
      "status": "approved",
      "note": "in game"
+    },
+    {
+     "name": "Hrothgar",
+     "png": "tools/art-portrait/out/hrothgar-portrait.png",
+     "status": "approved",
+     "note": "stand-in, PM-approved per the user (2026-11-29)"
+    },
+    {
+     "name": "Quetzi",
+     "png": "tools/art-portrait/out/quetzi-portrait.png",
+     "status": "approved",
+     "note": "stand-in, PM-approved per the user (2026-11-29)"
     }
    ]
   },

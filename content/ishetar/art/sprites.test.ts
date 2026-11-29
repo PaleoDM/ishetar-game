@@ -64,7 +64,7 @@ describe('ishetar townsfolk map sprites (D-154 to D-161, Q-24)', () => {
     expect([...NPC_MAP_IDS].sort()).toEqual(['baker', 'gertrude', 'guard', 'hrothgar', 'meris', 'quetzi', 'rowena', 'sombra', 'villager-male', 'young-boy', 'young-girl']);
     for (const id of NPC_MAP_IDS) {
       expect(chars[id].map, id).toBe(`map-${id}`);
-      expect(chars[id].placeholder, id).toEqual(['rowena', 'meris', 'sombra', 'villager-male'].includes(id) ? undefined : ['portrait']); // the Villager Male (Q-33) is Dalrick's Shrine prop: a map sprite only; Meris's and Sombra's hand-drawn portraits are wired (D-191)
+      expect(chars[id].placeholder, id).toEqual(['rowena', 'meris', 'sombra', 'villager-male', 'hrothgar', 'quetzi'].includes(id) ? undefined : ['portrait']); // the Villager Male (Q-33) is Dalrick's Shrine prop: a map sprite only; Meris's and Sombra's hand-drawn portraits are wired (D-191), and Hrothgar's and Quetzi's hand-drawn stand-ins (2026-11-29)
     }
   });
 

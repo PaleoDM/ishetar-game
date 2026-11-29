@@ -2,7 +2,7 @@
 
     python3 -I export.py        # writes content/ishetar/art/sprites/<id>-portrait.json
 
-Shipped versions (D-128): Lyra A, Rooker A, Azrael A, Thump (A with the softer blush), Vicas E, Miss Tibbets D, Lady Rowena (pass A, D-165), and Meris, Vessan and Sombra (the hand passes, D-191, Q-33).
+Shipped versions (D-128): Lyra A, Rooker A, Azrael A, Thump (A with the softer blush), Vicas E, Miss Tibbets D, Lady Rowena (pass A, D-165), and Meris, Vessan and Sombra (the hand passes, D-191, Q-33), and Hrothgar and Quetzi (the hand-drawn stand-ins, PM-approved per the user, 2026-11-29).
 Each file holds the palette (key -> "#rrggbb") and three frames of 64 keyed rows of 48 characters:
 `neutral`, `talking` (mouth only) and `closed` (eyes only, the blink). Modules are imported read-only;
 every character key is used by its module's own `frames()`.
@@ -29,6 +29,11 @@ SHIPPED = {
     "meris": "meris",
     "vessan": "vessan",
     "sombra": "sombra",
+    # the hand-drawn stand-ins the user asked for "decent" so Chapter 1's art is done (2026-11-29, the exception to
+    # D-198): Hrothgar on mirrored Gyan (hrothgar.py; hrothgar_pass1.py, the night draft, is unused), Quetzi on the
+    # Wyvern and the Pyrohydra (quetzi.py)
+    "hrothgar": "hrothgar",
+    "quetzi": "quetzi",
 }
 DEST = os.path.normpath(os.path.join(HERE, "..", "..", "content", "ishetar", "art", "sprites"))
 

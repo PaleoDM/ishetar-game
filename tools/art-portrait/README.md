@@ -21,6 +21,7 @@ Portraits drawn as palette-keyed text grids, measured against Shining Force II's
 | `miss_tibbets.py` (shipped) | Names Miss Tibbets's shipped version and writes it under her own key (`out/miss-tibbets-portrait.png`): D, approved for now. Her A is `miss_tibbets_a.py`, a record; `ab.py` takes `<key>_a` as A when it exists. |
 | `vicas_e.py` (version E) | Vicas: A's layout (on Lemon) with D's scales and a sterner, calmer face (below). `KEY` is `vicas-e`; `E_NOTE` labels the sheet. |
 | `miss_tibbets_d.py`, `vicas_d.py` (version D) | A style-A reskin on a new base (below): Miss Tibbets on SF2's Mitula, Vicas on SF2's adult Kiwi. `KEY` is `<name>-d`; `D_NOTE` (and Vicas's `A_NOTE`) label the sheet. |
+| `standin_sheet.py` | The side-by-side for the two Chapter 1 stand-ins (Hrothgar, Quetzi; 2026-11-29): `python3 -I standin_sheet.py` writes `.snaps/art/portrait-standins-hrothgar-quetzi.png` (outside git): each at 4x beside its base, the user's art or map sprite and two approved portraits, then at 1x and in the dialogue box. |
 | `ab.py` | The comparison sheet: `python3 -I ab.py lyra` writes `.snaps/art/portrait/lyra-portrait-AB.png` (outside git), `ab.py lyra abc` adds C (`-ABC.png`), `ab.py miss_tibbets ac` shows A and C only, `ab.py miss_tibbets acd` adds D, `ab.py vicas ad` shows A and D, and `ab.py vicas ade` adds E. When a D on its own base is on the sheet, that base's three portraits sit under the player's portrait. Each version's three expressions at 4x and 1x, the player's portrait, each dialogue mock (2x, cropped to the box) and a line of measure numbers. |
 
 ## Version B: drawn from the player's portrait (the method change)
@@ -398,7 +399,9 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Dark lines (L < 70):** 0.14, against 0.13-0.29.
 - **Density:** mean cluster 4.4 px, 319 one-pixel clusters. **Contrast:** the luminance spread is 51, under SF2's 65-81.
 
-## Provenance: Old Hrothgar, pass 1 (D-103, by hand; Chapter 1)
+## Provenance: Old Hrothgar, pass 1 (D-103, by hand; Chapter 1; a night draft, never shown, unused)
+
+*Now `hrothgar_pass1.py` (`out/hrothgar-pass1-portrait.png`). The shipped Hrothgar is the hand pass below.*
 
 **Base:** Shining Force II, Gyan, `art-reference/sf2/full/gyan.png`, **mirrored** so he turns toward the text box. No character art exists; the design follows the map sprite and the canon (a retired dwarf general, gruff and fair).
 
@@ -421,6 +424,52 @@ The first Rooker came from `kit.py` and fell far below SF2's detail (clusters of
 - **Ink only (L < 30):** 0.06-0.07, against 0.02-0.15 (median 0.10) for two different SF2 faces.
 - **Dark lines (L < 70):** 0.08-0.09, against 0.13-0.29 (min 0.10): further from Gyan than any two SF2 faces are from each other, since his beard is white where Gyan's is dark.
 - **Density:** mean cluster 4.2 px, 308 one-pixel clusters.
+
+## Provenance: Old Hrothgar, the hand pass (stand-in, PM-approved per the user, 2026-11-29; Chapter 1)
+
+**Why:** the user asked for Hrothgar and Quetzi "decent", approved as stand-ins so that Chapter 1's art is done: the one exception to D-198.
+
+**Base:** Shining Force II, Gyan, `art-reference/sf2/full/gyan.png`, **mirrored** so he turns toward the text box (section 9). The user has no art of him, in the Art Assets or the original game's `public/assets/`.
+
+**Kept from the base (construction only):**
+- a dwarf's broad head filling the frame, the crown cut by the top edge, in a strong three-quarter turn
+- the near eye large left of the centre (x 14-22), the far eye small by the far contour (x 32-37), both under a heavy brow
+- the big nose between them, its bulb at rows 28-33; the far ear at the right edge, the near ear at the left edge behind the sideburn
+- the beard filling the lower half from the moustache (row 34) to the frame's foot
+
+**Repainted or redrawn (all of it),** after his approved map sprite (`content/ishetar/art/sprites/hrothgar-map.json`):
+- **Palette:** 15 colours of his own: ruddy skin, white hair in five greys, grey-blue irises, the faded red coat, leather, brass. The skin's line is the leather, the brass's dark and the firelit wood behind him; the flush is the coat's lit folds; the coat's shadow is the backdrop's lower band.
+- **Head:** bald, the dome lit from the top-left with an arc of sheen, age spots and three arched lines across the brow, each with its lit ridge. Gyan wears a horned gold helmet.
+- **Hair:** grey tufts at both temples over the ears, two tuft ends standing out past the skull; bushy white brows, the inner ends low (gruff). Every lock of the hair is placed with `pgrid.leaf` on a back mass, back to front: the far cheek's locks, the near sideburn, five front locks of the beard, two sweeps of the moustache each side.
+- **Face:** small grey-blue eyes with the irises turned toward the text box; a big ruddy nose with its sheen; ruddy cheeks, the fold from the nose's wing. Gyan's eyes are wide and blue under a red-brown brow.
+- **Beard:** white, forked into two plaited braids with brass rings (the map sprite's), the leather apron and its buckle between them, the coat at both shoulders with its lit near shoulder. Gyan's beard is red-brown and tangled.
+- **Expressions:** talking shows the teeth under the moustache; the closed eyes bring the lids down, the lash a line curving down. Both are new drawings.
+- **Backdrop:** firelit wood over the coat's dark red. Gyan's is a sky.
+
+**Measured** (`python3 -I measure.py out/hrothgar-portrait.png --base gyan:m`):
+- **Base overlap (dark lines):** 0.07-0.08, ink only 0.03-0.04, against 0.10-0.44 (median 0.18) for two different SF2 faces: his beard is white where Gyan's is dark.
+- **Density:** mean cluster 4.7 px, 344 one-pixel clusters (SF2: 2.3-5.3 px, 296-667). Talking changes 25 px, eyes closed 60.
+
+## Provenance: Quetzi (stand-in, PM-approved per the user, 2026-11-29; Chapter 1)
+
+**Why:** as Hrothgar's, above.
+
+**Bases (the user's choice: "quetzi i would use a mix of pyrohydra and wyvern as a base"):** two Shining Force II enemy sprites, `art-reference/sf2/enemies/wyvern.png` and `pyrohydra.png`, read-only; no SEGA pixels are stored here. SF2 has no portrait of a small dragon, so its portraits give only the frame, the crop and the expression rules (section 1). Construction only:
+- **The Wyvern, for the head and face:** a frontal dragon's head, the skull broad under two horns sweeping up and out at its top corners, heavy brow ridges with the eyes under them on the front plane either side of the snout's bridge, the cheeks widest at the eye line, then a short foreshortened muzzle with the nostrils at its end and the mouth across it. Frontal, as Vicas E (approved), not turned as Vicas D (rejected for not fitting the frame).
+- **The Pyrohydra, for the serpent:** the long neck under the jaw with its belly in segmented plates (each a lit top row, a shade and a seam), the scales' checkers where the tones meet, the barbels at the mouth's corners and the slit-pupilled eyes.
+
+**Repainted or redrawn (all of it),** after the user's art of her (`Archive/Ishetar Web Game/Art Assets/Monster Sprites/Quetzi {North,South,East,West}.png`) and her approved map sprite (`tools/art-map/ch1_quetzi.py`, pass A):
+- **Palette:** 15 colours of her own: five teals, three creams, gold, orange, red-orange, white for the catchlights and the sea's two blues behind her. The gold is the horns, the spines, the irises and the upper feathers; the orange is the horns' and the irises' shade and the middle feathers; the cream is the throat, the plates, the feathers' lit rims, the barbels and the fangs.
+- **Head:** teal scales lit from the top-left, small hand-placed plates on the crown, the cheeks and the far side (lit on top, rimmed below, in each plane's tones), her lighter spots, the brow ridges arched (gentle), the snout's lit bridge and the muzzle. The Wyvern is blue-black with red eyes; the Pyrohydra is orange-brown.
+- **Horns and spines:** two gold horns rising against the sky to the top edge, three short gold spines down each side of the head, each placed with `pgrid.leaf`.
+- **Eyes:** big gold almonds, open, a lash flicking up at the outer corner, a slit pupil, the catchlight on the iris's upper left ("a little dragon. She's so pretty!").
+- **Below:** the cream throat and belly in the Pyrohydra's plates, the pale barbels from the mouth's corners, and her golden wings spread behind her, each feather placed with `pgrid.leaf` back to front: yellow at the top through orange to red-orange tips.
+- **Expressions:** talking parts the jaw on two small fangs and the tongue; the closed eyes bring the scaled lid down, the lash a line curving down. Both are new drawings.
+- **Backdrop:** the sea's slate blue under a lighter sky band (her shrine stands by the sea).
+
+**Measured** (`python3 -I measure.py out/quetzi-portrait.png`; there is no SF2 portrait to measure the overlap against):
+- **Density:** mean cluster 5.9 px, 252 one-pixel clusters, above SF2's 5.3 px: the long wing feathers and the belly plates are big shapes (Miss Tibbets D, approved, is 7.6 px). Talking changes 40 px, eyes closed 89.
+- **Contrast:** the luminance spread is 57, inside SF2's range, under its p10.
 
 ## Provenance: Keeper Vespa, pass 1 (D-103, by hand; Chapter 1)
 
