@@ -27,19 +27,6 @@
   ],
   "entities": [
     {
-      "id": "assam-canal",
-      "kind": "npc",
-      "npc": "assam",
-      "at": {
-        "x": 10,
-        "y": 6
-      },
-      "facing": "down",
-      "when": {
-        "notFlag": "b12_done"
-      }
-    },
-    {
       "id": "offering-canal",
       "kind": "object",
       "art": "offering",

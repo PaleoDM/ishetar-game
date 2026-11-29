@@ -46,16 +46,6 @@
   },
   "entities": [
     {
-      "id": "pit-hrothgar",
-      "kind": "npc",
-      "npc": "hrothgar",
-      "at": {
-        "x": 12,
-        "y": 10
-      },
-      "facing": "up"
-    },
-    {
       "id": "awakened-trees",
       "kind": "marker",
       "art": "awakened-tree",

@@ -7,27 +7,5 @@
         "text": "The Gatekeeper watches over the door between this life and the next. Don't forget your offerings for the departed."
       }
     ]
-  },
-  {
-    "id": "shrine-vespa-greet",
-    "lines": [
-      {
-        "speaker": "vespa",
-        "text": "Welcome to the lighthouse. The light is low, but the temple is warm."
-      },
-      {
-        "speaker": "vespa",
-        "text": "Rest here. Pelor keeps watch when the rest of us can't."
-      }
-    ]
-  },
-  {
-    "id": "shrine-vespa-rest-done",
-    "lines": [
-      {
-        "speaker": "vespa",
-        "text": "There. Warm light and a quiet hour. Your journey is written down."
-      }
-    ]
   }
 ]

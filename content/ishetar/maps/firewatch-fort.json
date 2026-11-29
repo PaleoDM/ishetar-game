@@ -180,46 +180,6 @@
       }
     },
     {
-      "id": "banshee-hill",
-      "kind": "npc",
-      "npc": "banshee",
-      "at": {
-        "x": 19,
-        "y": 4
-      },
-      "facing": "right",
-      "when": {
-        "all": [
-          {
-            "flag": "c8_lit"
-          },
-          {
-            "notFlag": "b15_done"
-          }
-        ]
-      }
-    },
-    {
-      "id": "archais-hill",
-      "kind": "npc",
-      "npc": "archais",
-      "at": {
-        "x": 23,
-        "y": 4
-      },
-      "facing": "left",
-      "when": {
-        "all": [
-          {
-            "flag": "c8_turned"
-          },
-          {
-            "notFlag": "b15_done"
-          }
-        ]
-      }
-    },
-    {
       "id": "ritual-circle",
       "kind": "object",
       "art": "offering",

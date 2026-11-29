@@ -47,26 +47,6 @@
   ],
   "entities": [
     {
-      "id": "uzoma",
-      "kind": "npc",
-      "npc": "uzoma",
-      "at": {
-        "x": 7,
-        "y": 34
-      },
-      "facing": "right"
-    },
-    {
-      "id": "vero",
-      "kind": "npc",
-      "npc": "vero",
-      "at": {
-        "x": 14,
-        "y": 34
-      },
-      "facing": "left"
-    },
-    {
       "id": "offering-camp",
       "kind": "object",
       "art": "offering",

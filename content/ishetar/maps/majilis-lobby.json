@@ -21,65 +21,6 @@
   ],
   "entities": [
     {
-      "id": "rowena-c6",
-      "kind": "npc",
-      "npc": "rowena",
-      "at": {
-        "x": 9,
-        "y": 5
-      },
-      "facing": "down",
-      "when": {
-        "all": [
-          {
-            "flag": "augury_done"
-          },
-          {
-            "notFlag": "b11_done"
-          }
-        ]
-      }
-    },
-    {
-      "id": "simbon-lobby",
-      "kind": "npc",
-      "npc": "simbon",
-      "at": {
-        "x": 6,
-        "y": 4
-      },
-      "facing": "right",
-      "when": {
-        "flag": "augury_done"
-      }
-    },
-    {
-      "id": "kirin-lobby",
-      "kind": "npc",
-      "npc": "kirin",
-      "at": {
-        "x": 13,
-        "y": 4
-      },
-      "facing": "left",
-      "when": {
-        "flag": "augury_done"
-      }
-    },
-    {
-      "id": "noblewoman",
-      "kind": "npc",
-      "npc": "noble-lass",
-      "at": {
-        "x": 14,
-        "y": 8
-      },
-      "facing": "left",
-      "when": {
-        "flag": "augury_done"
-      }
-    },
-    {
       "id": "hearth",
       "kind": "object",
       "art": "offering",

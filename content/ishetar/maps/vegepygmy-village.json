@@ -20,49 +20,6 @@
   ],
   "entities": [
     {
-      "id": "sprigg",
-      "kind": "npc",
-      "npc": "sprigg",
-      "at": {
-        "x": 8,
-        "y": 8
-      },
-      "facing": "up"
-    },
-    {
-      "id": "sprout-a",
-      "kind": "npc",
-      "npc": "sproutling",
-      "at": {
-        "x": 3,
-        "y": 6
-      },
-      "facing": "right"
-    },
-    {
-      "id": "sprout-b",
-      "kind": "npc",
-      "npc": "sproutling",
-      "at": {
-        "x": 16,
-        "y": 7
-      },
-      "facing": "left"
-    },
-    {
-      "id": "pinto-village",
-      "kind": "npc",
-      "npc": "pinto",
-      "at": {
-        "x": 10,
-        "y": 8
-      },
-      "facing": "left",
-      "when": {
-        "flag": "pinto_stays"
-      }
-    },
-    {
       "id": "offering-village",
       "kind": "object",
       "art": "offering",

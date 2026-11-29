@@ -45,48 +45,12 @@
   ],
   "entities": [
     {
-      "id": "udo",
-      "kind": "npc",
-      "npc": "udo",
-      "at": {
-        "x": 12,
-        "y": 10
-      },
-      "facing": "down"
-    },
-    {
       "id": "bessa-pike",
       "kind": "object",
       "art": "sign",
       "at": {
         "x": 15,
         "y": 10
-      }
-    },
-    {
-      "id": "rekka",
-      "kind": "npc",
-      "npc": "rekka",
-      "at": {
-        "x": 4,
-        "y": 12
-      },
-      "facing": "right",
-      "when": {
-        "notFlag": "c9_town"
-      }
-    },
-    {
-      "id": "feldunost",
-      "kind": "npc",
-      "npc": "feldunost",
-      "at": {
-        "x": 23,
-        "y": 12
-      },
-      "facing": "left",
-      "when": {
-        "notFlag": "c9_fields"
       }
     },
     {
@@ -99,58 +63,6 @@
       },
       "when": {
         "notFlag": "b17_done"
-      }
-    },
-    {
-      "id": "isla",
-      "kind": "npc",
-      "npc": "isla",
-      "at": {
-        "x": 11,
-        "y": 6
-      },
-      "facing": "down",
-      "when": {
-        "flag": "b17_done"
-      }
-    },
-    {
-      "id": "lisel",
-      "kind": "npc",
-      "npc": "lisel",
-      "at": {
-        "x": 16,
-        "y": 6
-      },
-      "facing": "down",
-      "when": {
-        "flag": "b17_done"
-      }
-    },
-    {
-      "id": "haven",
-      "kind": "npc",
-      "npc": "haven",
-      "at": {
-        "x": 6,
-        "y": 17
-      },
-      "facing": "right",
-      "when": {
-        "flag": "b17_done"
-      }
-    },
-    {
-      "id": "drev-harsk",
-      "kind": "npc",
-      "npc": "drev",
-      "at": {
-        "x": 13,
-        "y": 14
-      },
-      "facing": "down",
-      "when": {
-        "notFlag": "ch9_done"
       }
     },
     {

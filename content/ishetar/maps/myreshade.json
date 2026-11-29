@@ -78,19 +78,6 @@
       }
     },
     {
-      "id": "sombra-bank",
-      "kind": "npc",
-      "npc": "sombra",
-      "at": {
-        "x": 9,
-        "y": 9
-      },
-      "facing": "right",
-      "when": {
-        "notFlag": "ford_ready"
-      }
-    },
-    {
       "id": "croc-pack",
       "kind": "marker",
       "art": "giant-crocodile",

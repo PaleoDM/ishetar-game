@@ -44,16 +44,6 @@
       }
     },
     {
-      "id": "hiccup",
-      "kind": "npc",
-      "npc": "hiccup",
-      "at": {
-        "x": 6,
-        "y": 5
-      },
-      "facing": "down"
-    },
-    {
       "id": "sign-temple",
       "kind": "object",
       "art": "sign",
@@ -63,212 +53,12 @@
       }
     },
     {
-      "id": "duchess",
-      "kind": "npc",
-      "npc": "duchess",
-      "at": {
-        "x": 20,
-        "y": 3
-      },
-      "facing": "down",
-      "when": {
-        "all": [
-          {
-            "flag": "b9_done"
-          },
-          {
-            "notFlag": "ch6_hook"
-          }
-        ]
-      }
-    },
-    {
-      "id": "simbon",
-      "kind": "npc",
-      "npc": "simbon",
-      "at": {
-        "x": 17,
-        "y": 5
-      },
-      "facing": "right",
-      "when": {
-        "all": [
-          {
-            "flag": "b9_done"
-          },
-          {
-            "notFlag": "ch6_hook"
-          }
-        ]
-      }
-    },
-    {
-      "id": "kirin",
-      "kind": "npc",
-      "npc": "kirin",
-      "at": {
-        "x": 24,
-        "y": 5
-      },
-      "facing": "left",
-      "when": {
-        "all": [
-          {
-            "flag": "b9_done"
-          },
-          {
-            "notFlag": "ch6_hook"
-          }
-        ]
-      }
-    },
-    {
-      "id": "xona",
-      "kind": "npc",
-      "npc": "xona",
-      "at": {
-        "x": 13,
-        "y": 4
-      },
-      "facing": "right",
-      "when": {
-        "all": [
-          {
-            "flag": "b9_done"
-          },
-          {
-            "notFlag": "ch6_hook"
-          }
-        ]
-      }
-    },
-    {
-      "id": "assam",
-      "kind": "npc",
-      "npc": "assam",
-      "at": {
-        "x": 26,
-        "y": 7
-      },
-      "facing": "left",
-      "when": {
-        "all": [
-          {
-            "flag": "b9_done"
-          },
-          {
-            "notFlag": "ch6_hook"
-          }
-        ]
-      }
-    },
-    {
-      "id": "noble-a",
-      "kind": "npc",
-      "npc": "noble-lad",
-      "at": {
-        "x": 11,
-        "y": 17
-      },
-      "facing": "right",
-      "when": {
-        "all": [
-          {
-            "flag": "ch5_go"
-          },
-          {
-            "notFlag": "b9_done"
-          }
-        ]
-      }
-    },
-    {
-      "id": "noble-b",
-      "kind": "npc",
-      "npc": "noble-lass",
-      "at": {
-        "x": 11,
-        "y": 18
-      },
-      "facing": "right",
-      "when": {
-        "all": [
-          {
-            "flag": "ch5_go"
-          },
-          {
-            "notFlag": "b9_done"
-          }
-        ]
-      }
-    },
-    {
-      "id": "stablemaster",
-      "kind": "npc",
-      "npc": "stablemaster",
-      "at": {
-        "x": 24,
-        "y": 15
-      },
-      "facing": "down",
-      "when": {
-        "all": [
-          {
-            "flag": "b9_done"
-          },
-          {
-            "notFlag": "ch6_hook"
-          }
-        ]
-      }
-    },
-    {
-      "id": "one-eye",
-      "kind": "npc",
-      "npc": "one-eye",
-      "at": {
-        "x": 19,
-        "y": 19
-      },
-      "facing": "left",
-      "when": {
-        "all": [
-          {
-            "flag": "b9_done"
-          },
-          {
-            "notFlag": "ch6_hook"
-          }
-        ]
-      }
-    },
-    {
       "id": "sign-garden",
       "kind": "object",
       "art": "sign",
       "at": {
         "x": 13,
         "y": 11
-      }
-    },
-    {
-      "id": "handmaiden",
-      "kind": "npc",
-      "npc": "handmaiden",
-      "at": {
-        "x": 20,
-        "y": 4
-      },
-      "facing": "left",
-      "when": {
-        "all": [
-          {
-            "flag": "ch6_hook"
-          },
-          {
-            "notFlag": "duchess_back"
-          }
-        ]
       }
     },
     {
@@ -305,39 +95,6 @@
           },
           {
             "notFlag": "augury_done"
-          }
-        ]
-      }
-    },
-    {
-      "id": "duchess-c6",
-      "kind": "npc",
-      "npc": "duchess",
-      "at": {
-        "x": 20,
-        "y": 3
-      },
-      "facing": "down",
-      "when": {
-        "flag": "duchess_back"
-      }
-    },
-    {
-      "id": "alba",
-      "kind": "npc",
-      "npc": "alba",
-      "at": {
-        "x": 16,
-        "y": 20
-      },
-      "facing": "left",
-      "when": {
-        "all": [
-          {
-            "flag": "duchess_back"
-          },
-          {
-            "notFlag": "ch6_done"
           }
         ]
       }

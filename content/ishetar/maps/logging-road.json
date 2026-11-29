@@ -42,16 +42,6 @@
       }
     },
     {
-      "id": "oakum",
-      "kind": "npc",
-      "npc": "oakum",
-      "at": {
-        "x": 12,
-        "y": 9
-      },
-      "facing": "left"
-    },
-    {
       "id": "beast-pack",
       "kind": "marker",
       "art": "corrupted-wolf",
@@ -69,16 +59,6 @@
         "x": 13,
         "y": 3
       }
-    },
-    {
-      "id": "gate-guard",
-      "kind": "npc",
-      "npc": "trust-guard",
-      "at": {
-        "x": 10,
-        "y": 24
-      },
-      "facing": "up"
     },
     {
       "id": "gate-bar",

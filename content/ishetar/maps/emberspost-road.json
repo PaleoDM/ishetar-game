@@ -41,19 +41,6 @@
   ],
   "entities": [
     {
-      "id": "one-eye-road",
-      "kind": "npc",
-      "npc": "one-eye",
-      "at": {
-        "x": 11,
-        "y": 21
-      },
-      "facing": "left",
-      "when": {
-        "flag": "b9_done"
-      }
-    },
-    {
       "id": "sign-road-palace",
       "kind": "object",
       "art": "sign",

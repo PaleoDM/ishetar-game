@@ -26,32 +26,6 @@
         "x": 7,
         "y": 3
       }
-    },
-    {
-      "id": "sylvari",
-      "kind": "npc",
-      "npc": "sylvari",
-      "at": {
-        "x": 5,
-        "y": 6
-      },
-      "facing": "right",
-      "when": {
-        "flag": "b7_done"
-      }
-    },
-    {
-      "id": "solara",
-      "kind": "npc",
-      "npc": "solara",
-      "at": {
-        "x": 10,
-        "y": 6
-      },
-      "facing": "left",
-      "when": {
-        "flag": "b7_done"
-      }
     }
   ],
   "spots": {

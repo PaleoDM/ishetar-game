@@ -44,19 +44,6 @@
       }
     },
     {
-      "id": "one-eye-academy",
-      "kind": "npc",
-      "npc": "one-eye",
-      "at": {
-        "x": 8,
-        "y": 10
-      },
-      "facing": "right",
-      "when": {
-        "flag": "assam_named"
-      }
-    },
-    {
       "id": "offering-academy",
       "kind": "object",
       "art": "offering",

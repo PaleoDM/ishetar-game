@@ -109,26 +109,6 @@
       }
     },
     {
-      "id": "kareth",
-      "kind": "npc",
-      "npc": "kareth",
-      "at": {
-        "x": 21,
-        "y": 14
-      },
-      "facing": "left",
-      "when": {
-        "all": [
-          {
-            "flag": "pike_done"
-          },
-          {
-            "notFlag": "ch2_done"
-          }
-        ]
-      }
-    },
-    {
       "id": "pool-spirits",
       "kind": "marker",
       "art": "divine-wisp",

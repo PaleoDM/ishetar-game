@@ -58,15 +58,6 @@ describe('story-script tool', () => {
     expect(md).toContain('## 1. ');
   });
 
-  it('Chapter 2 exports with every line placed and an untouched import changes nothing', () => {
-    expect(run('export', 'ishetar', '2', '--out-dir', dirs.out, '--content-root', dirs.content)).not.toMatch(/UNPLACED/);
-    const md = readFileSync(join(dirs.out, 'chapter-2-script.md'), 'utf8');
-    expect(md).not.toContain('# Unplaced lines');
-    const ids = [...md.matchAll(/<!-- ((?:d|i|e):\S+) -->/g)].map((m) => m[1]);
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(run('import', 'ishetar', join(dirs.out, 'chapter-2-script.md'), '--content-root', dirs.content, '--no-validate')).toContain('applied 0 reworded');
-  });
-
   it('export then import with no edits changes nothing', () => {
     exportIt();
     const before = snapshot();

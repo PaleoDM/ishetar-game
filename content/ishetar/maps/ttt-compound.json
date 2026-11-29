@@ -31,68 +31,6 @@
   ],
   "entities": [
     {
-      "id": "midwife",
-      "kind": "npc",
-      "npc": "midwife",
-      "at": {
-        "x": 6,
-        "y": 13
-      },
-      "facing": "right"
-    },
-    {
-      "id": "ekkorai-logger",
-      "kind": "npc",
-      "npc": "ekkorai-logger",
-      "at": {
-        "x": 11,
-        "y": 10
-      },
-      "facing": "right",
-      "when": {
-        "notFlag": "b16_done"
-      }
-    },
-    {
-      "id": "empire-loyalist",
-      "kind": "npc",
-      "npc": "empire-loyalist",
-      "at": {
-        "x": 18,
-        "y": 10
-      },
-      "facing": "left",
-      "when": {
-        "notFlag": "b16_done"
-      }
-    },
-    {
-      "id": "tolvane",
-      "kind": "npc",
-      "npc": "tolvane",
-      "at": {
-        "x": 23,
-        "y": 8
-      },
-      "facing": "down",
-      "when": {
-        "notFlag": "c9_flee"
-      }
-    },
-    {
-      "id": "verlaine",
-      "kind": "npc",
-      "npc": "verlaine",
-      "at": {
-        "x": 7,
-        "y": 9
-      },
-      "facing": "right",
-      "when": {
-        "notFlag": "c9_flee"
-      }
-    },
-    {
       "id": "tea-table",
       "kind": "object",
       "art": "shrine",
@@ -138,45 +76,6 @@
       "at": {
         "x": 13,
         "y": 19
-      }
-    },
-    {
-      "id": "malaki",
-      "kind": "npc",
-      "npc": "malaki",
-      "at": {
-        "x": 8,
-        "y": 14
-      },
-      "facing": "left",
-      "when": {
-        "flag": "b16_done"
-      }
-    },
-    {
-      "id": "drev",
-      "kind": "npc",
-      "npc": "drev",
-      "at": {
-        "x": 16,
-        "y": 10
-      },
-      "facing": "left",
-      "when": {
-        "flag": "b16_done"
-      }
-    },
-    {
-      "id": "kess",
-      "kind": "npc",
-      "npc": "kess",
-      "at": {
-        "x": 17,
-        "y": 11
-      },
-      "facing": "left",
-      "when": {
-        "flag": "b16_done"
       }
     },
     {
