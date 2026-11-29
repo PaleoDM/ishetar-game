@@ -2,6 +2,8 @@
 
 Map sprites drawn as palette-keyed text grids, measured against Shining Force II's real map sprites. Plain Python and PIL. Run every script with `python3 -I` from this folder.
 
+**Approved and wired:** the heroes, the Ishetar townsfolk and every `ch1_*.py` (`export.py` writes `content/ishetar/art/sprites/<id>-map.json`; the approval record is `../art-review/status.json`). **Waiting for the user's look:** `ch1_vespa.py`, Keeper Vespa's new map sprite (not wired yet; `npc_vespa.py` is the older design). **Set aside:** `ch1_treasure_chest.py` (drops, not chests). **Kept, unreviewed:** the `npc_*.py` and `mon_*.py` drafts for later chapters; some are wired as in-game drafts, the rest are not wired at all.
+
 | File | What it does |
 |---|---|
 | `thump.py` | Thump's 8 frames as keyed grids: set A (on Elric) and set B (squatter, on Kiwi). Writes `out/thump-map.png` (A) and `out/thump-map-B.png`. `python3 -I thump.py --b down_a` prints a B frame. |
@@ -14,7 +16,6 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `base.py` | Reads an SF2 sheet's frames as keyed text, for study and for this provenance record. It reads the local reference at run time and stores no SEGA pixels. |
 | `present.py` | The review sheet, written to `.snaps/art/map/lyra-map-reskin-pass1.png` (outside git). |
 | `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`; `azrael-winged` writes the winged sheet; `thump-b` writes Thump B's sheet on Kiwi). |
-| `present_ab.py` | The A/B sheets: `lyra-map-AB.png` by default, `rooker-map-AB.png` with `rooker`, `thump-map-AB.png` with `thump` (in `.snaps/art/map/`): set A against set B at 8x, 4x and 1x, on grass, with what changed. Thump's also shows both bases. |
 | `npc_<id>.py` | The characters' 8 frames as keyed grids, one file each (`npc_meris.py`, ...; Chapters 2 and 3 from `npc_sprigg.py` on; the starting town's people from the townsfolk run: `npc_guard.py`, `npc_baker.py`, `npc_young_boy.py`, `npc_young_girl.py`, and pass 2 of `npc_hrothgar.py`, `npc_sombra.py`, `npc_rowena.py`, `npc_gertrude.py`). Each writes `out/npc-<id>-map.png`; add a frame name to print it. |
 | `present_npc.py` | Their review sheets (`python3 -I present_npc.py meris` writes `.snaps/art/map/npc-meris-pass1.png`; `--all` writes every one; an entry can name another module, palette or `mon` prefix for a variant): sprite and base at 8x, 4x and 1x, grass, the old portrait where one exists, the canon and dialogue lines it was designed from, and the measure table. |
 | `present_townsfolk.py` | The townsfolk run's review sheets (D-149): `python3 -I present_townsfolk.py guard` writes `.snaps/art/map/townsfolk-guard.png` (`--all` writes every one): the 8 frames at 4x, 2x and 1x, the SF2 base at 4x, the character beside an approved hero on the game's grass and cobble at 1x and 3x, the user's own art of the character from the original game, the measure table and the base overlap. Bases on the NPC sheet (`npcs/npcs.png`) are cut out by bounding box; the town folk rip's side pairs are swapped (it faces left in f2-f3). An entry can add a before/after strip of the head at 8x. |
@@ -24,7 +25,6 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `mon_kit.py` | Helpers for the Chapter 2–5 monsters (and, from Chapter 5, the characters' layers, B frames and light): layers (`rows`, `sym`, `stack`), edits (`touch`, `cut`, `paste_rows`), the B frames (`legs`, `bob`), the light pass (`light`), texture (`mottle`, `streaks`) and the command line. |
 | `ch1_vespa.py` | Q-36 (note 8): Keeper Vespa, a new design (the user has no art of her): grey and violet hooded robes, a lantern held low, a brass key at her sash, on Frayja r0. Writes `out/ch1-vespa-map.png`; not wired until the user approves. `npc_vespa.py` (the night draft's lantern priest of Pelor) stays as a record. |
 | `obj_cave_mouth.py` | The cave-mouth object draft for the Shrine Road's den (48×48, in the tile palette). Writes `out/obj-cave-mouth.png` and `.json` (palette, rows, placement) and `.snaps/art/map/obj-cave-mouth-draft1.png` (before and after on the real map). |
-| `present_upfix.py` | The winged up-view fix sheet (`azrael-winged-up-fix.png`): old against new up A and up B. |
 | `cmp.py` | Scratch check while drawing: base and Lyra frames side by side at 8x, 3x and 1x. |
 
 The rules these follow are in `planning/design/map-sprite-grammar.md`.

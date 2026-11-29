@@ -5,8 +5,7 @@
     python3 -I present.py miss_tibbets   # the review sheet of the shipped portrait
 
 The user approved D for now ("definitely best so far"). This module names the shipped version and writes it
-under her own key; the drawing lives in miss_tibbets_d.py. A (miss_tibbets_a.py) and C (miss_tibbets_c.py)
-are kept as records. To ship another version, point the import below at it.
+under her own key; the drawing lives in miss_tibbets_d.py. Her turned-down versions A and C were removed; git keeps them.
 """
 import os
 import sys

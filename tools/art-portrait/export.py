@@ -23,14 +23,14 @@ SHIPPED = {
     "thump": "thump",
     "vicas_e": "vicas",
     "miss_tibbets": "miss-tibbets",
-    "rowena": "rowena",  # pass A, the Eric pass, with lilac eyes (D-158, D-165); rowena_mitula.py is unused
+    "rowena": "rowena",  # pass A, the Eric pass, with lilac eyes (D-158, D-165)
     # the hand-drawn portraits, approved in D-191 and wired in Q-33: Meris on Sheela, Vessan on Kazin (silver hair),
-    # Sombra's hand pass on Slade (sombra.py; sombra_b.py and sombra_pass1.py are unused). The night drafts are unused.
+    # Sombra's hand pass on Slade (sombra.py).
     "meris": "meris",
     "vessan": "vessan",
     "sombra": "sombra",
     # the hand-drawn stand-ins the user asked for "decent" so Chapter 1's art is done (2026-11-29, the exception to
-    # D-198): Hrothgar on mirrored Gyan (hrothgar.py; hrothgar_pass1.py, the night draft, is unused), Quetzi on the
+    # D-198): Hrothgar on mirrored Gyan (hrothgar.py), Quetzi on the
     # Wyvern and the Pyrohydra (quetzi.py)
     "hrothgar": "hrothgar",
     "quetzi": "quetzi",

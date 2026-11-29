@@ -2,6 +2,8 @@
 
 Attack-scene sprites drawn as palette-keyed grids, reskinned from Shining Force II's battle sprites (D-103) and measured against them. Plain Python and PIL. Run every script with `python3 -I` from this folder. The rules are in `planning/design/battle-sprite-grammar.md`.
 
+**Approved and wired** (`export.py` writes the Chapter 1 monsters to `content/ishetar/art/sprites/<id>-battle.json`): the `ch1_*.py` scripts (lemure, imp, spined devil, death dog, hell hound, divine wisp and its dark palette, the three ogres, Vessan). The heroes (`lyra.py`, `rooker.py`, `azrael.py`, `azrael_winged.py`, `thump.py`) are approved; `vicas.py` is set aside, and `sprigg.py`, `sombra.py` and `rowena.py` are guest drafts under review (`../art-review/status.json`). The older generic monster drafts (`lemure.py`, `imp.py`, `hound.py` and the rest) were removed; git keeps them.
+
 | File | What it does |
 |---|---|
 | `sheets.py` | Finds the battle sprites on the local SF2 sheets (`art-reference/sf2/full/`) and reads them as data. Stores no SEGA pixels. `--catalog` numbers them on each sheet. |
@@ -11,9 +13,6 @@ Attack-scene sprites drawn as palette-keyed grids, reskinned from Shining Force 
 | `lyra.py`, `rooker.py`, ... | Each hero's frames (idle, attack, and cast for the casters). `python3 -I lyra.py idle 40 20 70 60` prints a ruled box of a frame. |
 | `measure.py` | Colours, edge ink, ink share, clusters, dabs, size beside the SF2 references' ranges, and the base-overlap check. `python3 -I measure.py lyra`. |
 | `mkit.py` | The monsters' toolkit (original designs, no base): shaded volumes lit from above on their own crests, lumps creased where they meet, tapered limbs, bat wings, lit spikes, sparkles, parts laid with their own ink ring; `peek` writes a 3x scratch view beside the SF2 enemy. |
-| `lemure.py`, `imp.py`, ... | Each monster's frames (idle, attack, and cast for the casters), facing right. Same command line as the heroes. |
-| `hound.py` | The hounds' shared quadruped (legs with clawed paws, torso volumes, neck, tufts) and `scale_pose`, which shrinks a pose's body toward the feet line while the heads keep their size. |
-| `present_mon.py` | A monster's review sheet: `python3 -I present_mon.py imp` writes `.snaps/art/battle/mon-imp-battle-pass1.png` (outside git), the frames beside an SF2 enemy for size, the approved map sprite, and the measure table. |
 | `present.py` | The review sheet: `python3 -I present.py lyra` writes `.snaps/art/battle/lyra-battle-pass1.png` (outside git). The guest heroes (`sprigg`, `sombra`, `rowena`) show their character map sprites (the guest look) and old portraits. |
 
 **Frame:** 96×96, facing left, three-quarters from behind; the lowest opaque row is 91, so the figure stands on `BATTLE_FEET_Y` (92). The engine's comment says heroes face right; the art is drawn facing left as SF2 does, and a mirror is one line.
@@ -307,106 +306,6 @@ Further from Luke than most pairs of different characters, as expected, since on
 - **Ink share:** 28–32%, near SF2's p10: broad plate. **Cluster:** 3.3–3.4 px, over SF2's p90.
 
 
-## The monsters (Chapter 1): original designs (D-103)
-
-**Frame:** 96×96, **facing right** toward the heroes, front three-quarters, as Shining Force II's enemies stand (`art-reference/sf2/enemies/`). The feet, or a flier's detached shadow, end on row 91. The engine's comment in `src/art/keys.ts` says monsters face left; these face right as SF2's do, the mirror of the heroes (a mirror is one line).
-
-**The method:** no base sprite. Each monster is built after its approved 24×24 map sprite (its colours, shapes and identity) from shaded volumes in `mkit.py`: each volume is rounded by its distance to its own edge and lit from above on its own crest, banded on a 4–6 tone ramp that starts at the ink, dithered at the band edges, and laid as its own part with a 1 px ink ring. Faces, claws, creases and effects are drawn by hand on top. Each palette is on the Mega Drive's 8 levels.
-
-**The check:** `measure.py` compares each frame with the SF2 enemy shown beside it for size (`REF_FRAMES`). That enemy is a size reference, not a base: nothing is laid in from it.
-
-### Lemure, pass 1
-
-**Map sprite:** `tools/art-map/mon_lemure.py`. **Size reference:** SF2's mud man (idle 0, attack 3), the nearest heap.
-
-- **Palette:** 9 colours: flesh in five steps from a lit orange crest to a cooling dark red, the glow and its orange edge, and the hottest flesh as the highlight.
-- **Body:** one bell of flesh, head and body in one, widening as it melts into a wide puddle with a bumpy rim. On it: the head's dome sagging toward the heroes, a fold slumping at the back, the gut, rolls settling at the base, each lit on its own crest and creased where it meets the mass. Pocks (a pit with its lit lip), drips, and jagged cracks of glow with white-hot cores.
-- **Face:** a lit brow over two eye pits (the far one narrower), a hot glint deep in each, and a drooping mouth.
-- **Arms:** stubs: the near one hangs over the gut, the far one pokes out at the front.
-- **Attack (lemure-fist):** the upper mass slumps 12 px toward the heroes while the base stays put; the near stub is thrown forward as a fist with creased knuckles and a drip hanging under it; the far stub trails behind.
-
-**Measured** (`python3 -I measure.py lemure`): against the mud man, silhouette 0.66 and 0.65, ink 0.09 and 0.07: the shape of a heap is shared, the drawing isn't. Ink share 19%, under SF2's p10 (28%), and the cluster 4.7 px, over its p90 (3.0): broad flesh with few inner lines.
-
-### Imp, pass 1
-
-**Map sprite:** `tools/art-map/mon_imp.py`. **Size reference:** SF2's lesser demon (idle 0, attack 2), a winged devil.
-
-- **Palette:** 12 colours: devil red in four steps, the membrane in two, yellow eyes, bone in three, and the fire's orange. The eyes' yellow is the fire's body and the bone's highlight is its core.
-- **Body:** small: a round red head with a pointed ear and two swept-back bone horns, a scowl over two yellow eyes (the far one at the face's front edge), a snub snout and a fanged grin; a narrow chest over a pot belly; thin clawed arms and dangling legs; a tail with a barbed bone stinger. It hovers over a small detached shadow.
-- **Wings:** bat wings (`mkit.bat_wing`): an arm bone to the wrist, finger bones fanning to the tips, the membrane scalloped between them with stretch folds, the near wing larger.
-- **Attack (imp-sting):** a dive: the body pitched forward, the claws out, the legs trailing, the wings swept back, the tail whipped up over its back to drive the stinger down at the heroes.
-- **Cast (fire spit):** reared on raised wings, the head thrust forward with the jaws wide (fangs and the glow inside), a ball of fire with tongues trailing back, and sparks.
-
-**Measured** (`python3 -I measure.py imp`): against the lesser demon, silhouette 0.21–0.30, ink 0.08–0.09. Cluster 3.8–4.3 px, over SF2's p90: the membranes are broad.
-
-### Spined devil, pass 1
-
-**Map sprite:** `tools/art-map/mon_spined_devil.py`. **Size reference:** SF2's gargoyle (sprite 3).
-
-- **Kept apart from the imp:** the imp flies, small, on wide bat wings over a detached shadow, its horns swept back. The spined devil stands on the ground, hunched and long-armed on digitigrade legs, a fan of quills rising behind it into a spiked crown, its horns hooked forward, in a bruised purple-red.
-- **Palette:** 9 colours: the hide in four steps, yellow eyes, bone in three (the quills, horns, fangs and claws).
-- **Quills:** eleven bone quills radiating from a root on its back, the longest in the middle, each lit on its upper edge with a dark band near the root and its own ink ring; more on the forearms and a tuft on the tail's tip.
-- **Head:** a heavy brow, a long jutting jaw with a row of fangs, yellow eyes, a frill of short spines at the jowl.
-- **Attack (spined-devil-volley):** a lunge, the near arm flung forward at the heroes, the mantle flared upright, the jaws open, three quills in flight with streaks behind them. One frame serves the claw too.
-
-**Measured** (`python3 -I measure.py spined_devil`): against the gargoyle, silhouette 0.51 and 0.47, ink 0.13 and 0.12. Ink share 45–49%, at SF2's top: every quill has its own ring.
-
-### Death dog, pass 1
-
-**Map sprite:** `tools/art-map/mon_death_dog.py` (on the hellhound's walking body). **Size reference:** SF2's hell hound (idle 0, attack 2).
-
-- **The shared body:** `hound.py`, as the two map sprites share one. The pose tables are drawn at 0.8 (`SCALE`) toward the feet line with the heads at full size, so the heads stay large on the body as SF2's beasts' are.
-- **Palette:** 10 colours: dun fur in four steps, red eyes, pink gums, green drool in two, bone for the fangs, claws and the ribs' light.
-- **Body:** lean and rangy: a deep chest with the ribs showing (curved ink lines with a bone light above each), a tucked waist, the haunch, sores, ragged tufts standing off the back, the neck and the tail.
-- **Heads:** two on one thick neck, the second higher and further back (as on the map sprite): a long lupine skull and upper jaw, the lower jaw dropped on pink gums and a dark throat, fangs top and bottom, a torn ear laid back, a red eye under a brow, green drool hanging from the jaw. The far head is a step darker.
-- **Attack (death-dog-bite):** the pounce: the forelegs reaching, the hind legs thrown back, both heads lunging with the jaws wide.
-
-### Hellhound, pass 1
-
-**Map sprite:** `tools/art-map/mon_hellhound.py`. **Size reference:** SF2's hell hound (idle 0, attack 2).
-
-- **Kept apart from the death dog:** one big blunt head, a heavier build, black fur with a cool sheen, and a crest of fire along the spine where the death dog has mange and a second head.
-- **Palette:** 10 colours: the fur in four steps from near black to a blue-grey sheen, the fire in three (red rim, orange, the furnace light), a dark ember, and bone.
-- **Head:** a broad skull and heavy muzzle, the jaw dropped on the furnace in its throat (orange, the gold light deep in it), fangs, short ears laid back, a heavy brow over a red eye with a hot pupil.
-- **Fire:** tongues of flame standing off the spine, leaning back, each a gold core in an orange body with a red rim at its base and its own ink ring; a burning tail tip; embers floating off its back.
-- **Attack (hellhound-bite and hellhound-breath in one key frame):** braced and crouched, the head thrust low at the heroes, the jaws wide and a cone of fire let out toward them.
-
-### Divine wisp, pass 1
-
-**Map sprite:** `tools/art-map/mon_divine_wisp.py`. **Size reference:** SF2's soulsower (sprites 0 and 3), a small floating thing.
-
-- **Palette:** 8 colours: the light in five steps (Vessan's blue deep and pale, tarnished gold, pale gold, the white core) and the rot in two mossy tones.
-- **Body:** a shape of light, an orb with tongues of flame off its rim, banded inward by each pixel's depth from its own edge (`light`), so every tongue has a blue rim and a gold heart; checkered between the bands, the white core flickering with gold. Two dark eyes in the core, turned toward the heroes. The rot clings to its lower edge as mossy crust and three uneven drips. Motes round it; a small detached shadow.
-- **Attack (divine-wisp-touch):** stretched into a comet darting at the heroes, its light streaming back in tongues, the eyes narrowed to slits.
-- **Cast (divine-wisp-mend):** it flares, eight spokes of light round it (long and short in turn), motes rising, the eyes closed.
-
-### Branded ogre, pass 1
-
-**Map sprite:** `tools/art-map/mon_ogre.py`. **Size reference:** SF2's cyclops (idle 0, attack 4), the nearest brute.
-
-- **Palette:** 12 colours: the skin in four steps, the topknot's black, bone, the hide and wood in two (sharing the skin's deep step), the celestial gold, and the infernal red with its dark burn.
-- **Body:** a gut under a broad chest and huge shoulders, each lit on its crest, the hide pitted with warts (a dark dab with its lit side above); thick arms with big fists (the fingers parted in ink, bone nails), short thick legs, broad bare feet with nails.
-- **Head:** small, thrust forward low on the shoulders: a heavy brow lit on its ridge with ink under it, small hard eyes in dark sockets, a broad nose, the jutting lower jaw with two tusks past the lip, a small ear, the topknot tied up on the crown.
-- **Brands:** the celestial brand, a gold sunburst with a pale scar ring, on its right shoulder (the near one); the infernal brand, a red horned sigil with its burn, on its left (the far one), as on the map sprite.
-- **Loincloth:** hide, a ragged hem, folds from the belt, a rope belt.
-- **Club:** a tapered, knotted log lit along its top. At idle it hangs from the near fist with its head on the ground behind.
-- **Attack (ogre-club):** the two-handed swing brought down at the heroes, the body twisted into it, the near foot thrown back and the far one planted forward.
-
-### Vessan (the B3 boss), pass 1
-
-**Map sprite:** `tools/art-map/npc_vessan.py`; his old portrait (`Archive/.../Monster Portraits/Vessan Portrait.png`) for the face, the hair and the raised hand. **Size reference:** SF2's necromancer (idle 0, attack 3), a robed caster. His humanoid form only, as on the map sprite; the elk of his second phase isn't drawn.
-
-- **Palette:** 12 colours: the skin in three steps (a dead pale blue), the hair in two (the robe's dark steps), the robe in two more, the glow and its white core (also his eyes), the tarnished gold and the rot.
-- **Head:** long and narrow, a step darker than the hands: hollow cheeks, a narrow chin, the pointed ear out through the hair, eyes of light (a white pixel in a shadowed socket, with blue glare in the attack and cast).
-- **Hair:** long and dark, in locks parted by ink and lit on their crests: a sheet falling down his back and locks hanging in front of the near shoulder.
-- **Halo:** a tarnished gold ring behind his head with a piece broken out of it; it blazes white and blue in the cast, with rays of light round it.
-- **Robe:** tattered charcoal on sloping shoulders, hanging open at the front over a darker robe (the cloak's edge lit), its hood down and bunched behind the neck, gold trim down the front in a V, folds falling from the shoulders, the hem torn into strips, rot stains.
-- **Hands:** gaunt arms and long-fingered hands; the near one raised with the glow in it (a ring of blue round a white core, motes), the far one hanging open at his side.
-- **Attack (vessan-strike):** a lunge: the robe leaning 4 px into it and streaming back, the hair streaming, the far hand thrust at the heroes in three claws of light, the near hand swept back with the glow trailing.
-- **Cast (vessan-judgment and vessan-nova):** both arms raised in a V with the sleeves fallen back, light gathering in both hands, the halo blazing with rays round it, the eyes glaring.
-
-**Measured** (`python3 -I measure.py vessan`): against the necromancer, silhouette 0.43–0.53, ink 0.09–0.10. 87 px tall with the halo, over SF2's p90 for heroes (81): he's the boss.
-
 ## Vicas, pass 2 (the user: "the hands come out of the wrong direction of the shoulders")
 
 Pass 1's arms had no shoulder-elbow-fist line: the punch fist sat at the snout's tip, the rear fist read as part of the crest, and the idle guard was swallowed by the robe. Pass 2 draws the whole upper body new, on joints that follow Gerhalt's arm layout. Only the legs keep the base's outline.
@@ -464,7 +363,7 @@ All are inside the range for an SF2 character's closest other character in a sim
 
 ## Q-30: Chapter 1's monsters redrawn to the user's own designs (D-103)
 
-The pass 1 monsters above were original designs made with `mkit.py`'s generated shading (volumes rounded by their distance to their own edge), the method `portrait-grammar.md` section 10 now rules out. These are redrawn to the user's own sprites from the original game (`Archive/Ishetar Web Game/Art Assets/Monster Sprites/<name> *.png`, read only), facing right as SF2's enemies stand, on an SF2 enemy's own battle frames for pose and proportion. New files (`ch1_<id>.py`); the pass 1 files and the exported `*-battle.json` are untouched, and nothing is wired in until the user approves.
+The earlier pass 1 monsters (removed; git keeps them) were original designs made with `mkit.py`'s generated shading (volumes rounded by their distance to their own edge), the method `portrait-grammar.md` section 10 now rules out. These are redrawn to the user's own sprites from the original game (`Archive/Ishetar Web Game/Art Assets/Monster Sprites/<name> *.png`, read only), facing right as SF2's enemies stand, on an SF2 enemy's own battle frames for pose and proportion. New files (`ch1_<id>.py`); the pass 1 files and the exported `*-battle.json` are untouched, and nothing is wired in until the user approves.
 
 **The method** (`ch1_kit.py`): every mass is a polygon or an ellipse whose points are chosen by hand, filled flat in one tone; every lump is placed one by one (its lit cap, the shade band over its lower rim, an ink seam along that rim; a later lump cuts an earlier one); faces, hands and claws are keyed patches drawn by hand; parts in front are their own layer with their own ink ring; the silhouette gets SF2's 1 px outline and the drop shadow. Nothing is shaded by formula or filled with texture.
 
@@ -475,7 +374,6 @@ The pass 1 monsters above were original designs made with `mkit.py`'s generated 
 | Monster | File | Base (SF2 battle frames) | Silhouette / ink IoU | Colours |
 |---|---|---|---|---|
 | Lemure, pass B | `ch1_lemure.py` | the mud man, idle 0 and attack 4 (scale and stance only) | 0.53 / 0.05, 0.66 / 0.08 | 7 |
-| Lemure, pass 1 | `ch1_lemure_pass1.py` | the mud man, idle 0 and attack 4 | 0.54 / 0.09, 0.64 / 0.09 | 7 |
 
 ### Lemure, pass B (`ch1_lemure.py`)
 
@@ -484,11 +382,3 @@ The user on pass 1: "it's over indexing on the golem and not going after the con
 - **Design source:** `Lemure East.png`: a melting mound of muted tan-brown flesh (the palette sampled from it), no neck, a tall sagging dome of a head, a sad face (hollow eyes slanting down at their outer corners, a frowning crescent of a mouth whose horns hang, sagging jowls), a hump of a shoulder, and the big hands.
 - **Drawn by hand:** the silhouette's points (the dome, the notch at the hump, the sagging back, the base pooling out in lobes); the lit and shaded masses as hand-placed shapes; twelve flat, uneven lumps seamed in shade, drooping folds and drips; the face patch (19 x 25); the hands as keyed patches in their own layers. **Idle:** the near arm grows out of the shoulder without a seam (its ink ring starts below it, `inked()`) and its hand hangs heavy in front of the belly, four parted fingers hooked into claws; the far hand reaches forward, hooked. **Attack:** the idle's own shapes moved by hand (`lean()`); the frown falls open, its horns still hanging; the near arm swings across the chest and its hand opens in a fan of four clawed fingers toward the heroes; the far hand reaches beneath it.
 - **Measured:** 7 colours, 13% ink, 17-18 px clusters: broader and flatter than SF2 (28-44%, 1.6-3.0) and than the user's own cobbled texture. Width 86 / 88 px, at the references' top. The attack's silhouette overlap with mud man 4 is 0.66, under the 0.67 maximum between two different SF2 characters, so near the edge.
-
-### Lemure, pass 1 (`ch1_lemure_pass1.py`, kept for reference)
-
-- **Design source:** `Lemure *.png`, the three-quarter view: a mound of brown flesh, a hump of a head with a melting face (big hollow eyes, a moaning open mouth), sloped shoulders, long arms hanging at its sides with clawed hands, cobbled lumps with dark seams, the mass spreading to the ground.
-- **From the base:** the mud man's heaped bulk and its attack's thrown arm. The lemure stands taller than the mud man's crouch, at the user's proportions.
-- **Drawn by hand:** the silhouette's points; about forty lumps packed from the crown down (lit caps, shaded rims, ink seams); the face (24 x 22: the hollows with their dark depths, the open mouth and throat); both arms as their own layers, with the near hand's four clawed fingers and the far hand behind. **The attack:** the same points and lumps moved by hand (`slump()`: the upper body toward the heroes and down, the base put). The near arm swings out level with its claws spread at the end of the reach, and the far arm trails.
-- **Measured:** 7 colours, 22% ink and 7.5 px clusters, all short of SF2's density (12-15, 28-44%, 1.6-3.0). The lumps are broad, with few inner lines. Its 87 px width sits near the references' top, a wide mound.
-

@@ -184,7 +184,7 @@ ORDER = ["up_a", "up_b", "right_a", "right_b", "left_a", "left_b", "down_a", "do
 
 # ================================================================ set B: a record of the A/B test only (not shipped)
 # The user picked A (pass 1 as drawn): it is the shipped Lyra and the approved bar for the other heroes.
-# B was A plus two fixes; it is kept so the comparison can be rebuilt (present_ab.py), nothing else uses it.
+# B was A plus two fixes; nothing else uses it.
 # 1. Clean faces: the down faces lose the ink pillars and brow bars (the face becomes skin with 1x2 SF2 eyes),
 #    and the hair parting above the forehead turns from ink to dark copper. In the side frames the one pillar
 #    through the face (the eye run down into the cheek) is cut back to a 1x2 eye.

@@ -2,7 +2,7 @@
 *.png, the three-quarter East view) drawn by hand. Shining Force II's mud man (enemies/mud-man.png, battle frames 0
 and 4) gives only the scale and the stance: low and heaped at idle, lunging forward in the attack. Facing right, as
 SF2's enemies stand; the export mirrors it. Method: ch1_kit.py. Pass 1 (on the mud man's golem body, which lost the
-hands) is kept as ch1_lemure_pass1.py.
+hands) was dropped; git keeps it.
 
 A melting mound of brown flesh, no neck: a tall sagging dome of a head leaning forward, a sad face (two hollow eyes
 whose outer corners droop, a frowning open mouth sagging into the jowls), a hump of a shoulder, and two big hands,

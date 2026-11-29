@@ -1,7 +1,6 @@
 """Lady Rowena's 48x64 dialogue portrait, the shipped version: approved as pass A, on Eric's construction (D-165).
 The townsfolk run's pass 2 (pass 1 is this file's first commit, the night run's draft). Its review sheet is
-.snaps/art/portrait/townsfolk-rowena-portrait-pass1.png. A later pass on Mitula was turned down and is kept unused in
-rowena_mitula.py.
+.snaps/art/portrait/townsfolk-rowena-portrait-pass1.png. A later pass on Mitula was turned down and removed; git keeps it.
 
 Pass 2 matches her approved map sprite (D-158) and the user's own art of her: the locs re-keyed to the sprite's
 near-black brown with warm strands (pass 1's blue-grey read as a mail coif), the lilac eyes the user chose for the

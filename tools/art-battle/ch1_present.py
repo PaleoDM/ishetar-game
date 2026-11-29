@@ -124,8 +124,7 @@ def build_sheet(cid):
 
 # id-tag -> the passes compared on one sheet, oldest first: (label, module)
 PASSES = {
-    "lemure-B": [("pass 1 (on the mud man's golem body; the user: it lost the hands)", "ch1_lemure_pass1"),
-                 ("pass B (the user's own design leads; the mud man gives only the scale and the stance)",
+    "lemure-B": [("pass B (the user's own design leads; the mud man gives only the scale and the stance)",
                   "ch1_lemure")],
 }
 

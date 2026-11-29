@@ -2,6 +2,8 @@
 
 This folder holds the terrain tiles, drawn as palette-keyed grids by code. It uses plain Python and PIL. Run every script with `python3 -I` from this folder. The rules the tiles follow are in `planning/design/tile-grammar.md`.
 
+**Approved and wired:** `export.py` writes every tile and object the Chapter 1 maps use to `content/ishetar/art/tiles/` and `sprites/` (from `tiles.py` and `objects.py`). `battlemaps.py` builds the five Chapter 1 battle maps, and `sidebyside.py` writes their review images beside the original paintings.
+
 | File | What it does |
 |---|---|
 | `kit.py` | The shared 52-key palette (11 ramps; the slate ramp was added for the town), the 24×24 keyed grid, stamps, a scatter that measures distance on the torus, and rendering. |
