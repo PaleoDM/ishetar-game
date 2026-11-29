@@ -8,7 +8,7 @@
  *
  * A general page records a fingerprint of the data it draws on (`stamp`); `scripts/guide-check.mjs` (a verify step) fails when the
  * data moved since the page was last reviewed, and `npm run guide:stamp -- <page>` re-stamps it. The same text is exported to
- * planning/story/combat-guide-draft.md for the user's review (`scripts/guide-draft.mjs`).
+ * planning/story/combat-guide-draft.md for the user's review (`npm run guide:draft`; the first draft is archived in ../Archive/planning-history-2026-11-29/story/).
  */
 import type { AbilityDef, Campaign, ConditionDef, HeroDef } from '../campaign';
 import type { GuidePage } from '../campaign/schema';

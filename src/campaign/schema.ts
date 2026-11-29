@@ -630,7 +630,7 @@ export type CollectionName = keyof typeof COLLECTIONS;
 
 /**
  * `text.json` (optional): every player-facing string of the front door, keyed by its id in the story script
- * (planning/story/ishetar-pre-battle-script.md): "tibbets.intro.1", "town.rowena.1", "title.prompt". A value is a string, or a
+ * (the ids are in content/ishetar/text.json; the old script is archived in ../Archive/planning-history-2026-11-29/story/ishetar-pre-battle-script.md): "tibbets.intro.1", "town.rowena.1", "title.prompt". A value is a string, or a
  * list of strings for a menu's labels. Dialogue and narration lines may point at an entry with `@<id>` instead of holding the words,
  * so a line is written once and the story script's round trip edits it here (src/engine/text.ts, scripts/story-script.mjs).
  */

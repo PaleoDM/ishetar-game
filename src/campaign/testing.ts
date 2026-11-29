@@ -1,7 +1,7 @@
 /**
  * TEST HELPERS: compile a campaign folder synchronously and make it the active campaign.
  * For tests only (Vitest). The slice campaign (content/slice) is the frozen test campaign: its
- * values are the prototype's, plus building-block test content (docs/PORTING.md §5.4).
+ * values are the prototype's, plus building-block test content (content/slice/).
  */
 import { compileCampaign, type CampaignFiles } from './compile';
 import { campaign, hasActiveCampaign, setActiveCampaign } from './index';

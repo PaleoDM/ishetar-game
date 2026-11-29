@@ -1,7 +1,7 @@
 // The Combat Guide's staleness gate and tools (docs/architecture.md, "The Combat Guide").
 //   node scripts/guide-check.mjs [campaign]            check: fail when the data under a stamped page moved (verify runs this)
 //   node scripts/guide-check.mjs [campaign] stamp <page|heroes|all>   re-stamp after the page was reviewed (npm run guide:stamp -- <page>)
-//   node scripts/guide-check.mjs [campaign] draft      write the review draft to planning/story/combat-guide-draft.md
+//   node scripts/guide-check.mjs [campaign] draft      write the review draft to planning/story/combat-guide-draft.md (the first draft is archived in ../Archive/planning-history-2026-11-29/story/)
 // A general page's stamp is the fingerprint of the data paths it cites (its `watch` list and its {tokens}); the hero pages' stamp
 // covers the heroes, their abilities, conditions and zones. A page with no stamp has never been reviewed and fails the check.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'node:fs';

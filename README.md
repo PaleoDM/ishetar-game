@@ -1,36 +1,66 @@
 # Ishetar
 
-An SNES-style tactical RPG built from the Ishetar campaign, and the engine for future Astoria campaigns.
+An SNES-style tactical RPG built from the Ishetar campaign, and the engine for future Astoria campaigns. Plan, decisions and design live in the sibling `../planning/` folder (start at its `README.md`); the pre-production prototype is archived at `../Archive/prototype-preproduction-slice/`.
 
-- Plan and status: `../planning/PLAN.md`
-- Decisions: `../planning/DECISIONS.md`
-- **Architecture and the content format (the source of truth): [`docs/architecture.md`](docs/architecture.md)**
-- Prototype-to-engine module map and porter notes: [`docs/PORTING.md`](docs/PORTING.md)
-
-The pre-production slice that proved the approach lives in `../prototype/`. Its proven modules were promoted here (D-063); the scenes were rebuilt on the engine's scene and story-event framework.
+**The engine's architecture and the content format (the source of truth): [`docs/architecture.md`](docs/architecture.md).**
 
 ## Run it
 
 ```bash
 npm install
-npm run dev               # http://localhost:5174 (also on the LAN, for the phone)
-npm run typecheck
-npm test                  # rules, campaign compiler, story runner, saves, art toolkit and pack
-npm run validate-content  # every campaign folder against the schemas and its references
+npm run dev     # http://localhost:5174 (also on the LAN, for the phone)
 ```
 
-`dev.html` shows the desktop view and the Razr side by side.
+- `dev.html` shows the desktop view and the Razr phone side by side.
+- `gallery.html` is the art review page, and `audio.html` is the music and sound-effect review page. Both are dev-only.
 
-## URL shortcuts
+## URL flags
 
-`?campaign=<id>` · `?scene=field` (default) `| battle | cutaway | cutscene` · `&map=<id>&spot=<spot>` · `&encounter=<id>` · `&id=<illustration>` · `&slot=N` (load a save) · `&seed=N` · `&debug=1` (Auto win, dev build) · `&ai=1` (the AI trace overlay) · `&cutaways=0` · `&pad=1` · `&dpr=N`. Details in architecture.md §6.5.
+`?campaign=<id>` · `?scene=title` (default) `| saves | field | battle | cutaway | cutscene` · `&map=<id>&spot=<spot>` · `&encounter=<id>` · `&id=<illustration>` · `&slot=N` (load a save) · `&seed=N` · `&debug=1` (Auto win, dev builds only) · `&ai=1` (the enemy AI's trace overlay) · `&cutaways=0` · `&pad=1` (touch pad on desktop) · `&dpr=N`. Details in architecture.md §6.5.
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `content/<campaign>/` | A campaign as data. `slice` is the test campaign (the pre-production slice); `ishetar` is the real game (a stub until Chapter 1). |
+| `content/ishetar/` | The real game as data: Chapter 1 only (see "Unused Chapter 2+ material" below). Its art pack is `content/ishetar/art/`. |
+| `content/slice/` | The engine's test campaign. Its values are frozen. |
 | `src/campaign/` | Content types, zod schemas, the compiler, the registry, the loader. |
 | `src/rules/` | The pure rules engine. |
-| `src/engine/` | Boot, session, saves, story events, the scenes (field, battle, cutaway, cutscene). |
-| `src/art/`, `src/ui/`, `src/platform/`, `src/hud/` | Art toolkit, UI kit, input and scaling, the companion panel. |
+| `src/engine/` | Boot, session, saves, story events, the scenes (title, saves, field, battle, cutaway, cutscene). |
+| `src/art/`, `src/ui/`, `src/platform/`, `src/hud/`, `src/audio/` | Art toolkit, UI kit, input and scaling, the companion panel, generated music and sound. |
+| `qa/` | The verify gate, screenshot baselines, the balance runner. See `qa/README.md`. |
+| `scripts/` | `validate-content`, the player-text check, the Combat Guide check, the story-script export and import, `snap-art`. |
+| `tools/` | The art tools (Python), one folder per kind of art. Each has a README listing what is approved. |
+| `docs/` | `architecture.md`. |
+
+## Checks
+
+```bash
+npm run verify          # the gate: typecheck, tests, validate-content, balance, screenshots (about a minute)
+npm run verify:quick    # the static part only
+npm run verify:head     # the whole gate on a clean copy of HEAD
+npm run baselines       # accept the current screenshots as the new baselines
+npm run typecheck && npm test && npm run validate-content && npm run check:text
+```
+
+`npm run balance` and `npm run powercurve` run the balance runner and the power-curve report on their own; `npm run guide:check` is the Combat Guide's staleness check.
+
+## Art tools
+
+Python with PIL, run with `python3 -I <script>` from the tool's own folder. Each tool's `export.py` writes the approved art as data into `content/ishetar/art/`.
+
+| Folder | Makes |
+|---|---|
+| `tools/art-tiles/` | Terrain tiles, town objects, and Chapter 1's five battle maps |
+| `tools/art-map/` | 24×24 map sprites |
+| `tools/art-battle/` | 96×96 attack-scene sprites |
+| `tools/art-portrait/` | 48×64 dialogue portraits |
+| `tools/art-title/` | The title screen |
+| `tools/art-review/` | The review sheets and `status.json`, the approval record |
+| `tools/original-ref/` | Reference shots from the original game |
+
+Review output goes to `.snaps/` (git-ignored and Dropbox-ignored).
+
+## Unused Chapter 2+ material
+
+Chapter 2 onward has no story (D-201), but the content folder still holds their art-backed data, none of it live: 22 of the 24 maps (all but `ishetar-town` and `world-map`), 19 of the 24 encounters (all but `south-gate`, `ogre-toll`, `oracles-shrine`, `hellhound-den` and `maple-tree`), and 56 of the 67 monsters (all but the 11 those five encounters use).
