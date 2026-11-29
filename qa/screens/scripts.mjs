@@ -635,10 +635,10 @@ export const scripts = {
 
     // ---- the Old Maple Tree: on the world map beside the den, the ritual and the fight
     needTalk(await walkOn(s, { talk: [12, 21] }, { label: 'the walk to the Old Maple Tree', maxTaps: 100 }), 'the maple did nothing');
-    await s.until(`${FIELD}.ui === true`, { what: "the maple's first line" });
+    // the ritual plays on the battle map now (note 19): the maple starts the battle, and its first line is the narrator's, over the placed units
+    await s.until(`window.game.scene.isActive('Battle') && window.__dialogue`, { timeout: 20000, what: "the maple's first line, on the battle map" });
     await s.advance(3500);
     await s.shot('25-maple-ritual');
-    await pressThrough(s, 'the maple ritual', async () => await active(s, 'Battle'), 60);
     await fightBattle(s, 'the maple', { endShot: '26-maple-battle-end' });
     await talkThrough(s, 'the maple victory', { stopOnBattle: false, max: 80 });
     await s.advance(1000);
