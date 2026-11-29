@@ -1,6 +1,6 @@
 # Ishetar engine architecture
 
-*The source of truth for how the engine is built and how campaign content is written. Owned by the engine architect. Decisions it rests on: D-005 and D-006 (three layers, the swap test), D-043 to D-061 (the rules and the two presentation rules), D-058 (technical choices), D-063 (promote, then rebuild scenes on a framework), D-064 to D-075. Where this file and the code disagree, the code is wrong or this file is stale: fix one of them in the same commit.*
+*The source of truth for how the engine is built and how campaign content is written. Owned by the engine architect. Decisions it rests on: D-005 and D-006 (three layers, the swap test), D-043 to D-061 (the rules and the two presentation rules), D-058 (technical choices), D-063 (promote, then rebuild scenes on a framework), D-064 to D-075, D-196 (the original's aggression rule) and D-201 (Chapters 2 to 10 removed). Where this file and the code disagree, the code is wrong or this file is stale: fix one of them in the same commit.*
 
 **Contents**
 1. [Layers and the swap test](#1-layers-and-the-swap-test)
@@ -63,17 +63,18 @@ ishetar/
     snap-art.mjs      headless renders of the art review page to .snaps/art/
   docs/
     architecture.md   this file
-    PORTING.md        prototype -> engine module map, porter requests
-    module-review.md  the porter's review of the prototype modules
+  qa/                 verify (the gate), screenshot baselines, the balance runner (qa/README.md)
+  tools/              the art tools (Python): art-tiles, art-map, art-battle, art-portrait, art-title, art-review, original-ref
   content/
     slice/            the test campaign (frozen values; see §3.10)
-    ishetar/          the real campaign (status "building": its rules base exists; not playable until Chapter 1 is built)
+    ishetar/          the real campaign (status "playable"): Chapter 1 only. Chapter 2 onward has no story (D-201); the
+                      kept maps, encounters and monsters from those chapters are unused (see the README)
   src/
     main.ts           entry: calls engine/boot
     config.ts
     campaign/         types.ts schema.ts compile.ts index.ts load.ts testing.ts dice.ts
-    rules/            the rules engine (porter)
-    art/ ui/ platform/ hud/   promoted modules (porter); ui/ also has the DOM overlays (domOverlay.ts)
+    rules/            the rules engine
+    art/ ui/ platform/ hud/   promoted modules; ui/ also has the DOM overlays (domOverlay.ts)
     engine/
       boot.ts         load the campaign, start both Phaser games
       routes.ts       URL shortcuts
@@ -252,7 +253,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 
 ### 3.10 The slice test campaign
 
-`content/slice/` is the prototype's slice as data, with the prototype's exact values, so the promoted rules tests pass against it. It also holds **building-block test content** no slice scene uses (Rooted, Asleep, Exposed, Hidden, Poisoned, Blessed, the thorns zone, gated and cleansing abilities, a test boss, a Steady Hands test hero; listed in PORTING.md §5.4). Its values are frozen: changing an existing one is a test change and needs a reason. Balance work happens in `content/ishetar/`.
+`content/slice/` is the pre-production slice as data (the prototype is archived), with its exact values, so the promoted rules tests pass against it. It also holds **building-block test content** no slice scene uses (Rooted, Asleep, Exposed, Hidden, Poisoned, Blessed, the thorns zone, gated and cleansing abilities, a test boss, a Steady Hands test hero). Its values are frozen: changing an existing one is a test change and needs a reason. Balance work happens in `content/ishetar/`.
 
 ---
 
@@ -275,7 +276,7 @@ At boot the engine also checks that every texture key in the art catalog was gen
 
 ### 5.1 Boot (`src/engine/boot.ts`)
 
-1. Read the URL (§6.5). Pick the campaign: `?campaign=<id>`, else the default (the first playable folder; `slice` until `ishetar` is built).
+1. Read the URL (§6.5). Pick the campaign: `?campaign=<id>`, else the default (the first playable folder: `ishetar`).
 2. `loadCampaign(id)`: fetch that folder's JSON, compile it, and stop with the error list on screen if it doesn't compile.
 3. `setActiveCampaign()` and `setArtCatalog()`.
 4. Load the device-wide settings (§9.3) and give the text box its typing speed.
@@ -316,7 +317,7 @@ Content names art by id; `content/<pack>/art/catalog.json` maps ids to the textu
 - `objects`: `{ key, width, height }`. `tiles`: tile id -> index in the tileset strip (`tilesetKey`). `backdrops`: `{ key, ground }`. `fx`: `{ key, size }`. `icons`, `overlays`, `illustrations`: id -> key.
 - **Tile kits and the neighbour-edge pass (additive, §10.2).** A pack may call `registerTileKit` (`src/art/tileKit.ts`) from its generator with, per tile id, a palette, opaque variants and **edge overlays** (a side n/e/s/w, a `when` / `whenNot` / `andS` rule on the neighbour's tile id, and transparent-keyed rows). The field and battle scenes then build their ground through `TerrainLayer` (`src/engine/terrainLayer.ts`): per cell it picks a variant by hashing x and y (`variantIndex`, the same cell always gets the same art), draws each overlay whose rule holds for the neighbour on its side (a neighbour off the map counts as the cell's own tile, so borders get no edges), shows the right frame of an animated terrain (`animate`), and rasterises each distinct composition once into a per-scene strip texture. A terrain patch (hub stage) recomposes the whole layer, because it changes its neighbours' edges. A pack with no kit keeps the plain strip tileset (`tiles` above), so the slice is untouched. Ishetar's kit is the artist's data in `content/ishetar/art/tiles/*.json` (read by `content/ishetar/art/tiles.ts`; the plain strip it still draws is variant 1 with no edges, for the gallery and the catalog indices). The rules are data, so another campaign's tiles declare their own (`src/art/tileKit.test.ts` runs the pass on a made-up kit).
 
-Validation checks content against the catalog; boot checks the catalog against the generated textures. The art pack split (PORTING.md §5.5) moves character designs out of `src/art/` into `content/<pack>/art/`, so a campaign's look is swappable without engine code, exactly like its data.
+Validation checks content against the catalog; boot checks the catalog against the generated textures. The art pack split moves character designs out of `src/art/` into `content/<pack>/art/`, so a campaign's look is swappable without engine code, exactly like its data.
 
 ---
 
@@ -484,9 +485,9 @@ concludeBattle(state, rng, pity)            heroes back to HeroProgress, drops (
 
 ### 8.2 Building blocks the design needs
 
-From D-070, D-072 and power-curve.md §7 to §9 and §15.6. The content shapes are in `src/campaign/types.ts` and §3; the rules implementation is specified in PORTING.md §5.3 and done by the porter, each with tests on the slice's test content.
+From D-070, D-072 and power-curve.md §7 to §9 and §15.6. The content shapes are in `src/campaign/types.ts` and §3; the rules live in `src/rules`, each block with tests on the slice's test content.
 
-| Building block | Content | Rules (PORTING.md) |
+| Building block | Content | Rules |
 |---|---|---|
 | Conditions with stat-shift magnitudes, damage over time with a magnitude | `shifts`, `magnitude`, `dot`, rider `magnitude` / `magnitudeByLevel` | §5.3.1 |
 | Rooted, Asleep, boss weakening and resolve | `noMove`, `skipsTurn` + `endsOnDamage`, `bossWeakensTo`, monster `boss` | §5.3.2 |
@@ -626,7 +627,7 @@ Adding an optional field with a default is not a format change. Renaming or remo
 | A5 | **Mid-battle saves.** | Not planned: saves happen on the field. Battle state is not serializable by design (no need). |
 | A6 | **Shared texture memory between the two Phaser games.** | The panel generates its own copy of the textures (module review). Fine at this art size; revisit if boot time grows with the real cast. |
 | A7 | **Entity moves don't persist.** | `moveEntity` moves an NPC for the current visit only; a lasting change is a `when` variant of the entity (the hub-stage pattern). Add persisted positions only if a chapter needs them. |
-| A8 | **Seeing the scenes run.** | The scenes were rebuilt without a browser (the architect has no screen in this sprint). Logic is covered in Node (the story beats, the slice loop, saves, the compiler); the visual check is the PM's, then the screenshot gate in mini-phase 3. |
+| A8 | **Seeing the scenes run.** | Done: `npm run verify` drives the real scenes headless and compares the screenshot baselines (`qa/README.md`), and the playthrough tests walk Chapter 1. |
 
 ---
 
