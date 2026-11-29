@@ -65,6 +65,7 @@
       }
     },
     "ishetar": {
+      "measureOnly": "D-200 (the user, 2026-11-29: \"We do not expect balance at this design stage. We're aiming purely for a NARRATIVE reconstruction of chapter 1\"). Every Ishetar encounter is reported, never failing, until the combat design and balance pass (Q-31, D-175, D-190). Remove this flag to gate again; the per-encounter entries below are kept for then.",
       "south-gate": {
         "n": 200,
         "note": "Q-17: gated at n=200 for a tighter interval. The band is the encounter's own difficulty tier (power-curve 11.2); the party is its own `party`."

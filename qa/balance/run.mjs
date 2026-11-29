@@ -15,6 +15,8 @@ const readJson = (name) => JSON.parse(readFileSync(join(QA, 'balance', name), 'u
  * explicit overrides in targets.json. null = measure-only (no difficulty, no entry).
  */
 export function resolveTarget(targets, campaignId, encId, difficulty) {
+  // A campaign marked `measureOnly` (with the decision that says why) is reported, never failing (D-200).
+  if (targets.campaigns?.[campaignId]?.measureOnly) return null;
   const entry = targets.campaigns?.[campaignId]?.[encId] ?? {};
   const tierId = entry.tier ?? difficulty ?? null;
   const tier = tierId ? targets.tiers?.[tierId] : null;
@@ -62,7 +64,7 @@ export async function runBalance(opts = {}) {
     if (!loaded.ok) { out.errors.push(`campaign "${id}" does not compile (npm run validate-content shows why)`); out.ok = false; continue; }
     const encIds = sim.encounterIds();
     const known = new Set(encIds);
-    for (const stale of Object.keys(targets.campaigns?.[id] ?? {})) if (!known.has(stale)) { out.errors.push(`targets.json: ${id}/${stale} is not an encounter in the campaign`); out.ok = false; }
+    for (const stale of Object.keys(targets.campaigns?.[id] ?? {})) if (stale !== 'measureOnly' && !known.has(stale)) { out.errors.push(`targets.json: ${id}/${stale} is not an encounter in the campaign`); out.ok = false; }
     const rows = [];
     for (const encId of encIds) {
       if (opts.encounter && opts.encounter !== encId) continue;
