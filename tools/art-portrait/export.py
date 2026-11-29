@@ -2,7 +2,7 @@
 
     python3 -I export.py        # writes content/ishetar/art/sprites/<id>-portrait.json
 
-Shipped versions (D-128): Lyra A, Rooker A, Azrael A, Thump (A with the softer blush), Vicas E, Miss Tibbets D, Lady Rowena (pass A, D-165).
+Shipped versions (D-128): Lyra A, Rooker A, Azrael A, Thump (A with the softer blush), Vicas E, Miss Tibbets D, Lady Rowena (pass A, D-165), and Meris, Vessan and Sombra (the hand passes, D-191, Q-33).
 Each file holds the palette (key -> "#rrggbb") and three frames of 64 keyed rows of 48 characters:
 `neutral`, `talking` (mouth only) and `closed` (eyes only, the blink). Modules are imported read-only;
 every character key is used by its module's own `frames()`.
@@ -24,6 +24,11 @@ SHIPPED = {
     "vicas_e": "vicas",
     "miss_tibbets": "miss-tibbets",
     "rowena": "rowena",  # pass A, the Eric pass, with lilac eyes (D-158, D-165); rowena_mitula.py is unused
+    # the hand-drawn portraits, approved in D-191 and wired in Q-33: Meris on Sheela, Vessan on Kazin (silver hair),
+    # Sombra's hand pass on Slade (sombra.py; sombra_b.py and sombra_pass1.py are unused). The night drafts are unused.
+    "meris": "meris",
+    "vessan": "vessan",
+    "sombra": "sombra",
 }
 DEST = os.path.normpath(os.path.join(HERE, "..", "..", "content", "ishetar", "art", "sprites"))
 

@@ -61,10 +61,10 @@ describe('ishetar approved map sprites (D-105, D-107, D-109, D-110, D-121, D-122
 
 describe('ishetar townsfolk map sprites (D-154 to D-161, Q-24)', () => {
   it('covers the approved townsfolk and the Chapter 1 NPCs (Meris and Quetzi, Q-29), and the catalog lists only their portraits as stand-ins (Rowena\'s is final too)', () => {
-    expect([...NPC_MAP_IDS].sort()).toEqual(['baker', 'gertrude', 'guard', 'hrothgar', 'meris', 'quetzi', 'rowena', 'sombra', 'young-boy', 'young-girl']);
+    expect([...NPC_MAP_IDS].sort()).toEqual(['baker', 'gertrude', 'guard', 'hrothgar', 'meris', 'quetzi', 'rowena', 'sombra', 'villager-male', 'young-boy', 'young-girl']);
     for (const id of NPC_MAP_IDS) {
       expect(chars[id].map, id).toBe(`map-${id}`);
-      expect(chars[id].placeholder, id).toEqual(id === 'rowena' ? undefined : ['portrait']);
+      expect(chars[id].placeholder, id).toEqual(['rowena', 'meris', 'sombra', 'villager-male'].includes(id) ? undefined : ['portrait']); // the Villager Male (Q-33) is Dalrick's Shrine prop: a map sprite only; Meris's and Sombra's hand-drawn portraits are wired (D-191)
     }
   });
 
@@ -118,8 +118,8 @@ describe('ishetar monster map sprites (drafts, 2026-11-28)', () => {
 });
 
 describe('ishetar monster attack-scene sprites (Q-20)', () => {
-  it('wires the eight Chapter 1 monsters, and lists only their face (and portrait) as stand-ins', () => {
-    expect([...MONSTER_BATTLE_IDS].sort()).toEqual(['death-dog', 'divine-wisp', 'hellhound', 'imp', 'lemure', 'ogre', 'ogre-crossbow', 'ogre-mage', 'spined-devil', 'vessan']);
+  it('wires the Chapter 1 monsters (the user-approved ch1_* sprites, Q-33), and lists only their face (and portrait) as stand-ins', () => {
+    expect([...MONSTER_BATTLE_IDS].sort()).toEqual(['death-dog', 'divine-wisp', 'divine-wisp-dark', 'hellhound', 'imp', 'lemure', 'ogre', 'ogre-crossbow', 'ogre-mage', 'spined-devil', 'vessan']);
     for (const id of MONSTER_BATTLE_IDS) {
       const c = chars[id];
       expect(c.battle, id).toBe(`bat-${id}`);

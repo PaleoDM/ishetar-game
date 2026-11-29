@@ -6,7 +6,7 @@ Approved (D-105, D-107, D-109, D-110, D-121, D-122): Lyra (set A), Rooker (set B
 Thump (set B, thump.SHIPPED) and Vicas. The NPCs are drafts and are not exported.
 
 The starting town's townsfolk (D-154 to D-161, Q-24) are approved and exported under their NPC art ids: Hrothgar, Sombra,
-Rowena, the Town Guard, the Baker (the woman's design; npc_baker_male.py is not used), Gertrude, the Young Boy and the
+Rowena, the Town Guard, the Baker (the woman's design), the Villager Male (npc_baker_male.py, Q-33: Dalrick's sprite at the Shrine), Gertrude, the Young Boy and the
 Young Girl. Sombra's and Rowena's later-chapter guest looks (GUEST_PAL in their sources, the same design) are exported
 as sombra-guest and rowena-guest.
 
@@ -38,6 +38,7 @@ import thump  # noqa: E402
 import vicas  # noqa: E402
 import importlib  # noqa: E402
 import npc_baker  # noqa: E402
+import npc_baker_male  # noqa: E402
 import npc_gertrude  # noqa: E402
 import npc_guard  # noqa: E402
 import npc_hrothgar  # noqa: E402
@@ -69,7 +70,7 @@ CH1_EXTRA = [
 # the approved townsfolk (module -> the NPC art id npcs.json uses), and the guest looks (a hero's later-chapter map art)
 NPCS = [
     (npc_hrothgar, "hrothgar"), (npc_sombra, "sombra"), (npc_rowena, "rowena"), (npc_guard, "guard"),
-    (npc_baker, "baker"), (npc_gertrude, "gertrude"), (npc_young_boy, "young-boy"), (npc_young_girl, "young-girl"),
+    (npc_baker, "baker"), (npc_baker_male, "villager-male"), (npc_gertrude, "gertrude"), (npc_young_boy, "young-boy"), (npc_young_girl, "young-girl"),
 ]
 GUESTS = [(npc_sombra, "sombra-guest"), (npc_rowena, "rowena-guest")]
 

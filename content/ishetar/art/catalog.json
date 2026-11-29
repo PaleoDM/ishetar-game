@@ -182,7 +182,6 @@
         "top": 42
       },
       "placeholder": [
-        "battle",
         "face"
       ]
     },
@@ -196,8 +195,7 @@
         "top": 42
       },
       "placeholder": [
-        "face",
-        "portrait"
+        "face"
       ],
       "portrait": "face-vessan-lg"
     },
@@ -244,10 +242,7 @@
     },
     "meris": {
       "map": "map-meris",
-      "portrait": "face-meris-lg",
-      "placeholder": [
-        "portrait"
-      ]
+      "portrait": "face-meris-lg"
     },
     "talene": {
       "map": "map-talene",
@@ -273,10 +268,7 @@
     },
     "sombra": {
       "map": "map-sombra",
-      "portrait": "face-sombra-lg",
-      "placeholder": [
-        "portrait"
-      ]
+      "portrait": "face-sombra-lg"
     },
     "hrothgar": {
       "map": "map-hrothgar",
@@ -1429,6 +1421,9 @@
       "placeholder": [
         "portrait"
       ]
+    },
+    "villager-male": {
+      "map": "map-villager-male"
     }
   },
   "objects": {

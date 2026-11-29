@@ -251,61 +251,61 @@
      "name": "Imp",
      "png": "tools/art-battle/out/ch1-imp-battle.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     },
     {
      "name": "Spined Devil",
      "png": "tools/art-battle/out/ch1-spined-devil-battle.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     },
     {
      "name": "Ogre (club)",
      "png": "tools/art-battle/out/ch1-ogre-club-battle.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     },
     {
      "name": "Ogre (crossbow)",
      "png": "tools/art-battle/out/ch1-ogre-crossbow-battle.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     },
     {
      "name": "Ogre (mage)",
      "png": "tools/art-battle/out/ch1-ogre-mage-battle.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     },
     {
      "name": "Divine Wisp",
      "png": "tools/art-battle/out/ch1-divine-wisp-battle.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     },
     {
      "name": "Divine Wisp, dark",
      "png": "tools/art-battle/out/ch1-dark-wisp-battle.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     },
     {
      "name": "Death Dog",
      "png": "tools/art-battle/out/ch1-death-dog-battle.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     },
     {
      "name": "Hell Hound",
      "png": "tools/art-battle/out/ch1-hell-hound-battle.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     },
     {
      "name": "Vessan",
      "png": "tools/art-battle/out/ch1-vessan-battle.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     }
    ]
   },
@@ -358,7 +358,7 @@
      "name": "Sombra (hand pass)",
      "png": "tools/art-portrait/out/sombra-portrait.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     }
    ]
   },
@@ -369,13 +369,13 @@
      "name": "Meris",
      "png": "tools/art-portrait/out/meris-portrait.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     },
     {
      "name": "Vessan",
      "png": "tools/art-portrait/out/vessan-portrait.png",
      "status": "approved",
-     "note": "wiring: Q-33"
+     "note": "in game"
     }
    ]
   },

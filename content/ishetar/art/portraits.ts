@@ -8,6 +8,9 @@ import rookerPortrait from './sprites/rooker-portrait.json';
 import thumpPortrait from './sprites/thump-portrait.json';
 import vicasPortrait from './sprites/vicas-portrait.json';
 import rowenaPortrait from './sprites/rowena-portrait.json';
+import merisPortrait from './sprites/meris-portrait.json';
+import vessanPortrait from './sprites/vessan-portrait.json';
+import sombraPortrait from './sprites/sombra-portrait.json';
 import tibbetsPortrait from './sprites/miss-tibbets-portrait.json';
 
 /**
@@ -315,7 +318,7 @@ export const TIBBETS_BUSTS = { real: () => bust(HEAD_REAL), sf2: () => bust(HEAD
 export const TIBBETS_VARIANTS = [{ key: 'bust-miss-tibbets-real', label: 'closer to the reference', draw: TIBBETS_BUSTS.real }] as const;
 
 /**
- * THE APPROVED 48x64 PORTRAITS (Q-21, D-128): the six heroes and Miss Tibbets (D), drawn by tools/art-portrait and exported by
+ * THE APPROVED 48x64 PORTRAITS (Q-21, D-128): the six heroes, Miss Tibbets (D), Rowena, and the hand-drawn Meris, Vessan and Sombra (D-191, Q-33), drawn by tools/art-portrait and exported by
  * tools/art-portrait/export.py into sprites/<id>-portrait.json. Each has three frames: neutral, talking (mouth only) and eyes
  * closed. The catalog's `portrait` key holds the neutral frame; the dialogue box swaps to `<key>-talk` while a line types and to
  * `<key>-blink` now and then (src/ui/dialogue.ts finds them by those suffixes).
@@ -327,7 +330,7 @@ interface PortraitData {
   palette: Record<string, string>;
   frames: { neutral: string[]; talking: string[]; closed: string[] };
 }
-const PORTRAITS: readonly PortraitData[] = [lyraPortrait, azraelPortrait, rookerPortrait, thumpPortrait, vicasPortrait, tibbetsPortrait, rowenaPortrait];
+const PORTRAITS: readonly PortraitData[] = [lyraPortrait, azraelPortrait, rookerPortrait, thumpPortrait, vicasPortrait, tibbetsPortrait, rowenaPortrait, merisPortrait, vessanPortrait, sombraPortrait];
 
 /** The art ids whose portrait is the approved one. */
 export const APPROVED_PORTRAIT_IDS: readonly string[] = PORTRAITS.map((p) => p.id);

@@ -472,7 +472,7 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(c.encounters['oracles-shrine'].waves).toEqual([]); // no elk phase, no second wave
     expect(c.encounters['oracles-shrine'].enemies.every((e) => e.awake)).toBe(true);
     expect(at('oracles-shrine', 'vessan')).toEqual(['11,8']);
-    expect(c.encounters['oracles-shrine'].props?.map((p) => `${p.art} ${p.x},${p.y}`)).toEqual(['quetzi 12,8', 'dalrick 14,7', 'mickell 14,9']);
+    expect(c.encounters['oracles-shrine'].props?.map((p) => `${p.art} ${p.x},${p.y}`)).toEqual(['quetzi 12,8', 'villager-male 14,7', 'young-boy 14,9']);
     expect(c.monsters.vessan.abilities).toEqual(['arcane-bolt', 'hold', 'celestial-storm']);
     expect(c.encounters['oracles-shrine'].difficulty).toBe('boss');
 

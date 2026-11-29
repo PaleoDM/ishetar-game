@@ -41,12 +41,16 @@ import hellhoundBattle from './sprites/hellhound-battle.json';
 import divineWispBattle from './sprites/divine-wisp-battle.json';
 import ogreBattle from './sprites/ogre-battle.json';
 import vessanBattle from './sprites/vessan-battle.json';
+import ogreCrossbowBattle from './sprites/ogre-crossbow-battle.json';
+import ogreMageBattle from './sprites/ogre-mage-battle.json';
+import divineWispDarkBattle from './sprites/divine-wisp-dark-battle.json';
 import hrothgarNpc from './sprites/hrothgar-map.json';
 import sombraNpc from './sprites/sombra-map.json';
 import rowenaNpc from './sprites/rowena-map.json';
 import guardNpc from './sprites/guard-map.json';
 import bakerNpc from './sprites/baker-map.json';
 import gertrudeNpc from './sprites/gertrude-map.json';
+import villagerMaleNpc from './sprites/villager-male-map.json';
 import youngBoyNpc from './sprites/young-boy-map.json';
 import youngGirlNpc from './sprites/young-girl-map.json';
 import sombraGuestMon from './sprites/sombra-guest-map.json';
@@ -76,8 +80,13 @@ import pelorStatueObject from './sprites/pelor-statue-object.json';
  *
  * CHAPTER 1 (Q-29, D-169, D-171): the user-approved ch1_*.py map sprites replace the drafts for the lemure, imp, spined devil,
  * death dog, hell hound, divine wisp and the club ogre (`ogre`), and add the crossbow and mage ogres, the dark wisp, Vessan,
- * Meris and Quetzi (pass A). The two other ogres share the ogre's draft attack-scene sheet. Pelor's statue is the town shrine's
+ * Meris and Quetzi (pass A). Pelor's statue is the town shrine's
  * object (`pelor-statue`).
+ *
+ * CHAPTER 1 ATTACK-SCENE SPRITES (Q-33, D-191): every one is the user-approved tools/art-battle/ch1_*.py sprite (the lemure's pass B, the imp, spined
+ * devil, the three ogres, the divine wisp and its dark twin, the death dog, hell hound and Vessan). They drew only an idle and an attack pose; the
+ * exporter fills attack0-2 and cast0-1 from the attack and hurt and idle1 from the idle. The Villager Male (the male Baker sprite) is the Shrine's
+ * Dalrick prop (`villager-male`).
  *
  * MONSTER ATTACK-SCENE SPRITES (Q-20): Chapter 1's eight monsters' 96x96 battle sheets (`tools/art-battle/`, exported by
  * `tools/art-battle/export.py` into sprites/<id>-battle.json, already mirrored to the engine's monster facing, LEFT, and
@@ -94,7 +103,7 @@ const DATA: readonly MapSpriteData[] = [lyraMap, rookerMap, azraelMap, azraelWin
 const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, sombraGuestMon, rowenaGuestMon, ogreCrossbowMon, ogreMageMon, divineWispDarkMon, vessanMon];
 
 /** The starting town's townsfolk (D-154 to D-161, Q-24): approved NPC map sprites, drawn under the NPC art ids (`map-<id>`). */
-const NPC_DATA: readonly MapSpriteData[] = [hrothgarNpc, sombraNpc, rowenaNpc, guardNpc, bakerNpc, gertrudeNpc, youngBoyNpc, youngGirlNpc, merisNpc, quetziNpc];
+const NPC_DATA: readonly MapSpriteData[] = [hrothgarNpc, sombraNpc, rowenaNpc, guardNpc, bakerNpc, gertrudeNpc, youngBoyNpc, youngGirlNpc, merisNpc, quetziNpc, villagerMaleNpc];
 
 interface BattleSpriteData {
   id: string;
@@ -102,7 +111,7 @@ interface BattleSpriteData {
   palette: Record<string, string>;
   frames: Record<string, string[]>;
 }
-const BATTLE_DATA: readonly BattleSpriteData[] = [lemureBattle, impBattle, spinedDevilBattle, deathDogBattle, hellhoundBattle, divineWispBattle, ogreBattle, { ...ogreBattle, id: 'ogre-crossbow' }, { ...ogreBattle, id: 'ogre-mage' }, vessanBattle];
+const BATTLE_DATA: readonly BattleSpriteData[] = [lemureBattle, impBattle, spinedDevilBattle, deathDogBattle, hellhoundBattle, divineWispBattle, ogreBattle, ogreCrossbowBattle, ogreMageBattle, divineWispDarkBattle, vessanBattle];
 
 /** The monster art ids whose attack-scene sprite is a draft from tools/art-battle (the catalog drops `placeholder` for their battle part). */
 export const MONSTER_BATTLE_IDS: readonly string[] = BATTLE_DATA.map((d) => d.id);

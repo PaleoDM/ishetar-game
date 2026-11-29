@@ -12,7 +12,7 @@ engine's facing; the renderer does no flipping.
 FRAME MAPPING (the artists drew idle, attack and, for three of them, cast):
     idle0, idle1 = idle        (no second idle pose was drawn)
     attack0, attack1, attack2 = attack   (the strike key frame is held for the whole lunge)
-    cast0, cast1 = cast        (imp, divine wisp, Vessan); a monster that drew no cast uses its attack
+    cast0, cast1 = cast        (a monster that drew a cast pose); the ch1_* sprites drew only idle and attack, so cast uses the attack
     hurt = idle                (the cutaway already flashes and shakes the defender on `hurt`)
 Modules are imported read-only.
 """
@@ -25,11 +25,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True
 sys.path.insert(0, HERE)
 
-# module -> the art id content/ishetar/monsters.json uses
-MONSTERS = {
-    "lemure": "lemure", "imp": "imp", "spined_devil": "spined-devil", "death_dog": "death-dog",
-    "hellhound": "hellhound", "divine_wisp": "divine-wisp", "ogre": "ogre", "vessan": "vessan",
-}
+# (module, palette name) -> the art id content/ishetar/monsters.json uses. Only the user-approved ch1_*.py sprites (Q-33,
+# D-191) are exported; the old `mon` and `pm` drafts (lemure.py, imp.py, ogre.py, ...) stay unexported.
+# The club ogre is art id `ogre`; the crossbow and mage ogres are drawn on its body; the dark wisp is the divine wisp's palette twin.
+MONSTERS = [
+    ("ch1_lemure", "PAL", "lemure"), ("ch1_imp", "PAL", "imp"), ("ch1_spined_devil", "PAL", "spined-devil"),
+    ("ch1_death_dog", "PAL", "death-dog"), ("ch1_hell_hound", "PAL", "hellhound"),
+    ("ch1_divine_wisp", "PAL", "divine-wisp"), ("ch1_divine_wisp", "PAL_DARK", "divine-wisp-dark"),
+    ("ch1_ogre_club", "PAL", "ogre"), ("ch1_ogre_crossbow", "PAL", "ogre-crossbow"), ("ch1_ogre_mage", "PAL", "ogre-mage"),
+    ("ch1_vessan", "PAL", "vessan"),
+]
 DEST = os.path.normpath(os.path.join(HERE, "..", "..", "content", "ishetar", "art", "sprites"))
 ENGINE_ORDER = ["idle0", "idle1", "attack0", "attack1", "attack2", "cast0", "cast1", "hurt"]
 
@@ -63,9 +68,9 @@ def sprite(art_id, mod, drawn, pal):
 
 def main():
     os.makedirs(DEST, exist_ok=True)
-    for mod, art_id in MONSTERS.items():
+    for mod, pal_name, art_id in MONSTERS:
         m = importlib.import_module(mod)
-        s = sprite(art_id, mod, m.frames(), m.PAL)
+        s = sprite(art_id, mod, m.frames(), getattr(m, pal_name))
         path = os.path.join(DEST, "%s-battle.json" % art_id)
         with open(path, "w") as f:
             json.dump(s, f, indent=1)
