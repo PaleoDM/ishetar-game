@@ -176,6 +176,64 @@
    ]
   },
   {
+   "name": "Q-36: Chapter 1 to the original (playtest notes 5, 8, 11, 12, 22, 23, 33, 37)",
+   "items": [
+    {
+     "name": "Keeper Vespa",
+     "png": "tools/art-map/out/ch1-vespa-map.png",
+     "status": "review",
+     "note": "new design, on Frayja"
+    },
+    {
+     "name": "Quetzi's shrine (world map)",
+     "png": "tools/art-tiles/out/obj-quetzi-ruins.png",
+     "status": "review",
+     "note": "one cell: a broken plinth"
+    },
+    {
+     "name": "The net rack (town)",
+     "png": "tools/art-tiles/out/obj-nets.png",
+     "status": "review",
+     "note": "redrawn as a net"
+    },
+    {
+     "name": "South Gate battle",
+     "png": ".snaps/art/battlemaps/south-gate-vs-original-1x.png",
+     "status": "review",
+     "scale": 1,
+     "note": "ours | the original"
+    },
+    {
+     "name": "Hunting Paths battle",
+     "png": ".snaps/art/battlemaps/ogre-toll-vs-original-1x.png",
+     "status": "review",
+     "scale": 1,
+     "note": "ours | the original"
+    },
+    {
+     "name": "Quetzi's Shrine battle",
+     "png": ".snaps/art/battlemaps/oracles-shrine-vs-original-1x.png",
+     "status": "review",
+     "scale": 1,
+     "note": "ours | the original"
+    },
+    {
+     "name": "Hellhound Den battle",
+     "png": ".snaps/art/battlemaps/hellhound-den-vs-original-1x.png",
+     "status": "review",
+     "scale": 1,
+     "note": "ours | the original"
+    },
+    {
+     "name": "Old Maple battle",
+     "png": ".snaps/art/battlemaps/maple-tree-vs-original-1x.png",
+     "status": "review",
+     "scale": 1,
+     "note": "ours | the original"
+    }
+   ]
+  },
+  {
    "name": "Everything else in the game (drafts, not reviewed)",
    "glob": "json:*-map.json",
    "status": "in-game-draft"

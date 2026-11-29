@@ -516,8 +516,46 @@ def signpost():
     return c
 
 
+QUETZI_RUINS = [  # an empty two-step plinth, its top cracked and a corner fallen off; fallen blocks round it, moss
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    ".........#####..........",
+    "........#xxwwv#.###.....",
+    "........#wwvvu##xwv#....",
+    ".......###########u#....",
+    ".......#xxwwwvv#vu##....",
+    ".......#wdvvvvu#ut#.....",
+    ".....##############.....",
+    ".....#xxxwwwwwwvvuu#....",
+    ".....#wwvvvv#vvvvut#....",
+    ".....#uuuuu#uuuuttt#....",
+    "..####################..",
+    ".#xwv#............#xv#..",
+    ".#wcu#.....###....#ut#..",
+    ".#vut#....#xwv#....##...",
+    "..###.....#vut#.........",
+    "...........###..........",
+    "........................",
+    "........................",
+]
+
+
+def quetzi_ruins():
+    """Quetzi's shrine on the world map, one cell (Q-36, playtest note 22): small ancient ruins, an empty stepped
+    plinth with its top cracked and a corner fallen, blocks scattered round it, moss in the joints. Warm weathered
+    stone, low to the ground: no sun, no pillar, nothing of the Dawn Father's."""
+    c = ob.C(24, 24)
+    c.stamp(QUETZI_RUINS, 0, 0)
+    return c
+
+
 OBJECTS = {
     "signpost": (signpost, "a wooden signpost with two arrow boards (the Old Maple and the Red Vale Pass)"),
+    "quetzi-ruins": (quetzi_ruins, "Quetzi's shrine: small ancient ruins in one cell, an empty broken plinth and fallen stones"),
 }
 
 

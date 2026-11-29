@@ -2,6 +2,7 @@
 lit from the upper left) in the tileset's palette. Exported by export.py to content/ishetar/art/tiles/objects/.
 
     python3 -I objects.py          # prints each object's size and colour count
+    python3 -I objects.py --png    # also writes out/obj-<id>.png for the review sheet
 
 Objects are anchored bottom-centre on their cell (src/engine/scenes/FieldScene.ts). A 24 px wide object covers its
 cell; a taller one rises into the cell above. A two-cell object (the boat) is a 72 px sheet with the first cell
@@ -391,21 +392,40 @@ def barrels():
     return c
 
 
+NETS = [  # two poles (ink, lit N, shade L), the head rope with its knots, the mesh sagging between them, cork floats
+    "..##..............##....",
+    ".#ON#............#ON#...",
+    ".#NL#............#NL#...",
+    ".#NLvwwvwwvwwvwwvwNL#...",
+    ".#NLw.w.w.w.w.w.w.NL#...",
+    ".#NL.v.v.v.v.v.v.vNL#...",
+    ".#NLw.w.w.w.w.w.w.NL#...",
+    ".#NL.v.v.v.v.v.v.vNL#...",
+    ".#NLv.w.w.w.w.w.wvNL#...",
+    ".#NL#v.v.v.v.v.v.#NL#...",
+    ".#NL##vw.w.w.w.v##NL#...",
+    ".#NL#.#vv.v.v.vv#.NL#...",
+    ".#NL#.#BC#vvvv#B#.NL#...",
+    ".#NL#..##BC##BC##.NL#...",
+    ".#NL#....##..##...NL#...",
+    ".#NL#.............NL#...",
+    ".#NL#.............NL#...",
+    ".#NL#.............NL#...",
+    ".#NL#.............NL#...",
+    ".#NL#.............NL#...",
+    ".#ML#.............ML#...",
+    "#bbbb#...........#bbbb#.",
+    ".####.............####..",
+    "........................",
+]
+
+
 def nets():
-    """A fisherman's net hung to dry on two poles, 24x24."""
+    """A fisherman's net hung to dry between two poles, 24x24: the head rope tied to the poles, the mesh sagging in a
+    curve, cork floats along its foot, the poles' feet in the grass. Drawn by hand (Q-36, playtest note 5): the first
+    net read as a sign board."""
     c = C(24, 24)
-    for y in range(4, 22):
-        c.set(3, y, "M"); c.set(4, y, "L")
-        c.set(19, y, "M"); c.set(20, y, "L")
-    for x in range(3, 21):
-        c.set(x, 4, "N"); c.set(x, 5, "L")
-    for y in range(6, 17):
-        sag = int(2 * math.sin((y - 6) / 10 * math.pi))
-        for x in range(5, 19):
-            if (x + y) % 3 == 0 or (x - y) % 3 == 0:
-                c.set(x, y + (1 if 8 <= x <= 15 and sag else 0), "v" if (x + y) % 2 else "w")
-    c.set(9, 16, "x"); c.set(14, 15, "x")  # floats
-    c.outline()
+    c.stamp(NETS, 0, 0)
     return c
 
 
@@ -434,9 +454,25 @@ def build():
     return out
 
 
+def write_png(oid, cv, scale=1):
+    """out/obj-<id>.png, for the master review sheet (tools/art-review/status.json)."""
+    from PIL import Image
+    im = Image.new("RGBA", (cv.w, cv.h), (0, 0, 0, 0))
+    for y, r in enumerate(cv.rows()):
+        for x, ch in enumerate(r):
+            if ch != ".":
+                v = PAL[ch]
+                im.putpixel((x, y), ((v >> 16) & 255, (v >> 8) & 255, v & 255, 255))
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+    os.makedirs(out, exist_ok=True)
+    im.save(os.path.join(out, "obj-%s.png" % oid))
+
+
 if __name__ == "__main__":
     for oid, d in build().items():
         cv = d["canvas"]
         keys = {ch for r in cv.rows() for ch in r if ch != "."}
         assert keys <= set(PAL), (oid, keys - set(PAL))
         print("%-13s %dx%d %2d colours" % (oid, cv.w, cv.h, len(keys)))
+        if "--png" in sys.argv:
+            write_png(oid, cv)

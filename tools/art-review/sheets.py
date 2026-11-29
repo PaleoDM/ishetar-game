@@ -4,7 +4,8 @@
 
 What each entry shows and its status live in status.json beside this file. Edit it when the user approves something,
 or when a new piece is drawn. An entry is either "json" (a sprite file the game loads, in content/ishetar/art/sprites)
-or "png" (a rendered strip from a tool's out/ folder). Statuses: approved, in-game-draft, review, set-aside.
+or "png" (a rendered strip from a tool's out/ folder, or any image under ishetar/). An entry may set "scale" (default: the
+kind's). Statuses: approved, in-game-draft, review, set-aside.
 """
 import json
 import os
@@ -97,7 +98,8 @@ def build(kind, sections, title):
             if im is None:
                 items.append((e, None))
                 continue
-            items.append((e, im.resize((im.width * s, im.height * s), Image.NEAREST)))
+            k = e.get("scale", s)  # an entry may set its own scale (Q-36's battle maps are shown at 1x)
+            items.append((e, im.resize((im.width * k, im.height * k), Image.NEAREST)))
         rendered.append((sec["name"], items))
     pad, label_w = 10, 230
     width = max([label_w + pad * 3 + (im.width if im else 200) for _, its in rendered for _, im in its] + [900])

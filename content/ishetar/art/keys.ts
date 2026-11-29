@@ -139,6 +139,8 @@ export const ObjectKey = {
   anvil: 'obj-anvil', banner: 'obj-banner', barrels: 'obj-barrels', boat: 'obj-boat', chimney: 'obj-chimney', nets: 'obj-nets', 'sign-bakery': 'obj-sign-bakery', 'sign-library': 'obj-sign-library', 'sign-smithy': 'obj-sign-smithy', 'sign-tavern': 'obj-sign-tavern', 'sun-emblem': 'obj-sun-emblem', well: 'obj-well',
   // the world map's signpost (D-188): tools/art-tiles/coast.py, exported with the town's
   signpost: 'obj-signpost',
+  // Quetzi's shrine on the world map (Q-36): tools/art-tiles/coast.py, exported with the town's
+  'quetzi-ruins': 'obj-quetzi-ruins',
 } as const;
 
 /** Placeholder monster art (monsters.ts): map-<id>, bat-<id>, face-<id> per monster art id. */

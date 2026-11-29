@@ -1510,6 +1510,11 @@
       "key": "obj-signpost",
       "width": 24,
       "height": 24
+    },
+    "quetzi-ruins": {
+      "key": "obj-quetzi-ruins",
+      "width": 24,
+      "height": 24
     }
   },
   "tiles": {
