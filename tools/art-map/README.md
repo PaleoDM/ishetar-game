@@ -2,7 +2,7 @@
 
 Map sprites drawn as palette-keyed text grids, measured against Shining Force II's real map sprites. Plain Python and PIL. Run every script with `python3 -I` from this folder.
 
-**Approved and wired:** the heroes, the Ishetar townsfolk and every `ch1_*.py` (`export.py` writes `content/ishetar/art/sprites/<id>-map.json`; the approval record is `../art-review/status.json`). **Waiting for the user's look:** `ch1_vespa.py`, Keeper Vespa's new map sprite (not wired yet; `npc_vespa.py` is the older design). **Set aside:** `ch1_treasure_chest.py` (drops, not chests). **Kept, unreviewed:** the `npc_*.py` and `mon_*.py` drafts for later chapters; some are wired as in-game drafts, the rest are not wired at all.
+**Approved and wired:** the heroes, the Ishetar townsfolk and every `ch1_*.py` (`export.py` writes `content/ishetar/art/sprites/<id>-map.json`; the approval record is `../art-review/status.json`). **Set aside:** `ch1_treasure_chest.py` (drops, not chests). **Kept, unreviewed:** the `npc_*.py` and `mon_*.py` drafts for later chapters; some are wired as in-game drafts, the rest are not wired at all.
 
 | File | What it does |
 |---|---|
@@ -23,7 +23,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `mon_<id>.py` | The monsters' 8 frames as keyed grids, one file each. Chapter 1's are original designs; the cursed founders (`mon_cursed_sylvari.py`, `mon_cursed_solara.py`) are reskins on Taya, presented by `present_npc.py` with the base check. Chapter 6's minions (`mon_brimstone_lemure.py`, `mon_pit_imp.py`) stand on the Chapter 1 lemure's and imp's frames; Assam's boss form is `npc_assam.build_devil()`. The Seven Eyes cultists (`mon_seven_eyes.py`, three art ids from one body) are reskins on Slade, presented by `present_npc.py` with the base check. Each writes `out/mon-<id>-map.png`. |
 | `present_mon.py` | Their review sheets (`python3 -I present_mon.py hellhound` writes `.snaps/art/map/mon-hellhound-pass1.png`; `--all` writes every one, Chapters 1–6): sprite at 8x, 4x and 1x, grass, design lines, the measure table, and an SF2 enemy's map-size frames beside it for size study only. |
 | `mon_kit.py` | Helpers for the Chapter 2–5 monsters (and, from Chapter 5, the characters' layers, B frames and light): layers (`rows`, `sym`, `stack`), edits (`touch`, `cut`, `paste_rows`), the B frames (`legs`, `bob`), the light pass (`light`), texture (`mottle`, `streaks`) and the command line. |
-| `ch1_vespa.py` | Q-36 (note 8): Keeper Vespa, a new design (the user has no art of her): grey and violet hooded robes, a lantern held low, a brass key at her sash, on Frayja r0. Writes `out/ch1-vespa-map.png`; not wired until the user approves. `npc_vespa.py` (the night draft's lantern priest of Pelor) stays as a record. |
+| `ch1_vespa.py` | Q-36 (note 8): Keeper Vespa, a new design (the user has no art of her): grey and violet hooded robes, a lantern held low, a brass key at her sash, on Frayja r0. Writes `out/ch1-vespa-map.png`; approved and wired (D-204). |
 | `obj_cave_mouth.py` | The cave-mouth object draft for the Shrine Road's den (48×48, in the tile palette). Writes `out/obj-cave-mouth.png` and `.json` (palette, rows, placement) and `.snaps/art/map/obj-cave-mouth-draft1.png` (before and after on the real map). |
 | `cmp.py` | Scratch check while drawing: base and Lyra frames side by side at 8x, 3x and 1x. |
 
@@ -357,21 +357,6 @@ First drafts for the morning review, drawn the heroes' way: a base body from Shi
 
 **Measured:** silhouette IoU 0.67–0.77 and ink IoU 0.22–0.28 against Kazin r0, inside the range for two different SF2 characters. The side pass sits just under the ink p10 (0.24), which means further from the base. Cluster 2.6 px. 9 colours (she's mostly black fur and umber).
 
-### Keeper Vespa (`npc_vespa.py`)
-
-**Base:** Frayja, row 0 (the robed priest). All three pairs run high then low (f6/f7, f0/f1, f2/f3). The side pair is a pass (f2) and a stride (f3).
-
-**Design sources:** no portrait exists, so this is a fresh design. Canon-reference: Keeper Vespa, the temple of Pelor (the sun god) at the lighthouse. `npcs.json`: the shrine where the party rests and saves. `c1-services.json` has her lines. The sources don't give Vespa's sex. She is drawn as a woman, which is flagged for review.
-
-**Kept from the base:** a robed priest's proportions and the walk timing.
-
-**Repainted or redrawn:**
-- **Head:** silver hair drawn up into a bun, and a gold circlet with Pelor's sun at her brow standing in for the fringe row, then Lyra A's eye rows. In profile the bun sits at the back of her head. Frayja's hood is gone.
-- **Body:** a sea-blue capelet mantle to the elbows over a narrow white robe with fold lines, and a gold stole with a sun disc down its front.
-- **Lantern:** lit, held low at arm's length in her left hand, with a white flame core in a gold glow on grey iron. In profile it's its own layer, held out ahead of her.
-- **Silhouette:** her first front frame sat too close to Frayja's (silhouette IoU 0.89, above the different-characters p90 of 0.86). It was reshaped: the mantle widened, the robe narrowed, and the lantern lowered to arm's length.
-
-**Measured:** silhouette IoU 0.64–0.83 and ink IoU 0.20–0.33 against Frayja r0, inside the range for two different SF2 characters. The back frames' ink IoU sits at the range's minimum (0.20), which means furthest from the base. Cluster 2.2 px. 11 colours.
 
 ### Gertrude (`npc_gertrude.py`)
 

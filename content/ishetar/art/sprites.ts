@@ -61,6 +61,7 @@ import divineWispDarkMon from './sprites/divine-wisp-dark-map.json';
 import vessanMon from './sprites/vessan-map.json';
 import merisNpc from './sprites/meris-map.json';
 import quetziNpc from './sprites/quetzi-map.json';
+import vespaNpc from './sprites/vespa-map.json';
 import caveMouthObject from './sprites/cave-mouth-object.json';
 import pelorStatueObject from './sprites/pelor-statue-object.json';
 
@@ -103,7 +104,7 @@ const DATA: readonly MapSpriteData[] = [lyraMap, rookerMap, azraelMap, azraelWin
 const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, sombraGuestMon, rowenaGuestMon, ogreCrossbowMon, ogreMageMon, divineWispDarkMon, vessanMon];
 
 /** The starting town's townsfolk (D-154 to D-161, Q-24): approved NPC map sprites, drawn under the NPC art ids (`map-<id>`). */
-const NPC_DATA: readonly MapSpriteData[] = [hrothgarNpc, sombraNpc, rowenaNpc, guardNpc, bakerNpc, gertrudeNpc, youngBoyNpc, youngGirlNpc, merisNpc, quetziNpc, villagerMaleNpc];
+const NPC_DATA: readonly MapSpriteData[] = [hrothgarNpc, sombraNpc, rowenaNpc, guardNpc, bakerNpc, gertrudeNpc, youngBoyNpc, youngGirlNpc, merisNpc, quetziNpc, vespaNpc, villagerMaleNpc];
 
 interface BattleSpriteData {
   id: string;

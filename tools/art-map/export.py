@@ -65,6 +65,7 @@ CH1_EXTRA = [
     ("ch1_ogre_crossbow", "ogre-crossbow", "PAL"), ("ch1_ogre_mage", "ogre-mage", "PAL"),
     ("ch1_divine_wisp", "divine-wisp-dark", "DARK_PAL"), ("ch1_vessan", "vessan", "PAL"),
     ("ch1_meris", "meris", "PAL"), ("ch1_quetzi", "quetzi", "PAL"),
+    ("ch1_vespa", "vespa", "PAL"),  # D-204: the user approved Keeper Vespa's map sprite
 ]
 
 # the approved townsfolk (module -> the NPC art id npcs.json uses), and the guest looks (a hero's later-chapter map art)
