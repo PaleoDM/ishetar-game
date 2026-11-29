@@ -26,20 +26,20 @@ export function rogue(id: string, x: number, y: number, over: Partial<Unit> & { 
 
 /** The slice's test boss (boss rules apply). */
 export function boss(id: string, x: number, y: number, over: Partial<Unit> = {}): Unit {
-  return Object.assign(createMonsterUnit('test-boss', { x, y }, { id, awake: true }), over);
+  return Object.assign(createMonsterUnit('test-boss', { x, y }, { id }), over);
 }
 
 /** The slice's test boss with the extra-turn trait (two initiative slots a round). */
 export function twin(id: string, x: number, y: number, over: Partial<Unit> = {}): Unit {
-  return Object.assign(createMonsterUnit('test-boss-twice', { x, y }, { id, awake: true }), over);
+  return Object.assign(createMonsterUnit('test-boss-twice', { x, y }, { id }), over);
 }
 
 export function gloom(id: string, x: number, y: number, over: Partial<Unit> = {}): Unit {
-  return Object.assign(createMonsterUnit('gloomling', { x, y }, { id, awake: true }), over);
+  return Object.assign(createMonsterUnit('gloomling', { x, y }, { id }), over);
 }
 
 export function ember(id: string, x: number, y: number, over: Partial<Unit> = {}): Unit {
-  return Object.assign(createMonsterUnit('emberling', { x, y }, { id, awake: true }), over);
+  return Object.assign(createMonsterUnit('emberling', { x, y }, { id }), over);
 }
 
 export function arena(units: Unit[], width = 12, height = 9, tiles?: Record<string, string>): BattleState {

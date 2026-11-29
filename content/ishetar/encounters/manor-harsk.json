@@ -75,35 +75,30 @@
       "monster": "callista-vohn",
       "x": 12,
       "y": 6,
-      "awake": true,
       "tag": "callista"
     },
     {
       "monster": "goliath-soldier",
       "x": 10,
       "y": 4,
-      "awake": true,
       "tag": "goliath"
     },
     {
       "monster": "goliath-soldier",
       "x": 10,
       "y": 8,
-      "awake": true,
       "tag": "goliath"
     },
     {
       "monster": "goliath-marksman",
       "x": 13,
       "y": 4,
-      "awake": true,
       "tag": "goliath"
     },
     {
       "monster": "goliath-marksman",
       "x": 13,
       "y": 8,
-      "awake": true,
       "tag": "goliath"
     }
   ],

@@ -170,7 +170,6 @@ describe('session round trip', () => {
     expect(s.units.map((u) => u.id)).toEqual(['wren', 'gloomling-1', 'emberling-1']);
     expect(s.units[0]).toMatchObject({ x: getEncounter('ridge').heroStarts[0].x, y: getEncounter('ridge').heroStarts[0].y });
     expect(s.bag).toEqual({ potion: 2, ether: 1 });
-    expect(s.units.filter((u) => u.side === 'enemy').every((u) => !u.ai.awake)).toBe(true);
     expect(s.round).toBe(0);
     const t = startNextTurn(s, scriptedRng([10, 10, 10]));
     expect(t.round).toBe(1);

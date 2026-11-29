@@ -68,14 +68,12 @@
       "monster": "cursed-sylvari",
       "x": 10,
       "y": 3,
-      "awake": true,
       "tag": "medusa"
     },
     {
       "monster": "cursed-solara",
       "x": 10,
       "y": 5,
-      "awake": true,
       "tag": "lamia"
     }
   ]

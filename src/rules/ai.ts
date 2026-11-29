@@ -1,5 +1,5 @@
 import { type AbilityDef, type AiProfileDef, type AiTierDef, type Point, getAbility, getCondition, tuning } from '../campaign';
-import { moveUnit, updateAwareness } from './battle';
+import { heroInRange, moveUnit } from './battle';
 import { aimsWithPreview, gateError, resolveAction } from './combat';
 import { avgDice, maxDice, probAtLeast } from './dice';
 import { distanceField, foesOf, getUnit, landAt, manhattan, reachableTiles, unitMove, alliesOf } from './grid';
@@ -20,7 +20,7 @@ export interface AiConsidered {
 /** What an enemy decided. `moveTo`/`ability`/`target` per D-054; `action` is ready for resolveAction. */
 export interface AiChoice {
   unitId: string;
-  /** Not awake yet: it does nothing this turn. */
+  /** It does nothing this turn: no hero within the aggression range, or it already acted. */
   idle: boolean;
   /** Tile to move to first, or null to stay put. */
   moveTo: Point | null;
@@ -238,10 +238,10 @@ function positionTerm(ctx: Ctx, dest: Point): number {
 // ---- main entry --------------------------------------------------------------------
 
 /**
- * Decide an enemy's turn (D-054). Wakes idle units whose alert range is met first (this mutates
- * `ai.awake`). Scores every (end tile, ability, aim) by expected damage, KO chance, target value,
+ * Decide an enemy's turn (D-054). An enemy with no hero inside the aggression range (D-196) holds its
+ * ground. Otherwise it scores every (end tile, ability, aim) by expected damage, KO chance, target value,
  * condition value, cover, safety, range preference and friendly fire, groups them into distinct
- * plans, and picks among the top few by intelligence tier. Always acts if awake: with nothing in
+ * plans, and picks among the top few by intelligence tier. Always acts when engaged: with nothing in
  * reach it advances toward the nearest hero.
  */
 export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice {
@@ -253,8 +253,7 @@ export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice
   const turn = s.turn && s.turn.unitId === unitId ? s.turn : null;
   if (turn?.acted) return idle('already acted this turn');
   const holdStill = !!turn && (turn.moved || turn.actions > 0);
-  updateAwareness(s);
-  if (!actor.ai.awake) return idle('idle: no hero within alert range and nobody attacked');
+  if (!heroInRange(s, actor)) return idle('holds its ground: no hero within the aggression range');
   const foes = foesOf(s, actor);
   if (foes.length === 0) return idle('no foes left');
 

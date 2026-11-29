@@ -130,7 +130,7 @@ export function createHeroUnit(progress: HeroProgress, pos: Point, opts: CreateU
     rune: progress.rune,
     customLoadout: custom,
     resolve: {},
-    ai: { awake: true, lastHitBy: null, memory: [], pack: 'heroes' },
+    ai: { lastHitBy: null, memory: [], pack: 'heroes' },
   };
 }
 
@@ -160,7 +160,6 @@ export function heroProgressFromUnit(u: Unit): HeroProgress {
 }
 
 export interface CreateMonsterOptions extends CreateUnitOptions {
-  awake?: boolean;
   pack?: string;
   tag?: string;
   hidden?: RevealWay[];
@@ -201,7 +200,7 @@ export function createMonsterUnit(monsterId: string, pos: Point, opts: CreateMon
     rune: null,
     customLoadout: false,
     resolve: {},
-    ai: { awake: opts.awake ?? false, lastHitBy: null, memory: [], pack: opts.pack ?? 'a' },
+    ai: { lastHitBy: null, memory: [], pack: opts.pack ?? 'a' },
   };
   if (opts.tag !== undefined) u.tag = opts.tag;
   if (opts.hidden?.length) u.hidden = [...opts.hidden];

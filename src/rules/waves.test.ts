@@ -37,12 +37,11 @@ const slay = (s: ReturnType<typeof createBattle>, id: string) => {
 };
 
 describe('building a battle with waves (5.3.8)', () => {
-  it('reads the waves, tags and the awake default (first wave asleep)', () => {
+  it('reads the waves and tags', () => {
     const s = createBattle(encounter(), newHeroProgress('wren', 3));
     expect(s.waves.map((w) => [w.id, w.spawned])).toEqual([['w1', false], ['late', false]]);
     const g = s.units.find((u) => u.id === 'gloomling-1')!;
     expect(g.tag).toBe('mind');
-    expect(g.ai.awake).toBe(false);
     expect(s.units).toHaveLength(2);
   });
 
@@ -65,7 +64,6 @@ describe('waves on a cleared field (5.3.8)', () => {
     expect(r.summary).not.toContain('Victory');
     const spawned = s.units.filter((u) => u.id !== 'wren' && !u.knockedOut);
     expect(spawned.map((u) => u.name)).toEqual(['Gloomling B', 'Gloomling C']);
-    expect(spawned.every((u) => u.ai.awake)).toBe(true);
     expect(spawned.every((u) => u.ai.pack === 'wave:w1')).toBe(true);
     expect(s.waves[0].spawned).toBe(true);
   });
@@ -116,7 +114,6 @@ describe('spawning by event and by round (5.3.8)', () => {
     const s = createBattle(encounter(), newHeroProgress('wren', 3));
     const units = spawnWave(s, 'late');
     expect(units.map((u) => u.defId)).toEqual(['emberling']);
-    expect(units[0].ai.awake).toBe(true);
     expect(spawnWave(s, 'late')).toEqual([]);
     expect(() => spawnWave(s, 'nope')).toThrow(/unknown wave/);
   });
@@ -126,7 +123,6 @@ describe('spawning by event and by round (5.3.8)', () => {
       encounter({ waves: [{ id: 'r2', trigger: { type: 'round', round: 2 }, enemies: [{ monster: 'gloomling', x: 8, y: 6 }] }] }),
       newHeroProgress('wren', 3),
     );
-    s.units[1].ai.awake = true;
     let t = startNextTurn(s, scriptedRng([10, 5]));
     expect(t.events.some((e) => e.type === 'wave')).toBe(false);
     for (let i = 0; i < 6 && s.round < 2; i++) t = startNextTurn(s, scriptedRng([10, 5, 5]));
@@ -141,7 +137,6 @@ describe('spawning by event and by round (5.3.8)', () => {
     const s = createBattle(encounter(), newHeroProgress('wren', 3));
     const g = s.units[1];
     g.hp = 2;
-    g.ai.awake = true;
     applyCondition(g, 'burning', 2, false);
     s.units[0].x = 0;
     const t = startNextTurn(s, scriptedRng([1, 20])); // the gloom goes first, burns, falls

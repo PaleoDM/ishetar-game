@@ -67,7 +67,6 @@
       "monster": "sallow",
       "x": 16,
       "y": 5,
-      "awake": true,
       "tag": "sallow"
     }
   ],

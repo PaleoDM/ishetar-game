@@ -488,11 +488,11 @@ export interface EncounterEnemy {
   monster: string;
   x: number;
   y: number;
-  /** Units sharing a pack wake together (D-054). Default: one pack per wave. */
+  /** A group label for story use (it no longer wakes anything, D-196). Default: one pack per wave. */
   pack?: string;
   /** Story-event handle, e.g. for "when the master goes down" (unitDown triggers, defeatTag action). */
   tag?: string;
-  /** Starts awake. Default false for the first wave, true for later waves. */
+  /** Accepted but ignored (D-196): every enemy follows the aggression rule. validate-content warns when it is set. */
   awake?: boolean;
   /**
    * Starts concealed (B9's invisible stalker): untargetable until revealed. The list says how it can be revealed:

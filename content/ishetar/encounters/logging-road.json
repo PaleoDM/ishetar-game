@@ -64,32 +64,27 @@
     {
       "monster": "corrupted-boar",
       "x": 10,
-      "y": 3,
-      "awake": true
+      "y": 3
     },
     {
       "monster": "corrupted-boar",
       "x": 11,
-      "y": 6,
-      "awake": true
+      "y": 6
     },
     {
       "monster": "corrupted-bear",
       "x": 12,
-      "y": 4,
-      "awake": true
+      "y": 4
     },
     {
       "monster": "corrupted-wolf",
       "x": 9,
-      "y": 7,
-      "awake": true
+      "y": 7
     },
     {
       "monster": "corrupted-wolf",
       "x": 13,
-      "y": 2,
-      "awake": true
+      "y": 2
     }
   ],
   "waves": []

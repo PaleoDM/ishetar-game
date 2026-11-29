@@ -71,28 +71,24 @@
       "monster": "greensong",
       "x": 14,
       "y": 4,
-      "awake": true,
       "tag": "greensong"
     },
     {
       "monster": "azirsa-hag",
       "x": 14,
       "y": 7,
-      "awake": true,
       "tag": "azirsa"
     },
     {
       "monster": "morty",
       "x": 10,
       "y": 5,
-      "awake": true,
       "tag": "morty"
     },
     {
       "monster": "gargoyle",
       "x": 8,
       "y": 4,
-      "awake": true,
       "tag": "gargoyle"
     }
   ],

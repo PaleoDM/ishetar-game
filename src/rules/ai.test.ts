@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alertRange, chooseAction, createBattle, findPath, createRng, manhattan, newHeroProgress, previewAbility, remember, resolveAction, runEnemyTurn, scriptedRng, startNextTurn, updateAwareness } from './index';
+import { alertRange, chooseAction, createBattle, findPath, createRng, manhattan, newHeroProgress, previewAbility, remember, resolveAction, runEnemyTurn, scriptedRng, startNextTurn } from './index';
 import { arena, ember, gloom, hero } from './testkit';
 import type { Unit } from './types';
 
@@ -176,58 +176,57 @@ describe('enemy AI: friendly fire', () => {
   });
 });
 
-describe('enemy AI: alert and wake rules (D-054)', () => {
-  it('idle units stay idle while no hero is inside the alert range', () => {
-    const s = arena([hero('wren', 0, 0), gloom('g', 11, 8, { ai: { awake: false, lastHitBy: null, memory: [], pack: 'a' } })], 16, 12);
+describe('enemy AI: the original\'s aggression rule (D-196)', () => {
+  it('an enemy holds its ground while no hero is inside the aggression range', () => {
+    const s = arena([hero('wren', 0, 0), gloom('g', 11, 8)], 16, 12);
     const c = chooseAction(s, 'g', createRng(1));
     expect(c.idle).toBe(true);
     expect(c.action).toEqual({ type: 'wait' });
     expect(c.moveTo).toBeNull();
   });
 
-  it('alert range grows every round until the idle unit wakes', () => {
-    const idleAi = () => ({ awake: false, lastHitBy: null, memory: [], pack: 'a' });
-    const s = arena([hero('wren', 0, 0), gloom('g', 9, 4, { ai: idleAi() })], 16, 12);
+  it('the range is 6 squares in round 1 and grows by 1 every round, checked fresh each turn', () => {
+    const s = arena([hero('wren', 0, 0), gloom('g', 9, 4)], 16, 12);
     expect(manhattan(s.units[0], s.units[1])).toBe(13);
-    expect(alertRange(s)).toBe(5);
+    s.round = 1;
+    expect(alertRange(s)).toBe(6);
     s.round = 3;
-    expect(alertRange(s)).toBe(7);
-    expect(updateAwareness(s)).toEqual([]);
-    s.round = 9;
+    expect(alertRange(s)).toBe(8);
+    expect(chooseAction(s, 'g', createRng(1)).idle).toBe(true);
+    s.round = 8;
     expect(alertRange(s)).toBe(13);
-    expect(updateAwareness(s)).toEqual(['g']);
     expect(chooseAction(s, 'g', createRng(1)).idle).toBe(false);
+    s.round = 3; // nothing latched: out of range again, it holds again
+    expect(chooseAction(s, 'g', createRng(1)).idle).toBe(true);
   });
 
-  it('idle units wake when an ally is attacked (the whole pack)', () => {
-    const idleAi = () => ({ awake: false, lastHitBy: null, memory: [], pack: 'a' });
+  it('exactly 6 squares away acts in round 1, 7 does not', () => {
+    const near = arena([hero('wren', 0, 0), gloom('g', 6, 0)], 16, 12);
+    near.round = 1;
+    expect(chooseAction(near, 'g', createRng(1)).idle).toBe(false);
+    const far = arena([hero('wren', 0, 0), gloom('g', 7, 0)], 16, 12);
+    far.round = 1;
+    expect(chooseAction(far, 'g', createRng(1)).idle).toBe(true);
+  });
+
+  it('being attacked wakes nobody: a pack mate out of range still holds its ground', () => {
     const wren = hero('wren', 0, 0);
-    const near = ember('near', 4, 0, { ai: idleAi() });
-    const far = gloom('far', 14, 10, { ai: idleAi() });
+    const near = ember('near', 4, 0);
+    const far = gloom('far', 14, 10);
     const s = arena([wren, near, far], 16, 12);
-    expect(far.ai.awake).toBe(false);
+    s.round = 1;
     const r = resolveAction(s, 'wren', { type: 'ability', abilityId: 'frost-lance', target: near }, scriptedRng([1, 1]));
     expect(r.ok).toBe(true);
-    expect(near.ai.awake).toBe(true);
-    expect(far.ai.awake).toBe(true);
     expect(near.ai.lastHitBy).toBe('wren');
-    expect(chooseAction(s, 'far', createRng(2)).idle).toBe(false);
+    expect(chooseAction(s, 'far', createRng(2)).idle).toBe(true);
   });
 
-  it('a different pack stays asleep when someone else is attacked', () => {
-    const wren = hero('wren', 0, 0);
-    const a = ember('a', 4, 0, { ai: { awake: false, lastHitBy: null, memory: [], pack: 'a' } });
-    const b = gloom('b', 14, 10, { ai: { awake: false, lastHitBy: null, memory: [], pack: 'b' } });
-    const s = arena([wren, a, b], 16, 12);
-    resolveAction(s, 'wren', { type: 'ability', abilityId: 'frost-lance', target: a }, scriptedRng([1, 1]));
-    expect(b.ai.awake).toBe(false);
-  });
-
-  it('an awake enemy never wastes its turn: it advances when nothing is in reach', () => {
+  it('an engaged enemy never wastes its turn: it advances when nothing is in reach', () => {
     for (const seed of seeds) {
       const wren = hero('wren', 1, 1);
       const g = gloom('g', 14, 10);
       const s = arena([wren, g], 16, 12);
+      s.round = 20; // the aggression range now covers the whole map
       const before = manhattan(g, wren);
       const c = chooseAction(s, 'g', createRng(seed));
       expect(c.idle).toBe(false);
@@ -241,7 +240,6 @@ describe('enemy AI: alert and wake rules (D-054)', () => {
     const s = createBattle('ridge', newHeroProgress('wren', 3));
     const wren = s.units[0];
     const g = s.units.find((u) => u.id === 'gloomling-1') as Unit;
-    g.ai.awake = true;
     g.x = 9; // east bank, river at x=7..8 (bridge on row 6)
     g.y = 7;
     wren.x = 4;
@@ -298,7 +296,6 @@ describe('enemy AI: full turns', () => {
         const t = startNextTurn(s, rng);
         if (t.unitId === null) break;
         const u = s.units.find((v) => v.id === t.unitId) as Unit;
-        // heroes are awake already; enemy awake status is handled by the AI
         runEnemyTurn(s, u.id, rng);
       }
       expect(s.outcome, `seed ${seed}`).not.toBe('ongoing');

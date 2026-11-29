@@ -74,38 +74,32 @@
     {
       "monster": "giant-crocodile",
       "x": 8,
-      "y": 2,
-      "awake": true
+      "y": 2
     },
     {
       "monster": "giant-crocodile",
       "x": 8,
-      "y": 7,
-      "awake": true
+      "y": 7
     },
     {
       "monster": "giant-crocodile",
       "x": 10,
-      "y": 5,
-      "awake": true
+      "y": 5
     },
     {
       "monster": "giant-snake",
       "x": 11,
-      "y": 2,
-      "awake": true
+      "y": 2
     },
     {
       "monster": "giant-snake",
       "x": 12,
-      "y": 5,
-      "awake": true
+      "y": 5
     },
     {
       "monster": "giant-snake",
       "x": 11,
-      "y": 8,
-      "awake": true
+      "y": 8
     }
   ]
 }

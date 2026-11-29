@@ -23,7 +23,7 @@ export function createBattle(encounter: string | EncounterDef, heroes: HeroProgr
   const seen: Record<string, number> = {};
   for (const e of enc.enemies) {
     const n = (seen[e.monster] = (seen[e.monster] ?? 0) + 1);
-    const unit = createMonsterUnit(e.monster, e, { id: `${e.monster}-${n}`, pack: e.pack, awake: e.awake ?? false, tag: e.tag, hidden: e.hidden });
+    const unit = createMonsterUnit(e.monster, e, { id: `${e.monster}-${n}`, pack: e.pack, tag: e.tag, hidden: e.hidden });
     if (counts[e.monster] > 1) unit.name = `${unit.name} ${String.fromCharCode(64 + n)}`;
     units.push(unit);
   }
@@ -91,32 +91,18 @@ export function checkOutcome(s: BattleState): BattleOutcome {
   return s.outcome;
 }
 
-// ---- awareness (D-054) -----------------------------------------------------------
+// ---- engagement (D-196) ------------------------------------------------------------
 
+/** How close a hero must be for an enemy to act: alertBase + alertGrowth per round (the original's 5 + the round: 6 in round 1). */
 export const alertRange = (s: BattleState) => tuning().ai.alertBase + tuning().ai.alertGrowth * Math.max(0, s.round - 1);
 
-/** Wake a unit and its whole pack. Returns ids that were newly woken. */
-export function wakePack(s: BattleState, unit: Unit): string[] {
-  const woke: string[] = [];
-  for (const u of s.units) {
-    if (u.side === unit.side && u.ai.pack === unit.ai.pack && !u.ai.awake && !u.knockedOut) {
-      u.ai.awake = true;
-      woke.push(u.id);
-    }
-  }
-  return woke;
-}
-
-/** Idle enemies wake when a living hero is inside the alert range. Returns newly woken ids. */
-export function updateAwareness(s: BattleState): string[] {
+/**
+ * The original's aggression rule, exactly (D-196): an enemy acts only if some living hero is within `alertRange`.
+ * Otherwise it holds its ground. Checked fresh on every turn; nothing carries over between turns.
+ */
+export function heroInRange(s: BattleState, unit: Unit): boolean {
   const range = alertRange(s);
-  const heroes = livingUnits(s, 'hero');
-  const woke: string[] = [];
-  for (const u of s.units) {
-    if (u.side !== 'enemy' || u.ai.awake || u.knockedOut) continue;
-    if (heroes.some((h) => manhattan(h, u) <= range)) woke.push(...wakePack(s, u));
-  }
-  return woke;
+  return livingUnits(s, 'hero').some((h) => manhattan(h, unit) <= range);
 }
 
 export function remember(u: Unit, kind: MemoryKind, subject: string, round: number): void {
@@ -246,8 +232,6 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
       events.push({ type: 'round', round: s.round });
       reportWaves();
       events.push(...tickOrphanZones(s));
-      const woke = updateAwareness(s);
-      if (woke.length) events.push({ type: 'woke', unitIds: woke });
       s.turnIndex = 0;
       if (s.order.length === 0) return finish(null);
     }
@@ -255,10 +239,6 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
     if (u.knockedOut) {
       events.push({ type: 'skipped', unitId: u.id, reason: 'knocked-out' });
       continue;
-    }
-    if (u.side === 'enemy') {
-      const woke = updateAwareness(s);
-      if (woke.length) events.push({ type: 'woke', unitIds: woke });
     }
     const extra = s.order.slice(0, s.turnIndex).includes(u.id); // the extra-turn trait: this is the unit's later turn this round
     s.turn = { unitId: u.id, moved: false, acted: false, actions: 0, ...(extra ? { extra } : {}) };

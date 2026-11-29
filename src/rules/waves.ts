@@ -9,7 +9,7 @@ import { applyCondition, createMonsterUnit } from './units';
  *
  * A wave is a group of enemies that joins the fight later: when the field is cleared, at a round, or
  * when a story event says so. Winning needs every enemy down and no wave left that would come on its
- * own. Waves spawn awake unless the encounter says otherwise, and act from the next round.
+ * own. Waves follow the same aggression rule as the first (D-196), and act from the next round.
  */
 
 const letter = (n: number) => String.fromCharCode(64 + n);
@@ -30,14 +30,13 @@ function freeTileNear(s: BattleState, monsterId: string, x: number, y: number): 
 }
 
 /** Add one enemy to the battle at (or near) its tile. Returns the unit, or null if the map is full. */
-function addEnemy(s: BattleState, e: EncounterEnemy, waveId: string | null, awakeDefault: boolean): Unit | null {
+function addEnemy(s: BattleState, e: EncounterEnemy, waveId: string | null): Unit | null {
   const at = freeTileNear(s, e.monster, e.x, e.y);
   if (!at) return null;
   const n = s.units.filter((u) => u.defId === e.monster).length + 1;
   const unit = createMonsterUnit(e.monster, at, {
     id: `${e.monster}-${n}`,
     pack: e.pack ?? (waveId ? `wave:${waveId}` : 'a'),
-    awake: e.awake ?? awakeDefault,
     tag: e.tag,
     hidden: e.hidden,
   });
@@ -54,7 +53,7 @@ export function spawnWave(s: BattleState, waveId: string): Unit[] {
   wave.spawned = true;
   const units: Unit[] = [];
   for (const e of wave.enemies) {
-    const u = addEnemy(s, e, wave.id, true);
+    const u = addEnemy(s, e, wave.id);
     if (u) units.push(u);
   }
   const report: WaveReport = { waveId: wave.id, unitIds: units.map((u) => u.id) };

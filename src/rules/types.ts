@@ -44,12 +44,11 @@ export interface MemoryNote {
 }
 
 export interface AiState {
-  awake: boolean;
   /** Last unit that attacked or affected it (all tiers can use this). */
   lastHitBy: string | null;
   /** What it has witnessed (Cunning tier uses this). */
   memory: MemoryNote[];
-  /** Units sharing a pack wake together. */
+  /** The encounter's pack label (kept for story use; it no longer wakes anything, D-196). */
   pack: string;
 }
 
@@ -318,7 +317,6 @@ export interface ActionResult {
 
 export type TurnEvent =
   | { type: 'round'; round: number }
-  | { type: 'woke'; unitIds: string[] }
   /** Reinforcements arrived. */
   | { type: 'wave'; waveId: string; unitIds: string[] }
   | {

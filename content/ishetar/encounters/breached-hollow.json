@@ -74,38 +74,32 @@
     {
       "monster": "grue",
       "x": 9,
-      "y": 3,
-      "awake": true
+      "y": 3
     },
     {
       "monster": "grue",
       "x": 9,
-      "y": 8,
-      "awake": true
+      "y": 8
     },
     {
       "monster": "grue",
       "x": 10,
-      "y": 6,
-      "awake": true
+      "y": 6
     },
     {
       "monster": "mangler",
       "x": 12,
-      "y": 3,
-      "awake": true
+      "y": 3
     },
     {
       "monster": "mangler",
       "x": 12,
-      "y": 9,
-      "awake": true
+      "y": 9
     },
     {
       "monster": "star-seer",
       "x": 14,
-      "y": 6,
-      "awake": true
+      "y": 6
     }
   ],
   "waves": [

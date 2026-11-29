@@ -49,7 +49,7 @@
  *   rollDrops(state, rng, carryBonus) / concludeBattle(state, rng, carryBonus)
  * Enemy AI
  *   chooseAction(state, unitId, rng) -> {idle, moveTo, ability, target, action, reason, considered}
- *   runEnemyTurn(state, unitId, rng)  decide + apply;  updateAwareness / alertRange / wakePack
+ *   runEnemyTurn(state, unitId, rng)  decide + apply;  alertRange / heroInRange
  * Tester
  *   simulate(attacker, abilityId, defender, n, rng, {landDefense, landResilience, defenderConditions})
  *
@@ -71,7 +71,7 @@
  *    only if it did damage or landed a condition.
  *  - A turn is one move and one action in either order (moveUnit / resolveAction enforce it while a turn is active).
  *  - Drops: guaranteed one per battle unless the party out-levels every enemy by 3+ (multiplier 0).
- *  - Enemies wake when a hero is within alertRange (5 + 1 per round after the first), or when any pack member is targeted.
+ *  - Engagement (D-196, the original's rule): on its turn an enemy acts only if a hero is within alertRange (6 in round 1, +1 per round); otherwise it holds its ground. Checked fresh every turn; no awake state.
  */
 export * from './rng';
 export * from './dice';

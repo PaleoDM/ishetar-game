@@ -75,28 +75,24 @@
       "monster": "goliath-soldier",
       "x": 12,
       "y": 4,
-      "awake": true,
       "tag": "rank"
     },
     {
       "monster": "trust-sellsword",
       "x": 12,
       "y": 7,
-      "awake": true,
       "tag": "rank"
     },
     {
       "monster": "trust-sellsword",
       "x": 13,
       "y": 5,
-      "awake": true,
       "tag": "rank"
     },
     {
       "monster": "trust-captain",
       "x": 16,
       "y": 5,
-      "awake": true,
       "tag": "captain"
     }
   ],

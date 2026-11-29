@@ -67,28 +67,24 @@
       "monster": "awakened-tree",
       "x": 10,
       "y": 4,
-      "awake": true,
       "tag": "tree"
     },
     {
       "monster": "awakened-tree",
       "x": 10,
       "y": 7,
-      "awake": true,
       "tag": "tree"
     },
     {
       "monster": "root-lasher",
       "x": 12,
       "y": 5,
-      "awake": true,
       "tag": "plant"
     },
     {
       "monster": "thorn-bloom",
       "x": 13,
       "y": 6,
-      "awake": true,
       "tag": "plant"
     }
   ],

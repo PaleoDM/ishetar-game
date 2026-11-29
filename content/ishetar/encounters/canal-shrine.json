@@ -71,35 +71,30 @@
       "monster": "father-assam",
       "x": 15,
       "y": 5,
-      "awake": true,
       "tag": "assam"
     },
     {
       "monster": "brimstone-lemure",
       "x": 11,
       "y": 4,
-      "awake": true,
       "tag": "minion"
     },
     {
       "monster": "brimstone-lemure",
       "x": 11,
       "y": 7,
-      "awake": true,
       "tag": "minion"
     },
     {
       "monster": "pit-imp",
       "x": 9,
       "y": 3,
-      "awake": true,
       "tag": "minion"
     },
     {
       "monster": "pit-imp",
       "x": 9,
       "y": 8,
-      "awake": true,
       "tag": "minion"
     }
   ]

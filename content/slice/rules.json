@@ -32,7 +32,7 @@
   },
   "drops": { "nextBattleBonus": 0.15, "maxChance": 0.95 },
   "ai": {
-    "alertBase": 5,
+    "alertBase": 6,
     "alertGrowth": 1,
     "koPoints": 8,
     "guess": { "defense": 12, "resilience": 2, "maxHp": 20, "threatDamage": 4, "threatReach": 1 },

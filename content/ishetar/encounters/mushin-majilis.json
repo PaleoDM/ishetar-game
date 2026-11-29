@@ -74,42 +74,36 @@
       "monster": "seven-eyes-assassin",
       "x": 7,
       "y": 1,
-      "awake": true,
       "tag": "assassin"
     },
     {
       "monster": "seven-eyes-assassin",
       "x": 7,
       "y": 8,
-      "awake": true,
       "tag": "assassin"
     },
     {
       "monster": "seven-eyes-assassin",
       "x": 11,
       "y": 4,
-      "awake": true,
       "tag": "assassin"
     },
     {
       "monster": "seven-eyes-crossbow",
       "x": 15,
       "y": 1,
-      "awake": true,
       "tag": "marksman"
     },
     {
       "monster": "seven-eyes-crossbow",
       "x": 15,
       "y": 8,
-      "awake": true,
       "tag": "marksman"
     },
     {
       "monster": "seven-eyes-hexer",
       "x": 15,
       "y": 5,
-      "awake": true,
       "tag": "hexer"
     }
   ]

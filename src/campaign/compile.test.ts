@@ -117,6 +117,12 @@ describe('validation errors', () => {
     expect(r.errors.join('\n')).toContain('only allowed in a battle event');
   });
 
+  it('accepts an encounter enemy\'s awake field but warns that it is ignored (D-196)', () => {
+    const r = compileWith((f) => (f['encounters/ridge.json'].enemies[0].awake = true));
+    expect(r.errors).toEqual([]);
+    expect(r.warnings.join('\n')).toContain('awake is ignored (D-196)');
+  });
+
   it('warns when an event can never run (shadowed by an unconditional one with the same trigger)', () => {
     const r = compileWith((f) => f['events/outskirts.json'].push({ id: 'sign-again', trigger: { on: 'interact', map: 'outskirts', entity: 'sign' }, actions: [{ do: 'say', lines: [{ text: 'x' }] }] }));
     expect(r.errors).toEqual([]);

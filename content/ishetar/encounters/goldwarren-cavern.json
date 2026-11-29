@@ -71,7 +71,6 @@
       "monster": "elemental-warrior",
       "x": 12,
       "y": 5,
-      "awake": true,
       "tag": "warrior"
     },
     {
@@ -83,34 +82,29 @@
     {
       "monster": "auromvax",
       "x": 14,
-      "y": 3,
-      "awake": true
+      "y": 3
     },
     {
       "monster": "auromvax",
       "x": 14,
-      "y": 8,
-      "awake": true
+      "y": 8
     },
     {
       "monster": "fire-mephit",
       "x": 10,
       "y": 2,
-      "awake": true,
       "tag": "mephit"
     },
     {
       "monster": "fire-mephit",
       "x": 10,
       "y": 9,
-      "awake": true,
       "tag": "mephit"
     },
     {
       "monster": "fire-mephit",
       "x": 13,
       "y": 10,
-      "awake": true,
       "tag": "mephit"
     }
   ]

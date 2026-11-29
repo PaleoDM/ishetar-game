@@ -122,7 +122,7 @@ export function buildFixture(files, own, catalog) {
   for (const tier of TIERS) for (let L = 1; L <= 10; L++) {
     out[`encounters/${encounterId(tier, L)}.json`] = {
       id: encounterId(tier, L), name: `Fixture ${tier} L${L}`, backdrop: 'field', rows, heroStarts: HERO_STARTS,
-      enemies: T.tiers_10_2[tier].map((role, i) => ({ monster: `pc-${role}-${L}`, x: FOE_STARTS[i].x, y: FOE_STARTS[i].y, awake: true })),
+      enemies: T.tiers_10_2[tier].map((role, i) => ({ monster: `pc-${role}-${L}`, x: FOE_STARTS[i].x, y: FOE_STARTS[i].y })),
     };
   }
   return out;

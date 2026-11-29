@@ -1,6 +1,6 @@
 import { type AbilityDef, type CleanseSpec, type ConditionRider, type Point, getAbility, getCondition, getItem, getZone, tuning } from '../campaign';
 import { type DiceSpec, formatDice, rollDice } from './dice';
-import { checkOutcome, remember, spendAction, wakePack } from './battle';
+import { checkOutcome, remember, spendAction } from './battle';
 import { getUnit, inBounds, landAt, manhattan, pointKey } from './grid';
 import { type BonusRoll, rollDamageEffect } from './roll';
 import type { Rng } from './rng';
@@ -368,7 +368,6 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
       if (isHero && foe) {
         u.ai.lastHitBy = actor.id;
         if (t.damage > 0 || t.conditionsApplied.length || t.conditionsRemoved.length) recordContribution(s, u, actor);
-        wakePack(s, u);
         xpCandidates.push({ t, amount: damageActionXp(fx.outcome, t.conditionsApplied.length > 0) * enemyXpFactor(actor, u), detail: `${ability.name} on ${u.name}` });
       } else if (!isHero && foe) {
         // enemy acting on a hero: the actor takes notes (Cunning units use them)
@@ -470,9 +469,8 @@ function doCleanse(s: BattleState, actor: Unit, u: Unit, t: TargetResult, spec: 
   t.conditionsRemoved.push(...removed);
   for (const c of removed) t.lines.push(`${condName(c)} removed from ${u.name}`);
   if (removed.length && u.side !== actor.side) {
-    // Stripping an enemy's buff counts as having affected it (kill-bonus contribution, and it notices).
+    // Stripping an enemy's buff counts as having affected it (kill-bonus contribution).
     recordContribution(s, u, actor);
-    wakePack(s, u);
     u.ai.lastHitBy = actor.id;
   }
   return u.side === actor.side ? removed.length : 0;

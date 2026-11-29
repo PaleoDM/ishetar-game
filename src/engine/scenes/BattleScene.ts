@@ -712,9 +712,6 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
           await this.sayText(`Round ${e.round} begins.`);
           await this.story({ on: 'round', encounter: this.encounterId, round: e.round });
           break;
-        case 'woke':
-          await this.sayText(`The ${e.unitIds.map(this.nameOf).join(' and ')} ${e.unitIds.length > 1 ? 'notice' : 'notices'} you!`);
-          break;
         case 'regen':
           if (view) {
             this.setCursor(view.unit.x, view.unit.y);

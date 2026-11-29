@@ -508,7 +508,12 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     };
     e.heroStarts.forEach((p, i) => place(p, `hero start ${i + 1}`, `${where} heroStarts[${i}]`));
     if (e.guestStart) place(e.guestStart, 'guest start', `${where} guestStart`);
+    let awakeWarned = false;
     const enemy = (en: EncounterEnemy, where2: string): EncounterEnemy => {
+      if (en.awake !== undefined && !awakeWarned) {
+        awakeWarned = true;
+        warn(where2, 'awake is ignored (D-196)');
+      }
       ref('monsters', en.monster, `${where2} monster`, 'monster');
       place(en, en.monster, where2);
       return { ...en };

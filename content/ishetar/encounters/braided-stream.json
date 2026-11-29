@@ -66,32 +66,27 @@
     {
       "monster": "ghoul",
       "x": 11,
-      "y": 3,
-      "awake": true
+      "y": 3
     },
     {
       "monster": "ghoul",
       "x": 11,
-      "y": 7,
-      "awake": true
+      "y": 7
     },
     {
       "monster": "ghast",
       "x": 12,
-      "y": 4,
-      "awake": true
+      "y": 4
     },
     {
       "monster": "ghast",
       "x": 12,
-      "y": 6,
-      "awake": true
+      "y": 6
     },
     {
       "monster": "kareths-lieutenant",
       "x": 13,
       "y": 5,
-      "awake": true,
       "tag": "lieutenant"
     }
   ]

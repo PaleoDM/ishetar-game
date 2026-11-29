@@ -73,14 +73,12 @@
       "monster": "drowned-trooper",
       "x": 14,
       "y": 5,
-      "awake": true,
       "tag": "hive"
     },
     {
       "monster": "drowned-trooper",
       "x": 14,
       "y": 8,
-      "awake": true,
       "tag": "hive"
     }
   ],
@@ -96,14 +94,12 @@
           "monster": "drowned-assassin",
           "x": 7,
           "y": 4,
-          "awake": true,
           "tag": "hive"
         },
         {
           "monster": "drowned-assassin",
           "x": 7,
           "y": 9,
-          "awake": true,
           "tag": "hive"
         }
       ]
@@ -119,14 +115,12 @@
           "monster": "drowned-master",
           "x": 19,
           "y": 6,
-          "awake": true,
           "tag": "master"
         },
         {
           "monster": "undead-tyrannosaur",
           "x": 19,
           "y": 7,
-          "awake": true,
           "tag": "rex"
         }
       ]
@@ -142,7 +136,6 @@
           "monster": "peryton",
           "x": 10,
           "y": 2,
-          "awake": true,
           "tag": "peryton"
         }
       ]
