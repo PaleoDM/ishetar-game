@@ -1,4 +1,4 @@
-/** URL options for the battle scene: ?seed=N, ?debug=1 (AI overlay), ?cutaways=0. */
+/** URL options for the battle scene: ?seed=N, ?debug=1 (AI overlay; in a dev build also an "Auto win (dev)" command in the hero menu, Q-32), ?cutaways=0. */
 export interface BattleParams {
   seed: number | undefined;
   debug: boolean;

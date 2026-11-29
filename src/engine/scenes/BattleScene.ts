@@ -48,6 +48,7 @@ import {
 import { conditionIconKey, faceKey, mapKey, overlayKey, unitArt } from '../art';
 import { TerrainLayer } from '../terrainLayer';
 import { battleParams, type BattleParams } from '../battle/params';
+import { devWinEnabled, forceVictory } from '../battle/devWin';
 import { cutawayFor, playCutaway } from '../battle/cutawayBridge';
 import { BattleLog } from '../battle/log';
 import { fit, levelUpLines as levelUpText, messagesFor, targetLines, wrapLines, xpLines } from '../battle/messages';
@@ -985,7 +986,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.closeMenu();
     this.clearOverlays();
     this.setCursor(u.x, u.y);
-    const entries: { id: 'move' | 'ability' | 'item' | 'wait'; item: MenuItem }[] = [];
+    const entries: { id: 'move' | 'ability' | 'item' | 'wait' | 'autowin'; item: MenuItem }[] = [];
     if (!turn.moved) entries.push({ id: 'move', item: { label: 'Move' } });
     if (!turn.acted) {
       entries.push({ id: 'ability', item: { label: 'Ability' } });
@@ -993,6 +994,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       entries.push({ id: 'item', item: { label: 'Item', disabled: !stock } });
     }
     entries.push({ id: 'wait', item: { label: 'Wait' } });
+    if (devWinEnabled(this.params.debug)) entries.push({ id: 'autowin', item: { label: 'Auto win (dev)' } }); // dev mode only (Q-32)
     this.mode = 'menu';
     this.menu = this.makeMenu(entries.map((e) => e.item), {
       startIndex: Math.min(startIndex, entries.length - 1),
@@ -1000,9 +1002,16 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     });
   }
 
-  private onCommand(id: 'move' | 'ability' | 'item' | 'wait', index: number): void {
+  private onCommand(id: 'move' | 'ability' | 'item' | 'wait' | 'autowin', index: number): void {
     const u = this.heroUnit as Unit;
     this.cmdIndex = index;
+    if (id === 'autowin') {
+      if (!devWinEnabled(this.params.debug)) return;
+      this.closeMenu();
+      this.mode = 'busy';
+      void this.devAutoWin();
+      return;
+    }
     if (id === 'wait') {
       this.closeMenu();
       this.mode = 'busy';
@@ -1020,6 +1029,15 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     }
     if (id === 'ability') return this.openAbilities();
     this.openItems(index);
+  }
+
+  /** Dev-mode Auto win (Q-32): knock every foe out, play their unitDown triggers, then let the normal end of battle run (victory lines and event included). */
+  private async devAutoWin(): Promise<void> {
+    const ids = forceVictory(this.state);
+    this.syncAll();
+    await this.unitsDown(ids);
+    this.syncAll();
+    this.endHeroTurn?.();
   }
 
   private abilityEntries(u: Unit): { def: AbilityDef; item: MenuItem; reason: string | null }[] {
