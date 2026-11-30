@@ -23,6 +23,14 @@ export function fillTokens(text: string, s: Pick<Session, 'leader' | 'party'> = 
   return fillVars(expandRef(text), { hero: heroNameOf(s) });
 }
 
+/**
+ * Whether dialogue may show this art's portrait (D-193, D-198, note 25). A campaign with an approved-portraits list shows only those;
+ * everyone else talks with no portrait, so a stand-in can't come back. A campaign without the list shows every portrait it has.
+ */
+export function portraitApproved(artId: string, c = campaign()): boolean {
+  return !c.approvedPortraits || c.approvedPortraits.includes(artId);
+}
+
 export function resolveLine(l: DialogueLine): UiLine {
   const c = campaign();
   const out: UiLine = { text: fillTokens(l.text) };
@@ -32,11 +40,13 @@ export function resolveLine(l: DialogueLine): UiLine {
     const hero = c.heroes[l.speaker];
     out.speaker = npc?.name ?? hero?.name ?? l.speaker;
     const art = npc ? npc.portrait : hero ? heroArtId(l.speaker) : undefined;
-    const key = art ? portraitKey(art) : undefined;
+    // A hero's approval is the hero's own art (a story `setHeroArt` costume shows the same hero), an NPC's is the portrait art itself.
+    const approved = npc ? !!art && portraitApproved(art) : hero ? portraitApproved(hero.art) : false;
+    const key = art && approved ? portraitKey(art) : undefined;
     if (key) out.portrait = key;
   } else if (l.label) out.speaker = l.label;
   if (l.portrait) {
-    const key = portraitKey(l.portrait);
+    const key = portraitApproved(l.portrait) ? portraitKey(l.portrait) : undefined;
     if (key) out.portrait = key;
   }
   return out;
