@@ -8,10 +8,10 @@ means pass, 1 means a gated step failed. A full run takes about a minute.
 npm run verify                          everything
 npm run verify -- --quick               static only (also: npm run verify:quick), a couple of seconds
 npm run verify:head                     the whole gate on a clean copy of HEAD (also: verify -- --head, combinable with --quick/--only)
-npm run verify -- --only balance        one or more steps: static, balance, powercurve, screens (comma list)
+npm run verify -- --only balance        one or more steps: static, balance, abilities, powercurve, pacing, screens (comma list)
 npm run verify -- --campaign ishetar    balance for one campaign folder only
 npm run baselines                       accept the current screenshots as the new baselines (see below)
-npm run balance / npm run powercurve    the balance runner / the power-curve report on their own
+npm run balance / powercurve / pacing   the balance runner / the power-curve report / the Chapter 1 pacing report on their own
 ```
 
 **`--head` is the mode for per-item checks.** The checkout is shared, so another agent's half-written files can fail your run, and your
@@ -32,6 +32,7 @@ Only one verify runs at a time per working tree (agents share it): a second one 
 | 2 | Balance | yes | `qa/balance/run.mjs`: N seeded battles per encounter, both sides on the rules engine's AI, against `targets.json` |
 | 2b | Abilities | no, a report since D-208 (the original abilities are not the power-curve budgets) | `qa/balance/abilities.mjs`: every damaging ability of the five Ishetar heroes simulated through `simulate()` against its power-curve 4 budget (within 20%), heals within 15% of 6.1, terrain zones priced per unit-turn (9), and hit and save odds with the real hero stats within 2 points of 3.2. Writes `qa/out/ability-budgets.md` |
 | 3 | Power-curve measurements | no, a report | `qa/balance/powercurve.mjs` writes `qa/out/power-curve-measurements.md` |
+| 3b | Chapter 1 pacing | no, a report (D-200) | `qa/balance/pacing.mjs` plays the five Chapter 1 battles in order, carrying the party's XP and levels through, over seeded runs, and writes `qa/out/chapter-1-pacing.md`: each hero's level after each battle against the D-207 target (2 after the South Gate, 3 after the shrine, 4 after the maple) and the gap between heroes (at most half a level). `--xp cap=8,perPoint=1` tries other XP numbers without touching the content. |
 | 4 | Screenshots | yes | `qa/screens/run.mjs`: cases from `qa/screens.json` in headless Chromium, diffed against `qa/baselines/` |
 
 `--quick` runs step 1 only. A step that crashes fails the run even when it is report-only: a broken gate must never look green.
@@ -93,10 +94,8 @@ re-measure and move the pin.
 Uses a measurement-only fixture in `qa/balance/fixtures/` (**not game content**; see its README): the five heroes from
 heroes.md and generic tier monsters from power-curve.md 10, built in memory on top of a copy of the slice files, with
 30 encounters (3 tiers x levels 1 to 10), run under **`content/ishetar`'s own rules base** (`RULES_FROM` in `powercurve.mjs`:
-rules, movement, terrain, conditions and zones; XP is still measured at X = 1, and the campaign's X(L) table is read from its
-`rules.json`). The fixture boss has the `extra-turn` trait (two turns a round) at 0.7 of the guide's damage per action
-(`bossActionFactor`, `fixtures/powercurve-tables.json`): two turns at full damage lands the boss tier at 10%, one turn at 81%, 0.7 at 47%. It measures what power-curve.md 15 asks: P (XP per hero per battle at X = 1),
-Azrael's damage share, Lyra's XP lag, and what a catch-up bonus does over a 20-battle story. The numbers are always
+rules, movement, terrain, conditions and zones; XP is measured under D-207's rules). The fixture boss has the `extra-turn` trait (two turns a round) at 0.7 of the guide's damage per action
+(`bossActionFactor`, `fixtures/powercurve-tables.json`): two turns at full damage lands the boss tier at 10%, one turn at 81%, 0.7 at 47%. It measures Azrael's damage share, Lyra's XP lag and the tier win rates (power-curve.md 15); the XP-economy parts of that guide (P, the X(L) table, the catch-up story) measured D-051 and went with it, and the pacing report replaces them. The numbers are always
 labelled as AI-played lower bounds. It changes no rules and no content; the PM decides.
 
 ## Screenshots

@@ -18,6 +18,7 @@
     "baselines": "node qa/verify.mjs --update-baselines --only screens",
     "balance": "node qa/balance/run.mjs",
     "powercurve": "node qa/balance/powercurve.mjs",
+    "pacing": "node qa/balance/pacing.mjs",
     "guide:check": "node scripts/guide-check.mjs",
     "guide:stamp": "node scripts/guide-check.mjs ishetar stamp",
     "guide:draft": "node scripts/guide-check.mjs ishetar draft"

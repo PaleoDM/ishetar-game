@@ -6,7 +6,7 @@
 //   npm run verify -- --update-baselines   accept the current screenshots as the new baselines (also: npm run baselines)
 //   --head                                 run the gate against a clean copy of HEAD (a temporary git worktree), so other
 //                                          agents' uncommitted files cannot fail it. Use this for per-item checks. Also: npm run verify:head
-//   --only static|balance|abilities|powercurve|screens   run just those steps (comma list)
+//   --only static|balance|abilities|powercurve|pacing|screens   run just those steps (comma list)
 //   --campaign <id>                        balance: one campaign folder only
 // Exit code 1 on any gated failure: static, balance targets, screenshots. The power-curve report never fails the
 // gate by its numbers (it is a report), only by crashing.
@@ -101,6 +101,12 @@ async function powerCurveStep() {
   return { ok: true, headline: o.headline, report: 'qa/out/power-curve-measurements.md', lines: [`      ${o.headline}`, '      report: qa/out/power-curve-measurements.md (a report, not a gate)'] };
 }
 
+async function pacingStep() {
+  const { runPacing } = await import('./balance/pacing.mjs');
+  const o = await runPacing({ pool: getPool(), n: 24 });
+  return { ok: true, headline: o.headline, report: 'qa/out/chapter-1-pacing.md', lines: [`      ${o.headline}`, '      report: qa/out/chapter-1-pacing.md (a report, not a gate)'] };
+}
+
 // ---- 4. screenshots ------------------------------------------------------------------------------------------------
 async function screensStep() {
   const { runScreens, formatScreens } = await import('./screens/run.mjs');
@@ -123,6 +129,8 @@ try {
   // Report only since D-208: the heroes' abilities are the user's original ones, not the power-curve budgets this step prices.
   if (want('abilities')) await timed('abilities', 'Abilities: budgets and hit/save odds (content/ishetar)', false, abilitiesStep);
   if (want('powercurve')) await timed('powercurve', 'Power-curve measurements (report)', false, powerCurveStep);
+  // Report only (D-200): the Chapter 1 battles in order with the party carried through, the levels after each (D-207).
+  if (want('pacing')) await timed('pacing', 'Chapter 1 pacing (report)', false, pacingStep);
   if (pool) await pool.close();
   if (want('screens')) await timed('screens', update ? 'Screenshots: UPDATING BASELINES' : 'Screenshots: headless Chromium vs baselines', true, screensStep);
 } finally {
@@ -177,6 +185,8 @@ if (bal) {
 }
 const pc = steps.find((s) => s.id === 'powercurve');
 if (pc?.headline) md.push('## Power-curve measurements (report, not a gate)', '', pc.headline + '.', '', `Full report: \`${pc.report}\`.`, '');
+const pace = steps.find((s) => s.id === 'pacing');
+if (pace?.headline) md.push('## Chapter 1 pacing (report, not a gate)', '', pace.headline + '.', '', `Full report: \`${pace.report}\`.`, '');
 const sc = steps.find((s) => s.id === 'screens')?.res;
 if (sc) {
   const counts = sc.cases.reduce((m, c) => ((m[c.status] = (m[c.status] ?? 0) + 1), m), {});
