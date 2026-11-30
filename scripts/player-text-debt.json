@@ -16,8 +16,7 @@
    "Enemy spell",
    "FAILED SAVE",
    "Enemy attack",
-   "FAILED SAVE",
-   "{} gains 12 XP."
+   "FAILED SAVE"
   ],
   "src/engine/loadoutText.ts": [
    "+{} action on a turn you don't move",
@@ -149,7 +148,6 @@
   "src/rules/ai.ts": [
    "knocked out",
    "already acted this turn",
-   "holds its ground: no hero within the aggression range",
    "no foes left",
    "advance (path distance {})",
    "{} [{}/{}, score {}, {} option{} eligible]"
@@ -209,7 +207,6 @@
    " (back on their feet)",
    " (no targets)",
    " {} is {} for {}.",
-   " {} reached level {}!",
    " Reinforcements arrive!"
   ],
   "src/rules/outcome.ts": [

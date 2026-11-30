@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compileCampaign, type CampaignFiles } from './compile';
 import { testCampaignFiles, useSliceCampaign } from './testing';
-import { enemyXpValue, getAbility, getHero, getMonster, levelGapMultiplier, moveCost, terrainOf, tuning } from './index';
+import { getAbility, getHero, getMonster, moveCost, rampAt, terrainOf, tooWeakForXp, tuning, xpToNext } from './index';
 
 const sliceFiles = () => structuredClone(testCampaignFiles('slice'));
 const catalog = () => sliceFiles()['art/catalog.json'];
@@ -30,13 +30,23 @@ describe('the slice test campaign', () => {
     expect(moveCost('foot', 'rough')).toBe(2);
     expect(moveCost('foot', 'water')).toBe(Infinity);
     expect(moveCost('flying', 'water')).toBe(1);
-    expect(tuning().xp.action.buffApplied).toBe(6);
+    expect(tuning().xp.action.works).toBe(5);
   });
 
-  it('turns the level-gap table and the XP value table into the D-051 and §12.2 multipliers', () => {
+  it('reads XP the way D-207 says: level 2 costs 50, every later level 100, three levels below gives nothing', () => {
     useSliceCampaign();
-    expect([-3, -2, -1, 0, 1, 2, 3, 4].map((g) => levelGapMultiplier(5 + g, 5))).toEqual([1.5, 1.5, 1.25, 1, 0.5, 0.2, 0, 0]);
-    expect(enemyXpValue(getMonster('gloomling'), 2)).toBe(1); // slice: X = 1 (empty table)
+    expect([1, 2, 3, 9].map(xpToNext)).toEqual([50, 100, 100, 100]);
+    expect([0, 1, 2, 3, 4].map((gap) => tooWeakForXp(5, 5 - gap))).toEqual([false, false, false, true, true]);
+  });
+
+  it('ramps the AI aggression linearly to its commit round and holds it there (D-212)', () => {
+    useSliceCampaign();
+    const a = tuning().ai.aggression;
+    expect(a.commitRound).toBe(4);
+    expect(rampAt(a.safety, 1)).toBe(a.safety.from);
+    expect(rampAt(a.safety, 4)).toBe(a.safety.to);
+    expect(rampAt(a.safety, 9)).toBe(a.safety.to);
+    expect(rampAt(a.approach, 2)).toBeCloseTo(a.approach.from + (a.approach.to - a.approach.from) / 3);
   });
 
   it('expands map and encounter rows into terrain grids', () => {
@@ -199,7 +209,7 @@ describe('validation errors', () => {
       expect(r.status).toBe('building');
       expect(r.campaign).toBeNull(); // what boot, routes and QA read: not playable
       expect(r.building?.id).toBe('ishetar');
-      expect(r.building?.tuning.xp.valueByEnemyLevel.length).toBeGreaterThan(0);
+      expect(r.building?.tuning.xp.firstLevel).toBe(50);
       expect(Object.keys(r.building?.conditions ?? {})).toContain('held');
       expect(r.stub).toBeUndefined();
     });
@@ -246,10 +256,8 @@ describe('validation errors', () => {
     it('carries the power-curve rules base (Q-1)', () => {
       const b = compileBuilding(buildingFiles()).building!;
       const t = b.tuning;
-      // 12.3's recommended table (D-086): X(L) for enemy levels 1 to 10, boss kill x4
-      expect(t.xp.valueByEnemyLevel).toEqual([0.6, 0.55, 0.5, 0.5, 0.5, 0.5, 0.48, 0.45, 0.45, 0.45]);
-      expect(t.xp.killBonusByProfile).toEqual({ boss: 4, caster: 1.2, support: 1.5 });
-      expect(t.xp.perLevel).toBe(100); // D-051
+      // D-207: the XP numbers (systems-spec 1)
+      expect(t.xp).toEqual({ firstLevel: 50, perLevel: 100, action: { works: 5, fails: 3, perPoint: 2, perExtraTarget: 3, cap: 10 }, kill: { helper: 5, boss: 20 }, catchUp: 0.5, noXpLevelGap: 3 });
       // 7.2 and 7.3: stat shifts cap at 3, a boss caps weak conditions at 2 turns and gains 2 turns of resolve
       expect(t.conditions).toEqual({ statShiftCap: 3, bossWeakTurnCap: 2, bossResolveTurns: 2 });
       // 9 and D-046: map land effects are +1 and never more than +2

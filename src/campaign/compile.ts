@@ -264,10 +264,8 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   moveTypeRef(movement.fieldMoveType, 'movement.json fieldMoveType');
 
   // ---- rules ---------------------------------------------------------------------------------
-  for (let i = 1; i < rules.xp.levelGap.length; i++) {
-    if (rules.xp.levelGap[i].gapAtMost <= rules.xp.levelGap[i - 1].gapAtMost) err(`rules.json xp.levelGap[${i}]`, 'rows must be sorted by gapAtMost, ascending');
-  }
-  for (const p of Object.keys(rules.xp.killBonusByProfile)) if (!(p in rules.ai.profiles)) err(`rules.json xp.killBonusByProfile.${p}`, `unknown AI profile "${p}"`);
+  if (rules.xp.action.cap < rules.xp.action.works) err('rules.json xp.action.cap', 'the cap is below what one working action earns');
+  if (rules.xp.catchUp > 1) warn('rules.json xp.catchUp', 'catch-up above +100% looks like a mistake');
 
   // ---- art helpers ---------------------------------------------------------------------------
   // In a building campaign the art is drawn after the content: a missing art id is collected into one
@@ -485,14 +483,12 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       stats: { ...m.stats }, abilities: m.abilities, immune: m.immune, traits: traits(m.traits as TraitDef[], `${where} traits`),
       boss: m.boss, drops: m.drops, fleesAtZero: m.fleesAtZero, description: m.description,
     };
-    if (m.xpValue !== undefined) def.xpValue = m.xpValue;
-    if (m.killBonusMultiplier !== undefined) def.killBonusMultiplier = m.killBonusMultiplier;
     monsters[id] = def;
   }
   const dropTables: Campaign['dropTables'] = {};
   for (const [id, { where, value: d }] of raw.drops) {
-    d.entries.forEach((e, i) => ref('items', e.item, `${where} entries[${i}]`, 'item'));
-    dropTables[id] = { id, chance: d.chance, entries: d.entries.map((e) => ({ itemId: e.item, weight: e.weight })) };
+    d.entries.forEach((e, i) => ('gear' in e ? ref('gear', e.gear, `${where} entries[${i}]`, 'gear') : ref('items', e.item, `${where} entries[${i}]`, 'item')));
+    dropTables[id] = { id, chance: d.chance, entries: d.entries.map((e) => ('gear' in e ? { gearId: e.gear, weight: e.weight } : { itemId: e.item, weight: e.weight })) };
   }
 
   // ---- npcs and dialogue ---------------------------------------------------------------------

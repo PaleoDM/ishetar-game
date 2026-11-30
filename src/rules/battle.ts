@@ -1,9 +1,9 @@
-import { type EncounterDef, type EncounterProp, type Point, getCondition, getEncounter, isUntilBroken, tuning } from '../campaign';
-import { findPath, getUnit, livingUnits, manhattan, stepCost } from './grid';
+import { type EncounterDef, type EncounterProp, type Point, getCondition, getEncounter, isUntilBroken } from '../campaign';
+import { findPath, getUnit, livingUnits, stepCost } from './grid';
 import { type Rng, createRng } from './rng';
 import type { BattleOutcome, BattleState, HeroProgress, InitiativeEntry, LevelUpInfo, MemoryKind, TargetResult, TurnEvent, Unit, WaveReport, WaveState, XpAward } from './types';
 import { nextClearedWave, spawnRoundWaves, spawnWave, takeWaveReports } from './waves';
-import { applyAwards, killXp } from './xp';
+import { killXp, settleAwards } from './xp';
 import { koUnit } from './outcome';
 import { tickOrphanZones, tickZones, triggerZonesAtTurnStart, triggerZonesOnMove } from './zones';
 import { absorbTempHp, createHeroUnit, createMonsterUnit, effectiveStat, endConditionsOnDamage, hasTrait, isRooted } from './units';
@@ -23,7 +23,7 @@ export function createBattle(encounter: string | EncounterDef, heroes: HeroProgr
   const seen: Record<string, number> = {};
   for (const e of enc.enemies) {
     const n = (seen[e.monster] = (seen[e.monster] ?? 0) + 1);
-    const unit = createMonsterUnit(e.monster, e, { id: `${e.monster}-${n}`, pack: e.pack, tag: e.tag, hidden: e.hidden });
+    const unit = createMonsterUnit(e.monster, e, { id: `${e.monster}-${n}`, pack: e.pack, tag: e.tag, hidden: e.hidden, dropChance: e.dropChance });
     if (counts[e.monster] > 1) unit.name = `${unit.name} ${String.fromCharCode(64 + n)}`;
     units.push(unit);
   }
@@ -91,19 +91,7 @@ export function checkOutcome(s: BattleState): BattleOutcome {
   return s.outcome;
 }
 
-// ---- engagement (D-196) ------------------------------------------------------------
-
-/** How close a hero must be for an enemy to act: alertBase + alertGrowth per round (the original's 5 + the round: 6 in round 1). */
-export const alertRange = (s: BattleState) => tuning().ai.alertBase + tuning().ai.alertGrowth * Math.max(0, s.round - 1);
-
-/**
- * The original's aggression rule, exactly (D-196): an enemy acts only if some living hero is within `alertRange`.
- * Otherwise it holds its ground. Checked fresh on every turn; nothing carries over between turns.
- */
-export function heroInRange(s: BattleState, unit: Unit): boolean {
-  const range = alertRange(s);
-  return livingUnits(s, 'hero').some((h) => manhattan(h, unit) <= range);
-}
+// ---- memory --------------------------------------------------------------------------
 
 export function remember(u: Unit, kind: MemoryKind, subject: string, round: number): void {
   u.ai.memory.push({ kind, subject, round });
@@ -111,6 +99,9 @@ export function remember(u: Unit, kind: MemoryKind, subject: string, round: numb
 }
 
 // ---- turn flow --------------------------------------------------------------------
+
+/** What a unit adds to its d20 for initiative: its Speed with conditions, plus the Swift Anklet's bonus (D-210). */
+const initiativeSpeed = (u: Unit): number => effectiveStat(u, 'speed') + (hasTrait(u, 'initiative-bonus')?.amount ?? 0);
 
 /**
  * Re-roll initiative (D-045): d20 + Speed, ties to higher Speed, then heroes. One d20 per living unit, in `state.units`
@@ -124,7 +115,7 @@ export function startRound(s: BattleState, rng: Rng): InitiativeEntry[] {
     .filter((u) => !u.knockedOut)
     .map((u, index) => {
       const natural = rng.d(20);
-      const speed = effectiveStat(u, 'speed');
+      const speed = initiativeSpeed(u);
       const entry: InitiativeEntry = { unitId: u.id, natural, speed, total: natural + speed, text: `d20 ${natural} ${signed(speed)} = ${natural + speed}` };
       return { entry, index, hero: u.side === 'hero' };
     });
@@ -133,7 +124,7 @@ export function startRound(s: BattleState, rng: Rng): InitiativeEntry[] {
     const slots = hasTrait(u, 'extra-turn')?.slots ?? 0;
     for (let k = 0; k < slots; k++) {
       const natural = rng.d(20);
-      const speed = effectiveStat(u, 'speed');
+      const speed = initiativeSpeed(u);
       const entry: InitiativeEntry = { unitId: u.id, natural, speed, total: natural + speed, text: `d20 ${natural} ${signed(speed)} = ${natural + speed} (extra turn)` };
       entries.push({ entry, index: s.units.length + entries.length, hero: u.side === 'hero' });
     }
@@ -264,13 +255,12 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
       u.hp = Math.max(0, u.hp - absorbTempHp(u, c.magnitude).rest); // temporary HP takes it first
       const ko = u.hp === 0;
       let xp: ReturnType<typeof killXp> = [];
-      let levelUps: ReturnType<typeof applyAwards> = [];
+      const levelUps: LevelUpInfo[] = [];
       let conditionsEnded: string[] = [];
       if (ko) {
         koUnit(u);
         if (u.side === 'enemy') {
-          xp = killXp(s, u);
-          levelUps = applyAwards(s, xp);
+          xp = settleAwards(s, killXp(s, u));
         }
       } else if (u.hp < hpBefore) conditionsEnded = endConditionsOnDamage(u);
       events.push({ type: 'dot', unitId: u.id, conditionId: c.id, damage: hpBefore - u.hp, hpBefore, hpAfter: u.hp, knockedOut: ko, xp, levelUps, conditionsEnded });

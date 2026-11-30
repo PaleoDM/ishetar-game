@@ -268,7 +268,10 @@ export class HudScene extends Phaser.Scene {
     // XP is optional: shown only when the card has comfortable room for it.
     const showXp = m.xp !== undefined && need + ROW + COMFORT <= h;
     if (showXp) {
-      rows.push({ label: 'XP', cur: m.xp ?? 0, max: 100, color: UiColor.gold, text: `${m.xp}/100` });
+      // The XP can pass the level's cost during a fight (the level-up comes after it, D-208): the bar stops full. "XP+" marks a hero earning the catch-up bonus (D-207).
+      const max = m.xpMax ?? 100;
+      const shown = Math.min(m.xp ?? 0, max);
+      rows.push({ label: m.catchUp ? 'XP+' : 'XP', cur: shown, max, color: UiColor.gold, text: `${shown}/${max}` });
       need += ROW;
     }
     let y = Math.floor((h - need) / 2);
@@ -288,7 +291,7 @@ export class HudScene extends Phaser.Scene {
     for (const r of rows) {
       add(addText(this, PAD, y, r.label, { color: UiColor.gray }));
       add(addText(this, right, y, r.text, { align: 'right', color: ko ? UiColor.dim : UiColor.white }));
-      if (r.label === 'XP') add(this.xpBar(PAD + 1, y + LINE + 3, inner - 2, m, r.max, r.color));
+      if (r.label.startsWith('XP')) add(this.xpBar(PAD + 1, y + LINE + 3, inner - 2, m, r.max, r.color));
       else add(new StatBar(this, PAD + 1, y + LINE + 3, inner - 2, r.cur, r.max, r.color));
       y += ROW;
     }
@@ -300,7 +303,7 @@ export class HudScene extends Phaser.Scene {
    * to full, then restarts it. The numbers beside it are always the new ones, and nothing is added to the text box.
    */
   private xpBar(x: number, y: number, w: number, m: HudPartyMember, max: number, color: number): StatBar {
-    const plan = planXpBar(this.xpPrev.get(m.id), { level: m.level, xp: m.xp ?? 0 });
+    const plan = planXpBar(this.xpPrev.get(m.id), { level: m.level, xp: Math.min(m.xp ?? 0, max) });
     const bar = new StatBar(this, x, y, w, plan.from, max, color);
     if (plan.levelUp) {
       bar.setValue(max);

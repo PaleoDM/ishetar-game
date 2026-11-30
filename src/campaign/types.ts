@@ -74,55 +74,48 @@ export interface AiTierDef {
   weighsSafety: boolean;
 }
 
-/** One row of the level-gap table (D-051). gap = hero level - enemy level. */
-export interface LevelGapRow {
-  /** This row applies when gap <= gapAtMost (rows are sorted ascending; the last row catches the rest). */
-  gapAtMost: number;
-  multiplier: number;
+/** A value that ramps linearly from `from` in round 1 to `to` in the commit round (D-212). */
+export interface Ramp {
+  from: number;
+  to: number;
 }
 
 export interface RulesTuning {
   /** Equipped ability slots per hero (D-047). Slot 1 is the free attack (D-048). */
   abilitySlots: number;
+  /** XP and levelling (D-207, systems-spec §1). */
   xp: {
+    /** XP from level 1 to level 2. */
+    firstLevel: number;
+    /** XP for every level after that. */
     perLevel: number;
-    killBonus: number;
-    areaExtraTargetFactor: number;
     action: {
-      attackHit: number;
-      attackCrit: number;
-      attackMiss: number;
-      saveFailed: number;
-      savePassed: number;
-      conditionLanded: number;
-      buffApplied: number;
-      healBase: number;
-      healCap: number;
-      restoreBase: number;
-      restoreCap: number;
-      /** XP for removing a condition from an ally (cleanse), before scaling. */
-      cleanse: number;
-      /** XP for placing a terrain zone, before scaling. */
-      zonePlaced: number;
+      /** An action that works (a hit, a heal, a buff or debuff that lands). */
+      works: number;
+      /** An action that misses or is resisted. */
+      fails: number;
+      /** Per MP or Ki point spent. */
+      perPoint: number;
+      /** Per extra target an area ability affects. */
+      perExtraTarget: number;
+      /** No single action earns more than this before kill bonuses. */
+      cap: number;
     };
-    levelGap: LevelGapRow[];
-    /**
-     * X(L), power-curve.md §12.2: a multiplier on every XP earned from an enemy of level L
-     * (action XP and kill bonus), stacked with the level-gap multiplier. Index 0 = level 1.
-     * Levels past the end use the last entry. A monster's own `xpValue` overrides it.
-     */
-    valueByEnemyLevel: number[];
-    /** Kill-bonus multiplier by AI profile (power-curve.md §12.2: boss x4, caster x1.2, support x1.5). */
-    killBonusByProfile: Record<AiProfileId, number>;
+    /** Per hero who helped when an enemy falls. */
+    kill: { helper: number; boss: number };
+    /** A hero below the party's highest level earns this fraction extra on everything. */
+    catchUp: number;
+    /** An enemy this many levels or more below a hero gives that hero no XP. */
+    noXpLevelGap: number;
   };
   drops: {
     nextBattleBonus: number;
     maxChance: number;
   };
   ai: {
-    alertBase: number;
-    alertGrowth: number;
     koPoints: number;
+    /** Escalating aggression (D-212): what each ramp does is on `AggressionSchema`. */
+    aggression: { commitRound: number; safety: Ramp; approach: Ramp; focus: Ramp; pace: Ramp };
     /** What a non-Tactical AI assumes about stats it can't see (prototype ai.ts constants). */
     guess: { defense: number; resilience: number; maxHp: number; threatDamage: number; threatReach: number };
     profiles: Record<AiProfileId, AiProfileDef>;
@@ -394,7 +387,17 @@ export type TraitDef =
   /** Entering terrain of this kind costs this much (Pathfinder's Boots: rough costs 1). */
   | { kind: 'move-cost'; terrainKind: TerrainKind; cost: number }
   /** Attacks crit on a natural `min` or higher (D-043: some classes crit on 19-20). */
-  | { kind: 'crit-range'; min: number };
+  | { kind: 'crit-range'; min: number }
+  /** Ambusher's Ring: +`amount` Attack on the unit's first attack each battle. */
+  | { kind: 'first-attack-bonus'; amount: number }
+  /** Healer's Pendant: +`amount` to the unit's first healing roll each battle. */
+  | { kind: 'first-heal-bonus'; amount: number }
+  /** Wardstone: +`amount` Resilience on the unit's first save each battle. */
+  | { kind: 'first-save-bonus'; amount: number }
+  /** Swift Anklet: +`amount` to the unit's initiative rolls. */
+  | { kind: 'initiative-bonus'; amount: number }
+  /** Bloodstone: heals `amount` HP on the unit's first killing blow each battle. */
+  | { kind: 'first-kill-heal'; amount: number };
 
 // ---------------------------------------------------------------------------------------------
 // Items, gear, runes (items.json, gear.json, runes.json)
@@ -428,11 +431,12 @@ export interface GearDef {
   description: string;
 }
 
-/** A +1 to one stat, one slot per hero, placed by hand (D-053). */
+/** A +1 to one stat, or to damage, one slot per hero, placed by hand (D-053). */
 export interface RuneDef {
   id: string;
   name: string;
-  stat: StatKey;
+  /** A stat, or `damage`: a flat bonus to every damage roll (the original's +1 Damage Rune). */
+  stat: StatKey | 'damage';
   amount: number;
   description: string;
 }
@@ -485,10 +489,6 @@ export interface MonsterDef {
   traits: TraitDef[];
   /** Boss rules apply (D-043 boss weakening, §7.3). */
   boss: boolean;
-  /** Overrides rules.xp.valueByEnemyLevel for this monster. */
-  xpValue?: number;
-  /** Overrides rules.xp.killBonusByProfile for this monster. */
-  killBonusMultiplier?: number;
   /** Drop table id (drops.json), or null for none. */
   drops: string | null;
   /** Leaves the field at 0 HP instead of lying knocked out (storyboard §6.3: the T-rex, the peryton). Counts as down. */
@@ -502,9 +502,10 @@ export interface MonsterDef {
 
 export interface DropTable {
   id: string;
-  /** Base chance this enemy drops something. */
+  /** Base chance an enemy drops something, unless its encounter entry names its own (`EncounterEnemy.dropChance`). */
   chance: number;
-  entries: { itemId: string; weight: number }[];
+  /** What can drop: an item (`itemId`) or a piece of gear (`gearId`). Gear leaves the table once the party has it. */
+  entries: ({ itemId: string; gearId?: undefined; weight: number } | { gearId: string; itemId?: undefined; weight: number })[];
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -519,6 +520,8 @@ export interface EncounterEnemy {
   pack?: string;
   /** Story-event handle, e.g. for "when the master goes down" (unitDown triggers, defeatTag action). */
   tag?: string;
+  /** This enemy's chance to drop something, in place of its drop table's `chance` (D-211). */
+  dropChance?: number;
   /** Accepted but ignored (D-196): every enemy follows the aggression rule. validate-content warns when it is set. */
   awake?: boolean;
   /**

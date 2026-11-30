@@ -52,7 +52,7 @@ describe('placing a zone (5.3.7)', () => {
     expect(s.zones[0]).toMatchObject({ zoneId: 'thorns', casterId: 'wren', side: 'hero', magic: w.magic, turnsLeft: 3, fresh: true });
     expect(r.targets).toEqual([]);
     expect(r.summary).toContain('places Thorns for 3 turns');
-    expect(r.xp).toEqual([expect.objectContaining({ amount: 3, reason: 'action' })]); // zonePlaced 6 x gap 0.5
+    expect(r.xp.map((x) => [x.amount, x.label])).toEqual([[5, 'zone'], [5, 'MP']]); // works 5, 4 MP is 8, capped at 10
     expect(w.mana).toBe(12 - 4);
   });
 
@@ -194,7 +194,7 @@ describe('entering a zone (5.3.7)', () => {
     expect(f.zoneHits[0].roll?.targetNumber).toBe(w.magic); // the caster Magic when cast
   });
 
-  it('credits the caster: action XP, contribution, and kill XP when the zone finishes a foe', () => {
+  it('credits the caster: contribution and the kill XP when the zone finishes a foe (a zone hit is not an action)', () => {
     addZone({ id: 'test-deadly', damageOnEnter: { fixed: 9, count: 0, sides: 0 } });
     const w = hero('wren', 1, 1);
     const g = gloom('g', 1, 6, { hp: 5 });
@@ -204,7 +204,7 @@ describe('entering a zone (5.3.7)', () => {
     expect(r.zoneHits[0]).toMatchObject({ knockedOut: true });
     expect(g.knockedOut).toBe(true);
     expect(s.contributors.g).toEqual(['wren']);
-    expect(r.xp.map((x) => x.reason).sort()).toEqual(['action', 'kill']);
+    expect(r.xp.map((x) => x.reason)).toEqual(['kill']);
     expect(s.outcome).toBe('victory');
   });
 

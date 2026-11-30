@@ -1,17 +1,17 @@
-import { type AbilityDef, type CleanseSpec, type ConditionRider, type Point, getAbility, getCondition, getItem, getZone, isUntilBroken, tuning } from '../campaign';
+import { type AbilityDef, type CleanseSpec, type ConditionRider, type Point, getAbility, getCondition, getItem, getZone, isUntilBroken } from '../campaign';
 import { type DiceSpec, formatDice, rollDice } from './dice';
 import { checkOutcome, remember, spendAction } from './battle';
 import { getUnit, inBounds, landAt, manhattan, pointKey } from './grid';
-import { type BonusRoll, type TimingRoll, rollDamageEffect, rollRiderMagnitude, rollRiderTurns } from './roll';
+import { type BonusRoll, type RollMods, type TimingRoll, rollDamageEffect, rollRiderMagnitude, rollRiderTurns } from './roll';
 import type { Rng } from './rng';
 import { shapeTiles } from './shapes';
-import type { Action, ActionResult, BattleState, TargetOutcome, TargetResult, Unit, XpAward } from './types';
+import type { Action, ActionResult, BattleState, GearProc, TargetOutcome, TargetResult, Unit, XpAward } from './types';
 import { abilityDamage, applyPlanned, endConditionsOnHit, hasCondition, hasTrait, planCondition } from './units';
 import { applyDamage, blankTarget, condName } from './outcome';
 import { placeZone, rollZoneTurns } from './zones';
 import { takeWaveReports } from './waves';
 import { isConcealed, revealOnTiles, revealUnit } from './hidden';
-import { applyAwards, damageActionXp, enemyXpFactor, healActionXp, killXp, recordContribution, restoreActionXp, supportXpFactor } from './xp';
+import { type XpTally, actionXp, killXp, recordContribution, settleAwards } from './xp';
 
 // ---- gates (power-curve 15.6) -------------------------------------------------------
 
@@ -242,6 +242,7 @@ function failure(s: BattleState, actor: Unit | undefined, actorId: string, actio
     userLost: [],
     xp: [],
     levelUps: [],
+    gear: [],
     summary: error,
     readouts: [],
     outcome: s.outcome,
@@ -289,16 +290,28 @@ function phrase(t: TargetResult): string {
   return `${t.name} ${core}`;
 }
 
-function damageLine(spec: DiceSpec | null, bonus: BonusRoll[], t: TargetResult): string | null {
+function damageLine(spec: DiceSpec | null, bonus: BonusRoll[], t: TargetResult, flat = 0): string | null {
   if (!spec || t.outcome === 'miss' || t.outcome === 'none') return null;
-  const extra = bonus.map((b) => ` + ${formatDice(b.dice)} ${condName(b.conditionId)}`).join('');
+  const extra = bonus.map((b) => ` + ${formatDice(b.dice)} ${condName(b.conditionId)}`).join('') + (flat ? ` + ${flat} rune` : '');
   const d = `${formatDice(spec)}${extra}`;
   if (t.outcome === 'crit') return `CRIT! ${d} maxed + re-rolled = ${t.damage}`;
   if (t.outcome === 'saved') return `${d} halved = ${t.damage}`;
   return `${d} = ${t.damage}`;
 }
 
-type XpCandidate = { t: TargetResult; amount: number; detail: string };
+// ---- once-a-battle gear (D-210) --------------------------------------------------------------
+
+/** The unit's once-a-battle gear of this kind, if it has it and has not used it yet this battle. */
+function freshGear(u: Unit, kind: GearProc['kind']): { amount: number } | undefined {
+  if (u.spent.includes(kind)) return undefined;
+  return u.traits.find((t) => t.kind === kind) as { amount: number } | undefined;
+}
+
+/** Mark the unit's gear of this kind as used up for the battle and report it. */
+function spendGear(u: Unit, kind: GearProc['kind'], amount: number, procs: GearProc[]): void {
+  u.spent.push(kind);
+  if (amount > 0 && u.gear) procs.push({ unitId: u.id, gearId: u.gear, kind, amount });
+}
 
 /**
  * Apply an action and report everything (rolls, damage, conditions, KOs, XP, level-ups).
@@ -323,11 +336,21 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
   const isHero = actor.side === 'hero';
   const activeId = s.turn?.unitId ?? null;
   const targets: TargetResult[] = [];
-  const xpCandidates: XpCandidate[] = [];
   const newlyDown: Unit[] = [];
   const spec = ability.damage ? abilityDamage(ability, actor.level) : null;
-  const support = supportXpFactor(s, actor);
-  const xpTuning = tuning().xp.action;
+  const procs: GearProc[] = [];
+  const hostile = ability.verb === 'damage' || ability.verb === 'debuff';
+  const tally: XpTally = {
+    targets: [],
+    workedLabel: ability.verb === 'damage' ? 'hit' : ability.verb === 'debuff' ? 'debuff' : ability.verb === 'heal' ? 'heal' : ability.verb === 'terrain' ? 'zone' : 'buff',
+    failedLabel: ability.roll === 'attack' || ability.roll === 'attack-then-save' ? 'miss' : 'resisted',
+    spent: ability.cost,
+    detail: ability.name,
+  };
+  // Ambusher's Ring: +Attack on the first attack each battle. Healer's Pendant: +1 to the first heal.
+  const ringTrait = hostile && (ability.roll === 'attack' || ability.roll === 'attack-then-save') ? freshGear(actor, 'first-attack-bonus') : undefined;
+  const pendantTrait = ability.verb === 'heal' ? freshGear(actor, 'first-heal-bonus') : undefined;
+  let healBonusUsed = false;
 
   // A terrain ability has no per-unit effect: it places a zone (below) that acts when units move in.
   for (const id of ability.verb === 'terrain' ? [] : preview.unitIds) {
@@ -337,14 +360,18 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     const wasKo = u.knockedOut;
 
     if (ability.verb === 'damage' || ability.verb === 'debuff') {
-      const fx = rollDamageEffect(rng, ability, actor, u, landAt(s, u.x, u.y));
+      // Wardstone: +Resilience on the target's first save of the battle (only a save the ability actually rolls).
+      const wardTrait = ability.roll === 'save' || ability.roll === 'attack-then-save' ? freshGear(u, 'first-save-bonus') : undefined;
+      const mods: RollMods = { attackBonus: ringTrait?.amount ?? 0, saveBonus: wardTrait?.amount ?? 0 };
+      const fx = rollDamageEffect(rng, ability, actor, u, landAt(s, u.x, u.y), mods);
+      if (wardTrait && (fx.roll?.kind === 'save' || fx.saveRoll)) spendGear(u, 'first-save-bonus', wardTrait.amount, procs);
       t.outcome = fx.outcome;
       t.roll = fx.roll;
       t.saveRoll = fx.saveRoll;
       t.damage = fx.damage;
       t.diceRolls = fx.diceRolls;
       if (fx.roll) t.lines.push(fx.roll.text);
-      const dl = damageLine(spec, fx.bonus, t);
+      const dl = damageLine(spec, fx.bonus, t, fx.flat);
       if (dl) t.lines.push(dl);
       if (fx.saveRoll) t.lines.push(fx.saveRoll.text);
       if (t.damage > 0) applyDamage(u, t.damage, t, newlyDown);
@@ -372,7 +399,8 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
       if (isHero && foe) {
         u.ai.lastHitBy = actor.id;
         if (t.damage > 0 || t.conditionsApplied.length || t.conditionsRemoved.length) recordContribution(s, u, actor);
-        xpCandidates.push({ t, amount: damageActionXp(fx.outcome, t.conditionsApplied.length > 0) * enemyXpFactor(actor, u), detail: `${ability.name} on ${u.name}` });
+        const landed = fx.outcome === 'hit' || fx.outcome === 'crit' || fx.outcome === 'fail';
+        tally.targets.push({ foe: u, worked: landed, affected: landed || (fx.outcome === 'saved' && (t.damage > 0 || t.conditionsApplied.length > 0)) });
       } else if (!isHero && foe) {
         // enemy acting on a hero: the actor takes notes (Cunning units use them)
         if (fx.outcome === 'fail') remember(actor, 'save-failed', u.id, s.round);
@@ -384,7 +412,9 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     } else if (ability.verb === 'heal') {
       const rolled = ability.heal ? rollDice(ability.heal, rng) : { total: 0, rolls: [] as number[] };
       const room = u.maxHp - u.hp;
-      t.healed = Math.min(rolled.total, room);
+      const padded = ability.heal && pendantTrait ? pendantTrait.amount : 0;
+      if (padded) healBonusUsed = true;
+      t.healed = Math.min(rolled.total + padded, room);
       t.diceRolls = rolled.rolls;
       t.outcome = 'heal';
       if (t.healed > 0) {
@@ -399,7 +429,7 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
       let cleansed = 0;
       if (ability.cleanse && !u.knockedOut) cleansed = doCleanse(s, actor, u, t, ability.cleanse);
       noteSupport(s, actor, u, 'heal', t.healed > 0 || cleansed > 0);
-      xpCandidates.push({ t, amount: (healActionXp(t.healed) + xpTuning.cleanse * cleansed) * support, detail: `${ability.name} on ${u.name}` });
+      if (t.healed > 0 || cleansed > 0) tally.targets.push({ foe: null, worked: true, affected: true });
     } else if (ability.verb === 'restore') {
       const rolled = ability.restore ? rollDice(ability.restore, rng) : { total: 0, rolls: [] as number[] };
       t.manaRestored = ability.restore ? Math.min(rolled.total, u.maxMana - u.mana) : 0;
@@ -410,16 +440,26 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
       let cleansed = 0;
       if (ability.cleanse && !u.knockedOut) cleansed = doCleanse(s, actor, u, t, ability.cleanse);
       noteSupport(s, actor, u, 'buff', t.manaRestored > 0 || cleansed > 0);
-      xpCandidates.push({ t, amount: (restoreActionXp(t.manaRestored) + xpTuning.cleanse * cleansed) * support, detail: `${ability.name} on ${u.name}` });
+      if (t.manaRestored > 0 || cleansed > 0) tally.targets.push({ foe: null, worked: true, affected: true });
     } else if (ability.verb === 'buff') {
       t.outcome = 'buff';
       let cleansed = 0;
       if (ability.cleanse && !u.knockedOut) cleansed = doCleanse(s, actor, u, t, ability.cleanse);
       const took = ability.condition ? landBuff(u, ability.condition, actor.level, activeId === u.id, t, rng) : false;
       noteSupport(s, actor, u, 'buff', took || cleansed > 0);
-      xpCandidates.push({ t, amount: ((took ? xpTuning.buffApplied : 0) + xpTuning.cleanse * cleansed) * support, detail: `${ability.name} on ${u.name}` });
+      if (took || cleansed > 0) tally.targets.push({ foe: null, worked: true, affected: true });
     }
     targets.push(t);
+  }
+
+  if (ringTrait && targets.length) spendGear(actor, 'first-attack-bonus', ringTrait.amount, procs);
+  if (pendantTrait && healBonusUsed) spendGear(actor, 'first-heal-bonus', pendantTrait.amount, procs);
+  // Bloodstone: the first killing blow of the battle heals the one who struck it.
+  const bloodstone = newlyDown.some((u) => u.side !== actor.side) ? freshGear(actor, 'first-kill-heal') : undefined;
+  if (bloodstone && !actor.knockedOut) {
+    const healed = Math.min(bloodstone.amount, actor.maxHp - actor.hp);
+    actor.hp += healed;
+    spendGear(actor, 'first-kill-heal', healed, procs);
   }
 
   // What using the ability does to its user: conditions that end on attacking (Hidden), consumed
@@ -447,7 +487,7 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     zoneRoll = zt.roll;
     const zone = placeZone(s, actor, { id: ability.zone.id, turns: zt.turns }, preview.tiles, activeId === actor.id);
     zonePlaced = { zoneId: zone.zoneId, uid: zone.uid, tiles: zone.tiles, turns: zone.turnsLeft };
-    if (isHero && ability.verb === 'terrain') xpCandidates.push({ t: blankTarget(actor, actor), amount: xpTuning.zonePlaced * support, detail: `${ability.name}` });
+    if (isHero && ability.verb === 'terrain') tally.targets.push({ foe: null, worked: true, affected: false });
   }
 
   // Concealed foes: a `reveals` ability uncovers those on its tiles; area damage uncovers those it hurt (rules/hidden.ts).
@@ -458,7 +498,7 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     if (u.side !== actor.side && t.damage > 0 && u.hidden?.includes('damage') && revealUnit(u)) revealed.push(u.id);
   }
 
-  const result = finish(s, actor, action, ability.id, null, ability.fx, ability.roll, ability.name, preview.tiles, targets, ability.cost, xpCandidates, newlyDown, userGained, userLost);
+  const result = finish(s, actor, action, ability.id, null, ability.fx, ability.roll, ability.name, preview.tiles, targets, ability.cost, tally, newlyDown, userGained, userLost, procs);
   if (revealed.length) {
     result.revealed = revealed;
     for (const id of revealed) result.readouts.push(`${getUnit(s, id).name} is revealed!`);
@@ -520,20 +560,24 @@ function resolveItem(s: BattleState, actor: Unit, action: Extract<Action, { type
   const item = getItem(action.itemId);
   const u = getUnit(s, action.targetId ?? actor.id);
   const t = blankTarget(u, actor);
+  const procs: GearProc[] = [];
   s.bag[item.id] -= 1;
   spendAction(s, actor);
   if (item.douse) {
     u.doused = true;
     t.outcome = 'douse';
     t.lines.push(`${actor.name} pours ${item.name} over ${u.name}.`);
-    return finish(s, actor, action, null, item.id, 'none', 'none', item.name, [{ x: u.x, y: u.y }], [t], 0, [], [], [], []);
+    return finish(s, actor, action, null, item.id, 'none', 'none', item.name, [{ x: u.x, y: u.y }], [t], 0, null, [], [], [], procs);
   }
-  const xp: XpCandidate[] = [];
-  const support = supportXpFactor(s, actor);
-  const xpTuning = tuning().xp.action;
+  const tally: XpTally = { targets: [], workedLabel: item.heal ? 'heal' : 'buff', failedLabel: 'resisted', spent: 0, detail: item.name };
+  let worked = false;
   if (item.heal) {
     const rolled = rollDice(item.heal, rng);
-    t.healed = Math.min(rolled.total, u.maxHp - u.hp);
+    // Healer's Pendant: +1 to the first healing roll of the battle, a potion's included.
+    const pendant = freshGear(actor, 'first-heal-bonus');
+    const padded = pendant?.amount ?? 0;
+    t.healed = Math.min(rolled.total + padded, u.maxHp - u.hp);
+    if (pendant) spendGear(actor, 'first-heal-bonus', pendant.amount, procs);
     t.outcome = 'heal';
     const wasKo = u.knockedOut;
     u.hp += t.healed;
@@ -544,7 +588,7 @@ function resolveItem(s: BattleState, actor: Unit, action: Extract<Action, { type
     t.hpAfter = u.hp;
     t.lines.push(`+${t.healed} HP${t.revived ? ' (back on their feet)' : ''}`);
     noteSupport(s, actor, u, 'heal', t.healed > 0);
-    xp.push({ t, amount: healActionXp(t.healed) * support, detail: `${item.name} on ${u.name}` });
+    worked ||= t.healed > 0;
   }
   if (item.restoreMana) {
     const rolled = rollDice(item.restoreMana, rng);
@@ -554,21 +598,22 @@ function resolveItem(s: BattleState, actor: Unit, action: Extract<Action, { type
     t.manaAfter = u.mana;
     t.lines.push(`+${t.manaRestored} Mana`);
     noteSupport(s, actor, u, 'buff', t.manaRestored > 0);
-    xp.push({ t, amount: restoreActionXp(t.manaRestored) * support, detail: `${item.name} on ${u.name}` });
+    worked ||= t.manaRestored > 0;
   }
   if (item.cleanse && !u.knockedOut) {
     const cleansed = doCleanse(s, actor, u, t, item.cleanse);
     if (t.outcome === 'none') t.outcome = 'restore';
     noteSupport(s, actor, u, 'buff', cleansed > 0);
-    xp.push({ t, amount: xpTuning.cleanse * cleansed * support, detail: `${item.name} on ${u.name}` });
+    worked ||= cleansed > 0;
   }
   if (item.condition && !u.knockedOut) {
     const took = landBuff(u, item.condition, actor.level, s.turn?.unitId === u.id, t, rng);
     if (t.outcome === 'none') t.outcome = 'buff';
     noteSupport(s, actor, u, 'buff', took);
-    xp.push({ t, amount: took ? xpTuning.buffApplied * support : 0, detail: `${item.name} on ${u.name}` });
+    worked ||= took;
   }
-  return finish(s, actor, action, null, item.id, 'none', 'none', item.name, [{ x: u.x, y: u.y }], [t], 0, xp, [], [], []);
+  if (worked) tally.targets.push({ foe: null, worked: true, affected: true });
+  return finish(s, actor, action, null, item.id, 'none', 'none', item.name, [{ x: u.x, y: u.y }], [t], 0, tally, [], [], [], procs);
 }
 
 function finish(
@@ -583,23 +628,19 @@ function finish(
   tiles: Point[],
   targets: TargetResult[],
   manaSpent: number,
-  xpCandidates: XpCandidate[],
+  tally: XpTally | null,
   newlyDown: Unit[],
   userGained: { id: string; turns: number }[],
   userLost: string[],
+  gear: GearProc[],
 ): ActionResult {
-  const awards: XpAward[] = [];
+  let awards: XpAward[] = [];
   if (actor.side === 'hero') {
-    // Area XP (D-051): full for the first (best) target, half for each extra. Candidates are only ever
-    // foes the hero hit or allies it helped, so friendly fire (which earns nothing) never gets here.
-    const useful = xpCandidates.filter((c) => c.amount > 0).sort((a, b) => b.amount - a.amount);
-    useful.forEach((c, i) => {
-      const amount = Math.round(c.amount * (i === 0 ? 1 : tuning().xp.areaExtraTargetFactor));
-      if (amount > 0) awards.push({ unitId: actor.id, amount, reason: 'action', detail: c.detail });
-    });
+    if (tally) awards.push(...actionXp(s, actor, tally));
     for (const u of newlyDown) if (u.side === 'enemy') awards.push(...killXp(s, u));
+    awards = settleAwards(s, awards); // adds the catch-up bonus and banks it; levels come after the battle (D-208)
   }
-  const levelUps = applyAwards(s, awards);
+  const levelUps: ActionResult['levelUps'] = [];
   const outcome = checkOutcome(s);
   const waves = takeWaveReports(s);
 
@@ -611,7 +652,6 @@ function finish(
   const others = awards.filter((a) => a.unitId !== actor.id);
   if (own > 0) summary += ` ${actor.name} +${own} XP.`;
   for (const a of others) summary += ` ${getUnit(s, a.unitId).name} +${a.amount} XP.`;
-  for (const l of levelUps) summary += ` ${l.name} reached level ${l.to}!`;
   if (waves.length) summary += ' Reinforcements arrive!';
   if (outcome === 'victory') summary += ' Victory!';
   if (outcome === 'defeat') summary += ' Defeat...';
@@ -637,6 +677,7 @@ function finish(
     userLost,
     xp: awards,
     levelUps,
+    gear,
     summary,
     readouts,
     ...(waves.length ? { waveSpawned: waves[0].waveId, waveUnitIds: waves.flatMap((w) => w.unitIds) } : {}),

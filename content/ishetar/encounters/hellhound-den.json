@@ -78,27 +78,32 @@
     {
       "monster": "hellhound",
       "x": 7,
-      "y": 5
+      "y": 5,
+      "dropChance": 0.5
     },
     {
       "monster": "death-dog",
       "x": 4,
-      "y": 9
+      "y": 9,
+      "dropChance": 0.25
     },
     {
       "monster": "death-dog",
       "x": 5,
-      "y": 7
+      "y": 7,
+      "dropChance": 0.25
     },
     {
       "monster": "death-dog",
       "x": 9,
-      "y": 7
+      "y": 7,
+      "dropChance": 0.25
     },
     {
       "monster": "death-dog",
       "x": 10,
-      "y": 9
+      "y": 9,
+      "dropChance": 0.25
     }
   ]
 }

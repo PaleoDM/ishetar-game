@@ -1,4 +1,4 @@
-import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type MoveType, type Point, type RevealWay, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, isUntilBroken, tuning } from '../campaign';
+import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type MoveType, type Point, type RevealWay, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, isUntilBroken, tuning, xpToNext } from '../campaign';
 import type { ConditionInstance, HeroProgress, LevelUpInfo, Unit } from './types';
 
 /** Ability ids a hero knows at `level` (learnset order); the first four fill the slots. */
@@ -89,8 +89,15 @@ export interface CreateUnitOptions {
 function runeBonus(rune: string | null): Partial<Record<StatKey, number>> {
   if (!rune) return {};
   const r = getRune(rune);
-  return { [r.stat]: r.amount };
+  return r.stat === 'damage' ? {} : { [r.stat]: r.amount };
 }
+
+/** What a rune adds to every damage roll (the +1 Damage Rune). */
+const runeDamage = (rune: string | null): number => {
+  if (!rune) return 0;
+  const r = getRune(rune);
+  return r.stat === 'damage' ? r.amount : 0;
+};
 
 /** Build a battle unit from persisted hero progress (HP, Mana, conditions, KO, loadout and gear carry over). */
 export function createHeroUnit(progress: HeroProgress, pos: Point, opts: CreateUnitOptions = {}): Unit {
@@ -129,6 +136,8 @@ export function createHeroUnit(progress: HeroProgress, pos: Point, opts: CreateU
     gear: progress.gear,
     rune: progress.rune,
     customLoadout: custom,
+    damageBonus: runeDamage(progress.rune),
+    spent: [],
     resolve: {},
     ai: { lastHitBy: null, memory: [], pack: 'heroes' },
   };
@@ -161,6 +170,8 @@ export function heroProgressFromUnit(u: Unit): HeroProgress {
 }
 
 export interface CreateMonsterOptions extends CreateUnitOptions {
+  /** This enemy's own chance to drop something, in place of its drop table's (D-211). */
+  dropChance?: number;
   pack?: string;
   tag?: string;
   hidden?: RevealWay[];
@@ -200,10 +211,13 @@ export function createMonsterUnit(monsterId: string, pos: Point, opts: CreateMon
     gear: null,
     rune: null,
     customLoadout: false,
+    damageBonus: 0,
+    spent: [],
     resolve: {},
     ai: { lastHitBy: null, memory: [], pack: opts.pack ?? 'a' },
   };
   if (opts.tag !== undefined) u.tag = opts.tag;
+  if (opts.dropChance !== undefined) u.dropChance = opts.dropChance;
   if (opts.hidden?.length) u.hidden = [...opts.hidden];
   return u;
 }
@@ -388,23 +402,30 @@ function newlyLearned(def: HeroDef, from: number, to: number): string[] {
 }
 
 /**
- * Grant XP and apply level-ups (D-052): stats jump to the table row for the new level (plus the
- * rune's bonus), and HP and the pool (Mana or Ki) are fully refilled (D-208, which replaced D-052's "add the
- * increase, no refill"). A knocked-out hero stays at 0 HP. Units at the level cap bank nothing. A hero on the default
- * loadout re-equips the first learned abilities; one with a chosen loadout keeps it and takes newly
- * learned abilities into any open slots.
+ * Bank XP on a hero without levelling it (D-208: levels come after the battle, `levelUp`). A hero at the level cap banks nothing.
+ * `xp` can pass the cost of the next level until then.
  */
-export function grantXp(u: Unit, amount: number): LevelUpInfo[] {
-  if (u.kind !== 'hero' || amount <= 0) return [];
+export function addXp(u: Unit, amount: number): void {
+  if (u.kind !== 'hero' || amount <= 0) return;
+  if (u.level >= maxLevelOf(getHero(u.defId))) return;
+  u.xp += amount;
+}
+
+/**
+ * Pay out the levels a hero's banked XP has bought (D-207: level 2 costs 50, every later level 100): stats jump to the table
+ * row for the new level (plus the rune's bonus), and HP and the pool (Mana or Ki) are fully refilled (D-208, which replaced
+ * D-052's "add the increase, no refill"). A knocked-out hero stays at 0 HP. Units at the level cap bank nothing. A hero on the
+ * default loadout re-equips the first learned abilities; one with a chosen loadout keeps it and takes newly learned abilities
+ * into any open slots. Call it when the battle is over (`concludeBattle`), never during one.
+ */
+export function levelUp(u: Unit): LevelUpInfo[] {
+  if (u.kind !== 'hero') return [];
   const def = getHero(u.defId);
   const cap = maxLevelOf(def);
-  const perLevel = tuning().xp.perLevel;
   const rune = runeBonus(u.rune);
   const ups: LevelUpInfo[] = [];
-  if (u.level >= cap) return ups;
-  u.xp += amount;
-  while (u.xp >= perLevel && u.level < cap) {
-    u.xp -= perLevel;
+  while (u.level < cap && u.xp >= xpToNext(u.level)) {
+    u.xp -= xpToNext(u.level);
     const before = statRowAt(def, u.level);
     const after = statRowAt(def, u.level + 1);
     const gains = {
@@ -440,4 +461,10 @@ export function grantXp(u: Unit, amount: number): LevelUpInfo[] {
   }
   if (u.level >= cap) u.xp = 0;
   return ups;
+}
+
+/** Bank XP and pay out the levels at once, for anything outside a battle. */
+export function grantXp(u: Unit, amount: number): LevelUpInfo[] {
+  addXp(u, amount);
+  return levelUp(u);
 }

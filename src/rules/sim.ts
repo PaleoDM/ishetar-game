@@ -1,8 +1,7 @@
-import { getAbility, getCondition } from '../campaign';
+import { getAbility, getCondition, tooWeakForXp, tuning } from '../campaign';
 import type { ConditionInstance, Unit } from './types';
 import type { Rng } from './rng';
 import { rollDamageEffect } from './roll';
-import { damageActionXp, enemyXpFactor } from './xp';
 
 export interface SimOptions {
   /** Land effect on the defender's tile. */
@@ -49,7 +48,9 @@ export function simulate(attacker: Unit, abilityId: string, defender: Unit, n: n
     ? { ...defender, conditions: opts.defenderConditions.map((c) => (typeof c === 'string' ? { id: c, turns: 2, magnitude: getCondition(c).magnitude } : { ...c })) }
     : defender;
   const land = { defense: opts.landDefense ?? 0, resilience: opts.landResilience ?? 0 };
-  const mult = attacker.side === 'hero' ? enemyXpFactor(attacker, defender) : 0;
+  // Action XP only (D-207): 5 when it works, 3 when it misses or is resisted. The MP and area bonuses depend on the ability, not the roll.
+  const earns = attacker.side === 'hero' && !tooWeakForXp(attacker.level, defender.level);
+  const x = tuning().xp.action;
 
   let hit = 0;
   let crit = 0;
@@ -78,7 +79,7 @@ export function simulate(attacker: Unit, abilityId: string, defender: Unit, n: n
       max = Math.max(max, fx.damage);
     }
     hist.set(fx.damage, (hist.get(fx.damage) ?? 0) + 1);
-    xp += damageActionXp(fx.outcome, fx.condition !== null) * mult;
+    if (earns) xp += fx.outcome === 'hit' || fx.outcome === 'crit' || fx.outcome === 'fail' ? x.works : x.fails;
   }
   const pct = (c: number) => (n ? (c / n) * 100 : 0);
   return {

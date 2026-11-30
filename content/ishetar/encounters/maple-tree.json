@@ -85,42 +85,50 @@
     {
       "monster": "divine-wisp",
       "x": 11,
-      "y": 4
+      "y": 4,
+      "dropChance": 0.2
     },
     {
       "monster": "divine-wisp",
       "x": 17,
-      "y": 9
+      "y": 9,
+      "dropChance": 0.2
     },
     {
       "monster": "divine-wisp",
       "x": 7,
-      "y": 9
+      "y": 9,
+      "dropChance": 0.2
     },
     {
       "monster": "divine-wisp",
       "x": 11,
-      "y": 13
+      "y": 13,
+      "dropChance": 0.2
     },
     {
       "monster": "divine-wisp-dark",
       "x": 6,
-      "y": 13
+      "y": 13,
+      "dropChance": 0.2
     },
     {
       "monster": "divine-wisp-dark",
       "x": 17,
-      "y": 13
+      "y": 13,
+      "dropChance": 0.2
     },
     {
       "monster": "divine-wisp-dark",
       "x": 6,
-      "y": 5
+      "y": 5,
+      "dropChance": 0.2
     },
     {
       "monster": "divine-wisp-dark",
       "x": 17,
-      "y": 5
+      "y": 5,
+      "dropChance": 0.2
     }
   ],
   "props": [

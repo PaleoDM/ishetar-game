@@ -47,5 +47,12 @@
     "stat": "attack",
     "amount": 1,
     "description": "+1 Attack. Pressed into the cover of Tolvane's own account book, where the Timbermaster tallied the camp's blood against the camp's timber."
+  },
+  {
+    "id": "damage-rune",
+    "name": "+1 Damage Rune",
+    "stat": "damage",
+    "amount": 1,
+    "description": "+1 to every damage roll. The original game's rune."
   }
 ]

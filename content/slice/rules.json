@@ -1,39 +1,22 @@
 {
   "abilitySlots": 4,
   "xp": {
+    "firstLevel": 50,
     "perLevel": 100,
-    "killBonus": 30,
-    "areaExtraTargetFactor": 0.5,
-    "action": {
-      "attackHit": 10,
-      "attackCrit": 14,
-      "attackMiss": 3,
-      "saveFailed": 10,
-      "savePassed": 6,
-      "conditionLanded": 2,
-      "buffApplied": 6,
-      "healBase": 2,
-      "healCap": 10,
-      "restoreBase": 2,
-      "restoreCap": 8,
-      "cleanse": 6,
-      "zonePlaced": 6
-    },
-    "levelGap": [
-      { "gapAtMost": -2, "multiplier": 1.5 },
-      { "gapAtMost": -1, "multiplier": 1.25 },
-      { "gapAtMost": 0, "multiplier": 1 },
-      { "gapAtMost": 1, "multiplier": 0.5 },
-      { "gapAtMost": 2, "multiplier": 0.2 },
-      { "gapAtMost": 3, "multiplier": 0 }
-    ],
-    "valueByEnemyLevel": [],
-    "killBonusByProfile": {}
+    "action": { "works": 5, "fails": 3, "perPoint": 2, "perExtraTarget": 3, "cap": 10 },
+    "kill": { "helper": 5, "boss": 20 },
+    "catchUp": 0.5,
+    "noXpLevelGap": 3
   },
   "drops": { "nextBattleBonus": 0.15, "maxChance": 0.95 },
   "ai": {
-    "alertBase": 6,
-    "alertGrowth": 1,
+    "aggression": {
+      "commitRound": 4,
+      "safety": { "from": 1.6, "to": 0.1 },
+      "approach": { "from": 0.3, "to": 1.5 },
+      "focus": { "from": 0.5, "to": 1.5 },
+      "pace": { "from": 0.5, "to": 1 }
+    },
     "koPoints": 8,
     "guess": { "defense": 12, "resilience": 2, "maxHp": 20, "threatDamage": 4, "threatReach": 1 },
     "profiles": {

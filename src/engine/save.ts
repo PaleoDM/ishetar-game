@@ -234,7 +234,7 @@ export function sanitizeSession(input: Session, c: Campaign): { session: Session
     return {
       ...h,
       level,
-      xp: Math.max(0, Math.min(h.xp || 0, c.tuning.xp.perLevel - 1)),
+      xp: Math.max(0, Math.min(h.xp || 0, (level <= 1 ? c.tuning.xp.firstLevel : c.tuning.xp.perLevel) - 1)), // toward the next level: 50 for level 2, then 100 (D-207)
       maxHp,
       maxMana,
       hp: Math.max(0, Math.min(h.hp ?? maxHp, maxHp)),

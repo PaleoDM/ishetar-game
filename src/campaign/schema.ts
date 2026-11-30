@@ -74,6 +74,12 @@ const TraitSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('regenerate'), amount: z.number().int().positive() }),
   z.strictObject({ kind: z.literal('move-cost'), terrainKind: Id, cost: z.number().int().positive() }),
   z.strictObject({ kind: z.literal('crit-range'), min: z.number().int().min(2).max(20) }),
+  // The original's accessories (D-210). "First" means the first time in each battle.
+  z.strictObject({ kind: z.literal('first-attack-bonus'), amount: z.number().int().positive() }),
+  z.strictObject({ kind: z.literal('first-heal-bonus'), amount: z.number().int().positive() }),
+  z.strictObject({ kind: z.literal('first-save-bonus'), amount: z.number().int().positive() }),
+  z.strictObject({ kind: z.literal('initiative-bonus'), amount: z.number().int().positive() }),
+  z.strictObject({ kind: z.literal('first-kill-heal'), amount: z.number().int().positive() }),
 ]);
 
 /** Map and encounter tiles: rows of characters, read through a legend (default: terrain `char`s). */
@@ -171,36 +177,50 @@ const AiTierSchema = z.strictObject({
 });
 
 const num = z.number();
+const RampSchema = z.strictObject({ from: num, to: num });
+/**
+ * Escalating enemy aggression (D-212). Every value ramps linearly from `from` in round 1 to `to` in `commitRound`, and stays there.
+ * `safety` scales how much an enemy fears the party's reach and wants cover (down), `approach` its pull toward the party (up),
+ * `focus` how hard it goes for the best target (up), and `pace` the share of its Move it will use to advance (up).
+ */
+const AggressionSchema = z.strictObject({
+  commitRound: z.number().int().min(2),
+  safety: RampSchema,
+  approach: RampSchema,
+  focus: RampSchema,
+  pace: RampSchema,
+});
 export const RulesSchema = z.strictObject({
   abilitySlots: z.number().int().min(1).max(8),
   xp: z.strictObject({
+    /** XP from level 1 to level 2 (D-207: 50). */
+    firstLevel: z.number().int().positive(),
+    /** XP for every level after that (D-207: 100). */
     perLevel: z.number().int().positive(),
-    killBonus: num,
-    areaExtraTargetFactor: num,
+    /** What one action earns (D-207). Order of the bonuses when the cap bites: the base, then the MP/Ki bonus, then the area bonus. */
     action: z.strictObject({
-      attackHit: num,
-      attackCrit: num,
-      attackMiss: num,
-      saveFailed: num,
-      savePassed: num,
-      conditionLanded: num,
-      buffApplied: num,
-      healBase: num,
-      healCap: num,
-      restoreBase: num,
-      restoreCap: num,
-      cleanse: num,
-      zonePlaced: num,
+      /** An action that works: a hit, a heal, a buff or a debuff that lands. */
+      works: num,
+      /** An action that misses or is resisted. */
+      fails: num,
+      /** Per MP or Ki point spent, whether or not the action works. */
+      perPoint: num,
+      /** Per extra target an area ability affects. */
+      perExtraTarget: num,
+      /** No single action earns more than this before kill bonuses. */
+      cap: num,
     }),
-    levelGap: z.array(z.strictObject({ gapAtMost: z.number().int(), multiplier: z.number().nonnegative() })).min(1),
-    valueByEnemyLevel: z.array(z.number().nonnegative()).default([]),
-    killBonusByProfile: z.record(Id, z.number().nonnegative()).default({}),
+    /** When an enemy falls, every hero who helped earns this much (the boss amount for a boss). */
+    kill: z.strictObject({ helper: num, boss: num }),
+    /** A hero below the party's highest level earns this fraction extra on everything (D-207: +50%). */
+    catchUp: z.number().nonnegative(),
+    /** An enemy this many levels (or more) below a hero gives that hero no XP. */
+    noXpLevelGap: z.number().int().positive(),
   }),
   drops: z.strictObject({ nextBattleBonus: num, maxChance: z.number().min(0).max(1) }),
   ai: z.strictObject({
-    alertBase: num,
-    alertGrowth: num,
     koPoints: num,
+    aggression: AggressionSchema,
     guess: z.strictObject({ defense: num, resilience: num, maxHp: num, threatDamage: num, threatReach: num }),
     profiles: z.record(Id, AiProfileSchema),
     tiers: z.record(Id, AiTierSchema),
@@ -334,7 +354,8 @@ export const GearSchema = z.strictObject({
 export const RuneSchema = z.strictObject({
   id: Id,
   name: z.string().min(1),
-  stat: StatKeySchema,
+  /** A stat it adds to, or `damage`: a flat bonus to every damage roll of the holder (the original's +1 Damage Rune). */
+  stat: z.union([StatKeySchema, z.literal('damage')]),
   amount: z.number().int().default(1),
   description: z.string().default(''),
 });
@@ -366,8 +387,6 @@ export const MonsterSchema = z.strictObject({
   immune: z.array(Id).default([]),
   traits: z.array(TraitSchema).default([]),
   boss: z.boolean().default(false),
-  xpValue: z.number().nonnegative().optional(),
-  killBonusMultiplier: z.number().nonnegative().optional(),
   drops: Id.nullable().default(null),
   fleesAtZero: z.boolean().default(false),
   description: z.string().default(''),
@@ -376,7 +395,15 @@ export const MonsterSchema = z.strictObject({
 export const DropTableSchema = z.strictObject({
   id: Id,
   chance: z.number().min(0).max(1),
-  entries: z.array(z.strictObject({ item: Id, weight: z.number().positive() })).min(1),
+  /** One thing each entry drops: an `item` (the party bag) or a piece of `gear` (the party's gear pool, once; it leaves the table when the party has it). */
+  entries: z
+    .array(
+      z.union([
+        z.strictObject({ item: Id, weight: z.number().positive() }),
+        z.strictObject({ gear: Id, weight: z.number().positive() }),
+      ]),
+    )
+    .min(1),
 });
 
 const EncounterEnemySchema = z.strictObject({
@@ -386,6 +413,8 @@ const EncounterEnemySchema = z.strictObject({
   pack: Id.optional(),
   tag: Id.optional(),
   awake: z.boolean().optional(),
+  /** This enemy's chance to drop something (0 to 1), when it is not its drop table's own `chance` (Chapter 1: the same wisp drops 15% at the shrine, 20% at the maple). */
+  dropChance: z.number().min(0).max(1).optional(),
   hidden: z.array(z.enum(['ability', 'damage', 'adjacent'])).min(1).optional(),
 });
 

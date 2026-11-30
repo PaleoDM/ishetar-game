@@ -13,7 +13,7 @@ import { UiKey, mapFrameIndex, type MapFrame } from '../../art/keys';
 import { FONT_LINE_H } from '../../art/font';
 import { Menu, PixelText, UI_DEPTH, UiColor, UiWindow, addText, addWindow, askDialogue, fadeTo, showDialogue, type DialogueLine, type MenuItem, type MenuOptions, type ScreenRect } from '../../ui';
 import { hudBus } from '../../hud/bus';
-import { campaign, getAbility, getCondition, getItem, getZone, terrainOf, type AbilityDef, type StageMove } from '../../campaign';
+import { campaign, getAbility, getCondition, getItem, getZone, terrainOf, xpToNext, type AbilityDef, type StageMove } from '../../campaign';
 import { abilityInfoLine } from '../guide';
 import {
   checkOutcome,
@@ -27,6 +27,7 @@ import {
   defeatTag,
   findPath,
   gateError,
+  isCatchingUp,
   landAt,
   moveUnit,
   previewAbility,
@@ -427,6 +428,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         knockedOut: u.knockedOut,
         active: !!st.turn && st.turn.unitId === u.id,
         xp: u.xp,
+        xpMax: xpToNext(u.level),
+        catchUp: isCatchingUp(st, u),
       }));
     hudBus.set({ mode: 'battle', title: campaign().encounters[this.encounterId].name, round: st.round, turnOrder, party });
   }
@@ -1349,8 +1352,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.hideDebug();
     const s = this.state;
     const outcome = s.outcome === 'victory' ? 'victory' : 'defeat';
-    const c = concludeBattle(s, this.rng, session.dropPity);
+    // The levels the XP bought are paid out now, with the full refill (D-208); a piece of gear the party owns is off the drop table (D-211).
+    const c = concludeBattle(s, this.rng, session.dropPity, [...session.gear, ...session.party.flatMap((h) => (h.gear ? [h.gear] : []))]);
     session.dropPity = c.nextBattleBonus;
+    session.gear.push(...c.gear);
+    this.log.levelUps.push(...c.levelUps);
     applyHeroProgress(c.heroes);
     for (const k of Object.keys(session.bag)) delete session.bag[k];
     Object.assign(session.bag, c.bag);
@@ -1364,7 +1370,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       const fanfare = campaign().manifest.music?.victory;
       if (fanfare) audio.playJingle(fanfare);
     }
-    const lines = this.log.resultLines(outcome, partyName, c.drops, (id) => getItem(id).name);
+    const lines = this.log.resultLines(outcome, partyName, c.drops);
     await this.sayAll(lines);
     // The victory scene plays here, on the battle map, before the screen leaves it (note 19). The field's `victory` event follows on arrival.
     if (outcome === 'victory') await this.story({ on: 'victoryScene', encounter: this.encounterId });

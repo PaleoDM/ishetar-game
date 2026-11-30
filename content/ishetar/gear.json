@@ -144,5 +144,60 @@
       }
     ],
     "description": "A prosthetic arm that learned its wearer's gestures in an afternoon. It does not slow down, and the wearer, at last, does not have to either."
+  },
+  {
+    "id": "ambushers-ring",
+    "name": "Ambusher's Ring",
+    "traits": [
+      {
+        "kind": "first-attack-bonus",
+        "amount": 2
+      }
+    ],
+    "description": "+2 Attack on your first attack each battle."
+  },
+  {
+    "id": "healers-pendant",
+    "name": "Healer's Pendant",
+    "traits": [
+      {
+        "kind": "first-heal-bonus",
+        "amount": 1
+      }
+    ],
+    "description": "+1 to your first healing roll each battle."
+  },
+  {
+    "id": "wardstone",
+    "name": "Wardstone",
+    "traits": [
+      {
+        "kind": "first-save-bonus",
+        "amount": 2
+      }
+    ],
+    "description": "+2 Resilience on your first save each battle."
+  },
+  {
+    "id": "swift-anklet",
+    "name": "Swift Anklet",
+    "traits": [
+      {
+        "kind": "initiative-bonus",
+        "amount": 2
+      }
+    ],
+    "description": "+2 to your initiative rolls."
+  },
+  {
+    "id": "bloodstone",
+    "name": "Bloodstone",
+    "traits": [
+      {
+        "kind": "first-kill-heal",
+        "amount": 2
+      }
+    ],
+    "description": "Heals 2 HP on your first killing blow each battle."
   }
 ]

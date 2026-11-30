@@ -301,16 +301,16 @@ describe('Flame Cross friendly fire', () => {
     const lanceAllies = previewAbility(s, 'wren', 'frost-lance', { x: 5, y: 3 });
     expect(lanceAllies.unitIds).toEqual(['g']);
   });
-  it('area XP: full for the first enemy target, half for each extra; friendly fire earns nothing', () => {
+  it('an area action earns once for the action, with MP on top, never over the cap; friendly fire earns nothing', () => {
     const wren = hero('wren', 3, 3);
     const lyra = hero('lyra', 4, 4);
     const g1 = gloom('g1', 5, 3, { level: 3 });
     const g2 = gloom('g2', 4, 2, { level: 3 });
     const s = arena([wren, lyra, g1, g2]);
-    // all targets fail their saves (nat 1): two enemies at 10 (+0 cond) each, level 2 vs 2 => x1
+    // both foes fail their saves (nat 1): the action works (5), Flame Cross costs 5 MP (+10), and the cap is 10
     const r = resolveAction(s, 'wren', { type: 'ability', abilityId: 'flame-cross', target: { x: 4, y: 3 } }, scriptedRng([1, 2, 1, 2, 1, 2, 1, 2]));
-    const amounts = r.xp.filter((x) => x.reason === 'action').map((x) => x.amount).sort((a, b) => b - a);
-    expect(amounts).toEqual([10, 5]);
+    expect(r.xp.map((x) => [x.unitId, x.amount, x.label])).toEqual([['wren', 5, 'hit'], ['wren', 5, 'MP']]);
+    expect(r.targets.some((t) => t.friendlyFire)).toBe(true);
   });
 });
 

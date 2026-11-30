@@ -1,5 +1,5 @@
-import { type AbilityDef, type AiProfileDef, type AiTierDef, type Point, getAbility, getCondition, tuning } from '../campaign';
-import { heroInRange, moveUnit } from './battle';
+import { type AbilityDef, type AiProfileDef, type AiTierDef, type Point, getAbility, getCondition, rampAt, tuning } from '../campaign';
+import { moveUnit } from './battle';
 import { aimsWithPreview, gateError, resolveAction } from './combat';
 import { avgDice, maxDice, probAtLeast } from './dice';
 import { distanceField, foesOf, getUnit, landAt, manhattan, reachableTiles, unitMove, alliesOf } from './grid';
@@ -20,7 +20,7 @@ export interface AiConsidered {
 /** What an enemy decided. `moveTo`/`ability`/`target` per D-054; `action` is ready for resolveAction. */
 export interface AiChoice {
   unitId: string;
-  /** It does nothing this turn: no hero within the aggression range, or it already acted. */
+  /** It does nothing this turn: it is down, already acted, or there is no one left to fight. Never because the party is far away (D-212). */
   idle: boolean;
   /** Tile to move to first, or null to stay put. */
   moveTo: Point | null;
@@ -54,6 +54,9 @@ interface Ctx {
   foeThreats: { reach: number; immediate: number; dmg: number; pos: Unit }[];
   field: number[][];
   prefRange: number;
+  /** This round's aggression (D-212): how much the unit fears the party's reach and wants cover, and how hard its pull toward the party is. */
+  safety: number;
+  approach: number;
 }
 
 function noteCount(actor: Unit, kind: string, subject: string): number {
@@ -64,7 +67,7 @@ function isHealerUnit(u: Unit): boolean {
   return u.abilities.some((id) => getAbility(id).verb === 'heal');
 }
 
-function perceive(s: BattleState, actor: Unit, foe: Unit, prof: AiProfileDef, tier: AiTierDef): Perceived {
+function perceive(s: BattleState, actor: Unit, foe: Unit, prof: AiProfileDef, tier: AiTierDef, focus: number): Perceived {
   const land = landAt(s, foe.x, foe.y);
   let defense: number;
   let resilience: number;
@@ -107,7 +110,8 @@ function perceive(s: BattleState, actor: Unit, foe: Unit, prof: AiProfileDef, ti
     }, 0);
     v += best / 20;
   }
-  return { defense, resilience, hp, value: 1 + (v - 1) * prof.targetValue };
+  // Focus (D-212) grows each round: early on an enemy spreads its attention, later it goes for the best target.
+  return { defense, resilience, hp, value: 1 + (v - 1) * prof.targetValue * focus };
 }
 
 // ---- expected outcome of an ability on one target ------------------------------------
@@ -229,8 +233,8 @@ function positionTerm(ctx: Ctx, dest: Point): number {
   const { s, prof, tier } = ctx;
   const land = landAt(s, dest.x, dest.y);
   let t = 0;
-  if (tier.seesTerrain) t += (land.defense + 0.5 * land.resilience) * prof.cover;
-  if (tier.weighsSafety) t -= threatAt(ctx, dest) * prof.safety * 0.5;
+  if (tier.seesTerrain) t += (land.defense + 0.5 * land.resilience) * prof.cover * ctx.safety;
+  if (tier.weighsSafety) t -= threatAt(ctx, dest) * prof.safety * 0.5 * ctx.safety;
   if (tier.seesTerrain) t -= zoneDanger(s, ctx.actor, dest);
   return t;
 }
@@ -238,11 +242,14 @@ function positionTerm(ctx: Ctx, dest: Point): number {
 // ---- main entry --------------------------------------------------------------------
 
 /**
- * Decide an enemy's turn (D-054). An enemy with no hero inside the aggression range (D-196) holds its
- * ground. Otherwise it scores every (end tile, ability, aim) by expected damage, KO chance, target value,
- * condition value, cover, safety, range preference and friendly fire, groups them into distinct
- * plans, and picks among the top few by intelligence tier. Always acts when engaged: with nothing in
- * reach it advances toward the nearest hero.
+ * Decide an enemy's turn (D-054, D-212). Every enemy acts from round 1: it scores every (end tile, ability, aim) by expected
+ * damage, KO chance, target value, condition value, cover, safety, range preference and friendly fire, groups them into
+ * distinct plans, and picks among the top few by intelligence tier. With nothing in reach it advances toward the nearest hero.
+ *
+ * It starts cautious and grows bolder every round (`rules.ai.aggression`, committing by `commitRound`): the weight on its own
+ * safety and cover goes down, its pull toward the party goes up, it spends more of its Move on advancing, and it focuses harder
+ * on the best target. Early on, then, enemies close in together at a measured pace and play their roles (ranged units hold
+ * their distance, casters buff and debuff) instead of walking into the party's reach alone; by round 3 or 4 they charge.
  */
 export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice {
   const actor = getUnit(s, unitId);
@@ -253,13 +260,14 @@ export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice
   const turn = s.turn && s.turn.unitId === unitId ? s.turn : null;
   if (turn?.acted) return idle('already acted this turn');
   const holdStill = !!turn && (turn.moved || turn.actions > 0);
-  if (!heroInRange(s, actor)) return idle('holds its ground: no hero within the aggression range');
   const foes = foesOf(s, actor);
   if (foes.length === 0) return idle('no foes left');
 
   const prof = tuning().ai.profiles[actor.profile ?? 'brute'];
   const tier = tuning().ai.tiers[actor.tier ?? 'instinct'];
-  const perceived = new Map(foes.map((f) => [f.id, perceive(s, actor, f, prof, tier)]));
+  const agg = tuning().ai.aggression;
+  const focus = rampAt(agg.focus, s.round);
+  const perceived = new Map(foes.map((f) => [f.id, perceive(s, actor, f, prof, tier, focus)]));
   const foeThreats = foes.map((f) => {
     const guess = tuning().ai.guess;
     let dmg = guess.threatDamage;
@@ -279,12 +287,14 @@ export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice
   const field = distanceField(s, actor, foes.map((f) => ({ x: f.x, y: f.y })));
   const range = maxDamageRange(actor);
   const prefRange = prof.rangePref === 'melee' ? 1 : prof.rangePref === 'max' ? range : Math.min(2, range);
-  const ctx: Ctx = { s, actor, prof, tier, perceived, foeThreats, field, prefRange };
+  const ctx: Ctx = { s, actor, prof, tier, perceived, foeThreats, field, prefRange, safety: rampAt(agg.safety, s.round), approach: rampAt(agg.approach, s.round) };
 
   const allies = alliesOf(s, actor);
   const plans: Plan[] = [];
   const approach: Plan[] = [];
-  const dests = holdStill ? [{ x: actor.x, y: actor.y, cost: 0 }] : reachableTiles(s, actor);
+  // How far it will advance this turn: a share of its Move that grows each round (D-212), so the group closes in together.
+  const budget = Math.max(1, Math.floor(unitMove(actor) * rampAt(agg.pace, s.round)));
+  const dests = holdStill ? [{ x: actor.x, y: actor.y, cost: 0 }] : reachableTiles(s, actor, budget);
   for (const dest of dests) {
     const moving = dest.x !== actor.x || dest.y !== actor.y;
     const pos = positionTerm(ctx, dest);
@@ -304,7 +314,7 @@ export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice
       }
     }
     const d = field[dest.y][dest.x];
-    let a = -prof.approach * Math.max(0, d - prefRange) + pos;
+    let a = -prof.approach * ctx.approach * Math.max(0, d - prefRange) + pos;
     if (allies.length && prof.stickToAllies) a -= prof.stickToAllies * Math.min(...allies.map((al) => manhattan(dest, al)));
     approach.push({ dest, ability: null, aim: null, score: a, engages: false, key: 'move', detail: `advance (path distance ${Number.isFinite(d) ? d : '?'})` });
   }

@@ -6,7 +6,7 @@ import { type TimingRoll, halfDamage, rollRiderMagnitude, rollRiderTurns, rollSa
 import type { Rng } from './rng';
 import type { BattleState, LevelUpInfo, Point, TargetResult, TurnEvent, Unit, XpAward, ZoneInstance } from './types';
 import { applyPlanned, effectiveStat, planCondition, unitMoveType } from './units';
-import { applyAwards, damageActionXp, enemyXpFactor, killXp, recordContribution } from './xp';
+import { killXp, recordContribution, settleAwards } from './xp';
 
 /**
  * TERRAIN ZONES (verb 'terrain', power-curve 9). A zone is placed on the tiles of an ability's shape.
@@ -128,15 +128,15 @@ function strike(s: BattleState, zone: ZoneInstance, def: ZoneDef, u: Unit, spec:
   }
   for (const c of t.conditionsEnded) t.lines.push(`${condName(c)} ends`);
 
-  const xp: XpAward[] = [];
+  // A zone's hit is not a hero's action, so it earns no action XP (D-207); it does count as helping, for the kill bonus.
+  let xp: XpAward[] = [];
   if (caster.side === 'hero' && u.side !== caster.side) {
     u.ai.lastHitBy = caster.id;
     if (t.damage > 0 || t.conditionsApplied.length) recordContribution(s, u, caster);
-    const amount = Math.round(damageActionXp(t.outcome as 'hit' | 'fail' | 'saved', t.conditionsApplied.length > 0) * enemyXpFactor(caster, u));
-    if (amount > 0) xp.push({ unitId: caster.id, amount, reason: 'action', detail: `${def.name} on ${u.name}` });
     for (const down of newlyDown) xp.push(...killXp(s, down));
+    xp = settleAwards(s, xp);
   }
-  const levelUps = applyAwards(s, xp);
+  const levelUps: LevelUpInfo[] = [];
   return { zoneId: zone.zoneId, result: t, xp, levelUps };
 }
 

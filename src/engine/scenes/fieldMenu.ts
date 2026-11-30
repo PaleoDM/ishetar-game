@@ -3,7 +3,7 @@
  * shrine only). Promoted from the prototype's overworld and generalised to a party. Every message goes through the one box (D-060).
  */
 import Phaser from 'phaser';
-import { campaign, type CleanseSpec, getCondition } from '../../campaign';
+import { campaign, type CleanseSpec, getCondition, xpToNext } from '../../campaign';
 import { createRng, rollDice, type HeroProgress } from '../../rules';
 import { Menu, StatBar, UiColor, UI_DEPTH, addText, addWindow, askDialogue, showDialogue } from '../../ui';
 import { heroNameOf, listOf, textOf } from '../text';
@@ -103,7 +103,7 @@ function openStatus(host: FieldMenuHost, h: HeroProgress, back: () => void): voi
   const parts: Phaser.GameObjects.GameObject[] = [];
   parts.push(addWindow(scene, x, y, 148, pool ? 100 : 78));
   parts.push(addText(scene, x + 8, y + 6, `${heroName(h)}   Lv ${h.level}`, { color: UiColor.gold }));
-  parts.push(addText(scene, x + 8, y + 20, `XP ${h.xp}/${campaign().tuning.xp.perLevel}`));
+  parts.push(addText(scene, x + 8, y + 20, `XP ${h.xp}/${xpToNext(h.level)}`));
   parts.push(addText(scene, x + 8, y + 34, h.knockedOut ? `HP 0/${h.maxHp}  (down)` : `HP ${h.hp}/${h.maxHp}`, { color: h.knockedOut ? UiColor.red : UiColor.white }));
   parts.push(new StatBar(scene, x + 8, y + 45, 100, h.knockedOut ? 0 : h.hp, h.maxHp, UiColor.green));
   let cy = y + 54;

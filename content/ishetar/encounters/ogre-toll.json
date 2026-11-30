@@ -84,32 +84,38 @@
     {
       "monster": "ogre",
       "x": 7,
-      "y": 11
+      "y": 11,
+      "dropChance": 0.25
     },
     {
       "monster": "ogre",
       "x": 13,
-      "y": 10
+      "y": 10,
+      "dropChance": 0.25
     },
     {
       "monster": "ogre-crossbow",
       "x": 5,
-      "y": 7
+      "y": 7,
+      "dropChance": 0.25
     },
     {
       "monster": "ogre-crossbow",
       "x": 12,
-      "y": 6
+      "y": 6,
+      "dropChance": 0.25
     },
     {
       "monster": "ogre-mage",
       "x": 4,
-      "y": 4
+      "y": 4,
+      "dropChance": 0.25
     },
     {
       "monster": "ogre-mage",
       "x": 12,
-      "y": 3
+      "y": 3,
+      "dropChance": 0.25
     }
   ]
 }

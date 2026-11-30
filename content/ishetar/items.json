@@ -3,21 +3,21 @@
     "id": "potion",
     "name": "Healing Potion",
     "rarity": "common",
-    "heal": "10",
+    "heal": "2d4",
     "revives": true,
-    "description": "Restores 10 HP. Revives the fallen."
+    "description": "Restores 2d4 HP. Revives the fallen."
   },
   {
     "id": "ether",
     "name": "Distilled Dendritium",
     "rarity": "common",
-    "restoreMana": "5",
-    "description": "Restores 5 Mana or Ki."
+    "restoreMana": "2d4",
+    "description": "Restores 2d4 Mana or Ki."
   },
   {
     "id": "antidote",
     "name": "Antidote",
-    "rarity": "common",
+    "rarity": "uncommon",
     "cleanse": {
       "count": "all",
       "ids": [
@@ -25,6 +25,18 @@
       ]
     },
     "description": "Cures poison."
+  },
+  {
+    "id": "celestial-tears",
+    "name": "Celestial Tears",
+    "rarity": "rare",
+    "cleanse": {
+      "count": 1,
+      "kinds": [
+        "debuff"
+      ]
+    },
+    "description": "Cures any one condition."
   },
   {
     "id": "quetzi-boon",

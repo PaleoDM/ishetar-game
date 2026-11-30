@@ -44,12 +44,12 @@
  *       summary line, readouts). Actions: {type:'ability',abilityId,target?} | {type:'item',itemId,targetId?} | {type:'wait'}
  *   attackOdds / saveOdds      probabilities used by the AI and the tester
  * Progression / loot
- *   grantXp(unit, amount)      level-ups per the growth table; a level-up fully refills HP and the pool (D-208)
- *   killXp, levelGapMultiplier
- *   rollDrops(state, rng, carryBonus) / concludeBattle(state, rng, carryBonus)
+ *   addXp(unit, amount)        bank XP during a battle (no level-up, D-208);  levelUp(unit) pays the levels out;  grantXp = both
+ *   actionXp / killXp / withCatchUp / settleAwards   XP as D-207 (systems-spec 1): per action, per kill, +50% when behind
+ *   rollDrops(state, rng, carryBonus, ownedGear) / concludeBattle(state, rng, carryBonus, ownedGear)  -> heroes[] (levelled), bag, drops, gear[], levelUps[]
  * Enemy AI
  *   chooseAction(state, unitId, rng) -> {idle, moveTo, ability, target, action, reason, considered}
- *   runEnemyTurn(state, unitId, rng)  decide + apply;  alertRange / heroInRange
+ *   runEnemyTurn(state, unitId, rng)  decide + apply (every enemy acts from round 1; it grows bolder each round, D-212)
  * Tester
  *   simulate(attacker, abilityId, defender, n, rng, {landDefense, landResilience, defenderConditions})
  *
@@ -68,12 +68,16 @@
  *    cannot be ended on. Damage areas skip them; heals can revive them.
  *  - 'self' shape covers the 8 tiles around the caster. friendlyFire 'allies' includes the caster;
  *    'all' includes the caster if standing in the area (Flame Cross can burn Wren); 'enemies' never.
- *  - Area XP: the best target earns full XP, each other (enemy) target half. Friendly fire earns nothing.
- *    Heals/buffs scale by the highest living enemy level. Hitting a foe at all counts as contributing
- *    only if it did damage or landed a condition.
+ *  - XP (D-207): an action that works earns 5, a miss or a resist 3, +2 per MP/Ki spent, +3 per extra target of an area, 10 at most;
+ *    a kill earns every hero who helped 5 (20 for a boss); +50% on everything for a hero below the party's top level; an enemy 3+ levels
+ *    below a hero earns it nothing. A heal or buff that did nothing earns nothing. Hitting a foe counts as helping only if it did damage
+ *    or landed a condition. Friendly fire earns nothing. A zone's hit is not an action: no action XP, but it counts as helping.
+ *    XP piles up live; levels are paid out after the battle (concludeBattle).
  *  - A turn is one move and one action in either order (moveUnit / resolveAction enforce it while a turn is active).
- *  - Drops: guaranteed one per battle unless the party out-levels every enemy by 3+ (multiplier 0).
- *  - Engagement (D-196, the original's rule): on its turn an enemy acts only if a hero is within alertRange (6 in round 1, +1 per round); otherwise it holds its ground. Checked fresh every turn; no awake state.
+ *  - Drops (D-211): each downed enemy rolls its own chance (encounter `dropChance`, else its table's); at least one item drops per battle;
+ *    a piece of gear the party owns is off the table.
+ *  - Aggression (D-212): no idle enemies, no waking. Round by round, `rules.ai.aggression` lowers the weight on safety and cover, raises
+ *    the pull toward the party, the share of Move spent advancing and the focus on the best target, until the commit round.
  */
 export * from './rng';
 export * from './dice';

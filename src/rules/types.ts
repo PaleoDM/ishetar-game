@@ -10,7 +10,7 @@ export interface HeroProgress {
   /** Hero id in the campaign content. */
   id: string;
   level: number;
-  /** Toward the next level (`tuning().xp.perLevel` per level, D-051). */
+  /** Toward the next level (`xpToNext(level)`: 50 for level 2, then 100, D-207). */
   xp: number;
   hp: number;
   maxHp: number;
@@ -78,7 +78,7 @@ export interface Unit {
   knockedOut: boolean;
   /** Equipped ability ids (heroes: 4 slots, slot 1 is the free attack). */
   abilities: string[];
-  /** Toward the next level (heroes). */
+  /** Toward the next level (heroes). During a battle it can pass the cost: the level-up comes after the battle (D-208). */
   xp: number;
   profile: AiProfileId | null;
   tier: AiTier | null;
@@ -87,14 +87,20 @@ export interface Unit {
   traits: TraitDef[];
   /** Equipped gear id (heroes). */
   gear: string | null;
-  /** Equipped rune id (heroes). The rune's bonus is already in the unit's stats. */
+  /** Equipped rune id (heroes). The rune's bonus is already in the unit's stats (or in `damageBonus`). */
   rune: string | null;
+  /** A flat bonus to every damage roll (the +1 Damage Rune). */
+  damageBonus: number;
+  /** Once-a-battle gear effects already used this battle, by trait kind (Ambusher's Ring, Wardstone...). A fresh unit starts a battle with none. */
+  spent: string[];
   /** True when the hero's ability slots were chosen (HeroProgress.equipped was non-empty). */
   customLoadout: boolean;
   /** Boss resolve: strong condition id -> own turns left in which it cannot land again (power-curve 7.3). */
   resolve: Record<string, number>;
   /** Temporary HP from a held condition with `tempHp` (Wild Shape); read it through `tempHpOf`, which is 0 once the condition is gone. */
   tempHp?: number;
+  /** Its chance to drop something when it falls, when the encounter set one (else its drop table's own). */
+  dropChance?: number;
   /** Story-event handle from the encounter (defeatTag, unitDown triggers). */
   tag?: string;
   /** Left the field at 0 HP instead of lying knocked out (monster.fleesAtZero). Counts as down. */
@@ -264,8 +270,20 @@ export interface TargetResult {
 export interface XpAward {
   unitId: string;
   amount: number;
-  reason: 'action' | 'kill';
+  /** Where it came from: an action, a kill, or the catch-up bonus on top of them (D-207). */
+  reason: 'action' | 'kill' | 'catch-up';
+  /** The short word shown with the number: "hit", "miss", "resisted", "heal", "buff", "debuff", "MP", "Ki", "area", "kill", "catch-up". */
+  label: string;
   detail: string;
+}
+
+/** A piece of gear took effect (D-210). The scene says it with its own words. */
+export interface GearProc {
+  unitId: string;
+  gearId: string;
+  kind: 'first-attack-bonus' | 'first-heal-bonus' | 'first-save-bonus' | 'first-kill-heal';
+  /** The bonus, or the HP healed. */
+  amount: number;
 }
 
 export interface LevelUpInfo {
@@ -273,7 +291,7 @@ export interface LevelUpInfo {
   name: string;
   from: number;
   to: number;
-  /** Stat increases. maxHp/maxMana were also added to current hp/mana (no refill). */
+  /** Stat increases. A level-up fully refills HP and the pool (D-208). */
   gains: { maxHp: number; maxMana: number; attack: number; defense: number; magic: number; resilience: number; speed: number };
   learned: string[];
 }
@@ -300,7 +318,10 @@ export interface ActionResult {
   /** Conditions the user lost: consumed (`afterUse.userLoses`) or ended by attacking (Hidden). */
   userLost: string[];
   xp: XpAward[];
+  /** Always empty during a battle: levels are paid out after it (D-208, `concludeBattle`). */
   levelUps: LevelUpInfo[];
+  /** Once-a-battle gear that did something this action (Ambusher's Ring, Healer's Pendant, Wardstone, Bloodstone). */
+  gear: GearProc[];
   /** One human-readable line. */
   summary: string;
   /** Flat roll readouts for the cutaway (target name prefixed when more than one target). */

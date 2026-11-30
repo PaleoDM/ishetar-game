@@ -1,117 +1,43 @@
 [
   {
-    "id": "lemure-drops",
-    "chance": 0.12,
+    "id": "chapter-1-drops",
+    "chance": 0.15,
     "entries": [
       {
         "item": "potion",
-        "weight": 3
+        "weight": 22
       },
       {
         "item": "ether",
-        "weight": 1
-      }
-    ]
-  },
-  {
-    "id": "imp-drops",
-    "chance": 0.25,
-    "entries": [
-      {
-        "item": "ether",
-        "weight": 2
-      },
-      {
-        "item": "potion",
-        "weight": 2
+        "weight": 18
       },
       {
         "item": "antidote",
-        "weight": 1
-      }
-    ]
-  },
-  {
-    "id": "spined-devil-drops",
-    "chance": 0.5,
-    "entries": [
-      {
-        "item": "potion",
-        "weight": 2
+        "weight": 12
       },
       {
-        "item": "ether",
-        "weight": 2
-      }
-    ]
-  },
-  {
-    "id": "death-dog-drops",
-    "chance": 0.3,
-    "entries": [
-      {
-        "item": "antidote",
-        "weight": 3
+        "item": "celestial-tears",
+        "weight": 8
       },
       {
-        "item": "potion",
-        "weight": 2
-      }
-    ]
-  },
-  {
-    "id": "hellhound-drops",
-    "chance": 0.5,
-    "entries": [
-      {
-        "item": "potion",
-        "weight": 3
+        "gear": "ambushers-ring",
+        "weight": 5
       },
       {
-        "item": "ether",
-        "weight": 2
-      }
-    ]
-  },
-  {
-    "id": "divine-wisp-drops",
-    "chance": 0.3,
-    "entries": [
-      {
-        "item": "ether",
-        "weight": 3
+        "gear": "healers-pendant",
+        "weight": 5
       },
       {
-        "item": "potion",
-        "weight": 1
-      }
-    ]
-  },
-  {
-    "id": "vessan-drops",
-    "chance": 1.0,
-    "entries": [
-      {
-        "item": "potion",
-        "weight": 2
+        "gear": "wardstone",
+        "weight": 5
       },
       {
-        "item": "ether",
-        "weight": 2
-      }
-    ]
-  },
-  {
-    "id": "ogre-drops",
-    "chance": 0.5,
-    "entries": [
-      {
-        "item": "potion",
-        "weight": 3
+        "gear": "swift-anklet",
+        "weight": 5
       },
       {
-        "item": "ether",
-        "weight": 1
+        "gear": "bloodstone",
+        "weight": 5
       }
     ]
   },

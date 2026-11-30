@@ -10,9 +10,11 @@ const sim = await loadModule(join(QA, 'balance', 'sim.mjs'));
 let loaded = null;
 
 function ensure(spec) {
-  const key = `${spec.id}|${spec.fixture ? 'fixture' : ''}|${spec.rulesFrom ?? ''}|${spec.xpAtOne ? 'x1' : ''}`;
+  const key = `${spec.id}|${spec.fixture ? 'fixture' : ''}|${spec.rulesFrom ?? ''}|${JSON.stringify(spec.xpPatch ?? '')}`;
   if (loaded === key) return;
   const { files, catalog } = readCampaign(spec.id);
+  // An experiment (pacing.mjs --xp cap=8): patch the XP numbers of the campaign's rules.json before it compiles.
+  if (spec.xpPatch) files['rules.json'] = { ...files['rules.json'], xp: { ...files['rules.json'].xp, action: { ...files['rules.json'].xp.action, ...spec.xpPatch } } };
   let base = files;
   let own = null;
   if (spec.rulesFrom) {
@@ -21,8 +23,6 @@ function ensure(spec) {
     own = readFolder(spec.rulesFrom);
     base = { ...files };
     for (const f of ['rules.json', 'movement.json', 'terrain.json', 'conditions.json', 'zones.json']) base[f] = own[f];
-    // xpAtOne: measure XP at X = 1, the basis of the guide's P (12.1), whatever X(L) and kill multipliers the campaign sets.
-    if (spec.xpAtOne) base['rules.json'] = { ...base['rules.json'], xp: { ...base['rules.json'].xp, valueByEnemyLevel: [], killBonusByProfile: {} } };
   }
   if (spec.fixture && !own) throw new Error('the measurement fixture needs rulesFrom: the campaign folder whose heroes and rules it measures');
   const r = sim.loadCampaign(spec.id, spec.fixture ? buildFixture(base, own, catalog) : base, catalog);
@@ -34,6 +34,12 @@ parentPort.on('message', (job) => {
   try {
     ensure(job.campaign);
     const results = [];
+    // A chain job (qa/balance/pacing.mjs): whole campaigns' battles in order, one result per seed.
+    if (job.chain) {
+      for (let i = job.from; i < job.to; i++) results.push(sim.runChain(job.chain.order, job.chain.start, i, job.opts));
+      parentPort.postMessage({ id: job.id, results });
+      return;
+    }
     for (let i = job.from; i < job.to; i++) results.push(sim.runBattle(job.encounterId, job.party, { ...job.opts, seed: `${job.opts.seedBase}:${job.encounterId}:${i}` }));
     parentPort.postMessage({ id: job.id, results });
   } catch (e) {

@@ -76,27 +76,32 @@
     {
       "monster": "vessan",
       "x": 16,
-      "y": 8
+      "y": 8,
+      "dropChance": 1.0
     },
     {
       "monster": "divine-wisp",
       "x": 15,
-      "y": 7
+      "y": 7,
+      "dropChance": 0.15
     },
     {
       "monster": "divine-wisp",
       "x": 15,
-      "y": 9
+      "y": 9,
+      "dropChance": 0.15
     },
     {
       "monster": "divine-wisp",
       "x": 18,
-      "y": 7
+      "y": 7,
+      "dropChance": 0.15
     },
     {
       "monster": "divine-wisp",
       "x": 18,
-      "y": 9
+      "y": 9,
+      "dropChance": 0.15
     }
   ],
   "props": [

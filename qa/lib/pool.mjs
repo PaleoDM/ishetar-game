@@ -43,13 +43,21 @@ export class BattlePool {
   }
 
   /**
-   * n seeded battles of `encounterId`. campaign = { id, fixture? }, opts = { policy, seedBase, maxRounds, measureXp }.
+   * n seeded battles of `encounterId`. campaign = { id, fixture? }, opts = { policy, seedBase, maxRounds }.
    * Returns the results in seed order.
    */
   async battles({ campaign, encounterId, party, n, opts }) {
     const step = Math.max(1, Math.ceil(n / (this.size * 2)));
     const parts = [];
     for (let from = 0; from < n; from += step) parts.push(this.chunk({ campaign, encounterId, party, from, to: Math.min(n, from + step), opts }));
+    return (await Promise.all(parts)).flat();
+  }
+
+  /** n seeded chains (a party carried through `order`, the encounter ids; see sim.runChain). Returns the chains in seed order. */
+  async chains({ campaign, order, start, n, opts }) {
+    const step = Math.max(1, Math.ceil(n / (this.size * 2)));
+    const parts = [];
+    for (let from = 0; from < n; from += step) parts.push(this.chunk({ campaign, chain: { order, start }, from, to: Math.min(n, from + step), opts }));
     return (await Promise.all(parts)).flat();
   }
 

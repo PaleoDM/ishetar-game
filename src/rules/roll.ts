@@ -33,12 +33,12 @@ const signed = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
  * condition shifts. Nat 1 always misses; a natural 20, or a natural roll at or above the attacker's
  * `crit-range` trait, always hits as a crit.
  */
-export function rollAttack(rng: Rng, attacker: Unit, target: Unit, land: Land): RollDetail {
+export function rollAttack(rng: Rng, attacker: Unit, target: Unit, land: Land, attackBonus = 0): RollDetail {
   const natural = rng.d(20);
   const base = target.defense;
   const cond = statShift(target, 'defense');
   const targetNumber = base + land.defense + cond;
-  const attack = effectiveStat(attacker, 'attack');
+  const attack = effectiveStat(attacker, 'attack') + attackBonus;
   const total = natural + attack;
   const critMin = Math.min(20, hasTrait(attacker, 'crit-range')?.min ?? 20);
   const autoMiss = natural === 1;
@@ -53,20 +53,20 @@ export function rollAttack(rng: Rng, attacker: Unit, target: Unit, land: Land): 
 }
 
 /** Save: the TARGET rolls d20 + Resilience + land + condition shifts vs the caster's Magic (with its shifts). */
-export function rollSave(rng: Rng, caster: Unit, target: Unit, land: Land): RollDetail {
-  return rollSaveAgainst(rng, effectiveStat(caster, 'magic'), target, land);
+export function rollSave(rng: Rng, caster: Unit, target: Unit, land: Land, saveBonus = 0): RollDetail {
+  return rollSaveAgainst(rng, effectiveStat(caster, 'magic'), target, land, saveBonus);
 }
 
-/** Save against a fixed Magic number (a terrain zone remembers its caster's Magic). */
-export function rollSaveAgainst(rng: Rng, magic: number, target: Unit, land: Land): RollDetail {
+/** Save against a fixed Magic number (a terrain zone remembers its caster's Magic). `saveBonus` is a gear bonus to the target's Resilience (Wardstone). */
+export function rollSaveAgainst(rng: Rng, magic: number, target: Unit, land: Land, saveBonus = 0): RollDetail {
   const natural = rng.d(20);
   const cond = statShift(target, 'resilience');
-  const modifier = target.resilience + land.resilience + cond;
+  const modifier = target.resilience + land.resilience + cond + saveBonus;
   const total = natural + modifier;
   const targetNumber = magic;
   const success = total >= targetNumber;
   let text = `SAVE d20 ${natural} ${signed(modifier)} = ${total} vs MAG ${targetNumber}`;
-  const parts = [land.resilience ? `${signed(land.resilience)} land` : '', cond ? `${signed(cond)} cond` : ''].filter(Boolean);
+  const parts = [land.resilience ? `${signed(land.resilience)} land` : '', cond ? `${signed(cond)} cond` : '', saveBonus ? `${signed(saveBonus)} gear` : ''].filter(Boolean);
   if (parts.length) text += ` (RES ${signed(target.resilience)} ${parts.join(' ')})`;
   return { kind: 'save', natural, modifier, total, targetNumber, targetLabel: 'MAG', breakdown: { base: target.resilience, land: land.resilience, conditions: cond }, success, crit: false, autoMiss: false, text };
 }
@@ -143,8 +143,10 @@ export interface EffectRoll {
   roll: RollDetail | null;
   /** attack-then-save: the target's save, rolled only when the attack hit (after the damage dice), else null. */
   saveRoll: RollDetail | null;
-  /** Total damage dealt to the target, bonus dice included. */
+  /** Total damage dealt to the target, bonus dice and the damage rune included. */
   damage: number;
+  /** The flat part of it that came from a damage rune (already in `damage`). */
+  flat: number;
   /** The ability's own dice faces. */
   diceRolls: number[];
   /** Bonus dice from the actor's conditions, in the order they were rolled (after the ability's dice). */
@@ -184,8 +186,15 @@ function rollBonus(rng: Rng, actor: Unit, crit: boolean, ability: AbilityDef): B
  * resolveAction and the combat simulator. Draw order: the d20 first, then the ability's damage dice,
  * then bonus dice from the actor's conditions (only for the 'damage' verb).
  */
-export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, target: Unit, land: Land): EffectRoll {
+/** Gear bonuses for one roll: Ambusher's Ring on the attack, Wardstone on the target's save. */
+export interface RollMods {
+  attackBonus?: number;
+  saveBonus?: number;
+}
+
+export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, target: Unit, land: Land, mods: RollMods = {}): EffectRoll {
   const spec = ability.damage ? abilityDamage(ability, actor.level) : null;
+  const flat = spec ? actor.damageBonus ?? 0 : 0;
   const dmgRoll = (crit: boolean) => (spec ? rollDamage(rng, spec, crit) : { amount: 0, rolls: [] as number[] });
   const bonusRoll = (crit: boolean) => (spec && ability.verb === 'damage' ? rollBonus(rng, actor, crit, ability) : []);
   const rider = ability.condition;
@@ -201,27 +210,27 @@ export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, tar
   let cancelWhenSaved = false;
 
   if (ability.roll === 'attack' || ability.roll === 'attack-then-save') {
-    roll = rollAttack(rng, actor, target, land);
+    roll = rollAttack(rng, actor, target, land, mods.attackBonus ?? 0);
     if (roll.success) {
       const d = dmgRoll(roll.crit);
       bonus = bonusRoll(roll.crit);
-      damage = d.amount + bonus.reduce((n, b) => n + b.amount, 0);
+      damage = d.amount + bonus.reduce((n, b) => n + b.amount, 0) + flat;
       diceRolls = d.rolls;
       outcome = roll.crit ? 'crit' : 'hit';
       landing = true;
       if (ability.roll === 'attack-then-save') {
         // Two stages (Stunning Strike): the blow landed in full; the rider lands only if the target also fails its save.
         // A passed save cancels it outright unless the rider names `savedTurns`. A miss never reaches the save.
-        saveRoll = rollSave(rng, actor, target, land);
+        saveRoll = rollSave(rng, actor, target, land, mods.saveBonus ?? 0);
         passed = saveRoll.success;
         cancelWhenSaved = true;
       }
     } else outcome = 'miss';
   } else if (ability.roll === 'save') {
-    roll = rollSave(rng, actor, target, land);
+    roll = rollSave(rng, actor, target, land, mods.saveBonus ?? 0);
     const d = dmgRoll(false);
     bonus = bonusRoll(false);
-    const full = d.amount + bonus.reduce((n, b) => n + b.amount, 0);
+    const full = d.amount + bonus.reduce((n, b) => n + b.amount, 0) + flat;
     diceRolls = d.rolls;
     landing = true;
     passed = roll.success;
@@ -235,7 +244,7 @@ export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, tar
   } else {
     const d = dmgRoll(false);
     bonus = bonusRoll(false);
-    damage = d.amount + bonus.reduce((n, b) => n + b.amount, 0);
+    damage = d.amount + bonus.reduce((n, b) => n + b.amount, 0) + flat;
     diceRolls = d.rolls;
     outcome = 'hit';
     landing = true;
@@ -257,5 +266,5 @@ export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, tar
     conditionCancelled = plan.cancelled;
     cancelReason = plan.reason;
   }
-  return { outcome, roll, saveRoll, damage, diceRolls, bonus, condition, conditionCancelled, cancelReason, durationRoll, magnitudeRoll };
+  return { outcome, roll, saveRoll, damage, flat, diceRolls, bonus, condition, conditionCancelled, cancelReason, durationRoll, magnitudeRoll };
 }

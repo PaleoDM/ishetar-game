@@ -79,27 +79,18 @@ export function moveCost(moveType: MoveType, kind: TerrainKind): number {
   return row[kind] ?? Infinity;
 }
 
-/** D-051 level-gap multiplier from rules.json `xp.levelGap`. */
-export function levelGapMultiplier(heroLevel: number, enemyLevel: number): number {
-  const rows = campaign().tuning.xp.levelGap;
-  const gap = heroLevel - enemyLevel;
-  for (const r of rows) if (gap <= r.gapAtMost) return r.multiplier;
-  return rows[rows.length - 1]?.multiplier ?? 1;
+/** XP a hero at `level` needs to reach the next level (D-207: 50 for level 2, then 100 each). */
+export function xpToNext(level: number): number {
+  const x = campaign().tuning.xp;
+  return level <= 1 ? x.firstLevel : x.perLevel;
 }
 
-/**
- * XP value X(L) of an enemy (power-curve.md §12.2): the monster's own `xpValue`, else
- * rules.json `xp.valueByEnemyLevel` at its level (the last entry for levels past the end).
- */
-export function enemyXpValue(monster: MonsterDef | null, level: number): number {
-  if (monster?.xpValue !== undefined) return monster.xpValue;
-  const t = campaign().tuning.xp.valueByEnemyLevel;
-  if (!t.length) return 1;
-  return t[Math.min(Math.max(level, 1), t.length) - 1];
-}
+/** Whether an enemy is so far below a hero that it gives that hero no XP (D-207: three levels or more). */
+export const tooWeakForXp = (heroLevel: number, enemyLevel: number): boolean => heroLevel - enemyLevel >= campaign().tuning.xp.noXpLevelGap;
 
-/** Kill-bonus multiplier by role (power-curve.md §12.2): the monster's own, else by AI profile, else 1. */
-export function killBonusMultiplier(monster: MonsterDef): number {
-  if (monster.killBonusMultiplier !== undefined) return monster.killBonusMultiplier;
-  return campaign().tuning.xp.killBonusByProfile[monster.profile] ?? 1;
+/** The value of a ramp (D-212) in a round: linear from `from` in round 1 to `to` in the commit round, then flat. */
+export function rampAt(r: { from: number; to: number }, round: number): number {
+  const commit = campaign().tuning.ai.aggression.commitRound;
+  const t = Math.min(1, Math.max(0, (round - 1) / (commit - 1)));
+  return t >= 1 ? r.to : r.from + (r.to - r.from) * t;
 }

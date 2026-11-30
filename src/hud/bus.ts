@@ -39,8 +39,12 @@ export interface HudPartyMember {
   knockedOut: boolean;
   /** True for the unit whose turn it is (battle only). */
   active?: boolean;
-  /** XP toward the next level (D-051). Shown when present. */
+  /** XP toward the next level (D-207). Shown when present. During a battle it can pass `xpMax`: the level comes after the fight (D-208). */
   xp?: number;
+  /** What the next level costs (50 for level 2, then 100). */
+  xpMax?: number;
+  /** Behind the party's top level, so earning half again as much XP (D-207). */
+  catchUp?: boolean;
 }
 
 export interface HudTurnEntry {

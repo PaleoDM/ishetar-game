@@ -86,47 +86,56 @@
       "monster": "spined-devil",
       "x": 11,
       "y": 24,
-      "tag": "spined-devil"
+      "tag": "spined-devil",
+      "dropChance": 0.5
     },
     {
       "monster": "lemure",
       "x": 7,
-      "y": 16
+      "y": 16,
+      "dropChance": 0.1
     },
     {
       "monster": "lemure",
       "x": 9,
-      "y": 14
+      "y": 14,
+      "dropChance": 0.1
     },
     {
       "monster": "lemure",
       "x": 13,
-      "y": 14
+      "y": 14,
+      "dropChance": 0.1
     },
     {
       "monster": "lemure",
       "x": 14,
-      "y": 17
+      "y": 17,
+      "dropChance": 0.1
     },
     {
       "monster": "imp",
       "x": 5,
-      "y": 16
+      "y": 16,
+      "dropChance": 0.15
     },
     {
       "monster": "imp",
       "x": 5,
-      "y": 20
+      "y": 20,
+      "dropChance": 0.15
     },
     {
       "monster": "imp",
       "x": 15,
-      "y": 20
+      "y": 20,
+      "dropChance": 0.15
     },
     {
       "monster": "imp",
       "x": 17,
-      "y": 17
+      "y": 17,
+      "dropChance": 0.15
     }
   ],
   "props": [

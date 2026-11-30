@@ -19,7 +19,7 @@
     "abilities": [
       "slam"
     ],
-    "drops": "lemure-drops",
+    "drops": "chapter-1-drops",
     "description": "The lowest of the devils: a slow lump of molten-looking flesh that follows orders and nothing else."
   },
   {
@@ -43,7 +43,7 @@
       "scratch",
       "fire-spit"
     ],
-    "drops": "imp-drops",
+    "drops": "chapter-1-drops",
     "description": "A small flying devil. Darts in, stings, and flits away."
   },
   {
@@ -67,7 +67,7 @@
       "tail-swipe",
       "spine-volley"
     ],
-    "drops": "spined-devil-drops",
+    "drops": "chapter-1-drops",
     "description": "A bristling devil that flings its spines from a distance and lashes with its tail."
   },
   {
@@ -91,7 +91,7 @@
       "bite",
       "poison-spit"
     ],
-    "drops": "death-dog-drops",
+    "drops": "chapter-1-drops",
     "description": "A two-headed hunting hound. Its bite is savage and its spit festers."
   },
   {
@@ -115,7 +115,7 @@
       "bite",
       "fire-breath"
     ],
-    "drops": "hellhound-drops",
+    "drops": "chapter-1-drops",
     "description": "A black hound with a furnace in its throat. Vessan's favourite."
   },
   {
@@ -139,7 +139,7 @@
       "sacred-flame",
       "cure-light-wounds"
     ],
-    "drops": "divine-wisp-drops",
+    "drops": "chapter-1-drops",
     "description": "A spark of Vessan's rotten divinity. It burns what threatens him, and mends its fellows."
   },
   {
@@ -164,7 +164,7 @@
       "hold",
       "poison-spit"
     ],
-    "drops": "divine-wisp-drops",
+    "drops": "chapter-1-drops",
     "description": "What clung to Quetzi: a wisp of her own corrupted divinity. It bolts, holds and spits poison."
   },
   {
@@ -196,7 +196,7 @@
         "slots": 1
       }
     ],
-    "drops": "vessan-drops",
+    "drops": "chapter-1-drops",
     "description": "A celestial left behind so long it rotted. Patient, polite, wrong. Two actions a round."
   },
   {
@@ -219,7 +219,7 @@
     "abilities": [
       "club-smash"
     ],
-    "drops": "ogre-drops",
+    "drops": "chapter-1-drops",
     "description": "A hunting-path ogre with a massive club. Hits hard."
   },
   {
@@ -242,7 +242,7 @@
     "abilities": [
       "crossbow-bolt"
     ],
-    "drops": "ogre-drops",
+    "drops": "chapter-1-drops",
     "description": "A hunting-path ogre with a crude crossbow. Hits from range 3."
   },
   {
@@ -267,7 +267,7 @@
       "hold",
       "shatter"
     ],
-    "drops": "ogre-drops",
+    "drops": "chapter-1-drops",
     "description": "A hunting-path ogre who mutters arcane words: bolts, holds and thunderous bursts."
   },
   {

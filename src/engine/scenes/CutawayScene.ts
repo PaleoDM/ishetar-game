@@ -531,16 +531,17 @@ export class CutawayScene extends Phaser.Scene {
   }
 }
 
-/** "Wren gains 10 XP." -> the "10 XP" part in gold. */
+/** "Wren: +5 hit +4 MP XP" -> every "+5 hit" gain in gold. */
 function xpSegs(xp: string): Seg[] {
-  const m = /(\d+\s*XP)/i.exec(xp);
-  if (!m) return [{ text: xp }];
   const segs: Seg[] = [];
-  if (m.index > 0) segs.push({ text: xp.slice(0, m.index) });
-  segs.push({ text: m[1], color: UiColor.gold });
-  const rest = xp.slice(m.index + m[1].length);
-  if (rest) segs.push({ text: rest });
-  return segs;
+  let at = 0;
+  for (const m of xp.matchAll(/\+\d+ [A-Za-z-]+/g)) {
+    if (m.index > at) segs.push({ text: xp.slice(at, m.index) });
+    segs.push({ text: m[0], color: UiColor.gold });
+    at = m.index + m[0].length;
+  }
+  if (at < xp.length) segs.push({ text: xp.slice(at) });
+  return segs.length ? segs : [{ text: xp }];
 }
 
 /** { name: "Slowed", turns: 2 } -> { text: "Slowed (2 turns)", icon }. */

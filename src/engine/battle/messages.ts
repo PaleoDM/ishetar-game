@@ -2,7 +2,7 @@
  * Battle message lines for the one box (D-060, D-061). Promoted from the prototype; reads names
  * from content. Whatever a cutaway already showed is left out of the map's lines.
  */
-import { getAbility, getCondition, getItem, getZone } from '../../campaign';
+import { getAbility, getCondition, getGear, getItem, getZone } from '../../campaign';
 import type { ActionResult, TargetResult } from '../../rules';
 import { textOf } from '../text';
 
@@ -83,10 +83,16 @@ export function targetLines(actorName: string, t: TargetResult): string[] {
   return out;
 }
 
-export function xpLines(xp: { unitId: string; amount: number }[], nameOf: (id: string) => string): string[] {
-  const per = new Map<string, number>();
-  for (const a of xp) per.set(a.unitId, (per.get(a.unitId) ?? 0) + a.amount);
-  return [...per].filter(([, n]) => n > 0).map(([id, n]) => textOf('battle.xp', { name: nameOf(id), xp: n }));
+/** One line per hero, with every gain and its reason: "Vicas: +5 hit +4 Ki +5 kill XP" (D-207). */
+export function xpLines(xp: { unitId: string; amount: number; label: string }[], nameOf: (id: string) => string): string[] {
+  const per = new Map<string, string[]>();
+  for (const a of xp) if (a.amount > 0) per.set(a.unitId, [...(per.get(a.unitId) ?? []), `+${a.amount} ${a.label}`]);
+  return [...per].map(([id, gains]) => textOf('battle.xp', { name: nameOf(id), gains: gains.join(' ') }));
+}
+
+/** Once-a-battle gear that took effect (Ambusher's Ring, Healer's Pendant, Wardstone, Bloodstone). */
+export function gearLines(r: Pick<ActionResult, 'gear'>, nameOf: (id: string) => string): string[] {
+  return r.gear.map((p) => textOf(`battle.gear-${p.kind}`, { name: nameOf(p.unitId), gear: getGear(p.gearId).name, amount: p.amount }));
 }
 
 export function levelUpLines(r: Pick<ActionResult, 'levelUps'>): string[] {
@@ -120,6 +126,7 @@ export function messagesFor(r: ActionResult, nameOf: (id: string) => string, sho
   }
   for (const id of r.userLost) out.push(textOf('battle.cond-removed', { name: r.actorName, condition: condName(id) }));
   for (const c of r.userGained) out.push(textOf('battle.cond-applied', { name: r.actorName, condition: condName(c.id), turns: turnsText(c.turns) }));
+  out.push(...gearLines(r, nameOf));
   if (!xpShown) out.push(...xpLines(r.xp, nameOf));
   out.push(...levelUpLines(r));
   return out;

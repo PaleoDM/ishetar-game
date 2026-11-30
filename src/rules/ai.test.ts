@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { alertRange, chooseAction, createBattle, findPath, createRng, manhattan, newHeroProgress, previewAbility, remember, resolveAction, runEnemyTurn, scriptedRng, startNextTurn } from './index';
+import { chooseAction, createBattle, findPath, createRng, manhattan, newHeroProgress, previewAbility, remember, resolveAction, runEnemyTurn, scriptedRng, startNextTurn } from './index';
+import { tuning, rampAt } from '../campaign';
 import { arena, ember, gloom, hero } from './testkit';
 import type { Unit } from './types';
 
@@ -19,11 +20,12 @@ describe('enemy AI: profiles', () => {
     }
   });
 
-  it('a Brute charges: with a hero 5 tiles away it closes to melee and claws', () => {
+  it('a committed Brute charges: with a hero 5 tiles away it closes to melee and claws', () => {
     for (const seed of seeds) {
       const wren = hero('wren', 2, 4);
       const g = gloom('g', 7, 4);
       const s = arena([wren, g]);
+      s.round = 4; // committed (D-212): in round 1 it would only close part of the way
       const c = chooseAction(s, 'g', createRng(seed));
       expect(c.ability).toBe('claw');
       expect(c.moveTo && manhattan(c.moveTo, wren)).toBe(1);
@@ -176,57 +178,55 @@ describe('enemy AI: friendly fire', () => {
   });
 });
 
-describe('enemy AI: the original\'s aggression rule (D-196)', () => {
-  it('an enemy holds its ground while no hero is inside the aggression range', () => {
-    const s = arena([hero('wren', 0, 0), gloom('g', 11, 8)], 16, 12);
-    const c = chooseAction(s, 'g', createRng(1));
-    expect(c.idle).toBe(true);
-    expect(c.action).toEqual({ type: 'wait' });
-    expect(c.moveTo).toBeNull();
+describe('enemy AI: escalating aggression (D-212)', () => {
+  const field = (round: number) => {
+    const s = arena([hero('wren', 0, 4), gloom('g', 20, 4)], 24, 9);
+    s.round = round;
+    return s;
+  };
+
+  it('every round it closes in a bigger share of its Move: 3, 4, 5, then all 6 squares', () => {
+    const steps = [1, 2, 3, 4, 5, 9].map((round) => {
+      const s = field(round);
+      const c = chooseAction(s, 'g', createRng(1));
+      expect(c.idle).toBe(false);
+      return manhattan(c.moveTo as { x: number; y: number }, s.units[1]);
+    });
+    expect(steps).toEqual([3, 4, 5, 6, 6, 6]);
   });
 
-  it('the range is 6 squares in round 1 and grows by 1 every round, checked fresh each turn', () => {
-    const s = arena([hero('wren', 0, 0), gloom('g', 9, 4)], 16, 12);
-    expect(manhattan(s.units[0], s.units[1])).toBe(13);
-    s.round = 1;
-    expect(alertRange(s)).toBe(6);
-    s.round = 3;
-    expect(alertRange(s)).toBe(8);
-    expect(chooseAction(s, 'g', createRng(1)).idle).toBe(true);
-    s.round = 8;
-    expect(alertRange(s)).toBe(13);
-    expect(chooseAction(s, 'g', createRng(1)).idle).toBe(false);
-    s.round = 3; // nothing latched: out of range again, it holds again
-    expect(chooseAction(s, 'g', createRng(1)).idle).toBe(true);
+  it('early on a cunning Hunter keeps out of the party\'s reach; by round 4 it commits and spits', () => {
+    const at = (round: number) => {
+      const s = arena([hero('wren', 2, 4), ember('e', 11, 4)], 16, 9);
+      s.round = round;
+      return chooseAction(s, 'e', createRng(2));
+    };
+    const early = at(1);
+    expect(early.ability).toBeNull();
+    expect(manhattan(early.moveTo as { x: number; y: number }, { x: 2, y: 4 })).toBeGreaterThanOrEqual(8); // the hero reaches 7: 6 to walk and 1 to strike
+    const bold = at(4);
+    expect(bold.ability).toBe('cinder-spit');
   });
 
-  it('exactly 6 squares away acts in round 1, 7 does not', () => {
-    const near = arena([hero('wren', 0, 0), gloom('g', 6, 0)], 16, 12);
-    near.round = 1;
-    expect(chooseAction(near, 'g', createRng(1)).idle).toBe(false);
-    const far = arena([hero('wren', 0, 0), gloom('g', 7, 0)], 16, 12);
-    far.round = 1;
-    expect(chooseAction(far, 'g', createRng(1)).idle).toBe(true);
+  it('the weight on safety falls and the pull toward the party rises, round by round', () => {
+    const a = tuning().ai.aggression;
+    const rounds = [1, 2, 3, 4, 5];
+    const safety = rounds.map((r) => rampAt(a.safety, r));
+    const approach = rounds.map((r) => rampAt(a.approach, r));
+    for (let i = 1; i < rounds.length; i++) {
+      expect(safety[i]).toBeLessThanOrEqual(safety[i - 1]);
+      expect(approach[i]).toBeGreaterThanOrEqual(approach[i - 1]);
+    }
+    expect(safety[0]).toBeGreaterThan(safety[3]);
+    expect(approach[3]).toBeGreaterThan(approach[0]);
+    expect(safety[4]).toBe(safety[3]); // committed: it stops changing
   });
-
-  it('being attacked wakes nobody: a pack mate out of range still holds its ground', () => {
-    const wren = hero('wren', 0, 0);
-    const near = ember('near', 4, 0);
-    const far = gloom('far', 14, 10);
-    const s = arena([wren, near, far], 16, 12);
-    s.round = 1;
-    const r = resolveAction(s, 'wren', { type: 'ability', abilityId: 'frost-lance', target: near }, scriptedRng([1, 1]));
-    expect(r.ok).toBe(true);
-    expect(near.ai.lastHitBy).toBe('wren');
-    expect(chooseAction(s, 'far', createRng(2)).idle).toBe(true);
-  });
-
-  it('an engaged enemy never wastes its turn: it advances when nothing is in reach', () => {
+  it('an enemy never wastes its turn: it advances when nothing is in reach', () => {
     for (const seed of seeds) {
       const wren = hero('wren', 1, 1);
       const g = gloom('g', 14, 10);
       const s = arena([wren, g], 16, 12);
-      s.round = 20; // the aggression range now covers the whole map
+      s.round = 1;
       const before = manhattan(g, wren);
       const c = chooseAction(s, 'g', createRng(seed));
       expect(c.idle).toBe(false);
@@ -238,6 +238,7 @@ describe('enemy AI: the original\'s aggression rule (D-196)', () => {
 
   it('walks around a river toward the bridge instead of pressing against the bank', () => {
     const s = createBattle('ridge', newHeroProgress('wren', 3));
+    s.round = 4; // committed: it spends its whole Move
     const wren = s.units[0];
     const g = s.units.find((u) => u.id === 'gloomling-1') as Unit;
     g.x = 9; // east bank, river at x=7..8 (bridge on row 6)

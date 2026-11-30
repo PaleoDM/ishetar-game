@@ -104,19 +104,20 @@
         "rules.xp",
         "manifest.levelCap"
       ],
-      "stamp": "0e8e63d96d98e5",
+      "stamp": "002369a46ba316",
       "screens": [
         [
-          "Heroes earn XP for what they do in a fight. {rules.xp.perLevel} XP is a level, up to level {manifest.levelCap}.",
-          "A hit earns {rules.xp.action.attackHit}, a critical {rules.xp.action.attackCrit}, even a miss earns {rules.xp.action.attackMiss}."
+          "Heroes earn XP for what they do in a fight. An action that works earns {rules.xp.action.works}, and one that misses or is resisted still earns {rules.xp.action.fails}."
         ],
         [
-          "A spell that works earns more: {rules.xp.action.saveFailed} when the target fails its save, {rules.xp.action.savePassed} when it resists, {rules.xp.action.conditionLanded} more for a condition that lands.",
-          "A kill earns a bonus of {rules.xp.killBonus}.",
-          "Healing, boosts and cleansing earn XP too."
+          "Spending MP or Ki earns {rules.xp.action.perPoint} a point, and each extra enemy one attack hits earns {rules.xp.action.perExtraTarget}. No single action earns more than {rules.xp.action.cap}."
         ],
         [
-          "Stronger foes teach more: x{rules.xp.levelGap.0.multiplier} XP from a foe two or more levels above you. Foes well below you teach little or nothing."
+          "When an enemy falls, everyone who helped earns {rules.xp.kill.helper}, or {rules.xp.kill.boss} for a boss.",
+          "Level 2 takes {rules.xp.firstLevel} XP, and every level after it takes {rules.xp.perLevel}, up to level {manifest.levelCap}."
+        ],
+        [
+          "A hero who has fallen behind the party earns extra until they catch up, and the party card shows it. A foe {rules.xp.noXpLevelGap} levels or more below you teaches nothing."
         ]
       ]
     },
@@ -127,7 +128,7 @@
         "items.potion",
         "items.ether"
       ],
-      "stamp": "1a3bc163e74a20",
+      "stamp": "1298601223d957",
       "screens": [
         [
           "At 0 HP a hero is knocked out and cannot act. A knocked-out hero can be healed or revived by an ally's ability or an item.",

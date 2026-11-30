@@ -1,14 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { campaign } from '../campaign';
-import { useSliceCampaign, withTuning } from '../campaign/testing';
+import { useSliceCampaign } from '../campaign/testing';
 import { applyCondition, chooseAction, cleansable, createRng, endTurn, gateError, moveUnit, previewAbility, resolveAction, runEnemyTurn, scriptedRng, validTargets, validateAction } from './index';
-import { arena, boss, gloom, hero, rogue } from './testkit';
+import { arena, gloom, hero, rogue } from './testkit';
 import type { AbilityDef } from '../campaign';
 import type { Action, Unit } from './types';
 
 afterEach(() => {
   delete campaign().abilities['test-reveal'];
-  delete campaign().monsters.gloomling.xpValue;
   useSliceCampaign();
 });
 
@@ -34,14 +33,14 @@ describe('cleanse (5.3.3)', () => {
     expect(r.summary).toContain('cleansed of Slowed');
   });
 
-  it('earns cleanse XP per condition removed from an ally, scaled like heal XP', () => {
+  it('a cleanse that removes a condition from an ally is an action that works (D-207)', () => {
     const w = hero('wren', 3, 4, { abilities: ['test-restoration'] });
     const ally = hero('ally', 4, 4);
     applyCondition(ally, 'poisoned', 3, false, 2);
-    const g = gloom('g', 9, 8); // level 2: gap 1 -> x0.5
+    const g = gloom('g', 9, 8);
     const s = arena([w, ally, g]);
     const r = resolveAction(s, 'wren', ability('test-restoration', ally), scriptedRng([]));
-    expect(r.xp).toEqual([expect.objectContaining({ unitId: 'wren', amount: 3, reason: 'action' })]); // 6 * 0.5
+    expect(r.xp[0]).toMatchObject({ unitId: 'wren', amount: 5, reason: 'action', label: 'buff' });
   });
 
   it('an item cleanse (Antidote) removes only the listed condition, and is refused when there is none', () => {
@@ -252,53 +251,5 @@ describe('Steady Hands (5.3.5)', () => {
       }
       expect(s.turn?.acted).toBe(true);
     }
-  });
-});
-
-describe('XP by enemy level and role kill bonus (5.3.6)', () => {
-  it('multiplies action XP by X(L) of the enemy, on top of the level-gap multiplier', () => {
-    withTuning({ xp: { valueByEnemyLevel: [1, 2, 3] } as never });
-    const w = hero('wren', 3, 4);
-    const g = gloom('g', 4, 4, { hp: 60, maxHp: 60 }); // level 2: X = 2; gap 1: x0.5
-    const s = arena([w, g]);
-    const r = resolveAction(s, 'wren', ability('blade', g), scriptedRng([15, 2]));
-    expect(r.xp).toEqual([expect.objectContaining({ amount: 10, reason: 'action' })]); // 10 * 0.5 * 2
-  });
-
-  it('a monster own xpValue overrides the table', () => {
-    withTuning({ xp: { valueByEnemyLevel: [1, 2, 3] } as never });
-    campaign().monsters.gloomling.xpValue = 4;
-    const w = hero('wren', 3, 4);
-    const g = gloom('g', 4, 4, { hp: 60, maxHp: 60 });
-    const r = resolveAction(arena([w, g]), 'wren', ability('blade', g), scriptedRng([15, 2]));
-    expect(r.xp[0].amount).toBe(20);
-  });
-
-  it('kill bonus scales by the role multiplier and by X(L)', () => {
-    withTuning({ xp: { valueByEnemyLevel: [1, 1, 1.5], killBonusByProfile: { boss: 4 } } as never });
-    const w = hero('wren', 3, 4);
-    const b = boss('b', 4, 4, { hp: 1 }); // level 3 boss: gap 0
-    const s = arena([w, b]);
-    const r = resolveAction(s, 'wren', ability('blade', b), scriptedRng([15, 2]));
-    const kill = r.xp.find((x) => x.reason === 'kill');
-    expect(kill?.amount).toBe(180); // 30 * 4 * 1.5
-    expect(r.xp.find((x) => x.reason === 'action')?.amount).toBe(15); // 10 * 1.5
-  });
-
-  it('heal XP is measured against the highest-level living enemy', () => {
-    withTuning({ xp: { valueByEnemyLevel: [1, 3, 3] } as never });
-    const w = hero('wren', 3, 4);
-    w.abilities = ['guard'];
-    const g = gloom('g', 9, 8); // reference: level 2, X = 3, gap 1: 0.5
-    const s = arena([w, g]);
-    const r = resolveAction(s, 'wren', { type: 'ability', abilityId: 'guard' }, scriptedRng([]));
-    expect(r.xp).toEqual([expect.objectContaining({ amount: 9 })]); // buffApplied 6 * 0.5 * 3
-  });
-
-  it('with the slice defaults nothing moves: X = 1 and no role bonus', () => {
-    const w = hero('wren', 3, 4);
-    const g = gloom('g', 4, 4, { hp: 60, maxHp: 60 });
-    const r = resolveAction(arena([w, g]), 'wren', ability('blade', g), scriptedRng([15, 2]));
-    expect(r.xp[0].amount).toBe(5);
   });
 });
