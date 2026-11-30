@@ -37,6 +37,25 @@ Only one verify runs at a time per working tree (agents share it): a second one 
 
 `--quick` runs step 1 only. A step that crashes fails the run even when it is report-only: a broken gate must never look green.
 
+## The field and battle-map checks (Phase 4d)
+
+`npm run validate-content` also runs `src/campaign/checks.ts` on Ishetar, and `src/campaign/checks.test.ts` shows each check passing good data and failing bad data. Every allowed exception names its decision: `ISHETAR_SHOW_ALLOWED=1 npm run validate-content ishetar` lists them.
+
+| Check | What fails |
+|---|---|
+| walk-on (notes 17, 28) | a world-map place that starts from a `step` beside the art, or an `interact` or `approach` trigger, instead of an `enter` trigger on a map `location` |
+| hides-hero (note 16) | solid art that reaches over a square the party can walk on, so it would draw over the hero. Art on a location, or not solid, draws under the hero and is fine |
+| exits (note 38) | an arrival in Ishetar from the world map at any gate but the one the party left by (`EXIT_PAIRS`: the north gate); a way out away from that gate |
+| terrain-port (note 37) | a Chapter 1 battle map whose open, difficult or blocked squares differ from `tools/original-ref/grids/*.json` inside the window `TERRAIN_PORTS` records (mirrors `tools/art-tiles/battlemaps.py`). Allowed: the gate's new top rows, the den's two new rows, the shrine's rearranged columns, the maple's (22,0), all D-203 |
+| reachability (note 37) | a hero start with no ground path to within reach of an enemy start |
+| starting-gap (note 23) | an enemy that can move (its own movement type, round the heroes) and then hit a hero on its first turn, unless the encounter says `ambush: true` with a decision in `AMBUSH_DECISIONS` (the maple, D-203) |
+| portraits (notes 9, 25) | a line whose `portrait` isn't in `approved-portraits.json`. The engine also drops any unapproved portrait at run time, so those speakers talk with none |
+| checkpoints (note 39) | a dev checkpoint with a flag no event sets, or a battle level that isn't its encounter file's party level |
+
+**Phase 5 findings.** Today's Chapter 1 content fails walk-on, hides-hero and exits. They are listed with a `PHASE 5` marker and don't block (`PHASE5_PENDING` in `checks.ts`). As Phase 5 fixes each one, take its check out of that set (the test says when); at the end of Phase 5 the set is empty and they all gate. `ISHETAR_GATE_PHASE5=1 npm run validate-content` shows what would block now.
+
+**The dev scene select (note 39).** In a dev build, `?debug=1` makes the title open a list of the checkpoints in `content/ishetar/dev-checkpoints.json` (first row: the normal save screen), and `?debug=1&at=<checkpoint id>` starts straight at one. Each entry holds its flags, map and spot (or the battle to start) and the party level, so content keeps it current.
+
 ## Review shots of the Chapter 1 battles
 
 `node qa/snap-battles.mjs [encounter-id ...]` (Q-26b) writes each Chapter 1 battle's opening board on the Razr profile, plus a whole-map overview, to `.snaps/q26b/<id>-razr.png` and `<id>-razr-map.png`. Headless, on its own Vite server and a fake clock; it is a review aid, not a gate, and compares nothing.

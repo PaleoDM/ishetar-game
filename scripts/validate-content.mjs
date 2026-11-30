@@ -10,6 +10,12 @@ const contentDir = join(root, 'content');
 const only = process.argv[2];
 
 const { module: compiler } = await runnerImport(join(root, 'src/campaign/compile.ts'), { configFile: false, logLevel: 'error' });
+const { module: checks } = await runnerImport(join(root, 'src/campaign/checks.ts'), { configFile: false, logLevel: 'error' });
+// The original's battle grids (tools/original-ref/grids), for the terrain-port check.
+const refDir = join(root, 'tools', 'original-ref', 'grids');
+const refs = existsSync(refDir) ? Object.fromEntries(readdirSync(refDir).filter((f) => f.endsWith('.json')).map((f) => [f.replace(/\.json$/, ''), JSON.parse(readFileSync(join(refDir, f), 'utf8'))])) : undefined;
+// ISHETAR_GATE_PHASE5=1 makes the checks that wait for Phase 5's content rebuild block like the rest (the switch for the end of Phase 5).
+const gatePhase5 = process.env.ISHETAR_GATE_PHASE5 === '1';
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -58,6 +64,19 @@ for (const id of ids.sort()) {
   // A sound-file music track names a file in audio/files/ (D-152): it must be there.
   const audioBank = (result.campaign ?? result.building)?.audio;
   for (const m of Object.values(audioBank?.music ?? {})) if (m.file && !existsSync(join(contentDir, id, 'audio', 'files', m.file))) errors.push(`audio/music/${m.id}.json file: "${m.file}" is not in audio/files/`);
+  // The field and battle-map checks (src/campaign/checks.ts), on a campaign that compiles. A check that still fails on Chapter 1's current content is
+  // reported with a Phase 5 marker and does not block (checks.PHASE5_PENDING); every other check blocks.
+  const phase5 = [];
+  const allowed = [];
+  const checked = result.campaign ?? result.building;
+  if (!errors.length && checked && !result.stub) {
+    const catalog = packFiles['art/catalog.json'];
+    for (const res of checks.runChecks(checked, { catalog, refs })) {
+      const pending = !gatePhase5 && checks.PHASE5_PENDING.has(res.check);
+      for (const p of res.problems) (pending ? phase5 : errors).push(`${res.check}: ${p.where}: ${p.message}`);
+      for (const a of res.allowed) allowed.push(`${res.check}: ${a.where}: ${a.message}, allowed by ${a.decision}`);
+    }
+  }
   const n = Object.keys(files).length;
   if (errors.length) {
     failed++;
@@ -79,6 +98,14 @@ for (const id of ids.sort()) {
       `✓ ${id}: ${n} files · ${count(c.heroes)} heroes · ${count(c.monsters)} monsters · ${count(c.abilities)} abilities · ${count(c.conditions)} conditions · ` +
         `${count(c.items)} items · ${count(c.encounters)} encounters · ${count(c.maps)} maps · ${c.events.length} events`,
     );
+  }
+  if (phase5.length) {
+    console.log(`    PHASE 5: ${phase5.length} finding${phase5.length === 1 ? '' : 's'} that Phase 5's content rebuild fixes (reported, not blocking):`);
+    for (const p of phase5) console.log(`      PHASE 5 ${p}`);
+  }
+  if (allowed.length && process.env.ISHETAR_SHOW_ALLOWED === '1') {
+    console.log(`    allowed exceptions (${allowed.length}):`);
+    for (const a of allowed) console.log(`      ${a}`);
   }
   // Stand-in art (D-092): one line counting the parts (map, battle, face, portrait) still marked as stand-ins.
   // `placeholder: true` marks every sprite a character has; a list marks only those parts.

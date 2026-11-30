@@ -3,6 +3,7 @@
   "name": "The Old Maple Tree",
   "music": "battle",
   "backdrop": "forest",
+  "ambush": true,
   "legend": {
     "0": "mapleBole00",
     "1": "mapleBole10",
