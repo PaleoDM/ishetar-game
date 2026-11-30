@@ -463,7 +463,7 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(c.encounters['ogre-toll'].heroStarts.map((p) => p.y)).toEqual([21, 21, 21, 21, 21]);
     expect(c.monsters.ogre.abilities).toEqual(['club-smash']);
     expect(c.monsters['ogre-crossbow'].abilities).toEqual(['crossbow-bolt']);
-    expect(c.monsters['ogre-mage'].abilities).toEqual(['arcane-bolt', 'hold', 'ogre-shatter']);
+    expect(c.monsters['ogre-mage'].abilities).toEqual(['arcane-bolt', 'hold', 'shatter']);
     expect(c.abilities['club-smash'].damage).toEqual({ fixed: 0, count: 2, sides: 4 });
     expect(c.abilities['crossbow-bolt']).toMatchObject({ range: 3, damage: { fixed: 0, count: 1, sides: 8 } });
     expect(c.encounters['ogre-toll'].difficulty).toBe('normal');

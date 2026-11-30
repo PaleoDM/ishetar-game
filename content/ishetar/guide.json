@@ -88,7 +88,7 @@
       "watch": [
         "cond"
       ],
-      "stamp": "0a80e0d678dcaa",
+      "stamp": "012695ad0ea2ad",
       "screens": [
         [
           "Conditions last a number of turns. They help or hurt: a boost helps, a harm hurts.",
@@ -148,5 +148,5 @@
     "move-cost": "Some ground costs {hero} less to cross.",
     "crit-range": "{hero} scores a critical on a natural {n} or higher."
   },
-  "heroStamp": "154dc043c3f112"
+  "heroStamp": "0f8a0279d22967"
 }

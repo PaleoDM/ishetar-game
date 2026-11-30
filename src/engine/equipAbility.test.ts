@@ -27,11 +27,11 @@ describe('equipAbility', () => {
     replaceSession(newGameSession(c));
     const az = session.party.find((h) => h.id === 'azrael')!;
     az.level = 6;
-    expect(heroSlots(c.heroes.azrael, az)).toEqual(['psychic-blade', 'hide', 'cunning-strike', 'expose-weakness']);
+    expect(heroSlots(c.heroes.azrael, az)).toEqual(['psychic-dagger', 'hide', 'expose-weakness', 'hamstring']);
     await act('azrael', 'wings-of-dawn');
-    expect(az.equipped).toEqual(['psychic-blade', 'hide', 'cunning-strike', 'wings-of-dawn']);
+    expect(az.equipped).toEqual(['psychic-dagger', 'hide', 'expose-weakness', 'wings-of-dawn']);
     await act('azrael', 'wings-of-dawn'); // already there: unchanged
-    expect(az.equipped).toEqual(['psychic-blade', 'hide', 'cunning-strike', 'wings-of-dawn']);
+    expect(az.equipped).toEqual(['psychic-dagger', 'hide', 'expose-weakness', 'wings-of-dawn']);
   });
 
   it('does nothing for an ability not learned yet, for the free attack, or for a hero off the roster', async () => {
@@ -39,14 +39,14 @@ describe('equipAbility', () => {
     const az = session.party.find((h) => h.id === 'azrael')!;
     az.level = 5;
     await act('azrael', 'wings-of-dawn');
-    await act('azrael', 'psychic-blade');
+    await act('azrael', 'psychic-dagger');
     await act('rowena-not-here', 'wings-of-dawn');
     expect(az.equipped).toEqual([]);
   });
 
   it('fills an empty slot first (a hero with fewer abilities equipped than slots)', () => {
-    const az = { ...newGameSessionHero(), equipped: ['psychic-blade', 'hide'], level: 6 };
-    expect(equipLearned(c.heroes.azrael, az, 'wings-of-dawn')).toEqual(['psychic-blade', 'hide', 'wings-of-dawn']);
+    const az = { ...newGameSessionHero(), equipped: ['psychic-dagger', 'hide'], level: 6 };
+    expect(equipLearned(c.heroes.azrael, az, 'wings-of-dawn')).toEqual(['psychic-dagger', 'hide', 'wings-of-dawn']);
   });
 
   it('is checked at compile time: unknown hero or ability is an error', () => {

@@ -271,14 +271,16 @@ describe('validation errors', () => {
       // guest heroes (Sprigg, Chapter 2) are not part of the five
       const five = Object.values(b.heroes).filter((h) => !h.guest);
       expect(five.map((h) => h.id).sort()).toEqual(['azrael', 'lyra', 'rooker', 'thump', 'vicas']);
-      const abilityCount: Record<string, number> = { vicas: 10, azrael: 10, thump: 10, lyra: 11, rooker: 11 }; // heroes.md: ten, ten, ten, eleven, eleven
+      // D-208: the original's three abilities (two at level 1, the third at level 3), then the level 5+ entries left for the Chapter 2 redesign
+      const abilityCount: Record<string, number> = { vicas: 6, azrael: 7, thump: 7, lyra: 8, rooker: 8 };
       for (const h of five) {
         expect(h.growth).toHaveLength(b.manifest.levelCap);
         expect(h.learnset).toHaveLength(abilityCount[h.id]);
         for (const l of h.learnset) expect(b.abilities[l.abilityId], `${h.id} learns ${l.abilityId}`).toBeDefined();
         expect(h.learnset.filter((l) => l.level === 1).length).toBeGreaterThanOrEqual(2); // slot 1 and one more at level 1 (the original's pairs, D-147)
         expect(b.abilities[h.learnset[0].abilityId].cost).toBe(0); // slot 1 is the free attack (D-048)
-        for (let i = 1; i < h.growth.length; i++) expect(h.growth[i].maxHp).toBeGreaterThan(h.growth[i - 1].maxHp);
+        // HP rises every level through level 5 (the original's tables) and again through 6 to 10; the level 5 to 6 step belongs to the Chapter 2 redesign
+        for (let i = 1; i < h.growth.length; i++) if (i !== 5) expect(h.growth[i].maxHp).toBeGreaterThan(h.growth[i - 1].maxHp);
       }
       expect(b.heroes.lyra.moveType).toBe('armored');
       expect(b.heroes.azrael.moveType).toBe('skirmisher');

@@ -61,23 +61,23 @@
   "party": [
     {
       "hero": "vicas",
-      "level": 1
+      "level": 2
     },
     {
       "hero": "azrael",
-      "level": 1
+      "level": 2
     },
     {
       "hero": "lyra",
-      "level": 1
+      "level": 2
     },
     {
       "hero": "thump",
-      "level": 1
+      "level": 2
     },
     {
       "hero": "rooker",
-      "level": 1
+      "level": 2
     }
   ],
   "enemies": [

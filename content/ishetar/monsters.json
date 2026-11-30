@@ -8,16 +8,16 @@
     "moveType": "foot",
     "art": "lemure",
     "stats": {
-      "maxHp": 7,
+      "maxHp": 5,
       "maxMana": 0,
-      "attack": 4,
-      "defense": 11,
-      "magic": 11,
+      "attack": 3,
+      "defense": 12,
+      "magic": 10,
       "resilience": 0,
-      "speed": 1
+      "speed": 0
     },
     "abilities": [
-      "lemure-fist"
+      "slam"
     ],
     "drops": "lemure-drops",
     "description": "The lowest of the devils: a slow lump of molten-looking flesh that follows orders and nothing else."
@@ -31,17 +31,17 @@
     "moveType": "flying",
     "art": "imp",
     "stats": {
-      "maxHp": 7,
+      "maxHp": 8,
       "maxMana": 0,
-      "attack": 5,
+      "attack": 4,
       "defense": 12,
-      "magic": 12,
-      "resilience": 0,
-      "speed": 4
+      "magic": 11,
+      "resilience": 1,
+      "speed": 2
     },
     "abilities": [
-      "imp-scratch",
-      "imp-fire-spit"
+      "scratch",
+      "fire-spit"
     ],
     "drops": "imp-drops",
     "description": "A small flying devil. Darts in, stings, and flits away."
@@ -52,20 +52,20 @@
     "level": 1,
     "profile": "hunter",
     "tier": "cunning",
-    "moveType": "foot",
+    "moveType": "flying",
     "art": "spined-devil",
     "stats": {
-      "maxHp": 12,
+      "maxHp": 22,
       "maxMana": 0,
       "attack": 5,
-      "defense": 11,
-      "magic": 14,
-      "resilience": 1,
-      "speed": 3
+      "defense": 14,
+      "magic": 12,
+      "resilience": 3,
+      "speed": 1
     },
     "abilities": [
-      "spined-devil-tail",
-      "spined-devil-volley"
+      "tail-swipe",
+      "spine-volley"
     ],
     "drops": "spined-devil-drops",
     "description": "A bristling devil that flings its spines from a distance and lashes with its tail."
@@ -73,26 +73,23 @@
   {
     "id": "death-dog",
     "name": "Death Dog",
-    "level": 2,
+    "level": 3,
     "profile": "brute",
     "tier": "instinct",
     "moveType": "foot",
     "art": "death-dog",
     "stats": {
-      "maxHp": 24,
+      "maxHp": 12,
       "maxMana": 6,
       "attack": 5,
       "defense": 12,
-      "magic": 11,
-      "resilience": 0,
+      "magic": 10,
+      "resilience": 1,
       "speed": 2
     },
     "abilities": [
-      "death-dog-bite",
+      "bite",
       "poison-spit"
-    ],
-    "immune": [
-      "poisoned"
     ],
     "drops": "death-dog-drops",
     "description": "A two-headed hunting hound. Its bite is savage and its spit festers."
@@ -100,26 +97,23 @@
   {
     "id": "hellhound",
     "name": "Hellhound",
-    "level": 2,
+    "level": 3,
     "profile": "brute",
     "tier": "instinct",
     "moveType": "foot",
     "art": "hellhound",
     "stats": {
-      "maxHp": 32,
-      "maxMana": 9,
+      "maxHp": 18,
+      "maxMana": 6,
       "attack": 6,
-      "defense": 12,
-      "magic": 14,
-      "resilience": 0,
+      "defense": 13,
+      "magic": 12,
+      "resilience": 2,
       "speed": 3
     },
     "abilities": [
-      "hellhound-bite",
-      "hellhound-fire-breath"
-    ],
-    "immune": [
-      "burning"
+      "bite",
+      "fire-breath"
     ],
     "drops": "hellhound-drops",
     "description": "A black hound with a furnace in its throat. Vessan's favourite."
@@ -134,16 +128,16 @@
     "art": "divine-wisp",
     "stats": {
       "maxHp": 6,
-      "maxMana": 10,
-      "attack": 3,
-      "defense": 11,
-      "magic": 14,
+      "maxMana": 6,
+      "attack": 2,
+      "defense": 10,
+      "magic": 12,
       "resilience": 2,
       "speed": 2
     },
     "abilities": [
-      "wisp-sacred-flame",
-      "divine-wisp-mend"
+      "sacred-flame",
+      "cure-light-wounds"
     ],
     "drops": "divine-wisp-drops",
     "description": "A spark of Vessan's rotten divinity. It burns what threatens him, and mends its fellows."
@@ -157,7 +151,7 @@
     "moveType": "flying",
     "art": "divine-wisp-dark",
     "stats": {
-      "maxHp": 36,
+      "maxHp": 14,
       "maxMana": 14,
       "attack": 3,
       "defense": 11,
@@ -182,13 +176,13 @@
     "moveType": "foot",
     "art": "vessan",
     "stats": {
-      "maxHp": 36,
-      "maxMana": 20,
-      "attack": 6,
+      "maxHp": 28,
+      "maxMana": 15,
+      "attack": 4,
       "defense": 13,
-      "magic": 16,
-      "resilience": 3,
-      "speed": 4
+      "magic": 14,
+      "resilience": 4,
+      "speed": 3
     },
     "abilities": [
       "arcane-bolt",
@@ -208,15 +202,15 @@
   {
     "id": "ogre",
     "name": "Ogre Brute",
-    "level": 1,
+    "level": 2,
     "profile": "brute",
     "tier": "instinct",
     "moveType": "foot",
     "art": "ogre",
     "stats": {
-      "maxHp": 9,
+      "maxHp": 15,
       "maxMana": 0,
-      "attack": 4,
+      "attack": 5,
       "defense": 11,
       "magic": 8,
       "resilience": 1,
@@ -231,13 +225,13 @@
   {
     "id": "ogre-crossbow",
     "name": "Ogre Hunter",
-    "level": 1,
+    "level": 2,
     "profile": "hunter",
     "tier": "cunning",
     "moveType": "foot",
     "art": "ogre-crossbow",
     "stats": {
-      "maxHp": 8,
+      "maxHp": 12,
       "maxMana": 0,
       "attack": 4,
       "defense": 12,
@@ -254,24 +248,24 @@
   {
     "id": "ogre-mage",
     "name": "Ogre Shaman",
-    "level": 1,
+    "level": 2,
     "profile": "caster",
     "tier": "cunning",
     "moveType": "foot",
     "art": "ogre-mage",
     "stats": {
-      "maxHp": 7,
-      "maxMana": 5,
+      "maxHp": 10,
+      "maxMana": 8,
       "attack": 3,
       "defense": 10,
-      "magic": 12,
+      "magic": 11,
       "resilience": 3,
       "speed": 2
     },
     "abilities": [
       "arcane-bolt",
       "hold",
-      "ogre-shatter"
+      "shatter"
     ],
     "drops": "ogre-drops",
     "description": "A hunting-path ogre who mutters arcane words: bolts, holds and thunderous bursts."
