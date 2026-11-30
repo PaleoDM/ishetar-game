@@ -63,6 +63,14 @@ const shown = (id: string, map = 'ishetar-town') => {
   return !e.when || evalCondition(e.when, session);
 };
 const saidHas = (text: string) => said.some((s) => s.includes(text));
+/** Hrothgar's opener for the current set, then his menu closed at once. */
+async function hrothgarSays(r: StoryRunner, line: string) {
+  said.length = 0;
+  answers = [4];
+  await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'hrothgar' });
+  expect(saidHas(line), 'hrothgar').toBe(true);
+  expect(saidHas('show those demons what ya got')).toBe(true);
+}
 /** A named spot of the town as the test host's warp string. */
 const spotAt = (name: string, map = 'ishetar-town') => `${map} ${c.maps[map].spots[name].x},${c.maps[map].spots[name].y}`;
 
@@ -139,8 +147,18 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
       await r.fire({ on: 'interact', map: 'ishetar-town', entity: id });
       expect(saidHas(line), id).toBe(true);
     }
-    expect(shown('maple-tree', 'world-map')).toBe(true); // the maple stands on the world map now, not in town
+    // the maple is a place on the world map (a location the party walks onto), not an entity to press and not in town
+    expect(c.maps['world-map'].locations.map((l) => l.id)).toEqual(['ishetar', 'ogres', 'shrine', 'red-vale', 'den', 'maple']);
     expect(c.maps['ishetar-town'].entities.some((e) => e.id === 'maple-tree')).toBe(false);
+    // the east guard stands IN the east gate's opening (the wall's gap is at 26,12) in every set, and Sombra stands in front of the library (notes 1, 15)
+    const where = (id: string) => c.maps['ishetar-town'].entities.find((e) => e.id === id)!.at;
+    expect(where('guard-east')).toEqual({ x: 25, y: 12 });
+    expect(where('sombra-library')).toEqual({ x: 16, y: 6 });
+    expect(shown('quetzi-bakery')).toBe(false);
+    // Rowena's history first, then she notices the hero (note 2)
+    said.length = 0;
+    await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'rowena-start' });
+    expect(said.map((t) => t.slice(0, 12))).toEqual(['Ishetar is a', 'For centurie', 'Oh Lyra, nic']);
     // Pelor's shrine: rest at once, then Yes saves
     session.party[0].hp = 1;
     answers = [0];
@@ -188,14 +206,15 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(session.flags).toMatchObject({ gate_cleared: true, plea_heard: true });
 
     // 4. Ishetar after the gate: everyone has their new lines, at the original's places
-    expect(shown('rowena-start') && shown('meris') && shown('guard-north-2') && shown('guard-east-2') && shown('baker')).toBe(true);
-    expect(shown('guard-north') || shown('guard-east')).toBe(false);
+    expect(shown('rowena-start') && shown('meris') && shown('guard-north-2') && shown('guard-east') && shown('baker')).toBe(true);
+    expect(shown('guard-north')).toBe(false); // the north guard stands aside; the east guard still blocks the east gate
     expect(shown('hero-vicas-0') && shown('hero-azrael-1') && shown('hero-thump-2') && shown('hero-rooker-3')).toBe(true);
     for (const [id, line] of [
       ['rowena-start', 'Please, travel to the North Gate'],
       ['meris', "My husband took our oldest to pay respects at Old Quetzi's Shrine."],
       ['guard-north-2', 'Steer clear of the Red Vale'],
-      ['guard-east-2', 'The south gate is secure again'],
+      ['guard-east', 'The south gate is secure again'],
+      ['vespa', "No one passed through the Gatekeeper's door today"],
       ['baker', 'He may be surly, but Vicas is the best medic'],
       ['gertrude-start', 'what a terrible fright'],
       ['young-boy', 'Did you really fight those monsters'],
@@ -209,6 +228,7 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
       await r.fire({ on: 'interact', map: 'ishetar-town', entity: id });
       expect(saidHas(line), id).toBe(true);
     }
+    await hrothgarSays(r, 'Well fought! Those blades of yours held up nicely.');
     said.length = 0;
     answers = [3, 4];
     await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'sombra-library' });
@@ -225,20 +245,20 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     await r.fire({ on: 'step', map: 'ishetar-town', x: 14, y: 1 });
     expect(warps.at(-1)).toBe('world-map 5,21');
 
-    // 5. 1A on the world map: the sealed den and the sealed maple say what they are
+    // 5. 1A on the world map: the sealed den and the sealed maple say what they are, each when the party walks onto it
     said.length = 0;
-    await r.fire({ on: 'step', map: 'world-map', x: 15, y: 20 });
+    await r.fire({ on: 'enter', map: 'world-map', location: 'den' });
     expect(saidHas('A powerful stench of fire and brimstone permeates this cave.')).toBe(true);
     expect(battles).toEqual([]);
     said.length = 0;
-    await r.fire({ on: 'interact', map: 'world-map', entity: 'maple-tree' });
+    await r.fire({ on: 'enter', map: 'world-map', location: 'maple' });
     expect(saidHas('its trunk wider than a house')).toBe(true);
     expect(saidHas('It is peaceful here.')).toBe(true);
     expect(battles).toEqual([]);
 
-    // 6. the Hunting Paths: the ogres are required (the bridge stops the party)
+    // 6. the Hunting Paths: the ogres are required (the trail is one square wide where they stand)
     said.length = 0;
-    await r.fire({ on: 'step', map: 'world-map', x: 7, y: 18 });
+    await r.fire({ on: 'enter', map: 'world-map', location: 'ogres' });
     expect(said).toEqual(["These old hunting trails are well worn.", "But that doesn't mean they're safe..."]); // the arrival text stays on the world map
     said.length = 0;
     await fightNext(r, 'ogre-toll');
@@ -246,12 +266,13 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(session.flags.o1_cleared).toBe(true);
     expect(shown('ogre-toll', 'world-map')).toBe(false);
     said.length = 0;
-    await r.fire({ on: 'step', map: 'world-map', x: 6, y: 18 });
-    expect(said).toEqual(['The path is now safe, thanks to you!']);
+    await r.fire({ on: 'enter', map: 'world-map', location: 'ogres' });
+    expect(said).toEqual([]); // the ogres are gone, so their square is silent (note 27)
+    expect(battles).toEqual([]);
 
     // 7. Quetzi's Shrine (1A's end)
     said.length = 0;
-    await r.fire({ on: 'step', map: 'world-map', x: 5, y: 14 });
+    await r.fire({ on: 'enter', map: 'world-map', location: 'shrine' });
     expect(said.map((t) => t.slice(0, 22))).toEqual(['You arrive at the anci', 'It is a sacred place, ']);
     said.length = 0;
     await fightNext(r, 'oracles-shrine');
@@ -261,18 +282,32 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(said.slice(8)).toEqual([
       'Vessan is defeated, and the spirits begin to settle.', 'You touch Quetzi, but her scales are colder than the oncoming winter.', 'She saved me and poppa.',
       'We came to burn her an offering. She kept Vessan from hurting us.', 'We owe her, and you all, everything.', "We've got to get her back to Ishetar, and fast!",
+      'Found a +1 Damage Rune!', // the boss reward, once the screen is back on the world map
     ]);
     expect(session.flags.oracle_cleared).toBe(true);
-    expect(session.runes).toEqual([]); // no rune of resolve
+    expect(session.runes).toEqual(['damage-rune']); // Vessan's boss reward, a fixed point (D-053)
+    expect(saidHas('Found a +1 Damage Rune!')).toBe(true);
     expect(session.flags.ch1_done).toBeUndefined();
     said.length = 0;
-    await r.fire({ on: 'step', map: 'world-map', x: 5, y: 14 });
+    await r.fire({ on: 'enter', map: 'world-map', location: 'shrine' });
     expect(saidHas('The Shrine has been cleansed, thanks to you.')).toBe(true);
+    expect(battles).toEqual([]);
 
     // 8. back in Ishetar with Quetzi (1B): Rowena, the heroes at the well, Sombra opens the den
-    expect(shown('meris')).toBe(false);
+    expect(shown('meris')).toBe(false); // Meris is in set 2 only
+    expect(shown('quetzi-bakery')).toBe(true); // Quetzi's sprite stands at the bakery from set 3, silent
+    said.length = 0;
+    await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'quetzi-bakery' });
+    expect(said).toEqual([]);
     for (const [id, line] of [
       ['rowena-start', 'Azzana has her heating up in the bakery.'],
+      ['baker', 'the poor dear still says she\'s cold'],
+      ['gertrude-start', 'Old Quetzi has watched over this coast'],
+      ['young-boy', 'Is that really a DRAGON'],
+      ['young-girl', 'Now we have to keep Quetzi safe'],
+      ['guard-north-2', 'even old Quetzi!'],
+      ['guard-east', 'Quetzi looked so pale'],
+      ['vespa', "Quetzi stands at the Gatekeeper's door"],
       ['hero-vicas-0', 'I know how bodies work'],
       ['hero-azrael-1', 'Scalp-real'],
       ['hero-thump-2', 'Old Maple Tree as soon as possible'],
@@ -282,19 +317,24 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
       await r.fire({ on: 'interact', map: 'ishetar-town', entity: id });
       expect(saidHas(line), id).toBe(true);
     }
+    await hrothgarSays(r, 'Brought Quetzi home, eh?');
     said.length = 0;
-    await r.fire({ on: 'step', map: 'world-map', x: 15, y: 20 });
+    await r.fire({ on: 'enter', map: 'world-map', location: 'den' });
     expect(battles).toEqual([]);
     expect(saidHas('A powerful stench')).toBe(true); // still sealed until Sombra speaks
     said.length = 0;
+    await r.fire({ on: 'enter', map: 'world-map', location: 'maple' });
+    expect(said).toEqual(['The spirits can mend her, but the ritual needs magical fire. Sombra might know where to find some.']); // Thump (D-217)
+    expect(battles).toEqual([]);
+    said.length = 0;
     answers = [4];
     await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'sombra-library' });
-    expect(said.slice(0, 3)).toEqual(['A corrupted celestial? And they tried to kill Quetzi?', "I don't like this one bit. I'll search our ancient tomes and see if I can help somehow...", 'That cave that reeks of brimstone? Hellhounds. Their hearts burn hot enough to fuel the ritual.']);
+    expect(said.slice(0, 3)).toEqual(['A corrupted celestial? And they tried to kill Quetzi?', "I don't like this one bit. I'll search our ancient tomes and see if I can help somehow...", 'Magic heat. She needs magical heat! A trapper swears that brimstone cave is a hellhound nest. Their hearts are a powerful reagent!']);
     expect(session.flags.den_open).toBe(true);
 
     // 9. the Hellhound Den
     said.length = 0;
-    await r.fire({ on: 'step', map: 'world-map', x: 15, y: 20 });
+    await r.fire({ on: 'enter', map: 'world-map', location: 'den' });
     expect(said).toEqual(['...growl...', 'Something large is hunting you. No, somethings!']); // the cave mouth on the travel map; the heroes' lines wait for the battle map
     said.length = 0;
     await fightNext(r, 'hellhound-den');
@@ -302,12 +342,17 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(session.flags.den_cleared).toBe(true);
     expect(session.bag['hound-heart']).toBe(2);
     said.length = 0;
-    await r.fire({ on: 'step', map: 'world-map', x: 15, y: 20 });
-    expect(saidHas('The path is now safe, thanks to you!')).toBe(true);
+    await r.fire({ on: 'enter', map: 'world-map', location: 'den' });
+    expect(said).toEqual(['The monsters are felled, and all is quiet once more...']);
+    expect(battles).toEqual([]);
+    // between the den and the maple everyone keeps set 3
+    said.length = 0;
+    await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'young-boy' });
+    expect(saidHas('Is that really a DRAGON')).toBe(true);
 
     // 10. the Old Maple Tree: the ritual, the fight, Quetzi wakes
     said.length = 0;
-    await r.fire({ on: 'interact', map: 'world-map', entity: 'maple-tree' });
+    await r.fire({ on: 'enter', map: 'world-map', location: 'maple' });
     expect(said).toEqual([]); // the ritual plays on the battle map
     await fightNext(r, 'maple-tree');
     expect(said).toHaveLength(19);
@@ -320,23 +365,29 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(session.bag['hound-heart']).toBeUndefined();
 
     // 11. Ishetar at the end of the chapter: ch1_done, the original's last lines
-    expect(warps.at(-1)).toBe(spotAt('east-gate'));
-    expect(session.flags).toMatchObject({ ch1_done: true, surgery_done: true, surgery_begun: true });
-    expect(shown('rowena') && shown('rowena-start') === false).toBe(true);
-    expect(shown('hero-vicas-0') || shown('hero-azrael-1') || shown('hero-thump-2') || shown('hero-rooker-3')).toBe(false);
+    expect(warps.at(-1)).toBe(spotAt('north-gate')); // every arrival from the world map lands at the north gate (note 38)
+    expect(session.flags).toMatchObject({ ch1_done: true });
+    expect(shown('quetzi-bakery')).toBe(true);
+    expect(shown('hero-vicas-0') && shown('hero-azrael-1') && shown('hero-thump-2') && shown('hero-rooker-3')).toBe(true);
     for (const [id, line] of [
-      ['rowena', "Rest now, heroes. You've earned it."],
+      ['rowena-start', "Rest now, heroes. You've earned it."],
       ['guard-north-2', 'First the devils, then those hellhounds'],
-      ['guard-east-2', 'The path to the Old Maple Tree should be safe.'],
+      ['guard-east', 'Word is you cleared out a whole pack of hellhounds!'],
       ['baker', 'Free bread for you, anytime.'],
       ['gertrude-start', 'you saved Meris AND her family'],
       ['young-boy', 'You fought HELLHOUNDS'],
       ['young-girl', 'a little dragon'],
+      ['vespa', 'I lit a candle in thanks for each of you.'],
+      ['hero-vicas-0', "Glad these hands are still steady"],
+      ['hero-azrael-1', 'Cut a curse off a coatl'],
+      ['hero-thump-2', 'The spirits at the maple are singing again'],
+      ['hero-rooker-3', 'I\'ve already written to the Red Mantle'],
     ] as const) {
       said.length = 0;
       await r.fire({ on: 'interact', map: 'ishetar-town', entity: id });
       expect(saidHas(line), id).toBe(true);
     }
+    await hrothgarSays(r, 'Hellhound fangs and devil spines... fine materials indeed.');
     said.length = 0;
     session.party[0].hp = 1;
     answers = [0];
@@ -346,18 +397,16 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(services).toEqual(['save']);
     services.length = 0;
     said.length = 0;
-    answers = [3, 4]; // Relearn, then Close: the menu without the old lines
+    answers = [3, 4]; // Relearn, then Close, after her one set-4 line
     await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'sombra-library' });
     expect(services.at(-1)).toBe('relearner');
-    expect(saidHas('corrupted celestial')).toBe(false);
-    // the maple is quiet again, and Chapter 2 starts from here: once the cart sets out the town's Chapter 1 people leave and Keeper Vespa stays where she is
+    expect(saidHas('Quetzi lives, and the hounds are ash.')).toBe(true);
+    expect(saidHas('corrupted celestial? And they')).toBe(false);
+    // the maple is quiet again
     said.length = 0;
-    await r.fire({ on: 'interact', map: 'world-map', entity: 'maple-tree' });
+    await r.fire({ on: 'enter', map: 'world-map', location: 'maple' });
     expect(battles).toEqual([]);
     expect(saidHas('It is peaceful here.')).toBe(true);
-    session.flags.ch2_started = true;
-    expect(shown('baker') || shown('guard-north-2')).toBe(false);
-    expect(shown('vespa')).toBe(true);
 
     // every battle dropped something (D-053)
     expect(drops).toHaveLength(5); // the gate, the ogres, the shrine, the den, the maple
@@ -365,30 +414,38 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(partyMembers().length).toBe(5);
   });
 
-  it('the ogres are required: every way through the neck north stops the party until they are beaten, and Red Vale turns it back', async () => {
+  it('the ogres are required: the trail is one square wide where they stand, their square is a location, and the Red Vale turns the party back once and then blocks', async () => {
     replaceSession(newGameSession(c));
-    for (const x of [5, 7]) {
-      battles.length = 0;
-      await new StoryRunner(host()).fire({ on: 'step', map: 'world-map', x, y: 18 });
-      expect(battles).toEqual(['ogre-toll']);
-    }
+    const wm = c.maps['world-map'];
+    // the one-square neck: rows 17 and 18 have only the path open, so the ogres' square cannot be walked around
+    for (const y of [17, 18]) expect(wm.tiles[y].map((t, x) => (c.terrain[t].kind !== 'blocked' && c.terrain[t].kind !== 'water' && x > 4 && x < 10 ? x : -1)).filter((x) => x >= 0)).toEqual([6]);
+    expect(wm.locations.find((l) => l.id === 'ogres')).toMatchObject({ at: { x: 6, y: 18 }, w: 1, h: 1 });
     battles.length = 0;
-    await new StoryRunner(host()).fire({ on: 'approach', map: 'world-map', entity: 'ogre-toll' });
+    await new StoryRunner(host()).fire({ on: 'enter', map: 'world-map', location: 'ogres' });
     expect(battles).toEqual(['ogre-toll']);
-    session.flags.o1_cleared = true;
+    // no button, no standing beside it: only walking onto the location starts anything
     battles.length = 0;
-    await new StoryRunner(host()).fire({ on: 'step', map: 'world-map', x: 5, y: 18 });
+    for (const t of [{ on: 'interact', map: 'world-map', entity: 'ogre-toll' }, { on: 'approach', map: 'world-map', entity: 'ogre-toll' }, { on: 'step', map: 'world-map', x: 5, y: 18 }] as const) await new StoryRunner(host()).fire(t);
     expect(battles).toEqual([]);
-    // the Red Vale pass turns the party back, and the world map holds the five places and nothing else
+    session.flags.o1_cleared = true;
+    await new StoryRunner(host()).fire({ on: 'enter', map: 'world-map', location: 'ogres' });
+    expect(battles).toEqual([]);
+    // the Red Vale pass: its line shows once, then the pass blocks with no line, and the world map holds the five places and nothing else
     said.length = 0;
     warps.length = 0;
-    await new StoryRunner(host()).fire({ on: 'step', map: 'world-map', x: 9, y: 1 });
+    await new StoryRunner(host()).fire({ on: 'enter', map: 'world-map', location: 'red-vale' });
     expect(said).toEqual(["This pass leads to the Red Vale. It's much too dangerous!"]);
     expect(warps.at(-1)).toBe(spotAt('red-vale-back', 'world-map'));
-    expect(c.maps['world-map'].entities.map((e) => e.id).sort()).toEqual(['den-mouth-rock', 'maple-tree', 'ogre-toll', 'quetzi-shrine', 'red-vale-sign']);
-    // arriving in Ishetar from the map shows the original's lines, then the town's north gate
     said.length = 0;
-    await new StoryRunner(host()).fire({ on: 'step', map: 'world-map', x: 5, y: 23 });
+    await new StoryRunner(host()).fire({ on: 'enter', map: 'world-map', location: 'red-vale' });
+    expect(said).toEqual([]);
+    expect(warps.at(-1)).toBe(spotAt('red-vale-back', 'world-map'));
+    expect(c.maps['world-map'].entities.map((e) => e.id).sort()).toEqual(['den-mouth-rock', 'ogre-toll', 'quetzi-shrine', 'red-vale-sign']);
+    // the old fort and the shrine's platform are gone (notes 18, 22)
+    expect(wm.tiles.flat().some((t) => t.startsWith('fort') || t === 'shrineFloor')).toBe(false);
+    // arriving in Ishetar from the map: walk onto the houses, see the original's lines, then the town's north gate
+    said.length = 0;
+    await new StoryRunner(host()).fire({ on: 'enter', map: 'world-map', location: 'ishetar' });
     expect(said).toEqual(['The village of Ishetar lies ahead.', 'Smoke rises gently from the chimneys. Home.']);
     expect(warps.at(-1)).toBe(spotAt('north-gate'));
     expect(c.npcs.baker.name).toBe('Azzana');
@@ -417,11 +474,11 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     said.length = 0;
     await new StoryRunner(host()).fire({ on: 'interact', map: 'ishetar-town', entity: 'rowena-start' });
     expect(saidHas('Oh Lyra, nice to see you!')).toBe(true);
-    // and they stand through 1A and 1B, then leave at ch1_done
+    // and they stand through 1A, 1B and the end of the chapter
     Object.assign(session.flags, { gate_cleared: true, oracle_cleared: true });
     expect(shown('hero-vicas-0')).toBe(true);
     session.flags.ch1_done = true;
-    expect(shown('hero-vicas-0')).toBe(false);
+    expect(shown('hero-vicas-0')).toBe(true); // set 4 has their lines too
   });
 
   it('a defeat at the gate puts the party back on its feet and starts the fight again, with no added line', async () => {

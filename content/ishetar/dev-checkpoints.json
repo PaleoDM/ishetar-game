@@ -75,7 +75,7 @@
   {
     "id": "town-quetzi-back",
     "name": "Ishetar, Quetzi back",
-    "note": "Set 3 of the town (1B begins): the den is still sealed.",
+    "note": "Set 3 of the town (1B begins): Quetzi stands silent at the bakery, the den is still sealed.",
     "flags": [
       "alarm_sounded",
       "gate_cleared",
@@ -100,6 +100,21 @@
     "level": 3,
     "map": "ishetar-town",
     "spot": "north-gate"
+  },
+  {
+    "id": "world-quetzi-back",
+    "name": "The world map, Quetzi back",
+    "note": "Out of the north gate with the den open: the cave is ahead, and the maple says the ritual needs fire.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open"
+    ],
+    "level": 3,
+    "map": "world-map",
+    "spot": "from-town"
   },
   {
     "id": "battle-den",
@@ -153,7 +168,7 @@
   {
     "id": "town-end",
     "name": "Ishetar, the end of Chapter 1",
-    "note": "Set 4 of the town.",
+    "note": "Set 4 of the town, at the north gate: everyone has their placeholder lines, Quetzi stands at the bakery.",
     "flags": [
       "alarm_sounded",
       "gate_cleared",

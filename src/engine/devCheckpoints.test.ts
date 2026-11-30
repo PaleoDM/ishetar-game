@@ -17,7 +17,7 @@ beforeAll(() => {
 const ids = () => (c.devCheckpoints ?? []).map((d) => d.id);
 
 describe('the checkpoints', () => {
-  it('cover the start, the town after the gate, the world map in 1A, the five battles, the town with Quetzi back (den sealed, den open), after the hounds, and the end', () => {
+  it('cover the start, the town after the gate, the world map in 1A, the five battles, the town with Quetzi back (den sealed, den open), the world map with Quetzi back, after the hounds, and the end', () => {
     expect(ids()).toEqual([
       'start',
       'town-after-gate',
@@ -27,6 +27,7 @@ describe('the checkpoints', () => {
       'battle-shrine',
       'town-quetzi-back',
       'town-den-open',
+      'world-quetzi-back',
       'battle-den',
       'world-after-hounds',
       'battle-maple',

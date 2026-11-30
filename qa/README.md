@@ -52,7 +52,7 @@ Only one verify runs at a time per working tree (agents share it): a second one 
 | portraits (notes 9, 25) | a line whose `portrait` isn't in `approved-portraits.json`. The engine also drops any unapproved portrait at run time, so those speakers talk with none |
 | checkpoints (note 39) | a dev checkpoint with a flag no event sets, or a battle level that isn't its encounter file's party level |
 
-**Phase 5 findings.** Today's Chapter 1 content fails walk-on, hides-hero and exits. They are listed with a `PHASE 5` marker and don't block (`PHASE5_PENDING` in `checks.ts`). As Phase 5 fixes each one, take its check out of that set (the test says when); at the end of Phase 5 the set is empty and they all gate. `ISHETAR_GATE_PHASE5=1 npm run validate-content` shows what would block now.
+**Phase 5 findings.** Phase 5a fixed walk-on, hides-hero and exits, so `PHASE5_PENDING` in `checks.ts` is empty and every check gates. (The set stays as the switch for a check that waits on a later rebuild; `ISHETAR_GATE_PHASE5=1` still forces it.)
 
 **The dev scene select (note 39).** In a dev build, `?debug=1` makes the title open a list of the checkpoints in `content/ishetar/dev-checkpoints.json` (first row: the normal save screen), and `?debug=1&at=<checkpoint id>` starts straight at one. Each entry holds its flags, map and spot (or the battle to start) and the party level, so content keeps it current.
 

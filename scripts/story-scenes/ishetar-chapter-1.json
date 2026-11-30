@@ -61,21 +61,22 @@
     {
       "key": "town-people",
       "title": "The people of Ishetar, before the gate battle",
-      "when": "Walk around town before the gate battle and talk to everyone: Lady Rowena at the mansion, the two gate guards, Azzana the Baker, Gertrude, the Young Boy and Young Girl, Pelor's shrine, and the other four heroes at the well (the hero you chose is the one you walk as).",
+      "when": "Walk around town before the gate battle and talk to everyone: Lady Rowena at the mansion, the two gate guards, Azzana the Baker, Gertrude, the Young Boy and Young Girl, Pelor's shrine, Keeper Vespa in the south-west, and the other four heroes at the well (the hero you chose is the one you walk as).",
       "items": [
-        "event:c1-talk-rowena-start",
-        "event:c1-talk-guard-north",
-        "event:c1-talk-guard-east",
-        "event:c1-talk-baker",
-        "event:c1-talk-gertrude-start",
-        "event:c1-talk-young-boy",
-        "event:c1-talk-young-girl",
+        "event:c1-start-talk-rowena",
+        "event:c1-start-talk-guard-north",
+        "event:c1-start-talk-guard-east",
+        "event:c1-start-talk-baker",
+        "event:c1-start-talk-gertrude",
+        "event:c1-start-talk-boy",
+        "event:c1-start-talk-girl",
+        "event:c1-start-talk-hero-vicas",
+        "event:c1-start-talk-hero-azrael",
+        "event:c1-start-talk-hero-lyra",
+        "event:c1-start-talk-hero-thump",
+        "event:c1-start-talk-hero-rooker",
         "event:c1-shrine-pelor",
-        "event:c1-talk-hero-azrael",
-        "event:c1-talk-hero-lyra",
-        "event:c1-talk-hero-rooker",
-        "event:c1-talk-hero-thump",
-        "event:c1-talk-hero-vicas",
+        "event:c1-vespa-set-1",
         "text:town.rowena",
         "text:town.guard",
         "text:town.shrine",
@@ -89,9 +90,9 @@
     {
       "key": "hrothgar",
       "title": "Hrothgar at the smithy",
-      "when": "Talk to Hrothgar at his smithy, from the very start. His menu follows: Guide, Manage Equipment (the blacksmith) and Close.",
+      "when": "Talk to Hrothgar at his smithy, from the very start. His menu follows: Party, Inventory, Guide and Manage Equipment (the blacksmith), then Close. He has new lines in every later set of the town (below).",
       "items": [
-        "event:c1-hrothgar",
+        "event:c1-start-hrothgar",
         "text:town.hrothgar"
       ]
     },
@@ -100,7 +101,7 @@
       "title": "Sombra at the library",
       "when": "Talk to Sombra at the library beside the mansion, from the very start and before the gate battle. Her menu follows: Relearn and Close. (After the gate battle she has new lines: see below.)",
       "items": [
-        "event:c1-sombra-pre",
+        "event:c1-start-sombra",
         "text:town.sombra"
       ]
     },
@@ -149,21 +150,23 @@
     {
       "key": "gate-town",
       "title": "The people of Ishetar, after the gate battle",
-      "when": "Talk to everyone in town once the gate battle is won: Lady Rowena and Meris at the mansion, the guards, Azzana, Gertrude, the Young Boy and Young Girl, and the four other heroes at the well. The north gate guard now stands aside.",
+      "when": "Talk to everyone in town once the gate battle is won: Lady Rowena and Meris at the mansion, the guards, Azzana, Gertrude, the Young Boy and Young Girl, and the four other heroes at the well. The north gate guard now stands aside. Hrothgar and Keeper Vespa have new lines too.",
       "items": [
         "event:c1-gate-talk-rowena",
-        "event:c1-gate-talk-meris",
         "event:c1-gate-talk-guard-north",
         "event:c1-gate-talk-guard-east",
         "event:c1-gate-talk-baker",
         "event:c1-gate-talk-gertrude",
         "event:c1-gate-talk-boy",
         "event:c1-gate-talk-girl",
+        "event:c1-gate-talk-meris",
         "event:c1-gate-talk-hero-vicas",
-        "event:c1-gate-talk-hero-rooker",
-        "event:c1-gate-talk-hero-lyra",
         "event:c1-gate-talk-hero-azrael",
-        "event:c1-gate-talk-hero-thump"
+        "event:c1-gate-talk-hero-lyra",
+        "event:c1-gate-talk-hero-thump",
+        "event:c1-gate-talk-hero-rooker",
+        "event:c1-gate-hrothgar",
+        "event:c1-vespa-set-2"
       ]
     },
     {
@@ -171,7 +174,7 @@
       "title": "Sombra, after the gate battle",
       "when": "Talk to Sombra at the library after the gate battle, until Quetzi is back in Ishetar. Her menu follows: Relearn and Close.",
       "items": [
-        "event:c1-sombra-gate"
+        "event:c1-gate-sombra"
       ]
     },
     {
@@ -180,28 +183,28 @@
     {
       "key": "world-map",
       "title": "The world map: Ishetar and the Red Vale",
-      "when": "Out the north gate onto the world map. Walking back onto Ishetar's marker shows the village lines and returns to the north gate; the Red Vale pass at the top turns the party back.",
+      "when": "Out the north gate onto the world map. Walking onto Ishetar's houses shows the village lines and returns to the north gate. The Red Vale pass at the top turns the party back, with its line shown once.",
       "items": [
-        "event:c1-leave-road",
-        "event:c1-red-vale-turn"
+        "event:c1-ishetar-enter",
+        "event:c1-red-vale-first",
+        "event:c1-red-vale-blocked"
       ]
     },
     {
       "key": "ogres",
       "title": "The ogres on the Hunting Paths",
-      "when": "Walk the trail north from Ishetar to the neck of the Hunting Paths. The ogres stop the party and the ogre battle begins; it ends with the way forward clear, and the marker afterwards says the path is safe.",
+      "when": "Walk onto the ogres on the Hunting Paths. Their two arrival lines play, then the ogre battle begins; it ends with the way forward clear, and the ogres' square is silent afterwards.",
       "items": [
         "event:c1-ogres",
         "event:c1-o1-intro",
         "event:c1-o1-scene",
-        "event:c1-o1-victory",
-        "event:c1-paths-cleared"
+        "event:c1-o1-victory"
       ]
     },
     {
       "key": "den-sealed",
       "title": "The sealed cave",
-      "when": "Walk to the cave mouth on the world map before Sombra has named the hounds' cave.",
+      "when": "Walk onto the cave mouth on the world map before Sombra has named the hounds' cave.",
       "items": [
         "event:c1-den-sealed"
       ]
@@ -209,21 +212,23 @@
     {
       "key": "maple-sealed",
       "title": "The Old Maple Tree, before the ritual",
-      "when": "Talk to the maple marker on the world map before the hounds' hearts are won (or after the chapter is done).",
+      "when": "Walk onto the maple on the world map in 1A (its quiet lines), after Quetzi is back and before the hounds are dead (Thump's line about the ritual's fire), or after the chapter is done (the quiet lines again).",
       "items": [
-        "event:c1-maple-quiet"
+        "event:c1-maple-quiet",
+        "event:c1-maple-fire"
       ]
     },
     {
       "key": "shrine",
       "title": "Quetzi's Shrine",
-      "when": "Walk to the shrine on the world map. The arrival lines play first. The five heroes speak, Vessan answers, and the shrine battle begins; after the win the family speaks. This ends Chapter 1A. Afterwards the shrine says the shrine is cleansed.",
+      "when": "Walk onto the ruins of Quetzi's Shrine on the world map. The arrival lines play first. The five heroes speak, Vessan answers, and the shrine battle begins; after the win the family speaks and the party finds a +1 Damage Rune. This ends Chapter 1A. Afterwards the shrine says the shrine is cleansed.",
       "items": [
         "event:c1-oracle-go",
         "event:c1-b3-intro",
         "event:c1-b3-scene",
         "event:c1-b3-victory",
-        "event:c1-oracle-cleared"
+        "event:c1-oracle-cleared",
+        "text:rune."
       ]
     },
     {
@@ -232,14 +237,22 @@
     {
       "key": "quetzi-town",
       "title": "The town with Quetzi in the bakery",
-      "when": "Back in Ishetar after Quetzi's Shrine. Lady Rowena and the four heroes at the well talk about Quetzi.",
+      "when": "Back in Ishetar after Quetzi's Shrine, until the chapter is done (the stretch between the den and the maple keeps these lines). Everyone has a new line, and Quetzi stands silent at the bakery.",
       "items": [
         "event:c1-quetzi-talk-rowena",
+        "event:c1-quetzi-talk-guard-north",
+        "event:c1-quetzi-talk-guard-east",
+        "event:c1-quetzi-talk-baker",
+        "event:c1-quetzi-talk-gertrude",
+        "event:c1-quetzi-talk-boy",
+        "event:c1-quetzi-talk-girl",
         "event:c1-quetzi-talk-hero-vicas",
-        "event:c1-quetzi-talk-hero-rooker",
-        "event:c1-quetzi-talk-hero-lyra",
         "event:c1-quetzi-talk-hero-azrael",
-        "event:c1-quetzi-talk-hero-thump"
+        "event:c1-quetzi-talk-hero-lyra",
+        "event:c1-quetzi-talk-hero-thump",
+        "event:c1-quetzi-talk-hero-rooker",
+        "event:c1-quetzi-hrothgar",
+        "event:c1-vespa-set-3"
       ]
     },
     {
@@ -247,13 +260,13 @@
       "title": "Sombra and the hounds' hearts",
       "when": "Talk to Sombra once Quetzi is back in Ishetar. She names the hellhounds' cave, which opens it. Her menu follows.",
       "items": [
-        "event:c1-sombra-quetzi"
+        "event:c1-quetzi-sombra"
       ]
     },
     {
       "key": "den",
       "title": "The Hellhound Den",
-      "when": "Walk to the cave mouth on the world map after Sombra's word. The wilderness growls, the heroes speak, and the den battle begins; the heroes take the hounds' hearts. Afterwards the cave says the path is safe.",
+      "when": "Walk onto the cave mouth on the world map after Sombra's word. The wilderness growls, the heroes speak, and the den battle begins; the heroes take the hounds' hearts. Afterwards the cave says all is quiet.",
       "items": [
         "event:c1-den-enter",
         "event:c1-b2-intro",
@@ -265,7 +278,7 @@
     {
       "key": "maple",
       "title": "The Old Maple Tree: the ritual",
-      "when": "Talk to the maple marker on the world map once the hearts are won. The ritual, the shadows rise, and the maple battle begins; after the win Quetzi wakes and the party is back inside Ishetar's east gate. This ends Chapter 1.",
+      "when": "Walk onto the maple on the world map once the hearts are won. The ritual, the shadows rise, and the maple battle begins; after the win Quetzi wakes and the party is back in Ishetar by the north gate. This ends Chapter 1.",
       "items": [
         "event:c1-maple-ritual",
         "event:c1-maple-intro",
@@ -279,7 +292,7 @@
     {
       "key": "end-town",
       "title": "The people of Ishetar, at the end of the chapter",
-      "when": "Talk to everyone in town after the maple battle: Lady Rowena, the guards, Azzana, Gertrude, the Young Boy and Young Girl.",
+      "when": "Talk to everyone in town after the maple battle: Lady Rowena, the guards, Azzana, Gertrude, the Young Boy and Young Girl, Hrothgar, Keeper Vespa and the four other heroes at the well. Quetzi stands silent at the bakery.",
       "items": [
         "event:c1-end-talk-rowena",
         "event:c1-end-talk-guard-north",
@@ -287,13 +300,20 @@
         "event:c1-end-talk-baker",
         "event:c1-end-talk-gertrude",
         "event:c1-end-talk-boy",
-        "event:c1-end-talk-girl"
+        "event:c1-end-talk-girl",
+        "event:c1-end-talk-hero-vicas",
+        "event:c1-end-talk-hero-azrael",
+        "event:c1-end-talk-hero-lyra",
+        "event:c1-end-talk-hero-thump",
+        "event:c1-end-talk-hero-rooker",
+        "event:c1-end-hrothgar",
+        "event:c1-vespa-set-4"
       ]
     },
     {
       "key": "end-shrine",
       "title": "Pelor's shrine, at the end of the chapter",
-      "when": "Talk to Pelor's shrine after the maple battle. The party rests; the same save question follows.",
+      "when": "Talk to Pelor's shrine after the maple battle. The party rests, the flame line shows, and the same save question follows.",
       "items": [
         "event:c1-shrine-flame"
       ]
@@ -303,7 +323,7 @@
       "title": "Sombra, at the end of the chapter",
       "when": "Talk to Sombra after the maple battle. Her menu follows.",
       "items": [
-        "event:c1-sombra-end"
+        "event:c1-end-sombra"
       ]
     },
     {
@@ -361,6 +381,7 @@
     "move.": "Guide",
     "guide.": "Guide",
     "relearn.": "Relearn",
-    "turns.": "Turn order"
+    "turns.": "Turn order",
+    "rune.": "Shrine"
   }
 }

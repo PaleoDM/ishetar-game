@@ -236,6 +236,17 @@ async function walkOn(s, target, opts = {}) {
   throw new Error(`${opts.label ?? 'walk'}: scenes kept interrupting the walk`);
 }
 
+/**
+ * The way to the cave goes along row 22, under the maple: the maple's four squares are a place you walk onto (note 17), and tap-to-walk takes
+ * the shortest road, which would cross them. Waypoints keep the walk off them until it is meant to go there.
+ */
+async function walkBelowMaple(s, what, back = false) {
+  for (const to of back ? [[15, 22], [12, 22], [9, 22]] : [[9, 22], [12, 22], [15, 22]]) {
+    const r = await walk(s, { to }, { label: `the walk below the maple (${what})`, maxTaps: 60 });
+    if (r !== 'arrived') throw new Error(`the walk below the maple stopped at ${JSON.stringify(to)} (${r})`);
+  }
+}
+
 /** Advance dialogue (press Enter) until the party is free to walk again. Returns how many presses it took. */
 async function talkThrough(s, label, { max = 120, stopOnBattle = true } = {}) {
   let n = 0;
@@ -566,7 +577,7 @@ export const scripts = {
       await s.advance(600);
     };
     const toTown = async (what) => {
-      const south = await walkOn(s, { to: [5, 23] }, { label: `the walk home to Ishetar (${what})`, maxTaps: 120 });
+      const south = await walkOn(s, { to: [4, 22] }, { label: `the walk onto Ishetar's houses (${what})`, maxTaps: 120 });
       await arrived(s, 'ishetar-town', south, `the road home (${what})`);
       await talkThrough(s, `the town (${what})`);
       await s.advance(600);
@@ -574,8 +585,8 @@ export const scripts = {
     await toRoad('1A');
     await s.shot('14-world-map');
 
-    // ---- the Hunting Paths: the ogres hold the neck of the trail, then the fight
-    const bridge = await walk(s, { to: [6, 19] }, { label: 'the walk to the ogres', maxTaps: 80 });
+    // ---- the Hunting Paths: the ogres stand in the one-square neck of the trail; walking onto them starts the scene, then the fight
+    const bridge = await walk(s, { to: [6, 18] }, { label: 'the walk onto the ogres', maxTaps: 80 });
     if (bridge !== 'busy') throw new Error(`the ogres did not stop the party (${bridge})`);
     await s.until(`${FIELD}.ui === true`, { what: "the ogres' scene" });
     await s.advance(3500);
@@ -586,7 +597,8 @@ export const scripts = {
     await s.advance(600);
 
     // ---- the den is sealed in 1A
-    const den1 = await walk(s, { to: [15, 20] }, { label: 'the walk to the sealed den', maxTaps: 60 });
+    await walkBelowMaple(s, '1A');
+    const den1 = await walk(s, { to: [15, 21] }, { label: 'the walk to the sealed den', maxTaps: 60 });
     if (den1 !== 'busy') throw new Error(`the sealed den said nothing (${den1})`);
     await s.until(`${FIELD}.ui === true`, { what: 'the sealed den line' });
     await s.advance(3500);
@@ -595,8 +607,9 @@ export const scripts = {
     if (await active(s, 'Battle')) throw new Error('the sealed den started a battle in 1A');
 
     // ---- Quetzi's Shrine
-    const steps = await walk(s, { to: [5, 14] }, { label: "the walk to Quetzi's Shrine", maxTaps: 60 });
-    if (steps !== 'busy') throw new Error(`the shrine steps did not start the shrine scene (${steps})`);
+    await walkBelowMaple(s, '1A, back', true);
+    const steps = await walk(s, { to: [5, 3] }, { label: "the walk onto Quetzi's ruins", maxTaps: 120 });
+    if (steps !== 'busy') throw new Error(`the shrine ruins did not start the shrine scene (${steps})`);
     await s.until(`${FIELD}.ui === true || window.game.scene.isActive('Battle')`, { what: 'the shrine arrival' });
     await s.advance(3500);
     await s.shot('18-shrine-arrival');
@@ -613,7 +626,7 @@ export const scripts = {
     await s.advance(3500);
     await s.shot('21-rowena-quetzi');
     await talkThrough(s, 'Lady Rowena (1B)');
-    needTalk(await walkOn(s, { talk: [19, 4] }, { label: 'the walk to Sombra', maxTaps: 80 }), 'tapping Sombra did nothing');
+    needTalk(await walkOn(s, { talk: [16, 6] }, { label: 'the walk to Sombra', maxTaps: 80 }), 'tapping Sombra did nothing');
     await s.until(`${FIELD}.ui === true`, { what: "Sombra's 1B line" });
     await s.advance(3500);
     await s.shot('22-sombra-hellhounds');
@@ -626,8 +639,8 @@ export const scripts = {
 
     // ---- the Hellhound Den
     await toRoad('1B');
-    await walk(s, { to: [9, 21] }, { label: 'the walk east along the trail', maxTaps: 40 });
-    const den2 = await walk(s, { to: [15, 20] }, { label: 'the walk to the den', maxTaps: 80 });
+    await walkBelowMaple(s, '1B');
+    const den2 = await walk(s, { to: [15, 21] }, { label: 'the walk to the den', maxTaps: 80 });
     if (den2 !== 'busy') throw new Error(`the den mouth did not start the den scene (${den2})`);
     await s.until(`${FIELD}.ui === true || window.game.scene.isActive('Battle')`, { what: 'the den line' });
     await s.advance(3500);
@@ -638,7 +651,8 @@ export const scripts = {
     await s.advance(600);
 
     // ---- the Old Maple Tree: on the world map beside the den, the ritual and the fight
-    needTalk(await walkOn(s, { talk: [12, 21] }, { label: 'the walk to the Old Maple Tree', maxTaps: 100 }), 'the maple did nothing');
+    const maple = await walkOn(s, { to: [11, 21] }, { label: 'the walk onto the Old Maple Tree', maxTaps: 100 });
+    if (maple !== 'busy' && maple !== 'map:null') throw new Error(`walking onto the maple did not start the ritual (${maple})`);
     // the ritual plays on the battle map now (note 19): the maple starts the battle, and its first line is the narrator's, over the placed units
     await s.until(`window.game.scene.isActive('Battle') && window.__dialogue`, { timeout: 20000, what: "the maple's first line, on the battle map" });
     await s.advance(3500);
