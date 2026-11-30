@@ -3,25 +3,36 @@
  * any ability the hero has learned. Slot 1 is the free attack and never moves. An ability already in another slot
  * trades places. The choice is stored as `HeroProgress.equipped`, which battles already read; the rules are
  * `assignSlot` and `slotChoices` in rules/units.ts. Messages are the NPC's, in the one text box (D-060).
+ * The ability under the cursor shows the shared ability card (playtest note 4), with what choosing it would do here under it.
  */
-import { getAbility, getHero } from '../../campaign';
+import { campaign, getAbility, getHero } from '../../campaign';
 import { assignSlot, heroSlots, slotChoices, slotCountOf, type HeroProgress } from '../../rules';
-import { UiColor, type InfoLine, type MenuItem } from '../../ui';
+import { Menu, UI_DEPTH, type MenuItem } from '../../ui';
 import { session } from '../session';
-import { abilityShape, costText } from '../loadoutText';
+import { textOf } from '../text';
+import { abilityCard, abilitySummary } from '../ui/abilityText';
+import { AbilityCard, cardHeight, type CardShowOptions } from '../ui/AbilityCard';
 import { RELEARNER } from './serviceText';
-import { choose, clip, eachHero, heroName, infoPanelFor, poolName, say, type ServiceHost } from './serviceKit';
+import { LIST_ROWS, LIST_W, LIST_X, LIST_Y, choose, clip, eachHero, heroName, poolName, say, type ServiceHost } from './serviceKit';
 
-/** An ability as window lines: its name, its shape and reach, its cost, then what it does. */
-function abilityLines(id: string, hero: HeroProgress): InfoLine[] {
-  const a = getAbility(id);
-  return [
-    { text: a.name, color: UiColor.gold },
-    { text: abilityShape(a), color: UiColor.blue },
-    { text: `Cost: ${costText(a, poolName(hero))}`, color: UiColor.blue },
-    { text: a.description, color: UiColor.gray, gap: 3 },
-  ];
+/** The text box starts at y 168; the card keeps clear of it. */
+const CARD_BOTTOM = 164;
+
+/** The card under a list of `rows` rows, with the hero's name in its corner. */
+function cardUnder(host: ServiceHost, rows: number): AbilityCard {
+  const y = LIST_Y + Math.min(rows, LIST_ROWS) * Menu.ROW_H + 12 + 4;
+  return new AbilityCard(host.scene, LIST_X, y, LIST_W, UI_DEPTH + 5);
 }
+
+/** Show an ability on the card, with its title when there is room for it, and a footer line about this slot. */
+function showAbility(card: AbilityCard, id: string, hero: HeroProgress, footer?: string): void {
+  const m = abilityCard(getAbility(id), campaign(), { pool: poolName(hero), level: hero.level });
+  const room = CARD_BOTTOM - card.y;
+  const full: CardShowOptions = { tag: heroName(hero), footer };
+  card.show(m, cardHeight(m, card.w, full) <= room ? full : { ...full, title: false });
+}
+
+const costOf = (id: string, hero: HeroProgress): string => abilitySummary(getAbility(id), campaign(), { pool: poolName(hero) }).cost;
 
 export async function openRelearner(host: ServiceHost): Promise<void> {
   if (session.party.length === 0) return say(host, RELEARNER.nobody);
@@ -33,25 +44,22 @@ async function teach(host: ServiceHost, hero: HeroProgress): Promise<void> {
   const def = getHero(hero.id);
   const count = slotCountOf(def, hero.level);
   if (count < 2) return say(host, RELEARNER.nothingYet(heroName(hero)));
-  const panel = infoPanelFor(host, count + 1, heroName(hero));
+  const card = cardUnder(host, count + 1);
   let cursor = 1;
   let note: string | null = null;
   for (;;) {
     const now = heroSlots(def, hero);
     const items: MenuItem[] = Array.from({ length: count }, (_, i) => {
       const id = now[i];
-      if (!id) return { label: `${i + 1} (empty)` };
-      const a = getAbility(id);
-      return { label: `${i + 1} ${clip(a.name, 20)}`, detail: costText(a, poolName(hero)), disabled: i === 0 };
+      if (!id) return { label: textOf('relearn.empty-slot', { n: i + 1 }) };
+      return { label: `${i + 1} ${clip(getAbility(id).name, 20)}`, detail: costOf(id, hero), disabled: i === 0 };
     });
-    items.push({ label: 'Done' });
+    items.push({ label: textOf('relearn.done') });
     const info = (i: number) => {
       const id = now[i];
-      if (i >= count) return panel.show([{ text: `${heroName(hero)} is set.`, color: UiColor.gray }]);
-      if (!id) return panel.show([{ text: 'Empty slot.', color: UiColor.gray }, { text: 'Pick an ability to fill it.', color: UiColor.gray }]);
-      const lines = abilityLines(id, hero);
-      if (i === 0) lines.push({ text: 'Slot 1 is always the free attack.', color: UiColor.orange });
-      panel.show(lines);
+      if (i >= count) return card.showMessage([{ text: textOf('relearn.is-set', { name: heroName(hero) }) }], { tag: heroName(hero) });
+      if (!id) return card.showMessage([{ text: textOf('relearn.empty') }, { text: textOf('relearn.pick') }], { tag: heroName(hero) });
+      showAbility(card, id, hero, i === 0 ? textOf('relearn.slot1') : undefined);
     };
     const r = await choose(host, items, { rows: Math.min(count + 1, 5), start: cursor, onHighlight: info, speak: note });
     note = null;
@@ -61,11 +69,11 @@ async function teach(host: ServiceHost, hero: HeroProgress): Promise<void> {
     }
     cursor = r.index;
     r.menu.destroy();
-    panel.setVisible(false); // the ability list brings its own read-out
+    card.setVisible(false); // the ability list brings its own card
     note = await fillSlot(host, hero, r.index);
-    panel.setVisible(true);
+    card.setVisible(true);
   }
-  panel.destroy();
+  card.destroy();
 }
 
 /** The learned abilities that can go in one slot. Returns what the NPC says once the slot list shows the change, or null when nothing changed. */
@@ -73,24 +81,22 @@ async function fillSlot(host: ServiceHost, hero: HeroProgress, slot: number): Pr
   const def = getHero(hero.id);
   const now = heroSlots(def, hero);
   const list = slotChoices(def, hero, slot);
-  const panel = infoPanelFor(host, Math.max(1, list.length), heroName(hero));
+  const card = cardUnder(host, Math.max(1, list.length));
   const items: MenuItem[] = list.map((id) => {
     const a = getAbility(id);
     const at = now.indexOf(id);
-    return { label: clip(at >= 0 ? `${a.name} (${at + 1})` : a.name, 26), detail: costText(a, poolName(hero)) };
+    return { label: clip(at >= 0 ? textOf('relearn.in-slot', { name: a.name, n: at + 1 }) : a.name, 26), detail: costOf(id, hero) };
   });
   const info = (i: number) => {
     const id = list[i];
-    if (!id) return panel.show([{ text: 'Nothing else to put here.', color: UiColor.gray }]);
-    const lines = abilityLines(id, hero);
+    if (!id) return card.showMessage([{ text: textOf('relearn.nothing') }], { tag: heroName(hero) });
     const at = now.indexOf(id);
-    if (at >= 0) lines.push({ text: `Now in slot ${at + 1}. It trades places with ${getAbility(now[slot] ?? id).name}.`, color: UiColor.orange });
-    panel.show(lines);
+    showAbility(card, id, hero, at >= 0 ? textOf('relearn.trades', { n: at + 1, name: getAbility(now[slot] ?? id).name }) : undefined);
   };
-  if (!items.length) items.push({ label: '(nothing else learned)', disabled: true });
+  if (!items.length) items.push({ label: textOf('relearn.none-learned'), disabled: true });
   const r = await choose(host, items, { rows: Math.min(items.length, 5), onHighlight: info });
   r.menu.destroy();
-  panel.destroy();
+  card.destroy();
   const id = list[r.index];
   if (r.index < 0 || !id) return null;
   const next = assignSlot(def, hero, slot, id);

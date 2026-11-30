@@ -317,6 +317,20 @@
         "text:battle.",
         "text:field."
       ]
+    },
+    {
+      "key": "ui-words",
+      "title": "The menus' words",
+      "when": "The labels of the ability card (at Relearn, in the guide and in the battle's ability menu), a hero's status page, Hrothgar's guide tables, Relearn's notes and the turn order. Names and numbers fill the {braces}.",
+      "items": [
+        "text:card.",
+        "text:stat.",
+        "text:status.",
+        "text:move.",
+        "text:guide.",
+        "text:relearn.",
+        "text:turns."
+      ]
     }
   ],
   "textLabels": {
@@ -340,6 +354,13 @@
     "town.hero.thump": "Thump",
     "menu.": "Menu",
     "battle.": "Battle",
-    "field.": "Game"
+    "field.": "Game",
+    "card.": "Ability card",
+    "stat.": "Status page",
+    "status.": "Status page",
+    "move.": "Guide",
+    "guide.": "Guide",
+    "relearn.": "Relearn",
+    "turns.": "Turn order"
   }
 }

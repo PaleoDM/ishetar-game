@@ -470,13 +470,17 @@ export const scripts = {
     await s.key('Enter', { after: 500 }); // Guide: the hero pages
     await s.advance(500);
     await s.key('ArrowDown', { after: 200 }); // Azrael
-    await s.key('Enter', { after: 500 });
+    await s.key('Enter', { after: 500 }); // his status page (playtest note 3)
     await s.shot('05-hero-page');
-    await s.key('Enter', { after: 500 });
-    await s.key('Enter', { after: 500 });
+    await s.key('ArrowDown', { after: 300 }); // the cursor on his second ability
+    await s.key('Enter', { after: 500 }); // its ability card (note 4)
     await s.shot('06-hero-ability');
-    for (let i = 0; i < 20 && (await textsOnScreen(s)).some((t) => /\d+\/\d+/.test(t)); i++) await s.key('Escape', { after: 300 });
-    for (let i = 0; i < 3 && !(await fieldFree(s)); i++) await s.key('Escape', { after: 400 });
+    if (!(await textShown(s, 'Type'))) throw new Error('the ability card did not open on the status page');
+    await s.key('Escape', { after: 300 }); // close the card
+    await s.key('ArrowRight', { after: 400 }); // the next hero
+    if (!(await textShown(s, 'Lyra'))) throw new Error('right did not turn to the next hero (Lyra, after Azrael)');
+    await s.key('Escape', { after: 400 }); // back to the list
+    for (let i = 0; i < 4 && !(await fieldFree(s)); i++) await s.key('Escape', { after: 400 });
   },
 
   /**

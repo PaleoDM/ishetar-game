@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { NATIVE_WIDTH } from '../../config';
+import { isUntilBroken } from '../../campaign';
 import { input, type Action } from '../../platform/input';
 import { BATTLE_FEET_Y, battleFrameIndex, type BattleFrame } from '../../art/keys';
 import { CUT_SHADOW_KEY } from '../../art/backdrops';
@@ -546,7 +547,7 @@ function xpSegs(xp: string): Seg[] {
 
 /** { name: "Slowed", turns: 2 } -> { text: "Slowed (2 turns)", icon }. */
 function conditionText(c: NonNullable<CutawayRequest['outcome']['condition']>): { text: string; icon?: string } {
-  const text = c.turns > 0 ? `${c.name} (${c.turns} ${c.turns === 1 ? 'turn' : 'turns'})` : c.name;
+  const text = c.turns > 0 && !isUntilBroken(c.turns) ? `${c.name} (${c.turns} ${c.turns === 1 ? 'turn' : 'turns'})` : c.name; // until broken: no count
   return { text, icon: c.iconKey || undefined };
 }
 

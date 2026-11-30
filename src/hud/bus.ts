@@ -23,6 +23,8 @@ export interface HudCondition {
   /** Texture key of the 8x8 icon (from the art catalog). If the texture is missing, a letter is drawn. */
   iconKey: string;
   turns: number;
+  /** It lasts until something breaks it (Hidden, Exposed): the chip shows no counter. */
+  untilBroken?: boolean;
 }
 
 export interface HudPartyMember {
@@ -50,7 +52,12 @@ export interface HudPartyMember {
 export interface HudTurnEntry {
   id: string;
   name: string;
+  /** Texture key of the 16x16 mini (a fallback when there is no map sprite). */
   portraitKey: string;
+  /** Texture key of the unit's own map sprite: the strip cuts the unit's face from its first frame (playtest note 13). */
+  spriteKey?: string;
+  /** A hidden enemy: the chip shows no face and no name. */
+  concealed?: boolean;
   side: 'hero' | 'monster';
   knockedOut: boolean;
   /** True for the unit acting now. */
@@ -72,6 +79,8 @@ export interface HudState {
   turnOrder?: HudTurnEntry[];
   /** The party cards (battle mode, or outside battle when no provider is registered). */
   party?: HudPartyMember[];
+  /** Battle only: the turn strip's words, from the campaign's text (the panel knows no content). */
+  labels?: { round: string; now: string; next: string; nextRound: string };
 }
 
 export const PARTY_SLOTS = 6;

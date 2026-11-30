@@ -1,27 +1,46 @@
 /**
- * THE COMBAT GUIDE (D-144, D-145, D-147), pure and tested. Two halves:
+ * THE COMBAT GUIDE (D-144, D-145, D-147; playtest notes 3, 4 and 7), pure and tested. Two halves:
  *
- *  - GENERAL pages (Hrothgar's Guide): hand-written structure and voice in `content/<campaign>/guide.json`, with every number and rule
- *    value a `{data.path}` token resolved against the campaign's own data at render time (`guideRoot`). Nothing is typed by hand.
- *  - HERO pages (Sombra's Guide): generated entirely from the heroes' data: role, pool, traits in plain words, and every ability
- *    in the learnset with its learn level, cost, reach, area, dice and effects. A learnset change needs no guide code change.
+ *  - GENERAL pages (Hrothgar's Guide): hand-written structure and voice in `content/<campaign>/guide.json`, laid out as bullets and
+ *    tables, with every number and rule value a `{data.path}` token resolved against the campaign's own data at render time
+ *    (`guideRoot`). Nothing is typed by hand. A line is read as:
+ *      `- text`           a bullet
+ *      `## text`          a heading
+ *      `| a | b |`        a table row (a following `|---|` row makes the row above it the header)
+ *      `@name`            a table built from the data (`@conditions`, `@movecost`, `@landeffect`, `@items`; see DIRECTIVES)
+ *      anything else      one line of plain prose
+ *    A token may carry a format: `{rules.xp.catchUp:pct}` shows 0.5 as 50%.
+ *  - HERO pages (Sombra's Guide): a status page per hero (`ui/heroStatus.ts`), generated from the heroes' data, with the shared
+ *    ability card (`ui/abilityText.ts`). A learnset change needs no guide change.
  *
  * A general page records a fingerprint of the data it draws on (`stamp`); `scripts/guide-check.mjs` (a verify step) fails when the
- * data moved since the page was last reviewed, and `npm run guide:stamp -- <page>` re-stamps it. The same text is exported to
- * planning/story/combat-guide-draft.md for the user's review (`npm run guide:draft`; the first draft is archived in ../Archive/planning-history-2026-11-29/story/).
+ * data moved since the page was last reviewed, and `npm run guide:stamp -- <page>` re-stamps it. A page written ahead of its data
+ * lists the paths it waits for in `pending`: a line citing a pending path that isn't in the data yet is left out, and the check fails
+ * once the path arrives, so the page is re-read and the list shrinks. The review export is `guideDraft.ts`.
  */
-import type { AbilityDef, Campaign, ConditionDef, HeroDef } from '../campaign';
+import type { Campaign, ConditionDef, ItemDef } from '../campaign';
 import type { GuidePage } from '../campaign/schema';
-import { formatDice } from '../rules/dice';
-import { abilityShape, costText, traitText } from './loadoutText';
+import { guideHeroIds, heroStatus } from './ui/heroStatus';
+import { joinWords, showDice, showValue, words } from './ui/words';
+
+export type GuideBlock =
+  | { kind: 'text'; text: string }
+  | { kind: 'bullet'; text: string }
+  | { kind: 'heading'; text: string }
+  | { kind: 'table'; header: string[] | null; rows: string[][] }
+  | { kind: 'gap' };
 
 export interface GuideScreen {
-  lines: string[];
+  blocks: GuideBlock[];
 }
+
 export interface GuideSection {
   id: string;
   title: string;
+  /** 'general': Hrothgar's text pages. 'hero': a status page (`hero` is the hero's id; `screens` is empty). */
+  kind: 'general' | 'hero';
   screens: GuideScreen[];
+  hero?: string;
 }
 
 /** The data a token path starts from. */
@@ -29,7 +48,7 @@ export function guideRoot(c: Campaign): Record<string, unknown> {
   return { rules: c.tuning, move: c.movement, terrain: c.terrain, cond: c.conditions, items: c.items, heroes: c.heroes, abilities: c.abilities, manifest: c.manifest };
 }
 
-const TOKEN = /\{([a-z][A-Za-z0-9_.-]*)\}/g;
+const TOKEN = /\{([a-z][A-Za-z0-9_.-]*)(?::([a-z]+))?\}/g;
 
 /** One value at a dotted path (numeric segments index arrays), or undefined. */
 export function valueAt(root: unknown, path: string): unknown {
@@ -41,30 +60,125 @@ export function valueAt(root: unknown, path: string): unknown {
   return v;
 }
 
-const isDice = (v: unknown): v is { fixed: number; count: number; sides: number } =>
-  !!v && typeof v === 'object' && 'fixed' in v && 'count' in v && 'sides' in v;
+const isDice = (v: unknown): boolean => !!v && typeof v === 'object' && 'fixed' in v && 'count' in v && 'sides' in v;
+const isValue = (v: unknown): boolean => v !== undefined && (typeof v !== 'object' || v === null || isDice(v) || Array.isArray(v));
 
-function show(v: unknown): string {
-  if (isDice(v)) return formatDice(v);
-  if (Array.isArray(v)) return v.map(show).join(', ');
-  return String(v);
+function show(v: unknown, fmt?: string): string {
+  if (fmt === 'pct' && typeof v === 'number') return `${Math.round(v * 100)}%`;
+  if (typeof v === 'number' && !Number.isFinite(v)) return '-';
+  if (Array.isArray(v)) return v.map((x) => show(x)).join(', ');
+  return showValue(v);
 }
 
 /** Fill every `{path}` token. An unresolved token throws, so a stale path can never reach the player. */
 export function resolveTokens(text: string, c: Campaign): string {
   const root = guideRoot(c);
-  return text.replace(TOKEN, (_m, path: string) => {
+  return text.replace(TOKEN, (_m, path: string, fmt?: string) => {
     const v = valueAt(root, path);
-    if (v === undefined || (typeof v === 'object' && v !== null && !isDice(v) && !Array.isArray(v))) throw new Error(`guide: "{${path}}" is not a value in the campaign data`);
-    return show(v);
+    if (!isValue(v)) throw new Error(`guide: "{${path}}" is not a value in the campaign data`);
+    return show(v, fmt);
   });
 }
 
-/** The data paths a page draws on: its `watch` list and every token in its text. */
+/** The token paths a line cites. */
+const tokensIn = (line: string): string[] => [...line.matchAll(TOKEN)].map((m) => m[1]);
+
+// ------------------------------------------------------------------------------------------------ tables built from the data
+
+interface Directive {
+  /** The data the table draws on (added to the page's fingerprint). */
+  watch: string[];
+  build: (c: Campaign) => GuideBlock;
+}
+
+const kindWord = (c: Campaign, d: ConditionDef) => words(c, d.kind === 'buff' ? 'guide.cond.boost' : 'guide.cond.harm');
+
+function itemLine(c: Campaign, it: ItemDef): string {
+  const parts: string[] = [];
+  if (it.heal) parts.push(words(c, it.revives ? 'guide.item.heal-revive' : 'guide.item.heal', { dice: showDice(it.heal) }));
+  if (it.restoreMana) parts.push(words(c, 'guide.item.restore', { dice: showDice(it.restoreMana) }));
+  if (it.cleanse) {
+    const names = it.cleanse.ids?.map((id) => c.conditions[id]?.name ?? id);
+    parts.push(names?.length ? words(c, 'guide.item.cure', { names: joinWords(c, names, 'or') }) : words(c, 'guide.item.cure-any'));
+  }
+  if (it.condition) parts.push(c.conditions[it.condition.id]?.name ?? it.condition.id);
+  return joinWords(c, parts, 'semi');
+}
+
+const DIRECTIVES: Record<string, Directive> = {
+  /** Every condition: its name, boost or harm, and what it does (its own description). */
+  conditions: {
+    watch: ['cond'],
+    build: (c) => ({
+      kind: 'table',
+      header: [words(c, 'guide.col.condition'), words(c, 'guide.col.kind'), words(c, 'guide.col.does')],
+      rows: Object.values(c.conditions).map((d) => [d.name, kindWord(c, d), d.description]),
+    }),
+  },
+  /** Move cost of each terrain kind for each way of moving (a dash: can't enter). */
+  movecost: {
+    watch: ['move'],
+    build: (c) => {
+      const kinds = c.movement.kinds.filter((k) => Object.values(c.movement.cost).some((row) => Number.isFinite(row[k])));
+      return {
+        kind: 'table',
+        header: [words(c, 'guide.col.moves'), ...kinds.map((k) => words(c, `move.kind.${k}`))],
+        rows: Object.entries(c.movement.cost).map(([type, row]) => [words(c, `move.type.${type}`), ...kinds.map((k) => show(row[k]))]),
+      };
+    },
+  },
+  /** The ground that helps whoever stands on it (land effect, D-046), one row per name. */
+  landeffect: {
+    watch: ['terrain'],
+    build: (c) => {
+      const seen = new Map<string, string>();
+      for (const t of Object.values(c.terrain)) {
+        const bits: string[] = [];
+        if (t.defense) bits.push(words(c, 'guide.land.defense', { n: t.defense }));
+        if (t.resilience) bits.push(words(c, 'guide.land.resilience', { n: t.resilience }));
+        if (bits.length && !seen.has(t.label)) seen.set(t.label, joinWords(c, bits, 'semi'));
+      }
+      return { kind: 'table', header: [words(c, 'guide.col.ground'), words(c, 'guide.col.bonus')], rows: [...seen].map(([label, b]) => [label, b]) };
+    },
+  },
+  /** The bag's items that can be used, and what each does. */
+  items: {
+    watch: ['items'],
+    build: (c) => ({
+      kind: 'table',
+      header: [words(c, 'guide.col.item'), words(c, 'guide.col.does')],
+      rows: Object.values(c.items)
+        .filter((it) => it.kind !== 'key')
+        .map((it) => [it.name, itemLine(c, it)])
+        .filter((r) => r[1]),
+    }),
+  },
+};
+
+const directiveOf = (line: string): string | null => (/^@([a-z]+)$/.exec(line.trim())?.[1] ?? null);
+
+/** The data paths a page draws on: its `watch` list, its pending paths, every token in its text, and its data tables' data. */
 export function pagePaths(page: GuidePage): string[] {
-  const found = new Set(page.watch);
-  for (const s of page.screens) for (const l of s) for (const m of l.matchAll(TOKEN)) found.add(m[1]);
+  const found = new Set([...page.watch, ...page.pending]);
+  for (const s of page.screens)
+    for (const l of s) {
+      for (const p of tokensIn(l)) found.add(p);
+      const d = directiveOf(l);
+      if (d && DIRECTIVES[d]) for (const p of DIRECTIVES[d].watch) found.add(p);
+    }
   return [...found].sort();
+}
+
+/** A page's pending paths that the data now has (the check fails on these: re-read the page, then take them out of `pending`). */
+export function arrivedPending(page: GuidePage, c: Campaign): string[] {
+  const root = guideRoot(c);
+  return page.pending.filter((p) => isValue(valueAt(root, p)));
+}
+
+/** A page's pending paths still missing from the data. */
+export function waitingPending(page: GuidePage, c: Campaign): string[] {
+  const root = guideRoot(c);
+  return page.pending.filter((p) => !isValue(valueAt(root, p)));
 }
 
 /** cyrb53: a small, stable 53-bit hash (the same in Node and the browser). */
@@ -94,164 +208,77 @@ export function pageFingerprint(page: GuidePage, c: Campaign): string {
   return hash(pagePaths(page).map((p) => `${p}=${canon(valueAt(root, p))}`).join('|'));
 }
 
-/** What changed under a page: the paths whose values differ from a baseline (for the verify message). Without a baseline, the page's paths. */
+/** What a page cites, for the check's message. */
 export const pageWatched = (page: GuidePage): string[] => pagePaths(page);
 
 // ------------------------------------------------------------------------------------------------ general pages
 
-const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+const cells = (line: string): string[] =>
+  line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((s) => s.trim());
+const isRule = (line: string): boolean => /^\|(\s*:?-{3,}:?\s*\|)+\s*$/.test(line.trim());
 
-/** The conditions as screens: two to a screen, name and kind first. */
-function conditionScreens(c: Campaign): GuideScreen[] {
-  const list = Object.values(c.conditions);
-  const out: GuideScreen[] = [];
-  for (let i = 0; i < list.length; i += 2) out.push({ lines: list.slice(i, i + 2).flatMap((d: ConditionDef) => [`${d.name} (${d.kind === 'buff' ? 'boost' : 'harm'}, ${d.strength})`, d.description, '']).slice(0, -1) });
-  return out;
+/** One authored screen as blocks: tokens filled, pending lines left out, tables gathered, data tables built. */
+export function screenBlocks(lines: string[], c: Campaign, pending: string[] = []): GuideBlock[] {
+  const root = guideRoot(c);
+  const out: GuideBlock[] = [];
+  let table: Extract<GuideBlock, { kind: 'table' }> | null = null;
+  for (const raw of lines) {
+    if (pending.length && tokensIn(raw).some((p) => pending.includes(p) && !isValue(valueAt(root, p)))) continue;
+    const trimmed = raw.trim();
+    if (trimmed.startsWith('|')) {
+      if (isRule(trimmed)) {
+        if (table && !table.header && table.rows.length === 1) table.header = table.rows.pop() ?? null;
+        continue;
+      }
+      const row = cells(resolveTokens(trimmed, c));
+      if (!table) out.push((table = { kind: 'table', header: null, rows: [] }));
+      table.rows.push(row);
+      continue;
+    }
+    table = null;
+    const d = directiveOf(trimmed);
+    if (d) {
+      const dir = DIRECTIVES[d];
+      if (!dir) throw new Error(`guide: no data table "@${d}" (tables: ${Object.keys(DIRECTIVES).map((k) => `@${k}`).join(', ')})`);
+      out.push(dir.build(c));
+    } else if (!trimmed) out.push({ kind: 'gap' });
+    else if (trimmed.startsWith('## ')) out.push({ kind: 'heading', text: resolveTokens(trimmed.slice(3), c) });
+    else if (trimmed.startsWith('- ')) out.push({ kind: 'bullet', text: resolveTokens(trimmed.slice(2), c) });
+    else out.push({ kind: 'text', text: resolveTokens(trimmed, c) });
+  }
+  // A heading with nothing under it (its lines all wait on pending data) is left out too.
+  return out.filter((b, i) => b.kind !== 'heading' || (out[i + 1] !== undefined && out[i + 1].kind !== 'heading' && out[i + 1].kind !== 'gap'));
 }
 
 export function generalSections(c: Campaign): GuideSection[] {
   const g = c.guide;
   if (!g) return [];
-  return g.general.map((p) => {
-    const screens: GuideScreen[] = p.screens.map((s) => ({ lines: s.map((l) => resolveTokens(l, c)) }));
-    if (p.id === 'conditions') screens.push(...conditionScreens(c));
-    return { id: p.id, title: p.title, screens };
-  });
-}
-
-// ------------------------------------------------------------------------------------------------ abilities
-
-const ROLL: Record<AbilityDef['roll'], string> = {
-  attack: 'Attack roll against Defense',
-  save: "The target saves against the caster's Magic",
-  'attack-then-save': 'An attack roll; on a hit the target also saves',
-  none: 'No roll: it always works',
-};
-const AIM: Record<AbilityDef['target'], string> = {
-  self: 'on yourself',
-  enemy: 'at an enemy',
-  ally: 'at an ally',
-  unit: 'at any unit',
-  ground: 'at any tile in range',
-  direction: 'in a direction',
-};
-
-const turnsText = (n: number) => `${n} turn${n === 1 ? '' : 's'}`;
-
-/** The effects of an ability as plain lines (damage, healing, conditions, zones), from its data. */
-export function abilityEffects(a: AbilityDef, c: Campaign): string[] {
-  const out: string[] = [];
-  if (a.damage) {
-    out.push(`Damage ${formatDice(a.damage)}`);
-    if (a.damageByLevel && a.damageByLevel.length > 1) out.push(`grows: ${a.damageByLevel.map((s) => `${formatDice(s.damage)} at Lv${s.level}`).join(', ')}`);
-  }
-  if (a.heal) out.push(`Heals ${formatDice(a.heal)} HP`);
-  if (a.restore) out.push(`Restores ${formatDice(a.restore)} pool`);
-  if (a.cleanse) out.push(`Removes ${a.cleanse.count === 'all' ? 'every' : a.cleanse.count} condition${a.cleanse.count === 1 ? '' : 's'}`);
-  if (a.condition) {
-    const d = c.conditions[a.condition.id];
-    const saved = a.roll === 'save' || a.roll === 'attack-then-save' ? ' (a passed save shortens it)' : '';
-    out.push(`${d?.name ?? a.condition.id} for ${turnsText(a.condition.turns)}${saved}`);
-  }
-  if (a.zone) {
-    const z = c.zones[a.zone.id];
-    out.push(`${z?.name ?? a.zone.id} for ${turnsText(a.zone.turns)}`);
-  }
-  if (a.reveals) out.push('Reveals hidden enemies');
-  if (a.gates?.notMoved) out.push("Only if the user hasn't moved");
-  if (a.gates?.userHas?.length) out.push(`Needs: ${a.gates.userHas.map((id) => c.conditions[id]?.name ?? id).join(', ')}`);
-  if (a.afterUse.userGains.length) out.push(`Afterwards the user is ${a.afterUse.userGains.map((r) => `${c.conditions[r.id]?.name ?? r.id} ${turnsText(r.turns)}`).join(', ')}`);
-  return out;
-}
-
-/** A hero's pool name for costs ("Mana", "Ki"). */
-const poolOf = (h: HeroDef | undefined): string => h?.poolName || 'MP';
-
-/**
- * The battle's one-line read-out for an ability under the cursor: range, then the effect, from the same data as the hero pages.
- * "Range 4, single target. 3+1d4 damage." Kept short; the text box wraps it if it must.
- */
-export function abilityInfoLine(a: AbilityDef, c: Campaign): string {
-  const bits: string[] = [];
-  const reach = a.target === 'self' || a.range <= 0 ? 'Self' : `Range ${a.range}`;
-  bits.push(`${reach}, ${a.shape === 'self' ? 'around self' : a.shape === 'single' ? 'one target' : a.shape}`);
-  const eff = abilityEffects(a, c).filter((l) => !l.startsWith('grows'));
-  if (eff.length) bits.push(eff.slice(0, 2).map((l) => l.replace(/^Damage (.+)$/, '$1 damage').replace(/^Heals (.+) HP$/, 'heals $1')).join(', '));
-  return `${bits[0]}. ${cap(bits[1] ?? '')}`.trim();
+  return g.general.map((p) => ({
+    id: p.id,
+    title: p.title,
+    kind: 'general' as const,
+    screens: p.screens.map((s) => ({ blocks: screenBlocks(s, c, p.pending) })).filter((s) => s.blocks.length),
+  }));
 }
 
 // ------------------------------------------------------------------------------------------------ hero pages
 
-function traitLine(h: HeroDef, c: Campaign, i: number): string {
-  const t = h.traits[i];
-  const tpl = c.guide?.traits[t.kind];
-  if (!tpl) return traitText(t);
-  const n = 'actions' in t ? t.actions : 'slots' in t ? t.slots : 'amount' in t ? t.amount : 'min' in t ? t.min : '';
-  return tpl.split('{hero}').join(h.name).split('{n}').join(String(n)).split('{n+1}').join(String(typeof n === 'number' ? n + 1 : n));
-}
-
+/** One section per hero Sombra's guide covers; each opens that hero's status page. */
 export function heroSections(c: Campaign): GuideSection[] {
-  const out: GuideSection[] = [];
-  // In the party's order (the manifest's start party), then any other hero.
-  const order = c.manifest.start.party.map((p) => p.hero);
-  const heroes = Object.values(c.heroes).filter((x) => !x.guest).sort((a, b) => (order.indexOf(a.id) + 99) % 99 - (order.indexOf(b.id) + 99) % 99);
-  for (const h of heroes) {
-    const pool = poolOf(h);
-    const screens: GuideScreen[] = [];
-    const lv1 = h.growth[0];
-    const head = [`${h.name}, ${h.className}`, h.description, `Pool: ${h.poolName || 'none'}. Moves as: ${h.moveType}.`];
-    if (lv1) head.push(`At level 1: HP ${lv1.maxHp}, Attack ${lv1.attack}, Defense ${lv1.defense}, Magic ${lv1.magic}, Resilience ${lv1.resilience}, Speed ${lv1.speed}.`);
-    screens.push({ lines: head });
-    if (h.traits.length) screens.push({ lines: ['Special rules', ...h.traits.map((_, i) => traitLine(h, c, i))] });
-    for (const ls of h.learnset) {
-      const a = c.abilities[ls.abilityId];
-      if (!a) continue;
-      screens.push({
-        lines: [
-          `Lv${ls.level}  ${a.name}`,
-          `${costText(a, pool)}. ${abilityShape(a)}, ${AIM[a.target]}.`,
-          ROLL[a.roll] + '.',
-          ...abilityEffects(a, c).map((l) => `${l}.`),
-          a.description,
-        ],
-      });
-    }
-    out.push({ id: h.id, title: h.name, screens });
-  }
-  return out;
+  return guideHeroIds(c).map((id) => ({ id, title: c.heroes[id].name, kind: 'hero' as const, screens: [], hero: id }));
 }
 
-/** The fingerprint of everything the hero pages draw on (heroes, abilities, conditions, zones, the guide's trait lines). */
+/** Every hero page's missing role line (guide.json `roles`): the check fails on these, since a status page shows one. */
+export const missingRoles = (c: Campaign): string[] => guideHeroIds(c).filter((id) => !heroStatus(c, id).role);
+
+/** The fingerprint of everything the hero pages draw on (heroes, abilities, conditions, zones, the guide's trait and role lines). */
 export function heroFingerprint(c: Campaign): string {
   const heroes = Object.values(c.heroes).filter((h) => !h.guest);
   const ids = new Set(heroes.flatMap((h) => h.learnset.map((l) => l.abilityId)));
-  return hash(canon({ heroes, abilities: [...ids].map((id) => c.abilities[id]), conditions: c.conditions, zones: c.zones, traits: c.guide?.traits ?? {} }));
-}
-
-// ------------------------------------------------------------------------------------------------ the draft export
-
-/** The whole guide as a review draft, in Markdown: Hrothgar's general pages, Sombra's hero pages and Sombra's relearn line. */
-export function guideDraft(c: Campaign): string {
-  const out: string[] = ['# The Combat Guide: draft for your review', ''];
-  out.push('Every number below is read from the game data when the page is shown, so it can never go stale; a page you have approved is stamped, and the build fails if the data under it changes.', '');
-  const sec = (s: GuideSection) => {
-    out.push(`### ${s.title}`, '');
-    s.screens.forEach((sc, i) => {
-      out.push(`**Screen ${i + 1}**`, '');
-      for (const l of sc.lines) out.push(l ? `- ${l}` : '');
-      out.push('');
-    });
-  };
-  out.push("## Hrothgar's pages (the general guide)", '');
-  generalSections(c).forEach(sec);
-  out.push("## Sombra's pages (the heroes)", '');
-  heroSections(c).forEach(sec);
-  out.push("## Sombra: what Relearn does", '', `Her two lines before the menu (town.sombra.1 and town.sombra.2 in the pre-battle script) cover it: "${typeof c.text?.['town.sombra.1'] === 'string' ? c.text['town.sombra.1'] : ''}" "${typeof c.text?.['town.sombra.2'] === 'string' ? c.text['town.sombra.2'] : ''}"`, '');
-  out.push('## The battle line (what the text box shows when the cursor rests on an ability)', '', 'One line from the ability data: its range and shape, then its effect. For example:', '');
-  for (const id of ['strike', 'healing-hands', 'sleep']) {
-    const a = c.abilities[id];
-    if (a) out.push(`- ${a.name}: ${abilityInfoLine(a, c)}`);
-  }
-  out.push('');
-  return out.join('\n');
+  return hash(canon({ heroes, abilities: [...ids].map((id) => c.abilities[id]), conditions: c.conditions, zones: c.zones, traits: c.guide?.traits ?? {}, roles: c.guide?.roles ?? {} }));
 }

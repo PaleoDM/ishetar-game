@@ -2,8 +2,10 @@
 //   node scripts/guide-check.mjs [campaign]            check: fail when the data under a stamped page moved (verify runs this)
 //   node scripts/guide-check.mjs [campaign] stamp <page|heroes|all>   re-stamp after the page was reviewed (npm run guide:stamp -- <page>)
 //   node scripts/guide-check.mjs [campaign] draft      write the review draft to planning/story/combat-guide-draft.md (the first draft is archived in ../Archive/planning-history-2026-11-29/story/)
-// A general page's stamp is the fingerprint of the data paths it cites (its `watch` list and its {tokens}); the hero pages' stamp
-// covers the heroes, their abilities, conditions and zones. A page with no stamp has never been reviewed and fails the check.
+// A general page's stamp is the fingerprint of the data paths it cites (its `watch` list, its {tokens}, its @data tables and its
+// `pending` paths); the hero pages' stamp covers the heroes, their abilities, conditions, zones and the guide's trait and role lines.
+// A page with no stamp has never been reviewed and fails the check. A page's `pending` paths are data it was written ahead of: the
+// check lists them while they are missing and fails once one arrives, so the page is re-read and the path leaves the list.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { runnerImport } from 'vite';
@@ -15,6 +17,7 @@ const cmd = args.shift() ?? 'check';
 
 const { module: compiler } = await runnerImport(join(root, 'src/campaign/compile.ts'), { configFile: false, logLevel: 'error' });
 const { module: guide } = await runnerImport(join(root, 'src/engine/guide.ts'), { configFile: false, logLevel: 'error' });
+const { module: draft } = await runnerImport(join(root, 'src/engine/guideDraft.ts'), { configFile: false, logLevel: 'error' });
 
 const walk = (dir) => readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const readFolder = (id) => {
@@ -44,7 +47,7 @@ const guidePath = join(root, 'content', campaignId, 'guide.json');
 if (cmd === 'draft') {
   const out = join(root, '..', 'planning', 'story', 'combat-guide-draft.md');
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, guide.guideDraft(c));
+  writeFileSync(out, draft.guideDraft(c));
   console.log(`guide: wrote ${relative(join(root, '..'), out)}`);
   process.exit(0);
 }
@@ -79,6 +82,12 @@ if (cmd === 'stamp') {
 }
 
 const bad = [];
+for (const id of guide.missingRoles(c)) bad.push(`hero page "${id}" has no role line: add one to guide.json "roles", then run  npm run guide:stamp -- heroes`);
+for (const p of c.guide.general) {
+  for (const path of guide.arrivedPending(p, c)) bad.push(`page "${p.id}": "${path}" is in the data now. Re-read the page, take the path out of its "pending" list, then run  npm run guide:stamp -- ${p.id}`);
+  const waiting = guide.waitingPending(p, c);
+  if (waiting.length) console.log(`guide: page "${p.id}" is waiting for ${waiting.length} data path${waiting.length === 1 ? '' : 's'} (its lines that cite them are left out): ${waiting.join(', ')}`);
+}
 for (const [id, fp] of now) {
   const was = stamped.get(id);
   const page = c.guide.general.find((p) => p.id === id);

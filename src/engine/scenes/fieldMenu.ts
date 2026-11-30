@@ -3,7 +3,7 @@
  * shrine only). Promoted from the prototype's overworld and generalised to a party. Every message goes through the one box (D-060).
  */
 import Phaser from 'phaser';
-import { campaign, type CleanseSpec, getCondition, xpToNext } from '../../campaign';
+import { campaign, type CleanseSpec, getCondition, isUntilBroken, xpToNext } from '../../campaign';
 import { createRng, rollDice, type HeroProgress } from '../../rules';
 import { Menu, StatBar, UiColor, UI_DEPTH, addText, addWindow, askDialogue, showDialogue } from '../../ui';
 import { heroNameOf, listOf, textOf } from '../text';
@@ -112,7 +112,7 @@ function openStatus(host: FieldMenuHost, h: HeroProgress, back: () => void): voi
     parts.push(new StatBar(scene, x + 8, cy + 11, 100, h.mana, h.maxMana, UiColor.blue));
     cy += 24;
   }
-  const conds = h.conditions.length ? h.conditions.map((c) => `${getCondition(c.id).name} (${c.turns})`).join(', ') : 'none';
+  const conds = h.conditions.length ? h.conditions.map((c) => (isUntilBroken(c.turns) ? getCondition(c.id).name : `${getCondition(c.id).name} (${c.turns})`)).join(', ') : 'none';
   parts.push(addText(scene, x + 8, cy, `Conditions: ${conds}`, { maxWidth: 132, color: UiColor.gray }));
   for (const p of parts) (p as Phaser.GameObjects.Container).setDepth(Z);
   host.setModal((a) => {

@@ -3,26 +3,22 @@
     {
       "id": "stats",
       "title": "Stats",
-      "watch": [
-        "manifest.partySize"
-      ],
+      "watch": [],
       "stamp": "00f098367404af",
       "screens": [
         [
-          "Every hero has seven numbers.",
-          "HP is how much a hero can take. At 0 HP a hero is knocked out.",
-          "Mana or Ki pays for abilities. The free attack costs nothing."
+          "| HP | What a hero can take. At 0, they are knocked out. |",
+          "| Mana, Ki | Pays for abilities. The free attack costs nothing. |",
+          "| Attack | Added to your d20 when you strike. |",
+          "| Defense | An attack must reach it to hit you. |",
+          "| Magic | A spell's target must reach it to resist. |",
+          "| Resilience | Added to your d20 to resist a spell. |",
+          "| Speed | Added to your d20 for the turn order. |"
         ],
         [
-          "Attack is added to your d20 when you strike.",
-          "Defense is the number an attack must meet to hit you.",
-          "Magic is the number a target must meet to resist your spell.",
-          "Resilience is added to a target's d20 to resist.",
-          "Speed sets the turn order: a d20 plus Speed, highest first."
-        ],
-        [
-          "A party fights {manifest.partySize} heroes at a time.",
-          "Each hero carries up to {rules.abilitySlots} abilities into battle. The first is always the free attack. Sombra can swap the rest."
+          "- A party fights {manifest.partySize} heroes at a time.",
+          "- Each hero takes {rules.abilitySlots} abilities into battle.",
+          "- The first is always the free attack. Sombra swaps the rest."
         ]
       ]
     },
@@ -30,19 +26,22 @@
       "id": "hit-and-save",
       "title": "Hitting and Saving",
       "watch": [],
-      "stamp": "1244362d7c1343",
+      "stamp": "0bdcb81aee8d83",
       "screens": [
         [
-          "To hit: roll a d20 and add your Attack. Meet or beat the target's Defense and the attack lands.",
-          "A natural 1 always misses. A natural 20 always hits, and it is a critical: the dice count at full value and are rolled again."
+          "## Attacks",
+          "| Roll | d20 + your Attack |",
+          "| Hits | when it reaches the target's Defense |",
+          "| Natural 1 | always misses |",
+          "| Natural 20 | always hits, and is a critical |",
+          "| Critical | the dice count in full, then roll again |"
         ],
         [
-          "To resist a spell: the target rolls a d20 and adds Resilience. If the total meets the caster's Magic, the target resists.",
-          "Resisting halves damage and shortens a harmful condition, or stops it."
-        ],
-        [
-          "Standing on good ground helps. Forest and rubble add {terrain.forest.defense} Defense. Holy ground adds {terrain.holy.resilience} Resilience.",
-          "Ground and zones never help by more than {rules.landEffectCap}."
+          "## Spells",
+          "| Roll | the target's d20 + its Resilience |",
+          "| Resists | when it reaches the caster's Magic |",
+          "| On a resist | half damage; a harm is shorter or stopped |",
+          "| Criticals | never |"
         ]
       ]
     },
@@ -53,101 +52,119 @@
       "stamp": "0bdcb81aee8d83",
       "screens": [
         [
-          "On your turn you can move, then act. Some abilities only work if you did not move first.",
-          "Abilities aim at one target, or at an area: a cross, a diamond, a square, a line or a cone. The area is shown before you confirm.",
-          "Area attacks can hit your own side too."
-        ],
-        [
-          "Heroes who pull enemies, block a path or stand on good ground win fights that numbers would lose.",
-          "Put the sturdy in front, the fragile behind, and keep a healer in reach."
+          "- A turn is a move and an action, in either order.",
+          "- Some abilities only work if you haven't moved.",
+          "- An area is a cross, diamond, square, line or cone. You see it before you confirm.",
+          "- Area attacks can hit your own side.",
+          "- Hold good ground and block the paths.",
+          "- Sturdy heroes in front, the fragile behind.",
+          "- Keep a healer in reach."
         ]
       ]
     },
     {
       "id": "movement",
       "title": "Movement and Terrain",
-      "watch": [
-        "move.kinds",
-        "terrain"
-      ],
-      "stamp": "1d064ca7a5806b",
+      "watch": [],
+      "stamp": "06f28f4b836c70",
       "screens": [
         [
-          "A hero walks up to {move.baseMove} points a turn. Open ground costs {move.cost.foot.open} each. Rough ground, such as forest and rubble, costs {move.cost.foot.rough}.",
-          "Deep water and walls cannot be crossed on foot."
+          "- Every hero moves {move.baseMove} a turn.",
+          "- Each square costs Move to enter:",
+          "@movecost",
+          "- A dash: it can't be entered that way."
         ],
         [
-          "Armored heroes pay {move.cost.armored.rough} for rough ground. Skirmishers pay {move.cost.skirmisher.rough}. Flyers pay {move.cost.flying.rough}, and cross water for {move.cost.flying.water}.",
-          "Each hero's page in Sombra's guide says how they move."
+          "- Good ground helps whoever stands on it:",
+          "@landeffect",
+          "- Ground and zones never add more than {rules.landEffectCap}."
         ]
       ]
     },
     {
       "id": "conditions",
       "title": "Conditions",
-      "watch": [
-        "cond"
-      ],
+      "watch": [],
       "stamp": "012695ad0ea2ad",
       "screens": [
         [
-          "Conditions last a number of turns. They help or hurt: a boost helps, a harm hurts.",
-          "A strong condition is cancelled by a passed save. A weak one lasts half as long.",
-          "A stat is never shifted by conditions by more than {rules.conditions.statShiftCap}."
+          "- A condition lasts a number of turns, or until something breaks it.",
+          "- A boost helps. A harm hurts.",
+          "- A passed save weakens a harm: it lasts less, or doesn't land.",
+          "- Each ability's card says what a save leaves of it.",
+          "- Conditions never move a stat by more than {rules.conditions.statShiftCap}."
+        ],
+        [
+          "@conditions"
         ]
       ]
     },
     {
       "id": "experience",
       "title": "Experience and Levels",
-      "watch": [
-        "rules.xp",
-        "manifest.levelCap"
-      ],
-      "stamp": "002369a46ba316",
+      "watch": [],
+      "stamp": "03c51d4115e606",
       "screens": [
         [
-          "Heroes earn XP for what they do in a fight. An action that works earns {rules.xp.action.works}, and one that misses or is resisted still earns {rules.xp.action.fails}."
+          "- Every action earns XP, and a miss still earns some.",
+          "- Spending MP or Ki earns more, and so does hitting more enemies with one attack.",
+          "- When an enemy falls, everyone who helped bring it down earns a bonus.",
+          "- If a hero falls behind the party, they earn extra until they catch up."
         ],
         [
-          "Spending MP or Ki earns {rules.xp.action.perPoint} a point, and each extra enemy one attack hits earns {rules.xp.action.perExtraTarget}. No single action earns more than {rules.xp.action.cap}."
+          "## XP for one action",
+          "| It works | {rules.xp.action.works} |",
+          "| It misses or is resisted | {rules.xp.action.fails} |",
+          "| Each MP or Ki spent | +{rules.xp.action.perPoint} |",
+          "| Each extra target hit | +{rules.xp.action.perExtraTarget} |",
+          "| Most from one action | {rules.xp.action.cap} |",
+          "## When an enemy falls",
+          "| Each hero who helped | +{rules.xp.kill.helper} |",
+          "| If it was a boss | +{rules.xp.kill.boss} |"
         ],
         [
-          "When an enemy falls, everyone who helped earns {rules.xp.kill.helper}, or {rules.xp.kill.boss} for a boss.",
-          "Level 2 takes {rules.xp.firstLevel} XP, and every level after it takes {rules.xp.perLevel}, up to level {manifest.levelCap}."
-        ],
-        [
-          "A hero who has fallen behind the party earns extra until they catch up, and the party card shows it. A foe {rules.xp.noXpLevelGap} levels or more below you teaches nothing."
+          "## Levels",
+          "| Level 2 | {rules.xp.firstLevel} XP, then {rules.xp.perLevel} for each level after |",
+          "| The highest level | {manifest.levelCap} |",
+          "- Below the party's highest level: +{rules.xp.catchUp:pct} XP until caught up.",
+          "- Enemies {rules.xp.noXpLevelGap} or more levels below a hero give that hero no XP.",
+          "- Every gain shows with its reason, like \"+{rules.xp.action.works} hit\"."
         ]
       ]
     },
     {
       "id": "hp",
       "title": "HP, Healing and Knock-out",
-      "watch": [
-        "items.potion",
-        "items.ether"
-      ],
-      "stamp": "1298601223d957",
+      "watch": [],
+      "stamp": "136f83e4e13b0d",
       "screens": [
         [
-          "At 0 HP a hero is knocked out and cannot act. A knocked-out hero can be healed or revived by an ally's ability or an item.",
-          "HP and Mana or Ki carry from one battle to the next."
+          "- At 0 HP a hero is knocked out and can't act.",
+          "- A heal from an ally brings them back, and so does an item that says so.",
+          "- HP and Mana or Ki carry over from one battle to the next.",
+          "- Resting at Pelor's shrine restores everything and clears every condition."
         ],
         [
-          "Resting at Pelor's shrine restores the whole party: HP, Mana or Ki and every condition.",
-          "A {items.potion.name} restores {items.potion.heal} HP and revives the fallen. {items.ether.name} restores {items.ether.restoreMana} Mana or Ki."
+          "## Items",
+          "@items"
         ]
       ]
     }
   ],
   "traits": {
-    "extra-action-if-stationary": "If {hero} doesn't move, {hero} can act {n+1} times.",
-    "extra-turn": "{hero} takes {n} extra turn(s) each round.",
-    "immune": "{hero} cannot be afflicted by some conditions.",
-    "regenerate": "{hero} heals {n} HP each round.",
-    "move-cost": "Some ground costs {hero} less to cross.",
-    "crit-range": "{hero} scores a critical on a natural {n} or higher."
+    "extra-action-if-stationary": "Stand still to act {n+1} times",
+    "extra-turn": "{n} extra turn(s) every round",
+    "immune": "Immune to some conditions",
+    "regenerate": "Heals {n} HP every round",
+    "move-cost": "Some ground costs less to cross",
+    "crit-range": "Crits on a natural {n} or more"
   },
-  "heroStamp": "03cecc5b41eadb"
+  "roles": {
+    "vicas": "Front-liner and off-healer",
+    "azrael": "Speedy glass cannon",
+    "lyra": "Healer and support",
+    "thump": "Battlefield control",
+    "rooker": "Ranged and area damage"
+  },
+  "heroStamp": "1df2b38302c26e"
 }

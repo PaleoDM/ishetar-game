@@ -13,8 +13,9 @@ import { UiKey, mapFrameIndex, type MapFrame } from '../../art/keys';
 import { FONT_LINE_H } from '../../art/font';
 import { Menu, PixelText, UI_DEPTH, UiColor, UiWindow, addText, addWindow, askDialogue, fadeTo, showDialogue, type DialogueLine, type MenuItem, type MenuOptions, type ScreenRect } from '../../ui';
 import { hudBus } from '../../hud/bus';
-import { campaign, getAbility, getCondition, getItem, getZone, terrainOf, xpToNext, type AbilityDef, type StageMove } from '../../campaign';
-import { abilityInfoLine } from '../guide';
+import { campaign, getAbility, getCondition, getItem, getZone, isUntilBroken, terrainOf, xpToNext, type AbilityDef, type StageMove } from '../../campaign';
+import { abilityCard } from '../ui/abilityText';
+import { AbilityCard } from '../ui/AbilityCard';
 import {
   checkOutcome,
   chooseAction,
@@ -134,6 +135,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   private mode: Mode = 'busy';
   private menu: Menu | null = null;
+  /** The ability card under the ability menu (playtest note 4): the highlighted ability, read from its data. */
+  private card: AbilityCard | null = null;
   private heroUnit: Unit | null = null;
   private endHeroTurn: (() => void) | null = null;
   private reach: Point[] = [];
@@ -360,7 +363,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       const y = Math.max(GRID_Y + 1, tilePy(u.y) - 10);
       const ikey = conditionIconKey(c.id);
       if (ikey && this.textures.exists(ikey)) v.icons.push(this.add.image(Math.round(x), y, ikey).setOrigin(0).setDepth(950));
-      const t = new PixelText(this, Math.round(x) + 8, y, String(c.turns), { color: UiColor.gold });
+      const t = new PixelText(this, Math.round(x) + 8, y, isUntilBroken(c.turns) ? '' : String(c.turns), { color: UiColor.gold }); // until broken: no counter
       t.setScrollFactor(1).setDepth(951);
       v.icons.push(t);
     });
@@ -401,10 +404,13 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const st = this.state;
     const turnOrder = st.order.map((id, i) => {
       const u = st.units.find((v) => v.id === id) as Unit;
+      const concealed = isConcealed(st, u);
       return {
         id,
-        name: isConcealed(st, u) ? '???' : u.name,
+        name: concealed ? '???' : u.name,
         portraitKey: faceKey(unitArt(u.kind, u.defId)),
+        spriteKey: mapKey(unitArt(u.kind, u.defId)), // the strip cuts the unit's own face from its map sprite (note 13)
+        ...(concealed ? { concealed: true } : {}),
         side: u.side === 'hero' ? ('hero' as const) : ('monster' as const),
         knockedOut: u.knockedOut,
         // By position, not by id: a unit with the extra-turn trait is in the order more than once.
@@ -424,14 +430,15 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         maxHp: u.maxHp,
         mana: u.mana,
         maxMana: u.maxMana,
-        conditions: u.conditions.map((c) => ({ id: c.id, iconKey: conditionIconKey(c.id), turns: c.turns })),
+        conditions: u.conditions.map((c) => ({ id: c.id, iconKey: conditionIconKey(c.id), turns: c.turns, ...(isUntilBroken(c.turns) ? { untilBroken: true } : {}) })),
         knockedOut: u.knockedOut,
         active: !!st.turn && st.turn.unitId === u.id,
         xp: u.xp,
         xpMax: xpToNext(u.level),
         catchUp: isCatchingUp(st, u),
       }));
-    hudBus.set({ mode: 'battle', title: campaign().encounters[this.encounterId].name, round: st.round, turnOrder, party });
+    const labels = { round: textOf('turns.round'), now: textOf('turns.now'), next: textOf('turns.next'), nextRound: textOf('turns.next-round') };
+    hudBus.set({ mode: 'battle', title: campaign().encounters[this.encounterId].name, round: st.round, turnOrder, party, labels });
   }
 
   /** A party card was tapped: during a hero's command phase, look at that unit. */
@@ -481,7 +488,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
           if (x + 14 > limit) return;
           const ikey = conditionIconKey(c.id);
           if (ikey && this.textures.exists(ikey)) this.infoIcons.push(this.add.image(x, INFO_Y + 5, ikey).setOrigin(0).setScrollFactor(0).setDepth(UI_DEPTH + 2));
-          const t = new PixelText(this, x + 8, INFO_Y + 5, String(c.turns), { color: UiColor.gold });
+          const t = new PixelText(this, x + 8, INFO_Y + 5, isUntilBroken(c.turns) ? '' : String(c.turns), { color: UiColor.gold });
           t.setDepth(UI_DEPTH + 2);
           this.infoIcons.push(t);
         });
@@ -1054,6 +1061,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   private closeMenu(): void {
     this.menu?.destroy();
     this.menu = null;
+    this.card?.destroy();
+    this.card = null;
     this.setHelp(null);
   }
 
@@ -1152,8 +1161,51 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         this.startAim(entries[i].def);
       },
       onCancel: () => this.openCommand(this.cmdIndex),
-      onHighlight: (i) => (entries[i].reason ? this.setHelp(entries[i].reason, UiColor.orange) : this.setHelp(abilityInfoLine(entries[i].def, campaign()))), // one line from the ability's data: its range and effect (D-147)
+      onHighlight: (i) => this.showAbilityCard(u, entries[i].def, entries[i].reason),
     });
+    this.showAbilityCard(u, entries[Math.min(this.lastAbilityIndex, entries.length - 1)].def, entries[Math.min(this.lastAbilityIndex, entries.length - 1)].reason);
+  }
+
+  /**
+   * The shared ability card (playtest note 4) for the highlighted ability. It is the screen's width, so it reads at a glance, just
+   * under the ability menu or at the bottom of the map view, whichever leaves the acting hero in sight; when both would cover the
+   * hero it narrows to the menu's side of the screen (the menu always sits on the side away from the hero). A reason the ability
+   * can't be used now goes on the help line.
+   */
+  private showAbilityCard(u: Unit, def: AbilityDef, reason: string | null): void {
+    const menu = this.menu;
+    if (!menu) return;
+    const cam = this.cameras.main;
+    const model = abilityCard(def, campaign(), { pool: campaign().heroes[u.defId]?.poolName, level: u.level });
+    const heroL = tilePx(u.x) - cam.scrollX - 2;
+    const heroT = tilePy(u.y) - cam.scrollY - 4;
+    const covers = (x: number, y: number, w: number, h: number) => x < heroL + TILE + 4 && x + w > heroL && y < heroT + TILE + 8 && y + h > heroT;
+    const under = menu.y + menu.win.h + 2;
+    const place = (x: number, w: number): { y: number; ok: boolean } => {
+      const card = this.cardOfWidth(w, x);
+      const h = card.show(model, { title: false });
+      const bottom = INFO_Y - 2 - h;
+      for (const y of [Math.min(under, bottom), bottom]) if (!covers(x, y, w, h)) return { y, ok: true };
+      return { y: Math.min(under, bottom), ok: false };
+    };
+    const full = place(4, NATIVE_WIDTH - 8);
+    let at = full;
+    if (!full.ok) {
+      const left = menu.x + menu.win.w / 2 < NATIVE_WIDTH / 2;
+      const w = Phaser.Math.Clamp(left ? heroL - 8 : NATIVE_WIDTH - 4 - (heroL + TILE + 8), 160, NATIVE_WIDTH - 8);
+      at = place(left ? 4 : NATIVE_WIDTH - 4 - w, w);
+    }
+    this.card?.setY(at.y);
+    this.setHelp(reason, UiColor.orange);
+  }
+
+  /** The battle's ability card at this width and x (made again when the width changes). */
+  private cardOfWidth(w: number, x: number): AbilityCard {
+    if (!this.card || this.card.w !== w) {
+      this.card?.destroy();
+      this.card = new AbilityCard(this, x, 0, w, UI_DEPTH + 9);
+    }
+    return this.card.setX(x);
   }
 
   private startAim(def: AbilityDef): void {

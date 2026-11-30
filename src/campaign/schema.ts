@@ -682,14 +682,19 @@ export type TextFile = z.infer<typeof TextSchema>;
 export const GuidePageSchema = z.strictObject({
   id: Id,
   title: z.string().min(1),
-  screens: z.array(z.array(z.string().min(1)).min(1)).min(1),
+  /** Lines are bullets (`- `), headings (`## `), table rows (`| a | b |`, a `|---|` row marks the header), data tables (`@conditions`) or prose. */
+  screens: z.array(z.array(z.string()).min(1)).min(1),
   watch: z.array(z.string().min(1)).default([]),
+  /** Data paths the page is written ahead of: a line citing one that the data doesn't have yet is left out (engine/guide.ts). */
+  pending: z.array(z.string().min(1)).default([]),
   stamp: z.string().default(''),
 });
 export const GuideSchema = z.strictObject({
   general: z.array(GuidePageSchema).min(1),
   /** The plain-words line for each hero trait kind; `{hero}` is the hero's name and `{n}` the trait's number. */
   traits: z.record(z.string(), z.string()).default({}),
+  /** Each hero's role in one short line, for the top of their status page (hero id -> line). */
+  roles: z.record(z.string(), z.string().min(1)).default({}),
   /** Fingerprint of the hero pages' data, stamped like a general page. */
   heroStamp: z.string().default(''),
 });

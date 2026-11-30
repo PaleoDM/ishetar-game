@@ -23,10 +23,7 @@
    "{} extra turn{} each round",
    "{} ground costs {} to enter",
    "Crits on {}-20",
-   "Heals {} HP each round until doused",
-   "single target",
-   "big diamond",
-   "around self"
+   "Heals {} HP each round until doused"
   ],
   "src/engine/save.ts": [
    "not a save file",
@@ -110,15 +107,6 @@
   ],
   "src/engine/scenes/menuText.ts": [
    "Miss Tibbets"
-  ],
-  "src/engine/scenes/relearnerMenu.ts": [
-   "{} is set.",
-   "Empty slot.",
-   "Pick an ability to fill it.",
-   "Slot 1 is always the free attack.",
-   "Nothing else to put here.",
-   "Now in slot {}. It trades places with {}.",
-   "(nothing else learned)"
   ],
   "src/engine/scenes/serviceText.ts": [
    "Show me what needs fitting.",

@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { equip, gearHolder, offers, poolCount, unequip } from './loadout';
-import { gearEffects, runeEffect, traitText, abilityShape, costText } from './loadoutText';
+import { gearEffects, runeEffect, traitText } from './loadoutText';
+import { abilityCard, abilitySummary } from './ui/abilityText';
 import { session } from './session';
 import { useTestEngine } from './testing';
-import { getAbility, getGear, getRune } from '../campaign';
+import { campaign, getAbility, getGear, getRune } from '../campaign';
 import { newHeroProgress } from '../rules';
 
 beforeEach(() => {
@@ -103,11 +104,12 @@ describe('what the windows say', () => {
     expect(runeEffect(getRune('rune-of-might'))).toBe('+1 Attack');
   });
 
-  it('shows an ability\'s cost and reach', () => {
-    expect(costText(getAbility('blade'), 'Mana')).toBe('Free');
-    expect(costText(getAbility('frost-lance'), 'Mana')).toBe('3 Mana');
-    expect(costText(getAbility('frost-lance'), '')).toBe('3 MP');
-    expect(abilityShape(getAbility('frost-lance'))).toBe('Damage, single target, range 4');
-    expect(abilityShape(getAbility('guard'))).toBe('Buff, single target');
+  it('shows an ability\'s cost and reach (the shared ability card)', () => {
+    const c = campaign();
+    expect(abilitySummary(getAbility('blade'), c, { pool: 'Mana' }).cost).toBe('Free');
+    expect(abilitySummary(getAbility('frost-lance'), c, { pool: 'Mana' }).cost).toBe('3 Mana');
+    expect(abilitySummary(getAbility('frost-lance'), c).cost).toBe('3 MP');
+    const rows = Object.fromEntries(abilityCard(getAbility('frost-lance'), c).rows.map((r) => [r.key, r.value]));
+    expect(rows).toMatchObject({ target: 'One enemy', range: '4' });
   });
 });

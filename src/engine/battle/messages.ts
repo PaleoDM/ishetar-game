@@ -2,7 +2,7 @@
  * Battle message lines for the one box (D-060, D-061). Promoted from the prototype; reads names
  * from content. Whatever a cutaway already showed is left out of the map's lines.
  */
-import { getAbility, getCondition, getGear, getItem, getZone } from '../../campaign';
+import { getAbility, getCondition, getGear, getItem, getZone, isUntilBroken } from '../../campaign';
 import type { ActionResult, TargetResult } from '../../rules';
 import { textOf } from '../text';
 
@@ -37,6 +37,8 @@ export function fit(text: string, max: number): string {
 
 const condName = (id: string) => getCondition(id).name;
 const turnsText = (n: number) => textOf(n === 1 ? 'battle.turns-one' : 'battle.turns-many', { n });
+/** A condition landing: "for 3 turns", or, for one that lasts until something breaks it (Hidden, Exposed), no count at all. */
+const condKey = (turns: number) => (isUntilBroken(turns) ? 'battle.cond-applied-until' : 'battle.cond-applied');
 
 /** Lines for one target's result (also used for zone hits, which never have a cutaway). */
 export function targetLines(actorName: string, t: TargetResult): string[] {
@@ -77,7 +79,7 @@ export function targetLines(actorName: string, t: TargetResult): string[] {
   }
   for (const id of t.conditionsRemoved) say('battle.cond-removed', { condition: condName(id) });
   for (const id of t.conditionsEnded) say('battle.cond-ended', { condition: condName(id) });
-  for (const c of t.conditionsApplied) say('battle.cond-applied', { condition: condName(c.id), turns: turnsText(c.turns) });
+  for (const c of t.conditionsApplied) say(condKey(c.turns), { condition: condName(c.id), turns: turnsText(c.turns) });
   for (const id of t.conditionsCancelled) say('battle.cond-shrugged', { condition: condName(id) });
   if (t.knockedOut) say('battle.knocked-out');
   return out;
@@ -125,7 +127,7 @@ export function messagesFor(r: ActionResult, nameOf: (id: string) => string, sho
     out.push(...targetLines(r.actorName, t));
   }
   for (const id of r.userLost) out.push(textOf('battle.cond-removed', { name: r.actorName, condition: condName(id) }));
-  for (const c of r.userGained) out.push(textOf('battle.cond-applied', { name: r.actorName, condition: condName(c.id), turns: turnsText(c.turns) }));
+  for (const c of r.userGained) out.push(textOf(condKey(c.turns), { name: r.actorName, condition: condName(c.id), turns: turnsText(c.turns) }));
   out.push(...gearLines(r, nameOf));
   if (!xpShown) out.push(...xpLines(r.xp, nameOf));
   out.push(...levelUpLines(r));

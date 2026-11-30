@@ -1,9 +1,9 @@
 /**
- * What the blacksmith's and relearner's windows say about a piece of gear, a rune or an ability, built from the
- * content's own fields so a new piece never needs a line written here. Pure.
+ * What the blacksmith's windows say about a piece of gear or a rune, built from the content's own fields so a new piece
+ * never needs a line written here. Pure. (An ability is described by the shared ability card, `ui/abilityText.ts`.)
  */
 import { textOf } from './text';
-import { getCondition, type AbilityDef, type GearDef, type RuneDef, type TraitDef } from '../campaign';
+import { getCondition, type GearDef, type RuneDef, type TraitDef } from '../campaign';
 
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -40,22 +40,3 @@ export const gearEffects = (g: GearDef): string[] => g.traits.map(traitText);
 
 /** What a rune does: "+1 Attack". */
 export const runeEffect = (r: RuneDef): string => `${r.amount >= 0 ? '+' : ''}${r.amount} ${cap(r.stat)}`; // a damage rune reads "+1 Damage"
-
-const SHAPES: Record<AbilityDef['shape'], string> = {
-  single: 'single target',
-  cross: 'cross',
-  diamond: 'big diamond',
-  square: 'square',
-  line: 'line',
-  cone: 'cone',
-  self: 'around self',
-};
-
-/** "Free" or "3 Mana" (the hero's own pool name; a hero with no pool has only free abilities). */
-export const costText = (a: AbilityDef, pool: string): string => (a.cost > 0 ? `${a.cost} ${pool || 'MP'}` : 'Free');
-
-/** The ability's verb, shape and reach on one line: "Damage, single target, range 4". */
-export function abilityShape(a: AbilityDef): string {
-  const reach = a.target === 'self' || a.range <= 0 ? '' : `, range ${a.range}`;
-  return `${cap(a.verb)}, ${SHAPES[a.shape]}${reach}`;
-}

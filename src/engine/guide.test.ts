@@ -1,12 +1,17 @@
 /**
- * The Combat Guide (D-144 to D-147): tokens resolve from the data, the pages are stamped against it, the hero pages read the learnsets
- * live, and the battle line comes from the same ability data.
+ * The Combat Guide (D-144 to D-147; playtest notes 3, 4 and 7): Hrothgar's pages are bullets and tables whose every number is a
+ * token resolved from the data, stamped against it; a page written ahead of its data leaves those lines out until the data comes;
+ * Sombra's pages are status pages read live from the heroes' data.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Campaign } from '../campaign';
 import { compileCampaign } from '../campaign/compile';
 import { testCampaignFiles } from '../campaign/testing';
-import { abilityInfoLine, generalSections, guideDraft, heroFingerprint, heroSections, pageFingerprint, resolveTokens } from './guide';
+import { arrivedPending, generalSections, heroFingerprint, heroSections, missingRoles, pageFingerprint, resolveTokens, screenBlocks, waitingPending, type GuideBlock } from './guide';
+import { guideDraft } from './guideDraft';
+import { paginate } from './ui/guidePages';
+import { guideHeroIds, heroAbilityCard, heroStatus } from './ui/heroStatus';
+import { CH } from './ui/layout';
 
 let c: Campaign;
 const build = (patch?: (files: Record<string, unknown>) => void): Campaign => {
@@ -19,59 +24,104 @@ const build = (patch?: (files: Record<string, unknown>) => void): Campaign => {
 beforeAll(() => {
   c = build();
 });
+const text = (blocks: GuideBlock[]): string =>
+  blocks.map((b) => (b.kind === 'table' ? [...(b.header ?? []), ...b.rows.flat()].join(' ') : b.kind === 'gap' ? '' : b.text)).join('\n');
 
-describe('the general pages', () => {
-  it('resolve every token from the data, with no hand-typed rule left unresolved', () => {
+describe("Hrothgar's pages", () => {
+  it('are bullets and tables, every token resolved from the data', () => {
     const pages = generalSections(c);
     expect(pages.map((p) => p.id)).toEqual(['stats', 'hit-and-save', 'tactics', 'movement', 'conditions', 'experience', 'hp']);
-    const text = pages.flatMap((p) => p.screens.flatMap((s) => s.lines)).join('\n');
-    expect(text).not.toMatch(/\{[a-z]/);
-    expect(resolveTokens('{rules.xp.perLevel} XP, level {manifest.levelCap}', c)).toBe(`${c.tuning.xp.perLevel} XP, level ${c.manifest.levelCap}`);
-    expect(resolveTokens('{items.potion.name} heals {items.potion.heal}', c)).toContain('Healing Potion');
+    const all = pages.flatMap((p) => p.screens.flatMap((s) => s.blocks));
+    expect(text(all)).not.toMatch(/\{[a-z]/);
+    for (const p of pages) expect(p.screens.flatMap((s) => s.blocks).some((b) => b.kind === 'bullet' || b.kind === 'table'), p.id).toBe(true);
+    expect(all.filter((b) => b.kind === 'text')).toEqual([]); // no prose paragraphs left
+    expect(resolveTokens('{manifest.partySize} heroes, level {manifest.levelCap}', c)).toBe(`${c.manifest.partySize} heroes, level ${c.manifest.levelCap}`);
+    expect(resolveTokens('{rules.landEffectCap:pct}', c)).toBe(`${c.tuning.landEffectCap * 100}%`);
     expect(() => resolveTokens('{rules.nope}', c)).toThrow(/not a value/);
+  });
+
+  it('build their data tables from the data: every condition, every way of moving, the ground that helps', () => {
+    const tables = (id: string) => generalSections(c).find((p) => p.id === id)!.screens.flatMap((s) => s.blocks).filter((b): b is Extract<GuideBlock, { kind: 'table' }> => b.kind === 'table');
+    const conds = tables('conditions')[0];
+    expect(conds.rows.map((r) => r[0])).toEqual(Object.values(c.conditions).map((d) => d.name));
+    const moves = tables('movement')[0];
+    expect(moves.rows.length).toBe(Object.keys(c.movement.cost).length);
+    expect(moves.rows.every((r) => r.slice(1).every((v) => /^(\d+|-)$/.test(v)))).toBe(true);
+    const land = tables('movement')[1];
+    expect(land.rows.find((r) => r[0] === c.terrain.forest.label)?.[1]).toBe(`+${c.terrain.forest.defense} Defense`);
   });
 
   it('are stamped, and a change to the data under a page changes its fingerprint', () => {
     for (const p of c.guide!.general) expect(p.stamp, `page "${p.id}" needs npm run guide:stamp`).toBe(pageFingerprint(p, c));
     expect(c.guide!.heroStamp).toBe(heroFingerprint(c));
     const moved = build((f) => {
-      const rules = f['rules.json'] as { xp: { perLevel: number } };
-      rules.xp.perLevel = 120;
+      (f['movement.json'] as { baseMove: number }).baseMove = 7;
     });
-    const xp = c.guide!.general.find((p) => p.id === 'experience')!;
-    expect(pageFingerprint(xp, moved)).not.toBe(pageFingerprint(xp, c));
-    const stats = c.guide!.general.find((p) => p.id === 'tactics')!;
-    expect(pageFingerprint(stats, moved)).toBe(pageFingerprint(stats, c)); // a page that does not cite it is untouched
+    const move = c.guide!.general.find((p) => p.id === 'movement')!;
+    expect(pageFingerprint(move, moved)).not.toBe(pageFingerprint(move, c));
+    const tactics = c.guide!.general.find((p) => p.id === 'tactics')!;
+    expect(pageFingerprint(tactics, moved)).toBe(pageFingerprint(tactics, c)); // a page that does not cite it is untouched
+  });
+
+  it('leave out the lines that wait on data not built yet, and show them the moment it arrives', () => {
+    const page = { id: 'ahead', title: 'Ahead', watch: [], stamp: '', pending: ['rules.xp.notYet', 'rules.xp.alsoNot'], screens: [['- Now {manifest.levelCap}', '## Soon', '| Later | {rules.xp.notYet} |', '- Bonus {rules.xp.alsoNot:pct}']] };
+    expect(text(screenBlocks(page.screens[0], c, page.pending))).toBe(`Now ${c.manifest.levelCap}`); // the heading with nothing under it goes too
+    expect(waitingPending(page, c)).toEqual(page.pending);
+    const arrived = structuredClone(c);
+    Object.assign(arrived.tuning.xp as object, { notYet: 7, alsoNot: 0.5 });
+    expect(text(screenBlocks(page.screens[0], arrived, page.pending))).toContain('50%');
+    expect(arrivedPending(page, arrived)).toEqual(page.pending);
+    expect(pageFingerprint(page, arrived)).not.toBe(pageFingerprint(page, c));
+    expect(() => screenBlocks(['- {rules.xp.notPending}'], c, page.pending)).toThrow(/not a value/); // only listed paths may wait
+    for (const p of c.guide!.general) expect(waitingPending(p, c), `page "${p.id}" still waits on data`).toEqual([]);
+  });
+
+  it('fit the guide window: long tables split onto more screens, nothing runs past the edge', () => {
+    for (const sec of generalSections(c)) {
+      for (const s of paginate(sec, 232, 176)) {
+        for (const b of s.blocks) {
+          expect(b.y + b.layout.height, sec.id).toBeLessThanOrEqual(176 + 10);
+          for (const r of b.layout.runs) expect(r.align === 'right' ? r.x : r.x + r.text.length * CH - 1, `${sec.id}: ${r.text}`).toBeLessThanOrEqual(232);
+        }
+      }
+    }
   });
 });
 
-describe('the hero pages', () => {
-  it('cover every ability of every hero, with its learn level, and read the learnset live', () => {
-    const pages = heroSections(c);
-    expect(pages.map((p) => p.id)).toEqual(['vicas', 'azrael', 'lyra', 'thump', 'rooker']);
-    for (const p of pages) {
-      const h = c.heroes[p.id];
-      const text = p.screens.flatMap((s) => s.lines).join('\n');
-      for (const l of h.learnset) expect(text, `${h.id} ${l.abilityId}`).toContain(`Lv${l.level}  ${c.abilities[l.abilityId].name}`);
+describe("Sombra's pages", () => {
+  it('give every hero a status page: role, two columns of stats, and one row per ability in the learnset', () => {
+    expect(heroSections(c).map((s) => s.hero)).toEqual(guideHeroIds(c));
+    expect(missingRoles(c)).toEqual([]);
+    for (const id of guideHeroIds(c)) {
+      const h = c.heroes[id];
+      const m = heroStatus(c, id, 1);
+      expect(m.role.length * CH - 1, `${id}'s role fits one line`).toBeLessThanOrEqual(167);
+      expect(m.left.map((s) => s.label)).toEqual(['Level', 'HP', ...(h.poolName ? [h.poolName] : []), 'Speed']);
+      expect(m.right.map((s) => s.label)).toEqual(['Attack', 'Defense', 'Magic', 'Resilience']);
+      expect(m.left[1].value).toBe(String(h.growth[0].maxHp));
+      expect(m.abilities.map((a) => [a.level, a.name])).toEqual(h.learnset.filter((l) => c.abilities[l.abilityId]).map((l) => [l.level, c.abilities[l.abilityId].name]));
+      expect(m.abilities.filter((a) => a.learned).every((a) => a.level <= 1)).toBe(true);
+      for (const a of m.abilities) expect(heroAbilityCard(c, id, a.id).rows.at(-1)!.value).toBe(`At level ${a.level}`);
     }
-    expect(pages[1].screens[1].lines.join(' ')).toContain("If Azrael doesn't move, Azrael can act 2 times."); // a trait in plain words
+  });
+
+  it('read the learnset and the traits live', () => {
+    const withTrait = guideHeroIds(c).find((id) => c.heroes[id].traits.length);
+    if (withTrait) expect(heroStatus(c, withTrait).special.length).toBeGreaterThan(0);
+    const first = guideHeroIds(c)[0];
     const moved = build((f) => {
-      const azrael = f['heroes/azrael.json'] as { learnset: { level: number; ability: string }[] };
-      azrael.learnset.find((l) => l.ability === 'hide')!.level = 2;
+      const key = `heroes/${first}.json`;
+      const h = f[key] as { learnset: { level: number; ability: string }[] };
+      h.learnset[1].level = 4;
     });
-    expect(heroSections(moved)[1].screens.flatMap((s) => s.lines).join('\n')).toContain('Lv2  Hide');
+    expect(heroStatus(moved, first).abilities[1].level).toBe(4);
     expect(heroFingerprint(moved)).not.toBe(heroFingerprint(c));
   });
 });
 
-describe('the battle line and the draft', () => {
-  it('reads an ability as range, shape and effect from its data', () => {
-    expect(abilityInfoLine(c.abilities.strike, c)).toMatch(/^Range 1, one target\. .*damage/);
-    expect(abilityInfoLine(c.abilities['healing-hands'], c)).toContain('Heals');
-  });
-
-  it('exports every section as a review draft', () => {
+describe('the draft', () => {
+  it('exports every section for review', () => {
     const md = guideDraft(c);
-    for (const t of ["Hrothgar's pages", "Sombra's pages", 'Hitting and Saving', 'Vicas', 'The battle line']) expect(md).toContain(t);
+    for (const t of ["Hrothgar's pages", "Sombra's pages", 'Hitting and Saving', c.heroes[guideHeroIds(c)[0]].name, '| ---']) expect(md).toContain(t);
   });
 });

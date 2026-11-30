@@ -4,6 +4,7 @@ import { PORTRAIT_FACE } from '../art/keys';
 import { StatBar, UiColor, addText, addWindow } from '../ui';
 import { onQaSettleScene } from '../platform/qa';
 import { planXpBar, type XpState } from './xpbar';
+import { stripQueue } from './strip';
 import { PARTY_SLOTS, hudBus, type HudCondition, type HudPartyMember, type HudState, type HudTurnEntry } from './bus';
 
 /**
@@ -12,7 +13,7 @@ import { PARTY_SLOTS, hudBus, type HudCondition, type HudPartyMember, type HudSt
  * on phones (96..320), so the layout is computed from `scale.height` on one fixed grid:
  *
  *   4 px outer margin, 4 px gaps, 3 columns of 80 px cards.
- *   Header: 20 px (compact) / 24 px (roomy) / 36 px (roomy battle, chips carry names).
+ *   Header: 20 px (compact) / 24 px (roomy) / 48 px (roomy battle: the turn strip, two rows).
  *   Cards fill the remaining height (capped); any extra is shared equally between the gaps.
  *
  * Roomy card (height >= 72): 32 px portrait + name / level / conditions, a divider, then labelled
@@ -28,6 +29,12 @@ const CARD_MAX_H = 112;
 const PAD = 6; // inner padding of a card
 const LINE = 8; // font cell height
 const SIDE_COLOR = { hero: 0x3a68d8, monster: 0xc84848 } as const;
+/** The roomy battle header: the turn strip's two rows (see buildStrip). */
+const STRIP_H = 48;
+/** A face chip: a 16 px face in an 18 px frame, 18 px apart in the roomy strip's queue (17 in the compact strip). */
+const CHIP = 18;
+const PITCH = 17;
+const QUEUE_PITCH = 18;
 
 interface PanelData {
   mode: HudState['mode'];
@@ -36,6 +43,7 @@ interface PanelData {
   round?: number;
   order: HudTurnEntry[];
   party: HudPartyMember[];
+  labels?: HudState['labels'];
 }
 
 interface Hit {
@@ -60,6 +68,8 @@ export class HudScene extends Phaser.Scene {
   private sig = '';
   private unsub: (() => void) | null = null;
   private qaFrozen = false;
+  /** The round the strip showed last, so a new one can flash. */
+  private lastRound: number | undefined;
 
   constructor() {
     super('Hud');
@@ -105,7 +115,7 @@ export class HudScene extends Phaser.Scene {
     const s = hudBus.get();
     const party = s.mode === 'other' ? [] : hudBus.currentParty().slice(0, PARTY_SLOTS);
     if (s.mode === 'other') return { mode: s.mode, title: s.title, subtitle: s.subtitle, order: [], party: [] };
-    if (s.mode === 'battle') return { mode: s.mode, title: s.title, round: s.round, order: s.turnOrder ?? [], party };
+    if (s.mode === 'battle') return { mode: s.mode, title: s.title, round: s.round, order: s.turnOrder ?? [], party, labels: s.labels };
     return { mode: s.mode, title: s.title, order: [], party };
   }
 
@@ -133,11 +143,12 @@ export class HudScene extends Phaser.Scene {
 
   private build(d: PanelData): void {
     this.clear();
+    if (d.mode !== 'battle') this.lastRound = undefined;
     const H = this.scale.height;
     if (d.mode === 'other') return this.buildIdle(d, H);
     const battle = d.mode === 'battle' && d.order.length > 0;
     const roomy = H >= 2 * 72 + 24 + 2 * M + G;
-    const headerH = !roomy ? 20 : battle ? 36 : 24;
+    const headerH = !roomy ? 20 : battle ? STRIP_H : 24;
     this.buildHeader(d, headerH, battle, roomy);
 
     // Cards fill what's left; any height beyond the cap is shared equally between the gaps.
@@ -187,28 +198,104 @@ export class HudScene extends Phaser.Scene {
       return;
     }
 
-    // Battle: round label, then the turn order as portrait chips (first to last).
-    const chipY = M + (roomy ? 4 : 2);
-    this.put(addText(this, M + PAD, roomy ? chipY + 4 : textY, `R${d.round ?? 1}`, { color: UiColor.gold }));
-    const pitch = 22;
-    const x0 = M + PAD + 22;
-    const maxChips = Math.floor((NATIVE_WIDTH - M - PAD - x0) / pitch);
-    d.order.slice(0, maxChips).forEach((e, i) => {
-      const x = x0 + i * pitch;
-      const faded = e.knockedOut ? 0.45 : e.done && !e.active ? 0.45 : 1;
-      const back = this.put(this.add.rectangle(x - 1, chipY - 1, 18, 18, e.knockedOut ? 0x484858 : SIDE_COLOR[e.side]).setOrigin(0).setDepth(1001));
-      const face = this.put(this.portrait(x, chipY, e.portraitKey, 1001, 1));
-      back.setAlpha(faded);
-      face.setAlpha(faded);
-      if (e.knockedOut && 'setTint' in face) face.setTint(0x707080);
-      // A later slot of a unit that acts more than once a round (extra-turn trait): a gold bar under its chip.
-      if (e.extra) this.put(this.add.rectangle(x - 1, chipY + 17, 18, 2, UiColor.gold).setOrigin(0).setDepth(1002).setAlpha(faded));
-      if (e.active) this.pulsers.push(this.put(this.add.rectangle(x - 2, chipY - 2, 20, 20).setOrigin(0).setStrokeStyle(1, UiColor.gold).setDepth(1002)));
-      if (roomy) {
-        const color = e.active ? UiColor.gold : e.knockedOut ? UiColor.dim : UiColor.gray;
-        this.put(addText(this, x + 8, chipY + 19, e.extra ? `${e.name.slice(0, 2)}2` : e.name.slice(0, 3), { align: 'center', color }));
-      }
-    });
+    this.buildStrip(d, roomy, h);
+  }
+
+  /**
+   * THE TURN STRIP (D-045, playtest note 13): who acts now, who's next, and the rest of the round in order, each as the unit's own
+   * face cut from its map sprite. Units that have acted this round, or are down, leave the strip, so it reads from now to the round's
+   * end; a dim "R2" closes the queue (the next round is rolled afresh). A new round refills it and flashes the round box.
+   *
+   *   roomy (phones, 48 px):   [ROUND]  [face] Lyra          [face] Imp B
+   *                            [  1  ]         NOW                  NEXT
+   *                            [f][f][f][f][f][f][f][f][f][f][f][f]  R2
+   *   compact (desktop, 20 px): R1 [NOW][NEXT] [f][f][f]... +2
+   *
+   * Tapping a chip looks at that unit on the map, like tapping a party card.
+   */
+  private buildStrip(d: PanelData, roomy: boolean, h: number): void {
+    const L = d.labels ?? { round: 'ROUND', now: 'NOW', next: 'NEXT', nextRound: 'R{n}' };
+    const { now, next, rest: after } = stripQueue(d.order);
+    const queue = [now, next, ...after].filter((e): e is HudTurnEntry => !!e);
+    const round = d.round ?? 1;
+    const flash = this.lastRound !== undefined && this.lastRound !== round;
+    this.lastRound = round;
+    const endMark = L.nextRound.split('{n}').join(String(round + 1));
+    if (!roomy) {
+      // compact: one row
+      const y = M + Math.floor((h - CHIP) / 2) + 1;
+      const rx = M + PAD;
+      this.put(addText(this, rx, M + Math.floor((h - LINE) / 2), L.nextRound.split('{n}').join(String(round)), { color: UiColor.gold }));
+      if (flash) this.flashBox(rx - 2, M + 2, 16, h - 4);
+      const x0 = rx + 18;
+      const max = Math.floor((NATIVE_WIDTH - M - PAD - x0 - 14) / PITCH);
+      queue.slice(0, max).forEach((e, i) => this.chip(x0 + i * PITCH, y, e, e === now, e === next));
+      const more = queue.length - max;
+      const ex = x0 + Math.min(max, queue.length) * PITCH + 4;
+      if (more <= 0) this.put(this.add.rectangle(ex - 3, y + 2, 1, CHIP - 4, UiColor.dim).setOrigin(0).setDepth(1002));
+      this.put(addText(this, ex, M + Math.floor((h - LINE) / 2), more > 0 ? `+${more}` : endMark, { color: more > 0 ? UiColor.gray : UiColor.dim }));
+      return;
+    }
+    // roomy: the round box, NOW and NEXT with their names, then the rest of the round
+    const top = M + 4;
+    const boxX = M + PAD - 1;
+    const boxW = 34;
+    this.put(this.add.rectangle(boxX, top, boxW, CHIP, 0x101848).setOrigin(0).setStrokeStyle(1, 0x5a5870).setDepth(1001));
+    this.put(addText(this, boxX + boxW / 2, top + 1, L.round, { align: 'center', color: UiColor.gray }).setDepth(1002));
+    this.put(addText(this, boxX + boxW / 2, top + 10, String(round), { align: 'center', color: UiColor.gold }).setDepth(1002));
+    if (flash) this.flashBox(boxX, top, boxW, CHIP);
+    const named = (x: number, e: HudTurnEntry, caption: string, isNow: boolean, width: number) => {
+      this.chip(x, top, e, isNow, !isNow);
+      const name = e.concealed ? '???' : e.name;
+      this.put(addText(this, x + CHIP + 4, top + 1, fitName(name, width), { color: isNow ? UiColor.gold : UiColor.white }).setDepth(1002));
+      this.put(addText(this, x + CHIP + 4, top + 10, caption, { color: isNow ? UiColor.gold : UiColor.gray }).setDepth(1002));
+    };
+    const nowX = boxX + boxW + 6;
+    const nextX = 148;
+    if (now) named(nowX, now, L.now, true, nextX - nowX - CHIP - 10);
+    if (next) named(nextX, next, L.next, false, NATIVE_WIDTH - M - PAD - nextX - CHIP - 4);
+    // the rest of the round, in order
+    const rowY = top + CHIP + 4;
+    const x0 = M + PAD - 1;
+    const max = Math.floor((NATIVE_WIDTH - M - PAD - x0 - 14) / QUEUE_PITCH);
+    after.slice(0, max).forEach((e, i) => this.chip(x0 + i * QUEUE_PITCH, rowY, e, false, false));
+    const more = after.length - max;
+    const ex = x0 + Math.min(max, after.length) * QUEUE_PITCH + 3;
+    if (more > 0) this.put(addText(this, ex, rowY + 5, `+${more}`, { color: UiColor.gray }).setDepth(1002));
+    else {
+      // the round ends here: a thin rule and the next round's mark
+      this.put(this.add.rectangle(ex - 2, rowY + 2, 1, CHIP - 4, UiColor.dim).setOrigin(0).setDepth(1002));
+      this.put(addText(this, ex + 2, rowY + 5, endMark, { color: UiColor.dim }).setDepth(1002));
+    }
+  }
+
+  /** A face chip: the unit's face in a frame of its side's colour; gold and pulsing when it acts now, a gold corner when it's next. */
+  private chip(x: number, y: number, e: HudTurnEntry, isNow: boolean, isNext: boolean): void {
+    const frame = e.concealed ? 0x484858 : SIDE_COLOR[e.side];
+    this.put(this.add.rectangle(x, y, CHIP, CHIP, 0x101020).setOrigin(0).setStrokeStyle(1, frame).setDepth(1001));
+    if (e.concealed) this.put(addText(this, x + CHIP / 2, y + 5, '?', { align: 'center', color: UiColor.gray }).setDepth(1002));
+    else this.put(this.face(x + 1, y + 1, e).setDepth(1002));
+    // A later slot of a unit that acts more than once a round (extra-turn trait): a gold bar under its chip.
+    if (e.extra) this.put(this.add.rectangle(x, y + CHIP - 2, CHIP, 2, UiColor.gold).setOrigin(0).setDepth(1003));
+    if (isNow) this.pulsers.push(this.put(this.add.rectangle(x - 1, y - 1, CHIP + 2, CHIP + 2).setOrigin(0).setStrokeStyle(1, UiColor.gold).setDepth(1003)));
+    else if (isNext) this.put(this.add.rectangle(x - 1, y - 1, CHIP + 2, CHIP + 2).setOrigin(0).setStrokeStyle(1, 0x9a8040).setDepth(1003));
+    const flash = this.put(this.add.rectangle(x, y, CHIP, CHIP, 0xffffff, 0.45).setOrigin(0).setDepth(1005).setVisible(false));
+    this.hits.push({ x, y, w: CHIP, h: CHIP, id: e.id, flash });
+  }
+
+  /** The unit's own face: a 16 px window of its map sprite's first frame, around the top of the figure (falls back to its mini). */
+  private face(x: number, y: number, e: HudTurnEntry): Phaser.GameObjects.Image | Phaser.GameObjects.Rectangle {
+    const key = e.spriteKey;
+    const box = key ? faceBox(this, key) : null;
+    if (key && box) return this.add.image(x - box.x, y - box.y, key, 0).setOrigin(0).setCrop(box.x, box.y, 16, 16);
+    return this.portrait(x, y, e.portraitKey, 1002, 1);
+  }
+
+  /** The round box lights up for a moment when a new round starts (a visual cue, not text: D-060). */
+  private flashBox(x: number, y: number, w: number, h: number): void {
+    const r = this.put(this.add.rectangle(x, y, w, h, UiColor.gold, 0.8).setOrigin(0).setDepth(1004));
+    if (this.qaFrozen) return void r.setAlpha(0);
+    this.tweens.add({ targets: r, alpha: 0, duration: 900, ease: 'Quad.easeIn' });
   }
 
   /** A 32 px window of the large (48x64) portrait around the face if one exists for this face, else the 16 px mini at 2x. */
@@ -257,7 +344,7 @@ export class HudScene extends Phaser.Scene {
     const NAME = LINE + 5;
     const COND = 11;
 
-    const rows: { label: string; cur: number; max: number; color: number; text: string }[] = [
+    const rows: { label: string; cur: number; max: number; color: number; text: string; tone?: number }[] = [
       { label: 'HP', cur: ko ? 0 : m.hp, max: m.maxHp, color: UiColor.green, text: `${ko ? 0 : m.hp}/${m.maxHp}` },
     ];
     if (m.maxMana > 0) rows.push({ label: 'MP', cur: ko ? 0 : m.mana, max: m.maxMana, color: UiColor.blue, text: `${ko ? 0 : m.mana}/${m.maxMana}` });
@@ -271,7 +358,8 @@ export class HudScene extends Phaser.Scene {
       // The XP can pass the level's cost during a fight (the level-up comes after it, D-208): the bar stops full. "XP+" marks a hero earning the catch-up bonus (D-207).
       const max = m.xpMax ?? 100;
       const shown = Math.min(m.xp ?? 0, max);
-      rows.push({ label: m.catchUp ? 'XP+' : 'XP', cur: shown, max, color: UiColor.gold, text: `${shown}/${max}` });
+      // Catching up shows in green on the row itself, label and numbers, so it reads at a glance (4c).
+      rows.push({ label: m.catchUp ? 'XP+' : 'XP', cur: shown, max, color: UiColor.gold, text: `${shown}/${max}`, ...(m.catchUp ? { tone: UiColor.green } : {}) });
       need += ROW;
     }
     let y = Math.floor((h - need) / 2);
@@ -283,14 +371,14 @@ export class HudScene extends Phaser.Scene {
     y += NAME;
 
     if (hasConds) {
-      m.conditions.slice(0, 3).forEach((c, i) => this.conditionChip(add, PAD + i * 22, y, c, c.turns));
+      m.conditions.slice(0, 3).forEach((c, i) => this.conditionChip(add, PAD + i * 22, y, c));
       y += COND;
     }
 
     // Stat rows.
     for (const r of rows) {
-      add(addText(this, PAD, y, r.label, { color: UiColor.gray }));
-      add(addText(this, right, y, r.text, { align: 'right', color: ko ? UiColor.dim : UiColor.white }));
+      add(addText(this, PAD, y, r.label, { color: r.tone ?? UiColor.gray }));
+      add(addText(this, right, y, r.text, { align: 'right', color: ko ? UiColor.dim : (r.tone ?? UiColor.white) }));
       if (r.label.startsWith('XP')) add(this.xpBar(PAD + 1, y + LINE + 3, inner - 2, m, r.max, r.color));
       else add(new StatBar(this, PAD + 1, y + LINE + 3, inner - 2, r.cur, r.max, r.color));
       y += ROW;
@@ -316,10 +404,10 @@ export class HudScene extends Phaser.Scene {
     return bar;
   }
 
-  private conditionChip(add: Adder, x: number, y: number, cond: HudCondition, turns: number): void {
+  private conditionChip(add: Adder, x: number, y: number, cond: HudCondition): void {
     if (cond.iconKey && this.textures.exists(cond.iconKey)) add(this.add.image(x, y, cond.iconKey).setOrigin(0));
     else add(addText(this, x, y, cond.id.slice(0, 1).toUpperCase(), { color: UiColor.orange }));
-    add(addText(this, x + 10, y, String(turns), { color: UiColor.gray }));
+    if (!cond.untilBroken) add(addText(this, x + 10, y, String(cond.turns), { color: UiColor.gray })); // until broken: no counter
   }
 
   /** Short card (desktop strip): name + level on one row, then HP and MP as bar + numbers. No portrait. */
@@ -329,9 +417,10 @@ export class HudScene extends Phaser.Scene {
     const rows = m.maxMana > 0 ? 3 : 2;
     const step = 11;
     let y = Math.max(4, Math.floor((h - (rows - 1) * step - LINE) / 2));
-    const level = ko ? 'KO' : `Lv${m.level}`;
+    // The short card has no XP row, so a hero catching up (D-207) shows it on the level: "Lv1+" in green.
+    const level = ko ? 'KO' : `Lv${m.level}${m.catchUp ? '+' : ''}`;
     add(addText(this, PAD, y, fitName(m.name, right - PAD - level.length * 6 - 4), { color: ko ? UiColor.gray : UiColor.white }));
-    add(addText(this, right, y, level, { align: 'right', color: ko ? UiColor.red : UiColor.gold }));
+    add(addText(this, right, y, level, { align: 'right', color: ko ? UiColor.red : m.catchUp ? UiColor.green : UiColor.gold }));
     const bar = (label: string, cur: number, max: number, color: number, yy: number) => {
       add(addText(this, PAD, yy, label, { color: UiColor.gray }));
       add(new StatBar(this, PAD + 15, yy + 2, 21, ko ? 0 : cur, max, color)); // leaves 2 px before a 30 px "99/99"
@@ -360,4 +449,40 @@ export class HudScene extends Phaser.Scene {
 function fitName(name: string, px: number): string {
   const max = Math.max(1, Math.floor(px / 6));
   return name.length <= max ? name : `${name.slice(0, max - 1)}.`;
+}
+
+/** Where a unit's face sits in its map sprite's first frame: the 16 px square at the top of the figure, centred on its head. Cached. */
+const faces = new Map<string, { x: number; y: number } | null>();
+function faceBox(scene: Phaser.Scene, key: string): { x: number; y: number } | null {
+  if (faces.has(key)) return faces.get(key) ?? null;
+  let box: { x: number; y: number } | null = null;
+  if (scene.textures.exists(key)) {
+    const frame = scene.textures.getFrame(key, 0);
+    const src = frame?.source.image as CanvasImageSource | undefined;
+    if (frame && src) {
+      const w = frame.cutWidth;
+      const h = frame.cutHeight;
+      const cv = document.createElement('canvas');
+      cv.width = w;
+      cv.height = h;
+      const g = cv.getContext('2d');
+      if (g) {
+        g.drawImage(src, frame.cutX, frame.cutY, w, h, 0, 0, w, h);
+        const px = g.getImageData(0, 0, w, h).data;
+        const solid = (xx: number, yy: number) => px[(yy * w + xx) * 4 + 3] > 0;
+        let top = -1;
+        for (let yy = 0; yy < h && top < 0; yy++) for (let xx = 0; xx < w; xx++) if (solid(xx, yy)) { top = yy; break; }
+        if (top >= 0) {
+          // the head: the middle of what's solid in the figure's top 8 rows
+          let lo = w;
+          let hi = -1;
+          for (let yy = top; yy < Math.min(h, top + 8); yy++) for (let xx = 0; xx < w; xx++) if (solid(xx, yy)) { lo = Math.min(lo, xx); hi = Math.max(hi, xx); }
+          const cx = Math.round((lo + hi + 1) / 2);
+          box = { x: Math.max(0, Math.min(w - 16, cx - 8)), y: Math.max(0, Math.min(h - 16, top - 1)) };
+        }
+      }
+    }
+  }
+  faces.set(key, box);
+  return box;
 }

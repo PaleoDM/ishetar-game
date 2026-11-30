@@ -1,5 +1,5 @@
 /** The party as the companion panel sees it (D-063: the panel reads only the bus). */
-import { campaign } from '../campaign';
+import { campaign, isUntilBroken } from '../campaign';
 import { hudBus, type HudPartyMember } from '../hud/bus';
 import type { HeroProgress } from '../rules';
 import { conditionIconKey, faceKey } from './art';
@@ -16,7 +16,7 @@ export function hudMember(h: HeroProgress): HudPartyMember {
     maxHp: h.maxHp,
     mana: h.mana,
     maxMana: h.maxMana,
-    conditions: h.conditions.map((c) => ({ id: c.id, iconKey: conditionIconKey(c.id), turns: c.turns })),
+    conditions: h.conditions.map((c) => ({ id: c.id, iconKey: conditionIconKey(c.id), turns: c.turns, ...(isUntilBroken(c.turns) ? { untilBroken: true } : {}) })),
     knockedOut: h.knockedOut,
     xp: h.xp,
   };
