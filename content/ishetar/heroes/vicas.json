@@ -7,23 +7,109 @@
   "poolName": "Ki",
   "description": "Green dragonborn monk and field physician: the party's front-liner and off-healer.",
   "growth": [
-    [10,5,5,14,13,3,3],
-    [18,6,5,14,13,3,3],
-    [27,6,5,14,13,3,3],
-    [36,7,5,14,13,3,3],
-    [44,7,5,14,13,3,3],
-    [40,8,7,16,14,5,3],
-    [44,9,7,16,14,5,3],
-    [48,10,7,17,15,6,4],
-    [51,10,8,17,15,6,4],
-    [54,11,8,17,15,6,4]
+    [
+      10,
+      5,
+      5,
+      14,
+      13,
+      3,
+      3
+    ],
+    [
+      18,
+      6,
+      5,
+      14,
+      13,
+      3,
+      3
+    ],
+    [
+      27,
+      6,
+      5,
+      14,
+      13,
+      3,
+      3
+    ],
+    [
+      36,
+      7,
+      5,
+      14,
+      13,
+      3,
+      3
+    ],
+    [
+      44,
+      7,
+      5,
+      14,
+      13,
+      3,
+      3
+    ],
+    [
+      40,
+      8,
+      7,
+      16,
+      14,
+      5,
+      3
+    ],
+    [
+      44,
+      9,
+      7,
+      16,
+      14,
+      5,
+      3
+    ],
+    [
+      48,
+      10,
+      7,
+      17,
+      15,
+      6,
+      4
+    ],
+    [
+      51,
+      10,
+      8,
+      17,
+      15,
+      6,
+      4
+    ],
+    [
+      54,
+      11,
+      8,
+      17,
+      15,
+      6,
+      4
+    ]
   ],
   "learnset": [
-    { "level": 1, "ability": "punch" },
-    { "level": 1, "ability": "healing-hands" },
-    { "level": 3, "ability": "poison" },
-    { "level": 5, "ability": "dragon-breath" },
-    { "level": 8, "ability": "mending-touch" },
-    { "level": 10, "ability": "open-palm" }
+    {
+      "level": 1,
+      "ability": "punch"
+    },
+    {
+      "level": 1,
+      "ability": "healing-hands"
+    },
+    {
+      "level": 3,
+      "ability": "poison"
+    }
   ]
 }

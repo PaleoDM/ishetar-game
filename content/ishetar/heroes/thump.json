@@ -7,24 +7,109 @@
   "poolName": "Mana",
   "description": "Halfling druid: battlefield control. Sleeps, roots and slows the enemy and reshapes the ground.",
   "growth": [
-    [10,10,5,13,13,5,2],
-    [14,12,5,13,13,5,2],
-    [19,13,5,13,13,5,2],
-    [24,14,5,13,13,5,2],
-    [28,15,5,13,13,5,2],
-    [30,20,5,15,15,6,2],
-    [33,21,5,15,15,6,2],
-    [36,23,5,16,16,7,2],
-    [38,25,6,16,16,7,2],
-    [41,27,6,16,16,7,2]
+    [
+      10,
+      10,
+      5,
+      13,
+      13,
+      5,
+      2
+    ],
+    [
+      14,
+      12,
+      5,
+      13,
+      13,
+      5,
+      2
+    ],
+    [
+      19,
+      13,
+      5,
+      13,
+      13,
+      5,
+      2
+    ],
+    [
+      24,
+      14,
+      5,
+      13,
+      13,
+      5,
+      2
+    ],
+    [
+      28,
+      15,
+      5,
+      13,
+      13,
+      5,
+      2
+    ],
+    [
+      30,
+      20,
+      5,
+      15,
+      15,
+      6,
+      2
+    ],
+    [
+      33,
+      21,
+      5,
+      15,
+      15,
+      6,
+      2
+    ],
+    [
+      36,
+      23,
+      5,
+      16,
+      16,
+      7,
+      2
+    ],
+    [
+      38,
+      25,
+      6,
+      16,
+      16,
+      7,
+      2
+    ],
+    [
+      41,
+      27,
+      6,
+      16,
+      16,
+      7,
+      2
+    ]
   ],
   "learnset": [
-    { "level": 1, "ability": "shillelagh" },
-    { "level": 1, "ability": "barkskin" },
-    { "level": 3, "ability": "entangle" },
-    { "level": 5, "ability": "call-lightning" },
-    { "level": 7, "ability": "grasping-vine" },
-    { "level": 8, "ability": "wild-shape-bear" },
-    { "level": 10, "ability": "lightning-bolt" }
+    {
+      "level": 1,
+      "ability": "shillelagh"
+    },
+    {
+      "level": 1,
+      "ability": "barkskin"
+    },
+    {
+      "level": 3,
+      "ability": "entangle"
+    }
   ]
 }

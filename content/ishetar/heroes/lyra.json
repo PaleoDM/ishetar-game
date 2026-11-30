@@ -7,25 +7,109 @@
   "poolName": "Mana",
   "description": "Wood elf cleric of the Dawnfather in plate: healer and support. Slowest to act, hardest to hurt.",
   "growth": [
-    [10,10,5,16,13,5,1],
-    [15,12,5,16,13,5,1],
-    [20,13,5,16,13,5,1],
-    [25,14,5,16,13,5,1],
-    [30,15,5,16,13,5,1],
-    [37,20,6,17,15,6,1],
-    [40,21,6,17,15,6,1],
-    [44,23,6,18,16,7,1],
-    [47,25,7,18,16,7,1],
-    [50,27,7,18,16,7,1]
+    [
+      10,
+      10,
+      5,
+      16,
+      13,
+      5,
+      1
+    ],
+    [
+      15,
+      12,
+      5,
+      16,
+      13,
+      5,
+      1
+    ],
+    [
+      20,
+      13,
+      5,
+      16,
+      13,
+      5,
+      1
+    ],
+    [
+      25,
+      14,
+      5,
+      16,
+      13,
+      5,
+      1
+    ],
+    [
+      30,
+      15,
+      5,
+      16,
+      13,
+      5,
+      1
+    ],
+    [
+      37,
+      20,
+      6,
+      17,
+      15,
+      6,
+      1
+    ],
+    [
+      40,
+      21,
+      6,
+      17,
+      15,
+      6,
+      1
+    ],
+    [
+      44,
+      23,
+      6,
+      18,
+      16,
+      7,
+      1
+    ],
+    [
+      47,
+      25,
+      7,
+      18,
+      16,
+      7,
+      1
+    ],
+    [
+      50,
+      27,
+      7,
+      18,
+      16,
+      7,
+      1
+    ]
   ],
   "learnset": [
-    { "level": 1, "ability": "sacred-flame" },
-    { "level": 1, "ability": "cure-light-wounds" },
-    { "level": 3, "ability": "restoration" },
-    { "level": 5, "ability": "revealing-light" },
-    { "level": 6, "ability": "prayer-of-healing" },
-    { "level": 7, "ability": "dawn" },
-    { "level": 9, "ability": "aura-of-purity" },
-    { "level": 10, "ability": "mass-healing-word" }
+    {
+      "level": 1,
+      "ability": "sacred-flame"
+    },
+    {
+      "level": 1,
+      "ability": "cure-light-wounds"
+    },
+    {
+      "level": 3,
+      "ability": "restoration"
+    }
   ]
 }

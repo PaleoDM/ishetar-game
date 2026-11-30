@@ -7,25 +7,115 @@
   "poolName": "",
   "description": "Aasimar soulknife, Ishetar's defender: a speedy glass cannon who acts twice when he stands still.",
   "growth": [
-    [9,0,5,14,13,1,3],
-    [13,0,5,14,13,1,3],
-    [17,0,5,14,13,1,3],
-    [21,0,5,14,13,1,3],
-    [25,0,5,14,13,1,3],
-    [29,0,7,16,14,3,4],
-    [31,0,7,16,14,3,4],
-    [34,0,7,17,15,4,4],
-    [36,0,8,17,15,4,4],
-    [38,0,8,17,15,4,4]
+    [
+      9,
+      0,
+      5,
+      14,
+      13,
+      1,
+      3
+    ],
+    [
+      13,
+      0,
+      5,
+      14,
+      13,
+      1,
+      3
+    ],
+    [
+      17,
+      0,
+      5,
+      14,
+      13,
+      1,
+      3
+    ],
+    [
+      21,
+      0,
+      5,
+      14,
+      13,
+      1,
+      3
+    ],
+    [
+      25,
+      0,
+      5,
+      14,
+      13,
+      1,
+      3
+    ],
+    [
+      29,
+      0,
+      7,
+      16,
+      14,
+      3,
+      4
+    ],
+    [
+      31,
+      0,
+      7,
+      16,
+      14,
+      3,
+      4
+    ],
+    [
+      34,
+      0,
+      7,
+      17,
+      15,
+      4,
+      4
+    ],
+    [
+      36,
+      0,
+      8,
+      17,
+      15,
+      4,
+      4
+    ],
+    [
+      38,
+      0,
+      8,
+      17,
+      15,
+      4,
+      4
+    ]
   ],
   "learnset": [
-    { "level": 1, "ability": "psychic-dagger" },
-    { "level": 1, "ability": "hide" },
-    { "level": 3, "ability": "expose-weakness" },
-    { "level": 5, "ability": "hamstring" },
-    { "level": 6, "ability": "wings-of-dawn" },
-    { "level": 8, "ability": "deathblow" },
-    { "level": 10, "ability": "phantom-blades" }
+    {
+      "level": 1,
+      "ability": "psychic-dagger"
+    },
+    {
+      "level": 1,
+      "ability": "hide"
+    },
+    {
+      "level": 3,
+      "ability": "expose-weakness"
+    }
   ],
-  "traits": [{ "kind": "extra-action-if-stationary", "actions": 1 }]
+  "traits": [
+    {
+      "kind": "extra-action-if-stationary",
+      "actions": 1
+    }
+  ]
 }

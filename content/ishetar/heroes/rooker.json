@@ -7,25 +7,109 @@
   "poolName": "Mana",
   "description": "Human caster, the party's strategist: ranged and area damage with a little control on the side.",
   "growth": [
-    [10,10,5,13,13,5,2],
-    [12,12,5,13,13,5,2],
-    [15,13,5,13,13,5,2],
-    [17,14,5,13,13,5,2],
-    [20,15,5,13,13,5,2],
-    [27,23,6,14,16,5,2],
-    [29,25,6,14,16,5,2],
-    [32,27,6,15,17,6,2],
-    [34,30,7,15,17,6,2],
-    [36,32,7,15,17,6,2]
+    [
+      10,
+      10,
+      5,
+      13,
+      13,
+      5,
+      2
+    ],
+    [
+      12,
+      12,
+      5,
+      13,
+      13,
+      5,
+      2
+    ],
+    [
+      15,
+      13,
+      5,
+      13,
+      13,
+      5,
+      2
+    ],
+    [
+      17,
+      14,
+      5,
+      13,
+      13,
+      5,
+      2
+    ],
+    [
+      20,
+      15,
+      5,
+      13,
+      13,
+      5,
+      2
+    ],
+    [
+      27,
+      23,
+      6,
+      14,
+      16,
+      5,
+      2
+    ],
+    [
+      29,
+      25,
+      6,
+      14,
+      16,
+      5,
+      2
+    ],
+    [
+      32,
+      27,
+      6,
+      15,
+      17,
+      6,
+      2
+    ],
+    [
+      34,
+      30,
+      7,
+      15,
+      17,
+      6,
+      2
+    ],
+    [
+      36,
+      32,
+      7,
+      15,
+      17,
+      6,
+      2
+    ]
   ],
   "learnset": [
-    { "level": 1, "ability": "eldritch-blast" },
-    { "level": 1, "ability": "hold" },
-    { "level": 3, "ability": "shatter" },
-    { "level": 5, "ability": "hex" },
-    { "level": 7, "ability": "fireball" },
-    { "level": 8, "ability": "cone-of-cold" },
-    { "level": 9, "ability": "hold-person" },
-    { "level": 10, "ability": "black-tentacles" }
+    {
+      "level": 1,
+      "ability": "eldritch-blast"
+    },
+    {
+      "level": 1,
+      "ability": "hold"
+    },
+    {
+      "level": 3,
+      "ability": "shatter"
+    }
   ]
 }

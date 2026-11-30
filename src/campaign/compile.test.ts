@@ -280,7 +280,8 @@ describe('validation errors', () => {
       const five = Object.values(b.heroes).filter((h) => !h.guest);
       expect(five.map((h) => h.id).sort()).toEqual(['azrael', 'lyra', 'rooker', 'thump', 'vicas']);
       // D-208: the original's three abilities (two at level 1, the third at level 3), then the level 5+ entries left for the Chapter 2 redesign
-      const abilityCount: Record<string, number> = { vicas: 6, azrael: 7, thump: 7, lyra: 8, rooker: 8 };
+      // D-208: the original's learnsets, two at level 1 and the third at level 3; levels 5+ wait for Chapter 2 (rule 3).
+      const abilityCount: Record<string, number> = { vicas: 3, azrael: 3, thump: 3, lyra: 3, rooker: 3 };
       for (const h of five) {
         expect(h.growth).toHaveLength(b.manifest.levelCap);
         expect(h.learnset).toHaveLength(abilityCount[h.id]);
