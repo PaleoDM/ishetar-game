@@ -443,6 +443,11 @@ export const EncounterSchema = z.strictObject({
   enemies: z.array(EncounterEnemySchema).min(1),
   /** Scenery on the map (Meris lying at the gate, Quetzi at the shrine): drawn, never fought, its tile blocked. */
   props: z.array(EncounterPropSchema).default([]),
+  /**
+   * The fight is written as an ambush: enemies may be able to reach a hero on their first turn. Every other fight keeps a
+   * starting gap (note 23). validate-content wants the decision that allows it (src/campaign/checks.ts, AMBUSH_DECISIONS).
+   */
+  ambush: z.boolean().default(false),
   waves: z
     .array(
       z.strictObject({
@@ -478,6 +483,7 @@ export const TriggerSchema: z.ZodType<Trigger> = z.discriminatedUnion('on', [
   z.strictObject({ on: z.literal('interact'), map: Id, entity: Id }),
   z.strictObject({ on: z.literal('approach'), map: Id, entity: Id }),
   z.strictObject({ on: z.literal('step'), map: Id, tiles: z.array(PointSchema).min(1) }),
+  z.strictObject({ on: z.literal('enter'), map: Id, location: Id }),
   z.strictObject({ on: z.literal('enterMap'), map: Id }),
   z.strictObject({ on: z.literal('newGame') }),
   z.strictObject({ on: z.literal('battleStart'), encounter: Id }),
@@ -577,6 +583,18 @@ const EntitySchema = z.strictObject({
   idle: z.enum(['step', 'sway', 'none']).optional(),
 });
 
+/**
+ * A world-map location (notes 16, 17, 28): a block of squares the party walks onto, never a square beside it. Every square of it
+ * can be stood on, whatever terrain or solid art is under it, and stepping onto it from outside runs the `enter` event for it once.
+ * Art on its squares draws under the hero.
+ */
+const LocationSchema = z.strictObject({
+  id: Id,
+  at: PointSchema,
+  w: z.number().int().positive().default(1),
+  h: z.number().int().positive().default(1),
+});
+
 export const MapSchema = z.strictObject({
   id: Id,
   name: z.string().min(1),
@@ -587,6 +605,7 @@ export const MapSchema = z.strictObject({
   rows: RowsSchema,
   patches: z.array(z.strictObject({ when: ConditionExpr, at: PointSchema, rows: RowsSchema })).default([]),
   entities: z.array(EntitySchema).default([]),
+  locations: z.array(LocationSchema).default([]),
   spots: z.record(Id, z.strictObject({ x: z.number().int(), y: z.number().int(), facing: FacingSchema.default('down') })).default({}),
 });
 
@@ -700,6 +719,35 @@ export const GuideSchema = z.strictObject({
 });
 export type GuideFile = z.infer<typeof GuideSchema>;
 export type GuidePage = z.infer<typeof GuidePageSchema>;
+
+/**
+ * `dev-checkpoints.json` (optional): the dev scene select's list (playtest note 39; the original's Dev Mode), shown only in a dev build opened with
+ * `?debug=1`. Each entry is a state to start in: its story flags, the map and spot (or the battle), and the party's level. Content keeps it current.
+ */
+export const DevCheckpointSchema = z.strictObject({
+  id: Id,
+  name: z.string().min(1),
+  note: z.string().default(''),
+  /** Flags set (true) before the scene starts. */
+  flags: z.array(FlagName).default([]),
+  /** Every hero of the starting party at this level. */
+  level: z.number().int().positive(),
+  /** Field checkpoints: where the party stands. */
+  map: Id.optional(),
+  spot: Id.optional(),
+  /** Battle checkpoints: the fight to start. `level` is the encounter file's party level (validate-content checks it); `map` and `spot` are where the party stands when it ends. */
+  encounter: Id.optional(),
+  /** Run the new-game events (the opening) on starting here. */
+  newGame: z.boolean().default(false),
+});
+export const DevCheckpointsSchema = z.array(DevCheckpointSchema).min(1);
+export type DevCheckpoint = z.infer<typeof DevCheckpointSchema>;
+
+/**
+ * `approved-portraits.json` (optional): the art ids whose dialogue portraits are approved (D-193, D-198, note 25). A campaign with this file
+ * shows a portrait only for these; anyone else speaks with no portrait. A campaign without it shows every portrait it has.
+ */
+export const ApprovedPortraitsSchema = z.array(Id).min(1);
 
 /** Singleton files at the campaign root. */
 export const SINGLETONS = {

@@ -18,6 +18,7 @@ import { textOf } from '../text';
 import { hudBus } from '../../hud/bus';
 import { mapKey, objectArt } from '../art';
 import { TerrainLayer } from '../terrainLayer';
+import { drawsUnderHero, enteredLocation, locationAt } from '../field/locations';
 import { DIR_VEC, dirToward, findFieldPath, opposite, type Step } from '../field/path';
 import { browserStorage, writeSave } from '../save';
 import { heroArtId, partyMembers, placedEntity, restParty, session, type EntityPlace } from '../session';
@@ -31,6 +32,8 @@ import { openRelearner } from './relearnerMenu';
 import { CUTSCENE_DONE, SceneKey } from './keys';
 
 const STEP_MS = 170;
+/** Art that draws under the hero (notes 16, 17): above the terrain layer (depth 0), below every y-sorted sprite (depth >= TILE). */
+const UNDER_HERO_DEPTH = 1;
 const TURN_MS = 90; // pause when turning in place from rest; a quick tap only turns
 
 export interface FieldData {
@@ -69,9 +72,13 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   private turnTimer = 0;
   private pendingTurn: Direction | null = null;
   private lastStepEnd = -1000;
+  /** The tile the hero stepped from, so a step onto a location can tell an entry from a walk across it (notes 17, 28). */
+  private fromTile: Point = { x: 0, y: 0 };
 
   private ui = false; // a dialogue, menu or story event has the controls
   private transitioning = false;
+  /** A step's triggers are being looked up and run (onArrive): the hero holds still until they are done. */
+  private arriving = false;
   private modal: ((a: Action) => void) | null = null;
   /** The NPC id whose interaction is running (null for anything else); a service they open speaks as them. */
   private talkingTo: string | null = null;
@@ -111,6 +118,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     this.tapInteract = null;
     this.ui = false;
     this.transitioning = false;
+    this.arriving = false;
     this.moving = false;
     this.modal = null;
     this.turnTimer = 0;
@@ -235,6 +243,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
 
     this.tx = x;
     this.ty = y;
+    this.fromTile = { x, y };
     this.facing = facing;
     const leader = partyMembers()[0];
     this.heroKey = mapKey(heroArtId(leader.id));
@@ -288,10 +297,15 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     const py = v.y * TILE + TILE;
     if (v.def.kind === 'object') {
       const img = this.add.image(px, py, objectArt(v.def.art).key).setOrigin(0.5, 1);
-      return img.setDepth(img.y);
+      return img.setDepth(this.entityDepth(v, img.y));
     }
     const spr = this.add.sprite(px, py, mapKey(v.def.art), mapFrameIndex(this.frameName(v.facing, 0))).setOrigin(0.5, 1);
-    return spr.setDepth(spr.y);
+    return spr.setDepth(this.entityDepth(v, spr.y));
+  }
+
+  /** Depth of an entity's art at screen row `y`: y-sorted with the hero, unless it draws under the hero (a location's art, or art you can walk over). */
+  private entityDepth(v: EntityView, y: number): number {
+    return drawsUnderHero(this.map, { solid: v.def.solid, at: { x: v.x, y: v.y } }) ? UNDER_HERO_DEPTH : y;
   }
 
   private idle(): void {
@@ -329,6 +343,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
 
   private blockedTile(x: number, y: number): boolean {
     if (x < 0 || y < 0 || x >= this.map.width || y >= this.map.height) return true;
+    if (locationAt(this.map, x, y)) return false; // a location's squares can all be stood on, whatever is under them
     const c = campaign();
     const kind = c.terrain[this.grid[y][x]]?.kind;
     const cost = kind === undefined ? Infinity : (c.movement.cost[c.movement.fieldMoveType]?.[kind] ?? Infinity);
@@ -354,7 +369,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   }
 
   private get canAct(): boolean {
-    return !this.ui && !this.transitioning && !this.runner.running;
+    return !this.ui && !this.transitioning && !this.runner.running && !this.arriving;
   }
 
   /** Face `dir` and walk one tile if it is free. */
@@ -363,6 +378,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     const nx = this.tx + DIR_VEC[dir].x;
     const ny = this.ty + DIR_VEC[dir].y;
     if (this.blockedTile(nx, ny)) return false;
+    this.fromTile = { x: this.tx, y: this.ty };
     this.tx = nx;
     this.ty = ny;
     this.moving = true;
@@ -387,20 +403,37 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     return true;
   }
 
-  /** After a step: step triggers on the tile, then approach triggers for adjacent entities. */
+  /**
+   * After a step: step triggers on the tile, then the location it entered (once, however many of its squares are walked), then approach triggers for
+   * adjacent entities. The hero holds still until all of it has run (`arriving`): a key held down must not carry them on a square while a trigger is
+   * still being looked up, or the trigger would read the next square.
+   */
   private async onArrive(): Promise<void> {
-    const mapId = this.map.id;
-    if (await this.fire({ on: 'step', map: mapId, x: this.tx, y: this.ty })) return;
-    for (const v of this.entities.values()) {
-      if (!v.obj || Math.abs(v.x - this.tx) + Math.abs(v.y - this.ty) !== 1) continue;
-      const e: TriggerEvent = { on: 'approach', map: mapId, entity: v.def.id };
-      if (!findEvent(e)) continue;
-      const d = dirToward({ x: this.tx, y: this.ty }, v);
-      if (d) this.setFacing(d);
-      this.pathQueue = [];
-      this.tapInteract = null;
-      await this.fire(e);
-      return;
+    this.arriving = true;
+    try {
+      const mapId = this.map.id;
+      const here = { x: this.tx, y: this.ty };
+      const entered = enteredLocation(this.map, this.fromTile, here);
+      if (await this.fire({ on: 'step', map: mapId, x: here.x, y: here.y })) return;
+      // Walking onto a location (any square of it) starts it, once per entry; there is no button to press (notes 17, 28).
+      if (entered) {
+        this.pathQueue = [];
+        this.tapInteract = null;
+        if (await this.fire({ on: 'enter', map: mapId, location: entered.id })) return;
+      }
+      for (const v of this.entities.values()) {
+        if (!v.obj || Math.abs(v.x - here.x) + Math.abs(v.y - here.y) !== 1) continue;
+        const e: TriggerEvent = { on: 'approach', map: mapId, entity: v.def.id };
+        if (!findEvent(e)) continue;
+        const d = dirToward(here, v);
+        if (d) this.setFacing(d);
+        this.pathQueue = [];
+        this.tapInteract = null;
+        await this.fire(e);
+        return;
+      }
+    } finally {
+      this.arriving = false;
     }
   }
 
@@ -413,7 +446,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     const sx = Phaser.Math.Clamp(Math.round(hero.x - NATIVE_WIDTH / 2), 0, maxX);
     const sy = Phaser.Math.Clamp(Math.round(hero.y - TILE / 2 - NATIVE_HEIGHT / 2), 0, maxY);
     cam.setScroll(sx, sy);
-    hero.setDepth(hero.y);
+    hero.setDepth(hero.y + 0.5); // wins a tie with art on its own row, so no art ever draws over the hero beside it
   }
 
   syncPosition(): void {
@@ -452,7 +485,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
 
     const passable = (px: number, py: number) => !this.blockedTile(px, py);
     const from = { x: this.tx, y: this.ty };
-    if (this.entityAt(x, y)) {
+    if (this.entityAt(x, y) && !locationAt(this.map, x, y)) {
       if (Math.abs(x - this.tx) + Math.abs(y - this.ty) === 1) {
         this.pathQueue = [];
         this.tapInteract = { x, y };
@@ -607,7 +640,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
           x: p.x * TILE + TILE / 2,
           y: p.y * TILE + TILE,
           duration: STEP_MS,
-          onUpdate: () => v.obj?.setDepth(v.obj.y),
+          onUpdate: () => v.obj?.setDepth(this.entityDepth(v, v.obj.y)),
           onComplete: () => stepTo(i + 1),
         });
       };
@@ -648,6 +681,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   private placeHero(x: number, y: number, f: Facing): void {
     this.tx = x;
     this.ty = y;
+    this.fromTile = { x, y };
     this.pathQueue = [];
     this.tapInteract = null;
     this.heroSprite.setPosition(x * TILE + TILE / 2, y * TILE + TILE);

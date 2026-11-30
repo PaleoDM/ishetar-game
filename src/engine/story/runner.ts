@@ -17,6 +17,7 @@ import { resolveLines, resolveLine, type UiLine } from './lines';
 export type TriggerEvent =
   | { on: 'interact' | 'approach'; map: string; entity: string }
   | { on: 'step'; map: string; x: number; y: number }
+  | { on: 'enter'; map: string; location: string }
   | { on: 'enterMap'; map: string }
   | { on: 'newGame' }
   | { on: 'battleStart' | 'victoryScene' | 'victory' | 'defeat'; encounter: string }
@@ -70,6 +71,8 @@ export function triggerMatches(t: Trigger, e: TriggerEvent): boolean {
       return e.on === t.on && t.map === e.map && t.entity === e.entity;
     case 'step':
       return e.on === 'step' && t.map === e.map && t.tiles.some((p) => p.x === e.x && p.y === e.y);
+    case 'enter':
+      return e.on === 'enter' && t.map === e.map && t.location === e.location;
     case 'enterMap':
       return e.on === 'enterMap' && t.map === e.map;
     case 'newGame':

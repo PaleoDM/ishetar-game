@@ -24,6 +24,8 @@ import {
   ArtCatalogSchema,
   TextSchema,
   GuideSchema,
+  DevCheckpointsSchema,
+  ApprovedPortraitsSchema,
   BuildingManifestSchema,
   StubManifestSchema,
   type ArtCatalog,
@@ -172,7 +174,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (path.startsWith('audio/')) continue; // the audio folder: checked below
     const seg = path.split('/');
     const top = seg[0].replace(/\.json$/, '');
-    if (seg.length === 1 && (top in SINGLETONS || top === 'text' || top === 'guide')) continue; // text.json and guide.json are optional singletons, read below
+    if (seg.length === 1 && (top in SINGLETONS || top === 'text' || top === 'guide' || top === 'dev-checkpoints' || top === 'approved-portraits')) continue; // text.json, guide.json, dev-checkpoints.json and approved-portraits.json are optional singletons, read below
     if (!(top in COLLECTIONS)) {
       err(path, `unknown file (collections: ${Object.keys(COLLECTIONS).join(', ')}; singletons: ${Object.keys(SINGLETONS).join(', ')})`);
       continue;
@@ -214,6 +216,19 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     const r = GuideSchema.safeParse(files['guide.json']);
     if (r.success) guide = r.data;
     else for (const i of r.error.issues) err(`guide.json ${i.path.join('.')}`, i.message);
+  }
+
+  let approvedPortraits: string[] | undefined;
+  if ('approved-portraits.json' in files) {
+    const r = ApprovedPortraitsSchema.safeParse(files['approved-portraits.json']);
+    if (r.success) approvedPortraits = r.data;
+    else for (const i of r.error.issues) err(`approved-portraits.json ${i.path.join('.')}`, i.message);
+  }
+  let devCheckpoints: Campaign['devCheckpoints'];
+  if ('dev-checkpoints.json' in files) {
+    const r = DevCheckpointsSchema.safeParse(files['dev-checkpoints.json']);
+    if (r.success) devCheckpoints = r.data;
+    else for (const i of r.error.issues) err(`dev-checkpoints.json ${i.path.join('.')}`, i.message);
   }
 
   // ---- audio (content/<campaign>/audio/: music/<id>.json and sfx.json) -------------------------
@@ -565,6 +580,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       ...(e.guestStart ? { guestStart: { ...e.guestStart } } : {}),
       enemies: e.enemies.map((en, i) => enemy(en, `${where} enemies[${i}]`)),
       props: e.props.map((p) => ({ ...p })),
+      ...(e.ambush ? { ambush: true } : {}),
       waves: e.waves.map((w, wi) => {
         if (waveIds.has(w.id)) err(`${where} waves[${wi}]`, `duplicate wave id "${w.id}"`);
         waveIds.add(w.id);
@@ -630,7 +646,15 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       }
       spots[sid] = { x: s.x, y: s.y, facing: s.facing };
     }
-    maps[id] = { id, name: m.name, kind: m.kind, ...(m.music ? { music: m.music } : {}), width, height, tiles, patches, entities, spots };
+    const locationIds = new Set<string>();
+    const locations: MapDef['locations'] = m.locations.map((l, i) => {
+      const w2 = `${where} locations[${i}] (${l.id})`;
+      if (locationIds.has(l.id)) err(w2, `duplicate location id "${l.id}"`);
+      locationIds.add(l.id);
+      if (!inBounds(l.at, width, height) || !inBounds({ x: l.at.x + l.w - 1, y: l.at.y + l.h - 1 }, width, height)) err(w2, `${l.w}x${l.h} at ${l.at.x},${l.at.y} runs outside the ${width}x${height} map`);
+      return { id: l.id, at: { ...l.at }, w: l.w, h: l.h };
+    });
+    maps[id] = { id, name: m.name, kind: m.kind, ...(m.music ? { music: m.music } : {}), width, height, tiles, patches, entities, locations, spots };
   }
 
   // ---- conditions (story) ---------------------------------------------------------------------
@@ -661,6 +685,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
         else {
           mapIds.add(t.map);
           if ('entity' in t && !maps[t.map].entities.some((e) => e.id === t.entity)) err(w2, `no entity "${t.entity}" on map "${t.map}"`);
+          if ('location' in t && !maps[t.map].locations.some((l) => l.id === t.location)) err(w2, `no location "${t.location}" on map "${t.map}"`);
           if ('tiles' in t) for (const p of t.tiles) if (!inBounds(p, maps[t.map].width, maps[t.map].height)) err(w2, `tile ${p.x},${p.y} is outside the map`);
         }
       }
@@ -823,6 +848,21 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     else if (!dm.spots[manifest.defeatSpot.spot]) err('campaign.json defeatSpot.spot', `no spot "${manifest.defeatSpot.spot}" on map "${manifest.defeatSpot.map}"`);
   }
 
+  // ---- approved portraits and dev checkpoints ------------------------------------------------
+  approvedPortraits?.forEach((a, i) => charArt(a, `approved-portraits.json[${i}]`, ['portrait']));
+  devCheckpoints?.forEach((d, i) => {
+    const w = `dev-checkpoints.json[${i}] (${d.id})`;
+    if (devCheckpoints.findIndex((o) => o.id === d.id) !== i) err(w, `duplicate checkpoint id "${d.id}"`);
+    if (d.encounter && !encounters[d.encounter]) err(`${w} encounter`, `unknown encounter "${d.encounter}"`);
+    // A field checkpoint stands at its map and spot; a battle one starts the fight and keeps its map and spot as where the party stands when it ends (the start spot if absent).
+    if (!d.encounter || d.map || d.spot) {
+      const m = d.map ? maps[d.map] : undefined;
+      if (!m) err(`${w} map`, `unknown map "${d.map}"`);
+      else if (!d.spot || !m.spots[d.spot]) err(`${w} spot`, `no spot "${d.spot}" on map "${d.map}"`);
+    }
+    for (const h of Object.values(heroes)) if (!h.guest && d.level > h.growth.length) err(`${w} level`, `level ${d.level} is past ${h.id}'s growth table`);
+  });
+
   if (errors.length) return { campaign: null, status, errors, warnings };
   if (building) {
     const m = manifest as unknown as BuildingCampaign['manifest'];
@@ -856,6 +896,8 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     events,
     text,
     ...(guide ? { guide } : {}),
+    ...(devCheckpoints ? { devCheckpoints } : {}),
+    ...(approvedPortraits ? { approvedPortraits } : {}),
   };
   return { campaign, status, errors, warnings };
 }

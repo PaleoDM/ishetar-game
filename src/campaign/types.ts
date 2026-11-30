@@ -581,6 +581,8 @@ export interface EncounterDef {
   enemies: EncounterEnemy[];
   /** Scenery lying on the map (Q-26b). Absent: none. */
   props?: EncounterProp[];
+  /** Written as an ambush: exempt from the starting-gap check (note 23). */
+  ambush?: boolean;
   /** Later waves (storyboard: "two waves", "in waves"). */
   waves: WaveDef[];
 }
@@ -617,6 +619,14 @@ export interface TilePatch {
   tiles: string[][];
 }
 
+/** A world-map location: a block of squares the party walks onto (notes 16, 17, 28). See `LocationSchema`. */
+export interface MapLocation {
+  id: string;
+  at: Point;
+  w: number;
+  h: number;
+}
+
 export interface MapDef {
   id: string;
   name: string;
@@ -629,6 +639,8 @@ export interface MapDef {
   tiles: string[][];
   patches: TilePatch[];
   entities: MapEntity[];
+  /** Walk-on locations (stepping onto any square runs the `enter` event). */
+  locations: MapLocation[];
   /** Named spots for warps and story moves. */
   spots: Record<string, { x: number; y: number; facing: Facing }>;
 }
@@ -699,6 +711,8 @@ export type Trigger =
   | { on: 'approach'; map: string; entity: string }
   /** The player ends a step on one of these tiles. */
   | { on: 'step'; map: string; tiles: Point[] }
+  /** The player steps onto a location of the map from outside it (any square of it; once per entry). */
+  | { on: 'enter'; map: string; location: string }
   /** The player arrives on a map (new game, warp, return from battle). */
   | { on: 'enterMap'; map: string }
   /** A new game starts (before the first map is shown). */
@@ -827,6 +841,8 @@ export interface CampaignManifest {
 /** The manifest of a campaign that is still being built: no start state yet, or one that is ready to be flipped to playable (architecture 3.2). */
 export type BuildingManifest = Omit<CampaignManifest, 'start' | 'defeatSpot'> & { notes: string; start?: CampaignManifest['start']; defeatSpot?: CampaignManifest['defeatSpot'] };
 
+export type DevCheckpoint = import('./schema').DevCheckpoint;
+
 export interface Campaign {
   id: string;
   manifest: CampaignManifest;
@@ -855,6 +871,10 @@ export interface Campaign {
   text?: Record<string, string | string[]>;
   /** `guide.json`: the Combat Guide's general pages (see GuideSchema). */
   guide?: import('./schema').GuideFile;
+  /** `dev-checkpoints.json`: the dev scene select's states (see DevCheckpointsSchema). */
+  devCheckpoints?: import('./schema').DevCheckpoint[];
+  /** `approved-portraits.json`: the art ids whose portraits may show. Absent: every portrait shows. */
+  approvedPortraits?: string[];
 }
 
 /**
