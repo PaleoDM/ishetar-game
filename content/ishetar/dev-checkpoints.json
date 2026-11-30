@@ -1,0 +1,170 @@
+[
+  {
+    "id": "start",
+    "name": "The start",
+    "note": "A new game: the opening in Ishetar.",
+    "flags": [],
+    "level": 1,
+    "map": "ishetar-town",
+    "spot": "start",
+    "newGame": true
+  },
+  {
+    "id": "town-after-gate",
+    "name": "Ishetar after the gate",
+    "note": "Set 2 of the town: the gate battle is won, the alarm has sounded.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared"
+    ],
+    "level": 2,
+    "map": "ishetar-town",
+    "spot": "gate-inside"
+  },
+  {
+    "id": "world-1a",
+    "name": "The world map, 1A",
+    "note": "Out of the north gate, with the Hunting Paths and the shrine ahead.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared"
+    ],
+    "level": 2,
+    "map": "world-map",
+    "spot": "from-town"
+  },
+  {
+    "id": "battle-south-gate",
+    "name": "Battle: South Gate",
+    "note": "Level 1.",
+    "flags": [
+      "alarm_sounded"
+    ],
+    "level": 1,
+    "encounter": "south-gate",
+    "map": "ishetar-town",
+    "spot": "gate-outside"
+  },
+  {
+    "id": "battle-hunting-paths",
+    "name": "Battle: Hunting Paths",
+    "note": "Level 2, the ogres.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared"
+    ],
+    "level": 2,
+    "encounter": "ogre-toll",
+    "map": "world-map",
+    "spot": "paths-front"
+  },
+  {
+    "id": "battle-shrine",
+    "name": "Battle: Quetzi's Shrine",
+    "note": "Level 2, Vessan.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared"
+    ],
+    "level": 2,
+    "encounter": "oracles-shrine",
+    "map": "world-map",
+    "spot": "shrine-front"
+  },
+  {
+    "id": "town-quetzi-back",
+    "name": "Ishetar, Quetzi back",
+    "note": "Set 3 of the town (1B begins): the den is still sealed.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared"
+    ],
+    "level": 3,
+    "map": "ishetar-town",
+    "spot": "north-gate"
+  },
+  {
+    "id": "town-den-open",
+    "name": "Ishetar, the den open",
+    "note": "Set 3 again, after Sombra has opened the den.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open"
+    ],
+    "level": 3,
+    "map": "ishetar-town",
+    "spot": "north-gate"
+  },
+  {
+    "id": "battle-den",
+    "name": "Battle: Hellhound Den",
+    "note": "Level 3.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open"
+    ],
+    "level": 3,
+    "encounter": "hellhound-den",
+    "map": "world-map",
+    "spot": "from-town"
+  },
+  {
+    "id": "world-after-hounds",
+    "name": "The world map, after the hounds",
+    "note": "The hounds are dead; the maple is next.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared"
+    ],
+    "level": 3,
+    "map": "world-map",
+    "spot": "from-town"
+  },
+  {
+    "id": "battle-maple",
+    "name": "Battle: Old Maple Tree",
+    "note": "Level 3, the ritual.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared"
+    ],
+    "level": 3,
+    "encounter": "maple-tree",
+    "map": "world-map",
+    "spot": "from-town"
+  },
+  {
+    "id": "town-end",
+    "name": "Ishetar, the end of Chapter 1",
+    "note": "Set 4 of the town.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared",
+      "ch1_done"
+    ],
+    "level": 4,
+    "map": "ishetar-town",
+    "spot": "north-gate"
+  }
+]

@@ -3,6 +3,7 @@ export const SceneKey = {
   Boot: 'Boot',
   Title: 'Title',
   Saves: 'Saves',
+  DevSelect: 'DevSelect',
   Heroes: 'Heroes',
   Field: 'Field',
   Battle: 'Battle',

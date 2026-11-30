@@ -18,7 +18,7 @@ const SRC = join(ROOT, 'src');
 const DEBT = join(ROOT, 'scripts', 'player-text-debt.json');
 
 /** Folders and files that never reach a player (developer messages, generators, shims). Paths relative to src/. */
-const EXEMPT = [/^campaign\//, /^audio\//, /^art\//, /^platform\//, /^engine\/boot\.ts$/, /^engine\/testing\.ts$/, /^engine\/scenes\/BootScene\.ts$/, /^engine\/guideDraft\.ts$/];
+const EXEMPT = [/^campaign\//, /^audio\//, /^art\//, /^platform\//, /^engine\/boot\.ts$/, /^engine\/testing\.ts$/, /^engine\/scenes\/BootScene\.ts$/, /^engine\/guideDraft\.ts$/, /^engine\/devCheckpoints\.ts$/, /^engine\/scenes\/DevSelectScene\.ts$/];
 
 const PROSE = /[A-Za-z]{2,},? [A-Za-z]/;
 const SENTENCE = /^[A-Z][a-z]+[.!?]$/;

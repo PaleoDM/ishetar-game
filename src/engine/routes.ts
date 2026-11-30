@@ -17,6 +17,10 @@ export interface Route {
   illustration: string | null;
   /** ?slot=N loads that save instead of starting a new game. */
   slot: number | null;
+  /** ?debug=1: with a dev build, the dev tools (the title's scene select, Auto win). */
+  debug: boolean;
+  /** ?at=<checkpoint id> (with ?debug=1, dev build): start straight at a dev checkpoint (content dev-checkpoints.json). */
+  at: string | null;
 }
 
 /**
@@ -46,5 +50,5 @@ export function readRoute(search: string = typeof window === 'undefined' ? '' : 
         : legacyDirect
           ? 'field'
           : 'title';
-  return { campaign: q.get('campaign'), scene: start, map, spot, encounter, illustration, slot: slotN };
+  return { campaign: q.get('campaign'), scene: start, map, spot, encounter, illustration, slot: slotN, debug: q.get('debug') === '1', at: q.get('at') };
 }

@@ -9,6 +9,7 @@ import { generateEngineTextures } from '../../art';
 import { CUT_SHADOW_KEY } from '../../art/backdrops';
 import { FX_AURA_KEY } from '../../art/fx';
 import { missingTextures } from '../art';
+import type { CheckpointStart } from '../devCheckpoints';
 import type { Route } from '../routes';
 import type { FieldData } from './FieldScene';
 import { SceneKey } from './keys';
@@ -18,6 +19,8 @@ export interface BootData {
   generatePack: ((scene: Phaser.Scene) => void) | null;
   /** True when a save was loaded (so the field doesn't run newGame events). */
   loaded: boolean;
+  /** Dev only (`?debug=1&at=<id>`): the checkpoint to open straight into; its session is already in place. */
+  checkpoint?: CheckpointStart | null;
 }
 
 export class BootScene extends Phaser.Scene {
@@ -46,6 +49,11 @@ export class BootScene extends Phaser.Scene {
       return;
     }
     const r = d.route;
+    if (d.checkpoint) {
+      if (d.checkpoint.scene === 'battle') this.scene.start(SceneKey.Battle, { encounterId: d.checkpoint.encounter });
+      else this.scene.start(SceneKey.Field, { map: d.checkpoint.map, spot: d.checkpoint.spot, newGame: d.checkpoint.newGame } satisfies FieldData);
+      return;
+    }
     switch (r.scene) {
       case 'title':
         this.scene.start(SceneKey.Title);

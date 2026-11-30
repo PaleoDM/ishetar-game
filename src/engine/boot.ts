@@ -15,6 +15,7 @@ import { attachKeyboard, attachTouchPad } from '../platform/input';
 import { attachIntegerScaling, detectTouchLayout } from '../platform/scale';
 import { setArtCatalog } from './art';
 import { loadArtPack } from './artPack';
+import { checkpointSession, checkpointStart, devSelectEnabled, findCheckpoint, type CheckpointStart } from './devCheckpoints';
 import { attachPartyProvider } from './party';
 import { DEFAULT_CAMPAIGNS, readRoute } from './routes';
 import { browserStorage, loadSave } from './save';
@@ -30,6 +31,7 @@ import { SaveSelectScene } from './scenes/SaveSelectScene';
 import { TitleScene } from './scenes/TitleScene';
 import { soundFileUrl } from '../audio/soundFiles';
 import { HeroChoiceScene } from './scenes/HeroChoiceScene';
+import { DevSelectScene } from './scenes/DevSelectScene';
 
 /** Show boot errors where the game would be: a broken campaign is loud, never a blank screen. */
 function showErrors(title: string, lines: string[]): void {
@@ -80,10 +82,17 @@ export async function boot(): Promise<void> {
       for (const m of r.repairs) console.warn(`[ishetar] save: ${m}`);
     } else console.warn(`[ishetar] save slot ${route.slot}: ${r.reason}`);
   }
-  if (!fromSave) replaceSession(newGameSession(campaign()));
+  // Dev only: `?debug=1&at=<id>` opens at a dev checkpoint (content dev-checkpoints.json); it replaces the new game.
+  let checkpoint: CheckpointStart | null = null;
+  const cp = route.at && devSelectEnabled(loaded.campaign, route.debug) ? findCheckpoint(loaded.campaign, route.at) : undefined;
+  if (route.at && !cp) console.warn(`[ishetar] dev checkpoint "${route.at}": not available (a dev build with ?debug=1 and a dev-checkpoints.json that lists it)`);
+  if (cp && !fromSave) {
+    replaceSession(checkpointSession(loaded.campaign, cp));
+    checkpoint = checkpointStart(cp);
+  } else if (!fromSave) replaceSession(newGameSession(campaign()));
 
   const generatePack = await loadArtPack(loaded.campaign.manifest.artPack);
-  BootScene.configure({ route, generatePack, loaded: fromSave });
+  BootScene.configure({ route, generatePack, loaded: fromSave, checkpoint });
   HudBootScene.setPackGenerator(generatePack);
   attachPartyProvider();
 
@@ -101,7 +110,7 @@ export async function boot(): Promise<void> {
     roundPixels: true,
     scale: { mode: Phaser.Scale.NONE },
     input: { activePointers: 2 },
-    scene: [BootScene, TitleScene, SaveSelectScene, HeroChoiceScene, FieldScene, BattleScene, CutawayScene, CutsceneScene, CreditsScene],
+    scene: [BootScene, TitleScene, DevSelectScene, SaveSelectScene, HeroChoiceScene, FieldScene, BattleScene, CutawayScene, CutsceneScene, CreditsScene],
   });
 
   // The companion panel (party cards + turn order, src/hud/bus.ts) is a second small game at the
