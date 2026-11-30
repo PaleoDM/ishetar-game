@@ -48,11 +48,16 @@ export const StatRowSchema = z.union([
     .pipe(StatRowObject),
 ]);
 
-const ConditionRiderSchema = z.strictObject({
+/** Turns of a rider or zone: a whole number, a dice string rolled each time ("1d4", "1d4+2"), or "until-broken" (riders only). */
+const DiceTurns = z.union([z.number().int().positive(), z.string().refine(isDice, { message: 'not a number of turns or dice like "1d4"' })]);
+const RiderTurns = z.union([DiceTurns, z.literal('until-broken')]);
+
+export const ConditionRiderSchema = z.strictObject({
   id: Id,
-  turns: z.number().int().positive(),
+  turns: RiderTurns,
   savedTurns: z.number().int().nonnegative().optional(),
-  magnitude: z.number().optional(),
+  /** A number, or dice rolled once when it lands ("1d4"). */
+  magnitude: z.union([z.number(), z.string().refine(isDice, { message: 'not a number or dice like "1d4"' })]).optional(),
   magnitudeByLevel: z.array(z.strictObject({ level: z.number().int().positive(), magnitude: z.number() })).optional(),
 });
 
@@ -245,6 +250,7 @@ export const ConditionSchema = z.strictObject({
   skipsTurn: z.boolean().optional(),
   endsOnDamage: z.boolean().optional(),
   endsOnAttack: z.boolean().optional(),
+  endsOnHit: z.boolean().optional(),
   dot: z.boolean().optional(),
   bonusDamage: Dice.optional(),
   grantsImmunity: z.array(Id).default([]),
@@ -288,7 +294,8 @@ export const AbilitySchema = z.strictObject({
   restore: Dice.optional(),
   condition: ConditionRiderSchema.optional(),
   cleanse: CleanseSchema.optional(),
-  zone: z.strictObject({ id: Id, turns: z.number().int().positive() }).optional(),
+  zone: z.strictObject({ id: Id, turns: DiceTurns }).optional(),
+  bonusDamage: z.array(z.strictObject({ userHas: Id, damage: Dice })).optional(),
   gates: z
     .strictObject({ notMoved: z.boolean().optional(), userHas: z.array(Id).optional(), userLacks: z.array(Id).optional() })
     .default({}),

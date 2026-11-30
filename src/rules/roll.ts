@@ -1,8 +1,8 @@
-import { type AbilityDef, getCondition } from '../campaign';
+import { type AbilityDef, type ConditionRider, UNTIL_BROKEN, getCondition } from '../campaign';
 import { type DiceSpec, rollDice } from './dice';
 import type { Rng } from './rng';
 import type { RollDetail, Unit } from './types';
-import { type PlannedCondition, abilityDamage, effectiveStat, hasTrait, planCondition, riderMagnitude, statShift } from './units';
+import { type PlannedCondition, abilityDamage, effectiveStat, hasCondition, hasTrait, planCondition, riderMagnitude, statShift } from './units';
 
 export interface Land {
   defense: number;
@@ -90,6 +90,46 @@ export function riderTurnsOnSave(rider: { id: string; turns: number; savedTurns?
   return Math.max(1, Math.floor(rider.turns / 2));
 }
 
+/** A duration or magnitude that was rolled, for the readout ("Hold 1d4 = 3"). */
+export interface TimingRoll {
+  dice: DiceSpec;
+  rolls: number[];
+  total: number;
+}
+
+export interface RiderTurns {
+  turns: number;
+  /** Set when the duration came from dice (the full duration, before any halving on a passed save). */
+  roll: TimingRoll | null;
+}
+
+/**
+ * How many turns a rider lands for. Fixed riders just read `turns`; a rider with dice rolls them (a rider that lasts until
+ * broken never counts down). A passed save uses the rider's fixed `savedTurns` when it has one (the original's Hold: 1d4 on a
+ * failed save, 1 on a pass), without rolling anything; otherwise a strong condition is cancelled (`cancelWhenSaved` says an
+ * attack-then-save cancels even a weak one) and a weak one is halved, minimum 1.
+ */
+export function rollRiderTurns(rng: Rng, rider: ConditionRider, passed: boolean, cancelWhenSaved = false): RiderTurns {
+  if (passed && rider.savedTurns !== undefined) return { turns: rider.savedTurns, roll: null };
+  if (passed && (cancelWhenSaved || (!rider.untilBroken && getCondition(rider.id).strength === 'strong'))) return { turns: 0, roll: null };
+  let turns = rider.untilBroken ? UNTIL_BROKEN : rider.turns;
+  let roll: TimingRoll | null = null;
+  if (rider.turnsDice && !rider.untilBroken) {
+    const r = rollDice(rider.turnsDice, rng);
+    roll = { dice: rider.turnsDice, rolls: r.rolls, total: r.total };
+    turns = Math.max(1, r.total);
+  }
+  if (passed && !rider.untilBroken) turns = Math.max(1, Math.floor(turns / 2));
+  return { turns, roll };
+}
+
+/** The magnitude a rider lands with: dice are rolled once, here, and kept for the condition's whole life (Poison's 1d4 a turn). */
+export function rollRiderMagnitude(rng: Rng, rider: ConditionRider, sourceLevel: number): { magnitude: number; roll: TimingRoll | null } {
+  if (!rider.magnitudeDice) return { magnitude: riderMagnitude(rider, sourceLevel), roll: null };
+  const r = rollDice(rider.magnitudeDice, rng);
+  return { magnitude: Math.max(1, r.total), roll: { dice: rider.magnitudeDice, rolls: r.rolls, total: r.total } };
+}
+
 /** Extra dice a held condition adds to a damaging ability (Hidden's sneak attack). A crit maxes them and rolls them again. */
 export interface BonusRoll {
   conditionId: string;
@@ -114,21 +154,28 @@ export interface EffectRoll {
   /** The rider that did not land, and why. */
   conditionCancelled: string | null;
   cancelReason: 'immune' | 'resolve' | null;
+  /** The rider's duration and magnitude, when they were rolled from dice (for the readout). */
+  durationRoll: TimingRoll | null;
+  magnitudeRoll: TimingRoll | null;
 }
 
-function rollBonus(rng: Rng, actor: Unit, crit: boolean): BonusRoll[] {
+function rollBonus(rng: Rng, actor: Unit, crit: boolean, ability: AbilityDef): BonusRoll[] {
   const out: BonusRoll[] = [];
-  for (const c of actor.conditions) {
-    const dice = getCondition(c.id).bonusDamage;
-    if (!dice) continue;
+  const add = (conditionId: string, dice: DiceSpec) => {
     if (crit) {
       const again = rollDice({ fixed: 0, count: dice.count, sides: dice.sides }, rng);
-      out.push({ conditionId: c.id, dice, amount: dice.fixed + dice.count * dice.sides + again.total, rolls: again.rolls });
+      out.push({ conditionId, dice, amount: dice.fixed + dice.count * dice.sides + again.total, rolls: again.rolls });
     } else {
       const r = rollDice(dice, rng);
-      out.push({ conditionId: c.id, dice, amount: r.total, rolls: r.rolls });
+      out.push({ conditionId, dice, amount: r.total, rolls: r.rolls });
     }
+  };
+  for (const c of actor.conditions) {
+    const dice = getCondition(c.id).bonusDamage;
+    if (dice) add(c.id, dice);
   }
+  // Dice the ability itself adds while its user holds a condition (Psychic Dagger: +1d10 while Hidden).
+  for (const b of ability.bonusDamage ?? []) if (hasCondition(actor, b.userHas)) add(b.userHas, b.damage);
   return out;
 }
 
@@ -140,7 +187,7 @@ function rollBonus(rng: Rng, actor: Unit, crit: boolean): BonusRoll[] {
 export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, target: Unit, land: Land): EffectRoll {
   const spec = ability.damage ? abilityDamage(ability, actor.level) : null;
   const dmgRoll = (crit: boolean) => (spec ? rollDamage(rng, spec, crit) : { amount: 0, rolls: [] as number[] });
-  const bonusRoll = (crit: boolean) => (spec && ability.verb === 'damage' ? rollBonus(rng, actor, crit) : []);
+  const bonusRoll = (crit: boolean) => (spec && ability.verb === 'damage' ? rollBonus(rng, actor, crit, ability) : []);
   const rider = ability.condition;
   let outcome: EffectRoll['outcome'];
   let roll: RollDetail | null = null;
@@ -148,7 +195,10 @@ export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, tar
   let damage = 0;
   let diceRolls: number[] = [];
   let bonus: BonusRoll[] = [];
-  let turns = 0;
+  // Whether the rider can land at all, whether the target passed a save against it, and whether a pass cancels it outright.
+  let landing = false;
+  let passed = false;
+  let cancelWhenSaved = false;
 
   if (ability.roll === 'attack' || ability.roll === 'attack-then-save') {
     roll = rollAttack(rng, actor, target, land);
@@ -158,12 +208,13 @@ export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, tar
       damage = d.amount + bonus.reduce((n, b) => n + b.amount, 0);
       diceRolls = d.rolls;
       outcome = roll.crit ? 'crit' : 'hit';
-      turns = rider?.turns ?? 0;
+      landing = true;
       if (ability.roll === 'attack-then-save') {
         // Two stages (Stunning Strike): the blow landed in full; the rider lands only if the target also fails its save.
         // A passed save cancels it outright unless the rider names `savedTurns`. A miss never reaches the save.
         saveRoll = rollSave(rng, actor, target, land);
-        if (saveRoll.success) turns = rider?.savedTurns ?? 0;
+        passed = saveRoll.success;
+        cancelWhenSaved = true;
       }
     } else outcome = 'miss';
   } else if (ability.roll === 'save') {
@@ -172,14 +223,14 @@ export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, tar
     bonus = bonusRoll(false);
     const full = d.amount + bonus.reduce((n, b) => n + b.amount, 0);
     diceRolls = d.rolls;
-    if (roll.success) {
+    landing = true;
+    passed = roll.success;
+    if (passed) {
       damage = spec ? halfDamage(full) : 0;
       outcome = 'saved';
-      turns = rider ? riderTurnsOnSave(rider) : 0;
     } else {
       damage = full;
       outcome = 'fail';
-      turns = rider?.turns ?? 0;
     }
   } else {
     const d = dmgRoll(false);
@@ -187,17 +238,24 @@ export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, tar
     damage = d.amount + bonus.reduce((n, b) => n + b.amount, 0);
     diceRolls = d.rolls;
     outcome = 'hit';
-    turns = rider?.turns ?? 0;
+    landing = true;
   }
 
   let condition: PlannedCondition | null = null;
   let conditionCancelled: string | null = null;
   let cancelReason: EffectRoll['cancelReason'] = null;
+  let durationRoll: TimingRoll | null = null;
+  let magnitudeRoll: TimingRoll | null = null;
   if (rider) {
-    const plan = planCondition(target, rider.id, turns, riderMagnitude(rider, actor.level));
+    // Durations and magnitudes written as dice are rolled here, after everything else (so a rider with fixed numbers draws nothing).
+    const rt = landing ? rollRiderTurns(rng, rider, passed, cancelWhenSaved) : { turns: 0, roll: null };
+    const rm = rt.turns > 0 ? rollRiderMagnitude(rng, rider, actor.level) : { magnitude: riderMagnitude(rider, actor.level), roll: null };
+    durationRoll = rt.roll;
+    magnitudeRoll = rm.roll;
+    const plan = planCondition(target, rider.id, rt.turns, rm.magnitude);
     condition = plan.landed;
     conditionCancelled = plan.cancelled;
     cancelReason = plan.reason;
   }
-  return { outcome, roll, saveRoll, damage, diceRolls, bonus, condition, conditionCancelled, cancelReason };
+  return { outcome, roll, saveRoll, damage, diceRolls, bonus, condition, conditionCancelled, cancelReason, durationRoll, magnitudeRoll };
 }

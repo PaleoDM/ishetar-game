@@ -2,10 +2,10 @@ import { type ZoneDef, getZone } from '../campaign';
 import { type DiceSpec, rollDice } from './dice';
 import { landAt } from './grid';
 import { applyDamage, blankTarget, condName } from './outcome';
-import { halfDamage, riderTurnsOnSave, rollSaveAgainst } from './roll';
+import { type TimingRoll, halfDamage, rollRiderMagnitude, rollRiderTurns, rollSaveAgainst } from './roll';
 import type { Rng } from './rng';
 import type { BattleState, LevelUpInfo, Point, TargetResult, TurnEvent, Unit, XpAward, ZoneInstance } from './types';
-import { applyPlanned, effectiveStat, planCondition, riderMagnitude, unitMoveType } from './units';
+import { applyPlanned, effectiveStat, planCondition, unitMoveType } from './units';
 import { applyAwards, damageActionXp, enemyXpFactor, killXp, recordContribution } from './xp';
 
 /**
@@ -23,6 +23,13 @@ export interface ZoneStrike {
 }
 
 const onTile = (tiles: Point[], p: Point) => tiles.some((t) => t.x === p.x && t.y === p.y);
+
+/** How many turns a zone lasts when placed: its fixed number, or its dice rolled now (Entangle's 1d4). */
+export function rollZoneTurns(rng: Rng, zone: { turns: number; turnsDice?: DiceSpec }): { turns: number; roll: TimingRoll | null } {
+  if (!zone.turnsDice) return { turns: zone.turns, roll: null };
+  const r = rollDice(zone.turnsDice, rng);
+  return { turns: Math.max(1, r.total), roll: { dice: zone.turnsDice, rolls: r.rolls, total: r.total } };
+}
 
 /** Place a zone on tiles. A new zone of the same id from the same caster replaces its old one. */
 export function placeZone(s: BattleState, caster: Unit, zone: { id: string; turns: number }, tiles: Point[], isActiveTurn: boolean): ZoneInstance {
@@ -108,8 +115,8 @@ function strike(s: BattleState, zone: ZoneInstance, def: ZoneDef, u: Unit, spec:
   }
   const rider = def.condition;
   if (rider && !u.knockedOut) {
-    const turns = passed ? riderTurnsOnSave(rider) : rider.turns;
-    const plan = planCondition(u, rider.id, turns, riderMagnitude(rider, caster.level));
+    const rt = rollRiderTurns(rng, rider, passed);
+    const plan = planCondition(u, rider.id, rt.turns, rollRiderMagnitude(rng, rider, caster.level).magnitude);
     if (plan.landed && applyPlanned(u, plan.landed, s.turn?.unitId === u.id)) {
       t.conditionsApplied.push({ id: plan.landed.id, turns: plan.landed.turns });
       t.lines.push(`${u.name} is ${condName(plan.landed.id)} for ${plan.landed.turns}`);

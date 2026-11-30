@@ -31,6 +31,7 @@ import {
   type CollectionName,
   type AbilitySchema,
   type ConditionSchema,
+  type ConditionRiderSchema,
   type DialogueLineSchema,
   type EncounterSchema,
   type EventSchema,
@@ -51,6 +52,7 @@ import type {
   Condition,
   ConditionDef,
   ConditionRider,
+  DiceSpec,
   DialogueLine,
   EncounterDef,
   EncounterEnemy,
@@ -66,6 +68,7 @@ import type {
   Trigger,
   ZoneDef,
 } from './types';
+import { UNTIL_BROKEN } from './types';
 
 export type CampaignFiles = Record<string, unknown>;
 
@@ -332,6 +335,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (c.skipsTurn) def.skipsTurn = true;
     if (c.endsOnDamage) def.endsOnDamage = true;
     if (c.endsOnAttack) def.endsOnAttack = true;
+    if (c.endsOnHit) def.endsOnHit = true;
     if (c.dot) def.dot = true;
     if (c.bonusDamage) def.bonusDamage = parseDice(c.bonusDamage);
     if (c.moveTypeOverride) def.moveTypeOverride = c.moveTypeOverride;
@@ -339,9 +343,33 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (c.passesEnemies) def.passesEnemies = true;
     conditions[id] = def;
   }
-  const rider = (r: ConditionRider, where: string): ConditionRider => {
+  /** Turns written as a number or dice ("1d4+2"): the stand-in number (the average for dice) and the dice, if any. */
+  const turnsOf = (t: number | string): { turns: number; turnsDice?: DiceSpec } => {
+    if (typeof t === 'number') return { turns: t };
+    const d = parseDice(t);
+    if (d.count === 0) return { turns: d.fixed };
+    return { turns: Math.max(1, Math.round(d.fixed + (d.count * (d.sides + 1)) / 2)), turnsDice: d };
+  };
+  const rider = (r: Raw<typeof ConditionRiderSchema>, where: string): ConditionRider => {
     ref('conditions', r.id, where, 'condition');
-    return { ...r };
+    const { turns, savedTurns, magnitude, magnitudeByLevel } = r;
+    const out: ConditionRider = { id: r.id, turns: 1 };
+    if (turns === 'until-broken') {
+      out.turns = UNTIL_BROKEN;
+      out.untilBroken = true;
+    } else Object.assign(out, turnsOf(turns));
+    if (savedTurns !== undefined) out.savedTurns = savedTurns;
+    if (typeof magnitude === 'number') out.magnitude = magnitude;
+    else if (typeof magnitude === 'string') {
+      const d = parseDice(magnitude);
+      if (d.count === 0) out.magnitude = d.fixed;
+      else {
+        out.magnitudeDice = d;
+        out.magnitude = Math.max(1, Math.round(d.fixed + (d.count * (d.sides + 1)) / 2));
+      }
+    }
+    if (magnitudeByLevel) out.magnitudeByLevel = magnitudeByLevel;
+    return out;
   };
 
   // ---- zones ---------------------------------------------------------------------------------
@@ -371,6 +399,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (a.target === 'self' && a.shape !== 'single' && a.shape !== 'self') warn(where, `target "self" with shape "${a.shape}" ignores the shape`);
     if (a.zone) ref('zones', a.zone.id, `${where} zone`, 'zone');
     for (const c of a.cleanse?.ids ?? []) ref('conditions', c, `${where} cleanse.ids`, 'condition');
+    for (const b of a.bonusDamage ?? []) ref('conditions', b.userHas, `${where} bonusDamage.userHas`, 'condition');
     for (const c of a.gates.userHas ?? []) ref('conditions', c, `${where} gates.userHas`, 'condition');
     for (const c of a.gates.userLacks ?? []) ref('conditions', c, `${where} gates.userLacks`, 'condition');
     for (const c of a.afterUse.userLoses) ref('conditions', c, `${where} afterUse.userLoses`, 'condition');
@@ -388,7 +417,8 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (a.restore) def.restore = parseDice(a.restore);
     if (a.condition) def.condition = rider(a.condition, `${where} condition`);
     if (a.cleanse) def.cleanse = { count: a.cleanse.count, kinds: a.cleanse.kinds, ...(a.cleanse.ids ? { ids: a.cleanse.ids } : {}) };
-    if (a.zone) def.zone = { ...a.zone };
+    if (a.zone) def.zone = { id: a.zone.id, ...turnsOf(a.zone.turns) };
+    if (a.bonusDamage) def.bonusDamage = a.bonusDamage.map((b) => ({ userHas: b.userHas, damage: parseDice(b.damage) }));
     if (a.reveals) def.reveals = true;
     abilities[id] = def;
   }

@@ -44,7 +44,7 @@
  *       summary line, readouts). Actions: {type:'ability',abilityId,target?} | {type:'item',itemId,targetId?} | {type:'wait'}
  *   attackOdds / saveOdds      probabilities used by the AI and the tester
  * Progression / loot
- *   grantXp(unit, amount)      level-ups per the growth table; adds max increases to current HP/Mana
+ *   grantXp(unit, amount)      level-ups per the growth table; a level-up fully refills HP and the pool (D-208)
  *   killXp, levelGapMultiplier
  *   rollDrops(state, rng, carryBonus) / concludeBattle(state, rng, carryBonus)
  * Enemy AI
@@ -58,7 +58,9 @@
  *    A save passes on total >= caster Magic. Saves have no auto-pass or auto-fail faces.
  *  - Crit damage = fixed + dice maxed + the dice rolled again. Every hit does at least 1.
  *  - Passed save: damage floor(full/2), min 1. Rider after a pass: strong conditions cancelled, weak
- *    halved (min 1) unless the ability sets `savedTurns` (Frost Lance: 0, per the README).
+ *    halved (min 1) unless the ability sets `savedTurns` (Frost Lance: 0, per the README; Hold: 1, Poison: 2).
+ *  - A rider's duration may be dice rolled each time it lands ("1d4", "1d4+2"), or "until-broken" (Hidden, Exposed: no
+ *    counter, ends by `endsOnAttack` / `endsOnDamage` / `endsOnHit`); a magnitude may be dice rolled once and kept (Poison).
  *  - Conditions tick down at the end of the holder's own turn. One applied during its own turn
  *    (Guard on yourself) skips that first tick, so "2 turns" means two full turns of the effect.
  *  - Burning hits at turn start and can knock the unit out (the kill XP still splits among contributors).

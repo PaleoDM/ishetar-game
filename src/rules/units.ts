@@ -1,4 +1,4 @@
-import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type MoveType, type Point, type RevealWay, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, tuning } from '../campaign';
+import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type MoveType, type Point, type RevealWay, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, isUntilBroken, tuning } from '../campaign';
 import type { ConditionInstance, HeroProgress, LevelUpInfo, Unit } from './types';
 
 /** Ability ids a hero knows at `level` (learnset order); the first four fill the slots. */
@@ -151,7 +151,8 @@ export function heroProgressFromUnit(u: Unit): HeroProgress {
     mana: u.mana,
     maxMana: u.maxMana,
     // A temporary HP buffer ends with the battle (the buffer itself is not saved), so its condition is not carried out.
-    conditions: u.conditions.filter((c) => !getCondition(c.id).tempHp).map((c) => ({ id: c.id, turns: c.turns, magnitude: c.magnitude })),
+    // Neither is one that lasts "until broken" (Hidden, Exposed): there is no turn count to carry, and it belongs to the fight.
+    conditions: u.conditions.filter((c) => !getCondition(c.id).tempHp && !isUntilBroken(c.turns)).map((c) => ({ id: c.id, turns: c.turns, magnitude: c.magnitude })),
     knockedOut: u.knockedOut,
     equipped: u.customLoadout ? [...u.abilities] : [],
     gear: u.gear,
@@ -366,6 +367,20 @@ export function endConditionsOnDamage(u: Unit): string[] {
   return ended;
 }
 
+/**
+ * The holder was hit by an attack: remove conditions that end on a hit (Exposed is spent by the next attack against it).
+ * Returns the removed ids. Callers use it for attack rolls only; a spell's save does not spend it.
+ */
+export function endConditionsOnHit(u: Unit): string[] {
+  const ended: string[] = [];
+  u.conditions = u.conditions.filter((c) => {
+    if (!getCondition(c.id).endsOnHit) return true;
+    ended.push(c.id);
+    return false;
+  });
+  return ended;
+}
+
 /** Abilities a hero would have equipped at `level` that it did not have equipped at `from` (used by level-ups). */
 function newlyLearned(def: HeroDef, from: number, to: number): string[] {
   const before = new Set(learnedAbilities(def, from));
@@ -374,8 +389,8 @@ function newlyLearned(def: HeroDef, from: number, to: number): string[] {
 
 /**
  * Grant XP and apply level-ups (D-052): stats jump to the table row for the new level (plus the
- * rune's bonus), and max HP / max Mana increases are ADDED to the current values (no refill). A
- * knocked-out hero stays at 0 HP. Units at the level cap bank nothing. A hero on the default
+ * rune's bonus), and HP and the pool (Mana or Ki) are fully refilled (D-208, which replaced D-052's "add the
+ * increase, no refill"). A knocked-out hero stays at 0 HP. Units at the level cap bank nothing. A hero on the default
  * loadout re-equips the first learned abilities; one with a chosen loadout keeps it and takes newly
  * learned abilities into any open slots.
  */
@@ -406,8 +421,9 @@ export function grantXp(u: Unit, amount: number): LevelUpInfo[] {
     u.level += 1;
     u.maxHp += gains.maxHp;
     u.maxMana += gains.maxMana;
-    if (!u.knockedOut) u.hp += gains.maxHp;
-    u.mana += gains.maxMana;
+    // A level-up fully refills HP and the pool, Mana or Ki (D-208, as the original did). A knocked-out hero stays down until a heal or a shrine (D-050).
+    if (!u.knockedOut) u.hp = u.maxHp;
+    u.mana = u.maxMana;
     for (const k of STAT_KEYS) u[k] = after[k] + (rune[k] ?? 0);
     if (u.customLoadout) {
       const room = tuning().abilitySlots - u.abilities.length;

@@ -120,7 +120,8 @@ mkdirSync(OUT, { recursive: true });
 try {
   if (want('static')) await timed('static', 'Static: typecheck, test, validate-content', true, staticStep);
   if (want('balance')) await timed('balance', 'Balance: seeded battles vs targets', true, balanceStep);
-  if (want('abilities')) await timed('abilities', 'Abilities: budgets and hit/save odds (content/ishetar)', true, abilitiesStep);
+  // Report only since D-208: the heroes' abilities are the user's original ones, not the power-curve budgets this step prices.
+  if (want('abilities')) await timed('abilities', 'Abilities: budgets and hit/save odds (content/ishetar)', false, abilitiesStep);
   if (want('powercurve')) await timed('powercurve', 'Power-curve measurements (report)', false, powerCurveStep);
   if (pool) await pool.close();
   if (want('screens')) await timed('screens', update ? 'Screenshots: UPDATING BASELINES' : 'Screenshots: headless Chromium vs baselines', true, screensStep);

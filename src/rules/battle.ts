@@ -1,4 +1,4 @@
-import { type EncounterDef, type EncounterProp, type Point, getCondition, getEncounter, tuning } from '../campaign';
+import { type EncounterDef, type EncounterProp, type Point, getCondition, getEncounter, isUntilBroken, tuning } from '../campaign';
 import { findPath, getUnit, livingUnits, manhattan, stepCost } from './grid';
 import { type Rng, createRng } from './rng';
 import type { BattleOutcome, BattleState, HeroProgress, InitiativeEntry, LevelUpInfo, MemoryKind, TargetResult, TurnEvent, Unit, WaveReport, WaveState, XpAward } from './types';
@@ -177,6 +177,10 @@ export function endTurn(s: BattleState): TurnEvent[] {
     if (c.fresh) {
       delete c.fresh;
       kept.push(c);
+      continue;
+    }
+    if (isUntilBroken(c.turns)) {
+      kept.push(c); // lasts until something breaks it (Hidden, Exposed): it never counts down
       continue;
     }
     c.turns -= 1;

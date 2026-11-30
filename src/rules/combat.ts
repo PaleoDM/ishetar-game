@@ -1,14 +1,14 @@
-import { type AbilityDef, type CleanseSpec, type ConditionRider, type Point, getAbility, getCondition, getItem, getZone, tuning } from '../campaign';
+import { type AbilityDef, type CleanseSpec, type ConditionRider, type Point, getAbility, getCondition, getItem, getZone, isUntilBroken, tuning } from '../campaign';
 import { type DiceSpec, formatDice, rollDice } from './dice';
 import { checkOutcome, remember, spendAction } from './battle';
 import { getUnit, inBounds, landAt, manhattan, pointKey } from './grid';
-import { type BonusRoll, rollDamageEffect } from './roll';
+import { type BonusRoll, type TimingRoll, rollDamageEffect, rollRiderMagnitude, rollRiderTurns } from './roll';
 import type { Rng } from './rng';
 import { shapeTiles } from './shapes';
 import type { Action, ActionResult, BattleState, TargetOutcome, TargetResult, Unit, XpAward } from './types';
-import { abilityDamage, applyPlanned, hasCondition, hasTrait, planCondition, riderMagnitude } from './units';
+import { abilityDamage, applyPlanned, endConditionsOnHit, hasCondition, hasTrait, planCondition } from './units';
 import { applyDamage, blankTarget, condName } from './outcome';
-import { placeZone } from './zones';
+import { placeZone, rollZoneTurns } from './zones';
 import { takeWaveReports } from './waves';
 import { isConcealed, revealOnTiles, revealUnit } from './hidden';
 import { applyAwards, damageActionXp, enemyXpFactor, healActionXp, killXp, recordContribution, restoreActionXp, supportXpFactor } from './xp';
@@ -348,11 +348,15 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
       if (dl) t.lines.push(dl);
       if (fx.saveRoll) t.lines.push(fx.saveRoll.text);
       if (t.damage > 0) applyDamage(u, t.damage, t, newlyDown);
+      // An attack that hits spends what ends on a hit (Exposed). It goes before the rider, so an attack that Exposes does not undo itself.
+      if ((fx.outcome === 'hit' || fx.outcome === 'crit') && !u.knockedOut) t.conditionsEnded.push(...endConditionsOnHit(u));
       // Cleanse comes before the rider ("strip Hidden, then Exposed"), and only when the effect lands.
       if (ability.cleanse && !u.knockedOut && (fx.outcome === 'hit' || fx.outcome === 'crit' || fx.outcome === 'fail')) {
         t.conditionsRemoved.push(...applyCleanse(u, ability.cleanse));
         for (const c of t.conditionsRemoved) t.lines.push(`${condName(c)} stripped from ${u.name}`);
       }
+      if (fx.durationRoll) t.lines.push(`${condName(ability.condition?.id ?? '')}: ${timingLine(fx.durationRoll, 'turns')}`);
+      if (fx.magnitudeRoll) t.lines.push(`${condName(ability.condition?.id ?? '')}: ${timingLine(fx.magnitudeRoll, 'a turn')}`);
       if (fx.condition && !u.knockedOut) {
         if (applyPlanned(u, fx.condition, activeId === u.id)) t.conditionsApplied.push({ id: fx.condition.id, turns: fx.condition.turns });
         if (fx.condition.weakenedFrom) t.lines.push(`${u.name} resists ${condName(fx.condition.weakenedFrom)}: ${condName(fx.condition.id)} instead`);
@@ -411,7 +415,7 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
       t.outcome = 'buff';
       let cleansed = 0;
       if (ability.cleanse && !u.knockedOut) cleansed = doCleanse(s, actor, u, t, ability.cleanse);
-      const took = ability.condition ? landBuff(u, ability.condition, actor.level, activeId === u.id, t) : false;
+      const took = ability.condition ? landBuff(u, ability.condition, actor.level, activeId === u.id, t, rng) : false;
       noteSupport(s, actor, u, 'buff', took || cleansed > 0);
       xpCandidates.push({ t, amount: ((took ? xpTuning.buffApplied : 0) + xpTuning.cleanse * cleansed) * support, detail: `${ability.name} on ${u.name}` });
     }
@@ -429,16 +433,21 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
   if (userLost.length) actor.conditions = actor.conditions.filter((c) => !userLost.includes(c.id));
   if (!actor.knockedOut) {
     for (const rider of ability.afterUse.userGains) {
-      const plan = planCondition(actor, rider.id, rider.turns, riderMagnitude(rider, actor.level));
+      const rt = rollRiderTurns(rng, rider, false);
+      const plan = planCondition(actor, rider.id, rt.turns, rollRiderMagnitude(rng, rider, actor.level).magnitude);
       if (plan.landed && applyPlanned(actor, plan.landed, activeId === actor.id)) userGained.push({ id: plan.landed.id, turns: plan.landed.turns });
     }
   }
 
+  // A zone is placed by a Terrain ability, or by a damage ability that leaves one behind (Entangle).
   let zonePlaced: ActionResult['zonePlaced'];
-  if (ability.verb === 'terrain' && ability.zone) {
-    const zone = placeZone(s, actor, ability.zone, preview.tiles, activeId === actor.id);
+  let zoneRoll: TimingRoll | null = null;
+  if (ability.zone) {
+    const zt = rollZoneTurns(rng, ability.zone);
+    zoneRoll = zt.roll;
+    const zone = placeZone(s, actor, { id: ability.zone.id, turns: zt.turns }, preview.tiles, activeId === actor.id);
     zonePlaced = { zoneId: zone.zoneId, uid: zone.uid, tiles: zone.tiles, turns: zone.turnsLeft };
-    if (isHero) xpCandidates.push({ t: blankTarget(actor, actor), amount: xpTuning.zonePlaced * support, detail: `${ability.name}` });
+    if (isHero && ability.verb === 'terrain') xpCandidates.push({ t: blankTarget(actor, actor), amount: xpTuning.zonePlaced * support, detail: `${ability.name}` });
   }
 
   // Concealed foes: a `reveals` ability uncovers those on its tiles; area damage uncovers those it hurt (rules/hidden.ts).
@@ -456,9 +465,12 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     result.summary += ` ${revealed.map((id) => getUnit(s, id).name).join(', ')} revealed!`;
   }
   if (zonePlaced) {
+    const zoneName = getZone(zonePlaced.zoneId).name;
     result.zonePlaced = zonePlaced;
-    result.summary = result.summary.replace(' (no targets).', `: places ${getZone(zonePlaced.zoneId).name} for ${zonePlaced.turns} turns.`);
-    result.readouts.push(`${getZone(zonePlaced.zoneId).name} for ${zonePlaced.turns} turns`);
+    // With targets the zone is told in the readouts (below); the summary line only changes when the zone was all the ability did.
+    if (targets.length === 0) result.summary = result.summary.replace(' (no targets).', `: places ${zoneName} for ${zonePlaced.turns} turns.`);
+    if (zoneRoll) result.readouts.push(`${zoneName}: ${timingLine(zoneRoll, 'turns')}`);
+    result.readouts.push(`${zoneName} for ${zonePlaced.turns} turns`);
   }
   return result;
 }
@@ -476,16 +488,25 @@ function doCleanse(s: BattleState, actor: Unit, u: Unit, t: TargetResult, spec: 
   return u.side === actor.side ? removed.length : 0;
 }
 
-/** Put a buff rider on a unit (a buff verb, or a tonic). Returns whether it took. */
-function landBuff(u: Unit, rider: ConditionRider, sourceLevel: number, isActiveTurn: boolean, t: TargetResult): boolean {
-  const plan = planCondition(u, rider.id, rider.turns, riderMagnitude(rider, sourceLevel));
+/** Put a buff rider on a unit (a buff verb, or a tonic). Returns whether it took. A rider with dice (Barkskin's 1d4+2) rolls them here. */
+function landBuff(u: Unit, rider: ConditionRider, sourceLevel: number, isActiveTurn: boolean, t: TargetResult, rng: Rng): boolean {
+  const rt = rollRiderTurns(rng, rider, false);
+  const rm = rollRiderMagnitude(rng, rider, sourceLevel);
+  const plan = planCondition(u, rider.id, rt.turns, rm.magnitude);
   if (!plan.landed) return false;
   const took = applyPlanned(u, plan.landed, isActiveTurn);
+  if (rt.roll) t.lines.push(`${condName(rider.id)}: ${timingLine(rt.roll, 'turns')}`);
   if (took) {
     t.conditionsApplied.push({ id: plan.landed.id, turns: plan.landed.turns });
-    t.lines.push(`${u.name} gains ${condName(plan.landed.id)} for ${plan.landed.turns}`);
+    t.lines.push(isUntilBroken(plan.landed.turns) ? `${u.name} gains ${condName(plan.landed.id)}` : `${u.name} gains ${condName(plan.landed.id)} for ${plan.landed.turns}`);
   }
   return took;
+}
+
+/** "1d4+2 = 5 turns": a rolled duration or magnitude for the readout. */
+function timingLine(r: TimingRoll, unit: string): string {
+  const { count, sides, fixed } = r.dice;
+  return `${count}d${sides}${fixed ? `${fixed > 0 ? '+' : ''}${fixed}` : ''} = ${r.total} ${unit}`;
 }
 
 /** Heals and buffs on an ally count as an assist this round, and enemies witness them. */
@@ -542,7 +563,7 @@ function resolveItem(s: BattleState, actor: Unit, action: Extract<Action, { type
     xp.push({ t, amount: xpTuning.cleanse * cleansed * support, detail: `${item.name} on ${u.name}` });
   }
   if (item.condition && !u.knockedOut) {
-    const took = landBuff(u, item.condition, actor.level, s.turn?.unitId === u.id, t);
+    const took = landBuff(u, item.condition, actor.level, s.turn?.unitId === u.id, t, rng);
     if (t.outcome === 'none') t.outcome = 'buff';
     noteSupport(s, actor, u, 'buff', took);
     xp.push({ t, amount: took ? xpTuning.buffApplied * support : 0, detail: `${item.name} on ${u.name}` });

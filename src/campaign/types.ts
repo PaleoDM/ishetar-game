@@ -197,6 +197,8 @@ export interface ConditionDef {
   endsOnDamage?: boolean;
   /** Ends when the holder uses a damaging ability (Hidden). */
   endsOnAttack?: boolean;
+  /** Ends the moment an ATTACK (an attack roll that hits) lands on the holder: Exposed is spent by the next attack against it. Spells do not use it up. */
+  endsOnHit?: boolean;
   /** Damage over time: `magnitude` damage at the start of the holder's turn (Burning, Poisoned). */
   dot?: boolean;
   /** Extra damage dice added to the holder's damaging abilities (Hidden's sneak attack, §Azrael). */
@@ -219,13 +221,33 @@ export interface ConditionDef {
   description: string;
 }
 
+/**
+ * The turn count a condition holds while it lasts "until broken" (Hidden, Exposed): it never counts down, and only ends
+ * by what its definition says (`endsOnAttack`, `endsOnDamage`, `endsOnHit`) or a cleanse. UIs show no counter for it.
+ */
+export const UNTIL_BROKEN = 99;
+export const isUntilBroken = (turns: number): boolean => turns >= UNTIL_BROKEN;
+
 export interface ConditionRider {
   id: string;
+  /**
+   * Turns it lasts. With `turnsDice` this is only the dice's average, rounded: a stand-in for the AI and for text. With
+   * `untilBroken` it is UNTIL_BROKEN.
+   */
   turns: number;
-  /** Turns if the save is passed. 0 cancels it. Default: weak halves (min 1), strong cancels. */
+  /** Duration rolled each time the condition lands (Hold 1d4, Barkskin 1d4+2). */
+  turnsDice?: DiceSpec;
+  /** It never counts down: it lasts until something breaks it (Hide, Expose Weakness). */
+  untilBroken?: boolean;
+  /**
+   * Turns if the save is passed (always fixed, as the original's Hold 1 and Poison 2). 0 cancels it.
+   * Default: weak halves the duration (min 1), strong cancels.
+   */
   savedTurns?: number;
   /** Overrides the condition's magnitude. */
   magnitude?: number;
+  /** A magnitude rolled once each time the condition lands and then kept for its whole duration (Poison's 1d4 a turn). `magnitude` is then the dice's average. */
+  magnitudeDice?: DiceSpec;
   /** Magnitude by the source's level: the last entry with level <= source level wins. */
   magnitudeByLevel?: { level: number; magnitude: number }[];
 }
@@ -332,8 +354,13 @@ export interface AbilityDef {
   condition?: ConditionRider;
   /** Condition removal (Restore verb). */
   cleanse?: CleanseSpec;
-  /** Terrain zone placed on the shape's tiles (Terrain verb). */
-  zone?: { id: string; turns: number };
+  /**
+   * Terrain zone placed on the shape's tiles. The Terrain verb places nothing else; a damage ability may place one too
+   * (Entangle). `turnsDice` is a duration rolled when it is placed; `turns` is then its average.
+   */
+  zone?: { id: string; turns: number; turnsDice?: DiceSpec };
+  /** Extra damage dice added while the user holds a condition (Psychic Dagger adds 1d10 while Hidden). Rolled after the ability's own dice. */
+  bonusDamage?: { userHas: string; damage: DiceSpec }[];
   gates: AbilityGates;
   afterUse: AfterUse;
   friendlyFire: FriendlyFire;

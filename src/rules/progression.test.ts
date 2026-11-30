@@ -97,8 +97,8 @@ describe('kill XP (D-051)', () => {
   });
 });
 
-describe('level-up (D-052)', () => {
-  it('applies the growth table and ADDS the max increases without refilling', () => {
+describe('level-up (D-052, refill D-208)', () => {
+  it('applies the growth table and fully refills HP and the pool', () => {
     const progress: HeroProgress = { ...newHeroProgress('wren', 3), hp: 10, mana: 2, xp: 95 };
     const u = createHeroUnit(progress, { x: 0, y: 0 });
     const ups = grantXp(u, 10);
@@ -107,9 +107,9 @@ describe('level-up (D-052)', () => {
     expect(u.level).toBe(4);
     expect(u.xp).toBe(5);
     expect(u.maxHp).toBe(30); // table: 26 -> 30
-    expect(u.hp).toBe(14); // 10 + 4, not a refill to 30
+    expect(u.hp).toBe(30); // D-208: a level-up fully refills (was D-052's 10 + 4)
     expect(u.maxMana).toBe(14);
-    expect(u.mana).toBe(4);
+    expect(u.mana).toBe(14);
     expect(u.speed).toBe(3);
     expect(u.magic).toBe(14);
     expect(ups[0].gains).toMatchObject({ maxHp: 4, maxMana: 2, attack: 0, speed: 1 });
@@ -151,7 +151,7 @@ describe('level-up (D-052)', () => {
     expect(r.levelUps[0]).toMatchObject({ unitId: 'wren', from: 2, to: 3, learned: ['flame-cross'] });
     expect(r.summary).toContain('reached level 3');
     expect(wren.level).toBe(3);
-    expect(wren.hp).toBe(23); // +3, no refill
+    expect(wren.hp).toBe(26); // refilled to the level-3 maximum (D-208)
   });
 });
 

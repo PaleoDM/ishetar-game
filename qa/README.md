@@ -30,7 +30,7 @@ Only one verify runs at a time per working tree (agents share it): a second one 
 |---|------|-------|------|
 | 1 | Static | yes | `npm run typecheck`, `npm run test`, `npm run validate-content`, and `qa/selftest.mjs` (the gate's own logic) |
 | 2 | Balance | yes | `qa/balance/run.mjs`: N seeded battles per encounter, both sides on the rules engine's AI, against `targets.json` |
-| 2b | Abilities | yes | `qa/balance/abilities.mjs`: every damaging ability of the five Ishetar heroes simulated through `simulate()` against its power-curve 4 budget (within 20%), heals within 15% of 6.1, terrain zones priced per unit-turn (9), and hit and save odds with the real hero stats within 2 points of 3.2. Writes `qa/out/ability-budgets.md` |
+| 2b | Abilities | no, a report since D-208 (the original abilities are not the power-curve budgets) | `qa/balance/abilities.mjs`: every damaging ability of the five Ishetar heroes simulated through `simulate()` against its power-curve 4 budget (within 20%), heals within 15% of 6.1, terrain zones priced per unit-turn (9), and hit and save odds with the real hero stats within 2 points of 3.2. Writes `qa/out/ability-budgets.md` |
 | 3 | Power-curve measurements | no, a report | `qa/balance/powercurve.mjs` writes `qa/out/power-curve-measurements.md` |
 | 4 | Screenshots | yes | `qa/screens/run.mjs`: cases from `qa/screens.json` in headless Chromium, diffed against `qa/baselines/` |
 
