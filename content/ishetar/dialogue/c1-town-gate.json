@@ -168,5 +168,18 @@
         "text": "The spirits are uneasy. Something feels very wrong..."
       }
     ]
+  },
+  {
+    "id": "c1-gate-hrothgar",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Well fought! Those blades of yours held up nicely."
+      },
+      {
+        "speaker": "hrothgar",
+        "text": "Stop by the forge later. I might have something special for you."
+      }
+    ]
   }
 ]

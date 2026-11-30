@@ -1,11 +1,363 @@
 [
   {
+    "id": "c1-quetzi-talk-rowena",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "rowena-start"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "rowena-start",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-rowena"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-talk-guard-north",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "guard-north-2"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-guard-north"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-talk-guard-east",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "guard-east"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-guard-east"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-talk-baker",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "baker"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "baker",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-baker"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-talk-gertrude",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "gertrude-start"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "gertrude-start",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-gertrude"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-talk-boy",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "young-boy"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "young-boy",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-boy"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-talk-girl",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "young-girl"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "young-girl",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-girl"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-talk-hero-vicas",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-vicas-0"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-hero-vicas"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-talk-hero-azrael",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-azrael-0"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-azrael-1"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-hero-azrael"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-talk-hero-lyra",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-lyra-1"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-lyra-2"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-hero-lyra"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-talk-hero-thump",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-thump-2"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-thump-3"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-hero-thump"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-talk-hero-rooker",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-rooker-3"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-hero-rooker"
+      }
+    ]
+  },
+  {
     "id": "c1-end-talk-rowena",
     "triggers": [
       {
         "on": "interact",
         "map": "ishetar-town",
-        "entity": "rowena"
+        "entity": "rowena-start"
       }
     ],
     "when": {
@@ -14,7 +366,7 @@
     "actions": [
       {
         "do": "faceEntity",
-        "entity": "rowena",
+        "entity": "rowena-start",
         "facing": "player"
       },
       {
@@ -48,7 +400,7 @@
       {
         "on": "interact",
         "map": "ishetar-town",
-        "entity": "guard-east-2"
+        "entity": "guard-east"
       }
     ],
     "when": {
@@ -158,33 +510,112 @@
     ]
   },
   {
-    "id": "c1-quetzi-talk-rowena",
+    "id": "c1-end-talk-hero-vicas",
     "triggers": [
       {
         "on": "interact",
         "map": "ishetar-town",
-        "entity": "rowena-start"
+        "entity": "hero-vicas-0"
       }
     ],
     "when": {
-      "all": [
-        {
-          "flag": "oracle_cleared"
-        },
-        {
-          "notFlag": "ch1_done"
-        }
-      ]
+      "flag": "ch1_done"
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "rowena-start",
-        "facing": "player"
+        "do": "say",
+        "dialogue": "c1-end-hero-vicas"
+      }
+    ]
+  },
+  {
+    "id": "c1-end-talk-hero-azrael",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-azrael-0"
       },
       {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-azrael-1"
+      }
+    ],
+    "when": {
+      "flag": "ch1_done"
+    },
+    "actions": [
+      {
         "do": "say",
-        "dialogue": "c1-quetzi-rowena"
+        "dialogue": "c1-end-hero-azrael"
+      }
+    ]
+  },
+  {
+    "id": "c1-end-talk-hero-lyra",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-lyra-1"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-lyra-2"
+      }
+    ],
+    "when": {
+      "flag": "ch1_done"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-end-hero-lyra"
+      }
+    ]
+  },
+  {
+    "id": "c1-end-talk-hero-thump",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-thump-2"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-thump-3"
+      }
+    ],
+    "when": {
+      "flag": "ch1_done"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-end-hero-thump"
+      }
+    ]
+  },
+  {
+    "id": "c1-end-talk-hero-rooker",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-rooker-3"
+      }
+    ],
+    "when": {
+      "flag": "ch1_done"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-end-hero-rooker"
       }
     ]
   }

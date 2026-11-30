@@ -4,15 +4,15 @@
     "lines": [
       {
         "speaker": "rowena",
-        "text": "@town.rowena.1"
-      },
-      {
-        "speaker": "rowena",
         "text": "@town.rowena.2"
       },
       {
         "speaker": "rowena",
         "text": "@town.rowena.3"
+      },
+      {
+        "speaker": "rowena",
+        "text": "@town.rowena.1"
       }
     ]
   },

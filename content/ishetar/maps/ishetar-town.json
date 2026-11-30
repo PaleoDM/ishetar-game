@@ -15,7 +15,7 @@
     "~~~-;;#=HH....:...:.......#.,...",
     "~~--;;#=Jj....:.f.:.......#.....",
     "~~--;;#=......:.1ooo2.....#.....",
-    "~~-;;;#=HHH...:.ooooo.....#.....",
+    "~~-;;;#=HHH...:.ooNoo.....#.....",
     "~~-;;;#=jJJ.f.::ooooo::::::.....",
     "~++++;#=........ooooo.....#..,..",
     "~~~-;;#=HH......3ooo4.FFFF#.....",
@@ -82,9 +82,6 @@
           },
           {
             "notFlag": "oracle_cleared"
-          },
-          {
-            "notFlag": "ch2_done"
           }
         ]
       }
@@ -97,23 +94,17 @@
         "y": 18
       },
       "facing": "left",
-      "npc": "hrothgar",
-      "when": {
-        "notFlag": "bastions_open"
-      }
+      "npc": "hrothgar"
     },
     {
       "id": "sombra-library",
       "kind": "npc",
       "at": {
-        "x": 19,
-        "y": 4
+        "x": 16,
+        "y": 6
       },
-      "facing": "left",
-      "npc": "sombra",
-      "when": {
-        "notFlag": "ch2_done"
-      }
+      "facing": "down",
+      "npc": "sombra"
     },
     {
       "id": "vespa",
@@ -124,26 +115,6 @@
       },
       "facing": "left",
       "npc": "vespa"
-    },
-    {
-      "id": "rowena",
-      "kind": "npc",
-      "at": {
-        "x": 22,
-        "y": 7
-      },
-      "facing": "left",
-      "npc": "rowena",
-      "when": {
-        "all": [
-          {
-            "flag": "surgery_done"
-          },
-          {
-            "notFlag": "ch2_done"
-          }
-        ]
-      }
     },
     {
       "id": "sign-barracks",
@@ -203,7 +174,8 @@
       },
       "when": {
         "flag": "c8_home"
-      }
+      },
+      "solid": false
     },
     {
       "id": "hearth-fire",
@@ -256,10 +228,7 @@
         "x": 22,
         "y": 7
       },
-      "facing": "down",
-      "when": {
-        "notFlag": "surgery_done"
-      }
+      "facing": "down"
     },
     {
       "id": "guard-north",
@@ -284,17 +253,7 @@
       },
       "facing": "left",
       "when": {
-        "all": [
-          {
-            "flag": "gate_cleared"
-          },
-          {
-            "notFlag": "ch2_started"
-          },
-          {
-            "notFlag": "ch2_done"
-          }
-        ]
+        "flag": "gate_cleared"
       }
     },
     {
@@ -305,33 +264,7 @@
         "x": 25,
         "y": 12
       },
-      "facing": "left",
-      "when": {
-        "notFlag": "gate_cleared"
-      }
-    },
-    {
-      "id": "guard-east-2",
-      "kind": "npc",
-      "npc": "guard",
-      "at": {
-        "x": 25,
-        "y": 11
-      },
-      "facing": "left",
-      "when": {
-        "all": [
-          {
-            "flag": "gate_cleared"
-          },
-          {
-            "notFlag": "ch2_started"
-          },
-          {
-            "notFlag": "ch2_done"
-          }
-        ]
-      }
+      "facing": "left"
     },
     {
       "id": "baker",
@@ -341,16 +274,19 @@
         "x": 10,
         "y": 9
       },
+      "facing": "left"
+    },
+    {
+      "id": "quetzi-bakery",
+      "kind": "npc",
+      "npc": "quetzi",
+      "at": {
+        "x": 10,
+        "y": 10
+      },
       "facing": "left",
       "when": {
-        "all": [
-          {
-            "notFlag": "ch2_started"
-          },
-          {
-            "notFlag": "ch2_done"
-          }
-        ]
+        "flag": "oracle_cleared"
       }
     },
     {
@@ -361,17 +297,7 @@
         "x": 10,
         "y": 15
       },
-      "facing": "left",
-      "when": {
-        "all": [
-          {
-            "notFlag": "ch2_started"
-          },
-          {
-            "notFlag": "ch2_done"
-          }
-        ]
-      }
+      "facing": "left"
     },
     {
       "id": "young-boy",
@@ -381,17 +307,7 @@
         "x": 16,
         "y": 19
       },
-      "facing": "down",
-      "when": {
-        "all": [
-          {
-            "notFlag": "ch2_started"
-          },
-          {
-            "notFlag": "ch2_done"
-          }
-        ]
-      }
+      "facing": "down"
     },
     {
       "id": "young-girl",
@@ -401,17 +317,7 @@
         "x": 21,
         "y": 15
       },
-      "facing": "right",
-      "when": {
-        "all": [
-          {
-            "notFlag": "ch2_started"
-          },
-          {
-            "notFlag": "ch2_done"
-          }
-        ]
-      }
+      "facing": "right"
     },
     {
       "id": "hero-vicas-0",
@@ -423,25 +329,18 @@
       },
       "facing": "down",
       "when": {
-        "all": [
+        "any": [
           {
-            "any": [
-              {
-                "leader": "azrael"
-              },
-              {
-                "leader": "lyra"
-              },
-              {
-                "leader": "thump"
-              },
-              {
-                "leader": "rooker"
-              }
-            ]
+            "leader": "azrael"
           },
           {
-            "notFlag": "ch1_done"
+            "leader": "lyra"
+          },
+          {
+            "leader": "thump"
+          },
+          {
+            "leader": "rooker"
           }
         ]
       }
@@ -456,16 +355,9 @@
       },
       "facing": "down",
       "when": {
-        "all": [
+        "any": [
           {
-            "any": [
-              {
-                "leader": "vicas"
-              }
-            ]
-          },
-          {
-            "notFlag": "ch1_done"
+            "leader": "vicas"
           }
         ]
       }
@@ -480,22 +372,15 @@
       },
       "facing": "down",
       "when": {
-        "all": [
+        "any": [
           {
-            "any": [
-              {
-                "leader": "lyra"
-              },
-              {
-                "leader": "thump"
-              },
-              {
-                "leader": "rooker"
-              }
-            ]
+            "leader": "lyra"
           },
           {
-            "notFlag": "ch1_done"
+            "leader": "thump"
+          },
+          {
+            "leader": "rooker"
           }
         ]
       }
@@ -510,19 +395,12 @@
       },
       "facing": "down",
       "when": {
-        "all": [
+        "any": [
           {
-            "any": [
-              {
-                "leader": "vicas"
-              },
-              {
-                "leader": "azrael"
-              }
-            ]
+            "leader": "vicas"
           },
           {
-            "notFlag": "ch1_done"
+            "leader": "azrael"
           }
         ]
       }
@@ -537,19 +415,12 @@
       },
       "facing": "down",
       "when": {
-        "all": [
+        "any": [
           {
-            "any": [
-              {
-                "leader": "thump"
-              },
-              {
-                "leader": "rooker"
-              }
-            ]
+            "leader": "thump"
           },
           {
-            "notFlag": "ch1_done"
+            "leader": "rooker"
           }
         ]
       }
@@ -564,22 +435,15 @@
       },
       "facing": "down",
       "when": {
-        "all": [
+        "any": [
           {
-            "any": [
-              {
-                "leader": "vicas"
-              },
-              {
-                "leader": "azrael"
-              },
-              {
-                "leader": "lyra"
-              }
-            ]
+            "leader": "vicas"
           },
           {
-            "notFlag": "ch1_done"
+            "leader": "azrael"
+          },
+          {
+            "leader": "lyra"
           }
         ]
       }
@@ -594,16 +458,9 @@
       },
       "facing": "down",
       "when": {
-        "all": [
+        "any": [
           {
-            "any": [
-              {
-                "leader": "rooker"
-              }
-            ]
-          },
-          {
-            "notFlag": "ch1_done"
+            "leader": "rooker"
           }
         ]
       }
@@ -618,25 +475,18 @@
       },
       "facing": "down",
       "when": {
-        "all": [
+        "any": [
           {
-            "any": [
-              {
-                "leader": "vicas"
-              },
-              {
-                "leader": "azrael"
-              },
-              {
-                "leader": "lyra"
-              },
-              {
-                "leader": "thump"
-              }
-            ]
+            "leader": "vicas"
           },
           {
-            "notFlag": "ch1_done"
+            "leader": "azrael"
+          },
+          {
+            "leader": "lyra"
+          },
+          {
+            "leader": "thump"
           }
         ]
       }

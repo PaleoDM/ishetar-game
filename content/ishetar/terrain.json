@@ -27,6 +27,7 @@
   {"id": "crops", "kind": "rough", "defense": 1, "label": "Crops", "tile": "crops", "char": "v"},
   {"id": "fence", "kind": "blocked", "label": "Fence", "tile": "fence", "char": "F"},
   {"id": "plaza", "kind": "open", "label": "Square", "tile": "plaza", "char": "o"},
+  {"id": "plazaWell", "kind": "blocked", "label": "Well", "tile": "plaza", "char": "N"},
   {"id": "plazaNW", "kind": "open", "label": "Square", "tile": "plazaNW", "char": "1"},
   {"id": "plazaNE", "kind": "open", "label": "Square", "tile": "plazaNE", "char": "2"},
   {"id": "plazaSW", "kind": "open", "label": "Square", "tile": "plazaSW", "char": "3"},

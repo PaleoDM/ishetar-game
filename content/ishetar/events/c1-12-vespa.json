@@ -1,0 +1,84 @@
+[
+  {
+    "id": "c1-vespa-set-1",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "vespa"
+    },
+    "when": {
+      "notFlag": "gate_cleared"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-vespa-1"
+      }
+    ]
+  },
+  {
+    "id": "c1-vespa-set-2",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "vespa"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "gate_cleared"
+        },
+        {
+          "notFlag": "oracle_cleared"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-vespa-2"
+      }
+    ]
+  },
+  {
+    "id": "c1-vespa-set-3",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "vespa"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-vespa-3"
+      }
+    ]
+  },
+  {
+    "id": "c1-vespa-set-4",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "vespa"
+    },
+    "when": {
+      "flag": "ch1_done"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-vespa-4"
+      }
+    ]
+  }
+]

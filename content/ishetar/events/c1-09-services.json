@@ -1,57 +1,5 @@
 [
   {
-    "id": "c1-shrine-flame",
-    "trigger": {
-      "on": "interact",
-      "map": "ishetar-town",
-      "entity": "shrine"
-    },
-    "when": {
-      "all": [
-        {
-          "flag": "ch1_done"
-        },
-        {
-          "notFlag": "ch2_started"
-        },
-        {
-          "notFlag": "ch2_done"
-        }
-      ]
-    },
-    "actions": [
-      {
-        "do": "rest"
-      },
-      {
-        "do": "say",
-        "dialogue": "c1-end-shrine"
-      },
-      {
-        "do": "ask",
-        "line": {
-          "label": "Shrine",
-          "text": "@town.shrine.ask"
-        },
-        "choices": [
-          {
-            "label": "Yes",
-            "then": [
-              {
-                "do": "service",
-                "service": "save"
-              }
-            ]
-          },
-          {
-            "label": "No",
-            "then": []
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "c1-shrine-pelor",
     "trigger": {
       "on": "interact",
@@ -99,11 +47,65 @@
     ]
   },
   {
-    "id": "c1-hrothgar",
+    "id": "c1-shrine-flame",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "shrine"
+    },
+    "when": {
+      "flag": "ch1_done"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Shrine",
+            "text": "@town.shrine.rest"
+          }
+        ]
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-end-shrine"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "label": "Shrine",
+          "text": "@town.shrine.ask"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "service",
+                "service": "save"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-start-hrothgar",
     "trigger": {
       "on": "interact",
       "map": "ishetar-town",
       "entity": "hrothgar"
+    },
+    "when": {
+      "notFlag": "gate_cleared"
     },
     "actions": [
       {
@@ -174,7 +176,255 @@
     ]
   },
   {
-    "id": "c1-sombra-pre",
+    "id": "c1-gate-hrothgar",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "hrothgar"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "gate_cleared"
+        },
+        {
+          "notFlag": "oracle_cleared"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "hrothgar",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-gate-hrothgar"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "hrothgar",
+          "text": "@town.hrothgar.2"
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-general"
+              }
+            ]
+          },
+          {
+            "label": "Manage Equipment",
+            "then": [
+              {
+                "do": "service",
+                "service": "blacksmith"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c1-start-hrothgar-bye"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-hrothgar",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "hrothgar"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "hrothgar",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-hrothgar"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "hrothgar",
+          "text": "@town.hrothgar.2"
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-general"
+              }
+            ]
+          },
+          {
+            "label": "Manage Equipment",
+            "then": [
+              {
+                "do": "service",
+                "service": "blacksmith"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c1-start-hrothgar-bye"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-end-hrothgar",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "hrothgar"
+    },
+    "when": {
+      "flag": "ch1_done"
+    },
+    "actions": [
+      {
+        "do": "faceEntity",
+        "entity": "hrothgar",
+        "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-end-hrothgar"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "hrothgar",
+          "text": "@town.hrothgar.2"
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-general"
+              }
+            ]
+          },
+          {
+            "label": "Manage Equipment",
+            "then": [
+              {
+                "do": "service",
+                "service": "blacksmith"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c1-start-hrothgar-bye"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-start-sombra",
     "trigger": {
       "on": "interact",
       "map": "ishetar-town",
@@ -247,7 +497,7 @@
     ]
   },
   {
-    "id": "c1-sombra-gate",
+    "id": "c1-gate-sombra",
     "trigger": {
       "on": "interact",
       "map": "ishetar-town",
@@ -327,7 +577,7 @@
     ]
   },
   {
-    "id": "c1-sombra-quetzi",
+    "id": "c1-quetzi-sombra",
     "trigger": {
       "on": "interact",
       "map": "ishetar-town",
@@ -350,20 +600,12 @@
         "facing": "player"
       },
       {
-        "do": "if",
-        "cond": {
-          "notFlag": "den_open"
-        },
-        "then": [
-          {
-            "do": "say",
-            "dialogue": "c1-quetzi-sombra"
-          },
-          {
-            "do": "setFlag",
-            "flag": "den_open"
-          }
-        ]
+        "do": "say",
+        "dialogue": "c1-quetzi-sombra"
+      },
+      {
+        "do": "setFlag",
+        "flag": "den_open"
       },
       {
         "do": "ask",
@@ -419,7 +661,7 @@
     ]
   },
   {
-    "id": "c1-sombra-end",
+    "id": "c1-end-sombra",
     "trigger": {
       "on": "interact",
       "map": "ishetar-town",
@@ -433,6 +675,10 @@
         "do": "faceEntity",
         "entity": "sombra-library",
         "facing": "player"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-end-sombra"
       },
       {
         "do": "ask",

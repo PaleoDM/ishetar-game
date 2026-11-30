@@ -25,7 +25,70 @@
       },
       {
         "speaker": "sombra",
-        "text": "That cave that reeks of brimstone? Hellhounds. Their hearts burn hot enough to fuel the ritual."
+        "text": "Magic heat. She needs magical heat! A trapper swears that brimstone cave is a hellhound nest. Their hearts are a powerful reagent!"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-baker",
+    "lines": [
+      {
+        "speaker": "baker",
+        "text": "I've got the ovens roaring and the poor dear still says she's cold. Maybe Sombra knows some magic that could warm her?"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-gertrude",
+    "lines": [
+      {
+        "speaker": "gertrude",
+        "text": "Old Quetzi has watched over this coast since my grandmother's day. Now it's our turn to look after her."
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-boy",
+    "lines": [
+      {
+        "speaker": "young-boy",
+        "text": "Is that really a DRAGON at Miss Azzana's? She won't let me in to see! It's not fair!"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-girl",
+    "lines": [
+      {
+        "speaker": "young-girl",
+        "text": "Meris says Quetzi kept her family safe. Now we have to keep Quetzi safe, right? Right?"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-guard-north",
+    "lines": [
+      {
+        "speaker": "guard",
+        "text": "You brought them all home, even old Quetzi! Ishetar won't forget this."
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-guard-east",
+    "lines": [
+      {
+        "speaker": "guard",
+        "text": "Quiet at the gate, thanks to you. But Quetzi looked so pale when you carried her in..."
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-hrothgar",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Brought Quetzi home, eh? Good. Whatever's coming next, you'll want your gear fitted right. Bring me what you find."
       }
     ]
   },
@@ -39,11 +102,11 @@
     ]
   },
   {
-    "id": "c1-quetzi-hero-rooker",
+    "id": "c1-quetzi-hero-azrael",
     "lines": [
       {
-        "speaker": "rooker",
-        "text": "She's inherently magical. Fixing her should be an academic endeavor..."
+        "speaker": "azrael",
+        "text": "A blade that cuts to the soul? Just call me Scalp-real."
       }
     ]
   },
@@ -57,15 +120,6 @@
     ]
   },
   {
-    "id": "c1-quetzi-hero-azrael",
-    "lines": [
-      {
-        "speaker": "azrael",
-        "text": "A blade that cuts to the soul? Just call me Scalp-real."
-      }
-    ]
-  },
-  {
     "id": "c1-quetzi-hero-thump",
     "lines": [
       {
@@ -75,8 +129,25 @@
     ]
   },
   {
+    "id": "c1-quetzi-hero-rooker",
+    "lines": [
+      {
+        "speaker": "rooker",
+        "text": "She's inherently magical. Fixing her should be an academic endeavor..."
+      }
+    ]
+  },
+  {
     "id": "c1-end-rowena",
     "lines": [
+      {
+        "speaker": "rowena",
+        "text": "You've done it. Quetzi is safe, the beasts are slain, and Ishetar breathes easier."
+      },
+      {
+        "speaker": "rowena",
+        "text": "Meris and her family are recovering well. They speak highly of you."
+      },
       {
         "speaker": "rowena",
         "text": "Rest now, heroes. You've earned it. But I sense this is only the beginning..."
@@ -101,11 +172,11 @@
     "lines": [
       {
         "speaker": "guard",
-        "text": "The path to the Old Maple Tree should be safe."
+        "text": "Word is you cleared out a whole pack of hellhounds!"
       },
       {
         "speaker": "guard",
-        "text": "We're all so grateful Master Thump tends to the spirits there."
+        "text": "The merchants will be able to travel safely again. Thank you."
       }
     ]
   },
@@ -162,10 +233,77 @@
     ]
   },
   {
+    "id": "c1-end-hrothgar",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "Hellhound fangs and devil spines... fine materials indeed."
+      },
+      {
+        "speaker": "hrothgar",
+        "text": "Come back when you're ready. I'll forge you something worthy of your deeds."
+      }
+    ]
+  },
+  {
+    "id": "c1-end-sombra",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "Quetzi lives, and the hounds are ash. Still… a corrupted celestial, devils at our gate. Something is stirring. I'll keep reading."
+      }
+    ]
+  },
+  {
     "id": "c1-end-shrine",
     "lines": [
       {
         "text": "*The flame burns bright. You sense the gods are pleased with your heroism.*"
+      }
+    ]
+  },
+  {
+    "id": "c1-end-hero-vicas",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "Glad these hands are still steady after all I've put'em through. Still, I'd rather not make a habit of it."
+      }
+    ]
+  },
+  {
+    "id": "c1-end-hero-azrael",
+    "lines": [
+      {
+        "speaker": "azrael",
+        "text": "Cut a curse off a coatl's soul and lived to tell it. Somebody write that down."
+      }
+    ]
+  },
+  {
+    "id": "c1-end-hero-lyra",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "By the Sunrise, she's whole again. I knew she would be."
+      }
+    ]
+  },
+  {
+    "id": "c1-end-hero-thump",
+    "lines": [
+      {
+        "speaker": "thump",
+        "text": "The spirits at the maple are singing again. Quetzi's heart beats with theirs. It is peaceful there now."
+      }
+    ]
+  },
+  {
+    "id": "c1-end-hero-rooker",
+    "lines": [
+      {
+        "speaker": "rooker",
+        "text": "I've already written to the Red Mantle. They'll call it impossible. Then they'll beg me for my notes."
       }
     ]
   }

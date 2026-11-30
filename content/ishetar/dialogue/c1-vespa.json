@@ -1,0 +1,38 @@
+[
+  {
+    "id": "c1-vespa-1",
+    "lines": [
+      {
+        "speaker": "vespa",
+        "text": "The Gatekeeper watches over the door between this life and the next. Don't forget your offerings for the departed."
+      }
+    ]
+  },
+  {
+    "id": "c1-vespa-2",
+    "lines": [
+      {
+        "speaker": "vespa",
+        "text": "No one passed through the Gatekeeper's door today, thanks to you. Burn an offering anyway. The departed are watching over Ishetar."
+      }
+    ]
+  },
+  {
+    "id": "c1-vespa-3",
+    "lines": [
+      {
+        "speaker": "vespa",
+        "text": "Quetzi stands at the Gatekeeper's door, but it isn't open yet. Whatever you're planning, be quick about it."
+      }
+    ]
+  },
+  {
+    "id": "c1-vespa-4",
+    "lines": [
+      {
+        "speaker": "vespa",
+        "text": "The Gatekeeper's door stayed closed for Quetzi. I lit a candle in thanks for each of you."
+      }
+    ]
+  }
+]
