@@ -140,6 +140,7 @@
   "battle.level-now": "{name} is now level {level}! {gains}",
   "battle.found-a": "Found a {item}.",
   "battle.found-an": "Found an {item}.",
+  "rune.found-damage": "Found a +1 Damage Rune!",
   "battle.xp-kept": "The XP earned is kept.",
   "field.rest": "The party rests. HP and MP restored.",
   "battle.info-hero": "{name} L{level} {hp}HP {mana}MP",

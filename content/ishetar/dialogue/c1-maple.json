@@ -11,6 +11,15 @@
     ]
   },
   {
+    "id": "c1-maple-fire",
+    "lines": [
+      {
+        "speaker": "thump",
+        "text": "The spirits can mend her, but the ritual needs magical fire. Sombra might know where to find some."
+      }
+    ]
+  },
+  {
     "id": "c1-maple-ritual",
     "lines": [
       {

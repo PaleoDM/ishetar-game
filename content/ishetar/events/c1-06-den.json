@@ -1,15 +1,27 @@
 [
   {
+    "id": "c1-den-sealed",
+    "trigger": {
+      "on": "enter",
+      "map": "world-map",
+      "location": "den"
+    },
+    "when": {
+      "notFlag": "den_open"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-den-sealed"
+      }
+    ]
+  },
+  {
     "id": "c1-den-enter",
     "trigger": {
-      "on": "step",
+      "on": "enter",
       "map": "world-map",
-      "tiles": [
-        {
-          "x": 15,
-          "y": 20
-        }
-      ]
+      "location": "den"
     },
     "when": {
       "all": [
@@ -35,14 +47,9 @@
   {
     "id": "c1-den-cleared",
     "trigger": {
-      "on": "step",
+      "on": "enter",
       "map": "world-map",
-      "tiles": [
-        {
-          "x": 15,
-          "y": 20
-        }
-      ]
+      "location": "den"
     },
     "when": {
       "flag": "den_cleared"
@@ -51,25 +58,6 @@
       {
         "do": "say",
         "dialogue": "c1-den-cleared"
-      }
-    ]
-  },
-  {
-    "id": "c1-den-sealed",
-    "trigger": {
-      "on": "step",
-      "map": "world-map",
-      "tiles": [
-        {
-          "x": 15,
-          "y": 20
-        }
-      ]
-    },
-    "actions": [
-      {
-        "do": "say",
-        "dialogue": "c1-den-sealed"
       }
     ]
   },

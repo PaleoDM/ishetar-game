@@ -1,7 +1,7 @@
 /**
  * THE FIELD AND BATTLE-MAP CHECKS (Phase 4d): each one is shown to pass on good data and to fail on bad data (fixtures cloned from Chapter 1),
- * and Chapter 1's own content is checked as it stands. The checks that still fail on today's content are Phase 5's to-do list: this file pins that
- * list, so when Phase 5 fixes one the test says to take it out of PHASE5_PENDING.
+ * and Chapter 1's own content is checked as it stands. Phase 5 fixed the three findings that were waiting (walk-on, hides-hero, exits), so every
+ * check gates now and `PHASE5_PENDING` is empty.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Campaign } from './types';
@@ -42,17 +42,26 @@ beforeAll(() => {
 });
 
 describe('walk-on (notes 17, 28)', () => {
+  it("passes Chapter 1: every world-map place starts from an enter trigger", () => {
+    expect(checkWalkOn(c).problems).toEqual([]);
+  });
+
   it('fails an overland event that starts from a step beside the art, an interact or an approach', () => {
-    const r = checkWalkOn(c);
-    expect(r.problems.length).toBeGreaterThan(0);
+    const d = fresh();
+    d.events.push(
+      { id: 'fixture-step', triggers: [{ on: 'step', map: 'world-map', tiles: [{ x: 5, y: 23 }] }], once: false, actions: [{ do: 'setFlag', flag: 'x' }] },
+      { id: 'fixture-press', triggers: [{ on: 'interact', map: 'world-map', entity: 'ogre-toll' }], once: false, actions: [{ do: 'setFlag', flag: 'x' }] },
+      { id: 'fixture-near', triggers: [{ on: 'approach', map: 'world-map', entity: 'ogre-toll' }], once: false, actions: [{ do: 'setFlag', flag: 'x' }] },
+    );
+    const r = checkWalkOn(d);
+    expect(r.problems).toHaveLength(3);
     expect(messages(r).join('\n')).toMatch(/step trigger/);
-    expect(messages(r).join('\n')).toMatch(/interact on "maple-tree"/);
+    expect(messages(r).join('\n')).toMatch(/interact on "ogre-toll"/);
     expect(messages(r).join('\n')).toMatch(/approach on "ogre-toll"/);
   });
 
   it('passes a place that starts from an enter trigger on a location', () => {
     const d = fresh();
-    d.events = d.events.filter((e) => !e.triggers.some((t) => (t.on === 'step' || t.on === 'interact' || t.on === 'approach') && t.map === 'world-map'));
     d.events.push({ id: 'fixture-den', triggers: [{ on: 'enter', map: 'world-map', location: 'den' }], once: false, actions: [{ do: 'startBattle', encounter: 'hellhound-den' }] });
     expect(checkWalkOn(d).problems).toEqual([]);
   });
@@ -71,14 +80,21 @@ describe('hides-hero (note 16)', () => {
     return { d, m };
   };
 
-  it("fails the world map's cave mouth: its art reaches over squares the party can walk on", () => {
-    const r = checkHidesHero(c, catalog);
+  it("passes Chapter 1: the den's art stands on its location, the well's top square is blocked, the pit gate is walked through", () => {
+    expect(checkHidesHero(c, catalog).problems).toEqual([]);
+  });
+
+  it("fails the world map's cave mouth when it is not a location: its art reaches over squares the party can walk on", () => {
+    const { d } = cave();
+    d.maps['world-map'].locations = d.maps['world-map'].locations.filter((l) => l.id !== 'den');
+    const r = checkHidesHero(d, catalog);
     expect(r.problems.some((p) => p.where === 'world-map entity den-mouth-rock')).toBe(true);
     expect(messages(r).join('\n')).toMatch(/would hide the hero/);
   });
 
   it('passes once the art stands on a location (it then draws under the hero)', () => {
     const { d, m } = cave();
+    m.locations = m.locations.filter((l) => l.id !== 'den');
     m.locations.push({ id: 'den', at: { x: 14, y: 20 }, w: 3, h: 2 });
     expect(checkHidesHero(d, catalog, { kinds: ['overland'] }).problems.filter((p) => p.where.includes('den-mouth-rock'))).toEqual([]);
   });
@@ -98,16 +114,16 @@ describe('hides-hero (note 16)', () => {
 
 describe('exits in pairs (note 38)', () => {
   it("fails the maple's return by the east gate", () => {
-    const r = checkExitsInPairs(c);
+    const d = fresh();
+    const ev = d.events.find((e) => e.id === 'c1-maple-victory')!;
+    for (const a of ev.actions) if (a.do === 'warp') a.spot = 'east-gate';
+    const r = checkExitsInPairs(d);
     expect(r.problems.map((p) => p.where)).toEqual(['c1-maple-victory']);
     expect(messages(r)[0]).toMatch(/must land at "north-gate"/);
   });
 
-  it('passes once the return uses the north gate', () => {
-    const d = fresh();
-    const ev = d.events.find((e) => e.id === 'c1-maple-victory')!;
-    for (const a of ev.actions) if (a.do === 'warp') a.spot = 'north-gate';
-    expect(checkExitsInPairs(d).problems).toEqual([]);
+  it('passes Chapter 1: the maple return and every other arrival use the north gate', () => {
+    expect(checkExitsInPairs(c).problems).toEqual([]);
   });
 
   it('fails a way out that is not at the gate', () => {
@@ -276,10 +292,11 @@ describe('dev checkpoints (note 39)', () => {
 });
 
 describe("Chapter 1's content, as it stands", () => {
-  it('the checks that fail today are exactly the Phase 5 to-do list (take one out of PHASE5_PENDING when Phase 5 fixes it)', () => {
+  it('no check fails on Chapter 1, and PHASE5_PENDING is empty', () => {
     const results = runChecks(c, { catalog, refs });
     const failing = new Set<CheckName>(results.filter((r) => r.problems.length).map((r) => r.check));
-    expect([...failing].sort()).toEqual([...PHASE5_PENDING].sort());
+    expect([...failing]).toEqual([]);
+    expect([...PHASE5_PENDING]).toEqual([]);
   });
 
   it('the test slice is not subject to them', () => {

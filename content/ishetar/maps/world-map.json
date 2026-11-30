@@ -17,12 +17,12 @@
     "~~-qq...=...f.....eEEEEE",
     "~~-QQQQ,=........eeEEEEE",
     "~~-QQQQ.=..,.,...eEEEEEE",
-    "~~-qsss==.f.......eeEEEE",
-    "~~-qsss=.....f.....eEEEE",
+    "~~-q...==.f.......eeEEEE",
+    "~~-q...=.....f.....eEEEE",
     "~~-qq===.f,.f.....eeEEEE",
     "~~-qq==.,.........eEEEEE",
-    "~~-QQ.=.[]TTTTTTTTTEEEEE",
-    "~~-QQ.=.{}TTTTTTTTEEEEEE",
+    "~~-QQT=TTTTTTTTTTTTEEEEE",
+    "~~-QQT=TTTTTTTTTTTEEEEEE",
     "~~-QQ==.TTTTTTTTTTEEEEEE",
     "~~-qq=....()...cXEEEEEEE",
     "~~-qq=....<>...cXEEEEEEE",
@@ -46,10 +46,10 @@
     {
       "id": "quetzi-shrine",
       "kind": "object",
-      "art": "shrine",
+      "art": "quetzi-ruins",
       "at": {
         "x": 5,
-        "y": 13
+        "y": 3
       }
     },
     {
@@ -62,15 +62,6 @@
       }
     },
     {
-      "id": "maple-tree",
-      "kind": "object",
-      "art": "signpost",
-      "at": {
-        "x": 12,
-        "y": 21
-      }
-    },
-    {
       "id": "red-vale-sign",
       "kind": "object",
       "art": "signpost",
@@ -78,6 +69,56 @@
         "x": 9,
         "y": 0
       }
+    }
+  ],
+  "locations": [
+    {
+      "id": "ishetar",
+      "at": {
+        "x": 3,
+        "y": 22
+      },
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "ogres",
+      "at": {
+        "x": 6,
+        "y": 18
+      }
+    },
+    {
+      "id": "shrine",
+      "at": {
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "id": "red-vale",
+      "at": {
+        "x": 9,
+        "y": 0
+      }
+    },
+    {
+      "id": "den",
+      "at": {
+        "x": 14,
+        "y": 20
+      },
+      "w": 3,
+      "h": 2
+    },
+    {
+      "id": "maple",
+      "at": {
+        "x": 10,
+        "y": 20
+      },
+      "w": 2,
+      "h": 2
     }
   ],
   "spots": {
@@ -93,12 +134,12 @@
     },
     "shrine-front": {
       "x": 5,
-      "y": 14,
+      "y": 4,
       "facing": "up"
     },
     "red-vale-back": {
-      "x": 8,
-      "y": 4,
+      "x": 9,
+      "y": 1,
       "facing": "down"
     },
     "paths-front": {

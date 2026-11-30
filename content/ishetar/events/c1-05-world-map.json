@@ -1,15 +1,10 @@
 [
   {
-    "id": "c1-leave-road",
+    "id": "c1-ishetar-enter",
     "trigger": {
-      "on": "step",
+      "on": "enter",
       "map": "world-map",
-      "tiles": [
-        {
-          "x": 5,
-          "y": 23
-        }
-      ]
+      "location": "ishetar"
     },
     "actions": [
       {
@@ -25,18 +20,20 @@
     ]
   },
   {
-    "id": "c1-red-vale-turn",
+    "id": "c1-red-vale-first",
     "trigger": {
-      "on": "step",
+      "on": "enter",
       "map": "world-map",
-      "tiles": [
-        {
-          "x": 9,
-          "y": 1
-        }
-      ]
+      "location": "red-vale"
+    },
+    "when": {
+      "notFlag": "red_vale_seen"
     },
     "actions": [
+      {
+        "do": "setFlag",
+        "flag": "red_vale_seen"
+      },
       {
         "do": "say",
         "dialogue": "c1-world-redvale"
@@ -50,33 +47,31 @@
     ]
   },
   {
-    "id": "c1-ogres",
-    "triggers": [
+    "id": "c1-red-vale-blocked",
+    "trigger": {
+      "on": "enter",
+      "map": "world-map",
+      "location": "red-vale"
+    },
+    "when": {
+      "flag": "red_vale_seen"
+    },
+    "actions": [
       {
-        "on": "approach",
+        "do": "warp",
         "map": "world-map",
-        "entity": "ogre-toll"
-      },
-      {
-        "on": "interact",
-        "map": "world-map",
-        "entity": "ogre-toll"
-      },
-      {
-        "on": "step",
-        "map": "world-map",
-        "tiles": [
-          {
-            "x": 5,
-            "y": 18
-          },
-          {
-            "x": 7,
-            "y": 18
-          }
-        ]
+        "spot": "red-vale-back",
+        "facing": "down"
       }
-    ],
+    ]
+  },
+  {
+    "id": "c1-ogres",
+    "trigger": {
+      "on": "enter",
+      "map": "world-map",
+      "location": "ogres"
+    },
     "when": {
       "notFlag": "o1_cleared"
     },
@@ -88,28 +83,6 @@
       {
         "do": "startBattle",
         "encounter": "ogre-toll"
-      }
-    ]
-  },
-  {
-    "id": "c1-paths-cleared",
-    "trigger": {
-      "on": "step",
-      "map": "world-map",
-      "tiles": [
-        {
-          "x": 6,
-          "y": 18
-        }
-      ]
-    },
-    "when": {
-      "flag": "o1_cleared"
-    },
-    "actions": [
-      {
-        "do": "say",
-        "dialogue": "c1-world-paths-cleared"
       }
     ]
   },

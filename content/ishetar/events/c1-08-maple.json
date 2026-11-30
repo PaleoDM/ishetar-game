@@ -1,6 +1,59 @@
 [
   {
+    "id": "c1-maple-quiet",
+    "trigger": {
+      "on": "enter",
+      "map": "world-map",
+      "location": "maple"
+    },
+    "when": {
+      "any": [
+        {
+          "notFlag": "oracle_cleared"
+        },
+        {
+          "flag": "ch1_done"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-maple-quiet"
+      }
+    ]
+  },
+  {
+    "id": "c1-maple-fire",
+    "trigger": {
+      "on": "enter",
+      "map": "world-map",
+      "location": "maple"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "oracle_cleared"
+        },
+        {
+          "notFlag": "den_cleared"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-maple-fire"
+      }
+    ]
+  },
+  {
     "id": "c1-maple-ritual",
+    "trigger": {
+      "on": "enter",
+      "map": "world-map",
+      "location": "maple"
+    },
     "when": {
       "all": [
         {
@@ -16,26 +69,7 @@
         "do": "startBattle",
         "encounter": "maple-tree"
       }
-    ],
-    "trigger": {
-      "on": "interact",
-      "map": "world-map",
-      "entity": "maple-tree"
-    }
-  },
-  {
-    "id": "c1-maple-quiet",
-    "actions": [
-      {
-        "do": "say",
-        "dialogue": "c1-maple-quiet"
-      }
-    ],
-    "trigger": {
-      "on": "interact",
-      "map": "world-map",
-      "entity": "maple-tree"
-    }
+    ]
   },
   {
     "id": "c1-maple-victory",
@@ -52,16 +86,8 @@
       {
         "do": "warp",
         "map": "ishetar-town",
-        "spot": "east-gate",
-        "facing": "left"
-      },
-      {
-        "do": "setFlag",
-        "flag": "surgery_begun"
-      },
-      {
-        "do": "setFlag",
-        "flag": "surgery_done"
+        "spot": "north-gate",
+        "facing": "down"
       },
       {
         "do": "setFlag",

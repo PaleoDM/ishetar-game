@@ -92,19 +92,19 @@ describe('ishetar maps and battle layouts', () => {
     const at = (id: string) => `${m.entities!.find((e) => e.id === id)!.at.x},${m.entities!.find((e) => e.id === id)!.at.y}`;
     const ogre = m.entities!.find((e) => e.id === 'ogre-toll')!;
     const solid = new Set((m.entities ?? []).filter((e) => e.kind !== 'npc').map((e) => `${e.at.x},${e.at.y}`));
-    // the ogres' trigger tiles span the whole neck (the marker and the two tiles beside it): hold them and the shrine and the Red Vale fork are out of reach; the den and the maple are not
-    const neck = [-1, 0, 1].map((dx) => `${ogre.at.x + dx},${ogre.at.y}`);
+    // the trail is one square wide where the ogres stand (their location is that square): hold it and the shrine and the Red Vale fork are out of reach; the den and the maple are not
+    const neck = [`${ogre.at.x},${ogre.at.y}`];
     const held = reach(m, m.spots!['from-town'], new Set([...solid, ...neck]));
     const front = (x: number, y: number) => held.has(`${x},${y}`);
     expect(front(15, 20), 'den mouth tile').toBe(true);
     expect(front(12, 20), 'beside the maple').toBe(true);
-    expect(front(5, 14), 'shrine front').toBe(false);
+    expect(front(5, 4), 'shrine front').toBe(false);
     expect(front(9, 1), 'Red Vale fork').toBe(false);
     // the neck is the only gap: with the ogres gone every place is reachable
     solid.delete(`${ogre.at.x},${ogre.at.y}`);
     const open = reach(m, m.spots!['from-town'], solid);
-    for (const [x, y] of [[5, 14], [9, 1], [15, 20], [12, 20]]) expect(open.has(`${x},${y}`), `${x},${y}`).toBe(true);
-    expect(at('quetzi-shrine')).toBe('5,13');
+    for (const [x, y] of [[5, 4], [9, 1], [15, 20], [12, 20]]) expect(open.has(`${x},${y}`), `${x},${y}`).toBe(true);
+    expect(at('quetzi-shrine')).toBe('5,3'); // one square of ruins on the coastal cliff, up by the Red Vale (note 26)
   });
 
   it('battle layouts: heroes and enemies start on walkable tiles and can reach each other', () => {

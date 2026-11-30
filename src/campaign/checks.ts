@@ -38,7 +38,7 @@ export interface CheckResult {
 }
 
 /** The checks that still fail on today's Chapter 1 content and wait for Phase 5's rebuild: reported with a Phase 5 marker, not blocking. */
-export const PHASE5_PENDING: ReadonlySet<CheckName> = new Set<CheckName>(['walk-on', 'hides-hero', 'exits']);
+export const PHASE5_PENDING: ReadonlySet<CheckName> = new Set<CheckName>();
 
 /** The maps Chapter 1 plays on, which the field checks cover (later chapters' maps are drafts nothing can reach, note 39). */
 export const CHAPTER_1_MAPS = ['world-map', 'ishetar-town'] as const;

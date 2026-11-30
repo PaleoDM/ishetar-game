@@ -22,14 +22,6 @@
     ]
   },
   {
-    "id": "c1-world-paths-cleared",
-    "lines": [
-      {
-        "text": "The path is now safe, thanks to you!"
-      }
-    ]
-  },
-  {
     "id": "c1-world-shrine",
     "lines": [
       {

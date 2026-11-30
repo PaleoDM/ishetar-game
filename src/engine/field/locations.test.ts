@@ -1,6 +1,5 @@
 /**
- * WORLD-MAP LOCATIONS (notes 16, 17, 28), proved on a fixture: Chapter 1's own files with the world map's town, den and maple turned into
- * locations the party walks onto (the content change is Phase 5's). Covers the schema and compiler, the walk-on rules, the one-entry-per-visit
+ * WORLD-MAP LOCATIONS (notes 16, 17, 28), proved on Chapter 1's own files: the town, ogres, shrine, Red Vale, den and maple are locations the party walks onto. Covers the schema and compiler, the walk-on rules, the one-entry-per-visit
  * rule, and the two checks that guard it (walk-on, hides-hero).
  */
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -18,27 +17,8 @@ const files = () => structuredClone(testCampaignFiles('ishetar')) as Record<stri
 type J = Record<string, unknown>;
 const compile = (f: Record<string, unknown>) => compileCampaign('ishetar', f, f['art/catalog.json']);
 
-/** Chapter 1's files with the world map's places as locations, and every world-map step, interact and approach trigger an `enter`. */
-function fixtureFiles(): Record<string, unknown> {
-  const f = files();
-  const wm = f['maps/world-map.json'] as J;
-  wm.locations = [
-    { id: 'town', at: { x: 3, y: 22 }, w: 2, h: 2 },
-    { id: 'den', at: { x: 14, y: 20 }, w: 3, h: 2 },
-    { id: 'maple', at: { x: 10, y: 20 }, w: 2, h: 2 },
-  ];
-  for (const [path, file] of Object.entries(f)) {
-    if (!path.startsWith('events/')) continue;
-    for (const ev of (Array.isArray(file) ? file : [file]) as J[]) {
-      const id = String(ev.id);
-      const loc = id.includes('den') ? 'den' : id.includes('maple') ? 'maple' : 'town';
-      const fix = (t: J): J => (['step', 'interact', 'approach'].includes(String(t.on)) && t.map === 'world-map' ? { on: 'enter', map: 'world-map', location: loc } : t);
-      if (ev.trigger) ev.trigger = fix(ev.trigger as J);
-      if (ev.triggers) ev.triggers = (ev.triggers as J[]).map(fix);
-    }
-  }
-  return f;
-}
+/** Chapter 1's own files: the world map's places are the locations (Phase 5). */
+const fixtureFiles = (): Record<string, unknown> => files();
 
 let c: Campaign;
 beforeAll(() => {
@@ -51,7 +31,7 @@ beforeAll(() => {
 
 describe('locations in content', () => {
   it('compile: a location is a block of squares on the map, and an enter trigger names one', () => {
-    expect(c.maps['world-map'].locations.map((l) => l.id)).toEqual(['town', 'den', 'maple']);
+    expect(c.maps['world-map'].locations.map((l) => l.id)).toEqual(['ishetar', 'ogres', 'shrine', 'red-vale', 'den', 'maple']);
     expect(c.events.some((e) => e.triggers.some((t) => t.on === 'enter' && t.location === 'den'))).toBe(true);
   });
 
@@ -78,7 +58,7 @@ describe('walking onto a location', () => {
   const map = () => c.maps['world-map'];
 
   it("every square of a location's art is part of it: the town's four house tiles, the den's six, and no square beside them", () => {
-    for (const [x, y] of [[3, 22], [4, 22], [3, 23], [4, 23]]) expect(locationAt(map(), x, y)?.id).toBe('town');
+    for (const [x, y] of [[3, 22], [4, 22], [3, 23], [4, 23]]) expect(locationAt(map(), x, y)?.id).toBe('ishetar');
     for (let y = 20; y <= 21; y++) for (let x = 14; x <= 16; x++) expect(locationAt(map(), x, y)?.id).toBe('den');
     for (const [x, y] of [[5, 23], [5, 22], [2, 22], [3, 21], [13, 20], [17, 21], [14, 22]]) expect(locationAt(map(), x, y)).toBeNull();
   });
@@ -86,10 +66,10 @@ describe('walking onto a location', () => {
   it('stepping from outside onto any square enters it, and a walk across its squares enters it once', () => {
     const m = map();
     // From the cobbles beside the houses onto each of the four house tiles (the old way needed a press at a square beside them).
-    expect(enteredLocation(m, { x: 5, y: 23 }, { x: 4, y: 23 })?.id).toBe('town');
-    expect(enteredLocation(m, { x: 3, y: 21 }, { x: 3, y: 22 })?.id).toBe('town');
-    expect(enteredLocation(m, { x: 2, y: 23 }, { x: 3, y: 23 })?.id).toBe('town');
-    expect(enteredLocation(m, { x: 5, y: 22 }, { x: 4, y: 22 })?.id).toBe('town');
+    expect(enteredLocation(m, { x: 5, y: 23 }, { x: 4, y: 23 })?.id).toBe('ishetar');
+    expect(enteredLocation(m, { x: 3, y: 21 }, { x: 3, y: 22 })?.id).toBe('ishetar');
+    expect(enteredLocation(m, { x: 2, y: 23 }, { x: 3, y: 23 })?.id).toBe('ishetar');
+    expect(enteredLocation(m, { x: 5, y: 22 }, { x: 4, y: 22 })?.id).toBe('ishetar');
     // Between two of its own squares, or off it: nothing.
     expect(enteredLocation(m, { x: 4, y: 22 }, { x: 3, y: 22 })).toBeNull();
     expect(enteredLocation(m, { x: 3, y: 22 }, { x: 3, y: 23 })).toBeNull();

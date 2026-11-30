@@ -2,30 +2,9 @@
   {
     "id": "c1-oracle-go",
     "trigger": {
-      "on": "step",
+      "on": "enter",
       "map": "world-map",
-      "tiles": [
-        {
-          "x": 4,
-          "y": 13
-        },
-        {
-          "x": 6,
-          "y": 13
-        },
-        {
-          "x": 4,
-          "y": 14
-        },
-        {
-          "x": 5,
-          "y": 14
-        },
-        {
-          "x": 6,
-          "y": 14
-        }
-      ]
+      "location": "shrine"
     },
     "when": {
       "notFlag": "oracle_cleared"
@@ -44,30 +23,12 @@
   {
     "id": "c1-oracle-cleared",
     "trigger": {
-      "on": "step",
+      "on": "enter",
       "map": "world-map",
-      "tiles": [
-        {
-          "x": 4,
-          "y": 13
-        },
-        {
-          "x": 6,
-          "y": 13
-        },
-        {
-          "x": 4,
-          "y": 14
-        },
-        {
-          "x": 5,
-          "y": 14
-        },
-        {
-          "x": 6,
-          "y": 14
-        }
-      ]
+      "location": "shrine"
+    },
+    "when": {
+      "flag": "oracle_cleared"
     },
     "actions": [
       {
@@ -83,6 +44,18 @@
       "encounter": "oracles-shrine"
     },
     "actions": [
+      {
+        "do": "giveRune",
+        "rune": "damage-rune"
+      },
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "@rune.found-damage"
+          }
+        ]
+      },
       {
         "do": "setFlag",
         "flag": "oracle_cleared"
