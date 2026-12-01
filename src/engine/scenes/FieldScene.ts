@@ -114,6 +114,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     this.initData = {};
     this.sys.settings.data = {}; // Phaser keeps start() data; don't replay a result on a plain restart
     this.entities = new Map();
+    this.resetFocus();
     this.pathQueue = [];
     this.tapInteract = null;
     this.ui = false;
@@ -448,8 +449,12 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     const cam = this.cameras.main;
     const maxX = Math.max(0, this.map.width * TILE - NATIVE_WIDTH);
     const maxY = Math.max(0, this.map.height * TILE - NATIVE_HEIGHT);
-    const sx = Phaser.Math.Clamp(Math.round(hero.x - NATIVE_WIDTH / 2), 0, maxX);
-    const sy = Phaser.Math.Clamp(Math.round(hero.y - TILE / 2 - NATIVE_HEIGHT / 2), 0, maxY);
+    const hx = hero.x - NATIVE_WIDTH / 2;
+    const hy = hero.y - TILE / 2 - NATIVE_HEIGHT / 2;
+    // A scene's speaker pulls the camera off the hero (`camFocus`: where it looks and how far it has moved from the hero, 0 to 1).
+    const f = this.camFocus;
+    const sx = Phaser.Math.Clamp(Math.round(hx + (f.x - NATIVE_WIDTH / 2 - hx) * f.w), 0, maxX);
+    const sy = Phaser.Math.Clamp(Math.round(hy + (f.y - NATIVE_HEIGHT / 2 - hy) * f.w), 0, maxY);
     cam.setScroll(sx, sy);
     hero.setDepth(hero.y + 0.5); // wins a tie with art on its own row, so no art ever draws over the hero beside it
   }
@@ -536,6 +541,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   private async fire(e: TriggerEvent): Promise<boolean> {
     if (this.transitioning) return false;
     const ran = await this.runner.fire(e);
+    if (ran && this.scene.isActive()) await this.releaseFocus(); // the scene is over: the camera goes back to the hero
     // A warp to another map during an event queues that map's enterMap for afterwards.
     if (this.pendingEnter && !this.transitioning) {
       const m = this.pendingEnter;
@@ -571,16 +577,87 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     return { x: b.x - cam.scrollX, y: b.y - cam.scrollY, w: b.width, h: b.height };
   };
 
+  /** Where the camera looks during a scene (world pixels), and how far it has moved off the hero (0 = on the hero, 1 = on this point). */
+  private camFocus = { x: 0, y: 0, w: 0 };
+  private camTween: Phaser.Tweens.Tween | null = null;
+
+  /** The world point (the middle of the sprite) of a line's speaker: an NPC on the map, or the hero for a hero, a narrator and anyone not on the map. */
+  private speakerPoint(who: string | undefined): Point {
+    const named = who ? [...this.entities.values()].find((e) => e.obj?.visible && (e.def.npc === who || e.def.id === who)) : undefined;
+    const sprite = !who || campaign().heroes[who] ? this.hero : (named?.obj ?? this.hero);
+    const s = sprite ?? this.heroSprite;
+    return { x: s.x, y: s.y - TILE / 2 };
+  }
+
+  /** Glide the camera to centre on a speaker (every scene line does, notes 46, 55). Back and forth between speakers; never a jump. Resolves when it is there. */
+  private focusOn(who: string | undefined): Promise<void> {
+    const p = this.speakerPoint(who);
+    const f = this.camFocus;
+    if (f.w === 0) {
+      const hp = this.speakerPoint(undefined);
+      f.x = hp.x;
+      f.y = hp.y;
+    }
+    if (f.w === 1 && Math.round(f.x) === Math.round(p.x) && Math.round(f.y) === Math.round(p.y)) return Promise.resolve();
+    return this.glideFocus({ x: p.x, y: p.y, w: 1 });
+  }
+
+  /** Give the camera back to the hero (a scene is over), gliding. */
+  private releaseFocus(): Promise<void> {
+    if (this.camFocus.w === 0) return Promise.resolve();
+    return this.glideFocus({ w: 0 });
+  }
+
+  private glideFocus(to: { x?: number; y?: number; w: number }): Promise<void> {
+    this.camTween?.stop();
+    const f = this.camFocus;
+    return new Promise<void>((res) => {
+      this.camTween = this.tweens.add({
+        targets: f,
+        ...to,
+        duration: 260,
+        ease: 'Sine.easeInOut',
+        onComplete: () => {
+          this.camTween = null;
+          res();
+        },
+        onStop: () => res(),
+      });
+    });
+  }
+
+  /** The camera is on the hero again at once (a warp or a new map). */
+  private resetFocus(): void {
+    this.camTween?.stop();
+    this.camTween = null;
+    this.camFocus = { x: 0, y: 0, w: 0 };
+  }
+
   async say(lines: UiLine[]): Promise<void> {
     await this.ready;
     if (!this.scene.isActive()) return;
-    await this.lockUi(() => showDialogue(this, lines, { focus: this.dialogueFocus }));
+    // A run of lines by one speaker is one box; each new speaker gets the camera first.
+    const runs: UiLine[][] = [];
+    for (const l of lines) {
+      const last = runs[runs.length - 1];
+      if (last && (last[0].focus ?? last[0].who) === (l.focus ?? l.who) && last[0].who === l.who) last.push(l);
+      else runs.push([l]);
+    }
+    await this.lockUi(async () => {
+      for (const run of runs) {
+        await this.focusOn(run[0].focus ?? run[0].who);
+        if (this.scene.isActive()) await showDialogue(this, run, { focus: this.dialogueFocus });
+      }
+    });
   }
 
   async ask(line: UiLine, choices: string[]): Promise<number> {
     await this.ready;
     // D-060: the question is asked in the dialogue box, with a choice menu above its corner.
-    return this.lockUi(() => askDialogue(this, line, choices, {}, { focus: this.dialogueFocus }));
+    return this.lockUi(async () => {
+      await this.focusOn(line.focus ?? line.who);
+      return askDialogue(this, line, choices, {}, { focus: this.dialogueFocus });
+    });
   }
 
   wait(ms: number): Promise<void> {
@@ -671,6 +748,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     // During the arrival fade (straight back from a battle) a same-map warp is instant.
     const instant = sameMap && cam.fadeEffect.isRunning;
     if (instant) {
+      this.resetFocus();
       this.placeHero(x, y, f);
       return;
     }
@@ -678,6 +756,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
       cam.fadeOut(sameMap ? 150 : 250, 0, 0, 0);
       cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => res());
     });
+    this.resetFocus();
     if (sameMap) this.placeHero(x, y, f);
     else {
       audio.playSfx('door');

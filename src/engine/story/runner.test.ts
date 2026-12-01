@@ -55,6 +55,24 @@ describe('scripted battle-map scenes: the stage action and the victoryScene trig
     expect(log).toContain('wait 300');
   });
 
+  it('appear names a tag to the battle host, between the lines either side of it, and a host without it carries on', async () => {
+    const { host } = fakeHost();
+    const order: string[] = [];
+    host.say = async (lines) => void order.push(lines[0].text);
+    host.battle = {
+      spawnWave: async () => undefined,
+      defeatTag: async () => undefined,
+      appear: async (tag, ms) => void order.push(`appear ${tag} ${ms}`),
+    };
+    const actions = [{ do: 'say' as const, lines: [{ text: 'before' }] }, { do: 'appear' as const, tag: 'shadows', ms: 700 }, { do: 'say' as const, lines: [{ text: 'after' }] }];
+    await new StoryRunner(host).runActions(actions, 0);
+    expect(order).toEqual(['before', 'appear shadows 700', 'after']);
+    order.length = 0;
+    host.battle = { spawnWave: async () => undefined, defeatTag: async () => undefined };
+    await new StoryRunner(host).runActions(actions, 0);
+    expect(order).toEqual(['before', 'after']);
+  });
+
   it('a host with no stage building block ignores the action instead of failing', async () => {
     const { host } = fakeHost();
     host.battle = { spawnWave: async () => undefined, defeatTag: async () => undefined };

@@ -24,6 +24,8 @@ export interface DialogueLine {
   speaker?: string;
   /** A portrait texture key from art/keys.ts PortraitKey (32x32 *Large keys). */
   portrait?: string;
+  /** Who the scene should frame for this line when it is not `who` (a narrator line that names a hero). Not shown. */
+  focus?: string;
   text: string;
 }
 
@@ -35,6 +37,11 @@ export interface DialogueLine {
  */
 export interface DialogueOptions {
   focus?: (line: DialogueLine) => ScreenRect | null;
+  /**
+   * Everyone else on screen the box and portrait should also keep off when they can (the party standing beside the speaker). The speaker comes first:
+   * an arrangement is judged by how much of the speaker it hides, then by how much of these.
+   */
+  avoid?: () => ScreenRect[];
 }
 
 /** What the box is covering right now, for the QA gate's "the speaker is never under the box" check (src/platform/qa.ts reads it in the page). */
@@ -254,9 +261,11 @@ function runDialogue(scene: Phaser.Scene, lines: DialogueLine[], choices?: strin
       let best = arrangements[0];
       if (focus) {
         let bestHidden = Infinity;
+        const others = dopts.avoid ? dopts.avoid() : [];
         for (const a of arrangements) {
           if (!hasPortrait && a.right) continue;
-          const hidden = hiddenArea(focus, coversOf(a));
+          const covers = coversOf(a);
+          const hidden = hiddenArea(focus, covers) * 1000 + others.reduce((n, r) => n + hiddenArea(r, covers), 0);
           if (hidden < bestHidden) {
             bestHidden = hidden;
             best = a;

@@ -58,6 +58,7 @@ import { addPlayTime, applyHeroProgress, battleParty, session } from '../session
 import { CHARS_PER_TICK, settings } from '../settings';
 import { textOf } from '../text';
 import type { UiLine } from '../story/lines';
+import { heroInfoLine } from '../battle/infoLine';
 import { StoryRunner, type StoryHost, type TriggerEvent } from '../story/runner';
 import { CUTSCENE_DONE, SceneKey } from './keys';
 import type { FieldData } from './FieldScene';
@@ -67,6 +68,8 @@ const INFO_Y = 192; // bottom area (32px): info line, then help line
 const VIEW_H = INFO_Y; // the part of the screen the grid is seen through (256x192: 10 2/3 x 8 tiles)
 const HALF = TILE / 2;
 const FLYER_LIFT = 4;
+/** The map height the text box leaves clear when it sits along the bottom (its top edge is at 168 of the 192 the grid shows): what a scene centres a speaker in. */
+const CLEAR_H = 168;
 
 interface BattleData {
   encounterId?: string;
@@ -82,6 +85,9 @@ interface UnitView {
   moving: boolean;
   icons: Phaser.GameObjects.GameObject[];
 }
+
+/** How far a finger or the mouse moves, in screen pixels, before a press becomes a drag that pans the map (notes 49, 51). */
+const DRAG_PX = 4;
 
 type Mode = 'busy' | 'menu' | 'move' | 'aim' | 'itemTarget' | 'look';
 
@@ -108,8 +114,13 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     defeatTag: (tag: string) => this.storyDefeatTag(tag),
     applyCondition: (tag: string, condition: string, turns: number) => this.storyApplyCondition(tag, condition, turns),
     reveal: (tag: string) => this.storyReveal(tag),
+    appear: (tag: string, ms?: number) => this.storyAppear(tag, ms),
     stage: (moves: StageMove[]) => this.storyStage(moves),
   };
+  /** Enemies not on the map yet (an encounter enemy's `offstage`): drawn only once a story `appear` brings their tag in. */
+  private offstage = new Set<string>();
+  /** The encounter's music is waiting for the first `appear` (`musicOnAppear`). */
+  private musicWaiting = false;
   /** Scenery by name (a prop's id, else its art id), for `stage` actions. */
   private propSprites = new Map<string, Phaser.GameObjects.Sprite>();
   /** The camera's glide: where it is heading, and how to finish it at once. */
@@ -132,6 +143,15 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   /** Ignore all input (cutaways are showing, or just ended). */
   private inputLocked = false;
   private msgChain: Promise<void> = Promise.resolve();
+
+  /** Looking around (notes 49, 51): where the camera was when the look began, so ending it returns there; null when the camera has not been panned. */
+  private lookFrom: Point | null = null;
+  /** The help line as it was when a look began, put back when it ends. */
+  private lookHelp: string | null = null;
+  /** The command menu (Move, Ability, ...) is the one open, rather than one of its sub-menus. */
+  private commandOpen = false;
+  /** A press on the map that may become a drag: where it began and where the camera was. */
+  private drag: { x: number; y: number; scroll: Point; panning: boolean } | null = null;
 
   private mode: Mode = 'busy';
   private menu: Menu | null = null;
@@ -167,6 +187,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.log = new BattleLog();
     this.views = new Map();
     this.propSprites = new Map();
+    this.offstage = new Set();
     this.sceneFocus = null;
     this.camGoal = null;
     this.camTween = null;
@@ -179,6 +200,10 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.inputLocked = false;
     this.msgChain = Promise.resolve();
     this.menu = null;
+    this.lookFrom = null;
+    this.lookHelp = null;
+    this.commandOpen = false;
+    this.drag = null;
     this.mode = 'busy';
     this.reach = [];
     this.aimTiles = [];
@@ -189,9 +214,12 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.alive = true;
     input.releaseAll();
 
-    const song = campaign().encounters[this.encounterId].music;
-    if (song) audio.playMusic(song);
+    const enc = campaign().encounters[this.encounterId];
+    this.musicWaiting = !!enc.musicOnAppear && !!enc.music;
+    if (enc.music && !this.musicWaiting) audio.playMusic(enc.music);
     this.state = createBattle(this.encounterId, battleParty(), session.bag);
+    const offstageTags = new Set(enc.enemies.filter((e) => e.offstage && e.tag).map((e) => e.tag));
+    for (const u of this.state.units) if (u.side !== 'hero' && u.tag && offstageTags.has(u.tag)) this.offstage.add(u.id);
     this.buildMap();
     this.overlay = this.add.graphics().setDepth(5);
     this.hpGfx = this.add.graphics().setDepth(900);
@@ -203,6 +231,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.cursor = this.add.sprite(0, 0, UiKey.tileCursor, 0).setOrigin(0).setDepth(500);
     this.setCursor(first.x, first.y);
     this.finishGlide(); // the first view is set, not glided to
+    this.frameParty(); // and it opens on the party's starting group (notes 46, 48)
     this.time.addEvent({ delay: 280, loop: true, callback: () => this.cursor.setFrame((this.cursorFrame ^= 1)) });
     this.time.addEvent({ delay: 420, loop: true, callback: () => this.idleStep() });
     this.time.addEvent({
@@ -215,7 +244,9 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
     onQaSettleScene(this, () => this.qaRest());
     this.unsubscribe = input.onPress((a) => this.onPress(a));
-    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onTap(p));
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onPointerDown(p));
+    this.input.on('pointermove', (p: Phaser.Input.Pointer) => this.onPointerMove(p));
+    this.input.on('pointerup', (p: Phaser.Input.Pointer) => this.onPointerUp(p));
     this.unsubscribeCards = hudBus.onCardTap((id) => this.onCardTap(id));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.alive = false;
@@ -225,6 +256,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       this.unsubscribe?.();
       this.unsubscribe = null;
       this.input.off('pointerdown');
+      this.input.off('pointermove');
+      this.input.off('pointerup');
       this.menu?.destroy();
       this.menu = null;
     });
@@ -300,7 +333,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   /** Put a unit's sprite on a tile (lying down and grey when knocked out). */
   private place(v: UnitView, x: number, y: number): void {
     const u = v.unit;
-    v.sprite.setVisible(!u.fled && !isConcealed(this.state, u));
+    v.sprite.setVisible(!u.fled && !isConcealed(this.state, u) && !this.offstage.has(u.id));
     if (u.knockedOut) {
       v.sprite.setOrigin(0.5, 0.5).setPosition(tilePx(x) + HALF, tilePy(y) + HALF + 1).setAngle(90).setTint(0x707078).setAlpha(0.85).setDepth(tilePy(y) + 1);
       v.sprite.setFrame(mapFrameIndex('down0'));
@@ -381,7 +414,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const g = this.hpGfx;
     g.clear();
     for (const v of this.views.values()) {
-      if (v.unit.knockedOut || v.unit.fled || isConcealed(this.state, v.unit)) continue;
+      if (v.unit.knockedOut || v.unit.fled || isConcealed(this.state, v.unit) || this.offstage.has(v.unit.id) || v.sprite.alpha < 0.99) continue;
       const barW = TILE - 2;
       const left = Math.round(v.sprite.x) - barW / 2;
       const top = Math.round(v.sprite.y) + (this.isFlyer(v.unit) ? FLYER_LIFT : 0) - 2;
@@ -476,7 +509,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       const hp = `${subject.hp}/${subject.maxHp}`;
       const text =
         subject.side === 'hero'
-          ? textOf('battle.info-hero', { name: subject.name, level: subject.level, hp, mana: `${subject.mana}/${subject.maxMana}` })
+          ? heroInfoLine(subject, hp)
           : textOf('battle.info-foe', { name: subject.name, profile: (subject.profile ?? '').replace(/^./, (c) => c.toUpperCase()), hp });
       const shown = fit(subject.knockedOut ? textOf('battle.down', { name: subject.name }) : text, leftMax);
       this.infoLeft.setText(shown).setColor(subject.side === 'hero' ? UiColor.white : UiColor.orange);
@@ -498,6 +531,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   /** What the help line says for the current cursor mode. */
   private modeHint(): string | null {
+    if (this.mode === 'look') return textOf('battle.hint.look');
+    if (this.mode === 'menu' && this.commandOpen) return textOf('battle.hint.command');
     if (this.mode === 'move') return textOf('battle.hint.move');
     if (this.mode === 'aim' && this.pendingAbility) return textOf('battle.hint.aim', { ability: getAbility(this.pendingAbility).name });
     if (this.mode === 'itemTarget') return textOf('battle.hint.item');
@@ -643,19 +678,62 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   async say(lines: UiLine[]): Promise<void> {
     await this.msgChain;
     if (!this.alive) return;
-    // Each speaker on the map is brought into view before they talk (the camera moves only if they are off-screen or under the panels). A run of
-    // lines by one speaker is one box; a new speaker gets the camera first, so the box never speaks for someone off-screen (D-194).
+    // Every line centres the camera on whoever it is about (notes 46, 48, 55): its speaker, or the unit it names in `focus`, or the party. A run of
+    // lines about one subject is one box; a new subject gets the camera first (it glides, never jumps), so the box never speaks for someone off-screen (D-194).
+    const subject = (l: UiLine) => l.focus ?? l.who ?? '';
     const runs: UiLine[][] = [];
     for (const l of lines) {
       const last = runs[runs.length - 1];
-      if (last && last[0].who === l.who) last.push(l);
+      if (last && subject(last[0]) === subject(l) && last[0].who === l.who) last.push(l);
       else runs.push([l]);
     }
     for (const run of runs) {
-      const found = this.sceneSprite(run[0].who);
-      if (found) await this.scrollTo([found.tile]);
-      if (this.alive) await showDialogue(this, run, { focus: this.dialogueFocus });
+      await this.centreOn(run[0].focus ?? run[0].who);
+      if (this.alive) await showDialogue(this, run, { focus: this.dialogueFocus, avoid: this.dialogueAvoid });
     }
+  }
+
+  /** The party's starting group (the heroes still standing on the map): who the camera frames when nobody in particular is the subject. */
+  private partyTiles(): Point[] {
+    const heroes = this.state.units.filter((u) => u.side === 'hero' && !u.fled);
+    const standing = heroes.filter((u) => !u.knockedOut);
+    return (standing.length ? standing : heroes).map((u) => ({ x: u.x, y: u.y }));
+  }
+
+  /** Where the camera would sit to centre these tiles in the part of the map the text box leaves clear (above the box's top edge). */
+  private centredGoal(tiles: Point[]): Point {
+    const xs = tiles.map((p) => tilePx(p.x) + HALF);
+    const ys = tiles.map((p) => tilePy(p.y) + HALF);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const maxX = Math.max(0, this.state.width * TILE - NATIVE_WIDTH);
+    // A scene may scroll up to the text box's height past the map's bottom edge, so a party standing on the last rows is framed above the box
+    // and not under it (note 48). The next turn's camera rule glides it back inside the map.
+    const maxY = Math.max(0, this.state.height * TILE + GRID_Y - VIEW_H) + (VIEW_H - CLEAR_H);
+    return {
+      x: Phaser.Math.Clamp(Math.round(cx - NATIVE_WIDTH / 2), 0, maxX),
+      y: Phaser.Math.Clamp(Math.round(cy - CLEAR_H / 2), 0, maxY),
+    };
+  }
+
+  /** Centre the camera on a scene subject (a hero, unit, enemy tag or prop), or on the party when there is none or it is not on the map. Glides. */
+  private centreOn(name: string | undefined): Promise<void> {
+    const found = name ? this.sceneSprite(name) : null;
+    const tiles = found && found.sprite.visible ? [found.tile] : this.partyTiles();
+    if (!tiles.length) return Promise.resolve();
+    const goal = this.centredGoal(tiles);
+    const from = this.camGoal ?? { x: this.cameras.main.scrollX, y: this.cameras.main.scrollY };
+    if (goal.x === Math.round(from.x) && goal.y === Math.round(from.y)) return Promise.resolve();
+    return this.glide(goal);
+  }
+
+  /** The battle opens framed on the party, with no glide. */
+  private frameParty(): void {
+    const tiles = this.partyTiles();
+    if (!tiles.length) return;
+    const goal = this.centredGoal(tiles);
+    this.cameras.main.setScroll(goal.x, goal.y);
+    this.camGoal = null;
   }
 
   /** The sprite of a speaker or actor on the battle map, by hero or unit id, enemy tag or prop name. */
@@ -667,12 +745,23 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   /** Where the speaker is on screen, so the box never covers them (D-194). Narration with nobody named uses the last scene focus (the last actors staged). */
   private dialogueFocus = (line: DialogueLine): ScreenRect | null => {
-    const found = this.sceneSprite(line.who);
+    const found = this.sceneSprite(line.focus ?? line.who);
     const sprite = found?.sprite ?? this.sceneFocus;
     if (!sprite?.visible) return null;
     const b = sprite.getBounds();
     const cam = this.cameras.main;
     return { x: b.x - cam.scrollX, y: b.y - cam.scrollY, w: b.width, h: b.height };
+  };
+  /** Every unit on the map that is on screen: the box and portrait keep off them too when they can (D-194, the party beside the speaker). */
+  private dialogueAvoid = (): ScreenRect[] => {
+    const cam = this.cameras.main;
+    const out: ScreenRect[] = [];
+    for (const v of this.views.values()) {
+      if (!v.sprite.visible) continue;
+      const b = v.sprite.getBounds();
+      out.push({ x: b.x - cam.scrollX, y: b.y - cam.scrollY, w: b.width, h: b.height });
+    }
+    return out;
   };
   /** The sprite a battle scene last staged: the focus for lines nobody in particular speaks. */
   private sceneFocus: Phaser.GameObjects.Sprite | null = null;
@@ -790,6 +879,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const s = this.state;
     await this.delay(300);
     await this.story({ on: 'battleStart', encounter: this.encounterId });
+    await this.endOpening();
     while (this.alive && s.outcome === 'ongoing') {
       const t = startNextTurn(s, this.rng);
       this.refreshStrip();
@@ -1057,6 +1147,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       this.heroUnit = u;
       this.endHeroTurn = () => {
         this.endHeroTurn = null;
+        this.lookFrom = null;
         this.closeMenu();
         this.clearOverlays();
         this.mode = 'busy';
@@ -1068,6 +1159,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   }
 
   private closeMenu(): void {
+    this.commandOpen = false;
     this.menu?.destroy();
     this.menu = null;
     this.card?.destroy();
@@ -1094,8 +1186,9 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     if (turn.moved && turn.acted) return this.endHeroTurn?.();
     this.closeMenu();
     this.clearOverlays();
+    void this.snapBack();
     this.setCursor(u.x, u.y);
-    const entries: { id: 'move' | 'ability' | 'item' | 'wait' | 'autowin'; item: MenuItem }[] = [];
+    const entries: { id: 'move' | 'ability' | 'item' | 'wait' | 'look' | 'autowin'; item: MenuItem }[] = [];
     if (!turn.moved) entries.push({ id: 'move', item: { label: textOf('battle.cmd.move') } });
     if (!turn.acted) {
       entries.push({ id: 'ability', item: { label: textOf('battle.cmd.ability') } });
@@ -1103,17 +1196,22 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       entries.push({ id: 'item', item: { label: textOf('battle.cmd.item'), disabled: !stock } });
     }
     entries.push({ id: 'wait', item: { label: textOf('battle.cmd.wait') } });
+    entries.push({ id: 'look', item: { label: textOf('battle.cmd.look') } }); // free the cursor to look around the map (note 49)
     if (devWinEnabled(this.params.debug)) entries.push({ id: 'autowin', item: { label: textOf('battle.cmd.autowin') } }); // dev mode only (Q-32)
     this.mode = 'menu';
     this.menu = this.makeMenu(entries.map((e) => e.item), {
       startIndex: Math.min(startIndex, entries.length - 1),
       onSelect: (i) => this.onCommand(entries[i].id, i),
     });
+    this.commandOpen = true;
+    this.setHelp(textOf('battle.hint.command')); // how to look around (note 49)
   }
 
-  private onCommand(id: 'move' | 'ability' | 'item' | 'wait' | 'autowin', index: number): void {
+  private onCommand(id: 'move' | 'ability' | 'item' | 'wait' | 'look' | 'autowin', index: number): void {
     const u = this.heroUnit as Unit;
     this.cmdIndex = index;
+    if (id === 'look') return this.beginLook();
+    void this.snapBack(); // a command is chosen: the camera goes back to the acting unit
     if (id === 'autowin') {
       if (!devWinEnabled(this.params.debug)) return;
       this.closeMenu();
@@ -1294,14 +1392,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   private onPress(a: InputAction): void {
     if (this.inputLocked) return;
     if (this.mode === 'menu') {
-      if (a === 'menu' && this.menu) {
-        this.menu.setEnabled(false);
-        this.mode = 'look';
-        return;
-      }
+      if (a === 'menu' && this.menu) this.beginLook(); // the menu key looks around too (note 49)
       return;
     }
     if (this.mode === 'busy') return;
+    if (this.mode === 'look' && a === 'confirm') return this.endLook();
     if (a === 'up') this.moveCursor(0, -1);
     else if (a === 'down') this.moveCursor(0, 1);
     else if (a === 'left') this.moveCursor(-1, 0);
@@ -1315,6 +1410,80 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     if (this.mode === 'aim') this.updateAimPreview();
   }
 
+  // ---- looking around (notes 49, 51)
+
+  /** Look around: the menu hides completely, the cursor is free, and the camera can be moved by the arrows or by dragging. Ending it returns to the acting unit. */
+  private beginLook(): void {
+    if (this.mode !== 'menu' || !this.menu) return;
+    this.lookHelp = this.helpShown;
+    this.lookFrom ??= this.camGoal ?? { x: this.cameras.main.scrollX, y: this.cameras.main.scrollY };
+    this.menu.setEnabled(false).setVisible(false);
+    this.card?.setVisible(false);
+    this.mode = 'look';
+    this.setHelp(textOf('battle.hint.look'));
+  }
+
+  private endLook(): void {
+    if (this.mode !== 'look') return;
+    const u = this.heroUnit as Unit;
+    const menu = this.menu;
+    menu?.setVisible(true);
+    this.card?.setVisible(true);
+    // The menu listens for the same key press as this scene (A, B, the menu key): it takes input again only once this press is over, or it would act on the press that ended the look.
+    queueMicrotask(() => menu?.setEnabled(true));
+    this.mode = 'menu';
+    void this.snapBack();
+    this.setCursor(u.x, u.y);
+    this.setHelp(this.lookHelp || null);
+    this.lookHelp = null;
+  }
+
+  /** The camera goes back to where it was before the player looked around, so the acting unit is as framed as it was. */
+  private snapBack(): Promise<void> {
+    const from = this.lookFrom;
+    this.lookFrom = null;
+    if (!from) return Promise.resolve();
+    const cam = this.cameras.main;
+    const now = this.camGoal ?? { x: cam.scrollX, y: cam.scrollY };
+    if (Math.round(now.x) === from.x && Math.round(now.y) === from.y) return Promise.resolve();
+    return this.glide(from);
+  }
+
+  /** Dragging pans the map whenever the player is choosing: at a menu or aiming (not while a scene or a turn is playing). */
+  private canPan(): boolean {
+    return !this.inputLocked && !this.runner.running && ['menu', 'look', 'move', 'aim', 'itemTarget'].includes(this.mode);
+  }
+
+  private onPointerDown(p: Phaser.Input.Pointer): void {
+    this.drag = null;
+    if (this.inputLocked || p.y >= VIEW_H) return; // the info bar is not the map
+    const cam = this.cameras.main;
+    this.drag = { x: p.x, y: p.y, scroll: { x: cam.scrollX, y: cam.scrollY }, panning: false };
+  }
+
+  private onPointerMove(p: Phaser.Input.Pointer): void {
+    const d = this.drag;
+    if (!d || !p.isDown) return;
+    if (!d.panning) {
+      if (Math.hypot(p.x - d.x, p.y - d.y) < DRAG_PX) return;
+      if (!this.canPan()) return;
+      d.panning = true;
+      this.finishGlide(); // the player has the camera now
+      d.scroll = { x: this.cameras.main.scrollX, y: this.cameras.main.scrollY };
+      if (this.mode === 'menu') this.beginLook(); // the menu hides while the map is being looked at
+    }
+    const maxX = Math.max(0, this.state.width * TILE - NATIVE_WIDTH);
+    const maxY = Math.max(0, this.state.height * TILE + GRID_Y - VIEW_H);
+    this.cameras.main.setScroll(Phaser.Math.Clamp(Math.round(d.scroll.x - (p.x - d.x)), 0, maxX), Phaser.Math.Clamp(Math.round(d.scroll.y - (p.y - d.y)), 0, maxY));
+    this.camGoal = null;
+  }
+
+  private onPointerUp(p: Phaser.Input.Pointer): void {
+    const d = this.drag;
+    this.drag = null;
+    if (d && !d.panning) this.onTap(p); // a press that never moved is a tap
+  }
+
   private onTap(p: Phaser.Input.Pointer): void {
     if (this.inputLocked) return;
     if (p.y >= VIEW_H) return; // the info bar is not the map
@@ -1323,7 +1492,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const y = Math.floor((w.y - GRID_Y) / TILE);
     if (x < 0 || y < 0 || x >= this.state.width || y >= this.state.height) return;
     if (this.mode === 'busy') return;
-    if (this.mode === 'menu') {
+    if (this.mode === 'look' && x === this.heroUnit?.x && y === this.heroUnit?.y) return this.endLook(); // tap the acting unit to go back
+    if (this.mode === 'menu' || this.mode === 'look') {
       this.setCursor(x, y);
       return;
     }
@@ -1335,12 +1505,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   }
 
   private cancelCursor(): void {
-    const u = this.heroUnit as Unit;
-    if (this.mode === 'look') {
-      this.mode = 'menu';
-      this.menu?.setEnabled(true);
-      this.setCursor(u.x, u.y);
-    } else if (this.mode === 'move') this.openCommand(this.cmdIndex);
+    if (this.mode === 'look') this.endLook();
+    else if (this.mode === 'move') this.openCommand(this.cmdIndex);
     else if (this.mode === 'aim') {
       this.clearOverlays();
       this.openAbilities();
@@ -1479,7 +1645,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   async ask(line: UiLine, choices: string[]): Promise<number> {
     await this.msgChain;
-    return askDialogue(this, line, choices, {}, { focus: this.dialogueFocus });
+    await this.centreOn(line.focus ?? line.who);
+    return askDialogue(this, line, choices, {}, { focus: this.dialogueFocus, avoid: this.dialogueAvoid });
   }
 
   wait(ms: number): Promise<void> {
@@ -1507,6 +1674,36 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     if (!units.length) return;
     this.syncAll();
     await this.sayText(this.arrivalText(units.map((u) => u.id)));
+  }
+
+  /** The `appear` action: the offstage enemies with a tag fade onto the map (and the battle music, if it was waiting, starts with them). */
+  private async storyAppear(tag: string, ms = 900): Promise<void> {
+    const views = [...this.views.values()].filter((v) => v.unit.tag === tag && this.offstage.has(v.unit.id));
+    if (!views.length) return;
+    this.startWaitingMusic();
+    for (const v of views) {
+      this.offstage.delete(v.unit.id);
+      this.place(v, v.unit.x, v.unit.y);
+      v.sprite.setAlpha(0);
+    }
+    this.syncAll();
+    for (const v of views) v.sprite.setAlpha(0); // sync placed them whole: they start from nothing
+    await Promise.all(views.map((v) => this.tween({ targets: v.sprite, alpha: 1, duration: ms, ease: 'Sine.easeIn' })));
+  }
+
+  private startWaitingMusic(): void {
+    if (!this.musicWaiting) return;
+    this.musicWaiting = false;
+    const song = campaign().encounters[this.encounterId].music;
+    if (song) audio.playMusic(song);
+  }
+
+  /** The opening scene is over: whatever it left offstage or silent comes in now, so a scene that never named them can't leave a fight with invisible enemies. */
+  private async endOpening(): Promise<void> {
+    this.startWaitingMusic();
+    if (!this.offstage.size) return;
+    this.offstage.clear();
+    this.syncAll();
   }
 
   private async storyReveal(tag: string): Promise<void> {

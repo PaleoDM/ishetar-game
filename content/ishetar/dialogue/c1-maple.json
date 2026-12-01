@@ -26,18 +26,23 @@
         "text": "Our heroes place Quetzi amidst the roots of the ancient Maple Tree, the hounds' hearts burning around her..."
       },
       {
+        "focus": "rooker",
         "text": "Rooker attunes the leylines and opens the world's Arcana..."
       },
       {
+        "focus": "thump",
         "text": "Thump calms the restless spirits and borrows their power..."
       },
       {
+        "focus": "lyra",
         "text": "Lyra channels Quetzi's natural divinity..."
       },
       {
+        "focus": "vicas",
         "text": "Vicas uses his knowledge of anatomy to guide Azrael's hand..."
       },
       {
+        "focus": "azrael",
         "text": "Azrael uses his psychic blades to cut to Quetzi's soul..."
       },
       {
@@ -45,7 +50,12 @@
       },
       {
         "text": "...and the shadows that cling to Quetzi rise up!"
-      },
+      }
+    ]
+  },
+  {
+    "id": "c1-maple-roll",
+    "lines": [
       {
         "text": "Roll for Initiative!"
       }

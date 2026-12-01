@@ -12,6 +12,8 @@ export interface UiLine {
   who?: string;
   speaker?: string;
   portrait?: string;
+  /** Who the camera centres on for this line (a hero, unit, enemy tag or prop), when it is not the speaker. */
+  focus?: string;
   text: string;
 }
 
@@ -45,6 +47,7 @@ export function resolveLine(l: DialogueLine): UiLine {
     const key = art && approved ? portraitKey(art) : undefined;
     if (key) out.portrait = key;
   } else if (l.label) out.speaker = l.label;
+  if (l.focus) out.focus = l.focus;
   if (l.portrait) {
     const key = portraitApproved(l.portrait) ? portraitKey(l.portrait) : undefined;
     if (key) out.portrait = key;

@@ -50,3 +50,23 @@ describe('approved portraits in dialogue', () => {
     expect(portraitApproved('anything', slice)).toBe(true);
   });
 });
+
+describe('a line\'s camera focus (notes 46, 48, 55)', () => {
+  it('passes a `focus` through to the UI line, and none when absent', () => {
+    expect(resolveLine({ focus: 'rooker', text: 'x' }).focus).toBe('rooker');
+    expect(resolveLine({ speaker: 'thump', text: 'x' }).focus).toBeUndefined();
+  });
+
+  it('the maple ritual names each hero it is about, and every focus in the content is a hero, a prop or an enemy tag', () => {
+    const ritual = c.dialogue['c1-maple-ritual'].lines;
+    const focused = Object.fromEntries(ritual.filter((l) => l.focus).map((l) => [l.text.split(' ')[0], l.focus]));
+    expect(focused).toEqual({ Rooker: 'rooker', Thump: 'thump', Lyra: 'lyra', Vicas: 'vicas', Azrael: 'azrael' });
+    const known = new Set<string>(Object.keys(c.heroes));
+    for (const e of Object.values(c.encounters)) {
+      for (const p of e.props ?? []) known.add(p.id ?? p.art);
+      for (const en of [...e.enemies, ...e.waves.flatMap((w) => w.enemies)]) if (en.tag) known.add(en.tag);
+    }
+    const lines = [...Object.values(c.dialogue).flatMap((d) => d.lines), ...Object.values(c.illustrations).flatMap((i) => i.narration)];
+    for (const l of lines) if (l.focus) expect(known.has(l.focus), l.focus).toBe(true);
+  });
+});

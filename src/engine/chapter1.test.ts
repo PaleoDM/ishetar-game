@@ -354,6 +354,16 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(saidHas('Is that really a DRAGON')).toBe(true);
 
     // 10. the Old Maple Tree: the ritual, the fight, Quetzi wakes
+    // (note 55) the shadows are off the map for the ritual and come in on the line that names them; the battle music waits for them
+    const maple = c.encounters['maple-tree'];
+    expect(maple.enemies).toHaveLength(8);
+    expect(maple.enemies.every((e) => e.offstage && e.tag === 'shadows')).toBe(true);
+    expect(maple.musicOnAppear).toBe(true);
+    expect(maple.music).toBe('battle');
+    const intro = c.events.find((e) => e.id === 'c1-maple-intro')!;
+    expect(intro.actions.map((a) => (a.do === 'say' ? a.dialogue : a.do))).toEqual(['c1-maple-ritual', 'appear', 'c1-maple-roll']);
+    expect(c.dialogue['c1-maple-ritual'].lines.at(-1)!.text).toBe('...and the shadows that cling to Quetzi rise up!');
+    expect(c.dialogue['c1-maple-roll'].lines.map((l) => l.text)).toEqual(['Roll for Initiative!']);
     said.length = 0;
     await r.fire({ on: 'enter', map: 'world-map', location: 'maple' });
     expect(said).toEqual([]); // the ritual plays on the battle map
