@@ -6,7 +6,7 @@ colour and mood only, never sampled).
     python3 -I tiles.py ridge 0    # one variant as rows (tiles.build() adds these)
 
 Tiles: the grey rocky shore and its rocks, the ridge (a raised rock spine with a cliff face where open ground
-lies below), the dry highland ground and its hills, and three 2x2 tile pieces: the town of Ishetar, the Hunting
+lies below), the dry highland ground and its hills, the den's cave mouth cut into a hill (note 47), and three 2x2 tile pieces: the town of Ishetar, the Hunting
 Paths' palisade fort and the Old Maple. One object: the signpost.
 
 Drawn by hand (planning/design/portrait-grammar.md section 10, as it applies to tiles): every mass is a
@@ -142,6 +142,80 @@ def hills(v):
     ][v]
     stamp_all(t, DRY, marks)
     specks(t, [[(3, 7, "k"), (21, 4, "i"), (9, 22, "k")], [(3, 7, "k"), (20, 1, "i"), (17, 22, "k")], [(9, 3, "i"), (19, 22, "k"), (8, 21, "i")]][v])
+    return t
+
+
+# ---------------------------------------------------------------- the den's cave mouth (note 47)
+# The user's pick of three drafts (option 3): one square, the hellhound den's mouth cut into one of our tan hills, the
+# mountain terrain this map already has, as the user's Shining Force II reference has its mouth cut into the mountain
+# itself. A broad mound fills the square, lit on its west face (k, l) and shaded on its east (i, h); the arch at its foot,
+# its inside the cave dark (U) and ink; the ridges over the arch in the hill's own light (l, m), as the reference's grey
+# ridges curve over its arch; a short strip of grass in front. It is ground (open), so it draws under the hero.
+# Hand-written runs and hand-chosen spans: the arch is a list of half-widths per row, and its rings follow those spans
+# out a pixel each.
+ARCH_TOP = 7
+ARCH_HW = [2, 4, 5, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7]   # rows 7..20, centred between x 11 and 12; row 21 is the threshold
+
+
+def arch_cells(grow=0):
+    """The pixels of the opening (grow=0), or of the ring `grow` pixels outside it, which also rises over the crown."""
+    cells = set()
+    for i, w in enumerate(ARCH_HW):
+        for x in range(12 - w - grow, 12 + w + grow):
+            cells.add((x, ARCH_TOP + i))
+    for g in range(1, grow + 1):
+        w0 = ARCH_HW[0] + grow - g
+        for x in range(12 - w0, 12 + w0):
+            cells.add((x, ARCH_TOP - g))
+    return cells
+
+
+DEN_HILL = [
+    "j24",
+    "j7 k l6 i2 j8",
+    "j5 k l4 m l3 k i j2 i j5",
+    "j4 k l5 k4 l k i j3 i j3",
+    "j3 k l4 k8 l k i j2 i j2",
+    "j2 k l3 k12 i j2 i j2",
+    "j k l3 k5 l k9 i j i j",
+    "j k l2 k16 i j2 i",
+    "k l2 k18 i j i",
+    "k l k19 i j h",
+    "k l k19 i i h",
+    "k2 k19 i i h",
+    "k k20 i i h",
+    "k k20 i h h",
+    "k k20 i h h",
+    "k k20 i h h",
+    "k k19 i i h h",
+    "i k19 i i h h",
+    "i k18 i i h3",
+    "i2 k17 i h4",
+    "i3 i17 h4",
+]
+
+
+def den_mouth():
+    """The hellhound den's mouth on the world map (open): a tan hill with the arch at its foot, grass in front."""
+    t = grid(DEN_HILL + ["j24"] * (N - len(DEN_HILL)))
+    rings = [(4, lambda x, y: "k"), (3, lambda x, y: "m" if (x + y) % 3 == 0 else "l"), (2, lambda x, y: "k"), (1, lambda x, y: "h")]
+    for grow, key in rings:   # outermost ring first, each inner one over it
+        for (x, y) in arch_cells(grow) - arch_cells(grow - 1):
+            if 0 <= x < N and 0 <= y <= 20:
+                t.set(x, y, key(x, y))
+    for (x, y) in arch_cells():
+        t.set(x, y, "#" if y > ARCH_TOP + 1 or 10 <= x <= 13 else "U")
+    for x in range(5, 19):
+        t.set(x, 21, "h")      # the threshold
+    for (x, y) in [(3, 4), (20, 6), (2, 12), (21, 15)]:   # a fold or two on the hill's flanks
+        t.set(x, y, "i")
+    for x in range(N):
+        if t.get(x, 21) not in ("h", "#"):
+            t.set(x, 21, "i")  # the hill's foot either side
+    for y in range(22, N):     # the short strip of grass in front
+        for x in range(N):
+            t.set(x, y, "d")
+    specks(t, [(3, 23, "e"), (19, 23, "c"), (20, 23, "e"), (12, 23, "c"), (8, 23, "e")])
     return t
 
 
@@ -578,6 +652,8 @@ def build():
                   "note": "a raised spine of broken brown rock: a lit lip on the north and west, a dark one on the east, a cliff face where its south neighbour isn't ridge"}
     S["highland"] = {"variants": [highland(0), highland(1)], "edges": fringe,
                      "note": "dry upland ground: straw tufts on bare earth, a grass lip where grass lies"}
+    S["denMouth"] = {"variants": [den_mouth()], "edges": fringe,
+                     "note": "the hellhound den's mouth (note 47): an arch at the foot of a tan hill, grass in front (open)"}
     S["hills"] = {"variants": [hills(0), hills(1), hills(2)], "edges": fringe,
                   "note": "dry hills on the highland: one or two mounds per tile, lit on the west face (blocked)"}
     t = town()

@@ -175,6 +175,8 @@ export const TILE_INDEX = {
   cliffScrub: 133,
   cliffRock: 134,
   cliffBrush: 135,
+  // note 47 (tools/art-tiles/coast.py): the den's cave mouth on the world map, one square cut into a hill
+  denMouth: 136,
 } as const;
 export type TileName = keyof typeof TILE_INDEX;
 

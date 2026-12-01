@@ -73,14 +73,16 @@ describe('walk-on (notes 17, 28)', () => {
 });
 
 describe('hides-hero (note 16)', () => {
+  // A fixture: the den's old 2x2 cave-mouth object (note 47 replaced it with one square of ground, drawn under the hero),
+  // put back over the den's mouth square to show what the check catches.
   const cave = () => {
     const d = fresh();
     const m = d.maps['world-map'];
-    m.entities.find((e) => e.id === 'den-mouth-rock')!.solid = true;
+    m.entities.push({ id: 'den-mouth-rock', kind: 'object', art: 'cave-mouth', at: { x: 15, y: 21 }, facing: 'down', solid: true, idle: 'none', pose: 'upright', faceOnTalk: false });
     return { d, m };
   };
 
-  it("passes Chapter 1: the den's art stands on its location, the well's top square is blocked, the pit gate is walked through", () => {
+  it("passes Chapter 1: the den's mouth is ground under the hero, the well's top square is blocked, the pit gate is walked through", () => {
     expect(checkHidesHero(c, catalog).problems).toEqual([]);
   });
 
@@ -107,7 +109,8 @@ describe('hides-hero (note 16)', () => {
 
   it('passes tall art when every square it reaches over is blocked', () => {
     const { d, m } = cave();
-    for (const [x, y] of [[14, 20], [15, 20], [16, 20]]) m.tiles[y][x] = 'tree';
+    m.locations = m.locations.filter((l) => l.id !== 'den');
+    for (const [x, y] of [[14, 20], [14, 21], [15, 21]]) m.tiles[y][x] = 'tree'; // (15,20), (16,20) and (16,21) are hills
     expect(checkHidesHero(d, catalog, { kinds: ['overland'] }).problems.filter((p) => p.where.includes('den-mouth-rock'))).toEqual([]);
   });
 });

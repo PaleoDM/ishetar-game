@@ -96,14 +96,14 @@ describe('ishetar maps and battle layouts', () => {
     const neck = [`${ogre.at.x},${ogre.at.y}`];
     const held = reach(m, m.spots!['from-town'], new Set([...solid, ...neck]));
     const front = (x: number, y: number) => held.has(`${x},${y}`);
-    expect(front(15, 20), 'den mouth tile').toBe(true);
+    expect(front(15, 21), 'den mouth tile').toBe(true);
     expect(front(12, 20), 'beside the maple').toBe(true);
     expect(front(5, 7), 'shrine front').toBe(false);
     expect(front(9, 1), 'Red Vale fork').toBe(false);
     // the neck is the only gap: with the ogres gone every place is reachable
     solid.delete(`${ogre.at.x},${ogre.at.y}`);
     const open = reach(m, m.spots!['from-town'], solid);
-    for (const [x, y] of [[5, 7], [9, 1], [15, 20], [12, 20]]) expect(open.has(`${x},${y}`), `${x},${y}`).toBe(true);
+    for (const [x, y] of [[5, 7], [9, 1], [15, 21], [12, 20]]) expect(open.has(`${x},${y}`), `${x},${y}`).toBe(true);
     expect(at('quetzi-shrine')).toBe('5,6'); // one square of ruins on the coastal cliff, three squares south of where note 26 put it (note 50)
   });
 

@@ -135,5 +135,6 @@
   {"id": "cliffGround", "kind": "open", "label": "Grass", "tile": "cliffGround"},
   {"id": "cliffScrub", "kind": "open", "label": "Flowers", "tile": "cliffScrub"},
   {"id": "cliffRock", "kind": "blocked", "label": "Ridge", "tile": "cliffRock"},
-  {"id": "cliffBrush", "kind": "open", "label": "Grass", "tile": "cliffBrush"}
+  {"id": "cliffBrush", "kind": "open", "label": "Grass", "tile": "cliffBrush"},
+  {"id": "denMouth", "kind": "open", "label": "Cave mouth", "tile": "denMouth", "char": "9"}
 ]
