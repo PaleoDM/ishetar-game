@@ -8,7 +8,7 @@ import Phaser from 'phaser';
 import { onQaSettle, onQaSettleScene } from '../../platform/qa';
 import { audio } from '../../audio';
 import { NATIVE_HEIGHT, NATIVE_WIDTH, TILE } from '../../config';
-import { input, type Action as InputAction, type Direction } from '../../platform/input';
+import { HOTKEY_LETTER, input, type Action as InputAction, type Direction, type Hotkey } from '../../platform/input';
 import { UiKey, mapFrameIndex, type MapFrame } from '../../art/keys';
 import { FONT_LINE_H } from '../../art/font';
 import { Menu, PixelText, UI_DEPTH, UiColor, UiWindow, addText, addWindow, askDialogue, fadeTo, showDialogue, type DialogueLine, type MenuItem, type MenuOptions, type ScreenRect } from '../../ui';
@@ -63,6 +63,9 @@ import { heroInfoLine } from '../battle/infoLine';
 import { StoryRunner, type StoryHost, type TriggerEvent } from '../story/runner';
 import { CUTSCENE_DONE, SceneKey } from './keys';
 import type { FieldData } from './FieldScene';
+
+/** Keyboard players see each battle hotkey beside its menu entry; phones (the touch layout) don't. */
+const keyboardHints = (): boolean => typeof document !== 'undefined' && !document.body.classList.contains('touch');
 
 const GRID_Y = 0; // the grid starts at the top of the screen
 const INFO_Y = 192; // bottom area (32px): info line, then help line
@@ -246,6 +249,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
     onQaSettleScene(this, () => this.qaRest());
     this.unsubscribe = input.onPress((a) => this.onPress(a));
+    this.unsubscribeHotkeys = input.onHotkey((h) => this.onHotkey(h));
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onPointerDown(p));
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => this.onPointerMove(p));
     this.input.on('pointerup', (p: Phaser.Input.Pointer) => this.onPointerUp(p));
@@ -256,6 +260,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       this.unsubscribeCards = null;
       hudBus.reset();
       this.unsubscribe?.();
+      this.unsubscribeHotkeys?.();
       this.unsubscribe = null;
       this.input.off('pointerdown');
       this.input.off('pointermove');
@@ -944,6 +949,9 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   /** Conditions that ran out at the end of a turn they cost: told when the unit next gets a turn (note 62). */
   private woreOffLater = new Map<string, string[]>();
+  private unsubscribeHotkeys: (() => void) | null = null;
+  /** The command menu's entries in order, for the hotkeys. */
+  private cmdIds: string[] = [];
 
   private async playEvents(events: TurnEvent[]): Promise<void> {
     const skipping = new Map<string, string>();
@@ -1271,15 +1279,18 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     void this.snapBack();
     this.setCursor(u.x, u.y);
     const entries: { id: 'move' | 'ability' | 'item' | 'wait' | 'look' | 'autowin'; item: MenuItem }[] = [];
-    if (canMove) entries.push({ id: 'move', item: { label: textOf('battle.cmd.move') } });
+    // On a keyboard, each entry shows its hotkey (D-232); on a phone, nothing extra.
+    const key = (h: Hotkey) => (keyboardHints() ? { detail: HOTKEY_LETTER[h] } : {});
+    if (canMove) entries.push({ id: 'move', item: { label: textOf('battle.cmd.move'), ...key('move') } });
     if (!turn.acted) {
       entries.push({ id: 'ability', item: { label: textOf('battle.cmd.ability') } });
       const stock = Object.values(this.state.bag).some((n) => n > 0);
-      entries.push({ id: 'item', item: { label: textOf('battle.cmd.item'), disabled: !stock } });
+      entries.push({ id: 'item', item: { label: textOf('battle.cmd.item'), disabled: !stock, ...key('item') } });
     }
-    entries.push({ id: 'wait', item: { label: textOf('battle.cmd.wait') } });
-    entries.push({ id: 'look', item: { label: textOf('battle.cmd.look') } }); // free the cursor to look around the map (note 49)
+    entries.push({ id: 'wait', item: { label: textOf('battle.cmd.wait'), ...key('wait') } });
+    entries.push({ id: 'look', item: { label: textOf('battle.cmd.look'), ...key('menuToggle') } }); // free the cursor to look around the map (note 49)
     if (devWinEnabled(this.params.debug)) entries.push({ id: 'autowin', item: { label: textOf('battle.cmd.autowin') } }); // dev mode only (Q-32)
+    this.cmdIds = entries.map((e) => e.id);
     this.mode = 'menu';
     this.menu = this.makeMenu(entries.map((e) => e.item), {
       startIndex: Math.min(startIndex, entries.length - 1),
@@ -1335,7 +1346,42 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       const gate = gateError(u, def, !!this.state.turn?.moved);
       const reason = gate ?? (u.mana < def.cost ? textOf('battle.no-mp') : validTargets(this.state, u.id, aid).length === 0 ? textOf('battle.no-target') : null);
       return { def, reason, item: { label: def.name, detail: def.cost ? `${def.cost}MP` : textOf('battle.free'), disabled: reason !== null } };
-    });
+    }).map((e, i) => (keyboardHints() && i < 3 ? { ...e, item: { ...e.item, label: `${'ASD'[i]} ${e.item.label}` } } : e));
+  }
+
+  /**
+   * The original game's battle hotkeys (D-232), on the hero's turn: W waits, M moves, I opens the items, A, S and D aim the first,
+   * second and third ability straight away, and Q hides or shows the menu (the look-around view). They act only where the menu
+   * itself could, and never while a scene, an attack or the enemies' turns are playing.
+   */
+  private onHotkey(h: Hotkey): void {
+    const u = this.heroUnit;
+    const turn = this.state.turn;
+    if (this.inputLocked || !u || !turn || turn.unitId !== u.id) return;
+    if (h === 'menuToggle') {
+      if (this.mode === 'look') return this.endLook();
+      if (this.mode === 'menu' && this.commandOpen) return this.beginLook();
+      return;
+    }
+    if (this.mode !== 'menu') return;
+    const at = (id: string) => this.cmdIds.indexOf(id);
+    if (h === 'wait') return this.onCommand('wait', Math.max(0, at('wait')));
+    if (h === 'move') {
+      if (canStillMove(this.state, u.id)) this.onCommand('move', Math.max(0, at('move')));
+      return;
+    }
+    if (h === 'item') {
+      if (!turn.acted && Object.values(this.state.bag).some((n) => n > 0)) this.onCommand('item', Math.max(0, at('item')));
+      return;
+    }
+    if (turn.acted) return;
+    const n = h === 'ability1' ? 0 : h === 'ability2' ? 1 : 2;
+    const e = this.abilityEntries(u)[n];
+    if (!e) return;
+    if (e.reason) return this.flashMsg(e.reason);
+    this.lastAbilityIndex = n;
+    this.cmdIndex = Math.max(0, at('ability'));
+    this.startAim(e.def);
   }
 
   private openAbilities(): void {

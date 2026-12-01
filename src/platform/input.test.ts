@@ -109,15 +109,25 @@ describe('attachKeyboard', () => {
     attachKeyboard();
     const { log, off } = record();
     const key = (code: string, repeat = false) => handlers.keydown({ code, repeat, preventDefault: () => undefined });
-    key('KeyW');
-    key('KeyW', true);
+    const hot: string[] = [];
+    const offHot = input.onHotkey((h) => hot.push(h));
+    key('ArrowUp');
+    key('ArrowUp', true);
     key('Enter');
-    key('KeyQ'); // unmapped
+    key('KeyP'); // unmapped
     expect(log.map((l) => l[0])).toEqual(['up', 'confirm']);
+    // W, M, I, A, S, D and Q are the battle's hotkeys, not directions or the menu (D-232); Escape is cancel and the menu
+    for (const c of ['KeyW', 'KeyM', 'KeyI', 'KeyA', 'KeyS', 'KeyD', 'KeyQ']) key(c);
+    key('KeyW', true); // a held key does not repeat a hotkey
+    expect(hot).toEqual(['wait', 'move', 'item', 'ability1', 'ability2', 'ability3', 'menuToggle']);
+    expect(log.map((l) => l[0])).toEqual(['up', 'confirm']);
+    key('Escape');
+    expect(log.map((l) => l[0])).toEqual(['up', 'confirm', 'cancel']);
     handlers.keyup({ code: 'Enter', preventDefault: () => undefined });
     expect(input.isHeld('confirm')).toBe(false);
     (handlers.blur as unknown as () => void)();
     expect(input.isHeld('up')).toBe(false);
     off();
+    offHot();
   });
 });

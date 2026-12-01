@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { HudTurnEntry } from './bus';
-import { compactStripLayout, stripQueue } from './strip';
+import { queueFit, stripQueue, twoRowStrip } from './strip';
 
 const e = (id: string, o: Partial<HudTurnEntry> = {}): HudTurnEntry => ({ id, name: id, portraitKey: '', side: 'hero', knockedOut: false, active: false, done: false, ...o });
 
@@ -20,20 +20,20 @@ describe('the turn strip', () => {
   });
 });
 
-describe('the compact turn strip (note 53)', () => {
-  const spec = { width: 256, margin: 4, pad: 6, chip: 18, pitch: 17, startX: 28, endRoom: 14, nameChars: 7, charW: 6 };
+describe("the turn strip's layout (D-233)", () => {
+  const dims = { strip: 48, minCard: 38, margin: 4, gap: 4 };
 
-  it('has room for NOW and NEXT with seven-letter names and still shows part of the round after them', () => {
-    const l = compactStripLayout(spec);
-    expect(l.nameW).toBe(42);
-    expect(l.nowX).toBe(28);
-    expect(l.nextX - l.nowX).toBeGreaterThanOrEqual(spec.chip + 4 + l.nameW); // NOW's face and name end before NEXT's face begins
-    expect(l.queueX - l.nextX).toBeGreaterThanOrEqual(spec.chip + 4 + l.nameW);
-    expect(l.maxQueue).toBeGreaterThanOrEqual(3);
-    expect(l.queueX + l.maxQueue * spec.pitch).toBeLessThanOrEqual(spec.width - spec.margin - spec.pad - spec.endRoom); // the chips stop before the "+n" mark
+  it('uses the two rows whenever the panel fits them over two rows of cards, desktop included', () => {
+    expect(twoRowStrip(112, dims)).toBe(false); // the old fixed desktop panel: one row of faces
+    expect(twoRowStrip(140, dims)).toBe(true);
+    expect(twoRowStrip(176, dims)).toBe(true); // a 1280x800 desktop window's panel now
   });
 
-  it('never gives a negative number of chips on a narrow row', () => {
-    expect(compactStripLayout({ ...spec, width: 120 }).maxQueue).toBe(0);
+  it('spaces the faces apart: a 3 px gap between 18 px chips, and the queue still holds ten', () => {
+    const pitch = 21;
+    expect(pitch - 18).toBe(3);
+    expect(queueFit(9, { width: 256, margin: 4, pad: 6, endRoom: 14, pitch })).toBe(10);
+    expect(queueFit(200, { width: 256, margin: 4, pad: 6, endRoom: 14, pitch })).toBe(1);
+    expect(queueFit(240, { width: 256, margin: 4, pad: 6, endRoom: 14, pitch })).toBe(0);
   });
 });

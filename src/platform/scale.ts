@@ -42,9 +42,11 @@ export function attachIntegerScaling(main: Phaser.Game, hud: Phaser.Game | null)
       Math.floor(Math.min((availW * dpr) / NATIVE_WIDTH, (availH * dpr) / (NATIVE_HEIGHT + minHud))),
     );
     let hudH = minHud;
-    if (hud && touch) {
+    if (hud) {
+      // The panel takes the height left under the screen at this scale, on phones and (D-233) on desktop too, so a desktop
+      // window has room for the turn strip's two rows like a phone. Never shorter than the old fixed desktop panel.
       const fill = Math.floor((availH * dpr) / scale) - NATIVE_HEIGHT;
-      hudH = Math.max(HUD_MIN_HEIGHT, Math.min(HUD_MAX_HEIGHT, fill));
+      hudH = Math.max(minHud, Math.min(HUD_MAX_HEIGHT, fill));
     }
 
     const colW = (NATIVE_WIDTH * scale) / dpr;

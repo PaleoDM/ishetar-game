@@ -4,7 +4,7 @@ import { PORTRAIT_FACE } from '../art/keys';
 import { StatBar, UiColor, addText, addWindow } from '../ui';
 import { onQaSettleScene } from '../platform/qa';
 import { planXpBar, type XpState } from './xpbar';
-import { compactStripLayout, stripQueue } from './strip';
+import { queueFit, stripQueue, twoRowStrip } from './strip';
 import { PARTY_SLOTS, hudBus, type HudCondition, type HudPartyMember, type HudState, type HudTurnEntry } from './bus';
 
 /**
@@ -13,7 +13,8 @@ import { PARTY_SLOTS, hudBus, type HudCondition, type HudPartyMember, type HudSt
  * on phones (96..320), so the layout is computed from `scale.height` on one fixed grid:
  *
  *   4 px outer margin, 4 px gaps, 3 columns of 80 px cards.
- *   Header: 20 px (compact) / 24 px (roomy) / 48 px (roomy battle: the turn strip, two rows).
+ *   Header: 20 px (compact) / 24 px (roomy) / 48 px (battle: the turn strip's two rows, on phones and on desktop whenever the
+ *   panel fits them over two rows of cards, D-233; a shorter panel falls back to one row of faces).
  *   Cards fill the remaining height (capped); any extra is shared equally between the gaps.
  *
  * Roomy card (height >= 72): 32 px portrait + name / level / conditions, a divider, then labelled
@@ -31,10 +32,11 @@ const LINE = 8; // font cell height
 const SIDE_COLOR = { hero: 0x3a68d8, monster: 0xc84848 } as const;
 /** The roomy battle header: the turn strip's two rows (see buildStrip). */
 const STRIP_H = 48;
-/** A face chip: a 16 px face in an 18 px frame, 18 px apart in the roomy strip's queue (17 in the compact strip). */
+/** A face chip: a 16 px face in an 18 px frame. Chips sit 21 px apart, a 3 px gap, so the faces don't look crammed (D-233). */
 const CHIP = 18;
-const PITCH = 17;
-const QUEUE_PITCH = 18;
+const QUEUE_PITCH = 21;
+/** The shortest party card (the compact one): the two-row strip goes in only with room for two rows of these under it. */
+const MIN_CARD_H = 38;
 
 interface PanelData {
   mode: HudState['mode'];
@@ -148,8 +150,9 @@ export class HudScene extends Phaser.Scene {
     if (d.mode === 'other') return this.buildIdle(d, H);
     const battle = d.mode === 'battle' && d.order.length > 0;
     const roomy = H >= 2 * 72 + 24 + 2 * M + G;
-    const headerH = !roomy ? 20 : battle ? STRIP_H : 24;
-    this.buildHeader(d, headerH, battle, roomy);
+    const twoRows = battle && twoRowStrip(H, { strip: STRIP_H, minCard: MIN_CARD_H, margin: M, gap: G });
+    const headerH = battle ? (twoRows ? STRIP_H : 20) : roomy ? 24 : 20;
+    this.buildHeader(d, headerH, battle, twoRows);
 
     // Cards fill what's left; any height beyond the cap is shared equally between the gaps.
     const free = H - (M + headerH + G) - M;
@@ -206,11 +209,12 @@ export class HudScene extends Phaser.Scene {
    * face cut from its map sprite. Units that have acted this round, or are down, leave the strip, so it reads from now to the round's
    * end; a dim "R2" closes the queue (the next round is rolled afresh). A new round refills it and flashes the round box.
    *
-   *   roomy (phones, 48 px):   [ROUND]  [face] Lyra          [face] Imp B
+   *   two rows (48 px; phones, and desktop when it fits, D-233):
+   *                            [ROUND]  [face] Lyra          [face] Imp B
    *                            [  1  ]         NOW                  NEXT
-   *                            [f][f][f][f][f][f][f][f][f][f][f][f]  R2
-   *   compact (desktop, 20 px): R1 [face] Lyra   [face] Imp B  [f][f][f][f] +2     (NOW and NEXT with their names here too, note 53)
-   *                                  NOW             NEXT
+   *                            [f] [f] [f] [f] [f] [f] [f] [f] [f] [f]  R2
+   *   one row (20 px, only a panel too short for two rows): R1 [now] [next] [f] [f] [f] [f] +2  (faces only: the gold pulse is
+   *                            NOW and the gold corner is NEXT; the names were too cramped to read, D-233)
    *
    * Tapping a chip looks at that unit on the map, like tapping a party card.
    */
@@ -229,19 +233,17 @@ export class HudScene extends Phaser.Scene {
       this.put(addText(this, x + CHIP + 4, chipY + (tight ? 9 : 10), caption, { color: isNow ? UiColor.gold : UiColor.gray }).setDepth(1002));
     };
     if (!roomy) {
-      // compact: one row
+      // one row, faces only (a panel too short for the two rows)
       const y = M + Math.floor((h - CHIP) / 2) + 1;
       const rx = M + PAD;
       this.put(addText(this, rx, M + Math.floor((h - LINE) / 2), L.nextRound.split('{n}').join(String(round)), { color: UiColor.gold }));
       if (flash) this.flashBox(rx - 2, M + 2, 16, h - 4);
-      const lay = compactStripLayout({ width: NATIVE_WIDTH, margin: M, pad: PAD, chip: CHIP, pitch: PITCH, startX: rx + 18, endRoom: 14, nameChars: 7, charW: 6 });
-      if (now) named(lay.nowX, y, now, L.now, true, lay.nameW, true);
-      if (next) named(lay.nextX, y, next, L.next, false, lay.nameW, true);
-      const max = lay.maxQueue;
-      const x0 = lay.queueX;
-      after.slice(0, max).forEach((e, i) => this.chip(x0 + i * PITCH, y, e, false, false));
-      const more = after.length - max;
-      const ex = x0 + Math.min(max, after.length) * PITCH + 4;
+      const row = [now, next, ...after].filter((e): e is HudTurnEntry => !!e);
+      const x0 = rx + 18;
+      const max = queueFit(x0, { width: NATIVE_WIDTH, margin: M, pad: PAD, endRoom: 14, pitch: QUEUE_PITCH });
+      row.slice(0, max).forEach((e, i) => this.chip(x0 + i * QUEUE_PITCH, y, e, e === now, e === next));
+      const more = row.length - max;
+      const ex = x0 + Math.min(max, row.length) * QUEUE_PITCH + 4;
       if (more <= 0) this.put(this.add.rectangle(ex - 3, y + 2, 1, CHIP - 4, UiColor.dim).setOrigin(0).setDepth(1002));
       this.put(addText(this, ex, M + Math.floor((h - LINE) / 2), more > 0 ? `+${more}` : endMark, { color: more > 0 ? UiColor.gray : UiColor.dim }));
       return;
@@ -261,7 +263,7 @@ export class HudScene extends Phaser.Scene {
     // the rest of the round, in order
     const rowY = top + CHIP + 4;
     const x0 = M + PAD - 1;
-    const max = Math.floor((NATIVE_WIDTH - M - PAD - x0 - 14) / QUEUE_PITCH);
+    const max = queueFit(x0, { width: NATIVE_WIDTH, margin: M, pad: PAD, endRoom: 14, pitch: QUEUE_PITCH });
     after.slice(0, max).forEach((e, i) => this.chip(x0 + i * QUEUE_PITCH, rowY, e, false, false));
     const more = after.length - max;
     const ex = x0 + Math.min(max, after.length) * QUEUE_PITCH + 3;

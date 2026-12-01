@@ -17,20 +17,39 @@ const DIRECTIONS: readonly Direction[] = ['up', 'down', 'left', 'right'];
 const REPEAT_DELAY_MS = 280;
 const REPEAT_RATE_MS = 110;
 
+// The arrow keys move; Escape cancels and opens menus (D-232: the user's keys, as in the original game, replacing D-058's WASD
+// and M). The letters W, M, I, A, S, D and Q are the battle's hotkeys (HOTKEYS), not directions.
 const KEY_MAP: Record<string, Action> = {
-  ArrowUp: 'up', KeyW: 'up',
-  ArrowDown: 'down', KeyS: 'down',
-  ArrowLeft: 'left', KeyA: 'left',
-  ArrowRight: 'right', KeyD: 'right',
+  ArrowUp: 'up',
+  ArrowDown: 'down',
+  ArrowLeft: 'left',
+  ArrowRight: 'right',
   Enter: 'confirm', KeyZ: 'confirm', Space: 'confirm',
   Escape: 'cancel', KeyX: 'cancel', Backspace: 'cancel',
-  KeyM: 'menu', Tab: 'menu', ShiftRight: 'menu',
+  Tab: 'menu', ShiftRight: 'menu',
 };
+
+/** The battle's keyboard hotkeys, the original game's (D-232): Wait, Move, Item, the first three abilities, and show or hide the menu. */
+export type Hotkey = 'wait' | 'move' | 'item' | 'ability1' | 'ability2' | 'ability3' | 'menuToggle';
+export const HOTKEYS: Readonly<Record<string, Hotkey>> = { KeyW: 'wait', KeyM: 'move', KeyI: 'item', KeyA: 'ability1', KeyS: 'ability2', KeyD: 'ability3', KeyQ: 'menuToggle' };
+/** The letter each hotkey shows beside its menu entry on a keyboard device. */
+export const HOTKEY_LETTER: Readonly<Record<Hotkey, string>> = { wait: 'W', move: 'M', item: 'I', ability1: 'A', ability2: 'S', ability3: 'D', menuToggle: 'Q' };
 
 class InputHub {
   private held = new Set<Action>();
   private dirOrder: Direction[] = [];
   private listeners = new Set<PressListener>();
+  private hotListeners = new Set<(h: Hotkey) => void>();
+
+  /** Subscribe to the battle hotkeys (keyboard only). Returns an unsubscribe function. */
+  onHotkey(fn: (h: Hotkey) => void): () => void {
+    this.hotListeners.add(fn);
+    return () => this.hotListeners.delete(fn);
+  }
+
+  hotkey(h: Hotkey): void {
+    for (const fn of [...this.hotListeners]) fn(h);
+  }
   private repeatTimers = new Map<Action, { delay: number; rate?: number }>();
 
   /** Subscribe to presses. Returns an unsubscribe function — call it in scene shutdown. */
@@ -95,6 +114,12 @@ export const input = new InputHub();
 
 export function attachKeyboard(): void {
   window.addEventListener('keydown', (e) => {
+    const hot = HOTKEYS[e.code];
+    if (hot && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      if (!e.repeat) input.hotkey(hot);
+      return;
+    }
     const action = KEY_MAP[e.code];
     if (!action) return;
     e.preventDefault();
