@@ -1,13 +1,18 @@
-"""Review sheet for the training dummy's map sprite, pass 1, front view only (mon_training_dummy.py; D-059: the down A
-frame, the bare body and its three props, before any other frame). On present_mon.py's pattern:
+"""Review sheets for the training dummy's map sprite (mon_training_dummy.py), on present_mon.py's pattern.
 
-- the bare body and the three kinds at 8x, 4x and 1x
-- the two SF2 bases' down frames (the Death Archer for the body, the Zombie for the arms) at the same scales
-- the dummies beside an approved hero (Lyra) on the training arena's dirt (the `path` tile), at 1x and 3x
-- measure.py's table against the SF2 heroes' range, the bases' own numbers beside it, and the base check (how much of
-  each base's silhouette and ink survives, beside two different SF2 characters)
+Pass 2, all 8 frames of the three exported props (the default):
+- each prop's 8 frames (SF2 order) at 4x and 1x
+- the three on the training arena's dirt (the `path` tile) beside an approved hero (Lyra), facing down and turned, at
+  1x and 3x
+- measure.py's table for each prop against the SF2 heroes' range
 
-    python3 -I present_dummy.py    ->  ishetar/.snaps/art/map/mon-training-dummy-front-pass1.png
+    python3 -I present_dummy.py          ->  ishetar/.snaps/art/map/mon-training-dummy-map-pass2.png
+
+Pass 1, the front only (D-059; approved): the bare body and the three props' down A at 8x, 4x and 1x, the two SF2
+bases' down frames (the Death Archer for the body, the Zombie for the arms), the four beside Lyra on the dirt, the
+measure table with the bases' numbers, and the base check.
+
+    python3 -I present_dummy.py front    ->  ishetar/.snaps/art/map/mon-training-dummy-front-pass1.png
 
 The SF2 frames are read from the local reference sheets at run time and only shown; the sheet lives in .snaps/.
 """
@@ -30,6 +35,7 @@ from present import BG, DIM, F, FM, FS, INK, mono  # noqa: E402
 
 GAME = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(GAME, ".snaps", "art", "map", "mon-training-dummy-front-pass1.png")
+OUT_FULL = os.path.join(GAME, ".snaps", "art", "map", "mon-training-dummy-map-pass2.png")
 
 
 def art_reference():
@@ -138,11 +144,10 @@ def overlap(ours, bases):
     return lines
 
 
-def main():
-    ours = [G.to_image(D.build(k), D.PAL) for k in D.KINDS]
+def main_front():
+    ours = [G.to_image(D.frame(k, "down"), D.PAL) for k in D.KINDS]
     hs = strip_of(ours)
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    hs.save(os.path.join(HERE, "out", "mon-training-dummy-front.png"))
     bases = {name: base_frames(sheet, boxes) for name, (sheet, boxes) in BASES.items()}
     bs = strip_of([f for fs in bases.values() for f in fs])
 
@@ -201,6 +206,68 @@ def main():
     return lines
 
 
+LABELS = ["up A", "up B", "right A", "right B", "left A", "left B", "down A", "down B"]
+
+
+def main_full():
+    """Pass 2: the three exported props' 8 frames, on the dirt beside Lyra, and the measure table."""
+    import lyra
+    builds = {k: D.build(k) for k in D.EXPORTED}
+    strips = {k: G.strip([builds[k][f] for f in D.K.ORDER], D.PAL) for k in D.EXPORTED}
+    os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
+    paths = []
+    for k, im in strips.items():
+        p = os.path.join(HERE, "out", "mon-%s-map.png" % D.ART_ID[k])
+        im.save(p)
+        paths.append(p)
+    W, H = 1660, 1900
+    sheet = Image.new("RGBA", (W, H), BG)
+    d = ImageDraw.Draw(sheet)
+    x0 = 32
+    d.text((x0, 14), "Training dummy map sprites, pass 2: all 8 frames (SF2 order) of the three props, on the approved front",
+           fill=INK, font=F)
+    d.text((x0, 38), "Down A is the approved front, unchanged. Left mirrors right. The walk is a dummy's: B is A one pixel lower "
+                     "with the legs a pixel shorter and one foot lifted a pixel; no stride, no arm swing.", fill=DIM, font=FS)
+    y = 66
+    for k in D.EXPORTED:
+        d.text((x0, y), "%s: 4x, and 1x" % D.ART_ID[k], fill=INK, font=FS)
+        y += 18
+        sheet.alpha_composite(G.preview(strips[k], 4, grid=False), (x0, y))
+        for i, lab in enumerate(LABELS):
+            d.text((x0 + i * 96 + 4, y + 98), lab, fill=DIM, font=FM)
+        sheet.alpha_composite(G.preview(strips[k], 1, grid=False), (x0 + 768 + 24, y + 36))
+        y += 96 + 26
+    # on the dirt: Lyra and the three facing down (row 1), the three turned right, up and left (row 2)
+    ly = G.to_image(lyra.build("A")["down_a"], lyra.PAL)
+    pt = dirt(5, 3)
+    pt.alpha_composite(ly, (24, 12))
+    for i, k in enumerate(D.EXPORTED):
+        pt.alpha_composite(G.to_image(builds[k]["down_a"], D.PAL), (48 + i * 24, 12))
+    for i, (k, f) in enumerate(zip(D.EXPORTED, ("right_a", "up_a", "left_a"))):
+        pt.alpha_composite(G.to_image(builds[k][f], D.PAL), (36 + i * 30, 42))
+    y += 4
+    d.text((x0, y), "On the training arena's dirt (the game's path tile) beside Lyra: facing down, then turned right, up "
+                    "and left. 1x, and 3x", fill=INK, font=FS)
+    sheet.alpha_composite(pt, (x0, y + 22))
+    sheet.alpha_composite(pt.resize((pt.width * 3, pt.height * 3), Image.NEAREST), (x0 + pt.width + 24, y + 22))
+    y += 22 + pt.height * 3 + 24
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        M.report(paths)
+    lines = [l for l in buf.getvalue().rstrip().split("\n")[1:] if l.strip() or True]
+    d.text((x0, y), "measure.py's numbers for each prop's 8 frames (a check, not a score; the ranges are SF2's heroes')",
+           fill=INK, font=FS)
+    mf = mono()
+    for i, line in enumerate(lines):
+        d.text((x0, y + 20 + i * 15), line, fill=INK, font=mf)
+    y += 20 + len(lines) * 15 + 20
+    sheet = sheet.crop((0, 0, W, min(H, y)))
+    os.makedirs(os.path.dirname(OUT_FULL), exist_ok=True)
+    sheet.save(OUT_FULL)
+    print("wrote", OUT_FULL, sheet.size)
+    return lines
+
+
 if __name__ == "__main__":
-    for line in main():
+    for line in (main_front() if sys.argv[1:] == ["front"] else main_full()):
         print(line)
