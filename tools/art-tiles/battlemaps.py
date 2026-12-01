@@ -60,7 +60,9 @@ for _x, _c in zip((9, 12, 13), "MNO"):
 assert len(set(CHAR.values())) == len(CHAR), "one character per terrain id"
 
 # Phase 6: a piece drawn for one square stands in for the terrain the square had, and must be that terrain exactly
-# (kind, land effect, label): the art changes, the ground doesn't. check_clones() holds every map to it.
+# (kind, land effect, label): the art changes, the ground doesn't. check_clones() holds every map to it. The shrine's
+# cliff-top (note 52) keeps its squares' kind and land effect but names what is drawn (OWN_LABEL), so the battle panel
+# doesn't call rock "Grass".
 CLONE_OF = {"sea": "water0", "boulders": "rock", "fieldGrass": "grass", "fieldTree": "thicket", "denArchW": "denWall", "denArchE": "denWall",
             "denArch06": "denFloor", "denArch07": "denFloor", "denArch08": "denFloor", "denArch09": "denFloor", "canopyShade": "canopy", "mapleRocks": "rock", "mapleLantern": "grass", "mapleStones": "grass",
             "mapleMeadow": "grass", "mapleFlowers": "grassFlowers",
@@ -365,14 +367,19 @@ def legend(rows):
     return {c: inv[c] for c in used if default.get(c) != inv[c]}
 
 
+OWN_LABEL = {"cliffGround": "Stony", "cliffScrub": "Scrub", "cliffBrush": "Brush", "cliffRock": "Rocks"}
+
+
 def check_clones(name, g):
-    """Every piece drawn for a square (CLONE_OF) has its terrain's kind, land effect and label exactly."""
+    """Every piece drawn for a square (CLONE_OF) has its terrain's kind, land effect and label exactly, or the label
+    OWN_LABEL gives it."""
     terr, _ = terrain_defs()
     out = []
-    keys = ("kind", "defense", "resilience", "label")
+    keys = ("kind", "defense", "resilience")
     for tid in sorted({t for row in g for t in row if t in CLONE_OF}):
         a, b = terr[tid], terr[CLONE_OF[tid]]
-        if any(a.get(k) != b.get(k) for k in keys) or len(a.get("animate", [])) != len(b.get("animate", [])):
+        label = OWN_LABEL.get(tid, b.get("label"))
+        if any(a.get(k) != b.get(k) for k in keys) or a.get("label") != label or len(a.get("animate", [])) != len(b.get("animate", [])):
             out.append("  ! %s is drawn for %s but is not the same terrain" % (tid, CLONE_OF[tid]))
     return out
 

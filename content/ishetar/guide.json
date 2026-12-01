@@ -66,7 +66,7 @@
       "id": "movement",
       "title": "Movement and Terrain",
       "watch": [],
-      "stamp": "0f28567c3b8fa7",
+      "stamp": "14038bf570c30e",
       "screens": [
         [
           "- Every hero moves {move.baseMove} a turn.",
