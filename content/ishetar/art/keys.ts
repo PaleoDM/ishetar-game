@@ -181,7 +181,9 @@ export const TILE_INDEX = {
 export type TileName = keyof typeof TILE_INDEX;
 
 /** Cutaway backdrops, 256x112 (backdrops.ts, placeholder copies of the slice's). */
-export const BackdropKey = { field: 'bg-field', forest: 'bg-forest' } as const;
+export const BackdropKey = { field: 'bg-field', forest: 'bg-forest', cliff: 'bg-cliff' } as const;
+/** The cliff backdrop's ground strip (the field's and forest's are the engine's shared CutGroundKey). */
+export const CLIFF_GROUND_KEY = 'bg-cliff-ground';
 
 /** Static overworld objects (objects.ts: the placeholders, and the town's objects from tiles/objects/*.json). */
 export const ObjectKey = {

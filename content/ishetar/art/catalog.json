@@ -1666,6 +1666,10 @@
     "forest": {
       "key": "bg-forest",
       "ground": "bg-forest-ground"
+    },
+    "cliff": {
+      "key": "bg-cliff",
+      "ground": "bg-cliff-ground"
     }
   },
   "fx": {
