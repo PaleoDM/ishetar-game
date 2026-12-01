@@ -6,7 +6,8 @@ original (the original game's public/assets/maps/*.png, read for placement, colo
 
 The South Gate: the wall walk and the flat tops of the two gate towers (lavender stone, as painted), over the
 town's own rampart face and gate arch. The Hunting Paths: the pine forest, its dark undergrowth and the fallen logs.
-Quetzi's Shrine: the round dais of dark flagstones with its ring of pale blocks, the worn steps, the broken walls.
+Quetzi's Shrine: the round dais of dark flagstones with its ring of pale blocks, the worn steps, the broken walls,
+the muted sea, and the rocky cliff-top it stands on (note 52): dry olive ground, scrub and grey rock outcrops.
 The Hellhound Den: the red-brown floor, the boulder-and-bone ledges, the fire in its rock niche. The Old Maple's
 pieces are in maple.py (Phase 6, note 42), and build() adds them.
 
@@ -431,17 +432,16 @@ def ruin_wall(v):
     for y in range(18, 20):  # the blocks' shadow on the ground
         for x in range(2, 22):
             if t.get(x, y) not in ("#", "x", "w", "v", "u", "t"):
-                t.set(x, y, "c")
+                t.set(x, y, ")")
     return t
 
 
 def ruin_ground(v):
-    """The shrine's grass under the broken walls: the base green with a few tufts, placed by hand."""
-    t = grid(["d24"] * 24)
-    tufts = [(2, 1, 0), (13, 2, 1), (20, 4, 2), (6, 20, 3), (16, 21, 0), (1, 14, 2)] if v == 0 else \
-            [(9, 1, 1), (18, 2, 0), (3, 3, 3), (12, 20, 2), (18, 19, 1), (0, 20, 0)]
-    for (x, y, k) in tufts:
-        put(t, tl.TUFTS[k], x, y)
+    """The cliff-top's dry ground under the broken walls (note 52: no grass), a few tufts and stones placed by hand."""
+    t = T("]")
+    marks = [("tuft", 2, 1), ("tuft2", 13, 2), ("blade", 20, 4), ("stone", 6, 20), ("tuft", 16, 21), ("blade", 1, 14)] if v == 0 else \
+            [("tuft2", 9, 1), ("tuft", 18, 2), ("stone", 3, 2), ("blade", 12, 20), ("tuft", 18, 20), ("blade", 0, 20)]
+    stamp_all(t, CLIFF, marks)
     return t
 
 
@@ -475,6 +475,208 @@ def sea_surf(side_):
         prof = [3, 4, 4, 3, 2, 3, 4, 5, 4, 3, 3, 2, 3, 4, 4, 3, 2, 3, 4, 5, 4, 3, 3, 2]
         return tl.side_rows("s", lambda i: ["!", "o" if i % 3 else "n"] + ["*"] * prof[i] + ["&", "%"])
     return tl.side_rows(side_, lambda i: ["!", "*" if i % 4 == 1 else "&"])
+
+
+# ================================================================ Quetzi's Shrine: the cliff-top (note 52)
+# The painting's shrine stands on a dry rocky cliff-top, not a meadow: weathered olive earth with dry tufts, loose grey
+# stones and flat slabs of bedrock or old paving flush with it; dark olive scrub; grey outcrops of flat-topped slabs.
+# Three pieces, each drawn for the squares of one terrain and a copy of it (battlemaps.py CLONE_OF): the ground for the
+# grass, the scrub for the flowers, the outcrops for the ridge. Ground ( ) [ ] { } on base ], no ink (the grammar's
+# ground); scrub : ; < >; rock + - = @ ^ ~, with ink on the outcrops only, lit from the upper left.
+CLIFF = {
+    "tuft": ["}.}", "{}{", ".[."],                          # a dry tuft, lit at the blade tips, dark at the root
+    "tuft2": [".}.}", "{{}{", ".[.["],                      # a wider one
+    "blade": [".}", "{[", "[."],                            # a single bent blade
+    "dark": ["...[[[[...", ".[[[[[[[[.", "[[[[)[[[[[", "[[[[[[[[[.", ".[[[[[[[..", "...[[[...."],   # dry grass in shade
+    "dark2": ["..[[[..", ".[[[[[[", "[[[)[[[", ".[[[[[.", "..[[..."],
+    "lite": ["..{{{{...", ".{{{{{{{.", "{{{}{{{{{", ".{{{{{{..", "...{{...."],   # dry grass in the sun
+    "lite2": [".{{{..", "{{{{{{", ".{{}{.", "..{{.."],
+    "stone": ["^@.", "@=)", ".))"],                         # a loose grey stone, lit on top, its shadow on the earth
+    "stone2": [".^^@.", "^~^@=", "@^@=-", ".@=-)", "..)))"],
+    "rock": ["..^^@...", ".^~~^@=.", "^~^^@@==", "@^@@@=-=", ".=@==--)", "..))))))"],   # a big stone half sunk in the earth
+    "pebs": ["^@...", "=)..^", "...@)"],                    # two pebbles
+    "crack": ["(...", ".((.", "...("],                     # a crack in the dry earth
+    "streak": ["}", "{", "{", "["],                       # a run of dry grass, lit at the tip, dark at the root
+    "streak2": ["}", "{", "{", "{", "["],
+    "pair": ["}.}", "{.{", "{}{", "[.["],
+    "sprig": [".>.", "><;", ".;."],                         # a scrub sprig that holds on
+    "moss": [".;<;.", ";<><;", ".;;:."],                    # a cushion of moss
+    "bush": ["..>>>...", ".>><<<;.", ">><<<<;;", "<<<<;;;:", ".;;;;::.", "..)))))."],      # olive scrub, its shadow
+    "bush2": [".>>>..", ">><<;.", "<<<;;:", ".;;::)", "..))))"],
+    "clump": [".>>.", "><;:", ".:)."],
+    "shrub": ["...::::....", "..:>>><:...", ".:>>><<<::.", ":>><<<<<;<:", ":><<<<<;;;:", ":<<<<;;;;;:", ".:;;;;;;::.",
+              "..:::::::..", "...)))))))."],                # a big scrub bush, rimmed in its deepest green, its shadow
+    "shrub2": ["..::::..", ".:>><<:.", ":>><<<;:", ":><<<;;:", ":<<;;;;:", ".::;;::.", "..)))))."],
+}
+CLIFF_GROUND = [  # six variants: dry grass over the earth in short upright runs, a tuft, a stone or a half-sunk rock, a
+    # crack, a patch in the sun or the shade, a scrub bush; every mark placed by hand inside the square, so any two meet
+    ([("streak", 3, 2), ("streak2", 15, 1), ("pair", 9, 11), ("streak", 20, 14), ("tuft", 4, 17), ("blade", 13, 4),
+      ("crack", 16, 19)],
+     [(12, 3, "{"), (21, 9, "["), (1, 12, "{"), (9, 20, "["), (22, 2, "{"), (7, 8, "{")]),
+    ([("streak2", 6, 3), ("streak", 18, 2), ("lite2", 11, 12), ("pair", 2, 16), ("streak2", 19, 15), ("blade", 13, 3)],
+     [(7, 10, "["), (20, 9, "{"), (1, 21, "{"), (22, 22, "["), (10, 21, "{"), (3, 13, "[")]),
+    ([("pair", 15, 2), ("streak", 4, 5), ("rock", 8, 12), ("streak", 19, 13), ("streak2", 2, 17), ("blade", 20, 20)],
+     [(9, 2, "{"), (1, 9, "["), (22, 9, "{"), (13, 21, "["), (6, 22, "{"), (11, 7, "[")]),
+    ([("streak", 9, 1), ("streak2", 20, 4), ("dark2", 3, 9), ("streak", 14, 13), ("pair", 5, 17), ("stone", 17, 8)],
+     [(2, 2, "{"), (13, 7, "["), (21, 21, "["), (1, 14, "{"), (11, 20, "{"), (22, 13, "[")]),
+    ([("tuft", 2, 2), ("streak", 13, 3), ("streak2", 19, 9), ("bush2", 6, 11), ("streak", 16, 17), ("blade", 3, 18)],
+     [(1, 9, "["), (11, 10, "{"), (9, 6, "["), (12, 21, "{"), (22, 2, "["), (21, 21, "{")]),
+    ([("streak2", 2, 1), ("pair", 11, 4), ("streak", 20, 2), ("streak", 5, 14), ("moss", 15, 15), ("pebs", 17, 10),
+      ("crack", 3, 9)],
+     [(11, 11, "{"), (21, 7, "["), (1, 21, "{"), (20, 21, "["), (9, 20, "["), (8, 9, "{")]),
+]
+CLIFF_SCRUB = [  # the flowers' squares: olive scrub where the painting's dark bushes grow among the stones
+    [("dark2", 13, 1), ("shrub2", 3, 3), ("bush2", 15, 10), ("clump", 6, 16), ("streak", 18, 18), ("stone", 2, 19)],
+    [("lite2", 2, 3), ("shrub2", 12, 2), ("bush", 3, 12), ("clump", 17, 15), ("blade", 20, 20), ("streak", 14, 18)],
+]
+CLIFF_BRUSH = [  # the painting's thick scrub at the feet of the rocks and the ruins, on squares battlemaps.py names
+    [("shrub", 1, 1), ("shrub2", 13, 7), ("shrub2", 3, 14), ("clump", 17, 18), ("streak", 20, 2), ("streak2", 12, 17)],
+    [("shrub2", 2, 2), ("shrub", 11, 1), ("shrub", 6, 12), ("clump", 18, 12), ("streak", 2, 18), ("pair", 19, 19)],
+]
+
+
+def cliff_ground(v):
+    """The cliff-top's dry ground (open: Grass): olive earth mottled with dry grass in sun and shade, tufts, a few loose
+    or half-sunk stones, here and there a worn slab of old paving."""
+    t = T("]")
+    marks, pts = CLIFF_GROUND[v]
+    stamp_all(t, CLIFF, marks)
+    specks(t, pts)
+    return t
+
+
+def cliff_scrub(v):
+    """The cliff-top's scrub (open: Flowers): dark olive bushes on the dry ground, lit on their upper left."""
+    t = T("]")
+    stamp_all(t, CLIFF, CLIFF_SCRUB[v])
+    specks(t, [[(10, 12, "{"), (21, 13, "["), (1, 9, "{"), (11, 21, "[")], [(9, 7, "{"), (21, 4, "["), (1, 21, "{"), (10, 17, "[")]][v])
+    return t
+
+
+def cliff_brush(v):
+    """Thick olive scrub on the cliff-top's ground (open: Grass), placed by hand at the feet of the outcrops and ruins."""
+    t = T("]")
+    stamp_all(t, CLIFF, CLIFF_BRUSH[v])
+    specks(t, [[(9, 12, "{"), (21, 21, "["), (1, 21, "{")], [(9, 9, "{"), (21, 6, "["), (14, 21, "{")]][v])
+    return t
+
+
+# The outcrops: the painting's grey rock, a packed mass of big angular rocks of every size, tilted and overlapping, each
+# lit on its top and its upper-left rim, its lower-right side in shade, deep crevices between and a little moss in them.
+# The rocks behind sit two steps deeper and wrap round the square, so the squares of a mass meet as one heap; the mass's
+# own edge (the rims) carries the outline.
+OUTCROP = {
+    "R1": ["......+++++....", "....++~~^^^++..", "..++~~^^^^^^@+.", ".+~^^^^^^^^@@@+", "+~^^^^^^^^^@@=+", "+^^^^^^^^@@@==+",
+           "+^^^^^@@@@@===+", "+@^@@@@@@@===-+", ".+=@@==@===--+.", "..++=-==--+++..", "....+++++++...."],
+    "R2": ["..++++.....", ".+~^^^+++..", "+~^^^^^^@+.", "+^^^^^^@@=+", "+^^^^@@@==+", ".+@@@@@==-+", ".+==@==--+.",
+           "..+-=--++..", "...++++...."],
+    "R3": ["...+++...", ".++~^^++.", "+~^^^^@@+", "+^^^@@@=+", "+@@@@==-+", ".+=-=-++.", "..++++..."],
+    "R4": [".+++..", "+~^@+.", "+^@=-+", ".+=-+.", "..++.."],
+}
+OUTCROP_BACK = [("R2", 0, 0), ("R3", 9, 1), ("R2", 16, 0), ("R3", 3, 8), ("R2", 11, 7), ("R4", 20, 9), ("R2", 0, 15),
+                ("R3", 9, 15), ("R2", 16, 14), ("R4", 5, 21), ("R4", 14, 22)]
+OUTCROP_TOP = [
+    ([("R1", 0, 1), ("R3", 14, 0), ("R2", 12, 9), ("R4", 3, 13), ("R3", 5, 16), ("R4", 18, 19)],
+     [(14, 8), (11, 12), (2, 12), (17, 18)], [(13, 1, ";"), (14, 7, "<"), (1, 12, ";"), (12, 21, "<")]),
+    ([("R2", 1, 0), ("R4", 12, 2), ("R1", 8, 6), ("R3", 0, 11), ("R4", 2, 19), ("R3", 15, 16)],
+     [(11, 5), (7, 12), (14, 17), (20, 4)], [(11, 4, ";"), (12, 1, "<"), (7, 18, ";"), (22, 15, "<")]),
+    ([("R3", 2, 1), ("R2", 11, 1), ("R4", 18, 5), ("R1", 1, 9), ("R2", 13, 13)],
+     [(10, 3), (16, 11), (4, 20), (21, 21)], [(10, 2, "<"), (9, 9, ";"), (18, 22, ";"), (22, 3, "<")]),
+]
+OUTCROP_DARK = str.maketrans("~^@=-", "@=--+")
+
+
+def cliff_rock(v):
+    """A grey rock outcrop where it continues on every side (blocked: Ridge)."""
+    t = T("+")
+    for (k, x, y) in OUTCROP_BACK:
+        rows = [r.translate(OUTCROP_DARK) for r in OUTCROP[k]]
+        for ox in (-N, 0, N):
+            for oy in (-N, 0, N):
+                t.stamp(rows, x + ox, y + oy)
+    slabs, ink, moss = OUTCROP_TOP[v]
+    for (k, x, y) in slabs:
+        put(t, OUTCROP[k], x, y)
+    for (x, y) in ink:  # the deepest crevices take the sprites' ink
+        t.set(x, y, "#")
+    specks(t, moss)
+    return t
+
+
+# where the outcrop ends: how far in its edge sits from the square's side, uneven, with a notch where two squares meet
+# so a long run reads as slabs side by side, not a wall and not a row of round stones
+RIM = {
+    "n": [4, 3, 2, 2, 1, 1, 1, 0, 0, 1, 2, 2, 1, 1, 0, 0, 0, 1, 1, 2, 1, 1, 2, 4],
+    "w": [4, 2, 1, 1, 0, 0, 1, 2, 2, 1, 0, 0, 0, 1, 1, 0, 0, 1, 2, 1, 1, 0, 2, 4],
+    "e": [4, 3, 2, 1, 1, 2, 2, 1, 0, 0, 1, 1, 2, 2, 1, 0, 0, 1, 1, 2, 2, 1, 2, 4],
+    "s": [5, 3, 3, 2, 2, 3, 2, 1, 1, 2, 3, 3, 2, 1, 1, 1, 2, 2, 1, 1, 2, 2, 3, 5],
+}
+
+
+def cliff_rock_rim(side_):
+    """The outcrop's edge where the next square isn't rock: the dry ground outside, the ink line, then a lit rim (north,
+    west), a shaded one (east), or its front face in shade (south), with its shadow on the ground (south, east)."""
+    t = T(".")
+    for i in range(N):
+        d = RIM[side_][i]
+        inner = {"n": ["~" if i % 5 else "^", "^"], "w": ["~" if i % 4 else "^", "^"], "e": ["+", "-"],
+                 "s": ["+", "-", "=" if i % 3 else "-", "-"]}[side_]
+        col = ["]"] * d + ["#"] + inner
+        if side_ in "se" and d:
+            col[d - 1] = ")"   # the shadow on the ground, just outside the line
+        for depth, k in enumerate(col):
+            if side_ == "n":
+                t.set(i, depth, k)
+            elif side_ == "s":
+                t.set(i, N - 1 - depth, k)
+            elif side_ == "w":
+                t.set(depth, i, k)
+            else:
+                t.set(N - 1 - depth, i, k)
+    return t
+
+
+def cliff_shadow():
+    """The outcrop's shadow on the ground just south of its face (an edge on the ground under it)."""
+    prof = [2, 2, 3, 3, 2, 2, 2, 3, 2, 2, 1, 2, 2, 3, 3, 2, 2, 2, 3, 2, 2, 1, 2, 2]
+    return tl.side_rows("n", lambda i: [")"] * prof[i] + (["["] if i % 3 == 0 else []))
+
+
+def cliff_rock_wet():
+    """The outcrop's top where the sea lies north of it: the rock runs straight to the drop, dark and wet."""
+    return tl.side_rows("n", lambda i: ["+", "-" if i % 3 else "+", "=" if i % 4 == 2 else "."])
+
+
+CLIFF_LIP = [3, 3, 4, 3, 2, 3, 3, 4, 4, 3, 2, 3, 3, 3, 4, 3, 3, 2, 3, 4, 3, 3, 2, 3]
+
+
+def cliff_lip():
+    """The ground's edge where the sea lies north of it: a crumbling lip of rock above the drop, its rim catching the
+    light, a dry blade over it here and there."""
+    def f(i):
+        d = CLIFF_LIP[i]
+        keys = ["+", "-"] + ["="] * (d - 2) + ["^" if i % 4 else "@"]
+        if i % 7 == 3:
+            keys.append("}")
+        return keys
+    return tl.side_rows("n", f)
+
+
+def dry_fringe(side_):
+    """The dry ground's ragged lip over a step's end, as the grass lip is over paths (the grass fringe's profile)."""
+    def f(i):
+        d = tl.LIP[i]
+        keys = ["]"] * d
+        keys[d - 1] = "["
+        if d >= 3:
+            keys[d - 2] = "{" if i % 2 else "]"
+        if i % 6 == 1:
+            keys[0] = "}"
+        return keys
+    return tl.side_rows(side_, f)
+
+
+CLIFF_IDS = ["cliffGround", "cliffScrub", "cliffBrush"]
 
 
 # ================================================================ the Hellhound Den
@@ -799,9 +1001,27 @@ def build():
     ring = [{"side": s, "whenNot": ["dais", "stepsH", "stepsV"], "rows": dais_ring(s).rows()} for s in "nesw"]
     S["dais"] = {"variants": [dais(0), dais(1)], "edges": ring,
                  "note": "Quetzi's shrine: the round dais's dark flagstones and pale diamond; a ring of pale blocks where it ends"}
-    S["stepsH"] = {"variants": [steps(0, True), steps(1, True)], "edges": tl.edges_grass_fringe(), "note": "worn pale steps, treads running east-west (difficult)"}
-    S["stepsV"] = {"variants": [steps(0, False), steps(1, False)], "edges": tl.edges_grass_fringe(), "note": "worn pale steps, treads running north-south (difficult)"}
-    S["ruinWall"] = {"variants": [ruin_wall(0), ruin_wall(1)], "note": "a broken wall of fitted tan blocks on the grass (blocked)"}
+    dry = [{"side": s, "when": CLIFF_IDS, "rows": dry_fringe(s).rows()} for s in "nesw"]
+    S["stepsH"] = {"variants": [steps(0, True), steps(1, True)], "edges": tl.edges_grass_fringe() + dry,
+                   "note": "worn pale steps, treads running east-west (difficult); the dry ground's lip where it lies"}
+    S["stepsV"] = {"variants": [steps(0, False), steps(1, False)], "edges": tl.edges_grass_fringe() + dry,
+                   "note": "worn pale steps, treads running north-south (difficult); the dry ground's lip where it lies"}
+    S["ruinWall"] = {"variants": [ruin_wall(0), ruin_wall(1)], "note": "a broken wall of fitted tan blocks on the cliff-top's dry ground (blocked)"}
+    # note 52: the cliff-top the shrine stands on, in place of the grass, the flowers and the ridge
+    sea_lip = {"side": "n", "when": ["sea0", "sea1"], "rows": cliff_lip().rows()}
+    under_rock = {"side": "n", "when": ["cliffRock"], "rows": cliff_shadow().rows()}
+    S["cliffGround"] = {"variants": [cliff_ground(v) for v in range(len(CLIFF_GROUND))], "edges": [sea_lip, under_rock],
+                        "note": "Quetzi's Shrine's cliff-top: dry olive earth, mats of dry grass, tufts, loose stones, a slab of bedrock "
+                                "or old paving; a lip of rock where the sea lies below, an outcrop's shadow (open: Grass)"}
+    S["cliffScrub"] = {"variants": [cliff_scrub(v) for v in range(len(CLIFF_SCRUB))], "edges": [sea_lip, under_rock],
+                       "note": "the cliff-top's dark olive scrub among the stones (open: Flowers)"}
+    not_rock = ["cliffRock", "sea0", "sea1"]
+    S["cliffBrush"] = {"variants": [cliff_brush(v) for v in range(len(CLIFF_BRUSH))], "edges": [sea_lip, under_rock],
+                       "note": "the cliff-top's thick olive scrub, placed by hand at the feet of its rocks and ruins (open: Grass)"}
+    S["cliffRock"] = {"variants": [cliff_rock(v) for v in range(len(OUTCROP_TOP))],
+                      "edges": [{"side": "n", "when": ["sea0", "sea1"], "rows": cliff_rock_wet().rows()}] +
+                               [{"side": d, "whenNot": not_rock, "rows": cliff_rock_rim(d).rows()} for d in "nwse"],
+                      "note": "the cliff-top's grey rock outcrops: flat-topped slabs, rounded off where the next square isn't rock (blocked: Ridge)"}
     S["denFloor"] = {"variants": [den_floor(0), den_floor(1), den_floor(2), den_floor(3)],
                      "edges": [{"side": "s", "when": ARCH_FLOOR, "rows": arch_crown().rows()},
                                {"side": "n", "when": ARCH_FLOOR, "rows": arch_shade().rows()}],

@@ -170,6 +170,11 @@ export const TILE_INDEX = {
   sea0: 129,
   sea1: 130,
   boulders: 131,
+  // note 52 (tools/art-tiles/battle.py): Quetzi's Shrine's rocky cliff-top, drawn for its grass, flowers and ridge
+  cliffGround: 132,
+  cliffScrub: 133,
+  cliffRock: 134,
+  cliffBrush: 135,
 } as const;
 export type TileName = keyof typeof TILE_INDEX;
 
