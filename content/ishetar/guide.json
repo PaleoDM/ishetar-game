@@ -124,9 +124,9 @@
         ],
         [
           "Character XP is constrained by the lowest level party member.",
-          "Characters on level with them: Normal XP",
-          "Characters half a level ahead: Gain half XP",
-          "Characters a full level ahead: Gain no XP",
+          "On level with them: Normal XP",
+          "Half a level ahead: Half XP",
+          "A full level ahead: No XP",
           "",
           "XP- on a card means that character is earning less."
         ],
