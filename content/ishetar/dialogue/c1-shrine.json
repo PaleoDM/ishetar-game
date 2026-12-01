@@ -55,7 +55,12 @@
       {
         "speaker": "dalrick",
         "text": "We owe her, and you all, everything."
-      },
+      }
+    ]
+  },
+  {
+    "id": "c1-shrine-win-leave",
+    "lines": [
       {
         "speaker": "dalrick",
         "text": "We've got to get her back to Ishetar, and fast!"

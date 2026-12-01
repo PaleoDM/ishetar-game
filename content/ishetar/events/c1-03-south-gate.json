@@ -68,8 +68,74 @@
         "dialogue": "c1-gate-win"
       },
       {
+        "do": "stage",
+        "moves": [
+          {
+            "actor": "thump",
+            "to": {
+              "x": 8,
+              "y": 8
+            },
+            "face": "down",
+            "ms": 800
+          },
+          {
+            "actor": "azrael",
+            "to": {
+              "x": 9,
+              "y": 8
+            },
+            "face": "down",
+            "ms": 800
+          },
+          {
+            "actor": "lyra",
+            "to": {
+              "x": 10,
+              "y": 8
+            },
+            "face": "down",
+            "ms": 800
+          },
+          {
+            "actor": "rooker",
+            "to": {
+              "x": 11,
+              "y": 8
+            },
+            "face": "down",
+            "ms": 800
+          },
+          {
+            "actor": "vicas",
+            "to": {
+              "x": 12,
+              "y": 8
+            },
+            "face": "down",
+            "ms": 800
+          },
+          {
+            "actor": "meris",
+            "pose": "upright",
+            "face": "up",
+            "ms": 500
+          }
+        ]
+      },
+      {
         "do": "say",
         "dialogue": "c1-gate-meris"
+      },
+      {
+        "do": "stage",
+        "moves": [
+          {
+            "actor": "meris",
+            "exit": "up",
+            "ms": 2000
+          }
+        ]
       }
     ]
   }

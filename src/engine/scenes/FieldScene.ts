@@ -18,8 +18,8 @@ import { textOf } from '../text';
 import { hudBus } from '../../hud/bus';
 import { mapKey, objectArt } from '../art';
 import { TerrainLayer } from '../terrainLayer';
-import { drawsUnderHero, enteredLocation, locationAt } from '../field/locations';
-import { DIR_VEC, dirToward, findFieldPath, opposite, type Step } from '../field/path';
+import { drawsUnderHero, enteredLocation, findTapPath, locationAt } from '../field/locations';
+import { DIR_VEC, dirToward, opposite, type Step } from '../field/path';
 import { browserStorage, writeSave } from '../save';
 import { heroArtId, partyMembers, placedEntity, restParty, session, type EntityPlace } from '../session';
 import { evalCondition } from '../story/conditions';
@@ -484,6 +484,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     this.tweens.add({ targets: marker, alpha: 0, scale: 0.6, duration: 350, onComplete: () => marker.destroy() });
 
     const passable = (px: number, py: number) => !this.blockedTile(px, py);
+    const live = (l: { id: string }) => !!findEvent({ on: 'enter', map: this.map.id, location: l.id });
     const from = { x: this.tx, y: this.ty };
     if (this.entityAt(x, y) && !locationAt(this.map, x, y)) {
       if (Math.abs(x - this.tx) + Math.abs(y - this.ty) === 1) {
@@ -491,7 +492,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
         this.tapInteract = { x, y };
         return;
       }
-      const path = findFieldPath(this.map.width, this.map.height, from, (px, py) => Math.abs(px - x) + Math.abs(py - y) === 1, passable);
+      const path = findTapPath(this.map, from, { x, y }, (px, py) => Math.abs(px - x) + Math.abs(py - y) === 1, passable, live);
       if (path) {
         this.pathQueue = path;
         this.tapInteract = { x, y };
@@ -499,7 +500,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
       return;
     }
     if (this.blockedTile(x, y)) return;
-    const path = findFieldPath(this.map.width, this.map.height, from, (px, py) => px === x && py === y, passable);
+    const path = findTapPath(this.map, from, { x, y }, (px, py) => px === x && py === y, passable, live);
     if (path) {
       this.pathQueue = path;
       this.tapInteract = null;

@@ -553,6 +553,7 @@ export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
             pose: z.enum(['upright', 'lying']).optional(),
             to: PointSchema.optional(),
             exit: z.enum(['left', 'right', 'up', 'down']).optional(),
+            face: z.enum(['left', 'right', 'up', 'down']).optional(),
             ms: z.number().int().positive().max(10000).optional(),
           }),
         )

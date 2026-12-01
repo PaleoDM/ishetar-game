@@ -643,10 +643,19 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   async say(lines: UiLine[]): Promise<void> {
     await this.msgChain;
     if (!this.alive) return;
-    // Anyone speaking who is on the map is brought into view first (the camera moves only if they are off-screen or under the panels).
-    const who = lines.map((l) => this.sceneSprite(l.who)).filter((x): x is NonNullable<typeof x> => !!x);
-    if (who.length) await this.scrollTo(who.map((w) => w.tile));
-    if (this.alive) await showDialogue(this, lines, { focus: this.dialogueFocus });
+    // Each speaker on the map is brought into view before they talk (the camera moves only if they are off-screen or under the panels). A run of
+    // lines by one speaker is one box; a new speaker gets the camera first, so the box never speaks for someone off-screen (D-194).
+    const runs: UiLine[][] = [];
+    for (const l of lines) {
+      const last = runs[runs.length - 1];
+      if (last && last[0].who === l.who) last.push(l);
+      else runs.push([l]);
+    }
+    for (const run of runs) {
+      const found = this.sceneSprite(run[0].who);
+      if (found) await this.scrollTo([found.tile]);
+      if (this.alive) await showDialogue(this, run, { focus: this.dialogueFocus });
+    }
   }
 
   /** The sprite of a speaker or actor on the battle map, by hero or unit id, enemy tag or prop name. */
@@ -1425,10 +1434,25 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const lines = this.log.resultLines(outcome, partyName, c.drops);
     await this.sayAll(lines);
     // The victory scene plays here, on the battle map, before the screen leaves it (note 19). The field's `victory` event follows on arrival.
-    if (outcome === 'victory') await this.story({ on: 'victoryScene', encounter: this.encounterId });
+    if (outcome === 'victory') {
+      await this.clearFallenEnemies();
+      await this.story({ on: 'victoryScene', encounter: this.encounterId });
+    }
     if (!this.alive) return;
     const back: FieldData = { battle: { encounterId: this.encounterId, outcome } };
     fadeTo(this, SceneKey.Field, back, 300);
+  }
+
+  /** After a win the beaten enemies clear from the map before the victory scene (the original's scenes play on an empty field). */
+  private async clearFallenEnemies(): Promise<void> {
+    const gone = [...this.views.values()].filter((v) => v.unit.side === 'enemy' && !v.unit.fled);
+    if (!gone.length) return;
+    await Promise.all(gone.map((v) => this.tween({ targets: v.sprite, alpha: 0, duration: 400 })));
+    for (const v of gone) {
+      v.unit.fled = true;
+      v.sprite.setVisible(false);
+    }
+    this.syncAll();
   }
 
   // ------------------------------------------------------------------ story events (battle host)
@@ -1519,8 +1543,12 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const ms = m.ms ?? 500;
     const s = a.sprite;
     if (m.pose && !a.view) await this.tween({ targets: s, angle: m.pose === 'upright' ? 0 : 90, duration: ms, ease: 'Power2' });
-    if (!this.alive || (!m.to && !m.exit)) return;
+    if (!this.alive) return;
     const v = a.view;
+    if (!m.to && !m.exit) {
+      if (m.face) this.faceActor(a, m.face);
+      return;
+    }
     const unitLift = v && this.isFlyer(v.unit) ? FLYER_LIFT : 0;
     // A prop is centred on its tile (it lay on its side); a unit stands with its feet on the tile's lower edge.
     const cx = (tx: number) => tilePx(tx) + HALF;
@@ -1534,11 +1562,12 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     else if (m.exit === 'right') x = (this.state.width + 1) * TILE;
     else if (m.exit === 'up') y = GRID_Y - TILE;
     else if (m.exit === 'down') y = GRID_Y + (this.state.height + 1) * TILE;
+    const walkDir = this.dirTo({ x: s.x, y: s.y }, { x, y });
     if (v) {
       v.moving = true;
-      v.facing = this.dirTo({ x: s.x, y: s.y }, { x, y });
+      v.facing = walkDir;
       v.sprite.setFrame(mapFrameIndex(`${v.facing}0` as MapFrame));
-    }
+    } else s.setFrame(mapFrameIndex(`${walkDir}0` as MapFrame));
     await this.tween({ targets: s, x, y, duration: ms, ease: 'Power1' });
     if (!this.alive) return;
     if (m.exit) {
@@ -1552,6 +1581,12 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       v.moving = false;
       if (!m.exit) this.place(v, v.unit.x, v.unit.y);
     }
+    if (m.face && !m.exit) this.faceActor(a, m.face);
+  }
+
+  private faceActor(a: NonNullable<ReturnType<BattleScene['stageActor']>>, dir: Direction): void {
+    if (a.view) a.view.facing = dir;
+    a.sprite.setFrame(mapFrameIndex(`${dir}0` as MapFrame));
   }
 
   private async storyApplyCondition(tag: string, condition: string, turns: number): Promise<void> {

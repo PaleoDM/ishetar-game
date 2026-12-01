@@ -85,6 +85,70 @@
       {
         "do": "say",
         "dialogue": "c1-shrine-win"
+      },
+      {
+        "do": "stage",
+        "moves": [
+          {
+            "actor": "dalrick",
+            "pose": "upright",
+            "ms": 500
+          },
+          {
+            "actor": "mickell",
+            "pose": "upright",
+            "ms": 500
+          }
+        ]
+      },
+      {
+        "do": "stage",
+        "moves": [
+          {
+            "actor": "dalrick",
+            "to": {
+              "x": 17,
+              "y": 7
+            },
+            "ms": 800
+          },
+          {
+            "actor": "mickell",
+            "to": {
+              "x": 17,
+              "y": 9
+            },
+            "ms": 800
+          }
+        ]
+      },
+      {
+        "do": "wait",
+        "ms": 300
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-shrine-win-leave"
+      },
+      {
+        "do": "stage",
+        "moves": [
+          {
+            "actor": "quetzi",
+            "exit": "left",
+            "ms": 2400
+          },
+          {
+            "actor": "dalrick",
+            "exit": "left",
+            "ms": 2400
+          },
+          {
+            "actor": "mickell",
+            "exit": "left",
+            "ms": 2400
+          }
+        ]
       }
     ]
   }

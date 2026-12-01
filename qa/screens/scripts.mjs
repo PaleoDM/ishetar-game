@@ -160,11 +160,15 @@ async function walk(s, target, { label = 'the walk', maxTaps = 40 } = {}) {
     if (i.battle || i.ui || i.running || i.transitioning) return 'busy';
     if (i.map !== startMap) return `map:${i.map}`;
     if (target.to && i.x === goal[0] && i.y === goal[1]) return 'arrived';
-    const plan = await s.eval(([goal, talk]) => {
+    const plan = await s.eval(async ([goal, talk]) => {
       const f = window.game.scene.getScene('Field');
       const cam = f.cameras.main, wv = cam.worldView, rect = window.game.canvas.getBoundingClientRect(), T = 24;
       const W = f.map.width, H = f.map.height;
-      const open = (x, y) => !f.blockedTile(x, y);
+      // Like the engine's tap-to-walk (D-221): a place that would start something is crossed only when it holds the goal or the party stands on it.
+      const { findEvent } = await import('/src/engine/story/runner.ts');
+      const inLoc = (l, x, y) => x >= l.at.x && x < l.at.x + l.w && y >= l.at.y && y < l.at.y + l.h;
+      const shut = f.map.locations.filter((l) => !inLoc(l, goal[0], goal[1]) && !inLoc(l, f.tx, f.ty) && findEvent({ on: 'enter', map: f.map.id, location: l.id }));
+      const open = (x, y) => !f.blockedTile(x, y) && !shut.some((l) => inLoc(l, x, y));
       const key = (x, y) => y * W + x;
       const prev = new Map([[key(f.tx, f.ty), null]]);
       const q = [[f.tx, f.ty]];
@@ -234,17 +238,6 @@ async function walkOn(s, target, opts = {}) {
     if (now !== startMap) return `map:${now}`;
   }
   throw new Error(`${opts.label ?? 'walk'}: scenes kept interrupting the walk`);
-}
-
-/**
- * The way to the cave goes along row 22, under the maple: the maple's four squares are a place you walk onto (note 17), and tap-to-walk takes
- * the shortest road, which would cross them. Waypoints keep the walk off them until it is meant to go there.
- */
-async function walkBelowMaple(s, what, back = false) {
-  for (const to of back ? [[15, 22], [12, 22], [9, 22]] : [[9, 22], [12, 22], [15, 22]]) {
-    const r = await walk(s, { to }, { label: `the walk below the maple (${what})`, maxTaps: 60 });
-    if (r !== 'arrived') throw new Error(`the walk below the maple stopped at ${JSON.stringify(to)} (${r})`);
-  }
 }
 
 /** Advance dialogue (press Enter) until the party is free to walk again. Returns how many presses it took. */
@@ -597,7 +590,6 @@ export const scripts = {
     await s.advance(600);
 
     // ---- the den is sealed in 1A
-    await walkBelowMaple(s, '1A');
     const den1 = await walk(s, { to: [15, 21] }, { label: 'the walk to the sealed den', maxTaps: 60 });
     if (den1 !== 'busy') throw new Error(`the sealed den said nothing (${den1})`);
     await s.until(`${FIELD}.ui === true`, { what: 'the sealed den line' });
@@ -607,7 +599,6 @@ export const scripts = {
     if (await active(s, 'Battle')) throw new Error('the sealed den started a battle in 1A');
 
     // ---- Quetzi's Shrine
-    await walkBelowMaple(s, '1A, back', true);
     const steps = await walk(s, { to: [5, 3] }, { label: "the walk onto Quetzi's ruins", maxTaps: 120 });
     if (steps !== 'busy') throw new Error(`the shrine ruins did not start the shrine scene (${steps})`);
     await s.until(`${FIELD}.ui === true || window.game.scene.isActive('Battle')`, { what: 'the shrine arrival' });
@@ -639,7 +630,6 @@ export const scripts = {
 
     // ---- the Hellhound Den
     await toRoad('1B');
-    await walkBelowMaple(s, '1B');
     const den2 = await walk(s, { to: [15, 21] }, { label: 'the walk to the den', maxTaps: 80 });
     if (den2 !== 'busy') throw new Error(`the den mouth did not start the den scene (${den2})`);
     await s.until(`${FIELD}.ui === true || window.game.scene.isActive('Battle')`, { what: 'the den line' });

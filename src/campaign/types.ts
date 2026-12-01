@@ -786,6 +786,8 @@ export interface StageMove {
   /** Walk in a straight line along its row or column. A tile (it may be off the map) or an edge to leave by (the actor is hidden when it gets there). Give one of `to` and `exit`. */
   to?: Point;
   exit?: 'left' | 'right' | 'up' | 'down';
+  /** The way the actor faces when its move ends (a walk otherwise leaves it facing the way it walked). */
+  face?: 'left' | 'right' | 'up' | 'down';
   /** How long the move takes. Default 500. */
   ms?: number;
 }
