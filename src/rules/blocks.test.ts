@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { campaign } from '../campaign';
 import { useSliceCampaign } from '../campaign/testing';
-import { applyCondition, chooseAction, cleansable, createRng, endTurn, gateError, moveUnit, previewAbility, resolveAction, runEnemyTurn, scriptedRng, validTargets, validateAction } from './index';
+import { applyCondition, canStillMove, chooseAction, cleansable, createRng, endTurn, gateError, moveUnit, previewAbility, resolveAction, runEnemyTurn, scriptedRng, validTargets, validateAction } from './index';
 import { arena, gloom, hero, rogue } from './testkit';
 import type { AbilityDef } from '../campaign';
 import type { Action, Unit } from './types';
@@ -191,7 +191,18 @@ describe('Steady Hands (5.3.5)', () => {
     expect(two.ok).toBe(true);
     expect(s.turn).toMatchObject({ actions: 2, acted: true });
     expect(resolveAction(s, 'rogue', ability('test-psychic-blade', g), scriptedRng([15, 2])).error).toMatch(/already acted/);
+    expect(canStillMove(s, 'rogue')).toBe(false); // the menu offers no Move after both actions (note 64)
     expect(moveUnit(s, 'rogue', { x: 3, y: 5 }).ok).toBe(false);
+  });
+
+  it('after one action and no move, it may still move (hit and run), so Move stays offered', () => {
+    const r = rogue('rogue', 3, 4);
+    const g = gloom('g', 5, 4, { hp: 60, maxHp: 60 });
+    const s = arena([r, g]);
+    startTurn(s, r);
+    expect(canStillMove(s, 'rogue')).toBe(true);
+    resolveAction(s, 'rogue', ability('test-psychic-blade', g), scriptedRng([15, 2]));
+    expect(canStillMove(s, 'rogue')).toBe(true);
   });
 
   it('moving first gives up the extra action', () => {

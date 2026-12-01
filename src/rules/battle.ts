@@ -316,6 +316,11 @@ export interface MoveResult {
   waves: WaveReport[];
 }
 
+/** Whether the active unit may still move this turn: not moved yet, and its extra action (Steady Hands) not used. */
+export function canStillMove(s: BattleState, unitId: string): boolean {
+  return !!s.turn && s.turn.unitId === unitId && !s.turn.moved && s.turn.actions < 2;
+}
+
 /** Move the unit along the cheapest path. One move per turn when a turn is active (move + action, either order). */
 export function moveUnit(s: BattleState, unitId: string, to: Point, rng?: Rng): MoveResult {
   const u = getUnit(s, unitId);

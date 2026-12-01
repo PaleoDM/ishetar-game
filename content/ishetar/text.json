@@ -93,6 +93,8 @@
   "battle.dot": "{name} took {damage} damage from {condition}.",
   "battle.zone-fades": "The {zone} fades.",
   "battle.held": "{name} is {condition} and loses the turn!",
+  "battle.enemy-targets": "{name} targets {target} with {ability}!",
+  "battle.enemy-readies": "{name} readies {ability}!",
   "battle.wore-off": "{name}'s {condition} wore off.",
   "battle.reinforcements": "Reinforcements arrive!",
   "battle.joins": "{name} joins the fight!",

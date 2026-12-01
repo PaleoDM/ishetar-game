@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { NATIVE_WIDTH } from '../../config';
 import { isUntilBroken } from '../../campaign';
 import { input, type Action } from '../../platform/input';
-import { BATTLE_FEET_Y, battleFrameIndex, type BattleFrame } from '../../art/keys';
+import { BATTLE_FEET_Y, BATTLE_SPRITE_SIZE, battleFrameIndex, type BattleFrame } from '../../art/keys';
 import { CUT_SHADOW_KEY } from '../../art/backdrops';
 import { FX_AURA_KEY } from '../../art/fx';
 import { PixelText, StatBar, UiColor, UiWindow, addText } from '../../ui';
@@ -211,9 +211,11 @@ export class CutawayScene extends Phaser.Scene {
       // A single figure stands on the side it faces from (heroes left, monsters right).
       if (solo && side !== solo) continue;
       const home = HOME[side];
-      const body = c.body;
+      // A figure on the other side from its own (an ally being healed stands opposite its healer) is mirrored to face in.
+      const turned = (side === 'left') !== (c.side === 'hero');
+      const body = turned ? { ...c.body, x: BATTLE_SPRITE_SIZE - c.body.x } : c.body;
       const shadow = this.add2(this.add.image(home + body.x, GROUND_Y - 1, CUT_SHADOW_KEY).setOrigin(0.5, 0.5));
-      const spr = this.add2(this.add.sprite(home, SPR_Y, c.battleKey, battleFrameIndex('idle0')).setOrigin(0));
+      const spr = this.add2(this.add.sprite(home, SPR_Y, c.battleKey, battleFrameIndex('idle0')).setOrigin(0).setFlipX(turned));
       if (c.hpBefore <= 0) spr.setAlpha(0.35);
       this.fighters.push({ side, c, spr, shadow, home, idle: true, body });
     }

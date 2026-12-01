@@ -48,10 +48,14 @@ function supportCutaway(s: BattleState, r: ActionResult, t: TargetResult): Cutaw
   else if (t.outcome === 'restore') headline = t.manaRestored ? `+${t.manaRestored} MP` : t.conditionsRemoved.length ? 'CURED' : 'NO EFFECT';
   else headline = cond ? cond.name.toUpperCase() : 'NO EFFECT';
   const c = combatantFor(target, t.hpBefore, t.hpAfter);
+  // The caster casts; an ally it helps stands opposite and takes the effect (playtest note 63). On itself, it stands alone.
+  const actor = s.units.find((u) => u.id === r.actorId);
+  const other = actor && actor.id !== target.id ? combatantFor(actor, actor.hp, actor.hp) : null;
+  const casterLeft = !actor || actor.side === 'hero';
   return {
-    left: c,
-    right: { ...c },
-    attackerSide: 'left',
+    left: other ? (casterLeft ? other : c) : c,
+    right: other ? (casterLeft ? c : other) : { ...c },
+    attackerSide: casterLeft ? 'left' : 'right',
     ability: { name, kind: 'support', fx: null },
     outcome: { rollText: '', resultText: headline, damage: 0, crit: false, missed: false, manaRestored: t.manaRestored || undefined, condition: cond },
     backdrop: backdropArt(s.backdrop),

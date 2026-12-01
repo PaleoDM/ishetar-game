@@ -32,6 +32,7 @@ import {
   landAt,
   moveUnit,
   previewAbility,
+  canStillMove,
   reachableTiles,
   resolveAction,
   spawnWave,
@@ -188,6 +189,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.views = new Map();
     this.propSprites = new Map();
     this.offstage = new Set();
+    this.woreOffLater = new Map();
     this.sceneFocus = null;
     this.camGoal = null;
     this.camTween = null;
@@ -568,9 +570,31 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   private setCursor(x: number, y: number): Promise<void> {
     this.cur = { x: Phaser.Math.Clamp(x, 0, this.state.width - 1), y: Phaser.Math.Clamp(y, 0, this.state.height - 1) };
     this.cursor.setPosition(tilePx(this.cur.x), tilePy(this.cur.y));
-    const moved = this.scrollTo([this.cur]);
+    const moved = this.followSquares([this.cur]);
     this.updateInfo();
     return moved;
+  }
+
+  /**
+   * The battle camera follows the active square, as Shining Force II does (playtest note 60, replacing note 10's
+   * stay-still rule): it glides to centre the cursor in the part of the map above the message box, every time the cursor
+   * moves, whoever's turn it is. Several points (an attacker and its target) are centred together when they fit, else the
+   * first one is. It never goes past the map's edges, and it glides (never snaps), which was note 10's real complaint.
+   */
+  private followSquares(points: Point[]): Promise<void> {
+    const cam = this.cameras.main;
+    const from = this.camGoal ?? { x: cam.scrollX, y: cam.scrollY };
+    const viewH = CLEAR_H; // the map seen above the message box
+    const xs = points.map((p) => tilePx(p.x) + HALF);
+    const ys = points.map((p) => tilePy(p.y) + HALF);
+    const fits = Math.max(...xs) - Math.min(...xs) <= NATIVE_WIDTH - 2 * TILE && Math.max(...ys) - Math.min(...ys) <= viewH - 2 * TILE;
+    const cx = fits ? (Math.min(...xs) + Math.max(...xs)) / 2 : xs[0];
+    const cy = fits ? (Math.min(...ys) + Math.max(...ys)) / 2 : ys[0];
+    const maxX = Math.max(0, this.state.width * TILE - NATIVE_WIDTH);
+    const maxY = Math.max(0, this.state.height * TILE + GRID_Y - VIEW_H);
+    const goal = { x: Phaser.Math.Clamp(Math.round(cx - NATIVE_WIDTH / 2), 0, maxX), y: Phaser.Math.Clamp(Math.round(cy - viewH / 2), 0, maxY) };
+    if (goal.x === Math.round(from.x) && goal.y === Math.round(from.y)) return Promise.resolve();
+    return this.glide(goal);
   }
 
   /**
@@ -878,6 +902,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       v.sprite.setFrame(mapFrameIndex(`${v.facing}${step++ & 1}` as MapFrame));
       const lift = this.isFlyer(v.unit) ? FLYER_LIFT : 0;
       v.sprite.setDepth(tilePy(p.y) + 10);
+      void this.setCursor(p.x, p.y); // the camera and the cursor go with the walker (note 60)
       await this.tween({ targets: v.sprite, x: tilePx(p.x) + HALF, y: tilePy(p.y) + TILE - lift, duration: msPerTile, ease: 'Linear' });
       if (!this.alive) return;
     }
@@ -903,6 +928,12 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       if (t.unitId === null) break;
       this.syncAll();
       const u = s.units.find((v) => v.id === t.unitId) as Unit;
+      const later = this.woreOffLater.get(u.id);
+      if (later) {
+        this.woreOffLater.delete(u.id);
+        await this.setCursor(u.x, u.y);
+        for (const c of later) await this.sayText(textOf('battle.wore-off', { name: u.name, condition: getCondition(c).name }));
+      }
       if (u.side === 'hero') await this.heroTurn(u);
       else await this.enemyTurn(u);
       if (!this.alive) return;
@@ -911,7 +942,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     if (this.alive) await this.finish();
   }
 
+  /** Conditions that ran out at the end of a turn they cost: told when the unit next gets a turn (note 62). */
+  private woreOffLater = new Map<string, string[]>();
+
   private async playEvents(events: TurnEvent[]): Promise<void> {
+    const skipping = new Map<string, string>();
     for (const e of events) {
       if (!this.alive) return;
       const view = 'unitId' in e ? this.views.get(e.unitId) : undefined;
@@ -963,10 +998,17 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
           await this.sayText(textOf('battle.zone-fades', { zone: getZone(e.zoneId).name }));
           break;
         case 'held':
-          if (view) await this.sayText(textOf('battle.held', { name: view.unit.name, condition: getCondition(e.conditionId).name }));
+          if (view) {
+            await this.setCursor(view.unit.x, view.unit.y);
+            await this.sayText(textOf('battle.held', { name: view.unit.name, condition: getCondition(e.conditionId).name }));
+            skipping.set(e.unitId, e.conditionId);
+          }
           break;
         case 'expired':
-          await this.sayText(textOf('battle.wore-off', { name: this.nameOf(e.unitId), condition: getCondition(e.conditionId).name }));
+          // The condition that just cost a turn ran out at the end of that lost turn: say so when the unit next acts, so a
+          // lost turn never reads as "held, then free at once" (note 62).
+          if (skipping.get(e.unitId) === e.conditionId) this.woreOffLater.set(e.unitId, [...(this.woreOffLater.get(e.unitId) ?? []), e.conditionId]);
+          else await this.sayText(textOf('battle.wore-off', { name: this.nameOf(e.unitId), condition: getCondition(e.conditionId).name }));
           break;
         case 'wave':
           this.syncAll();
@@ -1109,14 +1151,37 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         this.setCursor(u.x, u.y);
       }
       if (choice.action.type === 'ability' && !u.knockedOut) {
-        // Show the actor and its target together, if they fit; the camera stays put if they are already in view.
-        if (choice.target) await this.scrollTo([{ x: u.x, y: u.y }, choice.target]);
+        await this.announceEnemyAction(u, choice);
         await this.perform(u.id, choice.action);
       }
       await this.delay(120);
       this.hideDebug();
       if (choice.moveTo) break;
     }
+  }
+
+  /**
+   * Before an enemy's ability is rolled, the player sees it coming and presses on (playtest note 61, as Shining Force II
+   * shows the target first): the cursor goes to the target, the squares it will hit are lit, and the box names who is
+   * targeted. Nothing is rolled until the press.
+   */
+  private async announceEnemyAction(u: Unit, choice: AiChoice): Promise<void> {
+    if (choice.action.type !== 'ability' || !choice.ability) return;
+    const aim = choice.target ?? { x: u.x, y: u.y };
+    const p = previewAbility(this.state, u.id, choice.ability, aim);
+    const struck = p.valid ? p.unitIds.filter((id) => id !== u.id) : [];
+    this.previewTiles = p.valid ? p.tiles : [];
+    this.drawOverlays();
+    await this.followSquares([aim, { x: u.x, y: u.y }]);
+    this.cursor.setPosition(tilePx(aim.x), tilePy(aim.y));
+    const ability = getAbility(choice.ability).name;
+    const line =
+      struck.length === 1 && struck[0] !== u.id
+        ? textOf('battle.enemy-targets', { name: u.name, ability, target: this.nameOf(struck[0]) })
+        : textOf('battle.enemy-readies', { name: u.name, ability });
+    await this.sayText(line);
+    this.previewTiles = [];
+    this.drawOverlays();
   }
 
   /** What a move did on the way (terrain zones): no cutaway, so the box carries it (D-061). */
@@ -1198,13 +1263,15 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const u = this.heroUnit as Unit;
     const turn = this.state.turn;
     if (!turn || this.state.outcome !== 'ongoing') return this.endHeroTurn?.();
-    if (turn.moved && turn.acted) return this.endHeroTurn?.();
+    // Nothing left to do (moved and acted, or two actions used so it can't move either: note 64): the turn ends.
+    const canMove = canStillMove(this.state, u.id);
+    if (!canMove && turn.acted) return this.endHeroTurn?.();
     this.closeMenu();
     this.clearOverlays();
     void this.snapBack();
     this.setCursor(u.x, u.y);
     const entries: { id: 'move' | 'ability' | 'item' | 'wait' | 'look' | 'autowin'; item: MenuItem }[] = [];
-    if (!turn.moved) entries.push({ id: 'move', item: { label: textOf('battle.cmd.move') } });
+    if (canMove) entries.push({ id: 'move', item: { label: textOf('battle.cmd.move') } });
     if (!turn.acted) {
       entries.push({ id: 'ability', item: { label: textOf('battle.cmd.ability') } });
       const stock = Object.values(this.state.bag).some((n) => n > 0);
