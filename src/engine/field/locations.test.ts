@@ -57,10 +57,10 @@ describe('locations in content', () => {
 describe('walking onto a location', () => {
   const map = () => c.maps['world-map'];
 
-  it("every square of a location's art is part of it: the town's four house tiles, the den's six, and no square beside them", () => {
+  it("every square of a location's art is part of it: the town's four house tiles, the den's one (note 47), and no square beside them", () => {
     for (const [x, y] of [[3, 22], [4, 22], [3, 23], [4, 23]]) expect(locationAt(map(), x, y)?.id).toBe('ishetar');
-    for (let y = 20; y <= 21; y++) for (let x = 14; x <= 16; x++) expect(locationAt(map(), x, y)?.id).toBe('den');
-    for (const [x, y] of [[5, 23], [5, 22], [2, 22], [3, 21], [13, 20], [17, 21], [14, 22]]) expect(locationAt(map(), x, y)).toBeNull();
+    expect(locationAt(map(), 15, 21)?.id).toBe('den');
+    for (const [x, y] of [[5, 23], [5, 22], [2, 22], [3, 21], [14, 21], [15, 20], [16, 21], [15, 22], [14, 20], [16, 20]]) expect(locationAt(map(), x, y)).toBeNull();
   });
 
   it('stepping from outside onto any square enters it, and a walk across its squares enters it once', () => {
@@ -76,21 +76,21 @@ describe('walking onto a location', () => {
     expect(enteredLocation(m, { x: 3, y: 22 }, { x: 2, y: 22 })).toBeNull();
   });
 
-  it('runs its event once per visit: crossing all six squares fires it once, and each step off and back on fires it again', async () => {
+  it('runs its event once per visit: stepping onto its square fires it once, and each step off and back on fires it again', async () => {
     replaceSession(newGameSession(c));
     const lines: string[] = [];
     const host: StoryHost = { say: async (l) => void lines.push(...l.map((x) => x.text)), ask: async () => 0, wait: async () => undefined, refresh: () => undefined, illustration: async () => undefined };
     const runner = new StoryRunner(host);
     c.events.push({ id: 'fixture-den-line', triggers: [{ on: 'enter', map: 'world-map', location: 'den' }], once: false, actions: [{ do: 'say', lines: [{ text: 'the den' }] }] });
     c.events.unshift(c.events.pop()!); // first match wins
-    const path = [[13, 20], [14, 20], [15, 20], [16, 20], [16, 21], [15, 21], [14, 21], [13, 21], [14, 21], [15, 21], [16, 21], [17, 21], [16, 20]];
-    let prev = { x: 12, y: 20 };
+    const path = [[14, 21], [15, 21], [15, 22], [14, 22], [15, 22], [15, 21], [14, 21], [15, 21]];
+    let prev = { x: 13, y: 21 };
     for (const [x, y] of path) {
       const entered = enteredLocation(map(), prev, { x, y });
       if (entered) await runner.fire({ on: 'enter', map: 'world-map', location: entered.id });
       prev = { x, y };
     }
-    // in at 14,20 and across the other five squares (once); off at 13,21 and on at 14,21 (twice); off at 17,21 and on at 16,20 (three times)
+    // on from the grass at 14,21 (once); off south and back on from 15,22 (twice); off west and back on from 14,21 (three times)
     expect(lines).toEqual(['the den', 'the den', 'the den']);
     c.events.shift();
   });
@@ -108,7 +108,7 @@ describe("the checks on the fixture: everything the user's notes rule out is gon
     expect(checkWalkOn(c).problems).toEqual([]);
   });
 
-  it("hides-hero passes the den: its art stands on its location, so the squares it reaches over are part of the area under the hero", () => {
+  it("hides-hero passes the den: its mouth is a square of ground, drawn under the hero (note 47)", () => {
     const art = ArtCatalogSchema.parse(files()['art/catalog.json']);
     const r = checkHidesHero(c, art, { maps: ['world-map'] });
     expect(r.problems).toEqual([]);

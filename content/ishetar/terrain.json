@@ -132,8 +132,9 @@
   {"id": "denArchE", "kind": "blocked", "label": "Cave wall", "tile": "denArchE"},
   {"id": "sea", "kind": "water", "label": "Water", "tile": "sea0", "animate": ["sea0", "sea1"]},
   {"id": "boulders", "kind": "blocked", "label": "Rock", "tile": "boulders"},
-  {"id": "cliffGround", "kind": "open", "label": "Grass", "tile": "cliffGround"},
-  {"id": "cliffScrub", "kind": "open", "label": "Flowers", "tile": "cliffScrub"},
-  {"id": "cliffRock", "kind": "blocked", "label": "Ridge", "tile": "cliffRock"},
-  {"id": "cliffBrush", "kind": "open", "label": "Grass", "tile": "cliffBrush"}
+  {"id": "cliffGround", "kind": "open", "label": "Stony", "tile": "cliffGround"},
+  {"id": "cliffScrub", "kind": "open", "label": "Scrub", "tile": "cliffScrub"},
+  {"id": "cliffRock", "kind": "blocked", "label": "Rocks", "tile": "cliffRock"},
+  {"id": "cliffBrush", "kind": "open", "label": "Brush", "tile": "cliffBrush"},
+  {"id": "denMouth", "kind": "open", "label": "Cave mouth", "tile": "denMouth", "char": "9"}
 ]

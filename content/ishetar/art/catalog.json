@@ -1655,7 +1655,8 @@
     "cliffGround": 132,
     "cliffScrub": 133,
     "cliffRock": 134,
-    "cliffBrush": 135
+    "cliffBrush": 135,
+    "denMouth": 136
   },
   "backdrops": {
     "field": {
@@ -1665,6 +1666,10 @@
     "forest": {
       "key": "bg-forest",
       "ground": "bg-forest-ground"
+    },
+    "cliff": {
+      "key": "bg-cliff",
+      "ground": "bg-cliff-ground"
     }
   },
   "fx": {

@@ -457,7 +457,7 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     await new StoryRunner(host()).fire({ on: 'enter', map: 'world-map', location: 'red-vale' });
     expect(said).toEqual([]);
     expect(warps.at(-1)).toBe(spotAt('red-vale-back', 'world-map'));
-    expect(c.maps['world-map'].entities.map((e) => e.id).sort()).toEqual(['den-mouth-rock', 'ogre-toll', 'quetzi-shrine', 'red-vale-sign']);
+    expect(c.maps['world-map'].entities.map((e) => e.id).sort()).toEqual(['ogre-toll', 'quetzi-shrine', 'red-vale-sign']); // the den's mouth is ground now, one square (note 47)
     // the old fort and the shrine's platform are gone (notes 18, 22)
     expect(wm.tiles.flat().some((t) => t.startsWith('fort') || t === 'shrineFloor')).toBe(false);
     // arriving in Ishetar from the map: walk onto the houses, see the original's lines, then the town's north gate

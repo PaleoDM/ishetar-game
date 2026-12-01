@@ -2,7 +2,7 @@
   "id": "oracles-shrine",
   "name": "Quetzi's Shrine",
   "music": "battle",
-  "backdrop": "field",
+  "backdrop": "cliff",
   "legend": {
     "'": "cliffGround",
     "*": "cliffScrub",

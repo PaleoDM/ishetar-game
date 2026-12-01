@@ -175,11 +175,15 @@ export const TILE_INDEX = {
   cliffScrub: 133,
   cliffRock: 134,
   cliffBrush: 135,
+  // note 47 (tools/art-tiles/coast.py): the den's cave mouth on the world map, one square cut into a hill
+  denMouth: 136,
 } as const;
 export type TileName = keyof typeof TILE_INDEX;
 
 /** Cutaway backdrops, 256x112 (backdrops.ts, placeholder copies of the slice's). */
-export const BackdropKey = { field: 'bg-field', forest: 'bg-forest' } as const;
+export const BackdropKey = { field: 'bg-field', forest: 'bg-forest', cliff: 'bg-cliff' } as const;
+/** The cliff backdrop's ground strip (the field's and forest's are the engine's shared CutGroundKey). */
+export const CLIFF_GROUND_KEY = 'bg-cliff-ground';
 
 /** Static overworld objects (objects.ts: the placeholders, and the town's objects from tiles/objects/*.json). */
 export const ObjectKey = {

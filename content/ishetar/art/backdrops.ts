@@ -1,12 +1,13 @@
 import Phaser from 'phaser';
 import { CUT_GROUND_H, CUT_SHADOW_KEY, CutGroundKey } from '../../../src/art/backdrops';
-import { BackdropKey } from './keys';
+import { BackdropKey, CLIFF_GROUND_KEY } from './keys';
 import { C } from '../../../src/art/palette';
 import { Canvas, addSheet, bayer, rng } from '../../../src/art/pixel';
 
 /**
  * PLACEHOLDER BACKDROPS, copied from the slice (content/slice/art/backdrops.ts; D-092 method). The Ishetar
- * battles use these two until the Ishetar backdrops (gate road, den, shrine dais) are drawn.
+ * battles use these two until the Ishetar backdrops (gate road, den, shrine dais) are drawn. The first of those is
+ * `cliff`, Quetzi's Shrine's cliff-top (note 52), drawn the same way in the shrine battle map's own colours.
  *
  * Cutaway backdrops, 256x112. Painted procedurally but strictly in palette bands:
  * flat colour bands with a short ordered-dither seam between them, as SNES skies did.
@@ -56,7 +57,7 @@ function ridge(seed: number, scale: number, octaves = 3): (x: number) => number 
   };
 }
 
-function cloud(c: Canvas, cx: number, cy: number, w: number, seed: number) {
+function cloud(c: Canvas, cx: number, cy: number, w: number, seed: number, body: number = C.cloud, underCol: number = C.sky4) {
   const r = rng(seed);
   const puffs: { x: number; y: number; r: number }[] = [];
   const n = Math.max(3, Math.round(w / 9));
@@ -77,7 +78,7 @@ function cloud(c: Canvas, cx: number, cy: number, w: number, seed: number) {
         }
       }
       if (!inside || y > cy + 3) continue;
-      c.pixel(x, y, under || y > cy ? C.sky4 : C.cloud);
+      c.pixel(x, y, under || y > cy ? underCol : body);
     }
 }
 
@@ -225,14 +226,164 @@ function forest(): Canvas {
 }
 
 /**
+ * Quetzi's Shrine's cliff-top (note 52), to match its battle map: an overcast sky, the muted slate sea at the horizon with
+ * a few white crests, grey rock headlands on either side lit on their upper-left faces with olive scrub on them, then the
+ * dry olive ground the fighters stand on. Colours are the cliff tiles' own (tools/art-tiles/kit.py), all 15-bit.
+ */
+const CLIFF = {
+  sky: [0x485868, 0x586878, 0x687888, 0x788898, 0x90a0a8],
+  cloud: 0xa8b0b0,
+  cloudShade: 0x8890a0,
+  sea: [0x6c8890, 0x587880, 0x405860, 0x304850],
+  crest: 0xb8c8c0,
+  rock: [0x303028, 0x484840, 0x606058, 0x808070, 0xa0a090, 0xc0c0b0],
+  earth: [0x303020, 0x484028, 0x605840, 0x787050, 0x908860, 0xb0a878],
+  scrub: [0x283018, 0x384828, 0x506030, 0x687840],
+};
+
+function cliff(): Canvas {
+  const c = new Canvas(W, H);
+  const r = rng(52);
+  // Sky: an overcast grey-blue, lighter toward the sea's horizon, and two dull banks of cloud.
+  bands(c, 0, W, [0, 10, 20, 30, 40, 52], CLIFF.sky);
+  cloud(c, 64, 18, 64, 13, CLIFF.cloud, CLIFF.cloudShade);
+  cloud(c, 200, 12, 52, 17, CLIFF.cloud, CLIFF.cloudShade);
+  cloud(c, 140, 34, 30, 19, CLIFF.cloud, CLIFF.cloudShade);
+  // The sea, pale at the horizon and darker toward the cliff, with short white crests.
+  bands(c, 0, W, [50, 54, 58, 63, 70], CLIFF.sea, 2);
+  for (let i = 0; i < 26; i++) {
+    const y = 53 + Math.floor(r() * 15);
+    const x0 = Math.floor(r() * W);
+    const len = 2 + Math.floor(r() * (3 + (y - 52) / 3));
+    for (let x = x0; x < x0 + len; x++) c.pixel(x, y, CLIFF.crest);
+  }
+  // Two grey rock headlands, left and right, with the sea between: lit faces rise toward the light, shade falls away.
+  const left = ridge(61, 22);
+  const right = ridge(83, 26);
+  const headland = (x: number): number => {
+    const l = x < 96 ? 28 + left(x) * 20 + Math.max(0, x - 60) * 0.9 : 999;
+    const rr = x > 150 ? 22 + right(x) * 18 + Math.max(0, 196 - x) * 0.8 : 999;
+    return Math.round(Math.min(l, rr, 999));
+  };
+  // the rock is weathered slabs in strata that follow its slope (a crevice, then the next slab's lit lip), stepping
+  // where one slab ends, with a seeded scatter of slanting cracks
+  const strata = (x: number): number[] => {
+    const seg = Math.floor(x / 17) + Math.floor(x / 41);
+    return [4 + (seg % 3), 10 + ((seg * 2) % 4), 17 + (seg % 3), 25 + (seg % 2)];
+  };
+  const crack = new Set<string>();
+  for (let i = 0; i < 18; i++) {
+    const x0 = Math.floor(r() * W);
+    const slope = (r() - 0.5) * 0.8;
+    const len = 6 + Math.floor(r() * 12);
+    for (let d = 3; d < len; d++) {
+      const x = x0 + Math.round(d * slope);
+      crack.add(`${x},${headland(x) + d}`);
+    }
+  }
+  for (let x = 0; x < W; x++) {
+    const top = headland(x);
+    if (top >= 76) continue;
+    const prev = headland(x - 1);
+    const facing = top <= prev; // rising to the right: this face looks back toward the light
+    const st = strata(x);
+    for (let y = top; y < 78; y++) {
+      const d = y - top;
+      const deep = d > 16;
+      let col = d === 0 ? (facing ? CLIFF.rock[5] : CLIFF.rock[4]) : d < 3 ? (facing ? CLIFF.rock[4] : CLIFF.rock[3]) : deep ? CLIFF.rock[1] : facing ? CLIFF.rock[3] : CLIFF.rock[2];
+      if (st.includes(d)) col = CLIFF.rock[0];
+      else if (st.includes(d - 1)) col = deep ? CLIFF.rock[2] : facing ? CLIFF.rock[4] : CLIFF.rock[3];
+      if (crack.has(`${x},${y}`)) col = CLIFF.rock[0];
+      c.pixel(x, y, col);
+    }
+  }
+  // Scrub on the headlands' shoulders.
+  for (let i = 0; i < 16; i++) {
+    const x = Math.floor(r() * W);
+    const top = headland(x);
+    if (top >= 72) continue;
+    const y = top + 3 + Math.floor(r() * 6);
+    const rad = 2 + Math.floor(r() * 2);
+    for (let dy = -rad; dy <= rad; dy++)
+      for (let dx = -rad - 1; dx <= rad + 1; dx++) {
+        if (dx * dx * 0.7 + dy * dy > rad * rad) continue;
+        const l = (-dx - dy) / (rad * 1.5);
+        c.pixel(x + dx, y + dy, l > 0.4 ? CLIFF.scrub[3] : l > -0.2 ? CLIFF.scrub[2] : CLIFF.scrub[1]);
+      }
+  }
+  // The cliff-top's far edge, where the ground drops to the sea: a lit lip over a dark band of rock.
+  for (let x = 0; x < W; x++) {
+    const edge = 68 + Math.round(Math.sin(x * 0.11) * 1.5 + Math.sin(x * 0.037) * 1.5);
+    c.pixel(x, edge - 1, CLIFF.rock[1]);
+    c.pixel(x, edge, CLIFF.rock[4]);
+    for (let y = edge + 1; y < 84; y++) c.pixel(x, y, y < edge + 4 ? CLIFF.earth[4] : CLIFF.earth[3]);
+  }
+  // The dry ground: lighter far away, darker and more detailed up close, with tufts, stones and scrub.
+  bands(c, 0, W, [80, 90, 100, 112], [CLIFF.earth[3], CLIFF.earth[3], CLIFF.earth[2]], 2);
+  for (let y = 72; y < H; y++) {
+    const depth = (y - 72) / (H - 72);
+    const step = Math.max(3, Math.round(13 - depth * 8));
+    for (let x = (y * 7) % step; x < W; x += step) {
+      const px = x + Math.floor(r() * step);
+      if (r() > 0.3 + depth * 0.3) continue;
+      if (r() < 0.6) {
+        c.pixel(px, y, depth < 0.4 ? CLIFF.earth[4] : CLIFF.earth[5]);
+        if (depth > 0.4) c.pixel(px, y + 1, CLIFF.earth[2]);
+      } else {
+        c.pixel(px, y, CLIFF.rock[4]);
+        c.pixel(px + 1, y, CLIFF.rock[2]);
+      }
+    }
+  }
+  for (let i = 0; i < 9; i++) {
+    const x = Math.floor(r() * W);
+    const y = 78 + Math.floor(r() * 30);
+    const rad = 2 + Math.floor(((y - 78) / 30) * 3);
+    for (let dy = -rad; dy <= rad; dy++)
+      for (let dx = -rad - 1; dx <= rad + 1; dx++) {
+        if (dx * dx * 0.6 + dy * dy > rad * rad) continue;
+        const l = (-dx - dy) / (rad * 1.5);
+        c.pixel(x + dx, y + dy, l > 0.45 ? CLIFF.scrub[3] : l > -0.25 ? CLIFF.scrub[2] : CLIFF.scrub[1]);
+      }
+    for (let dx = 0; dx <= rad + 2; dx++) c.pixel(x + dx, y + rad + 1, CLIFF.earth[1]);
+  }
+  return c;
+}
+
+/**
  * Extra art for the cutaway stage (not part of the shared contract): a foreground ground strip
  * that continues each backdrop below its 112px, and a dithered contact shadow.
  */
 
-function ground(kind: 'field' | 'forest'): Canvas {
+function ground(kind: 'field' | 'forest' | 'cliff'): Canvas {
   const c = new Canvas(W, CUT_GROUND_H);
-  const r = rng(kind === 'field' ? 91 : 93);
-  if (kind === 'field') {
+  const r = rng(kind === 'field' ? 91 : kind === 'cliff' ? 95 : 93);
+  if (kind === 'cliff') {
+    // the shrine's dry olive ground up close: tufts lit at the tip, grey stones lit on top with their shadow, cracks
+    bands(c, 0, W, [0, 22, CUT_GROUND_H], [CLIFF.earth[2], CLIFF.earth[1]], 3);
+    for (let y = 1; y < CUT_GROUND_H - 1; y++) {
+      const depth = y / CUT_GROUND_H;
+      const step = Math.max(4, Math.round(9 - depth * 4));
+      for (let x = (y * 5) % step; x < W; x += step) {
+        if (r() > 0.4 + depth * 0.15) continue;
+        const px = x + Math.floor(r() * step);
+        const k = r();
+        if (k < 0.55) {
+          c.pixel(px, y, y < 22 ? CLIFF.earth[1] : CLIFF.earth[0]);
+          c.pixel(px - 1, y - 1, y < 22 ? CLIFF.earth[4] : CLIFF.earth[3]);
+          c.pixel(px + 1, y - 1, y < 22 ? CLIFF.earth[5] : CLIFF.earth[4]);
+        } else if (k < 0.75) {
+          c.pixel(px, y, CLIFF.rock[4]);
+          c.pixel(px + 1, y, CLIFF.rock[3]);
+          c.pixel(px, y + 1, CLIFF.rock[2]);
+          c.pixel(px + 1, y + 1, CLIFF.earth[0]);
+        } else if (k < 0.8) {
+          c.pixel(px, y, CLIFF.earth[0]);
+          c.pixel(px + 1, y + 1, CLIFF.earth[0]);
+        }
+      }
+    }
+  } else if (kind === 'field') {
     bands(c, 0, W, [0, 22, CUT_GROUND_H], [C.grass2, C.grass1], 3);
     for (let y = 0; y < CUT_GROUND_H; y++) {
       const depth = y / CUT_GROUND_H;
@@ -289,5 +440,7 @@ export function generateBackdrops(scene: Phaser.Scene): void {
   addSheet(scene, BackdropKey.forest, forest(), W, H, 1);
   addSheet(scene, CutGroundKey.field, ground('field'), W, CUT_GROUND_H, 1);
   addSheet(scene, CutGroundKey.forest, ground('forest'), W, CUT_GROUND_H, 1);
+  addSheet(scene, BackdropKey.cliff, cliff(), W, H, 1);
+  addSheet(scene, CLIFF_GROUND_KEY, ground('cliff'), W, CUT_GROUND_H, 1);
   addSheet(scene, CUT_SHADOW_KEY, shadow(), 40, 7, 1);
 }
