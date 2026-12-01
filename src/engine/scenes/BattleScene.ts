@@ -110,8 +110,13 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     defeatTag: (tag: string) => this.storyDefeatTag(tag),
     applyCondition: (tag: string, condition: string, turns: number) => this.storyApplyCondition(tag, condition, turns),
     reveal: (tag: string) => this.storyReveal(tag),
+    appear: (tag: string, ms?: number) => this.storyAppear(tag, ms),
     stage: (moves: StageMove[]) => this.storyStage(moves),
   };
+  /** Enemies not on the map yet (an encounter enemy's `offstage`): drawn only once a story `appear` brings their tag in. */
+  private offstage = new Set<string>();
+  /** The encounter's music is waiting for the first `appear` (`musicOnAppear`). */
+  private musicWaiting = false;
   /** Scenery by name (a prop's id, else its art id), for `stage` actions. */
   private propSprites = new Map<string, Phaser.GameObjects.Sprite>();
   /** The camera's glide: where it is heading, and how to finish it at once. */
@@ -169,6 +174,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.log = new BattleLog();
     this.views = new Map();
     this.propSprites = new Map();
+    this.offstage = new Set();
     this.sceneFocus = null;
     this.camGoal = null;
     this.camTween = null;
@@ -191,9 +197,12 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.alive = true;
     input.releaseAll();
 
-    const song = campaign().encounters[this.encounterId].music;
-    if (song) audio.playMusic(song);
+    const enc = campaign().encounters[this.encounterId];
+    this.musicWaiting = !!enc.musicOnAppear && !!enc.music;
+    if (enc.music && !this.musicWaiting) audio.playMusic(enc.music);
     this.state = createBattle(this.encounterId, battleParty(), session.bag);
+    const offstageTags = new Set(enc.enemies.filter((e) => e.offstage && e.tag).map((e) => e.tag));
+    for (const u of this.state.units) if (u.side !== 'hero' && u.tag && offstageTags.has(u.tag)) this.offstage.add(u.id);
     this.buildMap();
     this.overlay = this.add.graphics().setDepth(5);
     this.hpGfx = this.add.graphics().setDepth(900);
@@ -303,7 +312,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   /** Put a unit's sprite on a tile (lying down and grey when knocked out). */
   private place(v: UnitView, x: number, y: number): void {
     const u = v.unit;
-    v.sprite.setVisible(!u.fled && !isConcealed(this.state, u));
+    v.sprite.setVisible(!u.fled && !isConcealed(this.state, u) && !this.offstage.has(u.id));
     if (u.knockedOut) {
       v.sprite.setOrigin(0.5, 0.5).setPosition(tilePx(x) + HALF, tilePy(y) + HALF + 1).setAngle(90).setTint(0x707078).setAlpha(0.85).setDepth(tilePy(y) + 1);
       v.sprite.setFrame(mapFrameIndex('down0'));
@@ -384,7 +393,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const g = this.hpGfx;
     g.clear();
     for (const v of this.views.values()) {
-      if (v.unit.knockedOut || v.unit.fled || isConcealed(this.state, v.unit)) continue;
+      if (v.unit.knockedOut || v.unit.fled || isConcealed(this.state, v.unit) || this.offstage.has(v.unit.id) || v.sprite.alpha < 0.99) continue;
       const barW = TILE - 2;
       const left = Math.round(v.sprite.x) - barW / 2;
       const top = Math.round(v.sprite.y) + (this.isFlyer(v.unit) ? FLYER_LIFT : 0) - 2;
@@ -834,6 +843,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const s = this.state;
     await this.delay(300);
     await this.story({ on: 'battleStart', encounter: this.encounterId });
+    await this.endOpening();
     while (this.alive && s.outcome === 'ongoing') {
       const t = startNextTurn(s, this.rng);
       this.refreshStrip();
@@ -1552,6 +1562,36 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     if (!units.length) return;
     this.syncAll();
     await this.sayText(this.arrivalText(units.map((u) => u.id)));
+  }
+
+  /** The `appear` action: the offstage enemies with a tag fade onto the map (and the battle music, if it was waiting, starts with them). */
+  private async storyAppear(tag: string, ms = 900): Promise<void> {
+    const views = [...this.views.values()].filter((v) => v.unit.tag === tag && this.offstage.has(v.unit.id));
+    if (!views.length) return;
+    this.startWaitingMusic();
+    for (const v of views) {
+      this.offstage.delete(v.unit.id);
+      this.place(v, v.unit.x, v.unit.y);
+      v.sprite.setAlpha(0);
+    }
+    this.syncAll();
+    for (const v of views) v.sprite.setAlpha(0); // sync placed them whole: they start from nothing
+    await Promise.all(views.map((v) => this.tween({ targets: v.sprite, alpha: 1, duration: ms, ease: 'Sine.easeIn' })));
+  }
+
+  private startWaitingMusic(): void {
+    if (!this.musicWaiting) return;
+    this.musicWaiting = false;
+    const song = campaign().encounters[this.encounterId].music;
+    if (song) audio.playMusic(song);
+  }
+
+  /** The opening scene is over: whatever it left offstage or silent comes in now, so a scene that never named them can't leave a fight with invisible enemies. */
+  private async endOpening(): Promise<void> {
+    this.startWaitingMusic();
+    if (!this.offstage.size) return;
+    this.offstage.clear();
+    this.syncAll();
   }
 
   private async storyReveal(tag: string): Promise<void> {

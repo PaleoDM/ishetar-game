@@ -415,6 +415,8 @@ const EncounterEnemySchema = z.strictObject({
   awake: z.boolean().optional(),
   /** This enemy's chance to drop something (0 to 1), when it is not its drop table's own `chance` (Chapter 1: the same wisp drops 15% at the shrine, 20% at the maple). */
   dropChance: z.number().min(0).max(1).optional(),
+  /** Not on the map until a story `appear` action brings its `tag` in (the maple's shadows, notes 55a). Needs a `tag`. Presentation only: the rules still count it. */
+  offstage: z.boolean().optional(),
   hidden: z.array(z.enum(['ability', 'damage', 'adjacent'])).min(1).optional(),
 });
 
@@ -448,6 +450,8 @@ export const EncounterSchema = z.strictObject({
    * starting gap (note 23). validate-content wants the decision that allows it (src/campaign/checks.ts, AMBUSH_DECISIONS).
    */
   ambush: z.boolean().default(false),
+  /** The `music` track waits for the first `appear` action (or the end of the opening scene) instead of starting with the battle: until then the music already playing carries on (note 55b). */
+  musicOnAppear: z.boolean().default(false),
   waves: z
     .array(
       z.strictObject({
@@ -546,6 +550,7 @@ export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
     z.strictObject({ do: z.literal('defeatTag'), tag: Id }),
     z.strictObject({ do: z.literal('applyCondition'), tag: Id, condition: Id, turns: z.number().int().positive().max(10) }),
     z.strictObject({ do: z.literal('reveal'), tag: Id }),
+    z.strictObject({ do: z.literal('appear'), tag: Id, ms: z.number().int().positive().max(10000).optional() }),
     z.strictObject({
       do: z.literal('stage'),
       moves: z

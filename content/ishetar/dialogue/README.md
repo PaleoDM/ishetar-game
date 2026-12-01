@@ -16,7 +16,7 @@ Every dialogue is one `{ "id", "lines" }` object, used through a `say` action. S
 | | `c1-end-*` | Ishetar's set 4 (after Chapter 1), a placeholder until the epilogue points at Chapter 2, plus Pelor's shrine flame. |
 | `c1-vespa.json` | `c1-vespa-1` to `c1-vespa-4` | Keeper Vespa's four lines, one per set (D-189, note 41); nothing else. |
 | `c1-den.json` | `c1-den-sealed`, `c1-den-enter`, `c1-den-intro`, `c1-den-win`, `c1-den-cleared` | The Hellhound Den. |
-| `c1-maple.json` | `c1-maple-quiet`, `c1-maple-fire`, `c1-maple-ritual`, `c1-maple-win` | The Old Maple Tree: the quiet lines (1A and after the chapter), Thump's line before the den (D-217), the ritual, Quetzi wakes. |
+| `c1-maple.json` | `c1-maple-quiet`, `c1-maple-fire`, `c1-maple-ritual`, `c1-maple-roll`, `c1-maple-win` | The Old Maple Tree: the quiet lines (1A and after the chapter), Thump's line before the den (D-217), the ritual, Quetzi wakes. |
 | `c1-world.json` | `c1-world-ishetar`, `c1-world-paths`, `c1-world-shrine`, `c1-world-redvale` | The world map's arrival descriptions (the original's `travel.json` lines). |
 
 Cut from Chapter 1 (in git history): Kivan and the gate scene, Dirty Gerty's plea, the ogre toll, the offering markers and Quetzi's boon, the Thornsong fae, the heart harvest, the elk phase, the captives, the rune of resolve, the five-step surgery, Rowena's meat-cart briefing and the harbor picture.

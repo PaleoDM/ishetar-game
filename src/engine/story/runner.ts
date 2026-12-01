@@ -44,6 +44,8 @@ export interface BattleHost {
   applyCondition?(tag: string, condition: string, turns: number): Promise<void>;
   /** Optional building block: reveal every concealed enemy with a tag (rules/hidden.ts). */
   reveal?(tag: string): Promise<void>;
+  /** Optional building block: fade in the offstage enemies with a tag (and start the music that waited for them). */
+  appear?(tag: string, ms?: number): Promise<void>;
   /** Optional building block: stage actors on the battle map (poses and walks, all together). Resolves when the slowest move is done. */
   stage?(moves: StageMove[]): Promise<void>;
 }
@@ -292,6 +294,9 @@ export class StoryRunner {
         return 'go';
       case 'reveal':
         if (h.battle?.reveal) await h.battle.reveal(a.tag);
+        return 'go';
+      case 'appear':
+        if (h.battle?.appear) await h.battle.appear(a.tag, a.ms);
         return 'go';
       case 'stage':
         if (h.battle?.stage) await h.battle.stage(a.moves);

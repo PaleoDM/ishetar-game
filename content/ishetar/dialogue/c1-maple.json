@@ -50,7 +50,12 @@
       },
       {
         "text": "...and the shadows that cling to Quetzi rise up!"
-      },
+      }
+    ]
+  },
+  {
+    "id": "c1-maple-roll",
+    "lines": [
       {
         "text": "Roll for Initiative!"
       }

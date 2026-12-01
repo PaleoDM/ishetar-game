@@ -108,8 +108,8 @@ const BUILDING_DOORS = ['door', 'doorTimber', 'doorPlank', 'doorHoly'];
 const FLOATING_CHECKED = new Set(['timber', 'plank', 'marble', 'doorTimber', 'doorPlank', 'doorHoly']);
 const BUILDING_CELLS = new Set([...BUILDING_ROOFS, ...BUILDING_WALLS, ...BUILDING_DOORS]);
 
-const BATTLE_ACTIONS = new Set<StoryAction['do']>(['say', 'ask', 'if', 'setFlag', 'clearFlag', 'setVar', 'addVar', 'giveItem', 'takeItem', 'spawnWave', 'defeatTag', 'applyCondition', 'reveal', 'stage', 'wait', 'run']);
-const FIELD_ONLY_FORBIDDEN = new Set<StoryAction['do']>(['spawnWave', 'defeatTag', 'applyCondition', 'reveal', 'stage']);
+const BATTLE_ACTIONS = new Set<StoryAction['do']>(['say', 'ask', 'if', 'setFlag', 'clearFlag', 'setVar', 'addVar', 'giveItem', 'takeItem', 'spawnWave', 'defeatTag', 'applyCondition', 'reveal', 'appear', 'stage', 'wait', 'run']);
+const FIELD_ONLY_FORBIDDEN = new Set<StoryAction['do']>(['spawnWave', 'defeatTag', 'applyCondition', 'reveal', 'appear', 'stage']);
 
 export function compileCampaign(folderId: string, files: CampaignFiles, catalogInput: unknown): CompileResult {
   const errors: string[] = [];
@@ -555,6 +555,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
         awakeWarned = true;
         warn(where2, 'awake is ignored (D-196)');
       }
+      if (en.offstage && !en.tag) err(where2, 'an offstage enemy needs a tag (the `appear` action names it)');
       ref('monsters', en.monster, `${where2} monster`, 'monster');
       place(en, en.monster, where2);
       return { ...en };
@@ -581,6 +582,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       enemies: e.enemies.map((en, i) => enemy(en, `${where} enemies[${i}]`)),
       props: e.props.map((p) => ({ ...p })),
       ...(e.ambush ? { ambush: true } : {}),
+      ...(e.musicOnAppear ? { musicOnAppear: true } : {}),
       waves: e.waves.map((w, wi) => {
         if (waveIds.has(w.id)) err(`${where} waves[${wi}]`, `duplicate wave id "${w.id}"`);
         waveIds.add(w.id);
@@ -792,6 +794,9 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
               if (!known) err(w3, `unknown actor "${m.actor}" (a prop id, an enemy tag, a hero id or a unit id) in ${[...encs].join(', ') || 'this event\'s encounter'}`);
               if (m.pose && !(encs.size && [...encs].some((e) => (encounters[e]?.props ?? []).some((p) => (p.id ?? p.art) === m.actor))) && !heroes[m.actor]) warn(w3, `"pose" only changes a prop's angle; "${m.actor}" is not a prop`);
             });
+            break;
+          case 'appear':
+            if (![...encs].some((e) => encounters[e]?.enemies.some((en) => en.offstage && en.tag === a.tag))) err(w2, `no offstage enemy tagged "${a.tag}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);
             break;
           case 'reveal':
             if (![...encs].some((e) => encounterTags(e).has(a.tag))) err(w2, `no enemy tagged "${a.tag}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);

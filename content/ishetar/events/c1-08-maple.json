@@ -105,6 +105,14 @@
       {
         "do": "say",
         "dialogue": "c1-maple-ritual"
+      },
+      {
+        "do": "appear",
+        "tag": "shadows"
+      },
+      {
+        "do": "say",
+        "dialogue": "c1-maple-roll"
       }
     ]
   },

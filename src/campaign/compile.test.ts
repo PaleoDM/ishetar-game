@@ -145,6 +145,23 @@ describe('validation errors', () => {
     expect(stage([{ actor: 'Ghost', pose: 'upright' }]).errors.join('\n')).toContain('unknown actor "Ghost"');
   });
 
+  it('appear brings in offstage enemies by tag: battle only, the tag must be offstage, and an offstage enemy needs a tag (note 55)', () => {
+    const appear = (mutate: (f: Record<string, any>) => void = () => undefined, tag = 'gloom') =>
+      compileWith((f) => {
+        mutate(f);
+        f['events/test-scene.json'].push({ id: 'appear-test', trigger: { on: 'victoryScene', encounter: 'test-scene' }, actions: [{ do: 'appear', tag }] });
+      });
+    const offstageGloom = (f: Record<string, any>) => {
+      const e = f['encounters/test-scene.json'].enemies.find((x: { tag?: string }) => x.tag === 'gloom');
+      e.offstage = true;
+    };
+    expect(appear(offstageGloom).errors).toEqual([]);
+    expect(appear().errors.join('\n')).toContain('no offstage enemy tagged "gloom"'); // it is on the map from the start
+    expect(compileWith((f) => f['events/outskirts.json'][4].actions.push({ do: 'appear', tag: 'boss' })).errors.join('\n')).toContain('only allowed in a battle event');
+    expect(compileWith((f) => (f['encounters/ridge.json'].enemies[0] = { ...f['encounters/ridge.json'].enemies[0], tag: undefined, offstage: true })).errors.join('\n')).toContain('offstage enemy needs a tag');
+    expect(compileWith((f) => (f['encounters/ridge.json'].musicOnAppear = true)).campaign?.encounters.ridge.musicOnAppear).toBe(true);
+  });
+
   it('warns when an event can never run (shadowed by an unconditional one with the same trigger)', () => {
     const r = compileWith((f) => f['events/outskirts.json'].push({ id: 'sign-again', trigger: { on: 'interact', map: 'outskirts', entity: 'sign' }, actions: [{ do: 'say', lines: [{ text: 'x' }] }] }));
     expect(r.errors).toEqual([]);

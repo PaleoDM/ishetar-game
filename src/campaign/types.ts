@@ -530,6 +530,8 @@ export interface EncounterEnemy {
    * only while a foe stands next to it). A story `reveal` action reveals it for good whatever the list says.
    */
   hidden?: RevealWay[];
+  /** Not drawn until a story `appear` action brings in its `tag` (needs a tag). The rules still count it; no turn is taken before the opening scene ends. */
+  offstage?: boolean;
 }
 
 /** The ways a concealed unit can be revealed (rules/hidden.ts). */
@@ -583,6 +585,8 @@ export interface EncounterDef {
   props?: EncounterProp[];
   /** Written as an ambush: exempt from the starting-gap check (note 23). */
   ambush?: boolean;
+  /** `music` starts with the first `appear` action (or when the opening scene ends), not with the battle; the music already playing carries on until then. */
+  musicOnAppear?: boolean;
   /** Later waves (storyboard: "two waves", "in waves"). */
   waves: WaveDef[];
 }
@@ -780,6 +784,8 @@ export type StoryAction =
   | { do: 'applyCondition'; tag: string; condition: string; turns: number }
   /** Reveal every concealed enemy with that tag for good (B9: the stalker shows itself). Battle only. */
   | { do: 'reveal'; tag: string }
+  /** Fade in every `offstage` enemy with that tag, and start the encounter's music if it was waiting (`musicOnAppear`). Battle only. */
+  | { do: 'appear'; tag: string; ms?: number }
   /** Battle scenes (battleStart, victoryScene and the other battle triggers): stage actors on the battle map. All the moves run together; the action ends when the slowest does. */
   | { do: 'stage'; moves: StageMove[] };
 
