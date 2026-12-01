@@ -1,7 +1,7 @@
 """Chapter 1's five battle maps (Q-36), built from the original game's grids (tools/original-ref/grids/*.json) and laid
 out by hand after its paintings, with the user's changes on top (story/chapter-1-playtest-notes.md 11, 12, 20, 23, 33,
-37). Writes the rows, legend, hero starts, enemies and props of content/ishetar/encounters/<id>.json and keeps every
-other field. Then checks each map: everyone stands on ground they can enter, every hero can walk to every enemy, and
+37). Writes the rows and legend of content/ishetar/encounters/<id>.json and keeps every other field as the content has it
+(the units were placed from the original's grids in Q-36). Then checks each map: everyone stands on ground they can enter, every hero can walk to every enemy, and
 no enemy can reach a hero on its first turn (its move, 6, plus its longest reach).
 
     python3 -I battlemaps.py           # write all five and print the checks
@@ -42,6 +42,28 @@ CHAR = {
 for _y in range(2):
     for _x in range(4):
         CHAR["mapleBole%d%d" % (_x, _y)] = str(_y * 4 + _x)
+# Phase 6 (note 42): the maple's crown in bands, its lower edge composed cell by cell, its roots, rocks, lantern, stones
+CHAR.update({"fieldGrass": "_", "fieldTree": "%"})  # Phase 6: the South Gate's field and its big trees
+CHAR.update({"sea": "^", "boulders": "+"})  # Phase 6: the shrine's sea, muted as the painting's
+CHAR.update({"denArch06": "!", "denArch07": "@", "denArch08": "$", "denArch09": "&", "denArchW": "<", "denArchE": ">"})
+CHAR.update({"canopyShade": "Q", "mapleRocks": "U", "mapleLantern": "Y", "mapleStones": "Z", "mapleMeadow": ":",
+             "mapleFlowers": ";"})
+for _x, _c in zip(list(range(0, 10)) + list(range(14, 24)), "abdghijnpqstvxyzDEHI"):
+    CHAR["mapleHem%02d" % _x] = _c
+for _x, _c in zip((6, 16, 17), "JKL"):
+    CHAR["mapleHang%02d" % _x] = _c
+for _x, _c in zip((9, 12, 13), "MNO"):
+    CHAR["mapleRoots%02d" % _x] = _c
+assert len(set(CHAR.values())) == len(CHAR), "one character per terrain id"
+
+# Phase 6: a piece drawn for one square stands in for the terrain the square had, and must be that terrain exactly
+# (kind, land effect, label): the art changes, the ground doesn't. check_clones() holds every map to it.
+CLONE_OF = {"sea": "water0", "boulders": "rock", "fieldGrass": "grass", "fieldTree": "thicket", "denArchW": "denWall", "denArchE": "denWall",
+            "denArch06": "denFloor", "denArch07": "denFloor", "denArch08": "denFloor", "denArch09": "denFloor", "canopyShade": "canopy", "mapleRocks": "rock", "mapleLantern": "grass", "mapleStones": "grass",
+            "mapleMeadow": "grass", "mapleFlowers": "grassFlowers"}
+CLONE_OF.update({"mapleHem%02d" % _x: "canopy" for _x in list(range(0, 10)) + list(range(14, 24))})
+CLONE_OF.update({"mapleHang%02d" % _x: "canopy" for _x in (6, 16, 17)})
+CLONE_OF.update({"mapleRoots%02d" % _x: "roots" for _x in (9, 12, 13)})
 
 # Chapter 1 monsters: move type and longest reach (ability range, +1 for an area that spreads round its target)
 REACH = {"lemure": 1, "imp": 2, "spined-devil": 2, "ogre": 1, "ogre-crossbow": 3, "ogre-mage": 3, "vessan": 3,
@@ -89,6 +111,8 @@ def south_gate():
         g[y][x] = "thicket"
     for (x, y) in [(3, 5), (16, 7), (6, 12), (17, 9), (2, 13), (13, 11), (4, 8)]:
         g[y][x] = "grassFlowers"
+    # Phase 6: the field's grass and its big trees, as the painting's (the same terrain, drawn for this field)
+    g = [[{"grass": "fieldGrass", "thicket": "fieldTree"}.get(t, t) for t in row] for row in g]
     sh = lambda p: {"x": p["x"] - dx, "y": p["y"] - dy}
     heroes = [sh(p) for p in o["heroStartPositions"]]
     enemies = [dict(sh(e), monster=e["type"].replace("_", "-")) for e in o["enemies"]]
@@ -115,7 +139,7 @@ def hunting_paths():
             ox, oy = x + x0, y + y0
             v = o["terrain"][oy][ox]
             if v == 2:
-                g[y][x] = "water0" if (ox, oy) in pond else "rock" if (ox, oy) in rocks else "pines"
+                g[y][x] = "water0" if (ox, oy) in pond else "boulders" if (ox, oy) in rocks else "pines"
             elif v == 1:
                 g[y][x] = logs.get((ox, oy), "undergrowth")
             else:
@@ -143,7 +167,7 @@ def quetzi_shrine():
         for nx, ox in enumerate(SHRINE_COLS):
             v = o["terrain"][y][ox]
             if v == 2:
-                g[y][nx] = "water0" if y == 0 else "ridge" if cliffs(ox, y) else "ruinWall"
+                g[y][nx] = "sea" if y == 0 else "ridge" if cliffs(ox, y) else "ruinWall"
             elif v == 1:
                 g[y][nx] = "stepsH" if (ox, y) in ns_stairs else "stepsV"
             else:
@@ -177,6 +201,12 @@ def hellhound_cave():
         for x in range(W):
             g[y][x] = {0: "denFloor", 1: "denRocks", 2: "denWall"}[rows[y][x]]
     g[3][7] = "denFire"  # the fire burns at the foot of the back wall, above the hound (the painting's red glow)
+    # the cave's mouth (Phase 6): the arch over the passage's top row, springing from the walls either side
+    for x in range(6, 10):
+        assert g[14][x] == "denFloor"
+        g[14][x] = "denArch%02d" % x
+    assert g[14][5] == g[14][10] == "denWall"
+    g[14][5], g[14][10] = "denArchW", "denArchE"
     heroes = [{"x": p["x"], "y": p["y"] + 2} for p in o["heroStartPositions"]]
     enemies = [{"x": e["x"], "y": e["y"], "monster": e["type"].replace("_", "-")} for e in o["enemies"]]
     return g, heroes, enemies, []
@@ -189,6 +219,7 @@ MAPLE_POND = {6: [11], 7: list(range(7, 18)), 8: list(range(6, 18)), 9: list(ran
               10: list(range(6, 18)), 11: list(range(8, 16)), 12: list(range(9, 14))}
 MAPLE_FLOWERS = [(10, 9), (11, 9), (12, 9), (13, 9), (1, 12), (5, 13), (8, 14), (13, 14), (17, 12), (19, 11),
                  (3, 15), (16, 15), (11, 15), (6, 11), (20, 14)]
+MAPLE_STONES = [(4, 12), (4, 13), (3, 14), (4, 14), (2, 15)]
 
 
 def maple_tree():
@@ -202,15 +233,26 @@ def maple_tree():
                 if 10 <= x <= 13 and y in (3, 4):
                     g[y][x] = "mapleBole%d%d" % (x - 10, y - 3)
                 elif y == 5 and 9 <= x <= 13:
-                    g[y][x] = "spring" if x == 11 else "roots"
-                elif y <= 4 or (x, y) in ((6, 5), (16, 5), (17, 5)):
-                    g[y][x] = "canopy"
+                    g[y][x] = "spring" if x == 11 else "roots" if x == 10 else "mapleRoots%02d" % x
+                elif y <= 1:
+                    g[y][x] = "canopy"        # the crown's sunlit top
+                elif y <= 3:
+                    g[y][x] = "canopyShade"   # its middle, in shade
+                elif y == 4:
+                    g[y][x] = "mapleHem%02d" % x   # its lower edge, one picture cut into cells
+                elif (x, y) in ((6, 5), (16, 5), (17, 5)):
+                    g[y][x] = "mapleHang%02d" % x  # the three cells where it hangs lower
                 else:
-                    g[y][x] = "rock"
+                    g[y][x] = "mapleRocks"
             elif v == 1:
                 g[y][x] = "pond" if x in MAPLE_POND.get(y, []) else "mossRocks"
             else:
-                g[y][x] = "grassFlowers" if (x, y) in MAPLE_FLOWERS else "grass"
+                g[y][x] = "mapleFlowers" if (x, y) in MAPLE_FLOWERS else "mapleMeadow"   # the moss meadow (Phase 6)
+    # the painting's lantern, and the flat stones that run from it down toward the meadow's corner (Phase 6), on grass
+    g[11][4] = "mapleLantern"
+    for (x, y) in MAPLE_STONES:
+        assert g[y][x] == "mapleMeadow", (x, y)
+        g[y][x] = "mapleStones"
     heroes = [{"x": p["x"], "y": p["y"]} for p in o["heroStartPositions"]]
     enemies = [{"x": e["x"], "y": e["y"], "monster": e["type"].replace("_", "-")} for e in o["enemies"]]
     props = [{"art": "quetzi", "x": 11, "y": 9}]
@@ -311,30 +353,38 @@ def legend(rows):
     return {c: inv[c] for c in used if default.get(c) != inv[c]}
 
 
+def check_clones(name, g):
+    """Every piece drawn for a square (CLONE_OF) has its terrain's kind, land effect and label exactly."""
+    terr, _ = terrain_defs()
+    out = []
+    keys = ("kind", "defense", "resilience", "label")
+    for tid in sorted({t for row in g for t in row if t in CLONE_OF}):
+        a, b = terr[tid], terr[CLONE_OF[tid]]
+        if any(a.get(k) != b.get(k) for k in keys) or len(a.get("animate", [])) != len(b.get("animate", [])):
+            out.append("  ! %s is drawn for %s but is not the same terrain" % (tid, CLONE_OF[tid]))
+    return out
+
+
 def write(name, g, heroes, enemies, props):
+    """Writes the map's rows and legend only. Everything else in the encounter (the units, their drops, the props,
+    the flags) belongs to the content and is left as it is; a unit that no longer matches the original is reported."""
     p = os.path.join(ENC, name + ".json")
     old = json.load(open(p))
     rows = encode(g)
+    if old["rows"] == rows and old.get("legend", {}) == legend(rows):
+        return
     out = {}
-    for k in ("id", "name", "music", "backdrop"):
-        if k in old:
-            out[k] = old[k]
-    out["legend"] = legend(rows)
-    out["rows"] = rows
-    out["heroStarts"] = heroes
-    for k in ("difficulty", "party"):
-        if k in old:
-            out[k] = old[k]
-    # keep each enemy's tag from the old file (the gate's spined devil is tagged for its scene)
-    tags = {e["monster"]: e["tag"] for e in old["enemies"] if "tag" in e}
-    out["enemies"] = [dict({"monster": e["monster"], "x": e["x"], "y": e["y"]}, **({"tag": tags[e["monster"]]} if e["monster"] in tags else {})) for e in enemies]
-    # props keep the ids the scenes name them by, matched by art
-    pid = {q["art"]: q["id"] for q in old.get("props", []) if "id" in q}
-    if props:
-        out["props"] = [dict({"art": q["art"]}, **({"id": pid[q["art"]]} if q["art"] in pid else {}), x=q["x"], y=q["y"]) for q in props]
     for k, v in old.items():
-        if k not in out and k not in ("rows", "legend", "heroStarts", "enemies", "props"):
+        if k == "legend":
+            continue
+        if k == "rows":
+            out["legend"] = legend(rows)
+            out["rows"] = rows
+        else:
             out[k] = v
+    pos = lambda us: sorted((u["x"], u["y"]) for u in us)
+    if pos(old["heroStarts"]) != pos(heroes) or pos(old["enemies"]) != pos(enemies) or pos(old.get("props", [])) != pos(props):
+        print("  ~ %s: the units in the encounter differ from the original's; left as they are" % name)
     with open(p, "w") as f:
         json.dump(out, f, indent=2)
         f.write("\n")
@@ -344,6 +394,6 @@ if __name__ == "__main__":
     only_check = "--check" in sys.argv
     for name, fn in MAPS.items():
         g, heroes, enemies, props = fn()
-        print("\n".join(check(name, g, heroes, enemies, props)))
+        print("\n".join(check(name, g, heroes, enemies, props) + check_clones(name, g)))
         if not only_check:
             write(name, g, heroes, enemies, props)

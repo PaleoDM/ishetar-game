@@ -1,0 +1,45 @@
+{
+ "id": "mapleRoots09",
+ "size": 24,
+ "source": "tools/art-tiles/tiles.py",
+ "note": "the Old Maple's roots at x 9, from the trunk's foot (blocked)",
+ "palette": {
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "T": "#182028",
+  "a": "#1C3C14",
+  "b": "#2C5C1C",
+  "e": "#7CBC40"
+ },
+ "variants": [
+  [
+   "TTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTT",
+   "TaTTTaaTTTTaTTTaaTTTTaTT",
+   "aaaTaaaaTaaaaTaaaaaTaaJJ",
+   "abaaaabaaaabaaaaabaaaJJN",
+   "bbebabbebbabebbabebbJJNN",
+   "ebeebebeebebeebebeJLJNNM",
+   "eeeeeeeeeeeeeeeeJLLJNNMM",
+   "eeeeeeeeeeeeeeeJLLJNNMMM",
+   "eeeeeeeeeeeeeeJLLJNNMMML",
+   "eeeeeeeeeeeeJLLLJNNMMMLL",
+   "eeeeeeeeeeeJLLLJNNMMMLLL",
+   "eeeeeeeeeeJLLLJNNMMMLLLL",
+   "eeeeeeeeeJLLLJNNMMMLLLLJ",
+   "eeeeeeeeJLLLJNNMMMLLLLJJ",
+   "eeeeeeeJLLLJNNMMMLLLLJJL",
+   "eeeeeeJLLLJNNMMMLLLLJJLL",
+   "eeeeeJLLLJNNMMMLLLLJJLLL",
+   "eeeeJLLLJNNMMMLLLLJJLLLL",
+   "eeeJLLLJNNMMMLLLLJJLLLLL",
+   "eeeJLLJNNMMMLLLLJJLLLLLL",
+   "eeJLLJNNMMMLLLLJJLLLLLLL",
+   "eJLLJNNMMMLLLLJJLLLLLLLL",
+   "eJLJNNMMMLLLLJJLLLLLLLLL"
+  ]
+ ],
+ "edges": []
+}

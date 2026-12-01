@@ -4,6 +4,12 @@
   "music": "battle",
   "backdrop": "forest",
   "legend": {
+    "!": "denArch06",
+    "$": "denArch08",
+    "&": "denArch09",
+    "<": "denArchW",
+    ">": "denArchE",
+    "@": "denArch07",
     "F": "denFire",
     "X": "denWall",
     "c": "denFloor",
@@ -24,7 +30,7 @@
     "XXXrcccccccrrXXX",
     "XXXrcccccccrrXXX",
     "XXXXrrcccccrXXXX",
-    "XXXXXXccccXXXXXX",
+    "XXXXX<!@$&>XXXXX",
     "XXXXXXccccXXXXXX",
     "XXXXXXccccXXXXXX",
     "XXXXXXccccXXXXXX"

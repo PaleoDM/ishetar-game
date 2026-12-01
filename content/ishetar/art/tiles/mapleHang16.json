@@ -1,0 +1,49 @@
+{
+ "id": "mapleHang16",
+ "size": 24,
+ "source": "tools/art-tiles/tiles.py",
+ "note": "the Old Maple's crown hanging into row 5 at x 16",
+ "palette": {
+  "4": "#380C10",
+  "5": "#781008",
+  "6": "#B82008",
+  "7": "#E04410",
+  "8": "#F87018",
+  "9": "#F8A828",
+  "T": "#182028",
+  "a": "#1C3C14",
+  "b": "#2C5C1C",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "f": "#A8D860"
+ },
+ "variants": [
+  [
+   "TTTT7T787889977765T57575",
+   "TTTT77886T8877576755545T",
+   "TaTT6776687676777555455T",
+   "aa6T7454567676775564544a",
+   "ab66664666666755454554a6",
+   "bbe664b5666646b46454454e",
+   "eb6e45467664e4b5455554e6",
+   "eeeee555544555545555554e",
+   "eeee555555455555455554ee",
+   "eeeee55554e555545e55444e",
+   "eeee56554e4e554e475454ee",
+   "eeee54545e5e5457578744e7",
+   "eeee55554e55554778865677",
+   "eeeee55475555554776646e6",
+   "eeee5e474e555547e5556664",
+   "eeeeee7755e554e5e545664e",
+   "eeeeeee5eeee4ee555565444",
+   "eeeeeeeeeeeeeeee554e745e",
+   "eeeeeeeeeeeefef5e4e4e5ee",
+   "eeeeeeeeeeeeefeeeeeeeeee",
+   "eeeeeeeeeeeeedeeeeeeeeee",
+   "eeeeeeeeeeeeeeeeeeeeeeee",
+   "eeeeeeeeeeeeeeeeeeeeeeee",
+   "eeeeeeeeeeeeeeeeeeeeeeee"
+  ]
+ ],
+ "edges": []
+}

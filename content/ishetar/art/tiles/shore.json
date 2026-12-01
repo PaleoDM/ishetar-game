@@ -108,7 +108,9 @@
     "plazaNW",
     "plazaNE",
     "plazaSW",
-    "plazaSE"
+    "plazaSE",
+    "fieldGrass",
+    "fieldTree"
    ],
    "rows": [
     "dedddddedddddedddddedddd",
@@ -149,7 +151,9 @@
     "plazaNW",
     "plazaNE",
     "plazaSW",
-    "plazaSE"
+    "plazaSE",
+    "fieldGrass",
+    "fieldTree"
    ],
    "rows": [
     ".....................cdd",
@@ -190,7 +194,9 @@
     "plazaNW",
     "plazaNE",
     "plazaSW",
-    "plazaSE"
+    "plazaSE",
+    "fieldGrass",
+    "fieldTree"
    ],
    "rows": [
     "........................",
@@ -231,7 +237,9 @@
     "plazaNW",
     "plazaNE",
     "plazaSW",
-    "plazaSE"
+    "plazaSE",
+    "fieldGrass",
+    "fieldTree"
    ],
    "rows": [
     "ddc.....................",

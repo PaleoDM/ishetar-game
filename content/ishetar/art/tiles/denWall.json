@@ -2,7 +2,7 @@
  "id": "denWall",
  "size": 24,
  "source": "tools/art-tiles/tiles.py",
- "note": "the den's rock: near-black, a warm lit face where floor lies below, a rim where it lies beside",
+ "note": "the den's rock: near-black, a warm lit face where floor lies below, a rim where it lies beside, a column down the passage out",
  "palette": {
   "#": "#000000",
   "U": "#241C18",
@@ -71,7 +71,9 @@
    "side": "s",
    "whenNot": [
     "denWall",
-    "denFire"
+    "denFire",
+    "denArchW",
+    "denArchE"
    ],
    "rows": [
     "........................",
@@ -104,7 +106,9 @@
    "side": "n",
    "whenNot": [
     "denWall",
-    "denFire"
+    "denFire",
+    "denArchW",
+    "denArchE"
    ],
    "rows": [
     "########################",
@@ -137,7 +141,9 @@
    "side": "e",
    "whenNot": [
     "denWall",
-    "denFire"
+    "denFire",
+    "denArchW",
+    "denArchE"
    ],
    "rows": [
     "....................ttu#",
@@ -170,7 +176,9 @@
    "side": "w",
    "whenNot": [
     "denWall",
-    "denFire"
+    "denFire",
+    "denArchW",
+    "denArchE"
    ],
    "rows": [
     "#utt....................",
@@ -197,6 +205,78 @@
     "#utt....................",
     "#vtU....................",
     "#utU...................."
+   ]
+  },
+  {
+   "side": "e",
+   "when": [
+    "denFloor",
+    "denArch06",
+    "denArch07",
+    "denArch08",
+    "denArch09"
+   ],
+   "rows": [
+    "............tuuuwvvtutUU",
+    "............tuutwvvuutUU",
+    "............tuutwvvuutUU",
+    "............tuutwvvtutUU",
+    "............tuuuwvvuutUU",
+    "............tuutwvvuutUU",
+    "............tuutwvvtutUU",
+    "............tuutwvvuutUU",
+    "............tuuuwvvuutUU",
+    "............tuutwvvtutUU",
+    "............tuutwvvuutUU",
+    "............tuutwvvuutUU",
+    "............tuuuwvvtutUU",
+    "............tuutwvvuutUU",
+    "............tuutwvvuutUU",
+    "............tuutwvvtutUU",
+    "............tuuuwvvuutUU",
+    "............tuutwvvuutUU",
+    "............tuutwvvtutUU",
+    "............tuutwvvuutUU",
+    "............tuuuwvvuutUU",
+    "............tuutwvvtutUU",
+    "............tuutwvvuutUU",
+    "............tuutwvvuutUU"
+   ]
+  },
+  {
+   "side": "w",
+   "when": [
+    "denFloor",
+    "denArch06",
+    "denArch07",
+    "denArch08",
+    "denArch09"
+   ],
+   "rows": [
+    "UUtutvvwuuut............",
+    "UUtuuvvwtuut............",
+    "UUtuuvvwtuut............",
+    "UUtutvvwtuut............",
+    "UUtuuvvwuuut............",
+    "UUtuuvvwtuut............",
+    "UUtutvvwtuut............",
+    "UUtuuvvwtuut............",
+    "UUtuuvvwuuut............",
+    "UUtutvvwtuut............",
+    "UUtuuvvwtuut............",
+    "UUtuuvvwtuut............",
+    "UUtutvvwuuut............",
+    "UUtuuvvwtuut............",
+    "UUtuuvvwtuut............",
+    "UUtutvvwtuut............",
+    "UUtuuvvwuuut............",
+    "UUtuuvvwtuut............",
+    "UUtutvvwtuut............",
+    "UUtuuvvwtuut............",
+    "UUtuuvvwuuut............",
+    "UUtutvvwtuut............",
+    "UUtuuvvwtuut............",
+    "UUtuuvvwtuut............"
    ]
   }
  ]

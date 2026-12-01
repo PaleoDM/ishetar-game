@@ -78,6 +78,8 @@
     "plazaNE",
     "plazaSW",
     "plazaSE",
+    "fieldGrass",
+    "fieldTree",
     "path",
     "grassFlowers"
    ],
@@ -121,6 +123,8 @@
     "plazaNE",
     "plazaSW",
     "plazaSE",
+    "fieldGrass",
+    "fieldTree",
     "path",
     "grassFlowers"
    ],
@@ -164,6 +168,8 @@
     "plazaNE",
     "plazaSW",
     "plazaSE",
+    "fieldGrass",
+    "fieldTree",
     "path",
     "grassFlowers"
    ],
@@ -207,6 +213,8 @@
     "plazaNE",
     "plazaSW",
     "plazaSE",
+    "fieldGrass",
+    "fieldTree",
     "path",
     "grassFlowers"
    ],

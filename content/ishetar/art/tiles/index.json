@@ -77,6 +77,11 @@
   "mapleNE",
   "mapleSW",
   "mapleSE",
+  "sea0",
+  "sea1",
+  "boulders",
+  "fieldGrass",
+  "fieldTree",
   "wallWalk",
   "towerTop",
   "pines",
@@ -90,8 +95,38 @@
   "denFloor",
   "denRocks",
   "denWall",
+  "denArch06",
+  "denArch07",
+  "denArch08",
+  "denArch09",
+  "denArchW",
+  "denArchE",
   "denFire",
   "canopy",
+  "canopyShade",
+  "mapleHem00",
+  "mapleHem01",
+  "mapleHem02",
+  "mapleHem03",
+  "mapleHem04",
+  "mapleHem05",
+  "mapleHem06",
+  "mapleHem07",
+  "mapleHem08",
+  "mapleHem09",
+  "mapleHem14",
+  "mapleHem15",
+  "mapleHem16",
+  "mapleHem17",
+  "mapleHem18",
+  "mapleHem19",
+  "mapleHem20",
+  "mapleHem21",
+  "mapleHem22",
+  "mapleHem23",
+  "mapleHang06",
+  "mapleHang16",
+  "mapleHang17",
   "mapleBole00",
   "mapleBole10",
   "mapleBole20",
@@ -101,9 +136,17 @@
   "mapleBole21",
   "mapleBole31",
   "roots",
+  "mapleRoots09",
+  "mapleRoots12",
+  "mapleRoots13",
   "spring",
   "pond",
-  "mossRocks"
+  "mossRocks",
+  "mapleRocks",
+  "mapleLantern",
+  "mapleStones",
+  "mapleMeadow",
+  "mapleFlowers"
  ],
  "animate": {
   "water0": [
@@ -121,7 +164,15 @@
   "shallows1": [
    "shallows1",
    "shallows0"
+  ],
+  "sea0": [
+   "sea0",
+   "sea1"
+  ],
+  "sea1": [
+   "sea1",
+   "sea0"
   ]
  },
- "paletteKeys": 56
+ "paletteKeys": 68
 }

@@ -684,6 +684,8 @@ WALLY = ["wall", "roof", "door"]
 # don't raise the water's bank; every roof material shades a wall below it, and every wall or door takes no cap
 # under a roof. These only add names, so no existing map changes.
 GRASSY += ["fence", "plazaNW", "plazaNE", "plazaSW", "plazaSE"]
+# Phase 6: the South Gate's field grass and its big trees raise the grass lip on earth and stone as grass does
+GRASSY += ["fieldGrass", "fieldTree"]
 WATERY += ["shallows0", "shallows1", "dock"]
 ROOFS = ["roof", "thatch", "slate", "shingle", "roofHoly"]
 WALLS = ["wall", "timber", "plank", "marble", "rampart"]

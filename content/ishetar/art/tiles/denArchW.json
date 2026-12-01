@@ -1,0 +1,42 @@
+{
+ "id": "denArchW",
+ "size": 24,
+ "source": "tools/art-tiles/tiles.py",
+ "note": "the den's cave mouth: the arch springing from the passage's west wall (blocked)",
+ "palette": {
+  "U": "#241C18",
+  "t": "#483830",
+  "u": "#786658",
+  "v": "#A89480",
+  "w": "#CCBCA4"
+ },
+ "variants": [
+  [
+   "UUUUUUUUUUUtuuvvvwwwwvvw",
+   "UUUUUUUUUUtuuvvwwwvvvuvv",
+   "UUUUUUUUUUtuvvwwvvuuuvvv",
+   "UUUUUUUUUUtuvvwwvuutuuuv",
+   "UUUUUUUUUUUtuvvwvuuttuuv",
+   "UUUUUUUUUUUtuuvwvuutuuuu",
+   "UUUUUUUUUUUUtuvwvvuttuut",
+   "UUUUUUUUUUUUtuuvwvvuutUU",
+   "UUUUUUUUUUUUtuuvwvvuutUU",
+   "UUUUUUUUUUUUtuutwvvtutUU",
+   "UUUUUUUUUUUUtuutwvvuutUU",
+   "UUUUUUUUUUUUtuutwvvuutUU",
+   "UUUUUUUUUUUUtuuuwvvtutUU",
+   "UUUUUUUUUUUUtuutwvvuutUU",
+   "UUUUUUUUUUUUtuutwvvuutUU",
+   "UUUUUUUUUUUUtuutwvvtutUU",
+   "UUUUUUUUUUUUtuuuwvvuutUU",
+   "UUUUUUUUUUUUtuutwvvuutUU",
+   "UUUUUUUUUUUUtuutwvvtutUU",
+   "UUUUUUUUUUUUtuutwvvuutUU",
+   "UUUUUUUUUUUUtuuuwvvuutUU",
+   "UUUUUUUUUUUUtuutwvvtutUU",
+   "UUUUUUUUUUUUtuutwvvuutUU",
+   "UUUUUUUUUUUUtuutwvvuutUU"
+  ]
+ ],
+ "edges": []
+}

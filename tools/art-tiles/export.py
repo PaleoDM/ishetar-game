@@ -71,7 +71,8 @@ def main():
     idx = dict(INDEX)
     idx["tiles"] = list(S.keys())
     idx["animate"] = {"water0": ["water0", "water1"], "water1": ["water1", "water0"],
-                      "shallows0": ["shallows0", "shallows1"], "shallows1": ["shallows1", "shallows0"]}
+                      "shallows0": ["shallows0", "shallows1"], "shallows1": ["shallows1", "shallows0"],
+                      "sea0": ["sea0", "sea1"], "sea1": ["sea1", "sea0"]}
     allk = set()
     for tid, d in S.items():
         j = tile_json(tid, d)

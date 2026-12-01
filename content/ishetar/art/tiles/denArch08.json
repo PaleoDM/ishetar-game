@@ -1,0 +1,48 @@
+{
+ "id": "denArch08",
+ "size": 24,
+ "source": "tools/art-tiles/tiles.py",
+ "note": "the den's cave mouth: the arch over the passage, cell 3 of 4 (open: Den floor)",
+ "palette": {
+  "U": "#241C18",
+  "n": "#24282C",
+  "o": "#444C54",
+  "p": "#687078",
+  "q": "#909AA0",
+  "t": "#483830",
+  "u": "#786658",
+  "v": "#A89480",
+  "w": "#CCBCA4",
+  "x": "#ECE0C8",
+  "z": "#842818"
+ },
+ "variants": [
+  [
+   "vvwwwwxwwwvvvwwwwwvvvvww",
+   "vwwwwvvvuvvwwwvvvuvvvvww",
+   "vvvwwvvvuuuvvwwwvvuuuvvv",
+   "uuuuuvvvuutuuuvwvvvuuutu",
+   "uuuuvvuuttuuvvuuttuuuvvu",
+   "uuuttuuutuuuuttuuutuuutt",
+   "uuuuutttuuttUttuutttuutt",
+   "UUUUUUUUUUUUUttUttUUtUUt",
+   "noqUUnoqUnoqUnoqUUnoqUUn",
+   "nopUunopUnoptnopUunopUun",
+   "unpuunopUuntuunputnopUut",
+   "unoutunpuunuutnotuunputu",
+   "unouuunpuuuuuunouuunpuuu",
+   "unuuuunouuuuuunuuzunouuu",
+   "uuuuuunouuuuuuuuuuunouuu",
+   "uuuuuunuuuuuuuuuuuunuuuu",
+   "uuuuuunuuuuuuuuuuuunuuuu",
+   "uuuuutuuuuuuuvuuuuuuuuuu",
+   "uuuuuuuuuuuuvtuuuuuuuuuu",
+   "uuuuuuuuuuuuuuuuuuuuuuuu",
+   "uuuvuuuuuuuuuuuuuuuttuuu",
+   "uuvtuuuuuuuuuuuuuuutuuuu",
+   "uuuuuuuuuuuuuuuuuuuuuuuu",
+   "uuuuuuuuuuuuuuuuuuuuuuuu"
+  ]
+ ],
+ "edges": []
+}

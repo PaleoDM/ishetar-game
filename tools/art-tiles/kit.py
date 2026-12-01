@@ -4,7 +4,8 @@ from PIL import Image
 
 N = 24
 
-# One shared palette for the whole tileset: 56 keys in 12 ramps (the teal added for Q-36), dark to light, lit from the upper left.
+# One shared palette for the whole tileset, dark to light, lit from the upper left: 12 ramps to Q-36 (the teal added
+# for the Old Maple's pond), then Phase 6's maple leaves and under-crown shade.
 PAL = {
     "#": 0x000000,                                                   # ink: object outlines only (as the sprites)
     # greens: grass, leaves
@@ -29,6 +30,12 @@ PAL = {
     "K": 0x262C48, "V": 0x3C4C7C, "Y": 0x5A70A8, "Z": 0x8CA4D4,
     # teal (Q-36, the Old Maple's pond): clear shallow water over a sandy bottom, as the painted original has it
     "0": 0x1C5A5C, "1": 0x2C8080, "2": 0x5AAAA0, "3": 0xA8DCCC,
+    # maple leaves (Phase 6, note 42), crimson shadow to amber, as the painting's autumn crown; gold glints are P
+    "4": 0x380C10, "5": 0x781008, "6": 0xB82008, "7": 0xE04410, "8": 0xF87018, "9": 0xF8A828,
+    # the shade under the crown (Phase 6): the painting's cool blue-grey dark behind the leaves and the trunk
+    "T": 0x182028,
+    # the open sea (Phase 6, Quetzi's Shrine): the painting's muted slate teal, deep to foam
+    "!": 0x1C2C34, "$": 0x2C4450, "%": 0x3E5C64, "&": 0x688A8C, "*": 0xB8CAC4,
 }
 
 

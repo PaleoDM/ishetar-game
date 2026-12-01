@@ -7,9 +7,8 @@ original (the original game's public/assets/maps/*.png, read for placement, colo
 The South Gate: the wall walk and the flat tops of the two gate towers (lavender stone, as painted), over the
 town's own rampart face and gate arch. The Hunting Paths: the pine forest, its dark undergrowth and the fallen logs.
 Quetzi's Shrine: the round dais of dark flagstones with its ring of pale blocks, the worn steps, the broken walls.
-The Hellhound Den: the red-brown floor, the boulder-and-bone ledges, the fire in its rock niche. The Old Maple: the
-red crown, the bole and its roots, the spring that falls from them, the shallow pond (wadeable: difficult ground,
-as the original's grid has it) and the mossy banks.
+The Hellhound Den: the red-brown floor, the boulder-and-bone ledges, the fire in its rock niche. The Old Maple's
+pieces are in maple.py (Phase 6, note 42), and build() adds them.
 
 Drawn by hand (planning/design/portrait-grammar.md section 10, as it applies to tiles): every mass is a
 hand-written row, either literal or as runs ("j8 k l3" = eight j, one k, three l), and every mark is a
@@ -96,6 +95,118 @@ def tower_rim(s):
     return side("e", lambda i: ["K", "V" if i % 8 else "K", "Y", "Z" if i % 8 else "Y", "K"])
 
 
+# ================================================================ the South Gate's field: big trees and its grass
+# Phase 6: the painting's field has big single trees, crowns two to four squares across, where the original's grid
+# has its difficult clusters. One tile draws them all: a crown's inside, and edges that round it off with a lobe and an
+# ink line on any side where the next square isn't tree, so a cluster of squares draws as one big crown and a lone
+# square as a small round tree. Lit on its north and west rims, shaded on its south and east with its shadow on the
+# grass, as the sprites are lit.
+CROWN_CLUMP = {  # leaf clumps, lit on their top-left (e f), body d c, shade b
+    "A": ["..eef...", ".effedd.", "eeedddc.", "eddddccb", ".dccccb.", "..cbbb.."],
+    "B": [".eef..", "efedd.", "eddccb", ".dccb.", "..bb.."],
+    "C": [".ee.", "eddc", ".cb."],
+}
+CROWN_BACK = [  # the crown's inside on the torus, so its variants meet: dark clumps (c d) over the deep green b
+    ("B", 0, 1), ("B", 7, 0), ("B", 14, 2), ("B", 20, 0), ("B", 3, 7), ("B", 10, 8), ("B", 17, 7),
+    ("B", 0, 13), ("B", 7, 14), ("B", 13, 13), ("B", 20, 12), ("B", 4, 19), ("B", 11, 19), ("B", 17, 19),
+]
+CROWN_TOP = [  # the lit clumps of each variant, inside the tile, and a few ink crevices
+    ([("A", 2, 2), ("A", 12, 9), ("B", 3, 15), ("C", 16, 2), ("C", 17, 17)], [(9, 6), (10, 7), (6, 13), (19, 13), (13, 20)]),
+    ([("A", 9, 1), ("B", 1, 8), ("A", 12, 14), ("C", 3, 2), ("C", 4, 18)], [(7, 5), (16, 9), (17, 10), (9, 12), (4, 15)]),
+    ([("B", 1, 1), ("A", 7, 6), ("B", 15, 1), ("C", 16, 13), ("A", 1, 15)], [(13, 4), (6, 11), (14, 12), (10, 18), (20, 8)]),
+]
+CROWN_DARK = str.maketrans("fedcb", "dcbba")  # the back clumps sit a step deeper in shade
+
+
+def crown_inside(v):
+    """A big tree's crown where it continues on every side (rough: Trees, defense 1)."""
+    t = T("b")
+    for (k, x, y) in CROWN_BACK:
+        rows = [r.translate(CROWN_DARK) for r in CROWN_CLUMP[k]]
+        for ox in (-N, 0, N):
+            for oy in (-N, 0, N):
+                t.stamp(rows, x + ox, y + oy, wrap=False)
+    clumps, ink = CROWN_TOP[v]
+    for (k, x, y) in clumps:
+        put(t, CROWN_CLUMP[k], x, y)
+    for (x, y) in ink:
+        t.set(x, y, "#")
+    return t
+
+
+# how far in the crown's edge sits from the square's side, along the side: a lobe per square, so a big crown's outline
+# is scalloped as the painting's are; deeper on the south and east, where its shadow falls on the grass
+LOBE_NW = [10, 7, 5, 4, 3, 2, 2, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 10]
+LOBE_SE = [11, 8, 6, 5, 4, 4, 3, 3, 3, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 6, 8, 11]
+
+
+def crown_rim(side_):
+    """The crown's edge on one side, as an overlay: the grass outside, the ink line, then the lit rim (north, west)
+    or the shaded underside (south, east), with the crown's shadow on the grass outside the line."""
+    t = T(".")
+    lit = side_ in "nw"
+    prof = LOBE_NW if lit else LOBE_SE
+    for i in range(N):
+        d = prof[i]
+        col = ["d"] * d + ["#"] + (["e", "e" if i % 5 else "f"] if lit else ["a", "b"])
+        if not lit:
+            for j in range(max(0, d - 2), d):  # the shadow on the grass, just outside the line
+                col[j] = "c"
+        for depth, k in enumerate(col):
+            if side_ == "n":
+                t.set(i, depth, k)
+            elif side_ == "s":
+                t.set(i, N - 1 - depth, k)
+            elif side_ == "w":
+                t.set(depth, i, k)
+            else:
+                t.set(N - 1 - depth, i, k)
+    return t
+
+
+# The field's grass (Phase 6): the painting's field is streaked with longer, darker grass in short upright rows, dotted
+# with pale stones, here and there a rock or a patch of worn earth. Six variants, every mark placed by hand and kept
+# inside the square, so any two meet.
+FIELD = {
+    "streak": ["e", "c", "c", "c", "b"],                     # a run of longer grass, lit at the tip, dark at the root
+    "streak2": ["e", "c", "c", "c", "c", "c", "b"],
+    "pair": ["e.e", "c.c", "cec", "c.c", "b.b"],
+    "pebble": ["r", "p"],                                      # a pale grey stone, lit on top
+    "pebble2": ["rq", "pp"],
+    "rock": [".rq.", "rqqp", "qppo", ".bb."],                  # a small rock on the grass (ground: no ink)
+    "worn": ["..kkj...", ".kkjkkj.", "kjkkkkkj", ".kkjkk..", "..dkk..."],   # worn earth where feet cross
+    "clover": [".e.e.", "ecece", ".cec.", "..c.."],
+}
+FIELD_LAYOUT = [
+    [("streak", 3, 2), ("streak2", 15, 1), ("pair", 9, 11), ("streak", 20, 14), ("streak", 4, 17), ("pebble", 12, 4),
+     ("pebble2", 6, 13)],
+    [("streak2", 6, 3), ("streak", 18, 2), ("streak", 12, 12), ("pair", 2, 16), ("streak2", 19, 15), ("pebble2", 13, 3),
+     ("pebble", 22, 10)],
+    [("pair", 15, 2), ("streak", 4, 5), ("rock", 9, 13), ("streak", 19, 13), ("streak", 2, 17), ("pebble", 9, 3),
+     ("pebble2", 16, 20)],
+    [("streak", 9, 1), ("streak2", 20, 4), ("worn", 3, 9), ("streak", 14, 13), ("pair", 5, 17), ("pebble", 17, 9)],
+    [("clover", 2, 2), ("streak", 13, 3), ("streak2", 19, 9), ("streak", 7, 12), ("streak", 16, 17), ("pebble2", 3, 18),
+     ("pebble", 22, 2)],
+    [("streak2", 2, 1), ("pair", 11, 4), ("streak", 20, 2), ("streak", 5, 14), ("clover", 15, 15), ("pebble2", 18, 11)],
+]
+FIELD_SPECKS = [[(7, 7, "e"), (17, 6, "c"), (1, 12, "c"), (22, 19, "e"), (11, 17, "c")],
+                [(10, 8, "c"), (16, 9, "e"), (1, 4, "e"), (21, 21, "c"), (14, 17, "c")],
+                [(2, 10, "e"), (13, 7, "c"), (7, 20, "c"), (22, 3, "c"), (13, 21, "e")],
+                [(13, 6, "c"), (2, 20, "c"), (11, 19, "e"), (22, 12, "c"), (7, 3, "e")],
+                [(9, 6, "c"), (20, 16, "c"), (1, 9, "e"), (11, 21, "c"), (17, 1, "c")],
+                [(15, 9, "c"), (8, 6, "e"), (22, 13, "c"), (9, 16, "c"), (18, 21, "e")],
+]
+
+
+def field_grass(v):
+    """The South Gate's field (open: Grass), streaked and stony as the painting's."""
+    t = T("d")
+    for (k, x, y) in FIELD_LAYOUT[v]:
+        put(t, FIELD[k], x, y)
+    specks(t, FIELD_SPECKS[v])
+    return t
+
+
 # ================================================================ the Hunting Paths: pines, undergrowth, logs
 # A pine in three-quarter view, two tiers of needles: lit d e on the west, c in the middle, b a in the shade,
 # an ink outline and a dark trunk foot. 9 wide, 14 tall.
@@ -150,6 +261,61 @@ FERN = {
     "n": ["c.c", ".a."],                            # needles fallen in a cross
     "s": ["ee", "dc"],                              # a shaft of light on a leaf
 }
+
+
+# Phase 6 (the audit): the painting's rocks on the Hunting Paths are piles of big grey boulders, a pile two or three
+# squares across, not gravel. Drawn as the South Gate's trees are: a packed pile of boulders inside, and edges that
+# round it off with an ink line where the next square isn't rock, so each cluster of squares is one pile.
+ROCK_LUMP = {  # boulders in the pile, lit on the upper left (s r), body q, shade p o, crevices n and ink
+    "A": [".nnnnn..", "nssrrqn.", "nsrrrqqn", "nrrrqqqpn", "nqqqqppn", ".nqpppon", "..nnnnnn."],
+    "B": [".nnnn.", "nssrqn", "nsrrqpn", "nrqqpn", ".npon", "..nnn."],
+    "C": [".nnn.", "nsrqn", "nqqpn", ".nnn."],
+}
+ROCK_BACK = [("B", 0, 0), ("B", 7, 1), ("B", 14, 0), ("B", 19, 2), ("B", 3, 6), ("B", 10, 7), ("B", 17, 8),
+             ("B", 0, 12), ("B", 6, 13), ("B", 13, 12), ("B", 19, 14), ("B", 3, 18), ("B", 10, 19), ("B", 16, 18)]
+ROCK_TOP = [[("A", 2, 2), ("A", 12, 9), ("C", 15, 1), ("B", 3, 14), ("C", 16, 17)],
+            [("A", 9, 1), ("B", 1, 7), ("A", 11, 13), ("C", 3, 18)],
+            [("B", 1, 1), ("A", 7, 6), ("C", 17, 2), ("A", 1, 14), ("C", 16, 15)]]
+ROCK_DARK = str.maketrans("srqpo", "rqpoo")  # the boulders behind sit a step deeper in the pile's shade
+
+
+def boulders(v):
+    """A pile of big grey boulders where it continues on every side (blocked: Rock)."""
+    t = T("o")
+    for (k, x, y) in ROCK_BACK:
+        rows = [r.translate(ROCK_DARK) for r in ROCK_LUMP[k]]
+        for ox in (-N, 0, N):
+            for oy in (-N, 0, N):
+                t.stamp(rows, x + ox, y + oy)
+    for (k, x, y) in ROCK_TOP[v]:
+        put(t, ROCK_LUMP[k], x, y)
+    for (x, y, k) in [[(6, 3, "d"), (7, 3, "e"), (5, 4, "c")], [(11, 2, "d"), (12, 2, "e")], [(9, 7, "d"), (10, 7, "c")]][v]:
+        t.set(x, y, k)   # moss on a crown
+    return t
+
+
+def rock_rim(side_):
+    """The pile's edge on one side: the meadow outside, the ink line, a lit rim (north, west) or the pile's shaded foot
+    (south, east) with its shadow on the grass."""
+    t = T(".")
+    lit = side_ in "nw"
+    prof = LOBE_NW if lit else LOBE_SE
+    for i in range(N):
+        d = prof[i]
+        col = ["d"] * d + ["#"] + (["s", "r" if i % 4 else "s"] if lit else ["n", "o"])
+        if not lit:
+            for j in range(max(0, d - 2), d):
+                col[j] = "b"
+        for depth, k in enumerate(col):
+            if side_ == "n":
+                t.set(i, depth, k)
+            elif side_ == "s":
+                t.set(i, N - 1 - depth, k)
+            elif side_ == "w":
+                t.set(depth, i, k)
+            else:
+                t.set(N - 1 - depth, i, k)
+    return t
 
 
 def undergrowth(v):
@@ -279,6 +445,38 @@ def ruin_ground(v):
     return t
 
 
+# ================================================================ Quetzi's Shrine: the sea below the cliffs
+# Phase 6: the painting's sea is a muted slate teal under an overcast sky, rolling white crests breaking toward the
+# cliffs, not the town's bright blue. Two frames, as the water's: each crest slides a pixel, alternate ones opposite.
+SEA_CRESTS = [  # (x, y, length) of each crest, hand-placed; a crest is foam over its lit underside, a dark trough below
+    [(2, 3, 6), (13, 2, 7), (7, 9, 8), (18, 8, 5), (1, 15, 5), (11, 14, 7)],
+    [(5, 2, 7), (16, 4, 6), (1, 8, 5), (10, 10, 8), (17, 14, 5), (4, 15, 6)],
+]
+
+
+def sea(frame, v):
+    """The open sea (water: flyers only), deep slate teal with rolling white crests."""
+    t = T("$")
+    for (x, y) in [(4, 0), (15, 0), (9, 6), (21, 5), (3, 12), (20, 11), (8, 19), (17, 20), (12, 22), (1, 21)]:
+        put(t, ["!!!"], min(x, N - 3), y)
+    for i, (x, y, n) in enumerate(SEA_CRESTS[v]):
+        sx = x + ((1 if i % 2 == 0 else -1) if frame else 0)
+        sx = max(0, min(N - n, sx))
+        put(t, ["*" * n], sx, y)
+        put(t, ["&" * n], sx, y + 1)
+        put(t, ["%" * n], sx, y + 2)
+        t.set(sx + (n - 1 if frame else 0), y, "I")
+    return t
+
+
+def sea_surf(side_):
+    """Where the sea meets the land: surf breaking white over the dark wet rock at the cliffs' foot."""
+    if side_ == "s":
+        prof = [3, 4, 4, 3, 2, 3, 4, 5, 4, 3, 3, 2, 3, 4, 4, 3, 2, 3, 4, 5, 4, 3, 3, 2]
+        return tl.side_rows("s", lambda i: ["!", "o" if i % 3 else "n"] + ["*"] * prof[i] + ["&", "%"])
+    return tl.side_rows(side_, lambda i: ["!", "*" if i % 4 == 1 else "&"])
+
+
 # ================================================================ the Hellhound Den
 # Red-brown floor: i (base), h (dark), j (grit), z (the hellfire's red cast); bones x w v; rock o p q n.
 BONE = {
@@ -291,7 +489,7 @@ BONE = {
 
 
 def den_floor(v):
-    """The den's floor (open): dusty red-brown earth with grit; the fourth variant has a few gnawed bones."""
+    """The den's floor (open): grey-brown dust with grit and the fire's red cast; the fourth variant has gnawed bones."""
     t = grid(["i24"] * 24)
     marks = [
         [("grit", 3, 3), ("clod", 15, 2), ("grit", 20, 9), ("clod", 6, 12), ("grit", 12, 17), ("clod", 19, 20), ("grit", 2, 20)],
@@ -302,7 +500,11 @@ def den_floor(v):
     stamp_all(t, BONE, marks)
     specks(t, [[(9, 6, "z"), (17, 13, "z"), (5, 17, "h")], [(21, 12, "z"), (13, 2, "j"), (7, 21, "z")],
                [(14, 3, "z"), (3, 14, "h"), (21, 21, "z")], [(20, 2, "z"), (10, 12, "h"), (22, 22, "j")]][v])
-    return t
+    return T.of([r.translate(DUST) for r in t.rows()])
+
+
+# Phase 6: the painting's den floor is grey-brown dust, the hellfire's red cast in it, not orange earth
+DUST = str.maketrans("ijh", "uvt")
 
 
 def den_wall(v):
@@ -339,22 +541,158 @@ def den_rim(s):
     return side(s, lambda i: ["#", "v" if i % 5 == 2 else "u", "t", "U" if i % 3 else "t"])
 
 
-ROCKS = {  # boulders lit from the upper left: q p o, with an ink outline and a dark foot
-    "b": [".#####.", "#qqqpp#", "#qpppo#", "#ppppo#", "#poooo#", ".#####."],
-    "s": [".###.", "#qqp#", "#ppo#", ".###."],
-    "L": ["..######..", ".#qqqqpp#.", "#qqqppppo#", "#qpppppoo#", "#ppppooon#", ".#pooooon#", "..#######."],
+# Phase 6: the painting's den has single big boulders, dark and round, a square or more across, not heaps of stones.
+BOULDER_D = {  # dark cool grey, a little light on the upper left (q p), body o, shade n U, ink outline, contact shadow
+    "big": [
+        ".......########.......",
+        ".....##ppqqppooo##....",
+        "....#ppqqqqpppoooo#...",
+        "...#pqqqqqppppooooo#..",
+        "..#ppqqqpppppoooooon#.",
+        "..#pqqpppppoooooooon#.",
+        ".#ppppppppoooooooonnn#",
+        ".#pppppppoooooooonnnn#",
+        "#ppppppooooooooonnnnn#",
+        "#opppoooooooooonnnnnU#",
+        "#oooooooooooonnnnnnnU#",
+        "#ooooooooonnnnnnnnnUU#",
+        ".#oooonnnnnnnnnnnUUU#.",
+        ".#nnnnnnnnnnnnnUUUUU#.",
+        "..##nnnnnnnnUUUUUU##..",
+        "....##############....",
+        "....tttttttttttttt....",
+    ],
 }
 
 
 def den_rocks(v):
-    """A ledge of fallen boulders and bones on the den floor (difficult)."""
+    """Boulders on the den floor (difficult): one big round boulder a square across, gnawed bones beside it."""
     t = den_floor(v)
     if v == 0:
-        stamp_all(t, ROCKS, [("L", 2, 3), ("s", 15, 4), ("b", 12, 12), ("s", 4, 16), ("s", 19, 18)])
-        stamp_all(t, BONE, [("rib", 15, 10)])
+        put(t, BOULDER_D["big"], 1, 2)
+        stamp_all(t, BONE, [("rib", 2, 20)])
+    elif v == 1:
+        put(t, BOULDER_D["big"], 2, 5)
     else:
-        stamp_all(t, ROCKS, [("b", 13, 2), ("s", 3, 5), ("L", 6, 13), ("s", 18, 11)])
-        stamp_all(t, BONE, [("femur", 1, 20)])
+        put(t, BOULDER_D["big"], 0, 0)
+        stamp_all(t, BONE, [("skull", 17, 17)])
+    return t
+
+
+# The cave's mouth (Phase 6): the painting's arch over the passage out, a band of pale rock springing from columns on
+# both sides, stalactites hanging under it, the passage floor in its shade. Four cells over the passage's top row and
+# the two wall cells it springs from are one picture; the columns down the passage, the arch's crown on the floor
+# above and its shade on the floor below are edges, keyed on these cells.
+ARCH_FLOOR = ["denArch%02d" % x for x in range(6, 10)]
+ARCH_WALL = ["denArchW", "denArchE"]
+def fit(spec, w):
+    """A hand-written run spec cut or stretched to width w at its end (its last run carries on, so a row's runs needn't
+    be counted to the pixel)."""
+    out = "".join(t[0] * (int(t[1:]) if len(t) > 1 else 1) for t in spec.split())
+    return (out + out[-1] * w)[:w]
+
+
+def _arch_left():
+    """The arch's west half, 72 x 24 (x 0-23 the west wall cell, 24-71 two floor cells), as hand-written runs: a thick
+    lumpy band of pale rock across the top, springing from a ribbed column on the wall cell's inner side; its dark
+    underside; stalactites hanging under it over the floor ('.')."""
+    band = [  # rows 0-9: the band, light along its top, its lumps lit on their upper left, the column under its west end
+        "U11 t1 u2 v3 w4 v2 w5 x1 w3 v3 w6 v2 w4 x1 w2 v4 w5 v3 w3 x1 w4 v3 w3",
+        "U10 t1 u2 v2 w3 v3 u1 v2 w4 v3 u2 v2 w5 v3 u1 v2 w4 v4 u1 v3 w3 v2 u1 v3 w4 v2 u1",
+        "U10 t1 u1 v2 w2 v2 u3 v3 w2 v2 u4 v3 w3 v2 u3 v3 w2 v3 u3 v2 w3 v2 u3 v3 w2 v2",
+        "U10 t1 u1 v2 w2 v1 u2 t1 u3 v3 u2 t1 u3 v3 w1 v1 u3 t1 u2 v3 u3 t1 u3 v3 w1 v1 u3 t1 u2 v3 u2",
+        "U11 t1 u1 v2 w1 v1 u2 t2 u2 v2 u2 t2 u3 v2 u2 t2 u3 v2 u2 t2 u2 v2 u3 t2 u2 v2 u2 t2 u2 v2 u2",
+        "U11 t1 u2 v1 w1 v1 u2 t1 u4 t1 u3 t2 u4 t1 u3 t2 u3 t1 u4 t2 u3 t1 u3 t2 u4 t1 u3 t2 u3",
+        "U12 t1 u1 v1 w1 v2 u1 t2 u2 t3 u2 t3 u2 t2 U1 t2 u2 t3 u2 t2 U1 t2 u2 t3 u2 t2 U1 t2 u2 t3 u2",
+        "U12 t1 u2 v1 w1 v2 u2 t1 U2 t2 U1 t2 U2 t1 U2 t2 U1 t2 U2 t1 U2 t2 U1 t2 U2 t1 U2 t2 U1 t2 U2",
+        "U12 t1 u2 v1 w1 v2 u2 t1 U2 U50",
+        "U12 t1 u2 v1 w1 v2 u2 t1 U2 .50",
+    ]
+    rows = [list(fit(r, 72)) for r in band]
+    for y in range(10, N):  # the column, x 12-23, down to the cell's foot
+        rows.append(list(fit(COLUMN, 72)))
+    for y in range(9, N):   # its ribs
+        rows[y][15] = "t" if y % 4 else "u"
+        rows[y][19] = "t" if y % 3 == 0 else rows[y][19]
+    for (x, k) in [(24, "m"), (28, "L"), (33, "s"), (37, "L"), (42, "m"), (46, "s"), (50, "L"), (55, "m"), (60, "s"),
+                   (63, "L"), (68, "m")]:   # stalactites under the band, hand-placed
+        for dy, r in enumerate(TOOTH[k]):
+            for dx, c in enumerate(r):
+                if c != "." and x + dx < 72:
+                    rows[8 + dy][x + dx] = c
+    return ["".join(r) for r in rows]
+
+
+COLUMN = "U12 t1 u2 v1 w1 v2 u2 t1 U2 .50"   # x 12-23: the arch's column on the wall cell's inner side, its face in shade
+TOOTH = {  # stalactites: L long, m middle, s short; lit (p q) down the west side, dark (n) on the east
+    "L": ["Uqon", "Upon", "Upon", ".pn.", ".pn.", ".on.", ".on.", "..n.", "..n."],
+    "m": ["Uqon", "Upon", ".pn.", ".on.", ".on.", "..n."],
+    "s": ["qon", "pon", ".n.", ".n."],
+}
+ARCH_LEFT = _arch_left()
+ARCH = [r + r[::-1] for r in ARCH_LEFT]  # 144 x 24: wall, four floor cells, wall; '.' is the floor or rock under it
+
+
+def den_arch():
+    """The arch's six cells, cut from one picture over the den's floor (and its rock, in the wall cells)."""
+    rows = ARCH
+    cells = []
+    for i in range(6):
+        if i in (0, 5):
+            base = den_wall(i // 5)
+        else:
+            base = den_floor((i + 1) % 4)
+            for y in range(12):  # the passage floor in the arch's shade, deepest under it
+                for x in range(N):
+                    if y < 9 or (x + y) % 3 == 0:
+                        base.set(x, y, "t")
+        for y in range(N):
+            for x in range(N):
+                k = rows[y][i * N + x]
+                if k != ".":
+                    base.set(x, y, k)
+        cells.append(base)
+    return cells
+
+
+def den_column(side_):
+    """A rock column down the passage's side (an edge on the cave wall where floor lies beside it): the arch's column
+    carried down (its x 12-23), ribs and all, as the painting's passage is lined."""
+    t = T(".")
+    col = fit(COLUMN, N)
+    for y in range(N):
+        row = list(col)
+        row[15] = "t" if y % 4 else "u"
+        row[19] = "t" if y % 3 == 0 else row[19]
+        for x in range(12, N):
+            t.set(x if side_ == "e" else N - 1 - x, y, row[x])
+    return t
+
+
+def arch_crown():
+    """The arch's crown seen above the passage (an edge on the floor cell north of it): the pale band's top."""
+    t = T(".")
+    prof = [3, 3, 4, 4, 4, 5, 5, 5, 5, 5, 4, 4, 4, 4, 5, 5, 5, 5, 4, 4, 4, 3, 3, 3]
+    for x in range(N):
+        d = prof[x]
+        for j in range(d):
+            y = N - 1 - j
+            t.set(x, y, "u" if j == 0 else "v" if j < d - 1 else "w" if x % 4 else "x")
+        t.set(x, N - 1 - d, "t")
+    for (x, y) in [(5, 21), (13, 22), (19, 21)]:
+        t.set(x, y, "w")
+    return t
+
+
+def arch_shade():
+    """The arch's shade on the passage floor just inside it (an edge on the floor cell south of it)."""
+    t = T(".")
+    prof = [5, 4, 4, 5, 6, 5, 4, 4, 5, 5, 6, 5, 4, 5, 5, 4, 4, 5, 6, 5, 5, 4, 4, 5]
+    for x in range(N):
+        for y in range(prof[x]):
+            t.set(x, y, "t")
+        if (x * 7) % 5 == 0:
+            t.set(x, prof[x], "t")
     return t
 
 
@@ -402,63 +740,11 @@ def den_fire():
     return t
 
 
-# ================================================================ the Old Maple
-# The crown: LEAF clumps from coast.py placed back to front (deep, mid, lit) over a deep red ground; the bole and its
-# roots in the wood ramp (J L M N O) with moss (c d e); the pond in a teal ramp (0 1 2 3) over a sandy bottom (k l).
+# ================================================================ the Old Maple: maple.py (Phase 6, note 42)
 
-LEAF_B = [  # a big clump of maple leaves, a gold glint (P) where the sun catches it
-    "...CCBB....",
-    ".CCPCBBAA..",
-    "CCCBBBBAAz.",
-    "CBBBBAAAAzz",
-    "BBBBAAAAzzy",
-    ".BAAAAAzzy.",
-    "..AAAzzzy..",
-    "....zyy....",
-]
-LEAF_S = [  # a small clump
-    ".CCB..",
-    "CCBBA.",
-    "BBBAAz",
-    ".BAAzy",
-    "..zzy.",
-]
-CLUMPS = {"L": LEAF, "B": LEAF_B, "S": LEAF_S}
-# four crowns, each three layers placed back to front: deep (in shade), mid, lit; (shape, x, y)
-CROWNS = [
-    ([("B", 0, 14), ("L", 13, 15), ("S", 9, 3)],
-     [("L", 2, 7), ("B", 12, 8), ("S", 17, 0), ("L", 5, 16)],
-     [("B", 1, 0), ("L", 14, 2), ("S", 8, 10), ("L", 3, 13), ("S", 17, 17)]),
-    ([("L", 6, 16), ("B", 11, 2), ("S", 0, 5)],
-     [("B", 0, 9), ("L", 13, 11), ("S", 7, 0), ("L", 15, 17)],
-     [("L", 3, 1), ("S", 17, 6), ("B", 5, 12), ("S", 0, 18), ("L", 14, 0)]),
-    ([("S", 2, 2), ("B", 12, 15), ("L", 4, 17)],
-     [("L", 13, 3), ("B", 0, 8), ("S", 17, 11), ("L", 8, 15)],
-     [("B", 6, 0), ("L", 1, 12), ("S", 13, 9), ("L", 15, 16), ("S", 0, 3)]),
-    ([("B", 3, 10), ("L", 14, 0), ("S", 17, 17)],
-     [("S", 0, 0), ("L", 9, 5), ("B", 12, 13), ("L", 0, 16)],
-     [("L", 2, 3), ("B", 12, 1), ("S", 6, 11), ("L", 3, 16), ("S", 18, 9)]),
-]
-
-
-def canopy(v):
-    """The Old Maple's crown (blocks walkers; the wisps fly through it, as in the original)."""
-    t = grid(["A24"] * 24)
-    specks(t, [(4, 4, "z"), (19, 7, "z"), (11, 19, "z"), (22, 21, "y"), (1, 11, "z"), (15, 13, "y")])
-    for layer, tr in zip(CROWNS[v], (MID, None, None)):
-        for (k, x, y) in layer:
-            put(t, [r.translate(tr) if tr else r for r in CLUMPS[k]], x, y)
-    return t
-
-
-def canopy_hem():
-    """Where the crown ends above open ground: its underside in shade, leaf tips hanging over the edge."""
-    tips = [3, 4, 2, 3, 5, 4, 2, 2, 3, 4, 3, 2, 4, 5, 3, 2, 3, 4, 2, 3, 4, 3, 2, 3]
-    return side("s", lambda i: ["#"] + ["y"] * tips[i] + ["z"])
-
-
+# a keyed canvas cut into cells, for the pieces that span more than one (the fallen logs)
 class Wide:
-    """A keyed canvas w cells by h cells, cut into tiles (the bole of the Old Maple is 4 by 2)."""
+    """A keyed canvas w cells by h cells, cut into tiles (a fallen log is 2 by 1)."""
 
     def __init__(self, cw, ch, fill):
         self.cw, self.ch = cw, ch
@@ -475,220 +761,27 @@ class Wide:
 
 
 def seg(spec):
-    """A run spec of any width ("J N O M14 L2 J"), for the bole's hand-written rows."""
+    """A run spec of any width ("J N O M14 L2 J"), for the logs' hand-written rows."""
     return "".join(tok[0] * (int(tok[1:]) if len(tok) > 1 else 1) for tok in spec.split())
-
-
-# The bole, 96 x 48 (four cells by two), as hand-written rows: (y, x where the row starts, the row as runs). Three
-# limbs rise into the crown and meet in a massive trunk, lit on the west (N O), body M with bark grooves (L J), shade
-# L J on the east; at its foot it splits into great roots that sweep out over the bank, leaving a dark cleft between
-# them where the spring rises (the spring tile below). Everything else is the crown behind.
-_LIMBS = [
-    (0, [(14, "J N O M L J"), (41, "J N O M M L J"), (72, "J N M M L J")]),
-    (1, [(15, "J N O M L J"), (41, "J N O M M L J"), (71, "J N M M L J")]),
-    (2, [(16, "J N O M M L J"), (40, "J N O M M M L J"), (69, "J N M M M L J")]),
-    (3, [(17, "J N O M M L J"), (40, "J N O M M M L J"), (68, "J N M M M L J")]),
-    (4, [(18, "J N O N M M L J"), (39, "J N O N M M M L J"), (66, "J L N M M M L J")]),
-    (5, [(19, "J N O N M M L J"), (39, "J N O N M M M L J"), (65, "J L N M M M L J")]),
-    (6, [(20, "J N O N M M M L J"), (38, "J N O N M M M M L J"), (63, "J L N M M M M L J")]),
-    (7, [(21, "J N O N M M M L J J"), (37, "J J N O N M M M M L J J"), (61, "J J L N M M M M L J")]),
-]
-_TRUNK = [  # 54 wide, from x 21: lit west band, grooved body, shaded east band
-    "JNOONNMMLMMMJMMMNMMMLJMMMMNMMMLMMMMJMMMNMMMLLMMMLLLJJ",
-    "JNOONMMMLMMMJMMNMMMMLJMMMNNMMMLMMMJMMMMNMMMLLMMMLLJLJ",
-    "JNOONMMLMMMMJMMNMMMLLJMMMNMMMMLMMMJMMMMNMMMLMMMMLLJLJ",
-    "JNOONNMMLMMMJMMMNMMMLJMMMMNMMMLMMMMJMMMNMMMLLMMMLLLJJ",
-]
-_ROOTS = [  # (y, [(x, row)]): the foot flares, then splits round the cleft (x 34..44) into a west and an east root
-    (32, [(19, "J N O O N N M M L M M M J M M M N M M M L J M M M M N M M M L M M M M J M M M N M M M L L M M M L L L J J J")]),
-    (33, [(17, "J N O O N N M M M L M M M J M M N M M M L J M M M M N M M M L M M M J M M M M N M M M L L M M M L L L J J J")]),
-    (34, [(15, "J N O O N N M M M M L M M M J M M N M M M L J J M M M N M M M L M M M J M M M M N M M M L L M M M M L L L J J J")]),
-    (35, [(13, "J N O O N N M M M M L M M M J M M N M M M L J J J J M M N M M M L M M M J M M M M N M M M L L M M M M L L L L J J J")]),
-    (36, [(11, "J N O O N N M M M M L M M M J M M N M M M L J J"), (44, "J J M M N M M M L M M M J M M M M N M M M L L M M M M M L L L L J J J")]),
-    (37, [(9, "J N O O N N M M M M L M M M J M M N M M L J J"), (45, "J J M N M M M L M M M J M M M M N M M M L L M M M M M M L L L L J J J")]),
-    (38, [(7, "J N O O N N M M M M L M M J M M N M M L J J"), (46, "J J N M M M L M M M J M M M M N M M M L L M M M M M M M L L L L J J")]),
-    (39, [(5, "J N O O N N M M M L M M J M M N M L J J"), (47, "J J N M M L M M M J M M M M N M M M L L M M M M M M M M L L L J J")]),
-    (40, [(4, "J N O N N M M M L M M J M N M L J J"), (48, "J J N M L M M M J M M M N M M M L L M M M M M M M M M L L L J J")]),
-    (41, [(3, "J N O N M M M L M J M N M L J J"), (50, "J J N L M M J M M M N M M L L M M M M M M M M M M L L J J")]),
-    (42, [(2, "J N O N M M L M J M N L J J"), (52, "J J L M J M M N M M L L M M M M M M M M M M M L L J J")]),
-    (43, [(2, "J N N M M L J M L J J"), (55, "J J L M M N M L L M M M M M M M M M M M M L J J")]),
-    (44, [(1, "J N N M L J L J J"), (58, "J J L N M L L M M M M M M M M M M M M L L J J")]),
-    (45, [(1, "J N M L J J J"), (61, "J J L M L M M M M M M M M M M M M L L J J")]),
-    (46, [(1, "J M L J J"), (65, "J J L L M M M M M M M M M M L L J J")]),
-    (47, [(2, "J J J"), (69, "J J J L L L L L L L L L J J J J")]),
-]
-
-
-# the trunk's west and east edge on each row, read off the painting's bole by hand: wide at the fork where the limbs
-# meet, waisted below it, flaring again to the roots
-_SPAN = {8: (22, 71), 9: (24, 69), 10: (26, 67), 11: (27, 66), 12: (27, 66), 13: (27, 67), 14: (27, 67), 15: (27, 67),
-         16: (26, 68), 17: (26, 68), 18: (26, 68), 19: (26, 69), 20: (25, 69), 21: (25, 69), 22: (25, 70), 23: (25, 70),
-         24: (24, 71), 25: (24, 71), 26: (24, 71), 27: (23, 72), 28: (23, 72), 29: (22, 73), 30: (21, 74), 31: (20, 75)}
-
-
-def _bole_rows():
-    rows = [(y, [(x, seg(r)) for (x, r) in segs]) for (y, segs) in _LIMBS]
-    for y in range(8, 32):  # the bark's grooves are a hand-chosen cycle of four rows, cut to the row's span with both
-        x0, x1 = _SPAN[y]   # of its edge bands kept (lit west, shaded east)
-        w = x1 - x0
-        bark = _TRUNK[(y // 3) % 4]
-        rows.append((y, [(x0, bark[: w // 2] + bark[len(bark) - (w - w // 2):])]))
-    return rows + [(y, [(x, seg(r)) for (x, r) in segs]) for (y, segs) in _ROOTS]
-
-
-def bole_piece():
-    """The Old Maple's bole (4x2 cells): the crown behind it, the twisting trunk in front, limbs into the crown."""
-    w = Wide(4, 2, "y")
-    for cy in range(2):
-        for cx in range(4):
-            c = canopy((cx + 2 * cy) % 3)
-            for y in range(N):
-                for x in range(N):
-                    w.g[cy * N + y][cx * N + x] = c.g[y][x]
-    for (y, segs) in _bole_rows():
-        for (x, row) in segs:
-            assert x + len(row) <= 96, (y, x, len(row))
-            w.put([row], x, y)
-    # moss on the roots' backs, a knot in the bole, a few red leaves caught on the roots
-    for (x, y, k) in [(22, 37, "c"), (23, 37, "d"), (24, 37, "d"), (12, 41, "c"), (13, 41, "d"), (66, 39, "c"),
-                      (67, 39, "d"), (80, 44, "c"), (81, 44, "d"), (42, 18, "J"), (43, 18, "J"), (42, 19, "L"),
-                      (30, 40, "B"), (60, 42, "A"), (50, 30, "B")]:
-        w.g[y][x] = k
-    return w
-
-
-ROOTS = [  # two roots coming down the bank in S-curves (J N O M L J, lit on the west), moss between, tips in the pond
-    "ddJNOMLJddcddJNOMLJddedd",
-    "dcJNOMLJdddddJNOMLJdcddd",
-    "dddJNOMLJdeddcJNOMLJdddc",
-    "ddcJNOMLJddddcJNOMLJdddd",
-    "dddeJNOMLJddddcJNOMLJddd",
-    "ddddJNOMLJdcddcJNOMLJdcd",
-    "cdddJNOMLJddeddcJNOMLJdd",
-    "dddJNOMLJddddddcJNOMLJdd",
-    "ddcJNOMLJdcdddddJNOMLJdd",
-    "ddJNOMLJddddedddJNOMLJdc",
-    "dcJNOMLJdddcdddcJNOMLJdd",
-    "ccJLMLJcccdcccccJLMLJccc",
-    "JcJJLJJJcJJJcJJcJJLJJJcJ",
-    "00JLLJ0000000000JLLJ0000",
-    "110JJ011111111110JJ01111",
-    "111001111112111110011111",
-    "111111111111111111111211",
-    "112111111211111111111111",
-    "111111111111111121111111",
-    "111111211111111111111111",
-    "111111111111211111111121",
-    "121111111111111111211111",
-    "111111121111111111111111",
-    "111111111111111211111111",
-]
-
-
-def roots(v):
-    """The maple's roots at the water's edge (blocked): thick roots coming down the bank, moss between, their tips
-    under the water."""
-    t = T.of(ROOTS)
-    if v:
-        t = T.of([r[::-1] for r in ROOTS[:13]] + ROOTS[13:])
-    return t
-
-
-SPRING = [  # the spring pouring out of the cleft between the roots, white where it breaks, a splash in the pond
-    "JJ3333JJ",
-    "J3HI3H3J",
-    "J33H3I3J",
-    "J3H33H3J",
-    "J3I3H33J",
-    "J33H3I3J",
-    "J3H33H3J",
-    "J3I3H33J",
-    "J33H3H3J",
-    "J3H3I33J",
-    "0J3H33J0",
-    "03I3H3I0",
-    "1I3IH3I1",
-    "1HIIIIH1",
-    "13IHI3I1",
-    "113I3H11",
-    "1113H111",
-    "11113111",
-]
-
-
-def spring():
-    """The spring (blocked): water pouring from between the maple's roots, white where it falls."""
-    t = T.of(ROOTS)
-    put(t, SPRING, 8, 3)
-    specks(t, [(6, 15, "3"), (17, 14, "3"), (5, 18, "2"), (18, 17, "2")])
-    return t
-
-
-LILY = {
-    "pad": [".cd.", "cdde", "dde.", ".dc."],
-    "pad2": ["cd.", "dde", ".dc"],
-    "bloom": [".W.", "WSW", ".d."],
-    "ripple": ["2333", "1..."],
-    "stone": ["kl", "jk"],
-}
-
-
-def pond(v):
-    """The maple's pond: clear shallow water over a sandy bottom (difficult, cost 2: wadeable, as the original's
-    grid has it). Lily pads, a bloom, the bottom's sand showing through in pale patches."""
-    t = T("1")
-    # the sandy bottom showing through (2), deeper hollows (0)
-    patches = [(3, 4, 6), (14, 2, 5), (8, 13, 7), (17, 15, 5), (2, 19, 4)] if v == 0 else [(6, 2, 6), (15, 9, 5), (2, 12, 5), (11, 18, 7)]
-    for (x, y, w) in patches:
-        for dy, (a, b) in enumerate([(1, w - 1), (0, w), (1, w - 1)]):
-            for xx in range(x + a, x + b):
-                t.set(xx, y + dy, "2")
-    for (x, y) in ([(20, 6), (21, 6), (10, 20), (11, 20)] if v == 0 else [(19, 19), (20, 19), (4, 7), (5, 7)]):
-        t.set(x, y, "0")
-    if v == 0:
-        stamp_all(t, LILY, [("pad", 5, 8), ("bloom", 6, 7), ("pad2", 17, 3), ("ripple", 12, 10), ("pad2", 15, 19), ("ripple", 3, 16), ("stone", 21, 13)])
-    else:
-        stamp_all(t, LILY, [("pad2", 2, 3), ("ripple", 14, 4), ("pad", 16, 12), ("bloom", 17, 11), ("ripple", 7, 15), ("stone", 4, 20), ("pad2", 9, 8)])
-    specks(t, [(8, 3, "3"), (19, 9, "3"), (4, 22, "3")] if v == 0 else [(12, 2, "3"), (22, 15, "3"), (2, 9, "3")])
-    return t
-
-
-def pond_shore(s):
-    """Where the pond meets land: a lip of pale wet stones and moss on the water's side."""
-    def f(i):
-        stone = i % 7 in (1, 2, 3)
-        return (["d", "q" if i % 7 == 2 else "p", "k", "2"] if stone else ["c", "d", "k", "2"])
-    return side(s, f)
-
-
-MOSS = {
-    "rock": [".####.", "#ddwv#", "#dwvu#", "#vuut#", ".####."],
-    "big": [".######.", "#dddwwv#", "#ddwvvu#", "#wvvvuu#", "#vuuutt#", ".######."],
-    "tuft": ["f.f", "efe", ".e."],
-    "bloom": [".W.", "WPW", ".e."],
-}
-
-
-def moss_rocks(v):
-    """The mossy banks round the pond (difficult): moss-grown stones on yellow-green moss."""
-    t = grid(["e24"] * 24)
-    if v == 0:
-        stamp_all(t, MOSS, [("big", 1, 2), ("rock", 13, 1), ("tuft", 19, 8), ("rock", 9, 10), ("big", 15, 14), ("tuft", 4, 13), ("bloom", 3, 19), ("rock", 8, 19)])
-        specks(t, [(12, 6, "d"), (22, 3, "f"), (20, 21, "d"), (1, 10, "f")])
-    else:
-        stamp_all(t, MOSS, [("rock", 2, 3), ("big", 12, 4), ("bloom", 20, 2), ("tuft", 6, 10), ("big", 2, 15), ("rock", 15, 16), ("tuft", 20, 20)])
-        specks(t, [(9, 1, "f"), (22, 11, "d"), (11, 21, "f"), (8, 14, "d")])
-    return t
 
 
 # ---------------------------------------------------------------- the set
 
-BOLE_IDS = [["mapleBole%d%d" % (cx, cy) for cx in range(4)] for cy in range(2)]
-POND_SIDE = ["pond", "spring", "roots"]
-
 
 def build():
     S = {}
+    surf = [{"side": d, "whenNot": ["sea0", "sea1"], "rows": sea_surf(d).rows()} for d in "nesw"]
+    S["sea0"] = {"variants": [sea(0, 0), sea(0, 1)], "edges": surf,
+                 "note": "the open sea below Quetzi's Shrine, muted slate teal with white crests (frame 0 of 2)"}
+    S["sea1"] = {"variants": [sea(1, 0), sea(1, 1)], "edges": surf, "note": "the open sea, frame 1 of 2"}
+    S["boulders"] = {"variants": [boulders(v) for v in range(len(ROCK_TOP))],
+                     "edges": [{"side": d, "whenNot": ["boulders"], "rows": rock_rim(d).rows()} for d in "nwse"],
+                     "note": "the Hunting Paths' rocks: a pile of big grey boulders, rounded off where the pile ends (blocked: Rock)"}
+    S["fieldGrass"] = {"variants": [field_grass(v) for v in range(len(FIELD_LAYOUT))],
+                       "note": "the South Gate's field: grass streaked with longer grass, pale stones, a rock, worn earth (open: Grass)"}
+    S["fieldTree"] = {"variants": [crown_inside(v) for v in range(len(CROWN_TOP))],
+                      "edges": [{"side": d, "whenNot": ["fieldTree"], "rows": crown_rim(d).rows()} for d in "nwse"],
+                      "note": "the South Gate's big trees: a crown's inside, rounded off where the next square isn't tree (rough: Trees)"}
     S["wallWalk"] = {"variants": [wall_walk(0), wall_walk(1)],
                      "note": "the town wall's walk from above: lavender coping with crenels, flagstones (the South Gate battle)"}
     S["towerTop"] = {"variants": [tower_top(0), tower_top(1)],
@@ -710,27 +803,27 @@ def build():
     S["stepsV"] = {"variants": [steps(0, False), steps(1, False)], "edges": tl.edges_grass_fringe(), "note": "worn pale steps, treads running north-south (difficult)"}
     S["ruinWall"] = {"variants": [ruin_wall(0), ruin_wall(1)], "note": "a broken wall of fitted tan blocks on the grass (blocked)"}
     S["denFloor"] = {"variants": [den_floor(0), den_floor(1), den_floor(2), den_floor(3)],
-                     "note": "the hellhound den's floor: red-brown earth and grit, gnawed bones, a skull"}
-    S["denRocks"] = {"variants": [den_rocks(0), den_rocks(1)], "note": "fallen boulders and bones on the den floor (difficult)"}
-    rim = [{"side": "s", "whenNot": ["denWall", "denFire"], "rows": den_face().rows()}] + \
-          [{"side": d, "whenNot": ["denWall", "denFire"], "rows": den_rim(d).rows()} for d in "new"]
+                     "edges": [{"side": "s", "when": ARCH_FLOOR, "rows": arch_crown().rows()},
+                               {"side": "n", "when": ARCH_FLOOR, "rows": arch_shade().rows()}],
+                     "note": "the hellhound den's floor: red-brown earth and grit, gnawed bones; the cave mouth's arch and shade"}
+    S["denRocks"] = {"variants": [den_rocks(0), den_rocks(1), den_rocks(2)],
+                     "note": "single big boulders and bones on the den floor (difficult)"}
+    rock = ["denWall", "denFire"] + ARCH_WALL
+    passage = ["denFloor"] + ARCH_FLOOR
+    rim = [{"side": "s", "whenNot": rock, "rows": den_face().rows()}] + \
+          [{"side": d, "whenNot": rock, "rows": den_rim(d).rows()} for d in "new"] + \
+          [{"side": d, "when": passage, "rows": den_column(d).rows()} for d in "ew"]
     S["denWall"] = {"variants": [den_wall(0), den_wall(1)], "edges": rim,
-                    "note": "the den's rock: near-black, a warm lit face where floor lies below, a rim where it lies beside"}
+                    "note": "the den's rock: near-black, a warm lit face where floor lies below, a rim where it lies beside, "
+                            "a column down the passage out"}
+    arch = den_arch()
+    for i, tid in enumerate(ARCH_FLOOR):
+        S[tid] = {"variants": [arch[i + 1]], "note": "the den's cave mouth: the arch over the passage, cell %d of 4 (open: Den floor)" % (i + 1)}
+    S["denArchW"] = {"variants": [arch[0]], "note": "the den's cave mouth: the arch springing from the passage's west wall (blocked)"}
+    S["denArchE"] = {"variants": [arch[5]], "note": "the den's cave mouth: the arch springing from the passage's east wall (blocked)"}
     S["denFire"] = {"variants": [den_fire()], "note": "the hellhound's fire in a niche at the foot of the den's back wall (blocked)"}
-    hem = [{"side": "s", "whenNot": ["canopy"] + [i for r in BOLE_IDS for i in r] + ["roots", "spring"], "rows": canopy_hem().rows()}]
-    S["canopy"] = {"variants": [canopy(0), canopy(1), canopy(2), canopy(3)], "edges": hem,
-                   "note": "the Old Maple's red crown (walkers can't enter; the wisps fly through it)"}
-    w = bole_piece()
-    for cy in range(2):
-        for cx in range(4):
-            S[BOLE_IDS[cy][cx]] = {"variants": [w.cell(cx, cy)],
-                                   "note": "the Old Maple's bole, cell %d,%d of 4x2: the trunk in front of the crown" % (cx, cy)}
-    S["roots"] = {"variants": [roots(0), roots(1)], "note": "the maple's roots arching out of the bank into the pond (blocked)"}
-    S["spring"] = {"variants": [spring()], "note": "the spring falling from between the maple's roots (blocked)"}
-    S["pond"] = {"variants": [pond(0), pond(1)],
-                 "edges": [{"side": s, "whenNot": POND_SIDE, "rows": pond_shore(s).rows()} for s in "nesw"],
-                 "note": "the maple's pond: clear shallow water over sand, lily pads (difficult: wadeable, cost 2)"}
-    S["mossRocks"] = {"variants": [moss_rocks(0), moss_rocks(1)], "note": "moss-grown stones on the pond's banks (difficult)"}
+    import maple  # Phase 6 (note 42): the Old Maple's crown, trunk, roots, spring, pond, banks, rocks, lantern, stones
+    S.update(maple.build())
     return S
 
 

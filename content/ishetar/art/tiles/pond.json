@@ -79,7 +79,10 @@
    "whenNot": [
     "pond",
     "spring",
-    "roots"
+    "roots",
+    "mapleRoots09",
+    "mapleRoots12",
+    "mapleRoots13"
    ],
    "rows": [
     "cdddccccdddccccdddccccdd",
@@ -113,7 +116,10 @@
    "whenNot": [
     "pond",
     "spring",
-    "roots"
+    "roots",
+    "mapleRoots09",
+    "mapleRoots12",
+    "mapleRoots13"
    ],
    "rows": [
     "....................2kdc",
@@ -147,7 +153,10 @@
    "whenNot": [
     "pond",
     "spring",
-    "roots"
+    "roots",
+    "mapleRoots09",
+    "mapleRoots12",
+    "mapleRoots13"
    ],
    "rows": [
     "........................",
@@ -181,7 +190,10 @@
    "whenNot": [
     "pond",
     "spring",
-    "roots"
+    "roots",
+    "mapleRoots09",
+    "mapleRoots12",
+    "mapleRoots13"
    ],
    "rows": [
     "cdk2....................",
