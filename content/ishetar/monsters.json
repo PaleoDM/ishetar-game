@@ -128,7 +128,7 @@
     "art": "divine-wisp",
     "stats": {
       "maxHp": 6,
-      "maxMana": 6,
+      "maxMana": 2,
       "attack": 2,
       "defense": 10,
       "magic": 12,

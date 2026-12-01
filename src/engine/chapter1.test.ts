@@ -237,9 +237,14 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(services).toEqual(['relearner']);
     services.length = 0;
     session.party[0].hp = 1; // Pelor's shrine rests and saves; Keeper Vespa never does
+    const downed = session.party[2]; // a hero still down after a battle stays down until the shrine (D-047), which brings them back
+    downed.hp = 0;
+    downed.knockedOut = true;
     answers = [0];
     await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'shrine' });
     expect(session.party[0].hp).toBe(session.party[0].maxHp);
+    expect(downed.knockedOut).toBe(false);
+    expect(downed.hp).toBe(downed.maxHp);
     expect(services).toEqual(['save']);
     services.length = 0;
     // the north gate opens onto the world map
@@ -562,7 +567,10 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(size('oracles-shrine')).toEqual([24, 16]);
     expect(count('oracles-shrine')).toEqual({ vessan: 1, 'divine-wisp': 4 });
     expect(c.encounters['oracles-shrine'].waves).toEqual([]); // no elk phase, no second wave
-    expect(at('oracles-shrine', 'vessan')).toEqual(['16,8']);
+    // D-231: Vessan stands back over Quetzi and holds behind his wisps; two wisps start forward on the middle platform
+    expect(at('oracles-shrine', 'vessan')).toEqual(['18,8']);
+    expect(at('oracles-shrine', 'divine-wisp').sort()).toEqual(['11,7', '11,9', '15,7', '15,9']);
+    expect(c.encounters['oracles-shrine'].enemies.find((e) => e.monster === 'vessan')?.holdBack).toEqual({ untilRound: 3, heroWithin: 4 });
     expect(c.encounters['oracles-shrine'].props?.map((p) => `${p.art} ${p.x},${p.y}`)).toEqual(['quetzi 17,8', 'villager-male 19,7', 'young-boy 19,9']);
     expect(c.monsters.vessan.abilities).toEqual(['arcane-bolt', 'hold', 'celestial-storm']);
     expect(c.encounters['oracles-shrine'].difficulty).toBe('boss');

@@ -175,6 +175,7 @@ export interface CreateMonsterOptions extends CreateUnitOptions {
   pack?: string;
   tag?: string;
   hidden?: RevealWay[];
+  holdBack?: { untilRound: number; heroWithin: number };
 }
 
 export function createMonsterUnit(monsterId: string, pos: Point, opts: CreateMonsterOptions = {}): Unit {
@@ -219,6 +220,7 @@ export function createMonsterUnit(monsterId: string, pos: Point, opts: CreateMon
   if (opts.tag !== undefined) u.tag = opts.tag;
   if (opts.dropChance !== undefined) u.dropChance = opts.dropChance;
   if (opts.hidden?.length) u.hidden = [...opts.hidden];
+  if (opts.holdBack) u.holdBack = { ...opts.holdBack };
   return u;
 }
 

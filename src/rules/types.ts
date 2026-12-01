@@ -103,6 +103,8 @@ export interface Unit {
   dropChance?: number;
   /** Story-event handle from the encounter (defeatTag, unitDown triggers). */
   tag?: string;
+  /** A back-line enemy's hold (D-231): it keeps its square until the round or a hero comes near. */
+  holdBack?: { untilRound: number; heroWithin: number };
   /** Left the field at 0 HP instead of lying knocked out (monster.fleesAtZero). Counts as down. */
   fled?: boolean;
   /** Concealed (rules/hidden.ts): untargetable until revealed. The ways it can be revealed; absent once it has been revealed for good. */

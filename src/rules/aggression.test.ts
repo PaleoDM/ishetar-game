@@ -3,7 +3,7 @@
  * so everything that happens is the enemies' own doing. Run on content/ishetar.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { getEncounter } from '../campaign';
+import { getEncounter, getMonster } from '../campaign';
 import { useTestCampaign } from '../campaign/testing';
 import { type BattleState, createBattle, createRng, newHeroProgress, runEnemyTurn, startNextTurn } from './index';
 
@@ -19,6 +19,9 @@ interface RoundLog {
 }
 
 /** Play `rounds` rounds with the heroes passing. Returns what the enemies did each round. */
+/** The names of an encounter's back-line enemies (D-231), which may keep their square in the first rounds. */
+const holdingBack = (id: string): string[] => getEncounter(id).enemies.filter((e) => e.holdBack).map((e) => getMonster(e.monster).name);
+
 function play(id: string, seed: string, rounds: number): { s: BattleState; log: RoundLog[] } {
   const enc = getEncounter(id);
   const s = createBattle(id, (enc.party ?? []).map((p) => newHeroProgress(p.hero, p.level)));
@@ -46,7 +49,8 @@ describe('every enemy acts from round 1, in all five Chapter 1 battles (D-212)',
       for (const seed of ['a', 'b', 'c', 'd']) {
         const { log } = play(id, `${id}:${seed}`, 1);
         expect(log[0].enemies, 'enemy turns in round 1').toBeGreaterThan(0);
-        expect(log[0].idle, `${id} ${seed}`).toEqual([]);
+        // the one exception is a back-line enemy holding its square (D-231: Vessan, until round 3 or a hero comes near)
+        expect(log[0].idle.filter((n) => !holdingBack(id).includes(n)), `${id} ${seed}`).toEqual([]);
       }
     });
   }
@@ -55,7 +59,8 @@ describe('every enemy acts from round 1, in all five Chapter 1 battles (D-212)',
     for (const id of ['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den']) {
       const { log } = play(id, `${id}:cautious`, 1);
       expect(log[0].acted, id).toBe(0); // they advance and play their roles, but nobody strikes yet
-      expect(log[0].moved, id).toBe(log[0].enemies);
+      const held = log[0].idle.filter((n) => holdingBack(id).includes(n)).length; // a back-line enemy keeps its square (D-231)
+      expect(log[0].moved + held, id).toBe(log[0].enemies);
     }
   });
 

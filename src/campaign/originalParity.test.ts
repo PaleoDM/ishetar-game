@@ -8,6 +8,7 @@
  *   - Our ids (kebab-case) and our art; the original's monster ids map to ours below.
  *   - The monsters' levels and the Chapter 1 parties' levels: the pacing in design/systems-spec.md section 1.
  *   - Levels 6 to 10 (not in the original) are not checked.
+ *   - The user's Phase 7 balance calls, listed in DECIDED below (D-230): Celestial Storm is 3d6, and the divine wisp has 2 MP.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,6 +17,14 @@ import { campaign, parseDice } from './index';
 import { useTestCampaign } from './testing';
 
 const REF = join(process.cwd(), 'tools', 'original-ref');
+
+/** The user's decided changes to the original's numbers (Phase 7 balance). Anything else that differs is drift and fails. */
+const DECIDED = {
+  /** D-230: Vessan acts twice a round, so his Storm hits for about 0.7 (D-087): 4d6 becomes 3d6. */
+  abilityDamage: { celestial_storm: '3d6' } as Record<string, string>,
+  /** D-230: one heal per wisp, so the healing doesn't feel endless. */
+  monsterMana: { divine_wisp: 2 } as Record<string, number>,
+};
 const json = (f: string) => JSON.parse(readFileSync(join(REF, 'data', f), 'utf8'));
 const heroesRef = json('heroes.json');
 const abilitiesRef = json('abilities.json');
@@ -122,7 +131,7 @@ function expectAbilityParity(origId: string): void {
 
   // damage, and half on a save (the engine halves on every save, so the original must say 'half' wherever it has a save and damage)
   if (o.damage) {
-    expect(a.damage, w('damage')).toEqual(dice(o.damage));
+    expect(a.damage, w('damage')).toEqual(dice(DECIDED.abilityDamage[origId] ?? o.damage));
     expect(a.verb, w('verb')).toBe('damage');
   } else expect(a.damage, w('no damage')).toBeUndefined();
   expect(a.damageByLevel, w('no cantrip scaling')).toBeUndefined();
@@ -228,7 +237,7 @@ describe("Chapter 1's monsters, against enemies.json", () => {
       expect(m, `${id} exists`).toBeDefined();
       expect(m.stats).toEqual({
         maxHp: o.maxHp,
-        maxMana: o.maxMana ?? 0,
+        maxMana: DECIDED.monsterMana[origId] ?? o.maxMana ?? 0,
         attack: o.attack,
         defense: o.defense,
         magic: o.magic,

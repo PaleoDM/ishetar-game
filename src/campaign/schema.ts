@@ -418,6 +418,11 @@ const EncounterEnemySchema = z.strictObject({
   /** Not on the map until a story `appear` action brings its `tag` in (the maple's shadows, notes 55a). Needs a `tag`. Presentation only: the rules still count it. */
   offstage: z.boolean().optional(),
   hidden: z.array(z.enum(['ability', 'damage', 'adjacent'])).min(1).optional(),
+  /**
+   * A back-line enemy (D-231): it stays where it stands, still acting from there, until `untilRound` or until a hero comes
+   * within `heroWithin` squares of it, whichever is first. Then it follows the aggression rule like everyone else.
+   */
+  holdBack: z.strictObject({ untilRound: z.number().int().min(2), heroWithin: z.number().int().min(0) }).optional(),
 });
 
 /** Scenery lying on a battle map (Q-26b): a character's map sprite, laid on its side. It never acts, can't be targeted, and its tile can't be entered. */

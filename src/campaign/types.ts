@@ -532,6 +532,14 @@ export interface EncounterEnemy {
   hidden?: RevealWay[];
   /** Not drawn until a story `appear` action brings in its `tag` (needs a tag). The rules still count it; no turn is taken before the opening scene ends. */
   offstage?: boolean;
+  /** A back-line enemy (D-231): it holds its square until `untilRound` or until a hero is within `heroWithin` squares. */
+  holdBack?: HoldBack;
+}
+
+/** A back-line enemy's hold (D-231). */
+export interface HoldBack {
+  untilRound: number;
+  heroWithin: number;
 }
 
 /** The ways a concealed unit can be revealed (rules/hidden.ts). */

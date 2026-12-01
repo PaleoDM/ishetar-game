@@ -80,10 +80,14 @@
   "enemies": [
     {
       "monster": "vessan",
-      "x": 16,
+      "x": 18,
       "y": 8,
       "dropChance": 1.0,
-      "tag": "vessan"
+      "tag": "vessan",
+      "holdBack": {
+        "untilRound": 3,
+        "heroWithin": 4
+      }
     },
     {
       "monster": "divine-wisp",
@@ -99,13 +103,13 @@
     },
     {
       "monster": "divine-wisp",
-      "x": 18,
+      "x": 11,
       "y": 7,
       "dropChance": 0.15
     },
     {
       "monster": "divine-wisp",
-      "x": 18,
+      "x": 11,
       "y": 9,
       "dropChance": 0.15
     }

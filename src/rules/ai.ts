@@ -259,9 +259,12 @@ export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice
   // Mid-turn (Steady Hands: a second action): the unit has already acted or moved, so it stays put.
   const turn = s.turn && s.turn.unitId === unitId ? s.turn : null;
   if (turn?.acted) return idle('already acted this turn');
-  const holdStill = !!turn && (turn.moved || turn.actions > 0);
   const foes = foesOf(s, actor);
   if (foes.length === 0) return idle('no foes left');
+  // A back-line enemy (D-231) keeps its square, still acting from it, until its round comes or a foe gets close.
+  const hb = actor.holdBack;
+  const heldBack = !!hb && s.round < hb.untilRound && !foes.some((f) => Math.abs(f.x - actor.x) + Math.abs(f.y - actor.y) <= hb.heroWithin);
+  const holdStill = heldBack || (!!turn && (turn.moved || turn.actions > 0));
 
   const prof = tuning().ai.profiles[actor.profile ?? 'brute'];
   const tier = tuning().ai.tiers[actor.tier ?? 'instinct'];
