@@ -689,7 +689,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     }
     for (const run of runs) {
       await this.centreOn(run[0].focus ?? run[0].who);
-      if (this.alive) await showDialogue(this, run, { focus: this.dialogueFocus });
+      if (this.alive) await showDialogue(this, run, { focus: this.dialogueFocus, avoid: this.dialogueAvoid });
     }
   }
 
@@ -751,6 +751,17 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const b = sprite.getBounds();
     const cam = this.cameras.main;
     return { x: b.x - cam.scrollX, y: b.y - cam.scrollY, w: b.width, h: b.height };
+  };
+  /** Every unit on the map that is on screen: the box and portrait keep off them too when they can (D-194, the party beside the speaker). */
+  private dialogueAvoid = (): ScreenRect[] => {
+    const cam = this.cameras.main;
+    const out: ScreenRect[] = [];
+    for (const v of this.views.values()) {
+      if (!v.sprite.visible) continue;
+      const b = v.sprite.getBounds();
+      out.push({ x: b.x - cam.scrollX, y: b.y - cam.scrollY, w: b.width, h: b.height });
+    }
+    return out;
   };
   /** The sprite a battle scene last staged: the focus for lines nobody in particular speaks. */
   private sceneFocus: Phaser.GameObjects.Sprite | null = null;
@@ -1635,7 +1646,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   async ask(line: UiLine, choices: string[]): Promise<number> {
     await this.msgChain;
     await this.centreOn(line.focus ?? line.who);
-    return askDialogue(this, line, choices, {}, { focus: this.dialogueFocus });
+    return askDialogue(this, line, choices, {}, { focus: this.dialogueFocus, avoid: this.dialogueAvoid });
   }
 
   wait(ms: number): Promise<void> {
