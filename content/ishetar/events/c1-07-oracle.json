@@ -87,6 +87,10 @@
         "dialogue": "c1-shrine-win"
       },
       {
+        "do": "say",
+        "dialogue": "c1-shrine-win-leave"
+      },
+      {
         "do": "stage",
         "moves": [
           {
@@ -125,10 +129,6 @@
       {
         "do": "wait",
         "ms": 300
-      },
-      {
-        "do": "say",
-        "dialogue": "c1-shrine-win-leave"
       },
       {
         "do": "stage",
