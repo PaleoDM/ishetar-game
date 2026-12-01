@@ -707,7 +707,9 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
     const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
     const maxX = Math.max(0, this.state.width * TILE - NATIVE_WIDTH);
-    const maxY = Math.max(0, this.state.height * TILE + GRID_Y - VIEW_H);
+    // A scene may scroll up to the text box's height past the map's bottom edge, so a party standing on the last rows is framed above the box
+    // and not under it (note 48). The next turn's camera rule glides it back inside the map.
+    const maxY = Math.max(0, this.state.height * TILE + GRID_Y - VIEW_H) + (VIEW_H - CLEAR_H);
     return {
       x: Phaser.Math.Clamp(Math.round(cx - NATIVE_WIDTH / 2), 0, maxX),
       y: Phaser.Math.Clamp(Math.round(cy - CLEAR_H / 2), 0, maxY),
