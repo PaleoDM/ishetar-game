@@ -24,6 +24,8 @@ export interface DialogueLine {
   speaker?: string;
   /** A portrait texture key from art/keys.ts PortraitKey (32x32 *Large keys). */
   portrait?: string;
+  /** Who the scene should frame for this line when it is not `who` (a narrator line that names a hero). Not shown. */
+  focus?: string;
   text: string;
 }
 

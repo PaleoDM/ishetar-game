@@ -67,6 +67,8 @@ const INFO_Y = 192; // bottom area (32px): info line, then help line
 const VIEW_H = INFO_Y; // the part of the screen the grid is seen through (256x192: 10 2/3 x 8 tiles)
 const HALF = TILE / 2;
 const FLYER_LIFT = 4;
+/** The map height the text box leaves clear when it sits along the bottom (its top edge is at 168 of the 192 the grid shows): what a scene centres a speaker in. */
+const CLEAR_H = 168;
 
 interface BattleData {
   encounterId?: string;
@@ -203,6 +205,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.cursor = this.add.sprite(0, 0, UiKey.tileCursor, 0).setOrigin(0).setDepth(500);
     this.setCursor(first.x, first.y);
     this.finishGlide(); // the first view is set, not glided to
+    this.frameParty(); // and it opens on the party's starting group (notes 46, 48)
     this.time.addEvent({ delay: 280, loop: true, callback: () => this.cursor.setFrame((this.cursorFrame ^= 1)) });
     this.time.addEvent({ delay: 420, loop: true, callback: () => this.idleStep() });
     this.time.addEvent({
@@ -643,19 +646,60 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   async say(lines: UiLine[]): Promise<void> {
     await this.msgChain;
     if (!this.alive) return;
-    // Each speaker on the map is brought into view before they talk (the camera moves only if they are off-screen or under the panels). A run of
-    // lines by one speaker is one box; a new speaker gets the camera first, so the box never speaks for someone off-screen (D-194).
+    // Every line centres the camera on whoever it is about (notes 46, 48, 55): its speaker, or the unit it names in `focus`, or the party. A run of
+    // lines about one subject is one box; a new subject gets the camera first (it glides, never jumps), so the box never speaks for someone off-screen (D-194).
+    const subject = (l: UiLine) => l.focus ?? l.who ?? '';
     const runs: UiLine[][] = [];
     for (const l of lines) {
       const last = runs[runs.length - 1];
-      if (last && last[0].who === l.who) last.push(l);
+      if (last && subject(last[0]) === subject(l) && last[0].who === l.who) last.push(l);
       else runs.push([l]);
     }
     for (const run of runs) {
-      const found = this.sceneSprite(run[0].who);
-      if (found) await this.scrollTo([found.tile]);
+      await this.centreOn(run[0].focus ?? run[0].who);
       if (this.alive) await showDialogue(this, run, { focus: this.dialogueFocus });
     }
+  }
+
+  /** The party's starting group (the heroes still standing on the map): who the camera frames when nobody in particular is the subject. */
+  private partyTiles(): Point[] {
+    const heroes = this.state.units.filter((u) => u.side === 'hero' && !u.fled);
+    const standing = heroes.filter((u) => !u.knockedOut);
+    return (standing.length ? standing : heroes).map((u) => ({ x: u.x, y: u.y }));
+  }
+
+  /** Where the camera would sit to centre these tiles in the part of the map the text box leaves clear (above the box's top edge). */
+  private centredGoal(tiles: Point[]): Point {
+    const xs = tiles.map((p) => tilePx(p.x) + HALF);
+    const ys = tiles.map((p) => tilePy(p.y) + HALF);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const maxX = Math.max(0, this.state.width * TILE - NATIVE_WIDTH);
+    const maxY = Math.max(0, this.state.height * TILE + GRID_Y - VIEW_H);
+    return {
+      x: Phaser.Math.Clamp(Math.round(cx - NATIVE_WIDTH / 2), 0, maxX),
+      y: Phaser.Math.Clamp(Math.round(cy - CLEAR_H / 2), 0, maxY),
+    };
+  }
+
+  /** Centre the camera on a scene subject (a hero, unit, enemy tag or prop), or on the party when there is none or it is not on the map. Glides. */
+  private centreOn(name: string | undefined): Promise<void> {
+    const found = name ? this.sceneSprite(name) : null;
+    const tiles = found && found.sprite.visible ? [found.tile] : this.partyTiles();
+    if (!tiles.length) return Promise.resolve();
+    const goal = this.centredGoal(tiles);
+    const from = this.camGoal ?? { x: this.cameras.main.scrollX, y: this.cameras.main.scrollY };
+    if (goal.x === Math.round(from.x) && goal.y === Math.round(from.y)) return Promise.resolve();
+    return this.glide(goal);
+  }
+
+  /** The battle opens framed on the party, with no glide. */
+  private frameParty(): void {
+    const tiles = this.partyTiles();
+    if (!tiles.length) return;
+    const goal = this.centredGoal(tiles);
+    this.cameras.main.setScroll(goal.x, goal.y);
+    this.camGoal = null;
   }
 
   /** The sprite of a speaker or actor on the battle map, by hero or unit id, enemy tag or prop name. */
@@ -667,7 +711,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   /** Where the speaker is on screen, so the box never covers them (D-194). Narration with nobody named uses the last scene focus (the last actors staged). */
   private dialogueFocus = (line: DialogueLine): ScreenRect | null => {
-    const found = this.sceneSprite(line.who);
+    const found = this.sceneSprite(line.focus ?? line.who);
     const sprite = found?.sprite ?? this.sceneFocus;
     if (!sprite?.visible) return null;
     const b = sprite.getBounds();
@@ -1479,6 +1523,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   async ask(line: UiLine, choices: string[]): Promise<number> {
     await this.msgChain;
+    await this.centreOn(line.focus ?? line.who);
     return askDialogue(this, line, choices, {}, { focus: this.dialogueFocus });
   }
 

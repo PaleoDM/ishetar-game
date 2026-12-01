@@ -498,6 +498,8 @@ export const DialogueLineSchema = z.strictObject({
   speaker: Id.optional(),
   label: z.string().min(1).optional(),
   portrait: Id.optional(),
+  /** Who the camera centres on for this line: a hero, a unit, an enemy tag or a prop (what a `stage` actor names). For a line with no speaker; absent, the party. */
+  focus: Id.optional(),
   text: z.string().min(1),
 });
 

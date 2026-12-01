@@ -675,6 +675,8 @@ export interface DialogueLine {
   label?: string;
   /** Character art id whose large portrait to show; overrides the speaker's. */
   portrait?: string;
+  /** Who the camera centres on while this line plays (a hero, a unit, an enemy tag or a prop; the names a `stage` actor takes). Absent: the speaker, else the party. */
+  focus?: string;
   text: string;
 }
 
