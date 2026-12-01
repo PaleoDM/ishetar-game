@@ -58,6 +58,7 @@ import { addPlayTime, applyHeroProgress, battleParty, session } from '../session
 import { CHARS_PER_TICK, settings } from '../settings';
 import { textOf } from '../text';
 import type { UiLine } from '../story/lines';
+import { heroInfoLine } from '../battle/infoLine';
 import { StoryRunner, type StoryHost, type TriggerEvent } from '../story/runner';
 import { CUTSCENE_DONE, SceneKey } from './keys';
 import type { FieldData } from './FieldScene';
@@ -508,7 +509,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       const hp = `${subject.hp}/${subject.maxHp}`;
       const text =
         subject.side === 'hero'
-          ? textOf('battle.info-hero', { name: subject.name, level: subject.level, hp, mana: `${subject.mana}/${subject.maxMana}` })
+          ? heroInfoLine(subject, hp)
           : textOf('battle.info-foe', { name: subject.name, profile: (subject.profile ?? '').replace(/^./, (c) => c.toUpperCase()), hp });
       const shown = fit(subject.knockedOut ? textOf('battle.down', { name: subject.name }) : text, leftMax);
       this.infoLeft.setText(shown).setColor(subject.side === 'hero' ? UiColor.white : UiColor.orange);

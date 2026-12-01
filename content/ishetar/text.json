@@ -147,6 +147,7 @@
   "battle.xp-kept": "The XP earned is kept.",
   "field.rest": "The party rests. HP and MP restored.",
   "battle.info-hero": "{name} L{level} {hp}HP {mana}MP",
+  "battle.info-hero-nomp": "{name} L{level} {hp}HP",
   "battle.info-foe": "{name} {profile} {hp}HP",
   "battle.warning-friendly": "WARNING: hits {names}!",
   "card.label.type": "Type",

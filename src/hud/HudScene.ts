@@ -4,7 +4,7 @@ import { PORTRAIT_FACE } from '../art/keys';
 import { StatBar, UiColor, addText, addWindow } from '../ui';
 import { onQaSettleScene } from '../platform/qa';
 import { planXpBar, type XpState } from './xpbar';
-import { stripQueue } from './strip';
+import { compactStripLayout, stripQueue } from './strip';
 import { PARTY_SLOTS, hudBus, type HudCondition, type HudPartyMember, type HudState, type HudTurnEntry } from './bus';
 
 /**
@@ -209,29 +209,39 @@ export class HudScene extends Phaser.Scene {
    *   roomy (phones, 48 px):   [ROUND]  [face] Lyra          [face] Imp B
    *                            [  1  ]         NOW                  NEXT
    *                            [f][f][f][f][f][f][f][f][f][f][f][f]  R2
-   *   compact (desktop, 20 px): R1 [NOW][NEXT] [f][f][f]... +2
+   *   compact (desktop, 20 px): R1 [face] Lyra   [face] Imp B  [f][f][f][f] +2     (NOW and NEXT with their names here too, note 53)
+   *                                  NOW             NEXT
    *
    * Tapping a chip looks at that unit on the map, like tapping a party card.
    */
   private buildStrip(d: PanelData, roomy: boolean, h: number): void {
     const L = d.labels ?? { round: 'ROUND', now: 'NOW', next: 'NEXT', nextRound: 'R{n}' };
     const { now, next, rest: after } = stripQueue(d.order);
-    const queue = [now, next, ...after].filter((e): e is HudTurnEntry => !!e);
     const round = d.round ?? 1;
     const flash = this.lastRound !== undefined && this.lastRound !== round;
     this.lastRound = round;
     const endMark = L.nextRound.split('{n}').join(String(round + 1));
+    // NOW and NEXT: the unit's face, its name, and what it is (the same in every layout, note 53). `chipY` is the face's top.
+    const named = (x: number, chipY: number, e: HudTurnEntry, caption: string, isNow: boolean, width: number, tight = false) => {
+      this.chip(x, chipY, e, isNow, !isNow);
+      const name = e.concealed ? '???' : e.name;
+      this.put(addText(this, x + CHIP + 4, chipY + (tight ? 0 : 1), fitName(name, width), { color: isNow ? UiColor.gold : UiColor.white }).setDepth(1002));
+      this.put(addText(this, x + CHIP + 4, chipY + (tight ? 9 : 10), caption, { color: isNow ? UiColor.gold : UiColor.gray }).setDepth(1002));
+    };
     if (!roomy) {
       // compact: one row
       const y = M + Math.floor((h - CHIP) / 2) + 1;
       const rx = M + PAD;
       this.put(addText(this, rx, M + Math.floor((h - LINE) / 2), L.nextRound.split('{n}').join(String(round)), { color: UiColor.gold }));
       if (flash) this.flashBox(rx - 2, M + 2, 16, h - 4);
-      const x0 = rx + 18;
-      const max = Math.floor((NATIVE_WIDTH - M - PAD - x0 - 14) / PITCH);
-      queue.slice(0, max).forEach((e, i) => this.chip(x0 + i * PITCH, y, e, e === now, e === next));
-      const more = queue.length - max;
-      const ex = x0 + Math.min(max, queue.length) * PITCH + 4;
+      const lay = compactStripLayout({ width: NATIVE_WIDTH, margin: M, pad: PAD, chip: CHIP, pitch: PITCH, startX: rx + 18, endRoom: 14, nameChars: 7, charW: 6 });
+      if (now) named(lay.nowX, y, now, L.now, true, lay.nameW, true);
+      if (next) named(lay.nextX, y, next, L.next, false, lay.nameW, true);
+      const max = lay.maxQueue;
+      const x0 = lay.queueX;
+      after.slice(0, max).forEach((e, i) => this.chip(x0 + i * PITCH, y, e, false, false));
+      const more = after.length - max;
+      const ex = x0 + Math.min(max, after.length) * PITCH + 4;
       if (more <= 0) this.put(this.add.rectangle(ex - 3, y + 2, 1, CHIP - 4, UiColor.dim).setOrigin(0).setDepth(1002));
       this.put(addText(this, ex, M + Math.floor((h - LINE) / 2), more > 0 ? `+${more}` : endMark, { color: more > 0 ? UiColor.gray : UiColor.dim }));
       return;
@@ -244,16 +254,10 @@ export class HudScene extends Phaser.Scene {
     this.put(addText(this, boxX + boxW / 2, top + 1, L.round, { align: 'center', color: UiColor.gray }).setDepth(1002));
     this.put(addText(this, boxX + boxW / 2, top + 10, String(round), { align: 'center', color: UiColor.gold }).setDepth(1002));
     if (flash) this.flashBox(boxX, top, boxW, CHIP);
-    const named = (x: number, e: HudTurnEntry, caption: string, isNow: boolean, width: number) => {
-      this.chip(x, top, e, isNow, !isNow);
-      const name = e.concealed ? '???' : e.name;
-      this.put(addText(this, x + CHIP + 4, top + 1, fitName(name, width), { color: isNow ? UiColor.gold : UiColor.white }).setDepth(1002));
-      this.put(addText(this, x + CHIP + 4, top + 10, caption, { color: isNow ? UiColor.gold : UiColor.gray }).setDepth(1002));
-    };
     const nowX = boxX + boxW + 6;
     const nextX = 148;
-    if (now) named(nowX, now, L.now, true, nextX - nowX - CHIP - 10);
-    if (next) named(nextX, next, L.next, false, NATIVE_WIDTH - M - PAD - nextX - CHIP - 4);
+    if (now) named(nowX, top, now, L.now, true, nextX - nowX - CHIP - 10);
+    if (next) named(nextX, top, next, L.next, false, NATIVE_WIDTH - M - PAD - nextX - CHIP - 4);
     // the rest of the round, in order
     const rowY = top + CHIP + 4;
     const x0 = M + PAD - 1;
