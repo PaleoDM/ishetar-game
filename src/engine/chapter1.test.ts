@@ -510,6 +510,22 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(said).toEqual([]);
   });
 
+  it('every Chapter 1 fighter, hero or monster, has a real attack-scene sprite, not a stand-in', () => {
+    const chars = ArtCatalogSchema.parse(testCampaignFiles('ishetar')['art/catalog.json']).characters;
+    const standIn = (art: string) => {
+      const p = chars[art]?.placeholder;
+      return p === true || (Array.isArray(p) && p.includes('battle'));
+    };
+    const fighters = new Set<string>();
+    for (const id of ['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den', 'maple-tree']) {
+      const e = c.encounters[id];
+      for (const p of e.party ?? []) fighters.add(c.heroes[p.hero].art);
+      for (const m of [...e.enemies, ...e.waves.flatMap((w) => w.enemies)]) fighters.add(c.monsters[m.monster].art);
+    }
+    for (const h of Object.keys(c.heroes)) if (['vicas', 'azrael', 'lyra', 'thump', 'rooker'].includes(h)) fighters.add(c.heroes[h].art);
+    expect([...fighters].filter(standIn)).toEqual([]);
+  });
+
   it("the five battles are the original's: size, start squares, roster, props and tier (Q-26b, D-174 to D-185)", () => {
     const count = (id: string) => {
       const out: Record<string, number> = {};

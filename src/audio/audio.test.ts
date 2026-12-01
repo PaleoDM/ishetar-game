@@ -224,6 +224,7 @@ describe('music that is a sound file (D-152)', () => {
   /** A minimal fake of the bits of WebAudio the engine touches, enough to see a file track start, route through the music bus and stop. */
   function fakeAudio() {
     const log: string[] = [];
+    const ctxCalls: string[] = [];
     const param = () => ({ value: 1, setValueAtTime: () => undefined, linearRampToValueAtTime: () => undefined, cancelScheduledValues: () => undefined, setTargetAtTime: () => undefined });
     const node = () => ({ connect: () => undefined, disconnect: () => undefined, gain: param(), threshold: param(), ratio: param() });
     class Ctx {
@@ -236,13 +237,14 @@ describe('music that is a sound file (D-152)', () => {
         log.push(`route ${el.src}`);
         return node();
       };
-      resume = () => Promise.resolve();
+      resume = () => (ctxCalls.push('resume'), Promise.resolve());
+      suspend = () => (ctxCalls.push('suspend'), Promise.resolve());
     }
     const element = (url: string) => {
       const el = { src: url, loop: false, play: () => (log.push(`play ${url} loop=${el.loop}`), Promise.resolve()), pause: () => void log.push(`pause ${url}`) };
       return el as unknown as HTMLAudioElement;
     }
-    return { Ctx: Ctx as unknown as new () => AudioContext, element, log };
+    return { Ctx: Ctx as unknown as new () => AudioContext, element, log, ctxCalls };
   }
 
   it('plays a file track through the music bus, loops it, and keeps it going when it is asked for again', () => {
@@ -271,6 +273,26 @@ describe('music that is a sound file (D-152)', () => {
     e.setLevels('off', 'medium'); // the music setting's mute
     await new Promise((r) => setTimeout(r, 700));
     expect(log).toContain('pause /sound/b.mp3');
+  });
+
+  it('goes silent while the page is hidden and picks up where it left off when it comes back (note 58)', () => {
+    const { Ctx, element, log, ctxCalls } = fakeAudio();
+    const e = new AudioEngine(Ctx);
+    e.setFiles({ url: (f) => `/sound/${f}`, element });
+    e.load({ music: { town: { id: 'town', name: 'Town', file: 'town.mp3', loop: true } }, sfx: {} });
+    e.unlock();
+    e.playMusic('town');
+    log.length = 0;
+    ctxCalls.length = 0;
+    e.setHidden(true);
+    expect(ctxCalls).toEqual(['suspend']);
+    expect(log).toEqual(['pause /sound/town.mp3']);
+    e.unlock(); // a stray press while hidden does not bring the sound back
+    expect(ctxCalls).toEqual(['suspend']);
+    log.length = 0;
+    e.setHidden(false);
+    expect(ctxCalls).toEqual(['suspend', 'resume']);
+    expect(log).toEqual(['play /sound/town.mp3 loop=true']);
   });
 
   it('stays silent when a file has no URL, and where there is no audio at all', () => {

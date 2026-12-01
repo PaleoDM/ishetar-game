@@ -5,7 +5,7 @@ import catalog from './catalog.json';
 import { HeroKey } from './keys';
 import monstersJson from '../monsters.json';
 import { BATTLE_FRAMES, BATTLE_SPRITE_SIZE } from '../../../src/art/keys';
-import { APPROVED_MAP_IDS, MONSTER_BATTLE_IDS, MONSTER_MAP_IDS, NPC_MAP_IDS, mapSpriteFrames, mapSpritePalette, monsterBattleFrames, monsterBattlePalette } from './sprites';
+import { APPROVED_MAP_IDS, HERO_BATTLE_IDS, MONSTER_BATTLE_IDS, MONSTER_MAP_IDS, NPC_MAP_IDS, heroBattleFrames, heroBattlePalette, mapSpriteFrames, mapSpritePalette, monsterBattleFrames, monsterBattlePalette } from './sprites';
 
 type Entry = { map?: string; battle?: string; placeholder?: boolean | string[] };
 const chars = catalog.characters as Record<string, Entry>;
@@ -40,9 +40,9 @@ describe('ishetar approved map sprites (D-105, D-107, D-109, D-110, D-121, D-122
         expect(at('right0').px).not.toEqual(at('right1').px);
       });
 
-      it('is catalogued under map-<id> with only the map art final', () => {
+      it('is catalogued under map-<id>, with only the small face still a stand-in', () => {
         expect(chars[id].map).toBe(HeroKey.map(id));
-        expect(chars[id].placeholder).toEqual(['battle', 'face']); // the map art and the portrait are final
+        expect(chars[id].placeholder).toEqual(['face']); // the map art, the attack-scene sprite and the portrait are final
       });
     });
   }
@@ -142,6 +142,38 @@ describe('ishetar monster attack-scene sprites (Q-20)', () => {
       expect(frames[BATTLE_FRAMES.indexOf('attack0')].px).not.toEqual(idle.px);
       const lowest = Math.max(...idle.px.map((c, i) => (c === '.' ? -1 : Math.floor(i / BATTLE_SPRITE_SIZE))));
       expect(lowest).toBe(91);
+    });
+  }
+});
+
+describe("ishetar heroes' attack-scene sprites (D-126, D-137)", () => {
+  it('wires all five heroes, and no hero lists its attack-scene sprite as a stand-in', () => {
+    expect([...HERO_BATTLE_IDS].sort()).toEqual(['azrael', 'lyra', 'rooker', 'thump', 'vicas']);
+    for (const id of [...HERO_BATTLE_IDS, 'azrael-winged']) {
+      const c = chars[id];
+      expect(c.battle, id).toBe(`bat-${id === 'azrael-winged' ? 'azrael' : id}`);
+      expect(Array.isArray(c.placeholder) && !c.placeholder.includes('battle'), id).toBe(true);
+    }
+  });
+
+  for (const id of HERO_BATTLE_IDS) {
+    it(`${id}: 8 frames at 96x96 in engine order, every pixel covered by the palette, feet on the ground line, facing right`, () => {
+      const frames = heroBattleFrames(id);
+      const pal = heroBattlePalette(id);
+      expect(frames).toHaveLength(BATTLE_FRAMES.length);
+      expect(Object.keys(pal).length).toBeLessThanOrEqual(16);
+      for (const f of frames) {
+        expect([f.w, f.h]).toEqual([BATTLE_SPRITE_SIZE, BATTLE_SPRITE_SIZE]);
+        for (const c of f.px) if (c !== '.') expect(pal[c], `${id} '${c}'`).toBeDefined();
+      }
+      const idle = frames[BATTLE_FRAMES.indexOf('idle0')];
+      const attack = frames[BATTLE_FRAMES.indexOf('attack0')];
+      expect(attack.px).not.toEqual(idle.px);
+      const lowest = Math.max(...idle.px.map((c, i) => (c === '.' ? -1 : Math.floor(i / BATTLE_SPRITE_SIZE))));
+      expect(lowest).toBe(91);
+      // facing right: the attack reaches further right than the idle stance does
+      const right = (f: typeof idle) => Math.max(...f.px.map((c, i) => (c === '.' ? -1 : i % BATTLE_SPRITE_SIZE)));
+      expect(right(attack), id).toBeGreaterThan(right(idle));
     });
   }
 });

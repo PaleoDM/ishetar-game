@@ -72,6 +72,7 @@ export async function boot(): Promise<void> {
   audio.setLevels(settings.get().musicVolume, settings.get().sfxVolume);
   settings.subscribe((s) => audio.setLevels(s.musicVolume, s.sfxVolume));
   audio.installAutoUnlock();
+  audio.installVisibilityPause(); // silent while the page is out of sight (note 58)
 
   let fromSave = false;
   if (route.slot) {

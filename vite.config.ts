@@ -65,10 +65,16 @@ function sourceArt(): Plugin {
   };
 }
 
+const PLAY = process.env.ISHETAR_PLAY === '1';
+
 export default defineConfig({
   base: './',
   plugins: [qaSnapshots(), sourceArt()],
-  server: { port: 5174, strictPort: true, host: true },
+  // `npm run play` (ISHETAR_PLAY=1) is the server the user plays on, phones included: no live-reload connection at all.
+  // Vite's client reloads the page whenever that connection drops and comes back (a phone switching apps or napping its
+  // Wi-Fi), which threw away unsaved play (playtest note 59, D-227). Changes show on the next manual refresh. The QA
+  // servers keep the default connection.
+  server: { port: 5174, strictPort: true, host: true, ...(PLAY ? { hmr: false, ws: false as const } : {}) },
   preview: { port: 4174, host: true },
   build: { outDir: 'dist', assetsInlineLimit: 0 },
   test: { include: ['src/**/*.test.ts', 'content/**/*.test.ts'], environment: 'node' },

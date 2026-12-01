@@ -44,6 +44,11 @@ import vessanBattle from './sprites/vessan-battle.json';
 import ogreCrossbowBattle from './sprites/ogre-crossbow-battle.json';
 import ogreMageBattle from './sprites/ogre-mage-battle.json';
 import divineWispDarkBattle from './sprites/divine-wisp-dark-battle.json';
+import lyraBattle from './sprites/lyra-battle.json';
+import rookerBattle from './sprites/rooker-battle.json';
+import azraelBattle from './sprites/azrael-battle.json';
+import thumpBattle from './sprites/thump-battle.json';
+import vicasBattle from './sprites/vicas-battle.json';
 import hrothgarNpc from './sprites/hrothgar-map.json';
 import sombraNpc from './sprites/sombra-map.json';
 import rowenaNpc from './sprites/rowena-map.json';
@@ -73,7 +78,7 @@ import pelorStatueObject from './sprites/pelor-statue-object.json';
  *
  * Approved so far: Lyra (set A), Rooker (set B), Azrael wingless, Azrael winged (`azrael-winged`, the
  * Wings of Dawn set; the game does not switch to it yet, see docs/architecture.md), Thump (set B, D-121) and
- * Vicas (D-122). Only the MAP art is real: battle frames, faces and portraits of these heroes are still placeholders.
+ * Vicas (D-122). Their attack-scene sprites are real too (HERO_BATTLE_DATA below); their small faces are still placeholders.
  *
  * MONSTER DRAFTS (a PM-tier call, 2026-11-28): the monsters' map sprites (`mon_*.py`, exported the same way) replace
  * their stand-ins under `map-<art id>`; their battle frames and faces stay stand-ins. The Shrine Road's cave mouth
@@ -175,6 +180,37 @@ export const monsterBattlePalette = (id: string): Palette => {
   if (!d) throw new Error(`[art] no battle sprite for "${id}"`);
   return Object.fromEntries(Object.entries(d.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)]));
 };
+
+/**
+ * The five heroes' attack-scene sprites (D-126, D-137): the user approved Lyra, Rooker, Azrael and Thump, and kept Vicas's pass 2
+ * until they draw a model for him. Exported by tools/art-battle/export.py, mirrored to the engine's hero facing, RIGHT.
+ * Winged Azrael shares Azrael's battle key (`bat-azrael`) in the catalog.
+ */
+const HERO_BATTLE_DATA: readonly BattleSpriteData[] = [lyraBattle, rookerBattle, azraelBattle, thumpBattle, vicasBattle];
+export const HERO_BATTLE_IDS: readonly string[] = HERO_BATTLE_DATA.map((d) => d.id);
+
+const heroBattleData = (id: string): BattleSpriteData => {
+  const d = HERO_BATTLE_DATA.find((x) => x.id === id);
+  if (!d) throw new Error(`[art] no hero battle sprite for "${id}"`);
+  return d;
+};
+
+/** A hero's 8 battle frames in BATTLE_FRAMES order, as index grids ('.' transparent), facing right. */
+export function heroBattleFrames(id: string): Img[] {
+  const d = heroBattleData(id);
+  return BATTLE_FRAMES.map((name: BattleFrame) => {
+    const rows = d.frames[name];
+    if (!rows || rows.length !== BATTLE_SPRITE_SIZE || rows.some((r) => r.length !== BATTLE_SPRITE_SIZE)) throw new Error(`[art] ${id}: battle frame ${name} is not ${BATTLE_SPRITE_SIZE}x${BATTLE_SPRITE_SIZE}`);
+    return new Img(BATTLE_SPRITE_SIZE, BATTLE_SPRITE_SIZE, [...rows.join('')]);
+  });
+}
+
+export const heroBattlePalette = (id: string): Palette => Object.fromEntries(Object.entries(heroBattleData(id).palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)]));
+
+/** The heroes' battle sheets. Runs after the stand-in heroes, whose battle sheets it replaces. */
+export function generateHeroBattleSprites(scene: Phaser.Scene): void {
+  for (const id of HERO_BATTLE_IDS) sheetFromFrames(scene, HeroKey.battle(id), heroBattleFrames(id), heroBattlePalette(id), BATTLE_SPRITE_SIZE, BATTLE_SPRITE_SIZE);
+}
 
 /** The monsters' battle sheets (drafts). Runs after the stand-in monsters, whose battle sheets it replaces. */
 export function generateMonsterBattleSprites(scene: Phaser.Scene): void {

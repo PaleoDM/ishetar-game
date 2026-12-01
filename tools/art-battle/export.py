@@ -1,4 +1,4 @@
-"""Exports the Chapter 1 monsters' 96x96 attack-scene sprites as data the game's art pack renders.
+"""Exports the Chapter 1 monsters' and the five heroes' 96x96 attack-scene sprites as data the game's art pack renders.
 
     python3 -I export.py        # writes content/ishetar/art/sprites/<id>-battle.json
 
@@ -35,6 +35,10 @@ MONSTERS = [
     ("ch1_ogre_club", "PAL", "ogre"), ("ch1_ogre_crossbow", "PAL", "ogre-crossbow"), ("ch1_ogre_mage", "PAL", "ogre-mage"),
     ("ch1_vessan", "PAL", "vessan"),
 ]
+# The five heroes' attack-scene sprites (D-126, D-137): Lyra, Rooker, Azrael and Thump approved; Vicas's pass 2 kept as is by
+# the user ("pretty bad but leave it for now") until the user draws a model. They are drawn the SF2 way, facing LEFT; the
+# engine's heroes face RIGHT (they stand on the left), so they are mirrored like the monsters.
+HEROES = [("lyra", "lyra"), ("rooker", "rooker"), ("azrael", "azrael"), ("thump", "thump"), ("vicas", "vicas")]
 DEST = os.path.normpath(os.path.join(HERE, "..", "..", "content", "ishetar", "art", "sprites"))
 ENGINE_ORDER = ["idle0", "idle1", "attack0", "attack1", "attack2", "cast0", "cast1", "hurt"]
 
@@ -71,6 +75,15 @@ def main():
     for mod, pal_name, art_id in MONSTERS:
         m = importlib.import_module(mod)
         s = sprite(art_id, mod, m.frames(), getattr(m, pal_name))
+        path = os.path.join(DEST, "%s-battle.json" % art_id)
+        with open(path, "w") as f:
+            json.dump(s, f, indent=1)
+            f.write("\n")
+        print("wrote", path)
+    for mod, art_id in HEROES:
+        m = importlib.import_module(mod)
+        s = sprite(art_id, mod, m.frames(), m.PAL)
+        s["source"] = "tools/art-battle/%s.py (drawn facing left, the SF2 hero view; mirrored to face right)" % mod
         path = os.path.join(DEST, "%s-battle.json" % art_id)
         with open(path, "w") as f:
             json.dump(s, f, indent=1)

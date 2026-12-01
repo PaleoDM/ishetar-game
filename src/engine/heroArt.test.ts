@@ -90,8 +90,8 @@ describe('placeholder art by part', () => {
     expect(placeholderParts({ ...all })).toEqual([]);
     // the approved heroes' map art is final in Ishetar's catalog; Vicas (a draft) is still a stand-in all over
     const { characterArt } = await import('./art');
-    expect(placeholderParts(characterArt('lyra'))).toEqual(['battle', 'face']); // the approved portraits are wired (Q-21)
+    expect(placeholderParts(characterArt('lyra'))).toEqual(['face']); // the approved portraits (Q-21) and attack-scene sprites (D-126, D-137) are wired
     expect(placeholderParts(characterArt('azrael-winged'))).not.toContain('map');
-    expect(placeholderParts(characterArt('vicas'))).toEqual(['battle', 'face']); // Vicas's and Thump's map art is final too (D-121, D-122)
+    expect(placeholderParts(characterArt('vicas'))).toEqual(['face']); // Vicas's and Thump's map art (D-121, D-122) and attack-scene sprites are wired too
   });
 });

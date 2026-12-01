@@ -70,6 +70,7 @@ export class AudioEngine {
   private jingle: Player | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
   private unlocked = false;
+  private hidden = false;
   private wantedMusic: string | null = null;
   private musicLevel: VolumeLevel = 'medium';
   private sfxLevel: VolumeLevel = 'medium';
@@ -119,8 +120,32 @@ export class AudioEngine {
     if (!this.ctor) return;
     this.unlocked = true;
     if (!this.ctx) this.build();
-    void this.ctx?.resume().then(() => this.reconcile(), () => undefined);
+    if (!this.hidden) void this.ctx?.resume().then(() => this.reconcile(), () => undefined);
     this.reconcile();
+  }
+
+  /**
+   * The page went out of sight (another app or tab, the screen locked) or came back (note 58). While hidden, everything
+   * is silent: the context is suspended, so the music's clock stops, and a sound file is paused. It all picks up where it
+   * left off when the page is seen again.
+   */
+  setHidden(hidden: boolean): void {
+    if (hidden === this.hidden) return;
+    this.hidden = hidden;
+    const file = this.fileMusic && !this.fileMusic.done ? this.fileMusic : null;
+    if (hidden) {
+      void this.ctx?.suspend?.().catch(() => undefined);
+      file?.el.pause();
+      return;
+    }
+    if (!this.unlocked) return;
+    void this.ctx?.resume().then(() => this.reconcile(), () => undefined);
+    if (file) void file.el.play().catch(() => undefined);
+  }
+
+  /** Follow the page's visibility (the game's boot installs this). */
+  installVisibilityPause(doc: Pick<Document, 'addEventListener' | 'visibilityState'> = document): void {
+    doc.addEventListener('visibilitychange', () => this.setHidden(doc.visibilityState === 'hidden'));
   }
 
   /** Unlock on the page's first gesture, wherever it lands. */

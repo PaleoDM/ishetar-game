@@ -301,8 +301,23 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     }
   }
 
+  /**
+   * A unit starts a battle facing the other side (note 57): toward its nearest foe on the map, along the longer of the two axes.
+   * With no foe on the map yet (the maple's shadows are offstage), heroes face right and enemies left. Scenes still turn anyone.
+   */
+  private startFacing(u: Unit): Direction {
+    const foes = this.state.units.filter((o) => o.side !== u.side && !o.knockedOut && !this.offstage.has(o.id));
+    if (!foes.length) return u.side === 'hero' ? 'right' : 'left';
+    const d = (o: Unit) => Math.abs(o.x - u.x) + Math.abs(o.y - u.y);
+    const near = foes.reduce((a, b) => (d(b) < d(a) ? b : a));
+    const dx = near.x - u.x;
+    const dy = near.y - u.y;
+    if (Math.abs(dy) > Math.abs(dx)) return dy > 0 ? 'down' : 'up';
+    return dx > 0 ? 'right' : dx < 0 ? 'left' : u.side === 'hero' ? 'right' : 'left';
+  }
+
   private buildView(u: Unit): void {
-    const facing: Direction = u.side === 'hero' ? 'right' : 'left';
+    const facing: Direction = this.startFacing(u);
     const sprite = this.add.sprite(0, 0, mapKey(unitArt(u.kind, u.defId)), mapFrameIndex(`${facing}0` as MapFrame)).setOrigin(0.5, 1);
     const view: UnitView = { unit: u, sprite, facing, hp: u.hp, maxHp: u.maxHp, moving: false, icons: [] };
     this.views.set(u.id, view);
