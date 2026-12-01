@@ -120,6 +120,53 @@
       ]
     },
     {
+      "id": "battle-look",
+      "description": "Looking around (notes 49, 51): a drag at Wren's command menu pans the map and hides the menu completely; the help line says how to go back; B returns the camera to Wren and brings the menu back.",
+      "url": "/?scene=battle&seed=7&campaign=slice",
+      "steps": [
+        {
+          "waitFor": "scene:Battle"
+        },
+        {
+          "pressUntil": "battle:hero-menu"
+        },
+        {
+          "advance": 400
+        },
+        {
+          "expect": "window.__battle.mode === 'menu' && window.__battle.menu.visible",
+          "message": "the command menu is open"
+        },
+        {
+          "eval": "(() => { const b = window.__battle; b.qaLookFrom = [b.cameras.main.scrollX, b.cameras.main.scrollY]; b.onPointerDown({ x: 200, y: 120, isDown: true }); b.onPointerMove({ x: 90, y: 60, isDown: true }); b.onPointerUp({ x: 90, y: 60, isDown: true }); })()"
+        },
+        {
+          "expect": "window.__battle.mode === 'look' && !window.__battle.menu.visible",
+          "message": "the drag began a look and the command menu is hidden"
+        },
+        {
+          "expect": "window.__battle.cameras.main.scrollX !== window.__battle.qaLookFrom[0] || window.__battle.cameras.main.scrollY !== window.__battle.qaLookFrom[1]",
+          "message": "the drag moved the camera"
+        },
+        {
+          "advance": 300
+        },
+        {
+          "shot": "panned"
+        },
+        {
+          "key": "Escape"
+        },
+        {
+          "advance": 500
+        },
+        {
+          "expect": "window.__battle.mode === 'menu' && window.__battle.menu.visible && window.__battle.cameras.main.scrollX === window.__battle.qaLookFrom[0] && window.__battle.cameras.main.scrollY === window.__battle.qaLookFrom[1]",
+          "message": "B ended the look: the menu is back and the camera is where it was"
+        }
+      ]
+    },
+    {
       "id": "battle-ridge-abilities",
       "description": "Wren's ability list, then the aim cursor with the area preview.",
       "url": "/?scene=battle&seed=7&campaign=slice",

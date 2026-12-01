@@ -85,6 +85,9 @@ interface UnitView {
   icons: Phaser.GameObjects.GameObject[];
 }
 
+/** How far a finger or the mouse moves, in screen pixels, before a press becomes a drag that pans the map (notes 49, 51). */
+const DRAG_PX = 4;
+
 type Mode = 'busy' | 'menu' | 'move' | 'aim' | 'itemTarget' | 'look';
 
 
@@ -140,6 +143,15 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   private inputLocked = false;
   private msgChain: Promise<void> = Promise.resolve();
 
+  /** Looking around (notes 49, 51): where the camera was when the look began, so ending it returns there; null when the camera has not been panned. */
+  private lookFrom: Point | null = null;
+  /** The help line as it was when a look began, put back when it ends. */
+  private lookHelp: string | null = null;
+  /** The command menu (Move, Ability, ...) is the one open, rather than one of its sub-menus. */
+  private commandOpen = false;
+  /** A press on the map that may become a drag: where it began and where the camera was. */
+  private drag: { x: number; y: number; scroll: Point; panning: boolean } | null = null;
+
   private mode: Mode = 'busy';
   private menu: Menu | null = null;
   /** The ability card under the ability menu (playtest note 4): the highlighted ability, read from its data. */
@@ -187,6 +199,10 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.inputLocked = false;
     this.msgChain = Promise.resolve();
     this.menu = null;
+    this.lookFrom = null;
+    this.lookHelp = null;
+    this.commandOpen = false;
+    this.drag = null;
     this.mode = 'busy';
     this.reach = [];
     this.aimTiles = [];
@@ -227,7 +243,9 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
     onQaSettleScene(this, () => this.qaRest());
     this.unsubscribe = input.onPress((a) => this.onPress(a));
-    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onTap(p));
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onPointerDown(p));
+    this.input.on('pointermove', (p: Phaser.Input.Pointer) => this.onPointerMove(p));
+    this.input.on('pointerup', (p: Phaser.Input.Pointer) => this.onPointerUp(p));
     this.unsubscribeCards = hudBus.onCardTap((id) => this.onCardTap(id));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.alive = false;
@@ -237,6 +255,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       this.unsubscribe?.();
       this.unsubscribe = null;
       this.input.off('pointerdown');
+      this.input.off('pointermove');
+      this.input.off('pointerup');
       this.menu?.destroy();
       this.menu = null;
     });
@@ -510,6 +530,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
 
   /** What the help line says for the current cursor mode. */
   private modeHint(): string | null {
+    if (this.mode === 'look') return textOf('battle.hint.look');
+    if (this.mode === 'menu' && this.commandOpen) return textOf('battle.hint.command');
     if (this.mode === 'move') return textOf('battle.hint.move');
     if (this.mode === 'aim' && this.pendingAbility) return textOf('battle.hint.aim', { ability: getAbility(this.pendingAbility).name });
     if (this.mode === 'itemTarget') return textOf('battle.hint.item');
@@ -1111,6 +1133,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       this.heroUnit = u;
       this.endHeroTurn = () => {
         this.endHeroTurn = null;
+        this.lookFrom = null;
         this.closeMenu();
         this.clearOverlays();
         this.mode = 'busy';
@@ -1122,6 +1145,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   }
 
   private closeMenu(): void {
+    this.commandOpen = false;
     this.menu?.destroy();
     this.menu = null;
     this.card?.destroy();
@@ -1148,8 +1172,9 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     if (turn.moved && turn.acted) return this.endHeroTurn?.();
     this.closeMenu();
     this.clearOverlays();
+    void this.snapBack();
     this.setCursor(u.x, u.y);
-    const entries: { id: 'move' | 'ability' | 'item' | 'wait' | 'autowin'; item: MenuItem }[] = [];
+    const entries: { id: 'move' | 'ability' | 'item' | 'wait' | 'look' | 'autowin'; item: MenuItem }[] = [];
     if (!turn.moved) entries.push({ id: 'move', item: { label: textOf('battle.cmd.move') } });
     if (!turn.acted) {
       entries.push({ id: 'ability', item: { label: textOf('battle.cmd.ability') } });
@@ -1157,17 +1182,22 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       entries.push({ id: 'item', item: { label: textOf('battle.cmd.item'), disabled: !stock } });
     }
     entries.push({ id: 'wait', item: { label: textOf('battle.cmd.wait') } });
+    entries.push({ id: 'look', item: { label: textOf('battle.cmd.look') } }); // free the cursor to look around the map (note 49)
     if (devWinEnabled(this.params.debug)) entries.push({ id: 'autowin', item: { label: textOf('battle.cmd.autowin') } }); // dev mode only (Q-32)
     this.mode = 'menu';
     this.menu = this.makeMenu(entries.map((e) => e.item), {
       startIndex: Math.min(startIndex, entries.length - 1),
       onSelect: (i) => this.onCommand(entries[i].id, i),
     });
+    this.commandOpen = true;
+    this.setHelp(textOf('battle.hint.command')); // how to look around (note 49)
   }
 
-  private onCommand(id: 'move' | 'ability' | 'item' | 'wait' | 'autowin', index: number): void {
+  private onCommand(id: 'move' | 'ability' | 'item' | 'wait' | 'look' | 'autowin', index: number): void {
     const u = this.heroUnit as Unit;
     this.cmdIndex = index;
+    if (id === 'look') return this.beginLook();
+    void this.snapBack(); // a command is chosen: the camera goes back to the acting unit
     if (id === 'autowin') {
       if (!devWinEnabled(this.params.debug)) return;
       this.closeMenu();
@@ -1348,14 +1378,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   private onPress(a: InputAction): void {
     if (this.inputLocked) return;
     if (this.mode === 'menu') {
-      if (a === 'menu' && this.menu) {
-        this.menu.setEnabled(false);
-        this.mode = 'look';
-        return;
-      }
+      if (a === 'menu' && this.menu) this.beginLook(); // the menu key looks around too (note 49)
       return;
     }
     if (this.mode === 'busy') return;
+    if (this.mode === 'look' && a === 'confirm') return this.endLook();
     if (a === 'up') this.moveCursor(0, -1);
     else if (a === 'down') this.moveCursor(0, 1);
     else if (a === 'left') this.moveCursor(-1, 0);
@@ -1369,6 +1396,80 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     if (this.mode === 'aim') this.updateAimPreview();
   }
 
+  // ---- looking around (notes 49, 51)
+
+  /** Look around: the menu hides completely, the cursor is free, and the camera can be moved by the arrows or by dragging. Ending it returns to the acting unit. */
+  private beginLook(): void {
+    if (this.mode !== 'menu' || !this.menu) return;
+    this.lookHelp = this.helpShown;
+    this.lookFrom ??= this.camGoal ?? { x: this.cameras.main.scrollX, y: this.cameras.main.scrollY };
+    this.menu.setEnabled(false).setVisible(false);
+    this.card?.setVisible(false);
+    this.mode = 'look';
+    this.setHelp(textOf('battle.hint.look'));
+  }
+
+  private endLook(): void {
+    if (this.mode !== 'look') return;
+    const u = this.heroUnit as Unit;
+    const menu = this.menu;
+    menu?.setVisible(true);
+    this.card?.setVisible(true);
+    // The menu listens for the same key press as this scene (A, B, the menu key): it takes input again only once this press is over, or it would act on the press that ended the look.
+    queueMicrotask(() => menu?.setEnabled(true));
+    this.mode = 'menu';
+    void this.snapBack();
+    this.setCursor(u.x, u.y);
+    this.setHelp(this.lookHelp || null);
+    this.lookHelp = null;
+  }
+
+  /** The camera goes back to where it was before the player looked around, so the acting unit is as framed as it was. */
+  private snapBack(): Promise<void> {
+    const from = this.lookFrom;
+    this.lookFrom = null;
+    if (!from) return Promise.resolve();
+    const cam = this.cameras.main;
+    const now = this.camGoal ?? { x: cam.scrollX, y: cam.scrollY };
+    if (Math.round(now.x) === from.x && Math.round(now.y) === from.y) return Promise.resolve();
+    return this.glide(from);
+  }
+
+  /** Dragging pans the map whenever the player is choosing: at a menu or aiming (not while a scene or a turn is playing). */
+  private canPan(): boolean {
+    return !this.inputLocked && !this.runner.running && ['menu', 'look', 'move', 'aim', 'itemTarget'].includes(this.mode);
+  }
+
+  private onPointerDown(p: Phaser.Input.Pointer): void {
+    this.drag = null;
+    if (this.inputLocked || p.y >= VIEW_H) return; // the info bar is not the map
+    const cam = this.cameras.main;
+    this.drag = { x: p.x, y: p.y, scroll: { x: cam.scrollX, y: cam.scrollY }, panning: false };
+  }
+
+  private onPointerMove(p: Phaser.Input.Pointer): void {
+    const d = this.drag;
+    if (!d || !p.isDown) return;
+    if (!d.panning) {
+      if (Math.hypot(p.x - d.x, p.y - d.y) < DRAG_PX) return;
+      if (!this.canPan()) return;
+      d.panning = true;
+      this.finishGlide(); // the player has the camera now
+      d.scroll = { x: this.cameras.main.scrollX, y: this.cameras.main.scrollY };
+      if (this.mode === 'menu') this.beginLook(); // the menu hides while the map is being looked at
+    }
+    const maxX = Math.max(0, this.state.width * TILE - NATIVE_WIDTH);
+    const maxY = Math.max(0, this.state.height * TILE + GRID_Y - VIEW_H);
+    this.cameras.main.setScroll(Phaser.Math.Clamp(Math.round(d.scroll.x - (p.x - d.x)), 0, maxX), Phaser.Math.Clamp(Math.round(d.scroll.y - (p.y - d.y)), 0, maxY));
+    this.camGoal = null;
+  }
+
+  private onPointerUp(p: Phaser.Input.Pointer): void {
+    const d = this.drag;
+    this.drag = null;
+    if (d && !d.panning) this.onTap(p); // a press that never moved is a tap
+  }
+
   private onTap(p: Phaser.Input.Pointer): void {
     if (this.inputLocked) return;
     if (p.y >= VIEW_H) return; // the info bar is not the map
@@ -1377,7 +1478,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const y = Math.floor((w.y - GRID_Y) / TILE);
     if (x < 0 || y < 0 || x >= this.state.width || y >= this.state.height) return;
     if (this.mode === 'busy') return;
-    if (this.mode === 'menu') {
+    if (this.mode === 'look' && x === this.heroUnit?.x && y === this.heroUnit?.y) return this.endLook(); // tap the acting unit to go back
+    if (this.mode === 'menu' || this.mode === 'look') {
       this.setCursor(x, y);
       return;
     }
@@ -1389,12 +1491,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   }
 
   private cancelCursor(): void {
-    const u = this.heroUnit as Unit;
-    if (this.mode === 'look') {
-      this.mode = 'menu';
-      this.menu?.setEnabled(true);
-      this.setCursor(u.x, u.y);
-    } else if (this.mode === 'move') this.openCommand(this.cmdIndex);
+    if (this.mode === 'look') this.endLook();
+    else if (this.mode === 'move') this.openCommand(this.cmdIndex);
     else if (this.mode === 'aim') {
       this.clearOverlays();
       this.openAbilities();
