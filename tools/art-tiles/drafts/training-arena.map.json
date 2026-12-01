@@ -1,0 +1,94 @@
+{
+  "id": "training-arena",
+  "name": "Training arena (draft)",
+  "status": "draft: not an encounter and not loaded by the game; tools/art-tiles/arena.py writes it",
+  "about": "A small bare practice paddock behind Ishetar's tavern, where the party fights wooden training dummies (the user's design).",
+  "legend": {
+    "=": "path",
+    ".": "grass",
+    "F": "fence",
+    "B": "hayBale",
+    "A": "fenceRingA",
+    "Z": "fenceRingB"
+  },
+  "terrain": [
+    {
+      "id": "hayBale",
+      "kind": "rough",
+      "defense": 1,
+      "label": "Hay bale",
+      "tile": "hayBale"
+    },
+    {
+      "id": "fenceRingA",
+      "kind": "blocked",
+      "label": "Fence",
+      "tile": "fenceRingA"
+    },
+    {
+      "id": "fenceRingB",
+      "kind": "blocked",
+      "label": "Fence",
+      "tile": "fenceRingB"
+    }
+  ],
+  "cloneOf": {
+    "hayBale": "logW",
+    "fenceRingA": "fence",
+    "fenceRingB": "fence"
+  },
+  "rows": [
+    "AZAZA==ZAZAZ",
+    "Z==========A",
+    "A==========Z",
+    "Z==========A",
+    "A==========Z",
+    "Z=B===F====A",
+    "A========B=Z",
+    "Z===F==..==A",
+    "A======...=Z",
+    "Z==========A",
+    "A==========Z",
+    "ZAZAZAZAZAZA"
+  ],
+  "heroStarts": [
+    {
+      "x": 5,
+      "y": 9
+    },
+    {
+      "x": 6,
+      "y": 9
+    },
+    {
+      "x": 5,
+      "y": 10
+    },
+    {
+      "x": 6,
+      "y": 10
+    },
+    {
+      "x": 4,
+      "y": 10
+    }
+  ],
+  "dummyStarts": [
+    {
+      "x": 6,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 8,
+      "y": 2
+    }
+  ],
+  "spawn": {
+    "x": 5,
+    "y": 0
+  }
+}
