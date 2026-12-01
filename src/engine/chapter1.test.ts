@@ -153,8 +153,9 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     // the east guard stands IN the east gate's opening (the wall's gap is at 26,12) in every set, and Sombra stands in front of the library (notes 1, 15)
     const where = (id: string) => c.maps['ishetar-town'].entities.find((e) => e.id === id)!.at;
     expect(where('guard-east')).toEqual({ x: 25, y: 12 });
-    expect(where('sombra-library')).toEqual({ x: 16, y: 6 });
+    expect(where('sombra-library')).toEqual({ x: 17, y: 6 }); // in front of the library door (note 43)
     expect(shown('quetzi-bakery')).toBe(false);
+    expect(shown('quetzi-bakery-healed')).toBe(false);
     // Rowena's history first, then she notices the hero (note 2)
     said.length = 0;
     await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'rowena-start' });
@@ -295,10 +296,12 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
 
     // 8. back in Ishetar with Quetzi (1B): Rowena, the heroes at the well, Sombra opens the den
     expect(shown('meris')).toBe(false); // Meris is in set 2 only
-    expect(shown('quetzi-bakery')).toBe(true); // Quetzi's sprite stands at the bakery from set 3, silent
+    expect(shown('quetzi-bakery')).toBe(true); // Quetzi rests at the bakery from set 3, lying down (note 54)
+    expect(shown('quetzi-bakery-healed')).toBe(false);
+    expect(c.maps['ishetar-town'].entities.find((e) => e.id === 'quetzi-bakery')).toMatchObject({ at: { x: 9, y: 10 }, pose: 'lying' });
     said.length = 0;
     await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'quetzi-bakery' });
-    expect(said).toEqual([]);
+    expect(saidHas('Quetzi is resting. She feels cold to the touch')).toBe(true);
     for (const [id, line] of [
       ['rowena-start', 'Azzana has her heating up in the bakery.'],
       ['baker', 'the poor dear still says she\'s cold'],
@@ -367,7 +370,11 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     // 11. Ishetar at the end of the chapter: ch1_done, the original's last lines
     expect(warps.at(-1)).toBe(spotAt('north-gate')); // every arrival from the world map lands at the north gate (note 38)
     expect(session.flags).toMatchObject({ ch1_done: true });
-    expect(shown('quetzi-bakery')).toBe(true);
+    expect(shown('quetzi-bakery')).toBe(false); // healed and standing (note 56)
+    expect(shown('quetzi-bakery-healed')).toBe(true);
+    said.length = 0;
+    await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'quetzi-bakery-healed' });
+    expect(saidHas("I'm finally starting to feel warm again")).toBe(true);
     expect(shown('hero-vicas-0') && shown('hero-azrael-1') && shown('hero-thump-2') && shown('hero-rooker-3')).toBe(true);
     for (const [id, line] of [
       ['rowena-start', "Rest now, heroes. You've earned it."],

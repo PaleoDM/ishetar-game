@@ -1,0 +1,19 @@
+[
+  {
+    "id": "c1-quetzi-resting",
+    "lines": [
+      {
+        "text": "Quetzi is resting. She feels cold to the touch, but you still feel some fight left in her."
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-healed",
+    "lines": [
+      {
+        "speaker": "quetzi",
+        "text": "Oh yes, I'm finally starting to feel warm again. Thank you heroes..."
+      }
+    ]
+  }
+]

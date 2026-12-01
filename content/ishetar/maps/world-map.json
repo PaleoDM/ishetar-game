@@ -49,7 +49,7 @@
       "art": "quetzi-ruins",
       "at": {
         "x": 5,
-        "y": 3
+        "y": 6
       }
     },
     {
@@ -92,7 +92,7 @@
       "id": "shrine",
       "at": {
         "x": 5,
-        "y": 3
+        "y": 6
       }
     },
     {
@@ -134,7 +134,7 @@
     },
     "shrine-front": {
       "x": 5,
-      "y": 4,
+      "y": 7,
       "facing": "up"
     },
     "red-vale-back": {

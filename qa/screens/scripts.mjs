@@ -599,7 +599,7 @@ export const scripts = {
     if (await active(s, 'Battle')) throw new Error('the sealed den started a battle in 1A');
 
     // ---- Quetzi's Shrine
-    const steps = await walk(s, { to: [5, 3] }, { label: "the walk onto Quetzi's ruins", maxTaps: 120 });
+    const steps = await walk(s, { to: [5, 6] }, { label: "the walk onto Quetzi's ruins", maxTaps: 120 });
     if (steps !== 'busy') throw new Error(`the shrine ruins did not start the shrine scene (${steps})`);
     await s.until(`${FIELD}.ui === true || window.game.scene.isActive('Battle')`, { what: 'the shrine arrival' });
     await s.advance(3500);
@@ -617,7 +617,7 @@ export const scripts = {
     await s.advance(3500);
     await s.shot('21-rowena-quetzi');
     await talkThrough(s, 'Lady Rowena (1B)');
-    needTalk(await walkOn(s, { talk: [16, 6] }, { label: 'the walk to Sombra', maxTaps: 80 }), 'tapping Sombra did nothing');
+    needTalk(await walkOn(s, { talk: [17, 6] }, { label: 'the walk to Sombra', maxTaps: 80 }), 'tapping Sombra did nothing');
     await s.until(`${FIELD}.ui === true`, { what: "Sombra's 1B line" });
     await s.advance(3500);
     await s.shot('22-sombra-hellhounds');

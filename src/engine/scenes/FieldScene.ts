@@ -299,6 +299,11 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
       const img = this.add.image(px, py, objectArt(v.def.art).key).setOrigin(0.5, 1);
       return img.setDepth(this.entityDepth(v, img.y));
     }
+    if (v.def.pose === 'lying') {
+      // On its side, centred in its square (note 54), like the original's knocked-out sprites (setAngle(90)).
+      const lying = this.add.sprite(px, py - TILE / 2, mapKey(v.def.art), mapFrameIndex(this.frameName(v.facing, 0))).setOrigin(0.5, 0.5).setAngle(90);
+      return lying.setDepth(this.entityDepth(v, py));
+    }
     const spr = this.add.sprite(px, py, mapKey(v.def.art), mapFrameIndex(this.frameName(v.facing, 0))).setOrigin(0.5, 1);
     return spr.setDepth(this.entityDepth(v, spr.y));
   }
@@ -465,7 +470,8 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
       return;
     }
     if (!this.canAct) return;
-    if (a === 'menu') void this.lockUi(() => openPauseMenu(this.menuHost()));
+    // The menu key opens the field menu; so does Escape (cancel) with nothing open, as in the original (note 44).
+    if (a === 'menu' || a === 'cancel') void this.lockUi(() => openPauseMenu(this.menuHost()));
     else if (a === 'confirm' && !this.moving) {
       const d = DIR_VEC[this.facing];
       void this.interact(this.tx + d.x, this.ty + d.y);
@@ -514,6 +520,8 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     // The NPC who is talking: a service they open (the blacksmith, the relearner) speaks in their voice.
     this.talkingTo = v.def.kind === 'npc' ? (v.def.npc ?? null) : null;
     this.talkingEntity = v.def.id;
+    // Every NPC turns to face the hero when talked to (note 45), unless it says not to or is lying down.
+    if (v.def.kind === 'npc' && v.def.faceOnTalk !== false && v.def.pose !== 'lying') this.faceEntity(v.def.id, 'player');
     try {
       await this.fire({ on: 'interact', map: this.map.id, entity: v.def.id });
     } finally {

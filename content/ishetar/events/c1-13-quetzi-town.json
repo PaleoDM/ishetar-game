@@ -1,0 +1,30 @@
+[
+  {
+    "id": "c1-quetzi-resting-talk",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "quetzi-bakery"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-resting"
+      }
+    ]
+  },
+  {
+    "id": "c1-quetzi-healed-talk",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "quetzi-bakery-healed"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c1-quetzi-healed"
+      }
+    ]
+  }
+]

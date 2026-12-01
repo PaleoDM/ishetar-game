@@ -610,6 +610,10 @@ export interface MapEntity {
   when?: Condition;
   /** Idle animation: 'step' alternates walk frames (monster packs), 'sway' turns slowly (NPCs), 'none'. */
   idle: 'step' | 'sway' | 'none';
+  /** 'lying' draws the sprite on its side (asleep, knocked out, resting). */
+  pose: 'upright' | 'lying';
+  /** Turns to face the hero when talked to (default true; false for statues and sleepers). */
+  faceOnTalk: boolean;
 }
 
 /** Rows that replace part of the map while a condition holds (hub stages: D-055 one hub that changes). */

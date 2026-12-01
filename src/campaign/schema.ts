@@ -582,6 +582,10 @@ const EntitySchema = z.strictObject({
   solid: z.boolean().default(true),
   when: ConditionExpr.optional(),
   idle: z.enum(['step', 'sway', 'none']).optional(),
+  /** 'lying' draws the sprite on its side: asleep, knocked out or resting (note 54). */
+  pose: z.enum(['upright', 'lying']).default('upright'),
+  /** An NPC turns to face the hero when talked to, unless this is false (a statue, a sleeper). Note 45. */
+  faceOnTalk: z.boolean().default(true),
 });
 
 /**

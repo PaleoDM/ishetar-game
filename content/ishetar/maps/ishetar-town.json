@@ -100,7 +100,7 @@
       "id": "sombra-library",
       "kind": "npc",
       "at": {
-        "x": 16,
+        "x": 17,
         "y": 6
       },
       "facing": "down",
@@ -281,12 +281,33 @@
       "kind": "npc",
       "npc": "quetzi",
       "at": {
-        "x": 10,
+        "x": 9,
         "y": 10
       },
       "facing": "left",
       "when": {
-        "flag": "oracle_cleared"
+        "all": [
+          {
+            "flag": "oracle_cleared"
+          },
+          {
+            "notFlag": "ch1_done"
+          }
+        ]
+      },
+      "pose": "lying"
+    },
+    {
+      "id": "quetzi-bakery-healed",
+      "kind": "npc",
+      "npc": "quetzi",
+      "at": {
+        "x": 9,
+        "y": 10
+      },
+      "facing": "left",
+      "when": {
+        "flag": "ch1_done"
       }
     },
     {
