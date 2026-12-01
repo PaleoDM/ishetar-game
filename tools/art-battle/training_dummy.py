@@ -1,0 +1,384 @@
+"""The training dummies' attack-scene sprite (96x96), pass 1: THE FRONT-FACING DESIGN ONLY (D-059). One standing frame
+per prop, the wooden body straight on, as the approved map sprite's down A (tools/art-map/mon_training_dummy.py) is.
+No attack or rigged frames until the user approves the design; those will turn it to face the heroes as the ogres do.
+
+  training-dummy-sword   a sword held straight up in its right hand (Sword Slash)
+  training-dummy-bow     a bow held upright in its left hand (Bow Shot)
+  training-dummy-hat     a pointed mage hat (the Ogre Shaman's spells: Arcane Bolt, Hold, Shatter)
+  (bare)                 the shared body, not used in the game
+
+The design is the approved map sprite's: a burlap sack for a head, stuffed round and tied off at the neck with a cord,
+no face; a trunk of straw bound at the waist, its stalks splaying out under the cord; a wooden crossbar for arms,
+behind the trunk, with a tuft of straw bound to each end for a hand; two skinny wooden legs on little feet. Its 14
+colours are the map sprite's, unchanged. The user has no concept art for the dummy, so the map sprite leads.
+
+Shining Force II's battle sprites give only the scale and the stance (D-172): the Death Archer (enemies/death-archer.png,
+battle frame 0: a slim figure about 53 px tall on skinny legs) for the body's height, its narrow frame and its legs,
+and the Zombie (enemies/zombie.png, battle frame 0: about 56 px tall, its arms held stiffly out to both sides) for the
+arms.
+
+Method: ch1_kit.py, as the ogres (ch1_ogre_club.py): every mass is a polygon whose points are chosen by hand, filled
+flat in one tone; the lit and shaded masses are hand-placed shapes; the creases, stalks, grain and seams are hand-drawn
+lines; the hands, the knot and the knee pegs are keyed patches typed by hand; each part is laid over the ones behind
+it with its own ink ring (ch1_imp.over), and the silhouette gets SF2's 1 px outline and the drop shadow at the end.
+Nothing is shaded by formula or filled with texture.
+
+    python3 -I training_dummy.py                  # writes out/ch1-training-dummy-front-battle.png (bare, sword, bow, hat)
+    python3 -I training_dummy.py sword 30 10 70 60   # ruled ASCII of a box of one design
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.dont_write_bytecode = True
+sys.path.insert(0, HERE)
+import bgrid as B  # noqa: E402
+import ch1_kit as C  # noqa: E402
+from ch1_imp import over, polyline  # noqa: E402
+
+# The approved map sprite's palette, unchanged (tools/art-map/mon_training_dummy.py): ink; burlap C c (its shade is
+# the wood's mid W); straw Y y Z; wood W w V (also the cords); steel M E (E is the shared white: the blade's edge,
+# the bowstring); the hat H h k.
+PAL = {
+    "#": 0x000000,
+    "C": 0xC0A070, "c": 0xE8D0A0,
+    "Y": 0xD8A830, "y": 0xF8E070, "Z": 0xA07018,
+    "W": 0x986028, "w": 0xC88848, "V": 0x603818,
+    "M": 0x9098A8, "E": 0xF0F0F8,
+    "H": 0x7050A8, "h": 0xA080D0, "k": 0x483070,
+}
+# the size and stance references, shown beside ours (an original design on the approved map sprite, not a reskin)
+REF_FRAMES = {k: (C.ENEMIES + "death-archer", 0) for k in ("bare", "sword", "bow", "hat")}
+KINDS = ["bare", "sword", "bow", "hat"]
+ART_ID = {"bare": "training-dummy", "sword": "training-dummy-sword", "bow": "training-dummy-bow", "hat": "training-dummy-hat"}
+
+
+def part(pts, tone, shapes=(), lines=()):
+    """One part on its own grid: its outline's points chosen by hand, filled flat; then hand-placed shapes, each
+    (key, points), filled inside it, and hand-drawn lines, each (key, points), kept inside it."""
+    g = B.new()
+    body = B.poly_pts(pts)
+    B.fill(g, body, tone)
+    for k, p in shapes:
+        B.fill(g, B.poly_pts(p) & body, k)
+    keys = set(PAL) - {"#"}
+    for k, ln in lines:
+        polyline(g, ln, k, where=keys | {"#"})
+    return g
+
+
+def mirror_x(pts):
+    """Points mirrored about the body's axis (x 47.5), for the second of a pair."""
+    return [(95 - x, y) for x, y in pts]
+
+
+# ================================================================ the body (straight on; the axis is x 47.5)
+# The head: a burlap sack stuffed round, 15 across and 14 tall, lit on its upper left, shaded down its right side and
+# under its swell; a stitched seam down its right side, as on the map sprite; the cloth gathered into creases where
+# the cord pulls it in at the neck.
+HEAD = [(44, 34), (51, 34), (54, 36), (56, 39), (56, 44), (54, 46), (52, 48), (43, 48), (41, 46), (39, 44), (39, 39),
+        (41, 36)]
+HEAD_SHAPES = [("c", [(44, 34), (49, 34), (46, 36), (43, 38), (41, 42), (40, 45), (39, 44), (39, 39), (41, 36)]),
+               ("W", [(55, 38), (56, 44), (54, 46), (52, 48), (47, 48), (51, 46), (53, 43), (54, 40)]),
+               ("W", [(42, 46), (52, 45), (52, 48), (43, 48)])]   # the gathered neck, in the swell's shadow
+HEAD_LINES = [("W", [(51, 35), (52, 37), (53, 40), (53, 43), (52, 45)]),                           # the seam's fold
+              ("#", [(52, 36), (53, 36)]), ("#", [(53, 39), (54, 39)]), ("#", [(53, 42), (54, 42)]),  # its stitches
+              ("C", [(44, 46), (45, 47)]), ("V", [(45, 46), (46, 47)]),                              # the gathers,
+              ("C", [(48, 45), (48, 47)]), ("V", [(49, 45), (49, 47)]),                              # pulled in to
+              ("V", [(51, 46), (50, 47)])]                                                           # the cord
+# The cord at the neck: a band tied off in a knot on the viewer's right, two short ends hanging from it.
+CORD = [(42, 48), (53, 48), (53, 51), (42, 51)]
+CORD_SHAPES = [("w", [(42, 48), (53, 48), (53, 49), (42, 49)]), ("V", [(42, 50), (53, 50), (53, 51), (42, 51)])]
+KNOT = """
+.WWw.
+WwwWV
+VWWVV
+.V.V.
+.W.W.
+.V.V.
+"""
+KNOT_AT = (51, 48)
+# The trunk: a bundle of straw, broad at the chest, drawn in at the waist by a cord, its stalks splaying out below.
+TRUNK = [(42, 52), (53, 52), (57, 54), (58, 59), (56, 63), (54, 65), (41, 65), (39, 63), (37, 59), (38, 54)]
+TRUNK_SHAPES = [("y", [(42, 52), (46, 52), (42, 55), (40, 59), (40, 63), (39, 63), (37, 59), (38, 54)]),
+                ("Z", [(56, 54), (58, 59), (56, 63), (54, 65), (52, 65), (55, 61), (55, 57)])]
+# the stalks in bundles, following the chest's swell: an ink parting between bundles, each bundle lit along its left
+# (the crest) and shaded along its right
+TRUNK_LINES = [("#", [(43, 54), (42, 58), (43, 63)]), ("#", [(47, 53), (47, 63)]), ("#", [(51, 53), (52, 58), (51, 63)]),
+               ("#", [(55, 55), (56, 58), (55, 62)]),
+               ("y", [(44, 54), (43, 58), (44, 63)]), ("y", [(48, 53), (48, 63)]), ("y", [(52, 53), (53, 58), (52, 63)]),
+               ("Z", [(42, 54), (41, 58), (42, 63)]), ("Z", [(46, 53), (46, 63)]), ("Z", [(50, 53), (51, 58), (50, 63)]),
+               ("Z", [(54, 54), (55, 58), (54, 62)]), ("#", [(45, 56), (45, 57)]), ("#", [(49, 59), (49, 60)])]
+WAIST = [(40, 64), (55, 64), (55, 67), (40, 67)]
+WAIST_SHAPES = [("w", [(40, 64), (55, 64), (55, 65), (40, 65)]), ("V", [(40, 66), (55, 66), (55, 67), (40, 67)])]
+WAIST_KNOT = """
+WwW
+VWV
+.V.
+"""
+WAIST_KNOT_AT = (51, 64)
+# Under the waist cord the stalks fan out, their ends ragged: each stalk a hand-drawn line, lit or in shade.
+SPLAY = [(41, 67), (54, 67), (57, 70), (59, 74), (55, 73), (52, 75), (49, 73), (46, 75), (43, 73), (40, 75), (36, 74),
+         (38, 70)]
+SPLAY_SHAPES = [("Z", [(52, 70), (57, 70), (59, 74), (55, 73), (52, 75)])]
+SPLAY_LINES = [("y", [(42, 68), (38, 73)]), ("Z", [(44, 68), (42, 73)]), ("y", [(46, 68), (45, 74)]),
+               ("Z", [(48, 68), (48, 72)]), ("y", [(50, 68), (51, 73)]), ("Z", [(52, 68), (54, 72)]),
+               ("#", [(47, 69), (47, 73)]), ("#", [(43, 69), (41, 72)]), ("#", [(51, 69), (53, 73)])]
+
+# The legs: two skinny wooden poles, splayed a little, lit down their left edge and shaded down their right, a
+# wooden peg through each knee, little wooden feet turned out.
+LEG_L = [(43, 72), (46, 72), (44, 86), (41, 86)]
+LEG_L_SHAPES = [("w", [(43, 72), (44, 72), (42, 86), (41, 86)]), ("V", [(45, 72), (46, 72), (44, 86), (43, 86)])]
+PEG = """
+.VV.
+VwWV
+VWWV
+.VV.
+"""
+FOOT_L = """
+..WWWW
+.wwWWV
+wWWWVV
+"""
+FOOT_L_AT = (36, 85)
+FOOT_R = """
+WWWW..
+wWWWW.
+wWWWVV
+"""
+FOOT_R_AT = (54, 85)
+
+# The arms: a wooden crossbar through the shoulders, behind the trunk, held straight out as the Zombie's arms are,
+# lit along its top, shaded along its underside, its grain drawn in; a cord binds a tuft of straw to each end, the
+# stalks fanning out like open fingers (lit tips, shaded roots, ink between them).
+BAR = [(21, 53), (74, 53), (74, 57), (21, 57)]
+BAR_SHAPES = [("w", [(21, 53), (74, 53), (74, 54), (21, 54)]), ("V", [(21, 57), (74, 57), (74, 58), (21, 58)])]
+BAR_LINES = [("V", [(25, 55), (31, 55)]), ("V", [(64, 55), (70, 56)]), ("w", [(28, 56), (33, 56)]),
+             ("w", [(62, 55), (66, 55)]), ("V", [(35, 54), (36, 54)])]
+HAND_L = """
+y.....y....
+Yy...yY....
+.YZ.yYZ.WW.
+..YyYZYWwWW
+yYYYYZZWWWV
+ZZYYZZZWWVV
+..ZYZZZWVVV
+.ZZ.ZZ..VV.
+Z.....Z....
+"""
+HAND_L_AT = (12, 50)
+
+
+def hand_r():
+    """The right hand: the left one mirrored, its light kept on the upper left."""
+    rows = [r[::-1] for r in HAND_L.strip("\n").split("\n")]
+    swap = {"w": "W", "W": "w"}
+    rows = ["".join(swap.get(c, c) if i < 4 else c for i, c in enumerate(r)) for r in rows]
+    return "\n" + "\n".join(rows) + "\n"
+
+
+HAND_R_AT = (95 - 12 - 10, 50)
+
+
+# ---- the hand-placed marks that break the flat masses (SF2 has no large flat areas): each a short stroke placed by
+# hand, drawn a step darker than what it lies on (lit -> mid -> shade), so it reads on every part of a volume.
+DARKER = {"c": "C", "C": "W", "W": "V", "w": "W", "y": "Y", "Y": "Z", "h": "H", "H": "k"}
+# the sack's burlap: the weave's threads as short dashes in staggered courses, bending down at the sides with its
+# roundness; kept off any pair that could read as eyes (no two dashes side by side in the middle of the face)
+WEAVE = [((45, 35), (46, 35)),
+         ((42, 37), (43, 37)), ((51, 37), (52, 37)),
+         ((40, 40), (40, 41)), ((47, 39), (48, 39)), ((55, 40), (55, 41)),
+         ((43, 43), (44, 43))]
+# the folds the cord pulls into the sack: rising from the gathered neck and fading out up its swell
+FOLDS = [((43, 46), (41, 42)), ((46, 46), (45, 41)), ((49, 46), (50, 41)), ((51, 45), (53, 43))]
+# the wood's grain: along the bar, down the legs
+GRAIN = [((23, 55), (28, 55)), ((32, 56), (37, 56)), ((25, 56), (27, 56)), ((58, 55), (62, 55)), ((66, 56), (71, 56)),
+         ((63, 56), (64, 56)), ((69, 54), (71, 54)), ((24, 54), (26, 54)), ((30, 54), (31, 54)), ((60, 54), (61, 54)),
+         ((65, 54), (66, 54)), ((33, 55), (35, 55)), ((68, 55), (69, 55)), ((59, 56), (61, 56)),
+         ((44, 73), (44, 76)), ((42, 81), (42, 84)), ((51, 73), (51, 76)), ((53, 81), (53, 84))]
+# the straw: a few short stalks crossing the bundles and the splay
+STALKS = [((44, 57), (44, 59)), ((53, 55), (53, 56)), ((40, 60), (41, 61)), ((49, 61), (50, 62)),
+          ((39, 55), (39, 58)), ((41, 53), (41, 55)), ((38, 59), (39, 61)), ((45, 53), (45, 54)), ((49, 54), (49, 55)),
+          ((39, 70), (39, 71)), ((44, 70), (44, 71)), ((49, 70), (49, 71)), ((55, 70), (56, 71))]
+# the shared white (the grammar's specular, white the top of every ramp): a glint on the straw's lit crests, the bar's
+# top and the sack's lit cap, placed one by one
+GLINTS = [(40, 55), (44, 53), (48, 54), (52, 54), (41, 69), (46, 69), (29, 53), (64, 53), (42, 35)]
+
+
+def marks(g, segs, table=DARKER):
+    for (a, b) in segs:
+        for x, y in B.line_pts(a[0], a[1], b[0], b[1]):
+            if B.inside(x, y) and g[y][x] in table:
+                g[y][x] = table[g[y][x]]
+    return g
+
+
+def legs(g, lifted=None):
+    over(g, part(LEG_L, "W", LEG_L_SHAPES))
+    right = mirror_x(LEG_L)
+    over(g, part(right, "W", [("w", mirror_x([(46, 72), (45, 72), (43, 86), (44, 86)])),
+                              ("V", mirror_x([(43, 72), (42, 72), (41, 86), (42, 86)]))]))
+    C.patch(g, 41, 77, PEG)
+    C.patch(g, 51, 77, PEG)
+    C.patch(g, FOOT_L_AT[0], FOOT_L_AT[1], FOOT_L)
+    C.patch(g, FOOT_R_AT[0], FOOT_R_AT[1], FOOT_R)
+    return g
+
+
+def arms(g):
+    over(g, part(BAR, "W", BAR_SHAPES, BAR_LINES))
+    C.patch(g, HAND_L_AT[0], HAND_L_AT[1], HAND_L)
+    C.patch(g, HAND_R_AT[0], HAND_R_AT[1], hand_r())
+    return g
+
+
+def body():
+    """The bare dummy: the bar and the legs behind, the straw trunk, the splay, the waist cord, the head, the cord."""
+    g = B.new()
+    arms(g)
+    legs(g)
+    over(g, part(SPLAY, "Y", SPLAY_SHAPES, SPLAY_LINES))
+    over(g, part(TRUNK, "Y", TRUNK_SHAPES, TRUNK_LINES))
+    over(g, part(WAIST, "W", WAIST_SHAPES))
+    C.patch(g, WAIST_KNOT_AT[0], WAIST_KNOT_AT[1], WAIST_KNOT)
+    over(g, part(HEAD, "C", HEAD_SHAPES, HEAD_LINES))
+    over(g, part(CORD, "W", CORD_SHAPES))
+    C.patch(g, KNOT_AT[0], KNOT_AT[1], KNOT)
+    marks(g, WEAVE + FOLDS + GRAIN + STALKS)
+    for x, y in GLINTS:
+        if g[y][x] in "cyw":
+            g[y][x] = "E"
+    return g
+
+
+# ================================================================ the three props
+# A fist: the straw hand closed around a grip (the sword's, the bow's), bound to the bar's end by the same cord; the
+# stalks wrap the grip, their ends sticking out above and below it. The grip runs up and down through column 4.
+FIST_L = """
+.yY.Yy.....
+yYYZYYyWW..
+YyYZYyYWwWW
+YYYZYYZWWWV
+yYY.YYZWWVV
+ZYZ.ZZZWVVV
+.ZZ.ZZ.VVV.
+Z.Z...Z....
+"""
+FIST_L_AT = (12, 50)
+
+
+def fist_r():
+    """The left hand's fist: the right one mirrored, its cord's light kept on the upper left."""
+    rows = [r[::-1] for r in FIST_L.strip("\n").split("\n")]
+    swap = {"w": "W", "W": "w"}
+    rows = ["".join(swap.get(c, c) if i < 4 else c for i, c in enumerate(r)) for r in rows]
+    return "\n" + "\n".join(rows) + "\n"
+
+
+FIST_R_AT = HAND_R_AT
+
+# The sword: a plain steel blade held straight up, its lit half on the left of a fuller, a wooden crossguard over the fist,
+# the wooden grip through the straw, a round wooden pommel under it.
+BLADE = [(14, 18), (16, 12), (17, 12), (19, 18), (19, 48), (14, 48)]
+BLADE_SHAPES = [("E", [(14, 18), (16, 12), (16, 48), (14, 48)])]
+BLADE_LINES = [("#", [(16, 19), (16, 45)])]   # a fuller down the middle
+POINT = """
+__E__
+__EM_
+_EEM_
+_EEM_
+EEEMM
+EEEMM
+EEMMM
+"""
+GUARD = [(10, 48), (23, 48), (23, 51), (10, 51)]
+GUARD_SHAPES = [("w", [(10, 48), (23, 48), (23, 49), (10, 49)]), ("V", [(10, 50), (23, 50), (23, 51), (10, 51)])]
+POMMEL = """
+.wW.
+wWWV
+.VV.
+"""
+POMMEL_AT = (14, 58)
+
+
+def sword(g):
+    blade = part(BLADE, "M", BLADE_SHAPES, BLADE_LINES)
+    C.patch(blade, 14, 12, POINT)
+    over(g, blade)
+    over(g, part(GUARD, "W", GUARD_SHAPES))
+    over(g, part([(15, 51), (18, 51), (18, 58), (15, 58)], "W", [("V", [(17, 51), (18, 51), (18, 58), (17, 58)])]))
+    C.patch(g, POMMEL_AT[0], POMMEL_AT[1], POMMEL)
+    C.patch(g, FIST_L_AT[0], FIST_L_AT[1], FIST_L)
+    return g
+
+
+# The bow: a wooden bow held upright, its back bowing out away from the body, its limbs lit along their left edge;
+# the string a straight pale line on the inner side; little nocks at the tips. The fist closes over the grip.
+BOW_BACK = [(77, 26), (80, 28), (82, 32), (83, 38), (83, 44), (82, 50), (82, 57), (83, 63), (83, 69), (82, 75),
+            (80, 79), (77, 81)]
+
+
+def bow(g):
+    lay = B.new()
+    polyline(lay, BOW_BACK, "W")
+    polyline(lay, [(x - 1, y) for x, y in BOW_BACK[1:-1]], "w")
+    polyline(lay, [(x + 1, y) for x, y in BOW_BACK[2:-2]], "V")
+    B.line(lay, 76, 27, 76, 80, "E")
+    C.patch(lay, 75, 25, "VW\n")
+    C.patch(lay, 75, 81, "VW\n")
+    over(g, lay)
+    C.patch(g, FIST_R_AT[0], FIST_R_AT[1], fist_r())
+    return g
+
+
+# The hat: a tall violet cone pulled down on the sack to a broad brim, the cone's upper third bent over and drooping
+# to the viewer's left, as the map sprite's tip flops; lit down its left, shaded down its right; a crease at the bend.
+BRIM = [(36, 37), (59, 37), (62, 38), (62, 40), (58, 41), (37, 41), (33, 40), (33, 38)]
+BRIM_SHAPES = [("h", [(36, 37), (59, 37), (60, 38), (35, 38)]), ("k", [(33, 40), (62, 40), (58, 41), (37, 41)])]
+CONE = [(40, 38), (55, 38), (53, 32), (51, 26), (49, 22), (46, 19), (42, 18), (38, 19), (35, 21), (33, 24), (34, 25),
+        (37, 23), (41, 22), (43, 24), (42, 30)]
+CONE_SHAPES = [("h", [(40, 38), (44, 38), (45, 30), (44, 25), (42, 22), (41, 22), (43, 24), (42, 30)]),
+               ("k", [(51, 38), (55, 38), (53, 32), (51, 26), (49, 22), (49, 27), (51, 33)]),
+               ("h", [(42, 18), (46, 19), (40, 20), (36, 22), (35, 21), (38, 19)])]
+CONE_LINES = [("#", [(41, 22), (44, 21), (47, 22)]), ("k", [(36, 23), (40, 22)])]
+
+
+# the cloth's creases, by hand: down the cone from the bend, and the brim's soft ripples along its front
+HAT_FOLDS = [((46, 37), (47, 28)), ((49, 37), (50, 31)), ((44, 33), (44, 28)), ((39, 21), (42, 20)),
+             ((37, 39), (39, 39)), ((43, 39), (45, 39)), ((49, 39), (51, 39)), ((55, 39), (57, 39)),
+             ((41, 38), (42, 38)), ((53, 38), (54, 38))]
+
+
+def hat(g):
+    over(g, part(CONE, "H", CONE_SHAPES, CONE_LINES))
+    over(g, part(BRIM, "H", BRIM_SHAPES))
+    marks(g, HAT_FOLDS)
+    for x, y in [(41, 37), (38, 20), (42, 27)]:
+        if g[y][x] == "h":
+            g[y][x] = "E"
+    return g
+
+
+def finish(g):
+    B.outline(g, colour_only=True)
+    B.shadow(g, 88, [(33, 62), (31, 64), (31, 64), (34, 61)])
+    return g
+
+
+def design(kind):
+    g = body()
+    if kind == "sword":
+        sword(g)
+    elif kind == "bow":
+        bow(g)
+    elif kind == "hat":
+        hat(g)
+    return finish(g)
+
+
+def frames():
+    return {k: design(k) for k in KINDS}
+
+
+if __name__ == "__main__":
+    C.run("training-dummy-front", frames, PAL)

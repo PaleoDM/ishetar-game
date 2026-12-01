@@ -14,6 +14,9 @@ Monster drafts (a PM-tier call, run of 2026-11-28): every mon_*.py module is exp
 content/ishetar/monsters.json uses (MONSTERS below), and the Shrine Road cave-mouth object to
 sprites/cave-mouth-object.json. Modules are imported read-only.
 
+The training arena's dummies (mon_training_dummy.py; the user approved the front): training-dummy-sword, -bow and -hat.
+They are exported but not wired (no catalog entry, no sprites.ts import); the bare body is not exported.
+
 Chapter 1 (Q-29, D-169, D-171): the user-approved ch1_<id>.py sprites replace the drafts for the lemure, imp, spined devil,
 death dog, hell hound, divine wisp and the club ogre (art id `ogre`), and add ogre-crossbow, ogre-mage, divine-wisp-dark,
 Vessan, Meris and Quetzi (pass A); Pelor's statue goes to sprites/pelor-statue-object.json (the town shrine's object).
@@ -119,6 +122,10 @@ def main():
     for mod, art_id, pal in CH1_EXTRA:
         m = importlib.import_module(mod)
         sprites.append(sprite(art_id, m.build(), getattr(m, pal), "tools/art-map/%s.py%s" % (mod, ", DARK_PAL" if pal == "DARK_PAL" else "")))
+    # the training arena's wooden dummies (one body, three props; the bare body is the shared base and isn't exported)
+    import mon_training_dummy as dummy
+    for kind in dummy.EXPORTED:
+        sprites.append(sprite(dummy.ART_ID[kind], dummy.build(kind), dummy.PAL, "tools/art-map/mon_training_dummy.py, %s" % kind))
     os.makedirs(DEST, exist_ok=True)
     for s in sprites:
         path = os.path.join(DEST, "%s-map.json" % s["id"])
