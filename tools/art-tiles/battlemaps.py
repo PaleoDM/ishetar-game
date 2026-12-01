@@ -1,6 +1,6 @@
 """Chapter 1's five battle maps (Q-36), built from the original game's grids (tools/original-ref/grids/*.json) and laid
 out by hand after its paintings, with the user's changes on top (story/chapter-1-playtest-notes.md 11, 12, 20, 23, 33,
-37). Writes the rows and legend of content/ishetar/encounters/<id>.json and keeps every other field as the content has it
+37, 52). Writes the rows and legend of content/ishetar/encounters/<id>.json and keeps every other field as the content has it
 (the units were placed from the original's grids in Q-36). Then checks each map: everyone stands on ground they can enter, every hero can walk to every enemy, and
 no enemy can reach a hero on its first turn (its move, 6, plus its longest reach).
 
@@ -15,6 +15,8 @@ How each map relates to the original's grid (the terrain-port check compares the
 - oracles-shrine (24 x 16): the original's columns rearranged so the shrine stands on the far side (note 23):
   ours 0..6 = original 0..6, ours 7..11 = original 16..20, ours 12..20 = original 7..15, ours 21..23 = original 21..23.
   Every row is the original's row.
+  Its ground is drawn as the painting's rocky cliff-top (note 52): the grass, flowers and ridge are copies of those
+  terrains (cliffGround, cliffScrub, cliffRock), and SHRINE_BRUSH names the grass squares that carry thick scrub.
 - hellhound-den (16 x 18): the original's rows 0..9, then two new rows like its row 10, then its rows 10..15
   (ours 12..17). The enemies keep their rows; the party moves down two with the mouth (note 33).
 - maple-tree (24 x 16): the original's grid cell for cell, except (22, 0), an open cell no one can reach inside the
@@ -45,6 +47,7 @@ for _y in range(2):
 # Phase 6 (note 42): the maple's crown in bands, its lower edge composed cell by cell, its roots, rocks, lantern, stones
 CHAR.update({"fieldGrass": "_", "fieldTree": "%"})  # Phase 6: the South Gate's field and its big trees
 CHAR.update({"sea": "^", "boulders": "+"})  # Phase 6: the shrine's sea, muted as the painting's
+CHAR.update({"cliffGround": "'", "cliffScrub": "*", "cliffRock": "/", "cliffBrush": "?"})  # note 52: the shrine's rocky cliff-top
 CHAR.update({"denArch06": "!", "denArch07": "@", "denArch08": "$", "denArch09": "&", "denArchW": "<", "denArchE": ">"})
 CHAR.update({"canopyShade": "Q", "mapleRocks": "U", "mapleLantern": "Y", "mapleStones": "Z", "mapleMeadow": ":",
              "mapleFlowers": ";"})
@@ -60,7 +63,8 @@ assert len(set(CHAR.values())) == len(CHAR), "one character per terrain id"
 # (kind, land effect, label): the art changes, the ground doesn't. check_clones() holds every map to it.
 CLONE_OF = {"sea": "water0", "boulders": "rock", "fieldGrass": "grass", "fieldTree": "thicket", "denArchW": "denWall", "denArchE": "denWall",
             "denArch06": "denFloor", "denArch07": "denFloor", "denArch08": "denFloor", "denArch09": "denFloor", "canopyShade": "canopy", "mapleRocks": "rock", "mapleLantern": "grass", "mapleStones": "grass",
-            "mapleMeadow": "grass", "mapleFlowers": "grassFlowers"}
+            "mapleMeadow": "grass", "mapleFlowers": "grassFlowers",
+            "cliffGround": "grass", "cliffScrub": "grassFlowers", "cliffRock": "ridge", "cliffBrush": "grass"}
 CLONE_OF.update({"mapleHem%02d" % _x: "canopy" for _x in list(range(0, 10)) + list(range(14, 24))})
 CLONE_OF.update({"mapleHang%02d" % _x: "canopy" for _x in (6, 16, 17)})
 CLONE_OF.update({"mapleRoots%02d" % _x: "roots" for _x in (9, 12, 13)})
@@ -152,6 +156,8 @@ def hunting_paths():
 
 
 # ================================================================ Quetzi's Shrine
+SHRINE_BRUSH = [(7, 2), (11, 1), (22, 2), (2, 13), (3, 14), (6, 15), (12, 15), (10, 14), (20, 14), (19, 15), (23, 11),
+                (0, 12)]
 SHRINE_COLS = list(range(0, 7)) + list(range(16, 21)) + list(range(7, 16)) + [21, 22, 23]
 
 
@@ -183,6 +189,12 @@ def quetzi_shrine():
     for (x, y) in [(4, 4), (9, 3), (6, 12), (13, 13), (20, 3), (8, 11), (3, 13), (22, 7)]:
         if g[y][x] == "grass":
             g[y][x] = "grassFlowers"
+    # note 52: the painting's rocky cliff-top, not a meadow (the same terrain on every square, drawn for this cliff)
+    g = [[{"grass": "cliffGround", "grassFlowers": "cliffScrub", "ridge": "cliffRock"}.get(t, t) for t in row] for row in g]
+    # its thick scrub, where the painting's grows: at the feet of the outcrops and beside the ruined walls
+    for (x, y) in SHRINE_BRUSH:
+        assert g[y][x] == "cliffGround", (x, y)
+        g[y][x] = "cliffBrush"
     mv = lambda p: {"x": newx[p["x"]], "y": p["y"]}
     heroes = [mv(p) for p in o["heroStartPositions"]]
     enemies = [dict(mv(e), monster=e["type"].replace("_", "-")) for e in o["enemies"]]

@@ -1651,7 +1651,11 @@
     "denArchE": 128,
     "sea0": 129,
     "sea1": 130,
-    "boulders": 131
+    "boulders": 131,
+    "cliffGround": 132,
+    "cliffScrub": 133,
+    "cliffRock": 134,
+    "cliffBrush": 135
   },
   "backdrops": {
     "field": {

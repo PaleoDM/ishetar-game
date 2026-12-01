@@ -5,7 +5,7 @@ from PIL import Image
 N = 24
 
 # One shared palette for the whole tileset, dark to light, lit from the upper left: 12 ramps to Q-36 (the teal added
-# for the Old Maple's pond), then Phase 6's maple leaves and under-crown shade.
+# for the Old Maple's pond), then Phase 6's maple leaves and under-crown shade, then Quetzi's Shrine's cliff-top (note 52).
 PAL = {
     "#": 0x000000,                                                   # ink: object outlines only (as the sprites)
     # greens: grass, leaves
@@ -36,6 +36,12 @@ PAL = {
     "T": 0x182028,
     # the open sea (Phase 6, Quetzi's Shrine): the painting's muted slate teal, deep to foam
     "!": 0x1C2C34, "$": 0x2C4450, "%": 0x3E5C64, "&": 0x688A8C, "*": 0xB8CAC4,
+    # Quetzi's Shrine's cliff-top (note 52): the painting's dry olive ground, crack to lit blade tip
+    "(": 0x303020, ")": 0x484028, "[": 0x605840, "]": 0x787050, "{": 0x908860, "}": 0xB0A878,
+    # its scrub, dull olive greens, deep to lit
+    ":": 0x283018, ";": 0x384828, "<": 0x506030, ">": 0x687840,
+    # its rock outcrops: weathered warm grey, crevice to the sunlit top
+    "+": 0x303028, "-": 0x484840, "=": 0x606058, "@": 0x808070, "^": 0xA0A090, "~": 0xC0C0B0,
 }
 
 

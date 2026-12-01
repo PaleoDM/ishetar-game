@@ -92,6 +92,10 @@
   "stepsH",
   "stepsV",
   "ruinWall",
+  "cliffGround",
+  "cliffScrub",
+  "cliffBrush",
+  "cliffRock",
   "denFloor",
   "denRocks",
   "denWall",
@@ -174,5 +178,5 @@
    "sea0"
   ]
  },
- "paletteKeys": 68
+ "paletteKeys": 84
 }
