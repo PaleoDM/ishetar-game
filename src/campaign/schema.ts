@@ -212,10 +212,11 @@ export const RulesSchema = z.strictObject({
     }),
     /** When an enemy falls, every hero who helped earns this much (the boss amount for a boss). */
     kill: z.strictObject({ helper: num, boss: num }),
-    /** A hero below the party's highest level earns this fraction extra on everything (D-207: +50%). */
-    catchUp: z.number().nonnegative(),
-    /** An enemy this many levels (or more) below a hero gives that hero no XP. */
-    noXpLevelGap: z.number().int().positive(),
+    /**
+     * The party moves together (D-238): a hero ahead of the party's lowest hero earns less, in proportion, and nothing at all once
+     * it is `zeroAt` levels ahead (1: half a level ahead earns half). Progress counts the way toward the next level.
+     */
+    together: z.strictObject({ zeroAt: z.number().positive() }),
   }),
   drops: z.strictObject({ nextBattleBonus: num, maxChance: z.number().min(0).max(1) }),
   ai: z.strictObject({

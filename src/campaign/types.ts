@@ -103,10 +103,8 @@ export interface RulesTuning {
     };
     /** Per hero who helped when an enemy falls. */
     kill: { helper: number; boss: number };
-    /** A hero below the party's highest level earns this fraction extra on everything. */
-    catchUp: number;
-    /** An enemy this many levels or more below a hero gives that hero no XP. */
-    noXpLevelGap: number;
+    /** The party moves together (D-238): a hero earns nothing once it is `zeroAt` levels ahead of the party's lowest hero. */
+    together: { zeroAt: number };
   };
   drops: {
     nextBattleBonus: number;

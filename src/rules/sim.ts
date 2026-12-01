@@ -1,4 +1,4 @@
-import { getAbility, getCondition, tooWeakForXp, tuning } from '../campaign';
+import { getAbility, getCondition, tuning } from '../campaign';
 import type { ConditionInstance, Unit } from './types';
 import type { Rng } from './rng';
 import { rollDamageEffect } from './roll';
@@ -49,7 +49,7 @@ export function simulate(attacker: Unit, abilityId: string, defender: Unit, n: n
     : defender;
   const land = { defense: opts.landDefense ?? 0, resilience: opts.landResilience ?? 0 };
   // Action XP only (D-207): 5 when it works, 3 when it misses or is resisted. The MP and area bonuses depend on the ability, not the roll.
-  const earns = attacker.side === 'hero' && !tooWeakForXp(attacker.level, defender.level);
+  const earns = attacker.side === 'hero';
   const x = tuning().xp.action;
 
   let hit = 0;

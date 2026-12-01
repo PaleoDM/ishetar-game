@@ -86,10 +86,16 @@ export function targetLines(actorName: string, t: TargetResult): string[] {
 }
 
 /** One line per hero, with every gain and its reason: "Vicas: +5 hit +4 Ki +5 kill XP" (D-207). */
-export function xpLines(xp: { unitId: string; amount: number; label: string }[], nameOf: (id: string) => string): string[] {
+export function xpLines(xp: { unitId: string; amount: number; label: string; ahead?: boolean }[], nameOf: (id: string) => string): string[] {
   const per = new Map<string, string[]>();
-  for (const a of xp) if (a.amount > 0) per.set(a.unitId, [...(per.get(a.unitId) ?? []), `+${a.amount} ${a.label}`]);
-  return [...per].map(([id, gains]) => textOf('battle.xp', { name: nameOf(id), gains: gains.join(' ') }));
+  const ahead = new Set<string>();
+  for (const a of xp) {
+    if (a.amount <= 0) continue;
+    per.set(a.unitId, [...(per.get(a.unitId) ?? []), `+${a.amount} ${a.label}`]);
+    if (a.ahead) ahead.add(a.unitId);
+  }
+  // A hero ahead of the party earns less (D-238): its line says so, so the smaller number never looks like a mistake.
+  return [...per].map(([id, gains]) => textOf('battle.xp', { name: nameOf(id), gains: gains.join(' ') }) + (ahead.has(id) ? ` ${textOf('battle.xp-ahead')}` : ''));
 }
 
 /** Once-a-battle gear that took effect (Ambusher's Ring, Healer's Pendant, Wardstone, Bloodstone). */

@@ -274,11 +274,13 @@ export interface TargetResult {
 export interface XpAward {
   unitId: string;
   amount: number;
-  /** Where it came from: an action, a kill, or the catch-up bonus on top of them (D-207). */
-  reason: 'action' | 'kill' | 'catch-up';
-  /** The short word shown with the number: "hit", "miss", "resisted", "heal", "buff", "debuff", "MP", "Ki", "area", "kill", "catch-up". */
+  /** Where it came from: an action or a kill (D-207). */
+  reason: 'action' | 'kill';
+  /** The short word shown with the number: "hit", "miss", "resisted", "heal", "buff", "debuff", "MP", "Ki", "area", "kill". */
   label: string;
   detail: string;
+  /** Scaled down because the hero is ahead of the party (D-238): the battle line says so. */
+  ahead?: boolean;
 }
 
 /** A piece of gear took effect (D-210). The scene says it with its own words. */

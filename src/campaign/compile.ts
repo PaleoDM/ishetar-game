@@ -280,7 +280,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
 
   // ---- rules ---------------------------------------------------------------------------------
   if (rules.xp.action.cap < rules.xp.action.works) err('rules.json xp.action.cap', 'the cap is below what one working action earns');
-  if (rules.xp.catchUp > 1) warn('rules.json xp.catchUp', 'catch-up above +100% looks like a mistake');
+  if (rules.xp.together.zeroAt < 0.5) warn('rules.json xp.together.zeroAt', 'below half a level, a hero barely ahead earns almost nothing');
 
   // ---- art helpers ---------------------------------------------------------------------------
   // In a building campaign the art is drawn after the content: a missing art id is collected into one

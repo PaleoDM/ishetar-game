@@ -366,7 +366,8 @@ export class HudScene extends Phaser.Scene {
       const shown = m.atCap ? max : Math.min(m.xp ?? 0, max);
       // Catching up shows in green on the row itself, label and numbers, so it reads at a glance (4c). At the top level it reads MAX (D-237).
       if (m.atCap) rows.push({ label: 'XP', cur: max, max, color: UiColor.gold, text: 'MAX' });
-      else rows.push({ label: m.catchUp ? 'XP+' : 'XP', cur: shown, max, color: UiColor.gold, text: `${shown}/${max}`, ...(m.catchUp ? { tone: UiColor.green } : {}) });
+      // "XP-" in orange: this hero is ahead of the party and earning less until the others catch up (D-238).
+      else rows.push({ label: m.ahead ? 'XP-' : 'XP', cur: shown, max, color: UiColor.gold, text: `${shown}/${max}`, ...(m.ahead ? { tone: UiColor.orange } : {}) });
       need += ROW;
     }
     let y = Math.floor((h - need) / 2);
@@ -425,9 +426,9 @@ export class HudScene extends Phaser.Scene {
     const step = 11;
     let y = Math.max(4, Math.floor((h - (rows - 1) * step - LINE) / 2));
     // The short card has no XP row, so a hero catching up (D-207) shows it on the level: "Lv1+" in green.
-    const level = ko ? 'KO' : `Lv${m.level}${m.catchUp ? '+' : ''}`;
+    const level = ko ? 'KO' : `Lv${m.level}${m.ahead ? '-' : ''}`;
     add(addText(this, PAD, y, fitName(m.name, right - PAD - level.length * 6 - 4), { color: ko ? UiColor.gray : UiColor.white }));
-    add(addText(this, right, y, level, { align: 'right', color: ko ? UiColor.red : m.catchUp ? UiColor.green : UiColor.gold }));
+    add(addText(this, right, y, level, { align: 'right', color: ko ? UiColor.red : m.ahead ? UiColor.orange : UiColor.gold }));
     const bar = (label: string, cur: number, max: number, color: number, yy: number) => {
       add(addText(this, PAD, yy, label, { color: UiColor.gray }));
       add(new StatBar(this, PAD + 15, yy + 2, 21, ko ? 0 : cur, max, color)); // leaves 2 px before a 30 px "99/99"

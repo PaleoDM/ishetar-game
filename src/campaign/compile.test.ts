@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compileCampaign, type CampaignFiles } from './compile';
 import { testCampaignFiles, useSliceCampaign } from './testing';
-import { getAbility, getHero, getMonster, moveCost, rampAt, terrainOf, tooWeakForXp, tuning, xpToNext } from './index';
+import { getAbility, getHero, getMonster, moveCost, rampAt, terrainOf, tuning, xpToNext } from './index';
 
 const sliceFiles = () => structuredClone(testCampaignFiles('slice'));
 const catalog = () => sliceFiles()['art/catalog.json'];
@@ -33,10 +33,10 @@ describe('the slice test campaign', () => {
     expect(tuning().xp.action.works).toBe(5);
   });
 
-  it('reads XP the way D-207 says: level 2 costs 50, every later level 100, three levels below gives nothing', () => {
+  it('reads XP the way D-207 says: level 2 costs 50, every later level 100; the party moves together, nothing a full level ahead (D-238)', () => {
     useSliceCampaign();
     expect([1, 2, 3, 9].map(xpToNext)).toEqual([50, 100, 100, 100]);
-    expect([0, 1, 2, 3, 4].map((gap) => tooWeakForXp(5, 5 - gap))).toEqual([false, false, false, true, true]);
+    expect(tuning().xp.together).toEqual({ zeroAt: 1 });
   });
 
   it('ramps the AI aggression linearly to its commit round and holds it there (D-212)', () => {
@@ -274,7 +274,7 @@ describe('validation errors', () => {
       const b = compileBuilding(buildingFiles()).building!;
       const t = b.tuning;
       // D-207: the XP numbers (systems-spec 1)
-      expect(t.xp).toEqual({ firstLevel: 50, perLevel: 100, action: { works: 5, fails: 3, perPoint: 2, perExtraTarget: 3, cap: 10 }, kill: { helper: 5, boss: 20 }, catchUp: 0.5, noXpLevelGap: 3 });
+      expect(t.xp).toEqual({ firstLevel: 50, perLevel: 100, action: { works: 5, fails: 3, perPoint: 2, perExtraTarget: 3, cap: 10 }, kill: { helper: 5, boss: 20 }, together: { zeroAt: 1 } });
       // 7.2 and 7.3: stat shifts cap at 3, a boss caps weak conditions at 2 turns and gains 2 turns of resolve
       expect(t.conditions).toEqual({ statShiftCap: 3, bossWeakTurnCap: 2, bossResolveTurns: 2 });
       // 9 and D-046: map land effects are +1 and never more than +2

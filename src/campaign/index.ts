@@ -85,8 +85,6 @@ export function xpToNext(level: number): number {
   return level <= 1 ? x.firstLevel : x.perLevel;
 }
 
-/** Whether an enemy is so far below a hero that it gives that hero no XP (D-207: three levels or more). */
-export const tooWeakForXp = (heroLevel: number, enemyLevel: number): boolean => heroLevel - enemyLevel >= campaign().tuning.xp.noXpLevelGap;
 
 /** The value of a ramp (D-212) in a round: linear from `from` in round 1 to `to` in the commit round, then flat. */
 export function rampAt(r: { from: number; to: number }, round: number): number {

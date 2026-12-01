@@ -638,7 +638,7 @@ function finish(
   if (actor.side === 'hero') {
     if (tally) awards.push(...actionXp(s, actor, tally));
     for (const u of newlyDown) if (u.side === 'enemy') awards.push(...killXp(s, u));
-    awards = settleAwards(s, awards); // adds the catch-up bonus and banks it; levels come after the battle (D-208)
+    awards = settleAwards(s, awards); // scales it so the party moves together (D-238) and banks it; levels come after the battle (D-208)
   }
   const levelUps: ActionResult['levelUps'] = [];
   const outcome = checkOutcome(s);

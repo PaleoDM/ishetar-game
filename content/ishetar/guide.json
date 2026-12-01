@@ -103,13 +103,13 @@
       "id": "experience",
       "title": "Experience and Levels",
       "watch": [],
-      "stamp": "006cf844e053dd",
+      "stamp": "0528c83405c1bc",
       "screens": [
         [
           "- Every action earns XP, and a miss still earns some.",
           "- Spending MP or Ki earns more, and so does hitting more enemies with one attack.",
           "- When an enemy falls, everyone who helped bring it down earns a bonus.",
-          "- If a hero falls behind the party, they earn extra until they catch up."
+          "- The party grows together: a hero who gets ahead earns less until the others catch up."
         ],
         [
           "## XP for one action",
@@ -123,11 +123,20 @@
           "| If it was a boss | +{rules.xp.kill.boss} |"
         ],
         [
+          "## Growing together",
+          "- Measured against the party's lowest hero, counting the way to the next level.",
+          "| Level with them | All the XP |",
+          "| Half a level ahead | Half |",
+          "| A full level ahead | None |",
+          "- Nobody gets more than a level ahead of the rest.",
+          "- XP- on a card: that hero is ahead and earning less.",
+          "- \"(ahead)\" after a gain: it was cut for the same reason."
+        ],
+        [
           "## Levels",
           "| Level 2 | {rules.xp.firstLevel} XP, then {rules.xp.perLevel} for each level after |",
-          "| The highest level | {manifest.levelCap} |",
-          "- Below the party's highest level: +{rules.xp.catchUp:pct} XP until caught up.",
-          "- Enemies {rules.xp.noXpLevelGap} or more levels below a hero give that hero no XP.",
+          "| This chapter's highest level | {manifest.levelCap} |",
+          "- A hero at the highest level shows MAX and earns no more XP.",
           "- Every gain shows with its reason, like \"+{rules.xp.action.works} hit\"."
         ]
       ]

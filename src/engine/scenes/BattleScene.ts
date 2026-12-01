@@ -28,7 +28,7 @@ import {
   defeatTag,
   findPath,
   gateError,
-  isCatchingUp,
+  isAhead,
   atLevelCap,
   landAt,
   moveUnit,
@@ -491,7 +491,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         active: !!st.turn && st.turn.unitId === u.id,
         xp: u.xp,
         xpMax: xpToNext(u.level),
-        catchUp: isCatchingUp(st, u),
+        ahead: isAhead(st, u),
         atCap: atLevelCap(u),
       }));
     const labels = { round: textOf('turns.round'), now: textOf('turns.now'), next: textOf('turns.next'), nextRound: textOf('turns.next-round') };

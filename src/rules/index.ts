@@ -45,7 +45,7 @@
  *   attackOdds / saveOdds      probabilities used by the AI and the tester
  * Progression / loot
  *   addXp(unit, amount)        bank XP during a battle (no level-up, D-208);  levelUp(unit) pays the levels out;  grantXp = both
- *   actionXp / killXp / withCatchUp / settleAwards   XP as D-207 (systems-spec 1): per action, per kill, +50% when behind
+ *   actionXp / killXp / moveTogether / settleAwards   XP as D-207 (systems-spec 1): per action, per kill; the party moves together (D-238)
  *   rollDrops(state, rng, carryBonus, ownedGear) / concludeBattle(state, rng, carryBonus, ownedGear)  -> heroes[] (levelled), bag, drops, gear[], levelUps[]
  * Enemy AI
  *   chooseAction(state, unitId, rng) -> {idle, moveTo, ability, target, action, reason, considered}

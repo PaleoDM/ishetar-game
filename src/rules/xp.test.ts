@@ -1,5 +1,5 @@
 /**
- * XP and levelling as D-207 and systems-spec 1 say: what an action earns, the cap, the kill bonus, the catch-up bonus,
+ * XP and levelling as D-207 and systems-spec 1 say: what an action earns, the cap, the kill bonus, the party moving together (D-238),
  * no XP from far-below foes, and levels paid out after the battle (D-208). Run on the slice test campaign.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -126,45 +126,37 @@ describe('the kill bonus', () => {
   });
 });
 
-describe('catching up', () => {
-  it('a hero below the party top level earns half again on everything, as its own line', () => {
-    const top = hero('wren', 3, 4, { level: 4 });
-    const behind = hero('lyra', 3, 5, { level: 3 });
-    const g = gloom('g', 4, 5, { hp: 60, maxHp: 60 });
-    const s = arena([top, behind, g]);
-    const r = resolveAction(s, 'lyra', blade(g), scriptedRng([15, 2]));
-    expect(label(r, 'lyra')).toEqual(['+5 hit', '+3 catch-up']); // half of 5, rounded up
-    const g2 = gloom('g2', 4, 4, { hp: 60, maxHp: 60 });
+describe('the party moves together (D-238)', () => {
+  it('a hero level with the lowest earns in full; half a level ahead earns half, and its line is marked', () => {
+    const low = hero('lyra', 3, 5, { level: 2, xp: 30 });
+    const ahead = hero('wren', 3, 4, { level: 2, xp: 80 }); // half a level ahead of Lyra
+    const g = gloom('g', 4, 4, { hp: 60, maxHp: 60 });
+    const s = arena([low, ahead, g]);
+    const r = resolveAction(s, 'wren', blade(g), scriptedRng([15, 2]));
+    expect(r.xp.filter((a) => a.unitId === 'wren').map((a) => [a.amount, !!a.ahead])).toEqual([[3, true]]); // 5 x 0.5, rounded up
+    const g2 = gloom('g2', 4, 5, { hp: 60, maxHp: 60 });
     s.units.push(g2);
-    expect(label(resolveAction(s, 'wren', blade(g2), scriptedRng([15, 2])))).toEqual(['+5 hit']); // the top hero gets none
+    expect(label(resolveAction(s, 'lyra', blade(g2), scriptedRng([15, 2])), 'lyra')).toEqual(['+5 hit']); // the lowest hero in full
   });
 
-  it('it covers the kill bonus too, and an even party gets nothing', () => {
-    const behind = hero('lyra', 3, 5, { level: 2 });
-    const top = hero('wren', 1, 1, { level: 3 });
-    const g = gloom('g', 4, 5, { hp: 1 });
-    const r = resolveAction(arena([top, behind, g]), 'lyra', blade(g), scriptedRng([15, 2]));
-    expect(label(r, 'lyra')).toEqual(['+5 hit', '+5 kill', '+5 catch-up']);
+  it('a full level ahead earns nothing, kill bonus included', () => {
+    const r = resolveAction(arena([hero('lyra', 1, 1, { level: 2 }), hero('wren', 3, 4, { level: 3 }), gloom('g', 4, 4, { hp: 1 })]), 'wren', blade({ x: 4, y: 4 }), scriptedRng([15, 4]));
+    expect(r.knockedOut).toEqual(['g']);
+    expect(r.xp.filter((a) => a.unitId === 'wren')).toEqual([]);
+  });
+
+  it('no award carries a hero past a full level ahead: the bound holds however much it earns', () => {
+    const low = hero('lyra', 1, 1, { level: 2, xp: 0 });
+    const ahead = hero('wren', 3, 4, { level: 2, xp: 98 }); // 0.98 ahead: room for 2 more XP only
+    const s = arena([low, ahead, gloom('g', 4, 4, { hp: 1 })]);
+    const r = resolveAction(s, 'wren', blade({ x: 4, y: 4 }), scriptedRng([15, 4]));
+    expect(r.xp.filter((a) => a.unitId === 'wren').reduce((n, a) => n + a.amount, 0)).toBeLessThanOrEqual(2);
+    expect(ahead.xp).toBeLessThanOrEqual(100);
+  });
+
+  it('an even party earns in full, and the lowest hero always does', () => {
     const even = resolveAction(arena([hero('wren', 1, 1, { level: 3 }), hero('lyra', 3, 5, { level: 3 }), gloom('g', 4, 5, { hp: 1 })]), 'lyra', blade({ x: 4, y: 5 }), scriptedRng([15, 2]));
     expect(label(even, 'lyra')).toEqual(['+5 hit', '+5 kill']);
-  });
-});
-
-describe('no grinding down', () => {
-  it('a foe three or more levels below the hero gives nothing: no action XP, no kill XP', () => {
-    const r = resolveAction(arena([hero('wren', 3, 4, { level: 5 }), gloom('g', 4, 4, { hp: 1 })]), 'wren', blade({ x: 4, y: 4 }), scriptedRng([15, 4]));
-    expect(r.knockedOut).toEqual(['g']);
-    expect(r.xp).toEqual([]);
-  });
-
-  it('two levels below still pays', () => {
-    const g = gloom('g', 4, 4, { hp: 60, maxHp: 60 });
-    expect(label(resolveAction(arena([hero('wren', 3, 4, { level: 4 }), g]), 'wren', blade(g), scriptedRng([15, 2])))).toEqual(['+5 hit']);
-  });
-
-  it('a support action is measured against the toughest foe still up', () => {
-    const w = hero('wren', 3, 4, { level: 5, abilities: ['guard'] });
-    expect(resolveAction(arena([w, gloom('g', 9, 8)]), 'wren', { type: 'ability', abilityId: 'guard' }, scriptedRng([])).xp).toEqual([]);
   });
 });
 

@@ -45,8 +45,8 @@ export interface HudPartyMember {
   xp?: number;
   /** What the next level costs (50 for level 2, then 100). */
   xpMax?: number;
-  /** Behind the party's top level, so earning half again as much XP (D-207). */
-  catchUp?: boolean;
+  /** Ahead of the party's lowest hero, so earning less until the others catch up (D-238). */
+  ahead?: boolean;
   /** At the game's top level (D-237): the XP row reads MAX, and XP does nothing. */
   atCap?: boolean;
 }

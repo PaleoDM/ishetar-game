@@ -9,7 +9,7 @@
  *      `| a | b |`        a table row (a following `|---|` row makes the row above it the header)
  *      `@name`            a table built from the data (`@conditions`, `@movecost`, `@landeffect`, `@items`; see DIRECTIVES)
  *      anything else      one line of plain prose
- *    A token may carry a format: `{rules.xp.catchUp:pct}` shows 0.5 as 50%.
+ *    A token may carry a format: `{rules.xp.together.zeroAt:pct}` shows 0.5 as 50%.
  *  - HERO pages (Sombra's Guide): a status page per hero (`ui/heroStatus.ts`), generated from the heroes' data, with the shared
  *    ability card (`ui/abilityText.ts`). A learnset change needs no guide change.
  *
