@@ -44,32 +44,6 @@
     }
   ],
   "difficulty": "hard",
-  "party": [
-    {
-      "hero": "vicas",
-      "level": 9
-    },
-    {
-      "hero": "azrael",
-      "level": 9
-    },
-    {
-      "hero": "lyra",
-      "level": 9
-    },
-    {
-      "hero": "thump",
-      "level": 9
-    },
-    {
-      "hero": "rooker",
-      "level": 9
-    },
-    {
-      "hero": "hrothgar",
-      "level": 9
-    }
-  ],
   "enemies": [
     {
       "monster": "goliath-soldier",

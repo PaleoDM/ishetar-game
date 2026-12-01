@@ -1,7 +1,7 @@
 import { getHero, getMonster, tooWeakForXp, tuning } from '../campaign';
 import { livingUnits } from './grid';
 import type { BattleState, Unit, XpAward } from './types';
-import { addXp } from './units';
+import { addXp, maxLevelOf } from './units';
 
 /**
  * XP and levelling (D-207, systems-spec §1). Every number is in rules.json `xp`.
@@ -134,9 +134,14 @@ export function applyAwards(s: BattleState, awards: XpAward[]): void {
   }
 }
 
-/** Finish a batch of awards: add catch-up, bank it. Returns what to report. */
+/** A hero at the game's top level (D-237: level 4, until the user designs what comes after): XP does nothing for it. */
+export function atLevelCap(u: Unit | undefined): boolean {
+  return !!u && u.kind === 'hero' && u.level >= maxLevelOf(getHero(u.defId));
+}
+
+/** Finish a batch of awards: add catch-up, bank it. Returns what to report: nothing for a hero at the top level, who earns nothing. */
 export function settleAwards(s: BattleState, awards: XpAward[]): XpAward[] {
-  const all = withCatchUp(s, awards);
+  const all = withCatchUp(s, awards).filter((a) => !atLevelCap(s.units.find((v) => v.id === a.unitId)));
   applyAwards(s, all);
   return all;
 }

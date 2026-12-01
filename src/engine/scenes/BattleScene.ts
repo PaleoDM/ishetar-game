@@ -29,6 +29,7 @@ import {
   findPath,
   gateError,
   isCatchingUp,
+  atLevelCap,
   landAt,
   moveUnit,
   previewAbility,
@@ -491,6 +492,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         xp: u.xp,
         xpMax: xpToNext(u.level),
         catchUp: isCatchingUp(st, u),
+        atCap: atLevelCap(u),
       }));
     const labels = { round: textOf('turns.round'), now: textOf('turns.now'), next: textOf('turns.next'), nextRound: textOf('turns.next-round') };
     hudBus.set({ mode: 'battle', title: campaign().encounters[this.encounterId].name, round: st.round, turnOrder, party, labels });

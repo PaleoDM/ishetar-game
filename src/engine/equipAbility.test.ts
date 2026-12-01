@@ -18,7 +18,9 @@ beforeAll(() => {
   const files = testCampaignFiles('ishetar');
   // A test-only learnset: the real heroes stop at level 3 in Chapter 1 (D-208), so give Azrael two later abilities from
   // the library to exercise a full loadout. This is a fixture, not game content.
-  const az = files['heroes/azrael.json'] as { learnset: { level: number; ability: string }[] };
+  // The game stops at level 4 (D-237), so the fixture also gives Azrael two test-only levels to learn them at.
+  const az = files['heroes/azrael.json'] as { learnset: { level: number; ability: string }[]; growth: number[][] };
+  az.growth = [...az.growth, az.growth[3], az.growth[3]];
   az.learnset = [...az.learnset, { level: 5, ability: 'hamstring' }, { level: 6, ability: 'wings-of-dawn' }];
   const r = compileCampaign('ishetar', files, files['art/catalog.json']);
   expect(r.errors).toEqual([]);

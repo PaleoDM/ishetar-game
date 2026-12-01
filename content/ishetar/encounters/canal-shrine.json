@@ -44,28 +44,6 @@
     }
   ],
   "difficulty": "boss",
-  "party": [
-    {
-      "hero": "vicas",
-      "level": 6
-    },
-    {
-      "hero": "azrael",
-      "level": 6
-    },
-    {
-      "hero": "lyra",
-      "level": 6
-    },
-    {
-      "hero": "thump",
-      "level": 6
-    },
-    {
-      "hero": "rooker",
-      "level": 6
-    }
-  ],
   "enemies": [
     {
       "monster": "father-assam",

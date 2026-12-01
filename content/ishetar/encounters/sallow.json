@@ -40,28 +40,6 @@
     }
   ],
   "difficulty": "boss",
-  "party": [
-    {
-      "hero": "vicas",
-      "level": 10
-    },
-    {
-      "hero": "azrael",
-      "level": 10
-    },
-    {
-      "hero": "lyra",
-      "level": 10
-    },
-    {
-      "hero": "thump",
-      "level": 10
-    },
-    {
-      "hero": "rooker",
-      "level": 10
-    }
-  ],
   "enemies": [
     {
       "monster": "sallow",

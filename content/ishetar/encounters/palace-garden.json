@@ -44,32 +44,6 @@
     }
   ],
   "difficulty": "normal",
-  "party": [
-    {
-      "hero": "vicas",
-      "level": 5
-    },
-    {
-      "hero": "azrael",
-      "level": 5
-    },
-    {
-      "hero": "lyra",
-      "level": 5
-    },
-    {
-      "hero": "thump",
-      "level": 5
-    },
-    {
-      "hero": "rooker",
-      "level": 5
-    },
-    {
-      "hero": "lady-rowena",
-      "level": 5
-    }
-  ],
   "enemies": [
     {
       "monster": "ethereal-scorpion",

@@ -19,6 +19,8 @@ export function hudMember(h: HeroProgress): HudPartyMember {
     conditions: h.conditions.map((c) => ({ id: c.id, iconKey: conditionIconKey(c.id), turns: c.turns, ...(isUntilBroken(c.turns) ? { untilBroken: true } : {}) })),
     knockedOut: h.knockedOut,
     xp: h.xp,
+    // At the game's top level the XP row reads MAX (D-237)
+    ...(def && h.level >= def.growth.length ? { atCap: true } : {}),
   };
 }
 

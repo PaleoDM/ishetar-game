@@ -73,7 +73,7 @@ const PACING: Record<string, { party: number; monsters: Record<string, number> }
   'maple-tree': { party: 3, monsters: { 'divine-wisp-dark': 3 } },
 };
 
-describe('the five heroes, levels 1 to 5, against heroes.json and SaveManager.ts', () => {
+describe('the five heroes, levels 1 to 4, against heroes.json and SaveManager.ts', () => {
   it('reads the original tables it checks', () => {
     expect(Object.keys(hpTables).sort()).toEqual([...HEROES].sort());
     expect(manaTable).toHaveLength(5);
@@ -82,10 +82,12 @@ describe('the five heroes, levels 1 to 5, against heroes.json and SaveManager.ts
   });
 
   for (const id of HEROES) {
-    it(`${id}: stats, HP and pool match at every level 1 to 5`, () => {
+    it(`${id}: stats, HP and pool match at every level 1 to 4, and there is no level 5 (D-237)`, () => {
       const orig = heroesRef[id];
       const hero = campaign().heroes[id];
-      for (let level = 1; level <= 5; level++) {
+      // The original's tables run to level 5; the game stops at 4 until the user designs what comes after (D-237).
+      expect(hero.growth).toHaveLength(4);
+      for (let level = 1; level <= 4; level++) {
         const row = hero.growth[level - 1];
         const where = `${id} level ${level}`;
         for (const stat of ['attack', 'defense', 'magic', 'resilience', 'speed']) expect(row[stat], `${where} ${stat}`).toBe(orig[stat]);

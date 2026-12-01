@@ -103,7 +103,7 @@
       "id": "experience",
       "title": "Experience and Levels",
       "watch": [],
-      "stamp": "03c51d4115e606",
+      "stamp": "006cf844e053dd",
       "screens": [
         [
           "- Every action earns XP, and a miss still earns some.",
@@ -166,5 +166,5 @@
     "thump": "Battlefield control",
     "rooker": "Ranged and area damage"
   },
-  "heroStamp": "1df2b38302c26e"
+  "heroStamp": "0e66e8a7c2dfa7"
 }

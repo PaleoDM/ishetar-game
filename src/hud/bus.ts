@@ -47,6 +47,8 @@ export interface HudPartyMember {
   xpMax?: number;
   /** Behind the party's top level, so earning half again as much XP (D-207). */
   catchUp?: boolean;
+  /** At the game's top level (D-237): the XP row reads MAX, and XP does nothing. */
+  atCap?: boolean;
 }
 
 export interface HudTurnEntry {

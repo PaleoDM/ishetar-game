@@ -4,7 +4,7 @@
   "formatVersion": 1,
   "status": "playable",
   "artPack": "ishetar",
-  "levelCap": 10,
+  "levelCap": 4,
   "partySize": 5,
   "guestSeats": 1,
   "music": {

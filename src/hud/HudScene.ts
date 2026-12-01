@@ -363,9 +363,10 @@ export class HudScene extends Phaser.Scene {
     if (showXp) {
       // The XP can pass the level's cost during a fight (the level-up comes after it, D-208): the bar stops full. "XP+" marks a hero earning the catch-up bonus (D-207).
       const max = m.xpMax ?? 100;
-      const shown = Math.min(m.xp ?? 0, max);
-      // Catching up shows in green on the row itself, label and numbers, so it reads at a glance (4c).
-      rows.push({ label: m.catchUp ? 'XP+' : 'XP', cur: shown, max, color: UiColor.gold, text: `${shown}/${max}`, ...(m.catchUp ? { tone: UiColor.green } : {}) });
+      const shown = m.atCap ? max : Math.min(m.xp ?? 0, max);
+      // Catching up shows in green on the row itself, label and numbers, so it reads at a glance (4c). At the top level it reads MAX (D-237).
+      if (m.atCap) rows.push({ label: 'XP', cur: max, max, color: UiColor.gold, text: 'MAX' });
+      else rows.push({ label: m.catchUp ? 'XP+' : 'XP', cur: shown, max, color: UiColor.gold, text: `${shown}/${max}`, ...(m.catchUp ? { tone: UiColor.green } : {}) });
       need += ROW;
     }
     let y = Math.floor((h - need) / 2);

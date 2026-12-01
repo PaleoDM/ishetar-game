@@ -38,28 +38,6 @@
     }
   ],
   "difficulty": "normal",
-  "party": [
-    {
-      "hero": "vicas",
-      "level": 8
-    },
-    {
-      "hero": "azrael",
-      "level": 8
-    },
-    {
-      "hero": "lyra",
-      "level": 8
-    },
-    {
-      "hero": "thump",
-      "level": 8
-    },
-    {
-      "hero": "rooker",
-      "level": 8
-    }
-  ],
   "enemies": [
     {
       "monster": "corrupted-boar",

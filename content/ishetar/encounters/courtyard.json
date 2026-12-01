@@ -44,28 +44,6 @@
     }
   ],
   "difficulty": "hard",
-  "party": [
-    {
-      "hero": "vicas",
-      "level": 7
-    },
-    {
-      "hero": "azrael",
-      "level": 7
-    },
-    {
-      "hero": "lyra",
-      "level": 7
-    },
-    {
-      "hero": "thump",
-      "level": 7
-    },
-    {
-      "hero": "rooker",
-      "level": 7
-    }
-  ],
   "enemies": [
     {
       "monster": "assassin-vine",
