@@ -572,4 +572,20 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     const unused = [...Object.keys(c.dialogue), ...Object.keys(c.illustrations)].filter((id) => id.startsWith('c1-') && !used.has(id));
     expect(unused).toEqual([]);
   });
+
+  it('every NPC you can talk to turns to face the hero: the engine does it, so no event needs to (note 45)', () => {
+    const talked = new Set(c.events.flatMap((e) => e.triggers.flatMap((t) => (t.on === 'interact' ? [`${t.map}/${t.entity}`] : []))));
+    for (const m of ['ishetar-town', 'world-map']) {
+      for (const e of c.maps[m].entities) {
+        if (e.kind !== 'npc' || !talked.has(`${m}/${e.id}`)) continue;
+        // only a sleeper stays as it is; a statue that should not turn would say faceOnTalk: false here on purpose
+        expect(e.faceOnTalk || e.pose === 'lying', `${m}/${e.id} turns to the hero`).toBe(true);
+      }
+    }
+    // an event that turns its own speaker to the hero repeats what the engine already did
+    const repeats = c.events.filter((e) =>
+      e.actions.some((a) => a.do === 'faceEntity' && a.facing === 'player' && e.triggers.some((t) => t.on === 'interact' && t.entity === a.entity)),
+    );
+    expect(repeats.map((e) => e.id)).toEqual([]);
+  });
 });

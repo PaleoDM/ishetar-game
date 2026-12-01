@@ -20,11 +20,6 @@
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "rowena-start",
-        "facing": "player"
-      },
-      {
         "do": "say",
         "dialogue": "c1-quetzi-rowena"
       }
@@ -103,11 +98,6 @@
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "baker",
-        "facing": "player"
-      },
-      {
         "do": "say",
         "dialogue": "c1-quetzi-baker"
       }
@@ -133,11 +123,6 @@
       ]
     },
     "actions": [
-      {
-        "do": "faceEntity",
-        "entity": "gertrude-start",
-        "facing": "player"
-      },
       {
         "do": "say",
         "dialogue": "c1-quetzi-gertrude"
@@ -165,11 +150,6 @@
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "young-boy",
-        "facing": "player"
-      },
-      {
         "do": "say",
         "dialogue": "c1-quetzi-boy"
       }
@@ -195,11 +175,6 @@
       ]
     },
     "actions": [
-      {
-        "do": "faceEntity",
-        "entity": "young-girl",
-        "facing": "player"
-      },
       {
         "do": "say",
         "dialogue": "c1-quetzi-girl"
@@ -365,11 +340,6 @@
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "rowena-start",
-        "facing": "player"
-      },
-      {
         "do": "say",
         "dialogue": "c1-end-rowena"
       }
@@ -427,11 +397,6 @@
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "baker",
-        "facing": "player"
-      },
-      {
         "do": "say",
         "dialogue": "c1-end-baker"
       }
@@ -450,11 +415,6 @@
       "flag": "ch1_done"
     },
     "actions": [
-      {
-        "do": "faceEntity",
-        "entity": "gertrude-start",
-        "facing": "player"
-      },
       {
         "do": "say",
         "dialogue": "c1-end-gertrude"
@@ -475,11 +435,6 @@
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "young-boy",
-        "facing": "player"
-      },
-      {
         "do": "say",
         "dialogue": "c1-end-boy"
       }
@@ -498,11 +453,6 @@
       "flag": "ch1_done"
     },
     "actions": [
-      {
-        "do": "faceEntity",
-        "entity": "young-girl",
-        "facing": "player"
-      },
       {
         "do": "say",
         "dialogue": "c1-end-girl"

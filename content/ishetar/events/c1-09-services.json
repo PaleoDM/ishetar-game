@@ -109,11 +109,6 @@
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "hrothgar",
-        "facing": "player"
-      },
-      {
         "do": "say",
         "dialogue": "c1-start-hrothgar-1"
       },
@@ -193,11 +188,6 @@
       ]
     },
     "actions": [
-      {
-        "do": "faceEntity",
-        "entity": "hrothgar",
-        "facing": "player"
-      },
       {
         "do": "say",
         "dialogue": "c1-gate-hrothgar"
@@ -279,11 +269,6 @@
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "hrothgar",
-        "facing": "player"
-      },
-      {
         "do": "say",
         "dialogue": "c1-quetzi-hrothgar"
       },
@@ -357,11 +342,6 @@
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "hrothgar",
-        "facing": "player"
-      },
-      {
         "do": "say",
         "dialogue": "c1-end-hrothgar"
       },
@@ -434,11 +414,6 @@
       "notFlag": "gate_cleared"
     },
     "actions": [
-      {
-        "do": "faceEntity",
-        "entity": "sombra-library",
-        "facing": "player"
-      },
       {
         "do": "say",
         "dialogue": "c1-start-sombra"
@@ -515,11 +490,6 @@
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "sombra-library",
-        "facing": "player"
-      },
-      {
         "do": "say",
         "dialogue": "c1-gate-sombra"
       },
@@ -595,11 +565,6 @@
     },
     "actions": [
       {
-        "do": "faceEntity",
-        "entity": "sombra-library",
-        "facing": "player"
-      },
-      {
         "do": "say",
         "dialogue": "c1-quetzi-sombra"
       },
@@ -671,11 +636,6 @@
       "flag": "ch1_done"
     },
     "actions": [
-      {
-        "do": "faceEntity",
-        "entity": "sombra-library",
-        "facing": "player"
-      },
       {
         "do": "say",
         "dialogue": "c1-end-sombra"
