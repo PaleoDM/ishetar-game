@@ -1650,7 +1650,10 @@
     "cliffScrub": 133,
     "cliffRock": 134,
     "cliffBrush": 135,
-    "denMouth": 136
+    "denMouth": 136,
+    "hayBale": 137,
+    "fenceRingA": 138,
+    "fenceRingB": 139
   },
   "backdrops": {
     "field": {

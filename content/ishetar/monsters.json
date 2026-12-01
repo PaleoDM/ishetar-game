@@ -271,6 +271,74 @@
     "description": "A hunting-path ogre who mutters arcane words: bolts, holds and thunderous bursts."
   },
   {
+    "id": "training-dummy-sword",
+    "name": "Sword Dummy",
+    "level": 2,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "ogre",
+    "stats": {
+      "maxHp": 15,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 11,
+      "magic": 8,
+      "resilience": 1,
+      "speed": 0
+    },
+    "abilities": [
+      "sword-slash"
+    ],
+    "description": "A wooden practice dummy with a sword. The Ogre Brute's stats."
+  },
+  {
+    "id": "training-dummy-bow",
+    "name": "Bow Dummy",
+    "level": 2,
+    "profile": "hunter",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "ogre-crossbow",
+    "stats": {
+      "maxHp": 12,
+      "maxMana": 0,
+      "attack": 4,
+      "defense": 12,
+      "magic": 8,
+      "resilience": 1,
+      "speed": 1
+    },
+    "abilities": [
+      "bow-shot"
+    ],
+    "description": "A wooden practice dummy with a bow. The Ogre Hunter's stats."
+  },
+  {
+    "id": "training-dummy-hat",
+    "name": "Mage Dummy",
+    "level": 2,
+    "profile": "caster",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "ogre-mage",
+    "stats": {
+      "maxHp": 10,
+      "maxMana": 8,
+      "attack": 3,
+      "defense": 10,
+      "magic": 11,
+      "resilience": 3,
+      "speed": 2
+    },
+    "abilities": [
+      "arcane-bolt",
+      "hold",
+      "shatter"
+    ],
+    "description": "A wooden practice dummy in a pointed hat. The Ogre Shaman's stats."
+  },
+  {
     "id": "grue",
     "name": "Starspawn Grue",
     "level": 2,

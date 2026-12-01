@@ -61,6 +61,8 @@ function pickEntry(unit: Unit, rng: Rng, owned: Set<string>): { id: string; gear
  */
 export function rollDrops(s: BattleState, rng: Rng, carryBonus = 0, ownedGear: string[] = []): DropRoll {
   const downed = s.units.filter((u) => u.side === 'enemy' && u.knockedOut);
+  // A battle with nothing to drop (the training arena's dummies, D-240) is neither lean nor rich: the next battle's bonus carries through it.
+  if (!downed.some((u) => tableOf(u))) return { drops: [], nextBattleBonus: carryBonus };
   const owned = new Set(ownedGear);
   for (const u of s.units) if (u.side === 'hero' && u.gear) owned.add(u.gear);
   const drops: Drop[] = [];

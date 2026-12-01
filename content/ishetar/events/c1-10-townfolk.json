@@ -126,6 +126,28 @@
       {
         "do": "say",
         "dialogue": "c1-quetzi-gertrude"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "gertrude",
+          "text": "@town.gertrude.arena"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "startBattle",
+                "encounter": "training-arena"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
       }
     ]
   },
@@ -418,6 +440,28 @@
       {
         "do": "say",
         "dialogue": "c1-end-gertrude"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "gertrude",
+          "text": "@town.gertrude.arena"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "startBattle",
+                "encounter": "training-arena"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
       }
     ]
   },

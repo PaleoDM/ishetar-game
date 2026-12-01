@@ -369,6 +369,28 @@
       {
         "do": "say",
         "dialogue": "c1-gate-gertrude"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "gertrude",
+          "text": "@town.gertrude.arena"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "startBattle",
+                "encounter": "training-arena"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
       }
     ]
   },

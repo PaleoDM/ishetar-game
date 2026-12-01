@@ -21,8 +21,10 @@ export class BattleLog {
   }
 
   /** Message-box lines for the end of the battle, in order: XP, then the levels it bought (D-208), then what dropped. */
-  resultLines(outcome: 'victory' | 'defeat', partyName: string, drops: Drop[]): string[] {
-    const out: string[] = [outcome === 'victory' ? textOf('battle.victory') : textOf(/ and |,/.test(partyName) ? 'battle.fallen-many' : 'battle.fallen-one', { party: partyName })];
+  resultLines(outcome: 'victory' | 'defeat' | 'left', partyName: string, drops: Drop[]): string[] {
+    const many = / and |,/.test(partyName);
+    const head = outcome === 'victory' ? 'battle.victory' : outcome === 'left' ? (many ? 'battle.left-many' : 'battle.left-one') : many ? 'battle.fallen-many' : 'battle.fallen-one';
+    const out: string[] = [textOf(head, { party: partyName })];
     for (const { name, total } of this.xp.values()) if (total > 0) out.push(textOf('battle.xp-total', { name, xp: total }));
     for (const l of this.levelUps) {
       const g = l.gains;

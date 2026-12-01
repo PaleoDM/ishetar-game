@@ -1,0 +1,103 @@
+{
+  "id": "training-arena",
+  "name": "Training Arena",
+  "music": "battle",
+  "backdrop": "field",
+  "legend": {
+    "=": "dirt",
+    "B": "hayBale",
+    "A": "fenceRingA",
+    "Z": "fenceRingB"
+  },
+  "rows": [
+    "AZAZA==ZAZAZ",
+    "Z==========A",
+    "A==========Z",
+    "Z==========A",
+    "A==========Z",
+    "Z=B===F====A",
+    "A========B=Z",
+    "Z===F==..==A",
+    "A======...=Z",
+    "Z==========A",
+    "A==========Z",
+    "ZAZAZAZAZAZA"
+  ],
+  "heroStarts": [
+    {
+      "x": 5,
+      "y": 9
+    },
+    {
+      "x": 6,
+      "y": 9
+    },
+    {
+      "x": 5,
+      "y": 10
+    },
+    {
+      "x": 6,
+      "y": 10
+    },
+    {
+      "x": 4,
+      "y": 10
+    }
+  ],
+  "practice": true,
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 2
+    },
+    {
+      "hero": "azrael",
+      "level": 2
+    },
+    {
+      "hero": "lyra",
+      "level": 2
+    },
+    {
+      "hero": "thump",
+      "level": 2
+    },
+    {
+      "hero": "rooker",
+      "level": 2
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "training-dummy-sword",
+      "x": 3,
+      "y": 3
+    },
+    {
+      "monster": "training-dummy-sword",
+      "x": 8,
+      "y": 3
+    },
+    {
+      "monster": "training-dummy-bow",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "monster": "training-dummy-bow",
+      "x": 7,
+      "y": 2
+    },
+    {
+      "monster": "training-dummy-hat",
+      "x": 5,
+      "y": 1
+    },
+    {
+      "monster": "training-dummy-hat",
+      "x": 6,
+      "y": 1
+    }
+  ]
+}

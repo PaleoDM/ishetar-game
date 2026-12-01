@@ -100,6 +100,9 @@ type Mode = 'busy' | 'menu' | 'move' | 'aim' | 'itemTarget' | 'look';
 const tilePx = (x: number) => x * TILE;
 const tilePy = (y: number) => GRID_Y + y * TILE;
 
+/** The hero's battle menu. `leave` is the practice fight's only (D-240); `autowin` is dev mode's (Q-32). */
+type CommandId = 'move' | 'ability' | 'item' | 'wait' | 'look' | 'leave' | 'autowin';
+
 export class BattleScene extends Phaser.Scene implements StoryHost {
   private params!: BattleParams;
   private encounterId = '';
@@ -108,6 +111,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   private log = new BattleLog();
   private alive = false;
   private ended = false;
+  /** The practice fight's Leave was taken (D-240): the battle ends where it stands, the XP earned kept. */
+  private leaving = false;
 
   private views = new Map<string, UnitView>();
   private terrain!: TerrainLayer;
@@ -217,6 +222,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.itemTiles = [];
     this.lastAbilityIndex = 0;
     this.ended = false;
+    this.leaving = false;
     this.alive = true;
     input.releaseAll();
 
@@ -747,15 +753,16 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   }
 
   /** Where the camera would sit to centre these tiles in the part of the map the text box leaves clear (above the box's top edge). */
-  private centredGoal(tiles: Point[]): Point {
+  private centredGoal(tiles: Point[], behindBox = true): Point {
     const xs = tiles.map((p) => tilePx(p.x) + HALF);
     const ys = tiles.map((p) => tilePy(p.y) + HALF);
     const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
     const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
     const maxX = Math.max(0, this.state.width * TILE - NATIVE_WIDTH);
-    // A scene may scroll up to the text box's height past the map's bottom edge, so a party standing on the last rows is framed above the box
-    // and not under it (note 48). The next turn's camera rule glides it back inside the map.
-    const maxY = Math.max(0, this.state.height * TILE + GRID_Y - VIEW_H) + (VIEW_H - CLEAR_H);
+    // While a scene's text box is up, the camera may scroll up to the box's height past the map's bottom edge, so a party standing on the
+    // last rows is framed above the box and not under it (note 48). The box hides what lies past the edge. Without it (`behindBox` false:
+    // the battle's first frame, before any box) the camera stays inside the map, and after a scene it glides back inside (`backInside`).
+    const maxY = this.insideMaxY() + (behindBox ? VIEW_H - CLEAR_H : 0);
     return {
       x: Phaser.Math.Clamp(Math.round(cx - NATIVE_WIDTH / 2), 0, maxX),
       y: Phaser.Math.Clamp(Math.round(cy - CLEAR_H / 2), 0, maxY),
@@ -773,11 +780,28 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     return this.glide(goal);
   }
 
-  /** The battle opens framed on the party, with no glide. */
+  /** The lowest the camera may scroll with no scene text box over the bottom of the view: the map's bottom edge at the view's. */
+  private insideMaxY(): number {
+    return Math.max(0, this.state.height * TILE + GRID_Y - VIEW_H);
+  }
+
+  /**
+   * After a scene: the scene's text box hid any of the view past the map's bottom edge, but the battle's own message box is shorter
+   * and would show it as a black band, so the camera glides back inside the map.
+   */
+  private async backInside(): Promise<void> {
+    const cam = this.cameras.main;
+    const at = this.camGoal ?? { x: cam.scrollX, y: cam.scrollY };
+    const maxY = this.insideMaxY();
+    if (Math.round(at.y) <= maxY) return;
+    await this.glide({ x: Math.round(at.x), y: maxY });
+  }
+
+  /** The battle opens framed on the party, with no glide, inside the map: no text box is up yet. */
   private frameParty(): void {
     const tiles = this.partyTiles();
     if (!tiles.length) return;
-    const goal = this.centredGoal(tiles);
+    const goal = this.centredGoal(tiles, false);
     this.cameras.main.setScroll(goal.x, goal.y);
     this.camGoal = null;
   }
@@ -927,7 +951,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     await this.delay(300);
     await this.story({ on: 'battleStart', encounter: this.encounterId });
     await this.endOpening();
-    while (this.alive && s.outcome === 'ongoing') {
+    while (this.alive && s.outcome === 'ongoing' && !this.leaving) {
       const t = startNextTurn(s, this.rng);
       this.refreshStrip();
       await this.playEvents(t.events);
@@ -1280,7 +1304,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.clearOverlays();
     void this.snapBack();
     this.setCursor(u.x, u.y);
-    const entries: { id: 'move' | 'ability' | 'item' | 'wait' | 'look' | 'autowin'; item: MenuItem }[] = [];
+    const entries: { id: CommandId; item: MenuItem }[] = [];
     // On a keyboard, each entry shows its hotkey (D-232); on a phone, nothing extra.
     const key = (h: Hotkey) => (keyboardHints() ? { detail: HOTKEY_LETTER[h] } : {});
     if (canMove) entries.push({ id: 'move', item: { label: textOf('battle.cmd.move'), ...key('move') } });
@@ -1291,6 +1315,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     }
     entries.push({ id: 'wait', item: { label: textOf('battle.cmd.wait'), ...key('wait') } });
     entries.push({ id: 'look', item: { label: textOf('battle.cmd.look'), ...key('menuToggle') } }); // free the cursor to look around the map (note 49)
+    if (campaign().encounters[this.encounterId].practice) entries.push({ id: 'leave', item: { label: textOf('battle.cmd.leave') } }); // the training arena (D-240)
     if (devWinEnabled(this.params.debug)) entries.push({ id: 'autowin', item: { label: textOf('battle.cmd.autowin') } }); // dev mode only (Q-32)
     this.cmdIds = entries.map((e) => e.id);
     this.mode = 'menu';
@@ -1302,7 +1327,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.setHelp(textOf('battle.hint.command')); // how to look around (note 49)
   }
 
-  private onCommand(id: 'move' | 'ability' | 'item' | 'wait' | 'look' | 'autowin', index: number): void {
+  private onCommand(id: CommandId, index: number): void {
     const u = this.heroUnit as Unit;
     this.cmdIndex = index;
     if (id === 'look') return this.beginLook();
@@ -1312,6 +1337,12 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       this.closeMenu();
       this.mode = 'busy';
       void this.devAutoWin();
+      return;
+    }
+    if (id === 'leave') {
+      this.closeMenu();
+      this.mode = 'busy';
+      void this.askLeave();
       return;
     }
     if (id === 'wait') {
@@ -1331,6 +1362,19 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     }
     if (id === 'ability') return this.openAbilities();
     this.openItems(index);
+  }
+
+  /**
+   * The practice fight's Leave (D-240): asked first, with No as the default so a stray tap never ends the fight. Yes ends the
+   * hero's turn and the battle loop stops; the end of battle runs as usual (the XP earned is kept, levels are paid out), with no drops.
+   */
+  private async askLeave(): Promise<void> {
+    await this.msgChain;
+    const pick = await askDialogue(this, { text: textOf('battle.leave-ask') }, ['Yes', 'No'], { cancel: 1, start: 1 }, { focus: this.dialogueFocus, avoid: this.dialogueAvoid });
+    if (!this.alive) return;
+    if (pick !== 0) return this.openCommand(this.cmdIndex);
+    this.leaving = true;
+    this.endHeroTurn?.();
   }
 
   /** Dev-mode Auto win (Q-32): knock every foe out, play their unitDown triggers, then let the normal end of battle run (victory lines and event included). */
@@ -1708,7 +1752,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.clearOverlays();
     this.hideDebug();
     const s = this.state;
-    const outcome = s.outcome === 'victory' ? 'victory' : 'defeat';
+    const outcome = this.leaving ? 'left' : s.outcome === 'victory' ? 'victory' : 'defeat';
     // The levels the XP bought are paid out now, with the full refill (D-208); a piece of gear the party owns is off the drop table (D-211).
     const c = concludeBattle(s, this.rng, session.dropPity, [...session.gear, ...session.party.flatMap((h) => (h.gear ? [h.gear] : []))]);
     session.dropPity = c.nextBattleBonus;
@@ -1759,8 +1803,9 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const prev = this.mode;
     this.mode = 'busy';
     await this.msgChain;
-    await this.runner.fire(e);
+    const ran = await this.runner.fire(e);
     this.syncAll();
+    if (ran && this.alive) await this.backInside();
     this.mode = prev;
   }
 

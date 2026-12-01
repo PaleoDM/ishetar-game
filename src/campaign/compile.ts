@@ -582,6 +582,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       enemies: e.enemies.map((en, i) => enemy(en, `${where} enemies[${i}]`)),
       props: e.props.map((p) => ({ ...p })),
       ...(e.ambush ? { ambush: true } : {}),
+      ...(e.practice ? { practice: true } : {}),
       ...(e.musicOnAppear ? { musicOnAppear: true } : {}),
       waves: e.waves.map((w, wi) => {
         if (waveIds.has(w.id)) err(`${where} waves[${wi}]`, `duplicate wave id "${w.id}"`);

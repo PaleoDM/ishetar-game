@@ -461,6 +461,8 @@ export const EncounterSchema = z.strictObject({
    * starting gap (note 23). validate-content wants the decision that allows it (src/campaign/checks.ts, AMBUSH_DECISIONS).
    */
   ambush: z.boolean().default(false),
+  /** A practice fight (the training arena, D-240): the battle menu offers Leave, which ends the fight and keeps the XP earned. */
+  practice: z.boolean().default(false),
   /** The `music` track waits for the first `appear` action (or the end of the opening scene) instead of starting with the battle: until then the music already playing carries on (note 55b). */
   musicOnAppear: z.boolean().default(false),
   waves: z

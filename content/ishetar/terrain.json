@@ -136,5 +136,9 @@
   {"id": "cliffScrub", "kind": "open", "label": "Scrub", "tile": "cliffScrub"},
   {"id": "cliffRock", "kind": "blocked", "label": "Rocks", "tile": "cliffRock"},
   {"id": "cliffBrush", "kind": "open", "label": "Brush", "tile": "cliffBrush"},
-  {"id": "denMouth", "kind": "open", "label": "Cave mouth", "tile": "denMouth", "char": "9"}
+  {"id": "denMouth", "kind": "open", "label": "Cave mouth", "tile": "denMouth", "char": "9"},
+  {"id": "dirt", "kind": "open", "label": "Dirt", "tile": "path"},
+  {"id": "hayBale", "kind": "rough", "defense": 1, "label": "Hay bale", "tile": "hayBale"},
+  {"id": "fenceRingA", "kind": "blocked", "label": "Fence", "tile": "fenceRingA"},
+  {"id": "fenceRingB", "kind": "blocked", "label": "Fence", "tile": "fenceRingB"}
 ]

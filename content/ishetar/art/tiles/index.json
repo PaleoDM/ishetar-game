@@ -151,7 +151,10 @@
   "mapleLantern",
   "mapleStones",
   "mapleMeadow",
-  "mapleFlowers"
+  "mapleFlowers",
+  "hayBale",
+  "fenceRingA",
+  "fenceRingB"
  ],
  "animate": {
   "water0": [

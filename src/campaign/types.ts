@@ -593,6 +593,8 @@ export interface EncounterDef {
   props?: EncounterProp[];
   /** Written as an ambush: exempt from the starting-gap check (note 23). */
   ambush?: boolean;
+  /** A practice fight (the training arena, D-240): the battle menu offers Leave, which ends the fight and keeps the XP earned. */
+  practice?: boolean;
   /** `music` starts with the first `appear` action (or when the opening scene ends), not with the battle; the music already playing carries on until then. */
   musicOnAppear?: boolean;
   /** Later waves (storyboard: "two waves", "in waves"). */

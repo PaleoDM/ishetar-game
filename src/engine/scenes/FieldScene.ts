@@ -38,7 +38,7 @@ const TURN_MS = 90; // pause when turning in place from rest; a quick tap only t
 
 export interface FieldData {
   /** Back from a battle: runs that encounter's victory or defeat event on arrival. */
-  battle?: { encounterId: string; outcome: 'victory' | 'defeat' };
+  battle?: { encounterId: string; outcome: 'victory' | 'defeat' | 'left' };
   /** Start on this map and spot (URL shortcut), instead of the session position. */
   map?: string;
   spot?: string;
@@ -163,8 +163,12 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     const arrival = data.battle;
     void (async () => {
       if (arrival) {
-        const ran = await this.fire({ on: arrival.outcome, encounter: arrival.encounterId });
-        if (!ran && arrival.outcome === 'defeat') await this.defaultDefeat();
+        // A practice fight left early (D-240) has no event: the party is back where it was.
+        const outcome = arrival.outcome;
+        if (outcome !== 'left') {
+          const ran = await this.fire({ on: outcome, encounter: arrival.encounterId });
+          if (!ran && outcome === 'defeat') await this.defaultDefeat();
+        }
       } else if (data.newGame) {
         await this.fire({ on: 'newGame' });
         if (this.map.music) audio.playMusic(this.map.music);

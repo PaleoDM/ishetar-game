@@ -676,7 +676,7 @@ def cave_lip(side):
 
 # ---------------------------------------------------------------- the set
 
-GRASSY = ["grass", "grassFlowers", "forest", "tree", "rock"]
+GRASSY = ["grass", "grassFlowers", "forest", "tree", "rock", "fenceRingA", "fenceRingB"]  # the ring: the training arena's fence (arena.py)
 WATERY = ["water0", "water1", "bridge"]
 ROOFY = ["roof"]
 WALLY = ["wall", "roof", "door"]
@@ -758,6 +758,8 @@ def build():
     S.update(coast.build())
     import battle  # Q-36: Chapter 1's battle maps (battle.py)
     S.update(battle.build())
+    import arena  # D-240: the training arena's hay bale and fence ring (arena.py)
+    S.update(arena.build())
     return S
 
 

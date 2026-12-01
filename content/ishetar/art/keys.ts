@@ -177,6 +177,10 @@ export const TILE_INDEX = {
   cliffBrush: 135,
   // note 47 (tools/art-tiles/coast.py): the den's cave mouth on the world map, one square cut into a hill
   denMouth: 136,
+  // D-240 (tools/art-tiles/arena.py): the training arena's hay bale and the fence round its edge
+  hayBale: 137,
+  fenceRingA: 138,
+  fenceRingB: 139,
 } as const;
 export type TileName = keyof typeof TILE_INDEX;
 

@@ -226,6 +226,7 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
       ['hero-rooker-3', 'Fascinating creatures'],
     ] as const) {
       said.length = 0;
+      if (id === 'gertrude-start') answers = [1]; // after the gate she offers the training arena (D-240): No
       await r.fire({ on: 'interact', map: 'ishetar-town', entity: id });
       expect(saidHas(line), id).toBe(true);
     }
@@ -322,6 +323,7 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
       ['hero-rooker-3', 'an academic endeavor'],
     ] as const) {
       said.length = 0;
+      if (id === 'gertrude-start') answers = [1]; // after the gate she offers the training arena (D-240): No
       await r.fire({ on: 'interact', map: 'ishetar-town', entity: id });
       expect(saidHas(line), id).toBe(true);
     }
@@ -406,6 +408,7 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
       ['hero-rooker-3', 'I\'ve already written to the Red Mantle'],
     ] as const) {
       said.length = 0;
+      if (id === 'gertrude-start') answers = [1]; // after the gate she offers the training arena (D-240): No
       await r.fire({ on: 'interact', map: 'ishetar-town', entity: id });
       expect(saidHas(line), id).toBe(true);
     }

@@ -105,7 +105,7 @@ def bale_lip(side):
 RING = ["fenceRingA", "fenceRingB"]
 # what raises the path's grass lip: the kit's list plus the ring (wiring it in adds these names to tiles.GRASSY, as
 # Q-23 and Phase 6 did: names only, so no existing map changes)
-GRASSY = tl.GRASSY + RING
+GRASSY = tl.GRASSY  # the ring is in tiles.GRASSY since the arena was wired in (D-240)
 
 
 def ring_id(x, y):
