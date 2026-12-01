@@ -86,16 +86,11 @@ export function targetLines(actorName: string, t: TargetResult): string[] {
 }
 
 /** One line per hero, with every gain and its reason: "Vicas: +5 hit +4 Ki +5 kill XP" (D-207). */
-export function xpLines(xp: { unitId: string; amount: number; label: string; ahead?: boolean }[], nameOf: (id: string) => string): string[] {
-  const per = new Map<string, string[]>();
-  const ahead = new Set<string>();
-  for (const a of xp) {
-    if (a.amount <= 0) continue;
-    per.set(a.unitId, [...(per.get(a.unitId) ?? []), `+${a.amount} ${a.label}`]);
-    if (a.ahead) ahead.add(a.unitId);
-  }
-  // A hero ahead of the party earns less (D-238): its line says so, so the smaller number never looks like a mistake.
-  return [...per].map(([id, gains]) => textOf('battle.xp', { name: nameOf(id), gains: gains.join(' ') }) + (ahead.has(id) ? ` ${textOf('battle.xp-ahead')}` : ''));
+export function xpLines(xp: { unitId: string; amount: number }[], nameOf: (id: string) => string): string[] {
+  // One total per character, "Azrael: +10 XP" (the user, D-239): no reasons, which read like attack rolls.
+  const per = new Map<string, number>();
+  for (const a of xp) if (a.amount > 0) per.set(a.unitId, (per.get(a.unitId) ?? 0) + a.amount);
+  return [...per].map(([id, total]) => textOf('battle.xp', { name: nameOf(id), gains: `+${total}` }));
 }
 
 /** Once-a-battle gear that took effect (Ambusher's Ring, Healer's Pendant, Wardstone, Bloodstone). */

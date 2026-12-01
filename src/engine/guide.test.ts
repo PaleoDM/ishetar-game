@@ -34,7 +34,8 @@ describe("Hrothgar's pages", () => {
     const all = pages.flatMap((p) => p.screens.flatMap((s) => s.blocks));
     expect(text(all)).not.toMatch(/\{[a-z]/);
     for (const p of pages) expect(p.screens.flatMap((s) => s.blocks).some((b) => b.kind === 'bullet' || b.kind === 'table'), p.id).toBe(true);
-    expect(all.filter((b) => b.kind === 'text')).toEqual([]); // no prose paragraphs left
+    // plain lines are allowed (the user's wording, D-239), one short sentence each: no prose paragraphs
+    for (const b of all) if (b.kind === 'text') expect(b.text.split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length, b.text).toBeLessThanOrEqual(1);
     expect(resolveTokens('{manifest.partySize} heroes, level {manifest.levelCap}', c)).toBe(`${c.manifest.partySize} heroes, level ${c.manifest.levelCap}`);
     expect(resolveTokens('{rules.landEffectCap:pct}', c)).toBe(`${c.tuning.landEffectCap * 100}%`);
     expect(() => resolveTokens('{rules.nope}', c)).toThrow(/not a value/);

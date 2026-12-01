@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { onQaSettle } from '../platform/qa';
 import { input, type Action } from '../platform/input';
 import { UiKey } from '../art/keys';
+import { fitMenuWidth } from './menuWidth';
 import { audio } from '../audio';
 import { C } from '../art/palette';
 import { PixelText, UI_DEPTH, UiColor } from './text';
@@ -58,7 +59,7 @@ export class Menu extends Phaser.GameObjects.Container {
 
   constructor(scene: Phaser.Scene, x: number, y: number, private items: MenuItem[], private opts: MenuOptions) {
     super(scene, x, y);
-    const width = opts.width ?? 96;
+    const width = fitMenuWidth(items, opts.width ?? 96, UiWindow.PAD);
     this.visibleRows = Math.max(1, Math.min(items.length, opts.maxVisible ?? items.length));
     const height = this.visibleRows * Menu.ROW_H + UiWindow.PAD * 2;
     this.win = new UiWindow(scene, 0, 0, width, height);
