@@ -575,6 +575,17 @@ export const scripts = {
       await talkThrough(s, `the town (${what})`);
       await s.advance(600);
     };
+    // Pelor's shrine: the party rests, as a player does before the harder fights (a hero still down after a battle stays down until a
+    // shrine, D-047); the save it offers is declined
+    const restAtShrine = async (what) => {
+      needTalk(await walkOn(s, { talk: [8, 6] }, { label: `the walk to Pelor's shrine (${what})`, maxTaps: 100 }), `the shrine did nothing (${what})`);
+      await pressUntilText(s, 'record your progress', `the shrine's question (${what})`);
+      await s.key('ArrowDown', { after: 250 });
+      await s.key('Enter', { after: 400 }); // No
+      await talkThrough(s, `the shrine (${what})`);
+      const down = await s.eval(`import('/src/engine/session.ts').then((m) => m.session.party.filter((h) => h.knockedOut || h.hp < h.maxHp).map((h) => h.id))`);
+      if (down.length) throw new Error(`the shrine left ${down.join(', ')} hurt or down (${what})`);
+    };
     await toRoad('1A');
     await s.shot('14-world-map');
 
@@ -627,6 +638,7 @@ export const scripts = {
     await talkThrough(s, 'Sombra');
     const sombraOpened = await s.eval(`import('/src/engine/session.ts').then((m) => !!m.session.flags.den_open)`);
     if (!sombraOpened) throw new Error("Sombra's line did not open the Hellhound Den");
+    await restAtShrine('before the den');
 
     // ---- the Hellhound Den
     await toRoad('1B');
@@ -639,6 +651,10 @@ export const scripts = {
     await fightBattle(s, 'the den', { endShot: '24-den-battle-end' });
     await talkThrough(s, 'the den victory', { stopOnBattle: false });
     await s.advance(600);
+    // home to rest between the den and the maple, as a player whose heroes went down would
+    await toTown('after the den');
+    await restAtShrine('before the maple');
+    await toRoad('after the den');
 
     // ---- the Old Maple Tree: on the world map beside the den, the ritual and the fight
     const maple = await walkOn(s, { to: [11, 21] }, { label: 'the walk onto the Old Maple Tree', maxTaps: 100 });

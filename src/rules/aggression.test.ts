@@ -50,7 +50,7 @@ describe('every enemy acts from round 1, in all five Chapter 1 battles (D-212)',
         const { log } = play(id, `${id}:${seed}`, 1);
         expect(log[0].enemies, 'enemy turns in round 1').toBeGreaterThan(0);
         // the one exception is a back-line enemy holding its square (D-231: Vessan, until round 3 or a hero comes near)
-        expect(log[0].idle.filter((n) => !holdingBack(id).includes(n)), `${id} ${seed}`).toEqual([]);
+        expect(log[0].idle.filter((n) => !holdingBack(id).some((h) => n.startsWith(h))), `${id} ${seed}`).toEqual([]);
       }
     });
   }
@@ -59,7 +59,7 @@ describe('every enemy acts from round 1, in all five Chapter 1 battles (D-212)',
     for (const id of ['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den']) {
       const { log } = play(id, `${id}:cautious`, 1);
       expect(log[0].acted, id).toBe(0); // they advance and play their roles, but nobody strikes yet
-      const held = log[0].idle.filter((n) => holdingBack(id).includes(n)).length; // a back-line enemy keeps its square (D-231)
+      const held = log[0].idle.filter((n) => holdingBack(id).some((h) => n.startsWith(h))).length; // a back-line enemy keeps its square (D-231)
       expect(log[0].moved + held, id).toBe(log[0].enemies);
     }
   });

@@ -121,7 +121,8 @@
       "y": 4,
       "dropChance": 0.2,
       "tag": "shadows",
-      "offstage": true
+      "offstage": true,
+      "charge": true
     },
     {
       "monster": "divine-wisp",
@@ -129,7 +130,8 @@
       "y": 9,
       "dropChance": 0.2,
       "tag": "shadows",
-      "offstage": true
+      "offstage": true,
+      "charge": true
     },
     {
       "monster": "divine-wisp",
@@ -137,7 +139,8 @@
       "y": 9,
       "dropChance": 0.2,
       "tag": "shadows",
-      "offstage": true
+      "offstage": true,
+      "charge": true
     },
     {
       "monster": "divine-wisp",
@@ -145,7 +148,8 @@
       "y": 13,
       "dropChance": 0.2,
       "tag": "shadows",
-      "offstage": true
+      "offstage": true,
+      "charge": true
     },
     {
       "monster": "divine-wisp-dark",
@@ -153,7 +157,12 @@
       "y": 13,
       "dropChance": 0.2,
       "tag": "shadows",
-      "offstage": true
+      "offstage": true,
+      "charge": true,
+      "holdBack": {
+        "untilRound": 2,
+        "heroWithin": 0
+      }
     },
     {
       "monster": "divine-wisp-dark",
@@ -161,7 +170,12 @@
       "y": 13,
       "dropChance": 0.2,
       "tag": "shadows",
-      "offstage": true
+      "offstage": true,
+      "charge": true,
+      "holdBack": {
+        "untilRound": 2,
+        "heroWithin": 0
+      }
     },
     {
       "monster": "divine-wisp-dark",
@@ -169,7 +183,12 @@
       "y": 5,
       "dropChance": 0.2,
       "tag": "shadows",
-      "offstage": true
+      "offstage": true,
+      "charge": true,
+      "holdBack": {
+        "untilRound": 2,
+        "heroWithin": 0
+      }
     },
     {
       "monster": "divine-wisp-dark",
@@ -177,7 +196,12 @@
       "y": 5,
       "dropChance": 0.2,
       "tag": "shadows",
-      "offstage": true
+      "offstage": true,
+      "charge": true,
+      "holdBack": {
+        "untilRound": 2,
+        "heroWithin": 0
+      }
     }
   ],
   "props": [

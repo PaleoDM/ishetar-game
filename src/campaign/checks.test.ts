@@ -197,21 +197,25 @@ describe('reachability (note 37)', () => {
 });
 
 describe('starting gap (note 23)', () => {
-  it('passes every Chapter 1 fight but the maple, and the maple is allowed only as the ambush D-203 made it', () => {
+  it('passes every Chapter 1 fight but the maple and the den, each allowed by the decision behind it (D-203, D-236)', () => {
     const r = checkStartingGap(c);
     expect(r.problems).toEqual([]);
     expect(r.allowed.length).toBeGreaterThan(0);
+    const why: Record<string, RegExp> = { 'maple-tree': /D-203/, 'hellhound-den': /D-236/ };
     for (const a of r.allowed) {
-      expect(a.where).toBe('maple-tree');
-      expect(a.decision).toMatch(/D-203/);
+      expect(Object.keys(why)).toContain(a.where);
+      expect(a.decision).toMatch(why[a.where]);
     }
     expect(c.encounters['maple-tree'].ambush).toBe(true);
+    expect(c.encounters['hellhound-den'].ambush).toBe(true);
     expect(AMBUSH_DECISIONS['maple-tree']).toMatch(/D-203/);
+    expect(AMBUSH_DECISIONS['hellhound-den']).toMatch(/D-236/);
   });
 
   it('fails an enemy that can hit a hero on its first turn', () => {
     const d = fresh();
     const e = d.encounters['hellhound-den'];
+    e.ambush = false; // the den is allowed its close start (D-236); without the flag the check holds
     e.enemies[0].x = e.heroStarts[0].x;
     e.enemies[0].y = e.heroStarts[0].y - 4;
     const r = checkStartingGap(d, ['hellhound-den']);

@@ -423,6 +423,11 @@ const EncounterEnemySchema = z.strictObject({
    * within `heroWithin` squares of it, whichever is first. Then it follows the aggression rule like everyone else.
    */
   holdBack: z.strictObject({ untilRound: z.number().int().min(2), heroWithin: z.number().int().min(0) }).optional(),
+  /**
+   * It charges (the maple's wisps): no cautious opening rounds, it closes to arm's reach of the party, whatever its usual range.
+   * With `holdBack` it waits for its round first, then charges.
+   */
+  charge: z.boolean().optional(),
 });
 
 /** Scenery lying on a battle map (Q-26b): a character's map sprite, laid on its side. It never acts, can't be targeted, and its tile can't be entered. */

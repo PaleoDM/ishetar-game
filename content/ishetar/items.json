@@ -51,14 +51,6 @@
     "description": "A one-time blessing from the couatl: +2 Attack and Resilience for 3 turns. Use it in battle, when it matters most."
   },
   {
-    "id": "hound-heart",
-    "name": "Hound's Heart",
-    "kind": "key",
-    "rarity": "uncommon",
-    "field": false,
-    "description": "Still warm. A fire that burns holy lives in it."
-  },
-  {
     "id": "holy-water",
     "name": "Holy Water",
     "kind": "consumable",

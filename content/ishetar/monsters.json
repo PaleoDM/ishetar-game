@@ -79,7 +79,7 @@
     "moveType": "foot",
     "art": "death-dog",
     "stats": {
-      "maxHp": 12,
+      "maxHp": 15,
       "maxMana": 6,
       "attack": 5,
       "defense": 12,
@@ -103,7 +103,7 @@
     "moveType": "foot",
     "art": "hellhound",
     "stats": {
-      "maxHp": 18,
+      "maxHp": 20,
       "maxMana": 6,
       "attack": 6,
       "defense": 13,
@@ -152,7 +152,7 @@
     "art": "divine-wisp-dark",
     "stats": {
       "maxHp": 14,
-      "maxMana": 14,
+      "maxMana": 7,
       "attack": 3,
       "defense": 11,
       "magic": 14,

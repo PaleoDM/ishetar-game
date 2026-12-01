@@ -8,7 +8,8 @@
  *   - Our ids (kebab-case) and our art; the original's monster ids map to ours below.
  *   - The monsters' levels and the Chapter 1 parties' levels: the pacing in design/systems-spec.md section 1.
  *   - Levels 6 to 10 (not in the original) are not checked.
- *   - The user's Phase 7 balance calls, listed in DECIDED below (D-230): Celestial Storm is 3d6, and the divine wisp has 2 MP.
+ *   - The user's Phase 7 balance calls, listed in DECIDED below: Celestial Storm is 3d6 and the divine wisp has 2 MP (D-230);
+ *     the hellhound has 20 HP and the death dog 15 (D-234); the shadow wisp has 7 MP (D-235).
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,8 +23,10 @@ const REF = join(process.cwd(), 'tools', 'original-ref');
 const DECIDED = {
   /** D-230: Vessan acts twice a round, so his Storm hits for about 0.7 (D-087): 4d6 becomes 3d6. */
   abilityDamage: { celestial_storm: '3d6' } as Record<string, string>,
-  /** D-230: one heal per wisp, so the healing doesn't feel endless. */
-  monsterMana: { divine_wisp: 2 } as Record<string, number>,
+  /** D-230: one heal per wisp, so the healing doesn't feel endless. D-235: one Hold and one Poison per shadow wisp, so no stun locks. */
+  monsterMana: { divine_wisp: 2, divine_wisp_dark: 7 } as Record<string, number>,
+  /** D-234: the den is two hellhounds and six death dogs, tougher each. */
+  monsterHp: { hellhound: 20, death_dog: 15 } as Record<string, number>,
 };
 const json = (f: string) => JSON.parse(readFileSync(join(REF, 'data', f), 'utf8'));
 const heroesRef = json('heroes.json');
@@ -236,7 +239,7 @@ describe("Chapter 1's monsters, against enemies.json", () => {
       const m = campaign().monsters[id];
       expect(m, `${id} exists`).toBeDefined();
       expect(m.stats).toEqual({
-        maxHp: o.maxHp,
+        maxHp: DECIDED.monsterHp[origId] ?? o.maxHp,
         maxMana: DECIDED.monsterMana[origId] ?? o.maxMana ?? 0,
         attack: o.attack,
         defense: o.defense,

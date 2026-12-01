@@ -79,11 +79,6 @@
     },
     "actions": [
       {
-        "do": "takeItem",
-        "item": "hound-heart",
-        "count": 2
-      },
-      {
         "do": "warp",
         "map": "ishetar-town",
         "spot": "north-gate",

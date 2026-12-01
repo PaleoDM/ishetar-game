@@ -41,6 +41,7 @@ function addEnemy(s: BattleState, e: EncounterEnemy, waveId: string | null): Uni
     hidden: e.hidden,
     dropChance: e.dropChance,
     holdBack: e.holdBack,
+    charge: e.charge,
   });
   if (n > 1) unit.name = `${unit.name} ${letter(n)}`;
   s.units.push(unit);

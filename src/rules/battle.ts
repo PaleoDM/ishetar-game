@@ -23,7 +23,7 @@ export function createBattle(encounter: string | EncounterDef, heroes: HeroProgr
   const seen: Record<string, number> = {};
   for (const e of enc.enemies) {
     const n = (seen[e.monster] = (seen[e.monster] ?? 0) + 1);
-    const unit = createMonsterUnit(e.monster, e, { id: `${e.monster}-${n}`, pack: e.pack, tag: e.tag, hidden: e.hidden, dropChance: e.dropChance, holdBack: e.holdBack });
+    const unit = createMonsterUnit(e.monster, e, { id: `${e.monster}-${n}`, pack: e.pack, tag: e.tag, hidden: e.hidden, dropChance: e.dropChance, holdBack: e.holdBack, charge: e.charge });
     if (counts[e.monster] > 1) unit.name = `${unit.name} ${String.fromCharCode(64 + n)}`;
     units.push(unit);
   }

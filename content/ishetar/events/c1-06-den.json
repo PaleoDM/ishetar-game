@@ -69,11 +69,6 @@
     },
     "actions": [
       {
-        "do": "giveItem",
-        "item": "hound-heart",
-        "count": 2
-      },
-      {
         "do": "setFlag",
         "flag": "den_cleared"
       }

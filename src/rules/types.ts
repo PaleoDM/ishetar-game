@@ -105,6 +105,8 @@ export interface Unit {
   tag?: string;
   /** A back-line enemy's hold (D-231): it keeps its square until the round or a hero comes near. */
   holdBack?: { untilRound: number; heroWithin: number };
+  /** It charges: no cautious opening rounds, and it closes to arm's reach of the party. */
+  charge?: boolean;
   /** Left the field at 0 HP instead of lying knocked out (monster.fleesAtZero). Counts as down. */
   fled?: boolean;
   /** Concealed (rules/hidden.ts): untargetable until revealed. The ways it can be revealed; absent once it has been revealed for good. */

@@ -46,7 +46,10 @@ export const CHAPTER_1_MAPS = ['world-map', 'ishetar-town'] as const;
 export const CHAPTER_1_BATTLES = ['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den', 'maple-tree'] as const;
 
 /** The fights written as ambushes, each with the decision that allows it (`ambush: true` in the encounter file). */
-export const AMBUSH_DECISIONS: Readonly<Record<string, string>> = { 'maple-tree': 'D-203 (the maple is an ambush by design: the wisps ring the ritual)' };
+export const AMBUSH_DECISIONS: Readonly<Record<string, string>> = {
+  'maple-tree': 'D-203 (the maple is an ambush by design: the wisps ring the ritual)',
+  'hellhound-den': 'D-236 (the den is small by design, as in the original: the pack may reach the party on its first turn; the starting gap is a design goal, not a hard rule)',
+};
 
 /** The gate pairs: where a party leaves a town for the world map, and the gate it must come back by (note 38). In Chapter 1, the north gate. */
 export interface ExitPair {

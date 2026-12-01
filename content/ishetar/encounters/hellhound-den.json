@@ -110,6 +110,25 @@
       "x": 10,
       "y": 9,
       "dropChance": 0.25
+    },
+    {
+      "monster": "hellhound",
+      "x": 5,
+      "y": 5,
+      "dropChance": 0.5
+    },
+    {
+      "monster": "death-dog",
+      "x": 6,
+      "y": 9,
+      "dropChance": 0.25
+    },
+    {
+      "monster": "death-dog",
+      "x": 8,
+      "y": 9,
+      "dropChance": 0.25
     }
-  ]
+  ],
+  "ambush": true
 }

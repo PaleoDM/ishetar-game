@@ -534,6 +534,8 @@ export interface EncounterEnemy {
   offstage?: boolean;
   /** A back-line enemy (D-231): it holds its square until `untilRound` or until a hero is within `heroWithin` squares. */
   holdBack?: HoldBack;
+  /** It charges: no cautious opening rounds, and it closes to arm's reach of the party (with `holdBack`, once its round comes). */
+  charge?: boolean;
 }
 
 /** A back-line enemy's hold (D-231). */

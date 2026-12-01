@@ -348,7 +348,8 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     await fightNext(r, 'hellhound-den');
     expect(said).toEqual(["We've got a family waiting on us. Let's not do anything too crazy.", "These beasts don't belong this close to Ishetar.", "If we leave them, they'll just cause trouble later.", 'Monster parts are powerful spell components...', "Then let's do this. By the book. No mistakes.", 'Roll for Initiative!', 'The monsters are felled, and all is quiet once more...', "The heroes take the hounds' hearts."]);
     expect(session.flags.den_cleared).toBe(true);
-    expect(session.bag['hound-heart']).toBe(2);
+    // the hearts are story, not inventory (D-236): clearing the den is what opens the ritual; nothing goes into the bag
+    expect(Object.keys(session.bag).some((id) => /heart/.test(id))).toBe(false);
     said.length = 0;
     await r.fire({ on: 'enter', map: 'world-map', location: 'den' });
     expect(said).toEqual(['The monsters are felled, and all is quiet once more...']);
@@ -380,7 +381,6 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(said[9]).toBe('The shadows dissipate, and Quetzi stirs...');
     expect(said[18]).toMatch(/^When I recover/);
     expect(said.join(' ')).not.toMatch(/TO BE CONTINUED/i);
-    expect(session.bag['hound-heart']).toBeUndefined();
 
     // 11. Ishetar at the end of the chapter: ch1_done, the original's last lines
     expect(warps.at(-1)).toBe(spotAt('north-gate')); // every arrival from the world map lands at the north gate (note 38)
@@ -577,13 +577,19 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
 
     // the Hellhound Den: 16x18 cave running north (two rows deeper, note 33), 1 hellhound deep inside and 4 death dogs along the sides
     expect(size('hellhound-den')).toEqual([16, 18]);
-    expect(count('hellhound-den')).toEqual({ hellhound: 1, 'death-dog': 4 });
-    expect(at('hellhound-den', 'hellhound')).toEqual(['7,5']);
+    // D-234: two hellhounds and six death dogs (from one and four), the new ones further back than any first-turn bite
+    expect(count('hellhound-den')).toEqual({ hellhound: 2, 'death-dog': 6 });
+    expect(at('hellhound-den', 'hellhound')).toEqual(['7,5', '5,5']);
     expect(c.encounters['hellhound-den'].difficulty).toBe('hard');
 
     // the Old Maple Tree: 24x16 clearing, 4 divine and 4 dark wisps, Quetzi lying at the roots
     expect(size('maple-tree')).toEqual([24, 16]);
     expect(count('maple-tree')).toEqual({ 'divine-wisp': 4, 'divine-wisp-dark': 4 });
+    // D-235: every wisp charges the party; the shadow wisps hold their squares for round 1 first
+    for (const e of c.encounters['maple-tree'].enemies) {
+      expect(e.charge, `${e.monster} ${e.x},${e.y}`).toBe(true);
+      expect(e.holdBack, `${e.monster} ${e.x},${e.y}`).toEqual(e.monster === 'divine-wisp-dark' ? { untilRound: 2, heroWithin: 0 } : undefined);
+    }
     expect(c.monsters['divine-wisp-dark']).toMatchObject({ art: 'divine-wisp-dark', abilities: ['arcane-bolt', 'hold', 'poison-spit'] });
     expect(c.encounters['maple-tree'].props).toEqual([{ art: 'quetzi', x: 11, y: 9 }]);
     expect(c.encounters['maple-tree'].difficulty).toBe('hard');
@@ -605,6 +611,23 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     for (const e of c.events) walk(e.actions);
     const unused = [...Object.keys(c.dialogue), ...Object.keys(c.illustrations)].filter((id) => id.startsWith('c1-') && !used.has(id));
     expect(unused).toEqual([]);
+  });
+
+  it('no Chapter 1 event puts a story token in the inventory: every item it gives can be used (D-236, the hearts)', () => {
+    const given: string[] = [];
+    const walk = (acts: StoryAction[]) => {
+      for (const a of acts) {
+        if (a.do === 'giveItem') given.push(a.item);
+        if (a.do === 'if') {
+          walk(a.then);
+          walk(a.else ?? []);
+        }
+        if (a.do === 'ask') for (const ch of a.choices) walk(ch.then);
+      }
+    };
+    for (const e of c.events) if (e.id.startsWith('c1-')) walk(e.actions);
+    expect(given.filter((id) => c.items[id]?.kind === 'key')).toEqual([]);
+    expect(c.items['hound-heart']).toBeUndefined();
   });
 
   it('every NPC you can talk to turns to face the hero: the engine does it, so no event needs to (note 45)', () => {

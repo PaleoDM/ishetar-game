@@ -269,7 +269,9 @@ export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice
   const prof = tuning().ai.profiles[actor.profile ?? 'brute'];
   const tier = tuning().ai.tiers[actor.tier ?? 'instinct'];
   const agg = tuning().ai.aggression;
-  const focus = rampAt(agg.focus, s.round);
+  // A charging enemy (encounter data) plays every round as if the fight were already committed (D-212's late rounds).
+  const round = actor.charge ? Math.max(s.round, agg.commitRound) : s.round;
+  const focus = rampAt(agg.focus, round);
   const perceived = new Map(foes.map((f) => [f.id, perceive(s, actor, f, prof, tier, focus)]));
   const foeThreats = foes.map((f) => {
     const guess = tuning().ai.guess;
@@ -289,14 +291,14 @@ export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice
   });
   const field = distanceField(s, actor, foes.map((f) => ({ x: f.x, y: f.y })));
   const range = maxDamageRange(actor);
-  const prefRange = prof.rangePref === 'melee' ? 1 : prof.rangePref === 'max' ? range : Math.min(2, range);
-  const ctx: Ctx = { s, actor, prof, tier, perceived, foeThreats, field, prefRange, safety: rampAt(agg.safety, s.round), approach: rampAt(agg.approach, s.round) };
+  const prefRange = actor.charge ? 1 : prof.rangePref === 'melee' ? 1 : prof.rangePref === 'max' ? range : Math.min(2, range);
+  const ctx: Ctx = { s, actor, prof, tier, perceived, foeThreats, field, prefRange, safety: rampAt(agg.safety, round), approach: rampAt(agg.approach, round) };
 
   const allies = alliesOf(s, actor);
   const plans: Plan[] = [];
   const approach: Plan[] = [];
   // How far it will advance this turn: a share of its Move that grows each round (D-212), so the group closes in together.
-  const budget = Math.max(1, Math.floor(unitMove(actor) * rampAt(agg.pace, s.round)));
+  const budget = Math.max(1, Math.floor(unitMove(actor) * rampAt(agg.pace, round)));
   const dests = holdStill ? [{ x: actor.x, y: actor.y, cost: 0 }] : reachableTiles(s, actor, budget);
   for (const dest of dests) {
     const moving = dest.x !== actor.x || dest.y !== actor.y;
