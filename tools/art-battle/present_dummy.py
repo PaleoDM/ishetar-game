@@ -6,6 +6,8 @@ Zombie, SEGA, reference only); then measure.py's table.
     python3 -I present_dummy.py         ->  ishetar/.snaps/art/battle/training-dummy-front-battle-pass1.png
     python3 -I present_dummy.py poses   ->  ishetar/.snaps/art/battle/training-dummy-battle-pass2.png: each prop's
                                             exported idle and attack at 3x and 1x beside the club ogre's
+    python3 -I present_dummy.py sword   ->  ishetar/.snaps/art/battle/training-dummy-sword-battle-pass3.png: the
+                                            sword's redone attack beside the club ogre's, as the game draws them
 """
 import contextlib
 import io
@@ -200,7 +202,33 @@ def main_poses():
 
 
 OUT_POSES = os.path.join(GAME, ".snaps", "art", "battle", "training-dummy-battle-pass2.png")
+OUT_SWORD = os.path.join(GAME, ".snaps", "art", "battle", "training-dummy-sword-battle-pass3.png")
+
+
+def main_sword():
+    """The sword dummy's redone attack (pass 3): its idle and attack as the game draws them (facing left, the heroes on
+    the left), beside the club ogre's attack for direction."""
+    F, FS = font(18), font(13)
+    shots = [("training-dummy-sword: idle", "training-dummy-sword-battle", "idle0"),
+             ("training-dummy-sword: attack (new)", "training-dummy-sword-battle", "attack0"),
+             ("the club ogre: attack (approved)", "ogre-battle", "attack0")]
+    W = 16 + 3 * 300 + 16
+    im = Image.new("RGBA", (W, 64 + 18 + 288 + 30 + 110), BG)
+    d = ImageDraw.Draw(im)
+    d.text((16, 14), "Training dummy, sword: the attack redone, as the game draws it (facing left: the heroes are on the left)",
+           font=F, fill=INK)
+    d.text((16, 38), "The sword hand is on the heroes' side; the dummy tips toward them and thrusts the blade out in front, "
+                     "point leading. 3x, and 1x below", font=FS, fill=DIM)
+    y = 64
+    for i, (lab, name, fr) in enumerate(shots):
+        s_ = exported(name, fr)
+        d.text((16 + i * 300, y), lab, font=FS, fill=INK)
+        im.alpha_composite(on(s_, 3), (16 + i * 300, y + 18))
+        im.alpha_composite(on(s_, 1), (16 + i * 300, y + 18 + 288 + 20))
+    im.save(OUT_SWORD)
+    print("wrote", OUT_SWORD, im.size)
+    return []
 
 if __name__ == "__main__":
-    for line in (main_poses() if sys.argv[1:] == ["poses"] else main()):
+    for line in {"poses": main_poses, "sword": main_sword}.get((sys.argv[1:] or [""])[0], main)():
         print(line)
