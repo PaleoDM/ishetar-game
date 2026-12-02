@@ -62,17 +62,14 @@ describe('hero progress: loadout, gear, rune (5.3.0)', () => {
     expect(heroProgressFromUnit(rogue).gear).toBe('pathfinder-boots');
   });
 
-  it('conditions carry their magnitude in and out of a battle', () => {
+  it("a save's conditions come into a battle with their magnitude, and none go out of it (D-251)", () => {
     const p = { ...newHeroProgress('wren', 3), conditions: [{ id: 'poisoned', turns: 2, magnitude: 3 }, { id: 'guarded', turns: 1 }] };
     const u = createHeroUnit(p, { x: 0, y: 0 });
     expect(u.conditions).toEqual([
       { id: 'poisoned', turns: 2, magnitude: 3 },
       { id: 'guarded', turns: 1, magnitude: 2 },
     ]);
-    expect(heroProgressFromUnit(u).conditions).toEqual([
-      { id: 'poisoned', turns: 2, magnitude: 3 },
-      { id: 'guarded', turns: 1, magnitude: 2 },
-    ]);
+    expect(heroProgressFromUnit(u).conditions).toEqual([]);
   });
 });
 

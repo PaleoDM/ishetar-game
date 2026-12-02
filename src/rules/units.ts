@@ -1,4 +1,4 @@
-import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type MoveType, type Point, type RevealWay, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, isUntilBroken, tuning, xpToNext } from '../campaign';
+import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type MoveType, type Point, type RevealWay, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, tuning, xpToNext } from '../campaign';
 import type { ConditionInstance, HeroProgress, LevelUpInfo, Unit } from './types';
 
 /** Ability ids a hero knows at `level` (learnset order); the first four fill the slots. */
@@ -99,7 +99,7 @@ const runeDamage = (rune: string | null): number => {
   return r.stat === 'damage' ? r.amount : 0;
 };
 
-/** Build a battle unit from persisted hero progress (HP, Mana, conditions, KO, loadout and gear carry over). */
+/** Build a battle unit from persisted hero progress (HP, Mana, KO, loadout and gear carry over; conditions end with each battle, D-251). */
 export function createHeroUnit(progress: HeroProgress, pos: Point, opts: CreateUnitOptions = {}): Unit {
   const def = getHero(progress.id);
   const row = statRowAt(def, progress.level);
@@ -159,9 +159,9 @@ export function heroProgressFromUnit(u: Unit): HeroProgress {
     maxHp: u.maxHp,
     mana: u.mana,
     maxMana: u.maxMana,
-    // A temporary HP buffer ends with the battle (the buffer itself is not saved), so its condition is not carried out.
-    // Neither is one that lasts "until broken" (Hidden, Exposed): there is no turn count to carry, and it belongs to the fight.
-    conditions: u.conditions.filter((c) => !getCondition(c.id).tempHp && !isUntilBroken(c.turns)).map((c) => ({ id: c.id, turns: c.turns, magnitude: c.magnitude })),
+    // Conditions end with the battle (D-251): they count down in turns, and no turns pass outside one. HP, Mana or Ki and
+    // knock-outs still carry over to the next battle until a shrine rest (D-047).
+    conditions: [],
     knockedOut: u.knockedOut,
     equipped: u.customLoadout ? [...u.abilities] : [],
     gear: u.gear,

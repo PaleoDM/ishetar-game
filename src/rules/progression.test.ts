@@ -89,11 +89,11 @@ describe('level-up (D-052, refill D-208)', () => {
 });
 
 describe('session round trip', () => {
-  it('starts a unit from HeroProgress and writes it back', () => {
+  it('starts a unit from HeroProgress and writes it back; its conditions end with the battle (D-251)', () => {
     const p: HeroProgress = { id: 'wren', level: 3, xp: 40, hp: 17, maxHp: 26, mana: 5, maxMana: 12, conditions: [{ id: 'burning', turns: 1, magnitude: 2 }], knockedOut: false, equipped: [], gear: null, rune: null };
     const u = createHeroUnit(p, { x: 2, y: 2 });
     expect(u).toMatchObject({ hp: 17, mana: 5, xp: 40, attack: 5, defense: 14, magic: 13, resilience: 3, speed: 2, moveType: 'foot' });
-    expect(heroProgressFromUnit(u)).toEqual(p);
+    expect(heroProgressFromUnit(u)).toEqual({ ...p, conditions: [] });
     const ko = createHeroUnit({ ...p, hp: 0, knockedOut: true }, { x: 0, y: 0 });
     expect(ko.knockedOut).toBe(true);
   });

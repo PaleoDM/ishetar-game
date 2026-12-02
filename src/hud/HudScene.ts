@@ -21,6 +21,8 @@ import { PARTY_SLOTS, hudBus, type HudCondition, type HudPartyMember, type HudSt
  * Roomy card (height >= 72): 32 px portrait + name / level / conditions, a divider, then labelled
  * HP, MP and XP rows, each a value line over a full-width bar. The block is centred vertically.
  * Compact card: 16 px portrait + name / level on one line, then HP and MP rows (bar + numbers).
+ * XP is on every card of the panel or on none (the user, 2026-12-02, D-252). Without it, a hero earning less for being ahead
+ * of the party (D-249) shows it on the level, "Lv3-" in orange, on every kind of card.
  */
 
 const M = 4; // outer margin
@@ -28,6 +30,22 @@ const G = 4; // gap
 const COLS = 3;
 const CARD_W = Math.floor((NATIVE_WIDTH - 2 * M - (COLS - 1) * G) / COLS); // 80
 const CARD_MAX_H = 112;
+
+// The roomy card's measures (see roomyCard).
+const CARD_ROW = 16; // value line (8) + 3 + bar (5)
+const CARD_COMFORT = 12; // minimum breathing room left over, top + bottom combined
+const CARD_COND = 11;
+
+/** The height the roomy card's name, conditions and HP / MP rows take, without XP. */
+const roomyNeed = (m: HudPartyMember, conds: boolean): number => LINE + 5 + (m.maxMana > 0 ? 2 : 1) * CARD_ROW - 3 + (conds ? CARD_COND : 0);
+
+/**
+ * XP shows on every card of the panel or on none (D-252): only when every card has comfortable room for it. In battle the room
+ * for a row of conditions is kept whether or not anyone has one yet, so XP doesn't come and go as conditions do.
+ */
+function panelShowsXp(h: number, party: HudPartyMember[], battle: boolean): boolean {
+  return party.every((m) => m.xp === undefined || roomyNeed(m, battle || (!m.knockedOut && m.conditions.length > 0)) + CARD_ROW + CARD_COMFORT <= h);
+}
 const PAD = 6; // inner padding of a card
 const LINE = 8; // font cell height
 const SIDE_COLOR = { hero: 0x3a68d8, monster: 0xc84848 } as const;
@@ -166,13 +184,14 @@ export class HudScene extends Phaser.Scene {
     const before = this.xpShown;
     this.xpShown = new Map(d.mode === 'battle' ? d.party.map((p) => [p.id, { level: p.level, xp: p.xp ?? 0 }] as const) : []);
     this.xpPrev = before;
+    const showXp = panelShowsXp(cardH, d.party, d.mode === 'battle');
     for (let i = 0; i < PARTY_SLOTS; i++) {
       const col = i % COLS;
       const row = Math.floor(i / COLS);
       const x = M + col * (CARD_W + G);
       const y = top + row * (cardH + gap);
       const member = d.party[i];
-      if (member) this.buildCard(x, y, cardH, member, d.mode === 'battle');
+      if (member) this.buildCard(x, y, cardH, member, d.mode === 'battle', showXp);
       // Slots 1-5 are the party; slot 6 is the rotating guest seat (open when no guest travels with you).
       else this.buildEmpty(x, y, cardH, i === PARTY_SLOTS - 1 ? 'GUEST' : 'EMPTY');
     }
@@ -320,14 +339,14 @@ export class HudScene extends Phaser.Scene {
     this.put(addText(this, x + CARD_W / 2, y + Math.floor((h - LINE) / 2), label, { align: 'center', color: UiColor.dim, shadow: false }));
   }
 
-  private buildCard(x: number, y: number, h: number, m: HudPartyMember, battle: boolean): void {
+  private buildCard(x: number, y: number, h: number, m: HudPartyMember, battle: boolean, showXp: boolean): void {
     this.put(addWindow(this, x, y, CARD_W, h));
     const c = this.put(this.add.container(x, y).setDepth(1003));
     const add: Adder = (o) => {
       c.add(o);
       return o;
     };
-    if (!this.roomyCard(add, h, m)) this.compactCard(add, h, m);
+    if (!this.roomyCard(add, h, m, showXp)) this.compactCard(add, h, m);
     if (m.knockedOut) c.setAlpha(0.6);
 
     if (battle && m.active) {
@@ -339,17 +358,15 @@ export class HudScene extends Phaser.Scene {
 
   /**
    * Tall card (phones): name + level on a full-width row, conditions (when any), then HP and MP
-   * rows (label + value line over a full-width bar), plus XP only when there's comfortable room.
+   * rows (label + value line over a full-width bar), plus XP when the panel shows it (`showXp`, D-252).
    * No portrait. Centred vertically. Returns false if it doesn't fit (caller uses compact).
    */
-  private roomyCard(add: Adder, h: number, m: HudPartyMember): boolean {
+  private roomyCard(add: Adder, h: number, m: HudPartyMember, showXp: boolean): boolean {
     const ko = m.knockedOut;
     const inner = CARD_W - 2 * PAD; // 68
     const right = CARD_W - PAD;
-    const ROW = 16; // value line (8) + 3 + bar (5)
-    const COMFORT = 12; // minimum breathing room left over, top + bottom combined
+    const ROW = CARD_ROW;
     const NAME = LINE + 5;
-    const COND = 11;
 
     const rows: { label: string; cur: number; max: number; color: number; text: string; tone?: number }[] = [
       { label: 'HP', cur: ko ? 0 : m.hp, max: m.maxHp, color: UiColor.green, text: `${ko ? 0 : m.hp}/${m.maxHp}` },
@@ -357,11 +374,11 @@ export class HudScene extends Phaser.Scene {
     if (m.maxMana > 0) rows.push({ label: 'MP', cur: ko ? 0 : m.mana, max: m.maxMana, color: UiColor.blue, text: `${ko ? 0 : m.mana}/${m.maxMana}` });
     const hasConds = !ko && m.conditions.length > 0;
 
-    let need = NAME + rows.length * ROW - 3 + (hasConds ? COND : 0);
+    let need = roomyNeed(m, hasConds);
     if (need > h - 6) return false;
-    // XP is optional: shown only when the card has comfortable room for it.
-    const showXp = m.xp !== undefined && need + ROW + COMFORT <= h;
-    if (showXp) {
+    // XP is on every card of the panel or on none (D-252); the panel has checked there's comfortable room on all of them.
+    const xpRow = showXp && m.xp !== undefined;
+    if (xpRow) {
       // The XP can pass the level's cost during a fight (the level-up comes after it, D-208): the bar stops full. "XP+" marks a hero earning the catch-up bonus (D-207).
       const max = xpMaxOf(m, xpToNext);
       const shown = m.atCap ? max : Math.min(m.xp ?? 0, max);
@@ -374,14 +391,16 @@ export class HudScene extends Phaser.Scene {
     let y = Math.floor((h - need) / 2);
 
     // Name + level. Names are designed for up to 6 letters (36 px); longer ones are cut neatly.
-    const level = ko ? 'KO' : `Lv ${m.level}`;
+    // With no XP row, a hero earning less for being ahead (D-249) shows it on the level, as the compact card does.
+    const lessOnLevel = !xpRow && !!m.ahead;
+    const level = ko ? 'KO' : lessOnLevel ? `Lv${m.level}-` : `Lv ${m.level}`; // "Lv3-" as on the compact card, so a 6-letter name still fits
     add(addText(this, PAD, y, fitName(m.name, inner - level.length * 6 - 4), { color: ko ? UiColor.gray : UiColor.white }));
-    add(addText(this, right, y, level, { align: 'right', color: ko ? UiColor.red : UiColor.gold }));
+    add(addText(this, right, y, level, { align: 'right', color: ko ? UiColor.red : lessOnLevel ? UiColor.orange : UiColor.gold }));
     y += NAME;
 
     if (hasConds) {
       m.conditions.slice(0, 3).forEach((c, i) => this.conditionChip(add, PAD + i * 22, y, c));
-      y += COND;
+      y += CARD_COND;
     }
 
     // Stat rows.
@@ -426,7 +445,7 @@ export class HudScene extends Phaser.Scene {
     const rows = m.maxMana > 0 ? 3 : 2;
     const step = 11;
     let y = Math.max(4, Math.floor((h - (rows - 1) * step - LINE) / 2));
-    // The short card has no XP row, so a hero catching up (D-207) shows it on the level: "Lv1+" in green.
+    // The short card has no XP row, so a hero earning less for being ahead (D-249) shows it on the level: "Lv3-" in orange.
     const level = ko ? 'KO' : `Lv${m.level}${m.ahead ? '-' : ''}`;
     add(addText(this, PAD, y, fitName(m.name, right - PAD - level.length * 6 - 4), { color: ko ? UiColor.gray : UiColor.white }));
     add(addText(this, right, y, level, { align: 'right', color: ko ? UiColor.red : m.ahead ? UiColor.orange : UiColor.gold }));
