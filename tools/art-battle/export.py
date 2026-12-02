@@ -34,6 +34,10 @@ MONSTERS = [
     ("ch1_divine_wisp", "PAL", "divine-wisp"), ("ch1_divine_wisp", "PAL_DARK", "divine-wisp-dark"),
     ("ch1_ogre_club", "PAL", "ogre"), ("ch1_ogre_crossbow", "PAL", "ogre-crossbow"), ("ch1_ogre_mage", "PAL", "ogre-mage"),
     ("ch1_vessan", "PAL", "vessan"),
+    # the training arena's dummies (the user approved the design): one module, three art ids, each read with
+    # training_dummy.poses(kind) (the approved straight-on front as the idle, one attack); the bare body isn't exported
+    ("training_dummy", "PAL", "training-dummy-sword", "sword"), ("training_dummy", "PAL", "training-dummy-bow", "bow"),
+    ("training_dummy", "PAL", "training-dummy-hat", "hat"),
 ]
 # The five heroes' attack-scene sprites (D-126, D-137): Lyra, Rooker, Azrael and Thump approved; Vicas's pass 2 kept as is by
 # the user ("pretty bad but leave it for now") until the user draws a model. They are drawn the SF2 way, facing LEFT; the
@@ -72,9 +76,12 @@ def sprite(art_id, mod, drawn, pal):
 
 def main():
     os.makedirs(DEST, exist_ok=True)
-    for mod, pal_name, art_id in MONSTERS:
+    for mod, pal_name, art_id, *kind in MONSTERS:
         m = importlib.import_module(mod)
-        s = sprite(art_id, mod, m.frames(), getattr(m, pal_name))
+        s = sprite(art_id, mod, m.poses(kind[0]) if kind else m.frames(), getattr(m, pal_name))
+        if kind:
+            s["source"] = "tools/art-battle/%s.py, %s (the idle is the straight-on front, the attack faces right; " \
+                          "mirrored to face left; poses: idle, attack)" % (mod, kind[0])
         path = os.path.join(DEST, "%s-battle.json" % art_id)
         with open(path, "w") as f:
             json.dump(s, f, indent=1)

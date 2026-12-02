@@ -234,6 +234,29 @@
    ]
   },
   {
+   "name": "The training arena behind the tavern",
+   "items": [
+    {
+     "name": "Training dummy, sword",
+     "json": "training-dummy-sword-map.json",
+     "status": "approved",
+     "note": "approved map sprite (front, then all 8 frames); exported, wired on the arena branch"
+    },
+    {
+     "name": "Training dummy, bow",
+     "json": "training-dummy-bow-map.json",
+     "status": "approved",
+     "note": "approved map sprite (front, then all 8 frames); exported, wired on the arena branch"
+    },
+    {
+     "name": "Training dummy, hat",
+     "json": "training-dummy-hat-map.json",
+     "status": "approved",
+     "note": "approved map sprite (front, then all 8 frames); exported, wired on the arena branch"
+    }
+   ]
+  },
+  {
    "name": "Everything else in the game (drafts, not reviewed)",
    "glob": "json:*-map.json",
    "status": "in-game-draft"
@@ -364,6 +387,29 @@
      "png": "tools/art-battle/out/ch1-vessan-battle.png",
      "status": "approved",
      "note": "in game"
+    }
+   ]
+  },
+  {
+   "name": "The training arena behind the tavern",
+   "items": [
+    {
+     "name": "Training dummy, sword",
+     "json": "training-dummy-sword-battle.json",
+     "status": "approved",
+     "note": "approved design; the attack follows it; exported, wired on the arena branch"
+    },
+    {
+     "name": "Training dummy, bow",
+     "json": "training-dummy-bow-battle.json",
+     "status": "approved",
+     "note": "approved design; the attack follows it; exported, wired on the arena branch"
+    },
+    {
+     "name": "Training dummy, hat",
+     "json": "training-dummy-hat-battle.json",
+     "status": "approved",
+     "note": "approved design; the attack follows it; exported, wired on the arena branch"
     }
    ]
   },
