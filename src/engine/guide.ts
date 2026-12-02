@@ -127,18 +127,18 @@ const DIRECTIVES: Record<string, Directive> = {
       };
     },
   },
-  /** The ground that helps whoever stands on it (land effect, D-046), one row per name. */
+  /** The ground that helps whoever stands on it (land effect, D-046): one row per kind of cover (D-241), never per tile. */
   landeffect: {
-    watch: ['terrain'],
+    watch: ['rules.cover'],
     build: (c) => {
-      const seen = new Map<string, string>();
-      for (const t of Object.values(c.terrain)) {
+      const rows: string[][] = [];
+      for (const [kind, b] of Object.entries(c.tuning.cover)) {
         const bits: string[] = [];
-        if (t.defense) bits.push(words(c, 'guide.land.defense', { n: t.defense }));
-        if (t.resilience) bits.push(words(c, 'guide.land.resilience', { n: t.resilience }));
-        if (bits.length && !seen.has(t.label)) seen.set(t.label, joinWords(c, bits, 'semi'));
+        if (b.defense) bits.push(words(c, 'guide.land.defense', { n: b.defense }));
+        if (b.resilience) bits.push(words(c, 'guide.land.resilience', { n: b.resilience }));
+        if (bits.length) rows.push([words(c, `guide.cover.${kind}`), joinWords(c, bits, 'semi')]);
       }
-      return { kind: 'table', header: [words(c, 'guide.col.ground'), words(c, 'guide.col.bonus')], rows: [...seen].map(([label, b]) => [label, b]) };
+      return { kind: 'table', header: [words(c, 'guide.col.ground'), words(c, 'guide.col.bonus')], rows };
     },
   },
   /** The bag's items that can be used, and what each does. */

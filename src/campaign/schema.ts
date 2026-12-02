@@ -232,6 +232,8 @@ export const RulesSchema = z.strictObject({
     bossResolveTurns: z.number().int().nonnegative(),
   }),
   landEffectCap: z.number().int().nonnegative(),
+  /** Cover (D-241): what each kind of cover gives whoever stands on it. Terrain names its cover; only this table holds the bonus. */
+  cover: z.record(Id, z.strictObject({ defense: z.number().int().nonnegative().default(0), resilience: z.number().int().nonnegative().default(0) })).default({}),
 });
 
 export const MovementSchema = z.strictObject({
@@ -249,9 +251,8 @@ export const MovementSchema = z.strictObject({
 export const TerrainSchema = z.strictObject({
   id: Id,
   kind: Id,
-  defense: z.number().int().default(0),
-  resilience: z.number().int().default(0),
-  label: z.string().min(1),
+  /** What the ground is made of when it's cover (D-241): a key of the rules' `cover`, which says what it gives. No name, no bonus of its own. */
+  cover: Id.optional(),
   tile: Id,
   animate: z.array(Id).min(2).optional(),
   /** Default legend character for map and encounter rows. */

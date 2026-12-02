@@ -129,6 +129,8 @@ export interface RulesTuning {
   };
   /** Land effect from terrain and zones never exceeds this (D-046: +2 at most). */
   landEffectCap: number;
+  /** Cover (D-241): what each kind of cover gives. Terrain names its cover (stone, plants); the bonus lives only here. */
+  cover: Record<string, { defense: number; resilience: number }>;
 }
 
 export interface MovementTable {
@@ -148,11 +150,12 @@ export interface MovementTable {
 export interface TerrainDef {
   id: string;
   kind: TerrainKind;
-  /** Land effect (D-046): added to the occupant's Defense. */
+  /** What the ground is made of when it's cover (D-241), a key of the rules' `cover`. */
+  cover?: string;
+  /** Land effect (D-046), from the rules' `cover` for this ground's cover (0 for none): added to the occupant's Defense. */
   defense: number;
-  /** Land effect: added to the occupant's Resilience. */
+  /** Land effect, from the rules' `cover`: added to the occupant's Resilience. */
   resilience: number;
-  label: string;
   /** Art tile id (art catalog `tiles`). */
   tile: string;
   /** Optional animation frames (art tile ids) cycled on field and battle maps, e.g. water. */

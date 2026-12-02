@@ -130,10 +130,9 @@ def build():
 # ================================================================ terrain
 # The bale is cover: rough (2 to enter on foot, 3 armoured, 1 for skirmishers and flyers) with +1 Defense, exactly the
 # fallen log's terrain. Posts are the fence's own terrain (blocked). Dirt and grass are open with no land effect.
-TERRAIN = [{"id": "hayBale", "kind": "rough", "defense": 1, "label": "Hay bale", "tile": "hayBale"}] + \
-          [{"id": r, "kind": "blocked", "label": "Fence", "tile": r} for r in RING]
+TERRAIN = [{"id": "hayBale", "kind": "rough", "cover": "plants", "tile": "hayBale"}] + \
+          [{"id": r, "kind": "blocked", "tile": r} for r in RING]
 CLONE_OF = {"hayBale": "logW", "fenceRingA": "fence", "fenceRingB": "fence"}
-OWN_LABEL = {"hayBale": "Hay bale"}  # the clones keep their source's label, except the bale, named for what is drawn
 
 # ================================================================ the map
 # x 0-11, y 0-11. The fence rings the yard (R: fenceRingA or B by parity, filled in by grid()) with a two-square gate
@@ -163,8 +162,8 @@ SPAWN = (5, 0)
 
 def terrain_defs():
     terr = {t["id"]: t for t in json.load(open(os.path.join(CONTENT, "terrain.json")))}
-    for t in TERRAIN:
-        assert t["id"] not in terr, t["id"]
+    for t in TERRAIN:  # wired into terrain.json since D-240; it must match what this file says
+        assert terr.get(t["id"], t) == t, (t["id"], terr.get(t["id"]))
         terr[t["id"]] = t
     cost = json.load(open(os.path.join(CONTENT, "movement.json")))["cost"]
     return terr, cost
@@ -218,14 +217,12 @@ def check():
         k = terr[g[y][x]]["kind"]
         if k != "open":
             out.append("  ! %s at %d,%d stands on %s (%s)" % (what, x, y, g[y][x], k))
-    # clones: the bale is the fallen log's terrain exactly (kind, land effect), under its own label
+    # clones: the bale is the fallen log's terrain exactly (kind and cover, D-241)
     for tid, src in CLONE_OF.items():
         a, b = terr[tid], terr[src]
-        for k in ("kind", "defense", "resilience"):
+        for k in ("kind", "cover"):
             if a.get(k) != b.get(k):
                 out.append("  ! %s's %s differs from %s's" % (tid, k, src))
-        if a["label"] != OWN_LABEL.get(tid, b["label"]):
-            out.append("  ! %s's label is %r" % (tid, a["label"]))
     # the ring alternates, so no two ring cells of one id touch (their rails would not join)
     for y in range(len(g)):
         for x in range(len(g[0])):
@@ -247,7 +244,7 @@ def check():
         for t in row:
             kinds[t] = kinds.get(t, 0) + 1
     head = ["training-arena (draft) 12x12: " + ", ".join(
-        "%d %s (%s%s)" % (n, t, terr[t]["kind"], ", +%d Defense" % terr[t]["defense"] if terr[t].get("defense") else "")
+        "%d %s (%s%s)" % (n, t, terr[t]["kind"], ", %s cover" % terr[t]["cover"] if terr[t].get("cover") else "")
         for t, n in sorted(kinds.items(), key=lambda kv: -kv[1]))]
     for (mv, manh, (dx, dy)) in sorted(gap):
         head.append("  %s %d,%d: the nearest hero start is %d squares away, %d move on foot" % (

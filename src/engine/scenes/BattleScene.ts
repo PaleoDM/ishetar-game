@@ -13,7 +13,7 @@ import { UiKey, mapFrameIndex, type MapFrame } from '../../art/keys';
 import { FONT_LINE_H } from '../../art/font';
 import { Menu, PixelText, UI_DEPTH, UiColor, UiWindow, addText, addWindow, askDialogue, fadeTo, showDialogue, type DialogueLine, type MenuItem, type MenuOptions, type ScreenRect } from '../../ui';
 import { hudBus } from '../../hud/bus';
-import { campaign, getAbility, getCondition, getItem, getZone, isUntilBroken, terrainOf, xpToNext, type AbilityDef, type StageMove } from '../../campaign';
+import { campaign, getAbility, getCondition, getItem, getZone, isUntilBroken, xpToNext, type AbilityDef, type StageMove } from '../../campaign';
 import { abilityCard } from '../ui/abilityText';
 import { AbilityCard } from '../ui/AbilityCard';
 import {
@@ -525,13 +525,13 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     for (const g of this.infoIcons) g.destroy();
     this.infoIcons = [];
 
-    const terr = terrainOf(s.tiles[this.cur.y][this.cur.x]);
+    // Terrain has no names (D-241): the bar shows what the square gives, "+1 DEF" or "+1 RES", and a zone's name when one covers it.
     const zone = s.zones.find((z) => z.tiles.some((t) => t.x === this.cur.x && t.y === this.cur.y));
-    let name = (zone ? getZone(zone.zoneId).name : terr.label).toUpperCase();
+    let name = zone ? getZone(zone.zoneId).name.toUpperCase() : '';
     if (name.length > 8) name = name.split(' ')[0];
     const le = landAt(s, this.cur.x, this.cur.y);
-    const land = le.defense ? ` +${le.defense}DEF` : le.resilience ? ` +${le.resilience}RES` : '';
-    const right = `${name}${land}`;
+    const land = le.defense ? `+${le.defense} DEF` : le.resilience ? `+${le.resilience} RES` : '';
+    const right = [name, land].filter(Boolean).join(' ');
     this.infoRight.setText(right);
     const leftMax = Math.floor((NATIVE_WIDTH - 6 - right.length * CH - 8 - 6 + 1) / CH);
 

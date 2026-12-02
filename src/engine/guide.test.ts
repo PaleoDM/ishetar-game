@@ -49,7 +49,8 @@ describe("Hrothgar's pages", () => {
     expect(moves.rows.length).toBe(Object.keys(c.movement.cost).length);
     expect(moves.rows.every((r) => r.slice(1).every((v) => /^(\d+|-)$/.test(v)))).toBe(true);
     const land = tables('movement')[1];
-    expect(land.rows.find((r) => r[0] === c.terrain.forest.label)?.[1]).toBe(`+${c.terrain.forest.defense} Defense`);
+    // one row per kind of cover (D-241), never one per tile: Stone +1 Defense, Plants +1 Resilience
+    expect(land.rows).toEqual([['Stone', `+${c.tuning.cover.stone.defense} Defense`], ['Plants', `+${c.tuning.cover.plants.resilience} Resilience`]]);
   });
 
   it('are stamped, and a change to the data under a page changes its fingerprint', () => {

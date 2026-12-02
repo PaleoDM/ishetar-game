@@ -253,6 +253,8 @@
   "guide.col.does": "What it does",
   "guide.col.moves": "Moves",
   "guide.col.ground": "Ground",
+  "guide.cover.stone": "Stone",
+  "guide.cover.plants": "Plants",
   "guide.col.bonus": "Bonus",
   "guide.col.item": "Item",
   "guide.cond.boost": "Boost",

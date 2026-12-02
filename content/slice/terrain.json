@@ -1,14 +1,14 @@
 [
-  { "id": "grass", "kind": "open", "label": "Grass", "tile": "grass", "char": "." },
-  { "id": "grassFlowers", "kind": "open", "label": "Flowers", "tile": "grassFlowers", "char": "," },
-  { "id": "path", "kind": "open", "label": "Path", "tile": "path", "char": "=" },
-  { "id": "forest", "kind": "rough", "defense": 1, "label": "Forest", "tile": "forest", "char": "f" },
-  { "id": "rubble", "kind": "rough", "defense": 2, "label": "Rubble", "tile": "rubble", "char": "r" },
-  { "id": "holy", "kind": "open", "resilience": 1, "label": "Holy ground", "tile": "holy", "char": "h" },
-  { "id": "water0", "kind": "water", "label": "Water", "tile": "water0", "animate": ["water0", "water1"], "char": "~" },
-  { "id": "water1", "kind": "water", "label": "Water", "tile": "water1", "animate": ["water1", "water0"] },
-  { "id": "tree", "kind": "blocked", "label": "Trees", "tile": "tree", "char": "T" },
-  { "id": "rock", "kind": "blocked", "label": "Rock", "tile": "rock", "char": "R" },
-  { "id": "bridge", "kind": "open", "label": "Bridge", "tile": "bridge", "char": "b" },
-  { "id": "shrineFloor", "kind": "open", "label": "Shrine floor", "tile": "shrineFloor", "char": "s" }
+  { "id": "grass", "kind": "open", "tile": "grass", "char": "." },
+  { "id": "grassFlowers", "kind": "open", "tile": "grassFlowers", "char": "," },
+  { "id": "path", "kind": "open", "tile": "path", "char": "=" },
+  { "id": "forest", "kind": "rough", "cover": "forest", "tile": "forest", "char": "f" },
+  { "id": "rubble", "kind": "rough", "cover": "rubble", "tile": "rubble", "char": "r" },
+  { "id": "holy", "kind": "open", "cover": "holy", "tile": "holy", "char": "h" },
+  { "id": "water0", "kind": "water", "tile": "water0", "animate": ["water0", "water1"], "char": "~" },
+  { "id": "water1", "kind": "water", "tile": "water1", "animate": ["water1", "water0"] },
+  { "id": "tree", "kind": "blocked", "tile": "tree", "char": "T" },
+  { "id": "rock", "kind": "blocked", "tile": "rock", "char": "R" },
+  { "id": "bridge", "kind": "open", "tile": "bridge", "char": "b" },
+  { "id": "shrineFloor", "kind": "open", "tile": "shrineFloor", "char": "s" }
 ]

@@ -307,7 +307,9 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       if (defaultLegend[t.char]) err(`${where} char`, `"${t.char}" is already used by terrain "${defaultLegend[t.char]}"`);
       else defaultLegend[t.char] = id;
     }
-    terrain[id] = { id, kind: t.kind, defense: t.defense, resilience: t.resilience, label: t.label, tile: t.tile, ...(t.animate ? { animate: t.animate } : {}) };
+    const cover = t.cover ? rules.cover[t.cover] : undefined;
+    if (t.cover && !cover) err(`${where} cover`, `unknown cover "${t.cover}" (rules.json cover has ${Object.keys(rules.cover).join(', ') || 'none'})`);
+    terrain[id] = { id, kind: t.kind, ...(t.cover ? { cover: t.cover } : {}), defense: cover?.defense ?? 0, resilience: cover?.resilience ?? 0, tile: t.tile, ...(t.animate ? { animate: t.animate } : {}) };
   }
 
   /** Rows -> terrain grid through the legend. */
