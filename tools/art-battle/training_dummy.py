@@ -412,25 +412,51 @@ def tilted_bar(y_left, y_right, hand_l=None, hand_r=True, sag=0):
     return fn
 
 
-# ---- sword: Sword Slash. The dummy tips stiffly toward the heroes, its sword arm (the far end of the bar) flung up
-# as it tips and the near end dropping, and the blade comes down out of the swing across its front, pointing forward
-# and down at the heroes.
-SWORD_A_BLADE = [(31, 44), (34, 42), (67, 63), (69, 67), (65, 66), (30, 48)]
-SWORD_A_SHAPES = [("E", [(31, 44), (34, 42), (68, 64), (65, 63), (30, 46)])]
-SWORD_A_LINES = [("#", [(35, 47), (62, 63)])]
-SWORD_A_GUARD = [(28, 40), (30, 39), (33, 48), (31, 49)]
-SWORD_A_GUARD_SHAPES = [("w", [(28, 40), (29, 39), (32, 48), (31, 49)])]
+# ---- sword: Sword Slash (pass 2; the user rejected pass 1's backward swing). Drawn facing LEFT, the heroes' side,
+# and exported unmirrored (FACES_LEFT), so the approved front's sword hand, the viewer's left, is the one toward the
+# heroes. The dummy swings its sword arm round on its post as a quintain does: the near half of the crossbar comes
+# forward, foreshortened in front of the trunk, the far half swings back behind it; the body tips stiffly toward the
+# heroes from its feet, and the blade is thrust out in front, its point leading toward them and a little down.
+# Nothing is raised behind the body.
+FIST_H = """
+.yYy.yY.WW.
+yYYZyYYZWwW
+YyYZYYZZWWV
+YYZZYZZZWVV
+yYZZYZZZWVV
+.ZZ.ZZ.ZVV.
+"""
+SWORD_F_BLADE = [(33, 55), (8, 58), (3, 61), (8, 63), (33, 61)]
+SWORD_F_SHAPES = [("E", [(33, 55), (8, 58), (5, 60), (33, 57)])]
+SWORD_F_LINES = [("#", [(31, 58), (10, 60)])]
+SWORD_F_GUARD = [(33, 51), (36, 51), (36, 65), (33, 65)]
+SWORD_F_GUARD_SHAPES = [("w", [(33, 51), (34, 51), (34, 65), (33, 65)]), ("V", [(36, 51), (36, 65), (35, 65), (35, 51)])]
+
+
+def far_arm(g):
+    """The far half of the crossbar swung back behind the trunk, a row higher, its straw hand peeking out past it."""
+    over(g, part([(48, 51), (63, 49), (63, 53), (48, 55)], "W", [("w", [(48, 51), (63, 49), (63, 50), (48, 52)]),
+                                                                ("V", [(48, 54), (63, 52), (63, 53), (48, 55)])]))
+    C.patch(g, 60, 46, globals()["hand_r"]())
+    return g
 
 
 def attack_sword():
-    g = body(tilted_bar(46, 60, hand_l=None), LEG_GRAIN)
-    g = B.lean(g, 87, 34, 8)
-    over(g, part(SWORD_A_BLADE, "M", SWORD_A_SHAPES, SWORD_A_LINES))
-    over(g, part(SWORD_A_GUARD, "W", SWORD_A_GUARD_SHAPES))
+    g = body(far_arm, LEG_GRAIN)
+    g = B.lean(g, 87, 34, -6)
+    # the near half of the bar, foreshortened, from the trunk's front out to the fist
+    over(g, part([(41, 54), (47, 55), (47, 61), (40, 60)], "W", [("w", [(41, 54), (47, 55), (47, 56), (41, 55)]),
+                                                                ("V", [(40, 59), (47, 60), (47, 61), (40, 60)])]))
+    over(g, part(SWORD_F_BLADE, "M", SWORD_F_SHAPES, SWORD_F_LINES))
+    over(g, part(SWORD_F_GUARD, "W", SWORD_F_GUARD_SHAPES))
     fist = B.new()
-    C.patch(fist, 17, 41, FIST_L)   # the fist on the bar's raised end, closed over the grip
+    C.patch(fist, 35, 54, FIST_H)
     over(g, fist)
     return finish(g)
+
+
+# the kinds drawn facing left (toward the heroes, as the game draws monsters): export.py leaves them unmirrored
+FACES_LEFT = {"sword"}
 
 
 # ---- bow: Bow Shot. The dummy rocks back on its feet and raises the bow, the bar tipping up toward it; the string is

@@ -56,12 +56,12 @@ def source_for(name, drawn):
     return "cast" if "cast" in drawn else "attack"
 
 
-def sprite(art_id, mod, drawn, pal):
+def sprite(art_id, mod, drawn, pal, mirror=True):
     frames = {}
     for name in ENGINE_ORDER:
         g = drawn[source_for(name, drawn)]
         assert len(g) == 96 and all(len(r) == 96 for r in g), (art_id, name)
-        frames[name] = ["".join(reversed(r)) for r in g]  # mirrored to face left
+        frames[name] = ["".join(reversed(r)) for r in g] if mirror else ["".join(r) for r in g]  # mirrored to face left
     used = {ch for rows in frames.values() for r in rows for ch in r if ch != "."}
     missing = used - set(pal)
     assert not missing, (art_id, missing)
@@ -78,10 +78,12 @@ def main():
     os.makedirs(DEST, exist_ok=True)
     for mod, pal_name, art_id, *kind in MONSTERS:
         m = importlib.import_module(mod)
-        s = sprite(art_id, mod, m.poses(kind[0]) if kind else m.frames(), getattr(m, pal_name))
+        left = bool(kind) and kind[0] in getattr(m, "FACES_LEFT", ())   # drawn facing left already: no mirror
+        s = sprite(art_id, mod, m.poses(kind[0]) if kind else m.frames(), getattr(m, pal_name), mirror=not left)
         if kind:
-            s["source"] = "tools/art-battle/%s.py, %s (the idle is the straight-on front, the attack faces right; " \
-                          "mirrored to face left; poses: idle, attack)" % (mod, kind[0])
+            s["source"] = "tools/art-battle/%s.py, %s (the idle is the straight-on front, the attack faces %s; %s; " \
+                          "poses: idle, attack)" % (mod, kind[0], "left" if left else "right",
+                                                    "not mirrored" if left else "mirrored to face left")
         path = os.path.join(DEST, "%s-battle.json" % art_id)
         with open(path, "w") as f:
             json.dump(s, f, indent=1)
