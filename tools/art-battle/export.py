@@ -48,7 +48,10 @@ ENGINE_ORDER = ["idle0", "idle1", "attack0", "attack1", "attack2", "cast0", "cas
 
 
 def source_for(name, drawn):
-    """Which drawn pose an engine frame shows."""
+    """Which drawn pose an engine frame shows. A pose named for the engine frame itself is used for it (the sword
+    dummy's wind-up is `attack0`); otherwise the frames share the poses as below."""
+    if name in drawn:
+        return name
     if name.startswith("idle") or name == "hurt":
         return "idle"
     if name.startswith("attack"):
@@ -81,9 +84,10 @@ def main():
         left = bool(kind) and kind[0] in getattr(m, "FACES_LEFT", ())   # drawn facing left already: no mirror
         s = sprite(art_id, mod, m.poses(kind[0]) if kind else m.frames(), getattr(m, pal_name), mirror=not left)
         if kind:
+            drawn = m.poses(kind[0])
             s["source"] = "tools/art-battle/%s.py, %s (the idle is the straight-on front, the attack faces %s; %s; " \
-                          "poses: idle, attack)" % (mod, kind[0], "left" if left else "right",
-                                                    "not mirrored" if left else "mirrored to face left")
+                          "poses: %s)" % (mod, kind[0], "left" if left else "right",
+                                          "not mirrored" if left else "mirrored to face left", ", ".join(drawn))
         path = os.path.join(DEST, "%s-battle.json" % art_id)
         with open(path, "w") as f:
             json.dump(s, f, indent=1)
