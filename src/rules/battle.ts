@@ -27,7 +27,7 @@ export function createBattle(encounter: string | EncounterDef, heroes: HeroProgr
     if (counts[e.monster] > 1) unit.name = `${unit.name} ${String.fromCharCode(64 + n)}`;
     units.push(unit);
   }
-  return createBattleFromUnits({ width: enc.width, height: enc.height, tiles: enc.tiles.map((r) => [...r]), units, bag: { ...bag }, encounterId: enc.id, backdrop: enc.backdrop, waves, props: (enc.props ?? []).map((p) => ({ ...p })) });
+  return createBattleFromUnits({ width: enc.width, height: enc.height, tiles: enc.tiles.map((r) => [...r]), units, bag: { ...bag }, encounterId: enc.id, backdrop: enc.backdrop, waves, props: (enc.props ?? []).map((p) => ({ ...p })), ...(enc.leash !== undefined ? { leash: enc.leash } : {}) });
 }
 
 export interface BattleParts {
@@ -44,6 +44,8 @@ export interface BattleParts {
   waves?: WaveState[];
   /** Scenery lying on the map; its tiles can't be entered. */
   props?: EncounterProp[];
+  /** The encounter's own leash base (D-250). */
+  leash?: number;
 }
 
 /** Build a battle from raw parts (tests, the combat tester). Open grass unless tiles are given. */
@@ -70,6 +72,7 @@ export function createBattleFromUnits(p: BattleParts): BattleState {
     waveReports: [],
     zones: [],
     zoneSeq: 0,
+    ...(p.leash !== undefined ? { leash: p.leash } : {}),
   };
 }
 

@@ -205,6 +205,8 @@ export interface BattleState {
   waves: WaveState[];
   /** Scenery lying on the map (Q-26b): drawn, never acted on, its tiles can't be entered. */
   props: EncounterProp[];
+  /** The encounter's own leash base, in place of `rules.ai.leash.base` (D-250). */
+  leash?: number;
   /** Waves that spawned and have not been reported yet (drain with `takeWaveReports`). */
   waveReports: WaveReport[];
   /** Terrain zones in play. */
@@ -279,7 +281,7 @@ export interface XpAward {
   /** The short word shown with the number: "hit", "miss", "resisted", "heal", "buff", "debuff", "MP", "Ki", "area", "kill". */
   label: string;
   detail: string;
-  /** Scaled down because the hero is ahead of the party (D-238): the battle line says so. */
+  /** Scaled down because the hero is ahead of the party (D-249): the battle line says so. */
   ahead?: boolean;
 }
 

@@ -45,11 +45,11 @@
  *   attackOdds / saveOdds      probabilities used by the AI and the tester
  * Progression / loot
  *   addXp(unit, amount)        bank XP during a battle (no level-up, D-208);  levelUp(unit) pays the levels out;  grantXp = both
- *   actionXp / killXp / moveTogether / settleAwards   XP as D-207 (systems-spec 1): per action, per kill; the party moves together (D-238)
+ *   actionXp / killXp / moveTogether / settleAwards   XP as D-207 (systems-spec 1): per action, per kill; the party moves together (D-249)
  *   rollDrops(state, rng, carryBonus, ownedGear) / concludeBattle(state, rng, carryBonus, ownedGear)  -> heroes[] (levelled), bag, drops, gear[], levelUps[]
  * Enemy AI
  *   chooseAction(state, unitId, rng) -> {idle, moveTo, ability, target, action, reason, considered}
- *   runEnemyTurn(state, unitId, rng)  decide + apply (every enemy acts from round 1; it grows bolder each round, D-212)
+ *   runEnemyTurn(state, unitId, rng)  decide + apply (it holds its square until a hero is within its leash, D-250; it grows bolder each round, D-212)
  * Tester
  *   simulate(attacker, abilityId, defender, n, rng, {landDefense, landResilience, defenderConditions})
  *
@@ -76,7 +76,8 @@
  *  - A turn is one move and one action in either order (moveUnit / resolveAction enforce it while a turn is active).
  *  - Drops (D-211): each downed enemy rolls its own chance (encounter `dropChance`, else its table's); at least one item drops per battle;
  *    a piece of gear the party owns is off the table.
- *  - Aggression (D-212): no idle enemies, no waking. Round by round, `rules.ai.aggression` lowers the weight on safety and cover, raises
+ *  - The leash (D-250): an enemy advances once a hero is within `rules.ai.leash.base` (or the encounter's) + the round; until then it
+ *    acts from its square. Aggression (D-212): no idle enemies, no waking. Round by round, `rules.ai.aggression` lowers the weight on safety and cover, raises
  *    the pull toward the party, the share of Move spent advancing and the focus on the best target, until the commit round.
  */
 export * from './rng';

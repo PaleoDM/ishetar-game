@@ -103,8 +103,8 @@ export interface RulesTuning {
     };
     /** Per hero who helped when an enemy falls. */
     kill: { helper: number; boss: number };
-    /** The party moves together (D-238): a hero earns nothing once it is `zeroAt` levels ahead of the party's lowest hero. */
-    together: { zeroAt: number };
+    /** The party moves together (D-249): half XP from `halfAt` levels ahead of the party's lowest hero, none at `zeroAt`. Never at level 1. */
+    together: { halfAt: number; zeroAt: number };
   };
   drops: {
     nextBattleBonus: number;
@@ -112,6 +112,8 @@ export interface RulesTuning {
   };
   ai: {
     koPoints: number;
+    /** The leash (D-250): an enemy advances only once a hero is within `base` + the round. Absent: no leash. */
+    leash?: { base: number };
     /** Escalating aggression (D-212): what each ramp does is on `AggressionSchema`. */
     aggression: { commitRound: number; safety: Ramp; approach: Ramp; focus: Ramp; pace: Ramp };
     /** What a non-Tactical AI assumes about stats it can't see (prototype ai.ts constants). */
@@ -598,6 +600,8 @@ export interface EncounterDef {
   ambush?: boolean;
   /** A practice fight (the training arena, D-240): the battle menu offers Leave, which ends the fight and keeps the XP earned. */
   practice?: boolean;
+  /** This fight's own leash base, in place of `rules.ai.leash.base` (D-250). */
+  leash?: number;
   /** `music` starts with the first `appear` action (or when the opening scene ends), not with the battle; the music already playing carries on until then. */
   musicOnAppear?: boolean;
   /** Later waves (storyboard: "two waves", "in waves"). */

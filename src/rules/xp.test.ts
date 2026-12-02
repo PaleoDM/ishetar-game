@@ -1,11 +1,11 @@
 /**
- * XP and levelling as D-207 and systems-spec 1 say: what an action earns, the cap, the kill bonus, the party moving together (D-238),
+ * XP and levelling as D-207 and systems-spec 1 say: what an action earns, the cap, the kill bonus, the party moving together (D-249),
  * no XP from far-below foes, and levels paid out after the battle (D-208). Run on the slice test campaign.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { tuning } from '../campaign';
 import { useSliceCampaign, withTuning } from '../campaign/testing';
-import { concludeBattle, resolveAction, scriptedRng } from './index';
+import { concludeBattle, isAhead, resolveAction, scriptedRng } from './index';
 import { arena, boss, floatRng, gloom, hero } from './testkit';
 import type { Action } from './types';
 
@@ -126,13 +126,23 @@ describe('the kill bonus', () => {
   });
 });
 
-describe('the party moves together (D-238)', () => {
+describe('the party moves together, in steps (D-249)', () => {
+  it('less than half a level ahead earns in full and is not marked (the playtest: 73 to the lowest hero\'s 50 at level 2)', () => {
+    const low = hero('lyra', 3, 5, { level: 2, xp: 50 });
+    const ahead = hero('wren', 3, 4, { level: 2, xp: 73 });
+    const g = gloom('g', 4, 4, { hp: 60, maxHp: 60 });
+    const s = arena([low, ahead, g]);
+    expect(isAhead(s, ahead)).toBe(false);
+    expect(label(resolveAction(s, 'wren', blade(g), scriptedRng([15, 2])), 'wren')).toEqual(['+5 hit']);
+  });
+
   it('a hero level with the lowest earns in full; half a level ahead earns half, and its line is marked', () => {
     const low = hero('lyra', 3, 5, { level: 2, xp: 30 });
     const ahead = hero('wren', 3, 4, { level: 2, xp: 80 }); // half a level ahead of Lyra
     const g = gloom('g', 4, 4, { hp: 60, maxHp: 60 });
     const s = arena([low, ahead, g]);
     const r = resolveAction(s, 'wren', blade(g), scriptedRng([15, 2]));
+    expect(isAhead(s, ahead)).toBe(true);
     expect(r.xp.filter((a) => a.unitId === 'wren').map((a) => [a.amount, !!a.ahead])).toEqual([[3, true]]); // 5 x 0.5, rounded up
     const g2 = gloom('g2', 4, 5, { hp: 60, maxHp: 60 });
     s.units.push(g2);
@@ -152,6 +162,14 @@ describe('the party moves together (D-238)', () => {
     const r = resolveAction(s, 'wren', blade({ x: 4, y: 4 }), scriptedRng([15, 4]));
     expect(r.xp.filter((a) => a.unitId === 'wren').reduce((n, a) => n + a.amount, 0)).toBeLessThanOrEqual(2);
     expect(ahead.xp).toBeLessThanOrEqual(100);
+  });
+
+  it('never at level 1: a level-1 hero earns in full however far ahead, and is not marked', () => {
+    const low = hero('lyra', 3, 5, { level: 1, xp: 0 });
+    const ahead = hero('wren', 3, 4, { level: 1, xp: 48 }); // 0.96 of a level ahead
+    const s = arena([low, ahead, gloom('g', 4, 4, { hp: 1 })]);
+    expect(isAhead(s, ahead)).toBe(false);
+    expect(label(resolveAction(s, 'wren', blade({ x: 4, y: 4 }), scriptedRng([15, 4])), 'wren')).toEqual(['+5 hit', '+5 kill']);
   });
 
   it('an even party earns in full, and the lowest hero always does', () => {

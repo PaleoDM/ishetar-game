@@ -367,7 +367,7 @@ export class HudScene extends Phaser.Scene {
       const shown = m.atCap ? max : Math.min(m.xp ?? 0, max);
       // Catching up shows in green on the row itself, label and numbers, so it reads at a glance (4c). At the top level it reads MAX (D-237).
       if (m.atCap) rows.push({ label: 'XP', cur: max, max, color: UiColor.gold, text: 'MAX' });
-      // "XP-" in orange: this hero is ahead of the party and earning less until the others catch up (D-238).
+      // "XP-" in orange: this hero is ahead of the party and earning less until the others catch up (D-249).
       else rows.push({ label: m.ahead ? 'XP-' : 'XP', cur: shown, max, color: UiColor.gold, text: `${shown}/${max}`, ...(m.ahead ? { tone: UiColor.orange } : {}) });
       need += ROW;
     }

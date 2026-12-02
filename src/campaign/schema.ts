@@ -213,14 +213,19 @@ export const RulesSchema = z.strictObject({
     /** When an enemy falls, every hero who helped earns this much (the boss amount for a boss). */
     kill: z.strictObject({ helper: num, boss: num }),
     /**
-     * The party moves together (D-238): a hero ahead of the party's lowest hero earns less, in proportion, and nothing at all once
-     * it is `zeroAt` levels ahead (1: half a level ahead earns half). Progress counts the way toward the next level.
+     * The party moves together (D-249), in steps: a hero `halfAt` levels or more ahead of the party's lowest hero earns half, and
+     * one `zeroAt` levels ahead earns nothing. Progress counts the way toward the next level. A hero still at level 1 always earns in full.
      */
-    together: z.strictObject({ zeroAt: z.number().positive() }),
+    together: z.strictObject({ halfAt: z.number().positive(), zeroAt: z.number().positive() }),
   }),
   drops: z.strictObject({ nextBattleBonus: num, maxChance: z.number().min(0).max(1) }),
   ai: z.strictObject({
     koPoints: num,
+    /**
+     * The leash (D-250, the original's AIController): an enemy advances only once a hero is within `base` + the round number squares
+     * (Manhattan). Until then it keeps its square, still acting from it. An encounter's `leash` replaces `base`. Absent: no leash.
+     */
+    leash: z.strictObject({ base: z.number().int().min(0) }).optional(),
     aggression: AggressionSchema,
     guess: z.strictObject({ defense: num, resilience: num, maxHp: num, threatDamage: num, threatReach: num }),
     profiles: z.record(Id, AiProfileSchema),
@@ -464,6 +469,8 @@ export const EncounterSchema = z.strictObject({
   ambush: z.boolean().default(false),
   /** A practice fight (the training arena, D-240): the battle menu offers Leave, which ends the fight and keeps the XP earned. */
   practice: z.boolean().default(false),
+  /** This fight's own leash base in place of `rules.ai.leash.base` (D-250; the training arena's is 0). */
+  leash: z.number().int().min(0).optional(),
   /** The `music` track waits for the first `appear` action (or the end of the opening scene) instead of starting with the battle: until then the music already playing carries on (note 55b). */
   musicOnAppear: z.boolean().default(false),
   waves: z

@@ -20,7 +20,7 @@ export interface AiConsidered {
 /** What an enemy decided. `moveTo`/`ability`/`target` per D-054; `action` is ready for resolveAction. */
 export interface AiChoice {
   unitId: string;
-  /** It does nothing this turn: it is down, already acted, or there is no one left to fight. Never because the party is far away (D-212). */
+  /** It does nothing this turn: it is down, already acted, or there is no one left to fight. Never because the party is far away: beyond its leash it holds its square but still acts (D-250). */
   idle: boolean;
   /** Tile to move to first, or null to stay put. */
   moveTo: Point | null;
@@ -241,10 +241,22 @@ function positionTerm(ctx: Ctx, dest: Point): number {
 
 // ---- main entry --------------------------------------------------------------------
 
+/** A hero is within the enemy's leash (D-250): base (the encounter's, else the rules') + the round, Manhattan. No leash: always. */
+export function withinLeash(s: BattleState, actor: Unit, foes: Unit[]): boolean {
+  const base = s.leash ?? tuning().ai.leash?.base;
+  if (base === undefined) return true;
+  const reach = base + s.round;
+  return foes.some((f) => Math.abs(f.x - actor.x) + Math.abs(f.y - actor.y) <= reach);
+}
+
 /**
- * Decide an enemy's turn (D-054, D-212). Every enemy acts from round 1: it scores every (end tile, ability, aim) by expected
- * damage, KO chance, target value, condition value, cover, safety, range preference and friendly fire, groups them into
- * distinct plans, and picks among the top few by intelligence tier. With nothing in reach it advances toward the nearest hero.
+ * Decide an enemy's turn (D-054, D-212). It scores every (end tile, ability, aim) by expected damage, KO chance, target value,
+ * condition value, cover, safety, range preference and friendly fire, groups them into distinct plans, and picks among the top
+ * few by intelligence tier. With nothing in reach it advances toward the nearest hero.
+ *
+ * The leash (D-250, the original's AIController): it advances only once a hero is within `rules.ai.leash.base` (or the encounter's
+ * own) + the round number squares, counted fresh every turn. Until then it keeps its square but still acts from it, so the bands of
+ * enemies on a map come on in waves as the leash grows. A charging enemy (the maple's wisps) has no leash.
  *
  * It starts cautious and grows bolder every round (`rules.ai.aggression`, committing by `commitRound`): the weight on its own
  * safety and cover goes down, its pull toward the party goes up, it spends more of its Move on advancing, and it focuses harder
@@ -264,7 +276,8 @@ export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice
   // A back-line enemy (D-231) keeps its square, still acting from it, until its round comes or a foe gets close.
   const hb = actor.holdBack;
   const heldBack = !!hb && s.round < hb.untilRound && !foes.some((f) => Math.abs(f.x - actor.x) + Math.abs(f.y - actor.y) <= hb.heroWithin);
-  const holdStill = heldBack || (!!turn && (turn.moved || turn.actions > 0));
+  const leashed = actor.side === 'enemy' && !actor.charge && !withinLeash(s, actor, foes);
+  const holdStill = heldBack || leashed || (!!turn && (turn.moved || turn.actions > 0));
 
   const prof = tuning().ai.profiles[actor.profile ?? 'brute'];
   const tier = tuning().ai.tiers[actor.tier ?? 'instinct'];

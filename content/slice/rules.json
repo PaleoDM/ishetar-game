@@ -5,7 +5,7 @@
     "perLevel": 100,
     "action": { "works": 5, "fails": 3, "perPoint": 2, "perExtraTarget": 3, "cap": 10 },
     "kill": { "helper": 5, "boss": 20 },
-    "together": { "zeroAt": 1 }
+    "together": { "halfAt": 0.5, "zeroAt": 1 }
   },
   "drops": { "nextBattleBonus": 0.15, "maxChance": 0.95 },
   "ai": {

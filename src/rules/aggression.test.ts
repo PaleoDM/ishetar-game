@@ -1,87 +1,104 @@
 /**
- * Escalating enemy aggression (D-212) on the five real Chapter 1 battles, with heroes who stand and wait (they only ever pass),
- * so everything that happens is the enemies' own doing. Run on content/ishetar.
+ * The enemy leash (D-250, the original's AIController) on the real Chapter 1 battles, with heroes who stand and wait (they only
+ * ever pass), so everything that happens is the enemies' own doing. Run on content/ishetar.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { getEncounter, getMonster } from '../campaign';
+import { getEncounter, tuning } from '../campaign';
 import { useTestCampaign } from '../campaign/testing';
-import { type BattleState, createBattle, createRng, newHeroProgress, runEnemyTurn, startNextTurn } from './index';
+import { type BattleState, chooseAction, createBattle, createRng, newHeroProgress, runEnemyTurn, startNextTurn } from './index';
 
 beforeAll(() => void useTestCampaign('ishetar'));
 
 const BATTLES = ['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den', 'maple-tree'];
 
-interface RoundLog {
-  enemies: number;
-  idle: string[];
-  moved: number;
-  acted: number;
+const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+
+interface Turn {
+  round: number;
+  name: string;
+  charge: boolean;
+  /** The nearest hero at the start of its turn, and its leash then. */
+  nearest: number;
+  reach: number;
+  moved: boolean;
+  acted: boolean;
 }
 
-/** Play `rounds` rounds with the heroes passing. Returns what the enemies did each round. */
-/** The names of an encounter's back-line enemies (D-231), which may keep their square in the first rounds. */
-const holdingBack = (id: string): string[] => getEncounter(id).enemies.filter((e) => e.holdBack).map((e) => getMonster(e.monster).name);
-
-function play(id: string, seed: string, rounds: number): { s: BattleState; log: RoundLog[] } {
+/** Play `rounds` rounds with the heroes passing. Returns every enemy turn. */
+function play(id: string, seed: string, rounds: number): { s: BattleState; turns: Turn[] } {
   const enc = getEncounter(id);
   const s = createBattle(id, (enc.party ?? []).map((p) => newHeroProgress(p.hero, p.level)));
   const rng = createRng(seed);
-  const log: RoundLog[] = [];
+  const turns: Turn[] = [];
   for (let guard = 0; guard < 2000; guard++) {
     const t = startNextTurn(s, rng);
     if (t.unitId === null || t.round > rounds) break;
-    while (log.length < t.round) log.push({ enemies: 0, idle: [], moved: 0, acted: 0 });
     const u = s.units.find((v) => v.id === t.unitId)!;
     if (u.side !== 'enemy') continue;
+    const heroes = s.units.filter((v) => v.side === 'hero' && !v.knockedOut);
+    const nearest = Math.min(...heroes.map((h) => dist(u, h)));
+    const reach = (s.leash ?? tuning().ai.leash!.base) + s.round;
     const r = runEnemyTurn(s, u.id, rng);
-    const entry = log[t.round - 1];
-    entry.enemies++;
-    if (r.moved) entry.moved++;
-    if (r.result?.ok) entry.acted++;
-    if (!r.moved && !r.result?.ok) entry.idle.push(u.name);
+    turns.push({ round: t.round, name: u.name, charge: !!u.charge, nearest, reach, moved: !!r.moved, acted: !!r.result?.ok });
   }
-  return { s, log };
+  return { s, turns };
 }
 
-describe('every enemy acts from round 1, in all five Chapter 1 battles (D-212)', () => {
+describe('the enemy leash (D-250)', () => {
+  it('reads 5 + the round, as the original did', () => {
+    expect(tuning().ai.leash).toEqual({ base: 5 });
+  });
+
   for (const id of BATTLES) {
-    it(`${id}: no idle enemy in round 1, whatever the seed`, () => {
-      for (const seed of ['a', 'b', 'c', 'd']) {
-        const { log } = play(id, `${id}:${seed}`, 1);
-        expect(log[0].enemies, 'enemy turns in round 1').toBeGreaterThan(0);
-        // the one exception is a back-line enemy holding its square (D-231: Vessan, until round 3 or a hero comes near)
-        expect(log[0].idle.filter((n) => !holdingBack(id).some((h) => n.startsWith(h))), `${id} ${seed}`).toEqual([]);
+    it(`${id}: no enemy walks while every hero is beyond its leash (charging wisps excepted)`, () => {
+      for (const seed of ['a', 'b', 'c']) {
+        const { turns } = play(id, `${id}:${seed}`, 4);
+        expect(turns.length).toBeGreaterThan(0);
+        const strays = turns.filter((t) => !t.charge && t.moved && t.nearest > t.reach);
+        expect(strays.map((t) => `round ${t.round} ${t.name} (${t.nearest} > ${t.reach})`), `${id} ${seed}`).toEqual([]);
       }
     });
   }
 
-  it('the early rounds are cautious: the fight is not joined in round 1 on the four open battles', () => {
+  it('the bands come on in waves: on the Hunting Paths, the far enemies are still holding when the near ones are moving', () => {
+    const { turns } = play('ogre-toll', 'ogre-toll:waves', 8); // the party stands at the start all fight long
+    const last = turns.filter((t) => t.round === 8);
+    expect(last.some((t) => t.moved), 'someone is coming by round 8').toBe(true);
+    expect(last.some((t) => !t.moved && t.nearest > t.reach), 'someone is still holding in round 8').toBe(true);
+  });
+
+  it('nobody strikes in round 1 on the four open battles', () => {
     for (const id of ['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den']) {
-      const { log } = play(id, `${id}:cautious`, 1);
-      expect(log[0].acted, id).toBe(0); // they advance and play their roles, but nobody strikes yet
-      const held = log[0].idle.filter((n) => holdingBack(id).some((h) => n.startsWith(h))).length; // a back-line enemy keeps its square (D-231)
-      expect(log[0].moved + held, id).toBe(log[0].enemies);
+      const { turns } = play(id, `${id}:cautious`, 1);
+      expect(turns.filter((t) => t.acted).map((t) => t.name), id).toEqual([]);
     }
   });
 
-  it('by round 4 they commit: most enemies are using abilities on the party', () => {
-    for (const id of BATTLES) {
-      const { log } = play(id, `${id}:commit`, 4);
-      const r = log[3];
-      expect(r.acted / r.enemies, `${id} round 4`).toBeGreaterThanOrEqual(0.6);
-    }
+  it('outside its leash an enemy holds its square but still acts from it: a bow dummy shoots a hero in range without moving', () => {
+    const s = createBattle(getEncounter('training-arena'), [newHeroProgress('vicas', 2)], {});
+    const bow = s.units.find((u) => u.defId === 'training-dummy-bow')!;
+    Object.assign(s.units.find((u) => u.id === 'vicas')!, { x: bow.x, y: bow.y + 3 }); // 3 squares: in bow range, beyond its leash (0 + round 1)
+    s.round = 1;
+    s.leash = 0;
+    const choice = chooseAction(s, bow.id, createRng('leash-shoot'));
+    expect(choice.moveTo).toBeNull();
+    expect(choice.ability).toBe('bow-shot');
   });
 
-  it('they grow bolder: the nearest enemy is closer to the party after each of the first three rounds', () => {
-    for (const id of ['south-gate', 'ogre-toll', 'hellhound-den']) {
-      const nearest: number[] = [];
-      for (let rounds = 1; rounds <= 3; rounds++) {
-        const { s } = play(id, `${id}:grow`, rounds);
-        const heroes = s.units.filter((u) => u.side === 'hero');
-        nearest.push(Math.min(...s.units.filter((u) => u.side === 'enemy').map((e) => Math.min(...heroes.map((h) => Math.abs(e.x - h.x) + Math.abs(e.y - h.y))))));
-      }
-      expect(nearest[1], id).toBeLessThan(nearest[0]);
-      expect(nearest[2], id).toBeLessThanOrEqual(nearest[1]);
-    }
+  it('inside its leash it advances as the role AI says', () => {
+    const s = createBattle(getEncounter('training-arena'), [newHeroProgress('vicas', 2)], {});
+    const sword = s.units.find((u) => u.defId === 'training-dummy-sword')!;
+    s.round = 1;
+    s.leash = 0;
+    expect(chooseAction(s, sword.id, createRng('leash-hold')).moveTo).toBeNull(); // 8 squares off, leash 1
+    s.leash = 5;
+    s.round = 3;
+    expect(chooseAction(s, sword.id, createRng('leash-go')).moveTo).not.toBeNull(); // leash 8: it comes
+  });
+
+  it("the training arena's leash is 0 (the user's pick): the dummies wait until a hero is within the round number", () => {
+    expect(getEncounter('training-arena').leash).toBe(0);
+    const { turns } = play('training-arena', 'arena:wait', 3);
+    expect(turns.filter((t) => t.moved).map((t) => t.name)).toEqual([]);
   });
 });

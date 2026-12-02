@@ -46,6 +46,7 @@
     }
   ],
   "practice": true,
+  "leash": 0,
   "party": [
     {
       "hero": "vicas",

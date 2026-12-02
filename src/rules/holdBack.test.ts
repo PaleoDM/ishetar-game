@@ -24,8 +24,8 @@ describe("Vessan holds back behind his wisps (D-231)", () => {
     expect(vessanTurn(undefined, 2).choice.moveTo).toBeNull();
   });
 
-  it('comes forward from round 3', () => {
-    const { choice, s } = vessanTurn(undefined, 3);
+  it('comes forward from round 3, once a hero is within his leash (D-250)', () => {
+    const { choice, s } = vessanTurn({ x: 15, y: 6 }, 3); // Vicas 5 squares off: past the hold-back's 4, inside the leash's 5 + 3
     expect(s.round).toBeGreaterThanOrEqual(3);
     expect(choice.moveTo).not.toBeNull();
   });

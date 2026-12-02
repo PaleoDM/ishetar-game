@@ -1,7 +1,7 @@
 /** The party as the companion panel sees it (D-063: the panel reads only the bus). */
 import { campaign, isUntilBroken, xpToNext } from '../campaign';
 import { hudBus, type HudPartyMember } from '../hud/bus';
-import { AHEAD_MARK, levelsAhead, progressOf, type HeroProgress } from '../rules';
+import { earnsLess, type HeroProgress } from '../rules';
 import { conditionIconKey, faceKey } from './art';
 import { heroArtId, partyMembers, session } from './session';
 
@@ -20,16 +20,16 @@ export function hudMember(h: HeroProgress): HudPartyMember {
     knockedOut: h.knockedOut,
     xp: h.xp,
     xpMax: xpToNext(h.level), // level 2 costs 50, every later level 100 (the card used to say /100 at level 1)
-    // At the game's top level the XP row reads MAX (D-237); ahead of the party's lowest hero it reads XP- (D-238)
+    // At the game's top level the XP row reads MAX (D-237); earning less for being ahead of the party it reads XP- (D-249)
     ...(def && h.level >= def.growth.length ? { atCap: true } : {}),
     ...(isAheadInParty(h) ? { ahead: true } : {}),
   };
 }
 
-/** The party proper (no guest), measured as a battle measures it (D-238). */
+/** The party proper (no guest), measured as a battle measures it (D-249). */
 function isAheadInParty(h: HeroProgress): boolean {
   if (session.guest?.id === h.id) return false;
-  return levelsAhead(progressOf(h), session.party.map(progressOf)) >= AHEAD_MARK;
+  return earnsLess(h, session.party);
 }
 
 /** Outside battle the panel polls this (hudBus.setPartyProvider), so no scene has to publish. */

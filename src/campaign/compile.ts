@@ -280,7 +280,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
 
   // ---- rules ---------------------------------------------------------------------------------
   if (rules.xp.action.cap < rules.xp.action.works) err('rules.json xp.action.cap', 'the cap is below what one working action earns');
-  if (rules.xp.together.zeroAt < 0.5) warn('rules.json xp.together.zeroAt', 'below half a level, a hero barely ahead earns almost nothing');
+  if (rules.xp.together.halfAt >= rules.xp.together.zeroAt) err('rules.json xp.together.halfAt', 'the half-XP step must come before the no-XP one (zeroAt)');
 
   // ---- art helpers ---------------------------------------------------------------------------
   // In a building campaign the art is drawn after the content: a missing art id is collected into one
@@ -585,6 +585,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       props: e.props.map((p) => ({ ...p })),
       ...(e.ambush ? { ambush: true } : {}),
       ...(e.practice ? { practice: true } : {}),
+      ...(e.leash !== undefined ? { leash: e.leash } : {}),
       ...(e.musicOnAppear ? { musicOnAppear: true } : {}),
       waves: e.waves.map((w, wi) => {
         if (waveIds.has(w.id)) err(`${where} waves[${wi}]`, `duplicate wave id "${w.id}"`);

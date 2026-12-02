@@ -9,9 +9,9 @@ import { addXp, maxLevelOf } from './units';
  *   resisted, plus `perPoint` per MP or Ki spent and `perExtraTarget` per extra target an area ability affects, and never
  *   more than `cap` in all. When the cap bites it trims the area bonus first, then the MP/Ki bonus, then the base.
  * - When an enemy falls, every hero who helped earns `kill.helper` (`kill.boss` for a boss). The final blow earns nothing extra.
- * - The party moves together (D-238, `together.zeroAt`): every award is scaled by how far the hero is ahead of the party's lowest
- *   hero, counting the way toward the next level. Level with the lowest: in full. Half a level ahead: half. A full level ahead:
- *   nothing, and no award can carry a hero past that, so no hero is ever more than a level ahead of another. Guests aren't measured.
+ * - The party moves together (D-249, `together`): a hero's awards depend on how far it is ahead of the party's lowest hero, counting
+ *   the way toward the next level. Less than half a level ahead (`halfAt`): in full. Half a level or more: half. A full level ahead
+ *   (`zeroAt`): nothing, and no award can carry a hero past that. A hero still at level 1 always earns in full. Guests aren't measured.
  * - A hero at the top level earns nothing (D-237).
  * - Levels happen after the battle (D-208): XP piles up live, `levelUp` pays it out (units.ts, drops.ts `concludeBattle`).
  */
@@ -41,7 +41,7 @@ export interface XpTally {
 /** A hero's progress: its level plus the way toward the next (banked XP can carry it past 1 during a battle, D-208). */
 export const progressOf = (h: Pick<Unit, 'level' | 'xp'>): number => h.level + h.xp / xpToNext(h.level);
 
-/** The party proper on the battlefield: the heroes who aren't a guest (D-238 measures them, and only them). */
+/** The party proper on the battlefield: the heroes who aren't a guest (D-249 measures them, and only them). */
 const partyHeroes = (s: BattleState): Unit[] => s.units.filter((u) => u.side === 'hero' && u.kind === 'hero' && !getHero(u.defId).guest);
 
 /**
@@ -50,18 +50,28 @@ const partyHeroes = (s: BattleState): Unit[] => s.units.filter((u) => u.side ===
  */
 export function levelsAhead(progress: number, party: number[]): number {
   if (!party.length) return 0;
-  return Math.max(0, progress - Math.min(...party));
+  // Rounded so 2.8 - 2.3 reads as exactly half a level, not a hair under.
+  return Math.max(0, Math.round((progress - Math.min(...party)) * 1e6) / 1e6);
 }
 
-/** What a hero's awards are worth (D-238): 1 when level with the lowest hero, falling evenly to 0 at `zeroAt` levels ahead. */
-export const aheadFactor = (ahead: number): number => Math.max(0, Math.min(1, 1 - ahead / tuning().xp.together.zeroAt));
+/**
+ * What a hero's awards are worth (D-249), in steps: in full while less than `halfAt` levels ahead of the lowest hero, half from
+ * there, nothing at `zeroAt`. A hero still at level 1 always earns in full.
+ */
+export function aheadFactor(ahead: number, level: number): number {
+  if (level <= 1) return 1;
+  const t = tuning().xp.together;
+  return ahead >= t.zeroAt ? 0 : ahead >= t.halfAt ? 0.5 : 1;
+}
 
-/** Shown on a hero's card: it's ahead of the party and its XP is being scaled down (at least a tenth of a level ahead). */
-export const AHEAD_MARK = 0.1;
+/** The XP- mark on a hero's card: its awards are being cut (D-249). Pure over levels and XP, so the party panel outside a battle uses it too. */
+export const earnsLess = (hero: Pick<Unit, 'level' | 'xp'>, party: Pick<Unit, 'level' | 'xp'>[]): boolean =>
+  aheadFactor(levelsAhead(progressOf(hero), party.map(progressOf)), hero.level) < 1;
+
 export function isAhead(s: BattleState, hero: Unit): boolean {
   const party = partyHeroes(s);
   if (!party.some((u) => u.id === hero.id)) return false;
-  return levelsAhead(progressOf(hero), party.map(progressOf)) >= AHEAD_MARK;
+  return earnsLess(hero, party);
 }
 
 /** "MP", or "Ki" for a hero whose pool is Ki. */
@@ -113,8 +123,8 @@ export function killXp(s: BattleState, enemy: Unit): XpAward[] {
 }
 
 /**
- * The party moves together (D-238): scale each hero's awards by how far it is ahead of the party's lowest hero, and trim them so
- * no award carries it past `zeroAt` levels ahead. Measured before this batch is banked. A guest is left as it is.
+ * The party moves together (D-249): scale each hero's awards by how far it is ahead of the party's lowest hero, and trim them so
+ * no award carries it past `zeroAt` levels ahead. Measured before this batch is banked. A guest, and a hero at level 1, are left as they are.
  */
 export function moveTogether(s: BattleState, awards: XpAward[]): XpAward[] {
   const party = partyHeroes(s);
@@ -124,8 +134,8 @@ export function moveTogether(s: BattleState, awards: XpAward[]): XpAward[] {
   const room = new Map<string, number>();
   const factor = new Map<string, number>();
   for (const u of party) {
-    factor.set(u.id, aheadFactor(levelsAhead(progressOf(u), [low])));
-    room.set(u.id, Math.max(0, Math.floor((low + zeroAt - u.level) * xpToNext(u.level)) - u.xp));
+    factor.set(u.id, aheadFactor(levelsAhead(progressOf(u), [low]), u.level));
+    room.set(u.id, u.level <= 1 ? Infinity : Math.max(0, Math.floor((low + zeroAt - u.level) * xpToNext(u.level) + 1e-6) - u.xp));
   }
   const out: XpAward[] = [];
   for (const a of awards) {
