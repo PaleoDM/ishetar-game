@@ -84,6 +84,35 @@
       #dpad[data-dir="left"] .lit { display: block; left: 0; top: 40px; }
       #dpad[data-dir="right"] .lit { display: block; left: 80px; top: 40px; }
 
+      /* The stick (D-246): the toggle under START swaps the D-pad for it. It sits where the D-pad was, jumps to wherever the
+         thumb lands on the console's left side, follows the thumb inside its ring, and snaps to four directions. */
+      body.touch #pad { position: relative; }
+      #stick { display: none; position: absolute; left: 0; top: 0; bottom: 0; width: 40%; touch-action: none; }
+      body.touch.stick #stick { display: block; }
+      body.stick #dpad { visibility: hidden; }
+      #stick .base {
+        position: absolute; left: calc(78px * var(--pad-k)); top: 50%;
+        width: calc(120px * var(--pad-k)); height: calc(120px * var(--pad-k));
+        margin: calc(-60px * var(--pad-k)) 0 0 calc(-60px * var(--pad-k));
+        border-radius: 50%; background: var(--module-lo);
+        box-shadow: inset 0 0 0 calc(5px * var(--pad-k)) var(--key), inset 0 calc(4px * var(--pad-k)) calc(10px * var(--pad-k)) rgba(0, 0, 0, 0.5);
+      }
+      #stick .notch {
+        position: absolute; width: calc(8px * var(--pad-k)); height: calc(8px * var(--pad-k));
+        margin: calc(-4px * var(--pad-k)) 0 0 calc(-4px * var(--pad-k)); border-radius: 50%; background: var(--key-hi); opacity: 0.5;
+      }
+      #stick .n { left: 50%; top: 13%; }
+      #stick .e { left: 87%; top: 50%; }
+      #stick .s { left: 50%; top: 87%; }
+      #stick .w { left: 13%; top: 50%; }
+      #stick .knob {
+        position: absolute; left: 50%; top: 50%; width: calc(52px * var(--pad-k)); height: calc(52px * var(--pad-k));
+        margin: calc(-26px * var(--pad-k)) 0 0 calc(-26px * var(--pad-k)); border-radius: 50%;
+        background: radial-gradient(circle at 40% 35%, var(--key-hi), var(--key));
+        box-shadow: 0 calc(3px * var(--pad-k)) 0 var(--module-edge), 0 calc(4px * var(--pad-k)) calc(10px * var(--pad-k)) rgba(0, 0, 0, 0.5);
+        transform: translate(var(--kx, 0px), var(--ky, 0px));
+      }
+
       /* START: centre cell, vertically centred with the clusters. */
       #mid { display: flex; flex-direction: column; align-items: center; gap: 7px; }
       .pill {
@@ -109,6 +138,7 @@
     <div id="shell">
       <div id="screen"><div id="stack"><div id="game"></div><div id="hud"></div></div></div>
       <div id="pad" aria-hidden="true">
+        <div id="stick"><div class="base"><i class="notch n"></i><i class="notch e"></i><i class="notch s"></i><i class="notch w"></i><div class="knob"></div></div></div>
         <div id="dpad">
           <div class="arm h"></div>
           <div class="arm v"></div>
@@ -118,6 +148,8 @@
         <div id="mid">
           <button class="pill" data-act="menu" aria-label="Start"></button>
           <span class="pill-label">START</span>
+          <button class="pill" id="padmode" aria-label="Switch between the D-pad and the stick"></button>
+          <span class="pill-label" id="padmode-label">PAD</span>
         </div>
         <div id="ab">
           <button id="btn-b" class="round" data-act="cancel">B</button>

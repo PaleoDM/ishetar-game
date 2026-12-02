@@ -167,6 +167,8 @@ export function attachTouchPad(): void {
     dpad.addEventListener('pointercancel', end);
   }
 
+  attachStick();
+
   document.querySelectorAll<HTMLElement>('[data-act]').forEach((el) => {
     const action = el.dataset.act as Action;
     el.addEventListener('pointerdown', (e) => {
@@ -187,4 +189,97 @@ export function attachTouchPad(): void {
   // Block iOS double-tap zoom and long-press menus anywhere on the shell.
   document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
   document.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
+/** The phone controls' mode (D-246): the D-pad, or the stick. Remembered on this device. */
+const CONTROLS_KEY = 'ishetar.controls';
+
+/**
+ * The stick (D-246): the toggle under START swaps the D-pad for it. Touching anywhere on the console's left side puts
+ * the stick's base under the thumb; the knob follows the thumb inside the ring, and the direction snaps to the nearest
+ * of four, past a small dead zone, exactly as the D-pad's does. Letting go returns it to its place.
+ */
+function attachStick(): void {
+  const stick = document.getElementById('stick');
+  const button = document.getElementById('padmode');
+  const label = document.getElementById('padmode-label');
+  const setMode = (useStick: boolean) => {
+    document.body.classList.toggle('stick', useStick);
+    if (label) label.textContent = useStick ? 'STICK' : 'PAD';
+    try {
+      localStorage.setItem(CONTROLS_KEY, useStick ? 'stick' : 'pad');
+    } catch {
+      /* storage unavailable: the choice lasts this visit only */
+    }
+  };
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem(CONTROLS_KEY);
+  } catch {
+    saved = null;
+  }
+  setMode(saved === 'stick');
+  if (button) {
+    button.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      button.classList.add('pressed');
+      setMode(!document.body.classList.contains('stick'));
+      navigator.vibrate?.(8);
+    });
+    const up = () => button.classList.remove('pressed');
+    button.addEventListener('pointerup', up);
+    button.addEventListener('pointercancel', up);
+    button.addEventListener('pointerleave', up);
+  }
+  const base = stick?.querySelector<HTMLElement>('.base');
+  const knob = stick?.querySelector<HTMLElement>('.knob');
+  if (!stick || !base || !knob) return;
+  let current: Direction | null = null;
+  let origin: { x: number; y: number } | null = null;
+  const setDir = (d: Direction | null) => {
+    if (d === current) return;
+    if (current) input.release(current);
+    current = d;
+    if (d) {
+      input.press(d);
+      navigator.vibrate?.(8);
+    }
+  };
+  const scale = () => parseFloat(getComputedStyle(stick).getPropertyValue('--pad-k')) || 1;
+  const moveKnob = (dx: number, dy: number) => {
+    knob.style.setProperty('--kx', `${dx}px`);
+    knob.style.setProperty('--ky', `${dy}px`);
+  };
+  stick.addEventListener('pointerdown', (e) => {
+    stick.setPointerCapture(e.pointerId);
+    const r = stick.getBoundingClientRect();
+    origin = { x: e.clientX, y: e.clientY };
+    base.style.left = `${e.clientX - r.left}px`;
+    base.style.top = `${e.clientY - r.top}px`;
+    moveKnob(0, 0);
+    e.preventDefault();
+  });
+  stick.addEventListener('pointermove', (e) => {
+    if (!origin || !stick.hasPointerCapture(e.pointerId)) return;
+    const k = scale();
+    const reach = 34 * k;
+    let dx = e.clientX - origin.x;
+    let dy = e.clientY - origin.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist > reach) {
+      dx = (dx / dist) * reach;
+      dy = (dy / dist) * reach;
+    }
+    moveKnob(dx, dy);
+    setDir(dist < 12 * k ? null : Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up');
+  });
+  const end = () => {
+    origin = null;
+    setDir(null);
+    moveKnob(0, 0);
+    base.style.left = '';
+    base.style.top = '';
+  };
+  stick.addEventListener('pointerup', end);
+  stick.addEventListener('pointercancel', end);
 }
