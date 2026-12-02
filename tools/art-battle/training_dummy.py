@@ -412,12 +412,16 @@ def tilted_bar(y_left, y_right, hand_l=None, hand_r=True, sag=0):
     return fn
 
 
-# ---- sword: Sword Slash (pass 2; the user rejected pass 1's backward swing). Drawn facing LEFT, the heroes' side,
-# and exported unmirrored (FACES_LEFT), so the approved front's sword hand, the viewer's left, is the one toward the
-# heroes. The dummy swings its sword arm round on its post as a quintain does: the near half of the crossbar comes
-# forward, foreshortened in front of the trunk, the far half swings back behind it; the body tips stiffly toward the
-# heroes from its feet, and the blade is thrust out in front, its point leading toward them and a little down.
-# Nothing is raised behind the body.
+# ---- sword: Sword Slash (pass 3; the user on pass 2's stab: "The sword like...goes the wrong direction? it should be
+# super easy to copy the basic pattern from Bowie or Lemon"). Bowie's sword row (art-reference/sf2/full/bowie.png,
+# sprites 5-10) faces left, as the game draws monsters, so his swing applies as it stands: the sword goes up and back,
+# then the blade comes down and forward toward the enemy, ending low in front. Two poses, drawn facing LEFT (the heroes'
+# side) and exported unmirrored (FACES_LEFT):
+#   attack0, the wind-up: the dummy rocks back on its feet and its sword arm swings round behind it on its post, the
+#     sword raised up and back over its shoulder; the other end of the bar comes round in front, low.
+#   attack1 and attack2, the slash: it tips toward the heroes and the sword arm swings round in front, the blade down
+#     and forward at them, ending low in front; the other end of the bar goes round behind.
+# The body stays one stiff piece (bgrid.lean from the feet); the crossbar is laid anew as straight halves.
 FIST_H = """
 .yYy.yY.WW.
 yYYZyYYZWwW
@@ -426,33 +430,70 @@ YYZZYZZZWVV
 yYZZYZZZWVV
 .ZZ.ZZ.ZVV.
 """
-SWORD_F_BLADE = [(33, 55), (8, 58), (3, 61), (8, 63), (33, 61)]
-SWORD_F_SHAPES = [("E", [(33, 55), (8, 58), (5, 60), (33, 57)])]
-SWORD_F_LINES = [("#", [(31, 58), (10, 60)])]
-SWORD_F_GUARD = [(33, 51), (36, 51), (36, 65), (33, 65)]
-SWORD_F_GUARD_SHAPES = [("w", [(33, 51), (34, 51), (34, 65), (33, 65)]), ("V", [(36, 51), (36, 65), (35, 65), (35, 51)])]
+# the wind-up's sword, behind the body: raised from the fist at the bar's far end, pointing up and back
+WIND_BLADE = [(65, 36), (78, 11), (83, 7), (82, 13), (69, 38)]
+WIND_SHAPES = [("E", [(65, 36), (78, 11), (82, 8), (67, 37)])]
+WIND_LINES = [("#", [(68, 35), (80, 13)])]
+WIND_GUARD = [(62, 36), (63, 35), (71, 40), (70, 42)]
+# the slash's sword, in front: down and forward from the fist, the point low in front, toward the heroes
+SLASH_BLADE = [(32, 61), (9, 79), (5, 85), (11, 83), (34, 65)]
+SLASH_SHAPES = [("E", [(32, 61), (9, 79), (6, 83), (33, 63)])]
+SLASH_LINES = [("#", [(31, 64), (12, 79)])]
+SLASH_GUARD = [(32, 58), (34, 57), (40, 65), (38, 66)]
+
+
+def half_bar(pts):
+    """One straight half of the crossbar, its outline's four points chosen by hand, lit along its top edge and shaded
+    along its bottom one."""
+    (a, b, c, d) = pts
+    return part(pts, "W", [("w", [a, b, (b[0], b[1] + 1), (a[0], a[1] + 1)]), ("V", [(d[0], d[1] - 1), (c[0], c[1] - 1), c, d])])
+
+
+def wind_back(g):
+    """The wind-up's far side, laid behind the body: the sword half of the bar swung round behind the trunk and up, the
+    fist at its end, the sword raised up and back."""
+    over(g, half_bar([(48, 49), (64, 41), (64, 45), (48, 53)]))
+    over(g, part(WIND_BLADE, "M", WIND_SHAPES, WIND_LINES))
+    over(g, part(WIND_GUARD, "W", [("w", [(62, 36), (63, 35), (66, 37), (65, 38)])]))
+    fist = B.new()
+    C.patch(fist, 60, 37, fist_r())
+    over(g, fist)
+    return g
 
 
 def far_arm(g):
-    """The far half of the crossbar swung back behind the trunk, a row higher, its straw hand peeking out past it."""
-    over(g, part([(48, 51), (63, 49), (63, 53), (48, 55)], "W", [("w", [(48, 51), (63, 49), (63, 50), (48, 52)]),
-                                                                ("V", [(48, 54), (63, 52), (63, 53), (48, 55)])]))
+    """The slash's far side: the other half of the crossbar swung back behind the trunk, a row higher, its straw hand
+    peeking out past it."""
+    over(g, half_bar([(48, 51), (63, 49), (63, 53), (48, 55)]))
     C.patch(g, 60, 46, globals()["hand_r"]())
     return g
 
 
-def attack_sword():
+def windup_sword():
+    g = body(wind_back, LEG_GRAIN)
+    g = B.lean(g, 87, 34, 6)
+    # the other half of the bar, come round in front, low, its straw hand out to the left
+    over(g, half_bar([(36, 58), (50, 56), (50, 60), (36, 62)]))
+    C.patch(g, 26, 55, HAND_L)
+    return finish(g)
+
+
+def slash_sword():
     g = body(far_arm, LEG_GRAIN)
-    g = B.lean(g, 87, 34, -6)
-    # the near half of the bar, foreshortened, from the trunk's front out to the fist
-    over(g, part([(41, 54), (47, 55), (47, 61), (40, 60)], "W", [("w", [(41, 54), (47, 55), (47, 56), (41, 55)]),
-                                                                ("V", [(40, 59), (47, 60), (47, 61), (40, 60)])]))
-    over(g, part(SWORD_F_BLADE, "M", SWORD_F_SHAPES, SWORD_F_LINES))
-    over(g, part(SWORD_F_GUARD, "W", SWORD_F_GUARD_SHAPES))
+    g = B.lean(g, 87, 34, -8)
+    # the sword half of the bar, come round in front, foreshortened, down to the fist
+    over(g, half_bar([(40, 57), (47, 56), (47, 61), (40, 62)]))
+    over(g, part(SLASH_BLADE, "M", SLASH_SHAPES, SLASH_LINES))
+    over(g, part(SLASH_GUARD, "W", [("w", [(32, 58), (34, 57), (37, 61), (35, 62)])]))
     fist = B.new()
-    C.patch(fist, 35, 54, FIST_H)
+    C.patch(fist, 34, 56, FIST_H)
     over(g, fist)
     return finish(g)
+
+
+def attack_sword():
+    """The strike's key frame (the slash), for the sheets that show one attack pose."""
+    return slash_sword()
 
 
 # the kinds drawn facing left (toward the heroes, as the game draws monsters): export.py leaves them unmirrored
@@ -549,8 +590,12 @@ EXPORTED = ["sword", "bow", "hat"]
 
 
 def poses(kind):
-    """The poses export.py reads for one kind: the approved front as the idle, and its attack."""
-    return {"idle": design(kind), "attack": ATTACKS[kind]()}
+    """The poses export.py reads for one kind: the approved front as the idle, and its attack. The sword also draws
+    its wind-up, which export.py shows as attack0 (a pose named for an engine frame is used for that frame)."""
+    out = {"idle": design(kind), "attack": ATTACKS[kind]()}
+    if kind == "sword":
+        out = {"idle": out["idle"], "attack0": windup_sword(), "attack": out["attack"]}
+    return out
 
 
 def frames():
@@ -558,7 +603,7 @@ def frames():
 
 
 def attack_frames():
-    return {k: ATTACKS[k]() for k in EXPORTED}
+    return {"sword-windup": windup_sword(), **{k: ATTACKS[k]() for k in EXPORTED}}
 
 
 if __name__ == "__main__":

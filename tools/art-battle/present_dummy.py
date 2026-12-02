@@ -6,8 +6,8 @@ Zombie, SEGA, reference only); then measure.py's table.
     python3 -I present_dummy.py         ->  ishetar/.snaps/art/battle/training-dummy-front-battle-pass1.png
     python3 -I present_dummy.py poses   ->  ishetar/.snaps/art/battle/training-dummy-battle-pass2.png: each prop's
                                             exported idle and attack at 3x and 1x beside the club ogre's
-    python3 -I present_dummy.py sword   ->  ishetar/.snaps/art/battle/training-dummy-sword-battle-pass3.png: the
-                                            sword's redone attack beside the club ogre's, as the game draws them
+    python3 -I present_dummy.py sword   ->  ishetar/.snaps/art/battle/training-dummy-sword-battle-swing.png: the
+                                            sword's idle, wind-up and slash beside Bowie's sword row, as the game draws them
 """
 import contextlib
 import io
@@ -196,38 +196,46 @@ def main_poses():
             im.alpha_composite(on(s_, 1), (16 + 2 * 300 + 30 + (0 if fr == "idle0" else 100), y + 18 + 96))
             x += 300
         y += 318
+    os.makedirs(os.path.dirname(OUT_POSES), exist_ok=True)
     im.save(OUT_POSES)
     print("wrote", OUT_POSES, im.size)
     return []
 
 
 OUT_POSES = os.path.join(GAME, ".snaps", "art", "battle", "training-dummy-battle-pass2.png")
-OUT_SWORD = os.path.join(GAME, ".snaps", "art", "battle", "training-dummy-sword-battle-pass3.png")
+OUT_SWORD = os.path.join(GAME, ".snaps", "art", "battle", "training-dummy-sword-battle-swing.png")
 
 
 def main_sword():
-    """The sword dummy's redone attack (pass 3): its idle and attack as the game draws them (facing left, the heroes on
-    the left), beside the club ogre's attack for direction."""
+    """The sword dummy's swing (pass 3): its idle, wind-up and slash as the game draws them (the exported frames, facing
+    left: the heroes are on the left), beside Bowie's sword row (SEGA, reference only; he faces left too, so his swing
+    reads the same way)."""
     F, FS = font(18), font(13)
-    shots = [("training-dummy-sword: idle", "training-dummy-sword-battle", "idle0"),
-             ("training-dummy-sword: attack (new)", "training-dummy-sword-battle", "attack0"),
-             ("the club ogre: attack (approved)", "ogre-battle", "attack0")]
+    ours = [("idle", exported("training-dummy-sword-battle", "idle0")),
+            ("attack0: the wind-up", exported("training-dummy-sword-battle", "attack0")),
+            ("attack1, attack2: the slash", exported("training-dummy-sword-battle", "attack1"))]
+    bowie = [("Bowie idle (5)", S.sprite_image("bowie", 5)), ("Bowie wind-up (8)", S.sprite_image("bowie", 8)),
+             ("Bowie slash (9)", S.sprite_image("bowie", 9))]
     W = 16 + 3 * 300 + 16
-    im = Image.new("RGBA", (W, 64 + 18 + 288 + 30 + 110), BG)
+    im = Image.new("RGBA", (W, 80 + 2 * 400), BG)
     d = ImageDraw.Draw(im)
-    d.text((16, 14), "Training dummy, sword: the attack redone, as the game draws it (facing left: the heroes are on the left)",
+    d.text((16, 14), "Training dummy, sword: the swing on Bowie's pattern, as the game draws it (heroes on the left)",
            font=F, fill=INK)
-    d.text((16, 38), "The sword hand is on the heroes' side; the dummy tips toward them and thrusts the blade out in front, "
-                     "point leading. 3x, and 1x below", font=FS, fill=DIM)
+    d.text((16, 38), "Up and back, then down and forward at the heroes, ending low in front. 3x, and 1x below each", font=FS, fill=DIM)
     y = 64
-    for i, (lab, name, fr) in enumerate(shots):
-        s_ = exported(name, fr)
-        d.text((16 + i * 300, y), lab, font=FS, fill=INK)
-        im.alpha_composite(on(s_, 3), (16 + i * 300, y + 18))
-        im.alpha_composite(on(s_, 1), (16 + i * 300, y + 18 + 288 + 20))
+    for row in (ours, bowie):
+        for i, (lab, s_) in enumerate(row):
+            c = Image.new("RGBA", (96, 96), (0, 0, 0, 0))
+            c.alpha_composite(s_, ((96 - s_.width) // 2, 92 - s_.height))
+            d.text((16 + i * 300, y), lab, font=FS, fill=INK)
+            im.alpha_composite(on(c, 3), (16 + i * 300, y + 18))
+            im.alpha_composite(on(c, 1), (16 + i * 300, y + 18 + 288 + 8))
+        y += 400
+    os.makedirs(os.path.dirname(OUT_SWORD), exist_ok=True)
     im.save(OUT_SWORD)
     print("wrote", OUT_SWORD, im.size)
     return []
+
 
 if __name__ == "__main__":
     for line in {"poses": main_poses, "sword": main_sword}.get((sys.argv[1:] or [""])[0], main)():
