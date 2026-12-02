@@ -8,6 +8,7 @@ import { FX_AURA_KEY } from '../../art/fx';
 import { PixelText, StatBar, UiColor, UiWindow, addText } from '../../ui';
 import { demoCutaways } from '../battle/cutawayBridge';
 import { settings } from '../settings';
+import { onQaSettleScene } from '../../platform/qa';
 import { CUTAWAY_DONE, type CutawayCombatant, type CutawayRequest } from './cutawayContract';
 import { SceneKey } from './keys';
 
@@ -57,6 +58,9 @@ type Seg = { text: string; color?: number };
 interface Row {
   texts: PixelText[];
   extra: Phaser.GameObjects.GameObject[];
+  /** QA only: show the whole row, or put the typed part back (the row keeps typing on its own timer meanwhile). */
+  settle: () => void;
+  restore: () => void;
 }
 
 export class CutawayScene extends Phaser.Scene {
@@ -81,6 +85,14 @@ export class CutawayScene extends Phaser.Scene {
   }
 
   create(data?: Partial<CutawayRequest>): void {
+    // QA only (src/platform/qa.ts): for a screenshot every row already queued is typed out whole, so how far the text had got when the
+    // harness looked never shows; thawing puts each row back where its timer had it.
+    onQaSettleScene(this, () => {
+      for (const r of this.rows) r.settle();
+      return () => {
+        for (const r of this.rows) r.restore();
+      };
+    });
     this.scene.bringToTop();
     this.cameras.main.setBackgroundColor(0x101028);
     this.demo = !(data && data.left && data.right && data.outcome && data.ability);
@@ -366,18 +378,18 @@ export class CutawayScene extends Phaser.Scene {
       x += sg.text.length * 6;
       return pt;
     });
-    const entry: Row = { texts, extra: [] };
-    this.rows.push(entry);
     const total = row.reduce((n, sg) => n + sg.text.length, 0);
     let shown = 0;
-    const reveal = () => {
-      let left = shown;
+    const reveal = (upTo = shown) => {
+      let left = upTo;
       row.forEach((sg, i) => {
         const n = Math.max(0, Math.min(sg.text.length, left));
         texts[i].setText(sg.text.slice(0, n));
         left -= sg.text.length;
       });
     };
+    const entry: Row = { texts, extra: [], settle: () => reveal(total), restore: () => reveal() };
+    this.rows.push(entry);
     if (total > 0)
       this.time.addEvent({
         delay: CHAR_MS,

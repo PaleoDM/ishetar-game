@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { planXpBar } from './xpbar';
+import { planXpBar, xpMaxOf } from './xpbar';
 
 describe('planXpBar', () => {
   it('shows a new card as it is, with nothing to animate', () => {
@@ -21,5 +21,15 @@ describe('planXpBar', () => {
   it('just shows the number when XP goes backwards (a different battle or a reload)', () => {
     expect(planXpBar({ level: 3, xp: 90 }, { level: 3, xp: 5 })).toEqual({ from: 5, to: 5, levelUp: false });
     expect(planXpBar({ level: 4, xp: 10 }, { level: 3, xp: 50 })).toEqual({ from: 50, to: 50, levelUp: false });
+  });
+});
+
+describe('the party card\'s XP maximum', () => {
+  const toNext = (level: number) => (level <= 1 ? 50 : 100);
+  it('is the published one, else the level\'s own cost: never a guess, so a first draw at level 1 reads /50', () => {
+    expect(xpMaxOf({ level: 1 }, toNext)).toBe(50);
+    expect(xpMaxOf({ level: 2 }, toNext)).toBe(100);
+    expect(xpMaxOf({ level: 1, xpMax: 50 }, toNext)).toBe(50);
+    expect(xpMaxOf({ level: 3, xpMax: 120 }, toNext)).toBe(120);
   });
 });

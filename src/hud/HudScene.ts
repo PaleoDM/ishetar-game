@@ -3,7 +3,8 @@ import { NATIVE_WIDTH } from '../config';
 import { PORTRAIT_FACE } from '../art/keys';
 import { StatBar, UiColor, addText, addWindow } from '../ui';
 import { onQaSettleScene } from '../platform/qa';
-import { planXpBar, type XpState } from './xpbar';
+import { xpToNext } from '../campaign';
+import { planXpBar, xpMaxOf, type XpState } from './xpbar';
 import { queueFit, stripQueue, twoRowStrip } from './strip';
 import { PARTY_SLOTS, hudBus, type HudCondition, type HudPartyMember, type HudState, type HudTurnEntry } from './bus';
 
@@ -362,7 +363,7 @@ export class HudScene extends Phaser.Scene {
     const showXp = m.xp !== undefined && need + ROW + COMFORT <= h;
     if (showXp) {
       // The XP can pass the level's cost during a fight (the level-up comes after it, D-208): the bar stops full. "XP+" marks a hero earning the catch-up bonus (D-207).
-      const max = m.xpMax ?? 100;
+      const max = xpMaxOf(m, xpToNext);
       const shown = m.atCap ? max : Math.min(m.xp ?? 0, max);
       // Catching up shows in green on the row itself, label and numbers, so it reads at a glance (4c). At the top level it reads MAX (D-237).
       if (m.atCap) rows.push({ label: 'XP', cur: max, max, color: UiColor.gold, text: 'MAX' });

@@ -24,3 +24,9 @@ export function planXpBar(prev: XpState | undefined, next: XpState): XpPlan {
   // Same level: XP only goes up within a level. Anything else (a reload, a different battle) just shows the number.
   return next.xp >= prev.xp ? { from: prev.xp, to: next.xp, levelUp: false } : { from: next.xp, to: next.xp, levelUp: false };
 }
+
+/**
+ * The XP a card's bar is measured against: what the publisher said (`xpMax`), else the level's own cost. A card never falls back to a
+ * guessed number, so it cannot read "0/100" at level 1 for a frame (level 2 costs 50, every later level 100).
+ */
+export const xpMaxOf = (m: { level: number; xpMax?: number }, xpToNext: (level: number) => number): number => m.xpMax ?? xpToNext(m.level);
