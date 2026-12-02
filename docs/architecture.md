@@ -365,6 +365,7 @@ Each scene that runs story events implements `StoryHost` (§7.4): the field impl
 | `&slot=N` | Field: load save slot N instead of a new game. |
 | `&seed=N`, `&debug=1`, `&ai=1`, `&cutaways=0` | Battle RNG seed, Auto win in a dev build (`debug`), the enemy AI's trace overlay (`ai`, off unless asked for), cutaways off. |
 | `&pad=1`, `&dpr=N` | Touch pad on desktop; device pixel ratio override (D-058). |
+| `&install=1`, `&install=ios` | Show the install offer in an automated browser, which never gets it otherwise; `ios` takes Yes to the iPhone's steps (§9.5). |
 
 `dev.html` previews desktop and the Razr side by side and forwards these params.
 
@@ -580,6 +581,15 @@ interface Settings { skipCutaways: boolean; autoMessages: boolean; textSpeed: 's
 `settings.get()` is read by the scenes at the moment they need it (battle, cutaway, the text box); `settings.set(patch)` persists and notifies. The save-select list and the field's pause menu are the same builder (`scenes/settingsMenu.ts`), so they edit the same store. Bad or missing stored values fall back to the defaults.
 
 **Migration choice:** a save-format bump, not a documented legacy field. `SAVE_FORMAT` went 1 to 2; `MIGRATIONS[1]` removes `session.settings` from older files (on load and on import), and `sanitizeSession` strips it from any session object. Old per-save settings are not carried over to the device store (there were only two toggles, and the player sets them once more). Tests: `settings.test.ts`, `slots.test.ts` (migration), `saveCode.test.ts`.
+
+### 9.5 The Home Screen app and the install offer (D-269, D-270)
+
+A phone's browser can clear a site's saves (an iPhone after about a week away); a game added to the Home Screen keeps its own.
+- **The app:** `public/manifest.webmanifest` (name "Defenders of Ishetar", short name "Ishetar", standalone) and the icons in `public/icons/`, written by `tools/app-icon/make.py` from the user's title painting (the crop the user picked, D-270). `index.html` links both, plus `apple-touch-icon` for iPhones. Chrome reports it installable (DevTools' `Page.getInstallabilityErrors`, 2026-12-02).
+- **The offer** (`src/platform/install.ts`, `TitleScene.offerInstall`): on a touchscreen in the browser, PRESS START first asks `install.offer` in the one text box (D-060). Yes opens Chrome's own install box where Chrome has offered one (`beforeinstallprompt`, held from boot); otherwise the steps, `install.ios` on an iPhone or iPad and `install.other` elsewhere. Then on to the saves.
+- **When it doesn't ask:** inside the installed app (`display-mode: standalone`, or Safari's `navigator.standalone`), after Chrome reported an install (`ishetar:installed`), a second time in one visit (Yes or No), on a computer, or in an automated browser unless `?install=1` / `?install=ios`.
+- **Saves don't cross on iPhones:** the installed app keeps its storage apart from Safari's, so the iPhone steps point to export and import (§9.2).
+- **Boot asks the browser to keep the site's data** (`navigator.storage.persist()`), which helps on Android; it may say no.
 
 ### 9.4 Save select (Miss Tibbets)
 

@@ -16,9 +16,10 @@
     {
       "key": "title",
       "title": "The title screen",
-      "when": "The first screen, from power-on: the user's Defenders of Ishetar art, the prompt and the credit.",
+      "when": "The first screen, from power-on: the user's Defenders of Ishetar art, the prompt and the credit. On a phone in the browser, Press Start first offers the Home Screen app (D-270): Yes shows Chrome's install box, or the steps.",
       "items": [
-        "text:title."
+        "text:title.",
+        "text:install."
       ]
     },
     {
@@ -357,6 +358,7 @@
   ],
   "textLabels": {
     "title.": "Title screen",
+    "install.": "Install offer",
     "tibbets.": "Miss Tibbets",
     "herochoice.": "Hero labels",
     "opening.": "Miss Tibbets",

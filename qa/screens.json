@@ -325,6 +325,58 @@
       ]
     },
     {
+      "id": "install-offer",
+      "description": "On a phone in the browser, PRESS START asks whether to add the game to the Home Screen (D-270); Yes shows the iPhone's steps. Forced with ?install=ios, since automated browsers never get the offer.",
+      "url": "/?scene=title&install=ios",
+      "profiles": [
+        "razr"
+      ],
+      "steps": [
+        {
+          "waitFor": "scene:Title"
+        },
+        {
+          "advance": 1500
+        },
+        {
+          "key": "Enter"
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "shot": "offer"
+        },
+        {
+          "key": "Enter"
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "shot": "steps"
+        },
+        {
+          "key": "Enter"
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "shot": "steps-2"
+        },
+        {
+          "key": "Enter"
+        },
+        {
+          "advance": 3000
+        },
+        {
+          "shot": "steps-3"
+        }
+      ]
+    },
+    {
       "id": "save-select-screen",
       "description": "Ishetar's save select: Miss Tibbets hosts with her current bust (64x96, shown as it is while she is redrawn).",
       "url": "/?scene=saves",

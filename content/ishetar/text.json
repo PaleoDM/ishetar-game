@@ -1,6 +1,10 @@
 {
   "title.prompt": "Press Start",
   "title.credit": "By Carlos Mauricio Peredo",
+  "install.offer": "Want persistent saves on mobile? Add to Homescreen",
+  "install.ios": ["In Safari, tap the Share button, then Add to Home Screen.", "From then on, open Ishetar from your Home Screen.", "A save made in the browser stays there. To bring it over, export it on the save screen and import it in the app."],
+  "install.other": ["Open your browser's menu and choose Add to Home screen or Install app.", "From then on, open Ishetar from your Home Screen."],
+  "install.done": ["Ishetar is on your Home Screen. Open it from there from now on."],
   "tibbets.intro.1": "Oh good; you're finally here!",
   "tibbets.intro.2": "My name is Miss Tibbets, and I've been looking for an adventurer just like you...",
   "tibbets.intro.3": "Now now, you can't expect an old woman to remember every adventurer...",

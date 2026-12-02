@@ -13,6 +13,7 @@ import { HudBootScene } from '../hud/HudBootScene';
 import { HudScene } from '../hud/HudScene';
 import { attachKeyboard, attachTouchPad } from '../platform/input';
 import { attachIntegerScaling, detectTouchLayout } from '../platform/scale';
+import { captureInstallPrompt } from '../platform/install';
 import { setArtCatalog } from './art';
 import { loadArtPack } from './artPack';
 import { checkpointSession, checkpointStart, devSelectEnabled, findCheckpoint, type CheckpointStart } from './devCheckpoints';
@@ -60,6 +61,8 @@ export async function boot(): Promise<void> {
   // Ask the browser to keep this site's data (the saves, the settings) rather than clear it when space runs low (D-269).
   // It may say no; the game works the same either way.
   void navigator.storage?.persist?.().catch(() => undefined);
+  // Chrome's install box can arrive at any time; hold it for the title's install offer (D-270).
+  captureInstallPrompt();
   setTypingSpeed(() => CHARS_PER_TICK[settings.get().textSpeed]);
   const id = await pickCampaign(route.campaign);
   if (!id) return showErrors('No playable campaign', [route.campaign ? `content/${route.campaign}/ is missing or a stub` : 'every campaign folder is a stub, still being built or fails to compile']);

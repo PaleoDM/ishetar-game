@@ -12,8 +12,9 @@ import { devSelectEnabled } from '../devCheckpoints';
 import { readRoute } from '../routes';
 import { hudBus } from '../../hud/bus';
 import { input } from '../../platform/input';
-import { UiColor, addText } from '../../ui';
-import { textOf } from '../text';
+import { installOfferWanted, installWay, markInstallOffered, promptInstall } from '../../platform/install';
+import { UiColor, addText, askDialogue, showDialogue } from '../../ui';
+import { listOf, textOf } from '../text';
 import { GAME_TITLE } from './menuText';
 import { SceneKey } from './keys';
 
@@ -83,8 +84,8 @@ export class TitleScene extends Phaser.Scene {
     const theme = campaign().manifest.music?.title;
     if (theme) audio.playMusic(theme);
     this.cameras.main.fadeIn(500, 0, 0, 0);
-    const off = input.onPress((a) => (a === 'confirm' || a === 'menu') && this.next());
-    const onTap = () => this.next();
+    const off = input.onPress((a) => (a === 'confirm' || a === 'menu') && void this.next());
+    const onTap = () => void this.next();
     this.input.on('pointerdown', onTap);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       off();
@@ -92,14 +93,28 @@ export class TitleScene extends Phaser.Scene {
     });
   }
 
-  private next(): void {
+  private async next(): Promise<void> {
     if (this.going) return;
     this.going = true;
     // PRESS START is the first gesture, so it is what lets the browser play sound (D-114): unlock, then the title theme.
     audio.unlock();
+    // On a phone in the browser, ask first whether to add the game to the Home Screen, where its saves are kept (D-269, D-270).
+    if (installOfferWanted()) await this.offerInstall();
     this.cameras.main.fadeOut(250, 0, 0, 0);
     // Dev only: a dev build opened with ?debug=1 goes to the checkpoint list first (its first row is the normal save screen).
     const dev = devSelectEnabled(campaign(), readRoute().debug);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start(dev ? SceneKey.DevSelect : SceneKey.Saves));
+  }
+
+  /** The install offer (D-270): Yes opens Chrome's install box, or shows the steps where there is none. Then on to the saves. */
+  private async offerInstall(): Promise<void> {
+    markInstallOffered();
+    if ((await askDialogue(this, textOf('install.offer'))) !== 0) return;
+    const way = installWay();
+    if (way === 'prompt') {
+      if (await promptInstall()) await showDialogue(this, listOf('install.done').map((text) => ({ text })));
+      return;
+    }
+    await showDialogue(this, listOf(way === 'ios' ? 'install.ios' : 'install.other').map((text) => ({ text })));
   }
 }

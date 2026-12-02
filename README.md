@@ -20,6 +20,8 @@ npm run dev     # http://localhost:5174 (also on the LAN, for the phone)
 
 Every push to `main` goes live at the address above (D-263, D-265): `.github/workflows/deploy.yml` builds the game and publishes `dist/` to GitHub Pages. The gate runs before each commit, locally, so the workflow only builds.
 
+The game installs to a phone's Home Screen (D-269, D-270): `public/manifest.webmanifest`, and the icons in `public/icons/` written by `python3 -I tools/app-icon/make.py` from the title painting.
+
 ## URL flags
 
 `?campaign=<id>` · `?scene=title` (default) `| saves | field | battle | cutaway | cutscene` · `&map=<id>&spot=<spot>` · `&encounter=<id>` · `&id=<illustration>` · `&slot=N` (load a save) · `&seed=N` · `&debug=1` (Auto win, dev builds only) · `&ai=1` (the enemy AI's trace overlay) · `&cutaways=0` · `&pad=1` (touch pad on desktop) · `&dpr=N`. Details in architecture.md §6.5.
