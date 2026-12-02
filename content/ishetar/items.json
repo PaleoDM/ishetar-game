@@ -19,7 +19,6 @@
     "name": "Antidote",
     "rarity": "uncommon",
     "cleanse": {
-      "count": 1,
       "ids": [
         "poisoned"
       ]
@@ -31,11 +30,10 @@
     "name": "Celestial Tears",
     "rarity": "rare",
     "cleanse": {
-      "count": 1,
       "kinds": [
         "debuff"
       ]
     },
-    "description": "Cures any one condition."
+    "description": "Cures every debuff."
   }
 ]

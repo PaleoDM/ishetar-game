@@ -264,10 +264,8 @@ export type TargetKind = 'self' | 'enemy' | 'ally' | 'ground';
 /** Art fx id (art catalog `fx`), or 'none'. */
 export type FxHint = string;
 
-/** Removes conditions (the Restore verb's cleanse; Antidote, Celestial Tears). */
+/** Removes conditions (the Restore verb's cleanse; Antidote, Celestial Tears): every one that qualifies, never just some (D-261). */
 export interface CleanseSpec {
-  /** How many to remove. Highest aiValue first. */
-  count: number;
   /** Which kinds qualify. Default ['debuff']. */
   kinds: ('buff' | 'debuff')[];
   /** If set, only these condition ids qualify. */

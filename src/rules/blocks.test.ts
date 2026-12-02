@@ -12,7 +12,7 @@ const startTurn = (s: ReturnType<typeof arena>, u: Unit) => {
 };
 
 describe('cleanse (5.3.3)', () => {
-  it('removes the highest-value debuff first and reports it', () => {
+  it('removes every debuff, never a buff, and reports them (D-261)', () => {
     const w = hero('wren', 3, 4, { abilities: ['test-restoration'] });
     const ally = hero('ally', 4, 4);
     applyCondition(ally, 'poisoned', 3, false, 2); // aiValue 1.2
@@ -20,12 +20,12 @@ describe('cleanse (5.3.3)', () => {
     applyCondition(ally, 'blessed', 3, false); // a buff: never a default target
     const g = gloom('g', 9, 8);
     const s = arena([w, ally, g]);
-    expect(cleansable(ally, { count: 1, kinds: ['debuff'] })).toEqual(['exposed', 'poisoned']);
+    expect(cleansable(ally, { kinds: ['debuff'] })).toEqual(['exposed', 'poisoned']);
     const r = resolveAction(s, 'wren', ability('test-restoration', ally), scriptedRng([]));
     expect(r.ok).toBe(true);
-    expect(r.targets[0]).toMatchObject({ outcome: 'restore', conditionsRemoved: ['exposed'] });
-    expect(ally.conditions.map((c) => c.id)).toEqual(['poisoned', 'blessed']);
-    expect(r.summary).toContain('cleansed of Exposed');
+    expect(r.targets[0]).toMatchObject({ outcome: 'restore', conditionsRemoved: ['exposed', 'poisoned'] });
+    expect(ally.conditions.map((c) => c.id)).toEqual(['blessed']);
+    expect(r.summary).toContain('cleansed of Exposed, Poisoned');
   });
 
   it('a cleanse that removes a condition from an ally is an action that works (D-207)', () => {

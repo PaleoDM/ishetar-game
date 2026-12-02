@@ -62,7 +62,6 @@ export const ConditionRiderSchema = z.strictObject({
 });
 
 const CleanseSchema = z.strictObject({
-  count: z.number().int().positive(),
   kinds: z.array(z.enum(['buff', 'debuff'])).default(['debuff']),
   ids: z.array(Id).optional(),
 });

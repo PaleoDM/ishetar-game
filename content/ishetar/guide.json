@@ -141,7 +141,7 @@
       "id": "hp",
       "title": "HP, Healing and Knock-out",
       "watch": [],
-      "stamp": "1523c2035189a0",
+      "stamp": "07ae8afb5fcb3b",
       "screens": [
         [
           "- At 0 HP a hero is knocked out and can't act.",
@@ -167,5 +167,5 @@
     "thump": "Battlefield control",
     "rooker": "Ranged and area damage"
   },
-  "heroStamp": "146e29193c467f"
+  "heroStamp": "1125c20bc026c0"
 }

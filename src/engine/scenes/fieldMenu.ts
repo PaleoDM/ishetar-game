@@ -132,16 +132,15 @@ function openStatus(host: FieldMenuHost, h: HeroProgress, done: (heroId: string)
   });
 }
 
-/** Removes matching conditions from a hero outside battle; returns their names. */
+/** Removes every matching condition from a hero outside battle (D-261); returns their names. */
 function cleanseHero(h: HeroProgress, spec: CleanseSpec): string[] {
   const c = campaign();
-  const matches = h.conditions
+  const take = h.conditions
     .filter((x) => {
       const def = c.conditions[x.id];
       return def && spec.kinds.includes(def.kind) && (!spec.ids || spec.ids.includes(x.id));
     })
     .sort((a, b) => c.conditions[b.id].aiValue - c.conditions[a.id].aiValue);
-  const take = matches.slice(0, spec.count);
   h.conditions = h.conditions.filter((x) => !take.includes(x));
   return take.map((x) => c.conditions[x.id].name);
 }

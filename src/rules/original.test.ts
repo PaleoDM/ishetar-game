@@ -229,15 +229,15 @@ describe('Barkskin: +2 Defense for 1d4+2 turns', () => {
   });
 });
 
-describe('Restoration removes exactly one condition', () => {
-  it('removes one, not all', () => {
+describe('Restoration removes every debuff, never a buff (the user, D-261; the original removed one)', () => {
+  it('removes them all, and leaves Barkskin', () => {
     const lyra = H('lyra', 3, 3, 4);
     const vicas = H('vicas', 3, 4, 4);
-    vicas.conditions.push({ id: 'poisoned', turns: 3, magnitude: 2 }, { id: 'held', turns: 2, magnitude: 0 });
+    vicas.conditions.push({ id: 'poisoned', turns: 3, magnitude: 2 }, { id: 'held', turns: 2, magnitude: 0 }, { id: 'barkskin', turns: 3, magnitude: 1 });
     const s = arena([lyra, vicas]);
     const r = resolveAction(s, 'lyra', cast('restoration', vicas), scriptedRng([]));
-    expect(r.targets[0].conditionsRemoved).toHaveLength(1);
-    expect(vicas.conditions).toHaveLength(1);
+    expect([...r.targets[0].conditionsRemoved].sort()).toEqual(['held', 'poisoned']);
+    expect(vicas.conditions.map((c) => c.id)).toEqual(['barkskin']);
     expect(lyra.mana).toBe(lyra.maxMana - 3);
   });
 });

@@ -118,7 +118,7 @@ function effectsOf(a: AbilityDef, c: Campaign, o: CardOptions): string[] {
   for (const b of a.bonusDamage ?? []) out.push(words(c, 'card.effect.bonus', { dice: showDice(b.damage), name: c.conditions[b.userHas]?.name ?? b.userHas }));
   const heal = healAt(a, o);
   if (heal) out.push(words(c, heal.grows ? 'card.effect.heal-grows' : 'card.effect.heal', { dice: showDice(heal.dice) }));
-  if (a.cleanse) out.push(words(c, a.cleanse.count === 1 ? 'card.effect.cleanse-one' : 'card.effect.cleanse-n', { n: a.cleanse.count }));
+  if (a.cleanse) out.push(words(c, 'card.effect.cleanse'));
   if (a.zone) {
     const z = c.zones[a.zone.id];
     const base = words(c, 'card.effect.zone', { zone: z?.name ?? a.zone.id, turns: turnsOf(c, a.zone.turns, a.zone.turnsDice) });

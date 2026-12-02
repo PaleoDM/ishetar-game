@@ -80,17 +80,18 @@ describe('the four consumables, as the original has them', () => {
     expect(vicas.conditions.map((c) => c.id)).toEqual(['exposed']);
   });
 
-  it('Celestial Tears cure any one condition, the worst first', () => {
+  it('Celestial Tears cure every debuff, never a buff (D-261)', () => {
     expect(getItem('celestial-tears')).toMatchObject({ name: 'Celestial Tears', rarity: 'rare' });
     const vicas = H('vicas', 1, 3, 4);
     const s = arena([vicas, M('lemure', 9, 8)]);
     s.bag['celestial-tears'] = 1;
     applyCondition(vicas, 'poisoned', 3, false, 2);
     applyCondition(vicas, 'held', 2, false);
+    applyCondition(vicas, 'barkskin', 3, false);
     const r = resolveAction(s, 'vicas', use('celestial-tears'), scriptedRng([]));
     expect(r.ok).toBe(true);
-    expect(r.targets[0].conditionsRemoved).toHaveLength(1);
-    expect(vicas.conditions).toHaveLength(1);
+    expect([...r.targets[0].conditionsRemoved].sort()).toEqual(['held', 'poisoned']);
+    expect(vicas.conditions.map((c) => c.id)).toEqual(['barkskin']);
   });
 });
 
@@ -149,14 +150,15 @@ describe('the five accessories, each in the single gear slot', () => {
     expect(pendant.first).toBe(plain.first + 1);
     expect(pendant.second).toBe(plain.second);
     expect(pendant.r.gear).toEqual([{ unitId: 'lyra', gearId: 'healers-pendant', kind: 'first-heal-bonus', amount: 1 }]);
-    // a potion counts as the first heal too
+    // a potion never uses it, and leaves it for the first ability heal (D-261, as in the original)
     const lyra = H('lyra', 1, 3, 4, 'healers-pendant');
     lyra.hp = 1;
     const s = arena([lyra, M('lemure', 9, 8)]);
     s.bag.potion = 1;
     const r = resolveAction(s, 'lyra', use('potion'), scriptedRng([2, 2]));
-    expect(r.targets[0].healed).toBe(5);
-    expect(lyra.spent).toEqual(['first-heal-bonus']);
+    expect(r.targets[0].healed).toBe(4);
+    expect(r.gear).toEqual([]);
+    expect(lyra.spent).toEqual([]);
   });
 
   it('Wardstone: +2 Resilience on the first save of the battle, and only the first', () => {

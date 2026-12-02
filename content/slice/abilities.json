@@ -179,11 +179,11 @@
     "roll": "none",
     "target": "ally",
     "cleanse": {
-      "count": 1
+      "kinds": ["debuff"]
     },
     "friendlyFire": "allies",
     "fx": "none",
-    "description": "Test: removes one debuff."
+    "description": "Test: removes every debuff."
   },
   {
     "id": "test-bless",

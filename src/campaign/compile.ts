@@ -416,7 +416,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       def.healPerLevel = { ...a.healPerLevel };
     }
     if (a.condition) def.condition = rider(a.condition, `${where} condition`);
-    if (a.cleanse) def.cleanse = { count: a.cleanse.count, kinds: a.cleanse.kinds, ...(a.cleanse.ids ? { ids: a.cleanse.ids } : {}) };
+    if (a.cleanse) def.cleanse = { kinds: a.cleanse.kinds, ...(a.cleanse.ids ? { ids: a.cleanse.ids } : {}) };
     if (a.zone) def.zone = { id: a.zone.id, ...turnsOf(a.zone.turns) };
     if (a.bonusDamage) def.bonusDamage = a.bonusDamage.map((b) => ({ userHas: b.userHas, damage: parseDice(b.damage) }));
     abilities[id] = def;
@@ -434,7 +434,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       id, name: it.name, rarity: it.rarity, revives: it.revives, description: it.description,
       ...(it.heal ? { heal: parseDice(it.heal) } : {}),
       ...(it.restoreMana ? { restoreMana: parseDice(it.restoreMana) } : {}),
-      ...(it.cleanse ? { cleanse: { count: it.cleanse.count, kinds: it.cleanse.kinds, ...(it.cleanse.ids ? { ids: it.cleanse.ids } : {}) } } : {}),
+      ...(it.cleanse ? { cleanse: { kinds: it.cleanse.kinds, ...(it.cleanse.ids ? { ids: it.cleanse.ids } : {}) } } : {}),
     };
   }
   const gear: Campaign['gear'] = {};

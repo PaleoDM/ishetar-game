@@ -151,10 +151,9 @@ export function cleansable(u: Unit, spec: CleanseSpec): string[] {
     .map((c) => c.id);
 }
 
-/** Remove up to `count` matching conditions from the unit. Returns the removed ids, in order. */
+/** Remove every matching condition from the unit, never just some (D-261). Returns the removed ids, nastiest first. */
 function applyCleanse(u: Unit, spec: CleanseSpec): string[] {
-  const found = cleansable(u, spec);
-  const removed = found.slice(0, spec.count);
+  const removed = cleansable(u, spec);
   if (removed.length) u.conditions = u.conditions.filter((c) => !removed.includes(c.id));
   return removed;
 }
@@ -503,11 +502,8 @@ function resolveItem(s: BattleState, actor: Unit, action: Extract<Action, { type
   let worked = false;
   if (item.heal) {
     const rolled = rollDice(item.heal, rng);
-    // Healer's Pendant: +1 to the first healing roll of the battle, a potion's included.
-    const pendant = freshGear(actor, 'first-heal-bonus');
-    const padded = pendant?.amount ?? 0;
-    t.healed = Math.min(rolled.total + padded, u.maxHp - u.hp);
-    if (pendant) spendGear(actor, 'first-heal-bonus', pendant.amount, procs);
+    // The Healer's Pendant adds to ability heals only, never a potion (D-261, as in the original).
+    t.healed = Math.min(rolled.total, u.maxHp - u.hp);
     t.outcome = 'heal';
     const wasKo = u.knockedOut;
     u.hp += t.healed;

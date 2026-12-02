@@ -199,7 +199,9 @@ function expectAbilityParity(origId: string, forMonster?: string): void {
       expect(def('barkskin').shifts.defense * def('barkskin').magnitude, 'barkskin Defense').toBe(e.defenseBonus);
       break;
     case 'remove_status':
-      expect(a.cleanse?.count, w('removes this many conditions')).toBe(e.count);
+      // The original removed e.count (1); ours removes every debuff, never a buff (the user, D-261).
+      expect(a.cleanse?.kinds, w('removes debuffs only')).toEqual(['debuff']);
+      expect(a.cleanse?.ids, w('any debuff')).toBeUndefined();
       expect(a.verb).toBe('restore');
       break;
     case 'entangle_zone': {
