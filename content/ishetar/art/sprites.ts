@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
-import { BATTLE_FRAMES, BATTLE_SPRITE_SIZE, MAP_FRAMES, MAP_SPRITE_H, MAP_SPRITE_W, type BattleFrame, type MapFrame } from '../../../src/art/keys';
-import { Img, sheetFromFrames, type Palette } from '../../../src/art/pixel';
+import { BATTLE_FRAMES, BATTLE_SPRITE_SIZE, FACE_SIZE, MAP_FRAMES, MAP_SPRITE_H, MAP_SPRITE_W, type BattleFrame, type MapFrame } from '../../../src/art/keys';
+import { Img, crop, sheetFromFrames, type Palette } from '../../../src/art/pixel';
 import { HeroKey, MonsterKey, ObjectKey } from './keys';
 import lyraMap from './sprites/lyra-map.json';
 import thumpMap from './sprites/thump-map.json';
@@ -62,6 +62,9 @@ import sombraGuestMon from './sprites/sombra-guest-map.json';
 import rowenaGuestMon from './sprites/rowena-guest-map.json';
 import ogreCrossbowMon from './sprites/ogre-crossbow-map.json';
 import ogreMageMon from './sprites/ogre-mage-map.json';
+import dummySwordMon from './sprites/training-dummy-sword-map.json';
+import dummyBowMon from './sprites/training-dummy-bow-map.json';
+import dummyHatMon from './sprites/training-dummy-hat-map.json';
 import divineWispDarkMon from './sprites/divine-wisp-dark-map.json';
 import vessanMon from './sprites/vessan-map.json';
 import merisNpc from './sprites/meris-map.json';
@@ -106,7 +109,14 @@ interface MapSpriteData {
 }
 
 const DATA: readonly MapSpriteData[] = [lyraMap, rookerMap, azraelMap, azraelWingedMap, thumpMap, vicasMap];
-const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, sombraGuestMon, rowenaGuestMon, ogreCrossbowMon, ogreMageMon, divineWispDarkMon, vessanMon];
+const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, sombraGuestMon, rowenaGuestMon, ogreCrossbowMon, ogreMageMon, divineWispDarkMon, vessanMon, dummySwordMon, dummyBowMon, dummyHatMon];
+
+/**
+ * The training dummies (D-240): their turn-strip face is the head of their own map sprite (down, frame A), not the stand-in
+ * monster face, since a dummy has no face to draw. The 16x16 window takes the sack (or the hat) and the crossbar's middle.
+ */
+const FACE_FROM_MAP: readonly string[] = ['training-dummy-sword', 'training-dummy-bow', 'training-dummy-hat'];
+const FACE_WINDOW = { x: 4, y: 0 } as const;
 
 /** The starting town's townsfolk (D-154 to D-161, Q-24): approved NPC map sprites, drawn under the NPC art ids (`map-<id>`). */
 const NPC_DATA: readonly MapSpriteData[] = [hrothgarNpc, sombraNpc, rowenaNpc, guardNpc, bakerNpc, gertrudeNpc, youngBoyNpc, youngGirlNpc, merisNpc, quetziNpc, vespaNpc, villagerMaleNpc];
@@ -162,6 +172,10 @@ export function generateNpcMapSprites(scene: Phaser.Scene): void {
 /** The monsters' map sheets (drafts). Runs after the stand-in monsters, whose map sheets it replaces. */
 export function generateMonsterMapSprites(scene: Phaser.Scene): void {
   for (const id of MONSTER_MAP_IDS) sheetFromFrames(scene, MonsterKey.map(id), mapSpriteFrames(id), mapSpritePalette(id), MAP_SPRITE_W, MAP_SPRITE_H);
+  for (const id of FACE_FROM_MAP) {
+    const face = crop(mapSpriteFrames(id)[MAP_FRAMES.indexOf('down0')], FACE_WINDOW.x, FACE_WINDOW.y, FACE_SIZE, FACE_SIZE);
+    sheetFromFrames(scene, MonsterKey.face(id), [face], mapSpritePalette(id), FACE_SIZE, FACE_SIZE);
+  }
 }
 
 /** A monster's 8 battle frames in BATTLE_FRAMES order, as index grids ('.' transparent), facing left. */
