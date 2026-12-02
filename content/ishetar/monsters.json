@@ -277,7 +277,7 @@
     "profile": "brute",
     "tier": "instinct",
     "moveType": "foot",
-    "art": "ogre",
+    "art": "training-dummy-sword",
     "stats": {
       "maxHp": 15,
       "maxMana": 0,
@@ -299,7 +299,7 @@
     "profile": "hunter",
     "tier": "cunning",
     "moveType": "foot",
-    "art": "ogre-crossbow",
+    "art": "training-dummy-bow",
     "stats": {
       "maxHp": 12,
       "maxMana": 0,
@@ -321,7 +321,7 @@
     "profile": "caster",
     "tier": "cunning",
     "moveType": "foot",
-    "art": "ogre-mage",
+    "art": "training-dummy-hat",
     "stats": {
       "maxHp": 10,
       "maxMana": 8,

@@ -43,6 +43,9 @@ import ogreBattle from './sprites/ogre-battle.json';
 import vessanBattle from './sprites/vessan-battle.json';
 import ogreCrossbowBattle from './sprites/ogre-crossbow-battle.json';
 import ogreMageBattle from './sprites/ogre-mage-battle.json';
+import dummySwordBattle from './sprites/training-dummy-sword-battle.json';
+import dummyBowBattle from './sprites/training-dummy-bow-battle.json';
+import dummyHatBattle from './sprites/training-dummy-hat-battle.json';
 import divineWispDarkBattle from './sprites/divine-wisp-dark-battle.json';
 import lyraBattle from './sprites/lyra-battle.json';
 import rookerBattle from './sprites/rooker-battle.json';
@@ -127,7 +130,7 @@ interface BattleSpriteData {
   palette: Record<string, string>;
   frames: Record<string, string[]>;
 }
-const BATTLE_DATA: readonly BattleSpriteData[] = [lemureBattle, impBattle, spinedDevilBattle, deathDogBattle, hellhoundBattle, divineWispBattle, ogreBattle, ogreCrossbowBattle, ogreMageBattle, divineWispDarkBattle, vessanBattle];
+const BATTLE_DATA: readonly BattleSpriteData[] = [lemureBattle, impBattle, spinedDevilBattle, deathDogBattle, hellhoundBattle, divineWispBattle, ogreBattle, ogreCrossbowBattle, ogreMageBattle, divineWispDarkBattle, vessanBattle, dummySwordBattle, dummyBowBattle, dummyHatBattle];
 
 /** The monster art ids whose attack-scene sprite is a draft from tools/art-battle (the catalog drops `placeholder` for their battle part). */
 export const MONSTER_BATTLE_IDS: readonly string[] = BATTLE_DATA.map((d) => d.id);

@@ -234,6 +234,36 @@
         "face"
       ]
     },
+    "training-dummy-sword": {
+      "map": "map-training-dummy-sword",
+      "battle": "bat-training-dummy-sword",
+      "face": "face-training-dummy-sword",
+      "body": {
+        "x": 48,
+        "y": 62,
+        "top": 33
+      }
+    },
+    "training-dummy-bow": {
+      "map": "map-training-dummy-bow",
+      "battle": "bat-training-dummy-bow",
+      "face": "face-training-dummy-bow",
+      "body": {
+        "x": 48,
+        "y": 62,
+        "top": 33
+      }
+    },
+    "training-dummy-hat": {
+      "map": "map-training-dummy-hat",
+      "battle": "bat-training-dummy-hat",
+      "face": "face-training-dummy-hat",
+      "body": {
+        "x": 48,
+        "y": 62,
+        "top": 33
+      }
+    },
     "meris": {
       "map": "map-meris",
       "portrait": "face-meris-lg"
