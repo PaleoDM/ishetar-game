@@ -331,6 +331,18 @@ Pass 1's arms had no shoulder-elbow-fist line: the punch fist sat at the snout's
 
 Both are inside the range for an SF2 character's closest other character in a similar pose.
 
+## Vicas, pass 3, on Zynk (the user: "it's based off of gerhalt. but its backwards. it shows his arms on his back, and he punches with the wrong hand", then "Zynk might be a better/easyer comp")
+
+**Base:** Shining Force II's Zynk (`art-reference/sf2/full/zynk.png`): the idle on his standing frame (sprite 0), the attack on his punch (sprite 4, row 3's second frame). Gerhalt is set aside.
+
+**Handedness:** drawn facing left like Zynk and mirrored by `export.py`, so the game shows Vicas facing right, turned toward us. Zynk punches with the arm nearest us, his left; mirrored, the arm nearest us is Vicas's right, so the exported attack punches with his **right** hand (the arm laid in front of the torso, thrown out to the right) and keeps his left back at the hip. Checked on the exported frame.
+
+**Kept from Zynk:** the stance, the arms' layout (idle: one fist raised beside the head, the other ready in front; attack: one arm out at full stretch, the other back), the legs' outline, and the ragged cloak's fall, recoloured as Vicas's olive robe. **One change:** Zynk's fist flies out on a cable; Vicas's punch is a normal arm at full stretch with a bandaged fist.
+
+**Drawn new on it:** the dragon head (`head2`, unchanged), the olive sleeves, bandaged forearms and clawed fists, the rope belt with its knot in front, the satchel and its strap, the pale throat in the collar's V, and the legs and feet flat-filled and repainted as green scales with pale claws (Zynk's wraps and metal gone). Palette unchanged. The design has no tail; none is drawn.
+
+**Sheet:** `python3 -I present_vicas.py` writes `.snaps/art/battle/vicas-battle-pass3.png`: Vicas as exported, Zynk mirrored, Lyra, at 3x and 1x. `export.py` reads the SF2 sheets for every hero's underpainting, so from a worktree set `sheets.REF` to the main checkout's `art-reference/sf2/full` first.
+
 ## Lyra, pass 2 (the user: "She carries a mace. It should look like a sword in her hand but with a circular bit.")
 
 The sun morningstar on a long pole read as a staff, and her hands read as squares. Pass 2 redraws her weapon, hands and weapon arm in all three frames. Everything else is unchanged: the bob, ear, pauldron, mail, surcoat, sun and boots.
