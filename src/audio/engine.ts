@@ -148,13 +148,22 @@ export class AudioEngine {
     doc.addEventListener('visibilitychange', () => this.setHidden(doc.visibilityState === 'hidden'));
   }
 
-  /** Unlock on the page's first gesture, wherever it lands. */
+  /**
+   * Unlock on the page's gestures, wherever they land, until the sound is actually running. A phone lets a page start
+   * sound only when a touch ends (touchend, pointerup, click), never when it starts (pointerdown), so a resume on the
+   * first touch's pointerdown is refused. Giving up after that first event left phones silent until the page was hidden
+   * and shown again.
+   */
   installAutoUnlock(target: Pick<Window, 'addEventListener' | 'removeEventListener'> = window): void {
     if (!this.ctor) return;
-    const events = ['pointerdown', 'touchend', 'keydown'] as const;
-    const go = () => {
-      this.unlock();
+    const events = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'] as const;
+    const stop = (): void => {
       for (const e of events) target.removeEventListener(e, go, true);
+    };
+    const go = (): void => {
+      this.unlock();
+      if (!this.ctor || this.audible()) return stop();
+      void this.ctx?.resume().then(() => this.audible() && stop(), () => undefined);
     };
     for (const e of events) target.addEventListener(e, go, true);
   }

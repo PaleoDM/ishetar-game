@@ -305,3 +305,38 @@ describe('music that is a sound file (D-152)', () => {
     expect(() => new AudioEngine(null).playMusic('gone')).not.toThrow();
   });
 });
+
+describe('the audio engine unlocking on a phone', () => {
+  it('keeps listening until the sound runs: a phone refuses the touch start and allows the touch end', async () => {
+    // A stand-in AudioContext that starts only once the page allows it, as a phone does after a touch ends.
+    let allowed = false;
+    const node = () => ({ connect() {}, gain: { value: 0, setTargetAtTime() {} }, threshold: { value: 0 }, ratio: { value: 0 } });
+    class Ctx {
+      state = 'suspended';
+      currentTime = 0;
+      destination = {};
+      createDynamicsCompressor = node;
+      createGain = node;
+      resume() {
+        if (allowed) this.state = 'running';
+        return Promise.resolve();
+      }
+    }
+    const listeners = new Map<string, () => void>();
+    const target = {
+      addEventListener: (type: string, fn: () => void) => void listeners.set(type, fn),
+      removeEventListener: (type: string) => void listeners.delete(type),
+    };
+    const e = new AudioEngine(Ctx as unknown as new () => AudioContext);
+    e.installAutoUnlock(target as unknown as Pick<Window, 'addEventListener' | 'removeEventListener'>);
+    listeners.get('pointerdown')!(); // the touch starts: refused
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(listeners.size).toBe(5); // still listening
+    allowed = true;
+    listeners.get('touchend')!(); // the touch ends: allowed
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(listeners.size).toBe(0);
+  });
+});
