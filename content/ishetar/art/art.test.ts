@@ -8,7 +8,7 @@ import { NPC_IDS, NPC_WALKERS, npcFrames, npcPalette } from './npcs';
 import { tileImg } from './tiles';
 import { MONSTER_IDS, MONSTER_PALETTES, monsterFrames } from './monsters';
 import { APPROVED_PORTRAIT_IDS, BUST_H, BUST_W, TIBBETS_BUSTS, TIBBETS_PAL } from './portraits';
-import { APPROVED_MAP_IDS, MONSTER_BATTLE_IDS, MONSTER_MAP_IDS, NPC_MAP_IDS } from './sprites';
+import { APPROVED_MAP_IDS, FACE_FROM_MAP, MONSTER_BATTLE_IDS, MONSTER_MAP_IDS, NPC_MAP_IDS } from './sprites';
 import { heroPlaceholderKeys, placeholderFrames, placeholderPalettes } from './placeholders';
 import { HEROES } from './refs';
 import { GROUND, S } from './refs/common';
@@ -123,6 +123,10 @@ describe('ishetar title art and portraits', () => {
       ...NPC_WALKERS.map((id) => MonsterKey.map(id)),
       ...NPC_MAP_IDS.map((id) => MonsterKey.map(id)), // the approved townsfolk, and the Villager Male (Q-33), which has no stand-in
       ...MONSTER_IDS.flatMap((id) => [MonsterKey.map(id), MonsterKey.battle(id), MonsterKey.face(id)]),
+      // monsters drawn only from their own art, with no stand-in under them (the training dummies, D-240)
+      ...MONSTER_MAP_IDS.map((id) => MonsterKey.map(id)),
+      ...MONSTER_BATTLE_IDS.map((id) => MonsterKey.battle(id)),
+      ...FACE_FROM_MAP.map((id) => MonsterKey.face(id)),
     ]);
     const named = [
       ...Object.values(catalog.characters as Record<string, Record<string, unknown>>).flatMap((c) =>

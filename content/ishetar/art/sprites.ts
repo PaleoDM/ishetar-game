@@ -118,7 +118,7 @@ const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divin
  * The training dummies (D-240): their turn-strip face is the head of their own map sprite (down, frame A), not the stand-in
  * monster face, since a dummy has no face to draw. The 16x16 window takes the sack (or the hat) and the crossbar's middle.
  */
-const FACE_FROM_MAP: readonly string[] = ['training-dummy-sword', 'training-dummy-bow', 'training-dummy-hat'];
+export const FACE_FROM_MAP: readonly string[] = ['training-dummy-sword', 'training-dummy-bow', 'training-dummy-hat'];
 const FACE_WINDOW = { x: 4, y: 0 } as const;
 
 /** The starting town's townsfolk (D-154 to D-161, Q-24): approved NPC map sprites, drawn under the NPC art ids (`map-<id>`). */
