@@ -3,7 +3,9 @@ D-059). Beside ours: an approved hero's battle sprite (Lyra) and an approved ogr
 sprite the design follows, and the two SF2 battle sprites that give the scale and the stance (the Death Archer and the
 Zombie, SEGA, reference only); then measure.py's table.
 
-    python3 -I present_dummy.py    ->  ishetar/.snaps/art/battle/training-dummy-front-battle-pass1.png
+    python3 -I present_dummy.py         ->  ishetar/.snaps/art/battle/training-dummy-front-battle-pass1.png
+    python3 -I present_dummy.py poses   ->  ishetar/.snaps/art/battle/training-dummy-battle-pass2.png: each prop's
+                                            exported idle and attack at 3x and 1x beside the club ogre's
 """
 import contextlib
 import io
@@ -172,6 +174,33 @@ def main():
     return lines
 
 
+def main_poses():
+    """Pass 2: the exported idle (the approved front) and attack of each prop, beside the club ogre's, as the game
+    will draw them (the exported frames, already mirrored to the monsters' facing)."""
+    F, FS = font(18), font(13)
+    rows_ = [("the club ogre (approved)", "ogre-battle")] + [(T.ART_ID[k], "%s-battle" % T.ART_ID[k]) for k in T.EXPORTED]
+    W = 16 + 2 * 300 + 30 + 2 * 100 + 16
+    im = Image.new("RGBA", (W, 60 + len(rows_) * 318), BG)
+    d = ImageDraw.Draw(im)
+    d.text((16, 14), "Training dummy attack-scene sprites: idle (the approved front) and attack, 3x and 1x, as exported", font=F, fill=INK)
+    d.text((16, 38), "Facing the heroes as the game draws monsters. The attack pose also serves for cast.", font=FS, fill=DIM)
+    y = 64
+    for lab, name in rows_:
+        d.text((16, y), lab + ": idle, attack", font=FS, fill=INK)
+        x = 16
+        for fr in ("idle0", "attack0"):
+            s_ = exported(name, fr)
+            im.alpha_composite(on(s_, 3), (x, y + 18))
+            im.alpha_composite(on(s_, 1), (16 + 2 * 300 + 30 + (0 if fr == "idle0" else 100), y + 18 + 96))
+            x += 300
+        y += 318
+    im.save(OUT_POSES)
+    print("wrote", OUT_POSES, im.size)
+    return []
+
+
+OUT_POSES = os.path.join(GAME, ".snaps", "art", "battle", "training-dummy-battle-pass2.png")
+
 if __name__ == "__main__":
-    for line in main():
+    for line in (main_poses() if sys.argv[1:] == ["poses"] else main()):
         print(line)

@@ -25,6 +25,7 @@ Nothing is shaded by formula or filled with texture.
 
     python3 -I training_dummy.py                  # writes out/ch1-training-dummy-front-battle.png (bare, sword, bow, hat)
     python3 -I training_dummy.py sword 30 10 70 60   # ruled ASCII of a box of one design
+    python3 -I training_dummy.py attack           # writes out/ch1-training-dummy-attack-battle.png (sword, bow, hat)
 """
 import os
 import sys
@@ -232,10 +233,11 @@ def arms(g):
     return g
 
 
-def body():
-    """The bare dummy: the bar and the legs behind, the straw trunk, the splay, the waist cord, the head, the cord."""
+def body(arms_fn=None, grain=None):
+    """The bare dummy: the bar and the legs behind, the straw trunk, the splay, the waist cord, the head, the cord.
+    An attack pose passes its own arms (a bar placed anew) and the grain that goes with them."""
     g = B.new()
-    arms(g)
+    (arms_fn or arms)(g)
     legs(g)
     over(g, part(SPLAY, "Y", SPLAY_SHAPES, SPLAY_LINES))
     over(g, part(TRUNK, "Y", TRUNK_SHAPES, TRUNK_LINES))
@@ -244,7 +246,7 @@ def body():
     over(g, part(HEAD, "C", HEAD_SHAPES, HEAD_LINES))
     over(g, part(CORD, "W", CORD_SHAPES))
     C.patch(g, KNOT_AT[0], KNOT_AT[1], KNOT)
-    marks(g, WEAVE + FOLDS + GRAIN + STALKS)
+    marks(g, WEAVE + FOLDS + (GRAIN if grain is None else grain) + STALKS)
     for x, y in GLINTS:
         if g[y][x] in "cyw":
             g[y][x] = "E"
@@ -366,6 +368,7 @@ def finish(g):
 
 
 def design(kind):
+    """The approved straight-on front of one kind: its idle in the attack scene."""
     g = body()
     if kind == "sword":
         sword(g)
@@ -376,9 +379,165 @@ def design(kind):
     return finish(g)
 
 
+# ================================================================ the attack poses (one per prop)
+# A dummy's motion: stiff and springy. The body never bends: it tips from its feet as one piece (bgrid.lean, the
+# house's way of changing a lean: every row above the feet slides sideways, more toward the top), and its crossbar is
+# laid anew as one straight bar at the pose's tilt. Drawn facing right, toward the heroes, as the ogres are (the
+# export mirrors every frame). Feet on the line, inside 96x96.
+LEG_GRAIN = [m for m in GRAIN if m[0][1] >= 70]
+
+
+def tilted_bar(y_left, y_right, hand_l=None, hand_r=True, sag=0):
+    """The crossbar laid from its left end at row y_left to its right end at row y_right (its top edge), 4 px
+    thick, lit along its top and shaded along its underside, its grain drawn along it; `sag` bows its middle down
+    (negative: up), as the wood flexes. The hands as patches at its ends."""
+    def at(x):
+        t = (x - 21) / (74 - 21)
+        return y_left + (y_right - y_left) * t + sag * 4 * t * (1 - t)
+    xs = list(range(21, 75, 4)) + [74]
+    top = [(x, at(x)) for x in xs]
+    bot = [(x, at(x) + 4) for x in reversed(xs)]
+    lit = top + [(x, at(x) + 1) for x in reversed(xs)]
+    shd = [(x, at(x) + 3) for x in xs] + bot
+    grain = [((24, round(at(24) + 2)), (29, round(at(29) + 2))), ((62, round(at(62) + 2)), (67, round(at(67) + 2))),
+             ((33, round(at(33) + 1)), (35, round(at(35) + 1)))]
+
+    def fn(g):
+        over(g, part(top + bot, "W", [("w", lit), ("V", shd)]))
+        marks(g, grain)
+        if hand_l:
+            C.patch(g, 12, round(at(21)) - 3, hand_l)
+        if hand_r:
+            C.patch(g, HAND_R_AT[0], round(at(74)) - 3, hand_r if isinstance(hand_r, str) else globals()["hand_r"]())
+    return fn
+
+
+# ---- sword: Sword Slash. The dummy tips stiffly toward the heroes, its sword arm (the far end of the bar) flung up
+# as it tips and the near end dropping, and the blade comes down out of the swing across its front, pointing forward
+# and down at the heroes.
+SWORD_A_BLADE = [(31, 44), (34, 42), (67, 63), (69, 67), (65, 66), (30, 48)]
+SWORD_A_SHAPES = [("E", [(31, 44), (34, 42), (68, 64), (65, 63), (30, 46)])]
+SWORD_A_LINES = [("#", [(35, 47), (62, 63)])]
+SWORD_A_GUARD = [(28, 40), (30, 39), (33, 48), (31, 49)]
+SWORD_A_GUARD_SHAPES = [("w", [(28, 40), (29, 39), (32, 48), (31, 49)])]
+
+
+def attack_sword():
+    g = body(tilted_bar(46, 60, hand_l=None), LEG_GRAIN)
+    g = B.lean(g, 87, 34, 8)
+    over(g, part(SWORD_A_BLADE, "M", SWORD_A_SHAPES, SWORD_A_LINES))
+    over(g, part(SWORD_A_GUARD, "W", SWORD_A_GUARD_SHAPES))
+    fist = B.new()
+    C.patch(fist, 17, 41, FIST_L)   # the fist on the bar's raised end, closed over the grip
+    over(g, fist)
+    return finish(g)
+
+
+# ---- bow: Bow Shot. The dummy rocks back on its feet and raises the bow, the bar tipping up toward it; the string is
+# drawn back into a V and an arrow lies on it, its head past the bow, pointing at the heroes.
+def bow_drawn(g, y0):
+    """The drawn bow, its grip at row y0 + 4 in the near fist: the back bent deeper than at rest, the string pulled
+    back to the nock, the arrow on it."""
+    lay = B.new()
+    back = [(79, y0 - 25), (82, y0 - 22), (85, y0 - 16), (86, y0 - 9), (86, y0 - 2), (85, y0 + 5), (85, y0 + 9),
+            (86, y0 + 15), (86, y0 + 21), (84, y0 + 27), (81, y0 + 31), (78, y0 + 33)]
+    polyline(lay, back, "W")
+    polyline(lay, [(x - 1, y) for x, y in back[1:-1]], "w")
+    polyline(lay, [(x + 1, y) for x, y in back[2:-2]], "V")
+    nock = (64, y0 + 4)
+    B.line(lay, 78, y0 - 24, nock[0], nock[1], "E")
+    B.line(lay, nock[0], nock[1], 77, y0 + 32, "E")
+    C.patch(lay, 77, y0 - 26, "VW\n")
+    C.patch(lay, 76, y0 + 33, "VW\n")
+    over(g, lay)
+    arrow = B.new()
+    B.line(arrow, nock[0] + 1, nock[1], 90, nock[1], "w")
+    B.line(arrow, nock[0] + 1, nock[1] + 1, 88, nock[1] + 1, "W")
+    C.patch(arrow, nock[0] - 1, nock[1] - 2, "E.E\nEWW\nE.E\n")      # the fletching
+    C.patch(arrow, 89, nock[1] - 2, "M..\nEEM\nMMM\nM..\n")       # the steel head
+    over(g, arrow)
+    return g
+
+
+def attack_bow():
+    g = body(tilted_bar(58, 48, hand_l=HAND_L, hand_r=False), LEG_GRAIN)
+    g = B.lean(g, 87, 34, -4)
+    bow_drawn(g, 44)
+    C.patch(g, FIST_R_AT[0] - 1, 44, fist_r())
+    return finish(g)
+
+
+# ---- hat: the Shaman's spells (cast). The dummy rocks back, the bar flexing up at both ends so the straw hands
+# rise, their stalks flared open; the hat's tip flung back; sparks of the spell at the hands.
+HAND_UP_L = """
+y..y..y....
+Y..Y.yY....
+.Y.YyY..WW.
+.YyYYZ.WwWW
+..YYZZZWWWV
+..ZZZZZWWVV
+...ZZ.ZWVVV
+........VV.
+"""
+
+
+def hand_up_r():
+    rows = [r[::-1] for r in HAND_UP_L.strip("\n").split("\n")]
+    swap = {"w": "W", "W": "w"}
+    rows = ["".join(swap.get(c, c) if i < 4 else c for i, c in enumerate(r)) for r in rows]
+    return "\n" + "\n".join(rows) + "\n"
+
+
+HAT_A_CONE = [(40, 38), (55, 38), (53, 32), (51, 26), (48, 22), (44, 18), (39, 14), (33, 11), (29, 11), (31, 13),
+              (36, 16), (40, 21), (42, 27), (42, 32)]
+HAT_A_SHAPES = [("h", [(40, 38), (44, 38), (45, 30), (43, 24), (40, 20), (36, 16), (40, 21), (42, 27), (42, 32)]),
+                ("k", [(51, 38), (55, 38), (53, 32), (51, 26), (48, 22), (49, 28), (51, 33)]),
+                ("h", [(29, 11), (33, 11), (37, 13), (33, 13)])]
+HAT_A_LINES = [("#", [(41, 21), (45, 20), (48, 22)]), ("k", [(35, 14), (39, 16)])]
+SPARK = """
+..E..
+.EhE.
+EhEhE
+.EhE.
+..E..
+"""
+
+
+def attack_hat():
+    g = body(tilted_bar(53, 53, hand_l=HAND_UP_L, hand_r=hand_up_r(), sag=-5), LEG_GRAIN)
+    over(g, part(HAT_A_CONE, "H", HAT_A_SHAPES, HAT_A_LINES))
+    over(g, part(BRIM, "H", BRIM_SHAPES))
+    marks(g, [m for m in HAT_FOLDS if m[0][1] >= 37])
+    g = B.lean(g, 87, 34, -6)
+    for x, y in ((6, 38), (84, 36)):
+        C.patch(g, x, y, SPARK)
+    for x, y in ((12, 46), (88, 44), (4, 47), (91, 30)):
+        if B.inside(x, y) and g[y][x] == ".":
+            g[y][x] = "h"
+    return finish(g)
+
+
+ATTACKS = {"sword": attack_sword, "bow": attack_bow, "hat": attack_hat}
+# the art ids exported (export.py); the bare body is the shared base and is not exported
+EXPORTED = ["sword", "bow", "hat"]
+
+
+def poses(kind):
+    """The poses export.py reads for one kind: the approved front as the idle, and its attack."""
+    return {"idle": design(kind), "attack": ATTACKS[kind]()}
+
+
 def frames():
     return {k: design(k) for k in KINDS}
 
 
+def attack_frames():
+    return {k: ATTACKS[k]() for k in EXPORTED}
+
+
 if __name__ == "__main__":
-    C.run("training-dummy-front", frames, PAL)
+    if sys.argv[1:2] == ["attack"]:   # the attack poses: `attack`, or `attack sword 10 30 72 70` for a ruled box
+        sys.argv = sys.argv[1:]
+        C.run("training-dummy-attack", attack_frames, PAL)
+    else:
+        C.run("training-dummy-front", frames, PAL)
