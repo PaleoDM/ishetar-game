@@ -1457,7 +1457,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const menu = this.menu;
     if (!menu) return;
     const cam = this.cameras.main;
-    const model = abilityCard(def, campaign(), { pool: campaign().heroes[u.defId]?.poolName, level: u.level });
+    const model = abilityCard(def, campaign(), { pool: campaign().heroes[u.defId]?.poolName, level: u.level, stats: u });
     const heroL = tilePx(u.x) - cam.scrollX - 2;
     const heroT = tilePy(u.y) - cam.scrollY - 4;
     const covers = (x: number, y: number, w: number, h: number) => x < heroL + TILE + 4 && x + w > heroL && y < heroT + TILE + 8 && y + h > heroT;

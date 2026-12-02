@@ -432,6 +432,30 @@ export const scripts = {
    * Guide, Manage Equipment, Close), read the general Combat Guide, leave to his farewell; then Sombra (her two lines, then Party, Inventory,
    * Guide, Relearn, Close) and the hero pages. Every guide page is paged through, so a page that cannot render fails the case.
    */
+  async ishetarPartyPage(s) {
+    await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 30);
+    await s.advance(600);
+    await s.key('Tab', { after: 500 }); // the pause menu
+    await s.key('Enter', { after: 500 }); // Party
+    await s.advance(300);
+    await s.shot('01-party-list');
+    await s.key('Enter', { after: 500 }); // Vicas
+    await s.advance(300);
+    await s.shot('02-vicas-page');
+    await s.key('ArrowRight', { after: 300 });
+    await s.key('ArrowRight', { after: 300 }); // Lyra
+    await s.key('ArrowDown', { after: 300 }); // Cure Light Wounds
+    await s.advance(300);
+    await s.shot('03-lyra-page');
+    await s.key('Enter', { after: 500 }); // its card
+    await s.advance(300);
+    await s.shot('04-lyra-cure-card');
+    await s.key('Escape', { after: 300 }); // the card closes
+    await s.key('Escape', { after: 500 }); // back to the list, on Lyra
+    await s.advance(300);
+    await s.shot('05-back-on-lyra');
+  },
+
   async ishetarNpcMenus(s) {
     const fire = (entity) => s.eval(`void ${FIELD}.fire({ on: 'interact', map: 'ishetar-town', entity: ${JSON.stringify(entity)} })`);
     await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 30);

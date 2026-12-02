@@ -1,4 +1,4 @@
-import type { DiceSpec } from './types';
+import type { AbilityDef, DiceSpec, StatKey } from './types';
 
 /**
  * Parse "1d8", "4+1d4", "2d6+3", "10" into a DiceSpec. Content files write dice as strings;
@@ -36,4 +36,16 @@ export function isDice(input: string): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * An ability's heal for its caster (D-253). A heal that grows (`healPerLevel`) rolls its dice once per caster level and adds the
+ * caster's stat, the stat itself (buffs and debuffs on the caster don't count). Any other heal is as written.
+ */
+export function abilityHeal(a: Pick<AbilityDef, 'heal' | 'healPerLevel'>, level: number, stats?: Partial<Record<StatKey, number>>): DiceSpec | undefined {
+  if (!a.heal) return undefined;
+  const g = a.healPerLevel;
+  if (!g) return { ...a.heal };
+  const lv = Math.max(1, Math.floor(level));
+  return { count: a.heal.count * lv, sides: a.heal.sides, fixed: a.heal.fixed * lv + (g.plus ? (stats?.[g.plus] ?? 0) : 0) };
 }

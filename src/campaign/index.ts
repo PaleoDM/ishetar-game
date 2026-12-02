@@ -28,7 +28,7 @@ import type {
 } from './types';
 
 export * from './types';
-export { parseDice, isDice } from './dice';
+export { abilityHeal, parseDice, isDice } from './dice';
 export type { ArtCatalog } from './schema';
 
 let active: Campaign | null = null;

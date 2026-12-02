@@ -3,13 +3,16 @@
  * shrine only). Promoted from the prototype's overworld and generalised to a party. Every message goes through the one box (D-060).
  */
 import Phaser from 'phaser';
-import { campaign, type CleanseSpec, getCondition, isUntilBroken, xpToNext } from '../../campaign';
+import { campaign, type CleanseSpec } from '../../campaign';
 import { createRng, rollDice, type HeroProgress } from '../../rules';
-import { Menu, StatBar, UiColor, UI_DEPTH, addText, addWindow, askDialogue, showDialogue } from '../../ui';
+import { Menu, UI_DEPTH, addText, addWindow, askDialogue, showDialogue } from '../../ui';
 import { heroNameOf, listOf, textOf } from '../text';
 import { openGuide } from './guideMenu';
 import { SAVE_SLOTS, browserStorage, slotInfo, writeSave } from '../save';
 import { activeSlot, partyMembers, session } from '../session';
+import { isAheadInParty } from '../party';
+import { heroStatus } from '../ui/heroStatus';
+import { StatusPage } from '../ui/StatusPage';
 import { formatSavedAt } from '../slots';
 import { openSettingsMenu } from './settingsMenu';
 
@@ -71,9 +74,10 @@ export function openPauseMenu(host: FieldMenuHost, statusOf?: string): Promise<v
   });
 }
 
-/** Party: pick a hero, then their status. Shared by the field menu and the NPC menus (Hrothgar's and Sombra's). */
-export function openParty(host: FieldMenuHost, back: () => void): void {
-  pickHero(host, (h) => openStatus(host, h, back), back);
+/** Party: pick a hero, then their page; B from the page comes back to the list on that hero. Shared by the field menu and the NPC menus. */
+export function openParty(host: FieldMenuHost, back: () => void, start = 0): void {
+  const again = (id: string) => (partyMembers().length > 1 ? openParty(host, back, Math.max(0, partyMembers().findIndex((p) => p.id === id))) : back());
+  pickHero(host, (h) => openStatus(host, h, again), back, start);
 }
 
 /** One hero: go straight on. Several: a small menu to choose. */
@@ -95,32 +99,35 @@ function pickHero(host: FieldMenuHost, then: (h: HeroProgress) => void, back: ()
   m.setDepth(Z);
 }
 
-function openStatus(host: FieldMenuHost, h: HeroProgress, back: () => void): void {
+/**
+ * A hero's page from the Party menu: the guide's status page (portrait, stats, abilities) with the hero as they stand now, their
+ * HP, pool and XP (the user, 2026-12-02). Up and down move through the abilities, A opens the ability card, left and right turn
+ * to the next hero, B goes back with the hero last shown.
+ */
+function openStatus(host: FieldMenuHost, h: HeroProgress, done: (heroId: string) => void): void {
   const scene = host.scene;
-  const x = 8;
-  const y = 24;
-  const pool = poolName(h);
-  const parts: Phaser.GameObjects.GameObject[] = [];
-  parts.push(addWindow(scene, x, y, 148, pool ? 100 : 78));
-  parts.push(addText(scene, x + 8, y + 6, `${heroName(h)}   Lv ${h.level}`, { color: UiColor.gold }));
-  parts.push(addText(scene, x + 8, y + 20, `XP ${h.xp}/${xpToNext(h.level)}`));
-  parts.push(addText(scene, x + 8, y + 34, h.knockedOut ? `HP 0/${h.maxHp}  (down)` : `HP ${h.hp}/${h.maxHp}`, { color: h.knockedOut ? UiColor.red : UiColor.white }));
-  parts.push(new StatBar(scene, x + 8, y + 45, 100, h.knockedOut ? 0 : h.hp, h.maxHp, UiColor.green));
-  let cy = y + 54;
-  if (pool) {
-    parts.push(addText(scene, x + 8, cy, `${pool} ${h.mana}/${h.maxMana}`));
-    parts.push(new StatBar(scene, x + 8, cy + 11, 100, h.mana, h.maxMana, UiColor.blue));
-    cy += 24;
-  }
-  const conds = h.conditions.length ? h.conditions.map((c) => (isUntilBroken(c.turns) ? getCondition(c.id).name : `${getCondition(c.id).name} (${c.turns})`)).join(', ') : 'none';
-  parts.push(addText(scene, x + 8, cy, `Conditions: ${conds}`, { maxWidth: 132, color: UiColor.gray }));
-  for (const p of parts) (p as Phaser.GameObjects.Container).setDepth(Z);
+  const c = campaign();
+  const members = partyMembers();
+  let k = Math.max(0, members.findIndex((p) => p.id === h.id));
+  const page = new StatusPage(scene, Z);
+  const show = () => {
+    const p = members[k];
+    page.show(heroStatus(c, p.id, p.level, { progress: p, less: isAheadInParty(p) }), 0);
+  };
+  show();
   host.setModal((a) => {
-    if (a === 'cancel' || a === 'confirm') {
-      parts.forEach((p) => p.destroy());
+    if (a === 'up' || a === 'down') page.move(a === 'up' ? -1 : 1);
+    else if (a === 'confirm') page.toggleCard();
+    else if (a === 'left' || a === 'right') {
+      if (members.length < 2) return;
+      k = (k + (a === 'left' ? -1 : 1) + members.length) % members.length;
+      show();
+    } else if (a === 'cancel') {
+      if (page.isCardOpen) return void page.toggleCard(false);
+      page.destroy();
       host.setModal(null);
-      // Defer so this same press does not also reach the pause menu.
-      scene.time.delayedCall(0, back);
+      // Defer so this same press does not also reach the menu underneath.
+      scene.time.delayedCall(0, () => done(members[k].id));
     }
   });
 }

@@ -421,10 +421,10 @@ describe('the rules D-208 leaves as they were', () => {
     expect(vicas.hp).toBe(0);
     const r = resolveAction(s, 'vicas', { type: 'ability', abilityId: 'healing-hands', target: { x: 4, y: 4 } }, scriptedRng([1]));
     expect(r.ok).toBe(false); // a knocked-out hero cannot act
-    const heal = resolveAction(s, 'lyra', cast('cure-light-wounds', vicas), scriptedRng([1, 1]));
+    const heal = resolveAction(s, 'lyra', cast('cure-light-wounds', vicas), scriptedRng([1]));
     expect(heal.targets[0].revived).toBe(true);
     expect(vicas.knockedOut).toBe(false);
-    expect(vicas.hp).toBe(2);
+    expect(vicas.hp).toBe(6); // 1d8 + Lyra's Resilience 5 at level 1 (D-253)
   });
 
   it('every ability the five heroes learn through level 4 exists, and heroes have two at level 1 and the third at level 3', () => {

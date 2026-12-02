@@ -1,4 +1,4 @@
-import { type AbilityDef, type CleanseSpec, type ConditionRider, type Point, getAbility, getCondition, getItem, getZone, isUntilBroken } from '../campaign';
+import { type AbilityDef, type CleanseSpec, type ConditionRider, type Point, abilityHeal, getAbility, getCondition, getItem, getZone, isUntilBroken } from '../campaign';
 import { type DiceSpec, formatDice, rollDice } from './dice';
 import { checkOutcome, remember, spendAction } from './battle';
 import { getUnit, inBounds, landAt, manhattan, pointKey } from './grid';
@@ -410,9 +410,10 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
         u.ai.lastHitBy = actor.id;
       }
     } else if (ability.verb === 'heal') {
-      const rolled = ability.heal ? rollDice(ability.heal, rng) : { total: 0, rolls: [] as number[] };
+      const healSpec = abilityHeal(ability, actor.level, actor); // a heal that grows with its caster (D-253)
+      const rolled = healSpec ? rollDice(healSpec, rng) : { total: 0, rolls: [] as number[] };
       const room = u.maxHp - u.hp;
-      const padded = ability.heal && pendantTrait ? pendantTrait.amount : 0;
+      const padded = healSpec && pendantTrait ? pendantTrait.amount : 0;
       if (padded) healBonusUsed = true;
       t.healed = Math.min(rolled.total + padded, room);
       t.diceRolls = rolled.rolls;

@@ -705,6 +705,12 @@
       "script": "ishetarNpcMenus"
     },
     {
+      "id": "ishetar-party-page",
+      "description": "The pause menu's Party: the hero list, then a hero's page with their HP, pool and XP; Lyra's, with Cure Light Wounds at her level (D-253).",
+      "url": "/?scene=field&map=ishetar-town&spot=start&seed=7",
+      "script": "ishetarPartyPage"
+    },
+    {
       "id": "battle-scene-stage",
       "description": "A scene on the battle map (Q-34a): a line and the Sage standing up before initiative; after the win the victory scene walks her out the left edge.",
       "url": "/?scene=battle&encounter=test-scene&seed=3&campaign=slice",

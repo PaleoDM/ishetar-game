@@ -58,7 +58,8 @@ export async function runAbilityChecks({ n = 4000 } = {}) {
       }
       if (a.heal) {
         const budget = healAvg(e.level, a.cost, a.shape);
-        const got = avgDice(a.heal);
+        // A heal that grows (D-253): its dice once per level, plus the hero's stat, at the level it's learned.
+        const got = a.healPerLevel ? avgDice(a.heal) * e.level + (a.healPerLevel.plus ? hero(id, e.level)[a.healPerLevel.plus] : 0) : avgDice(a.heal);
         const ratio = got / budget;
         const ok = (ratio >= 0.85 && ratio <= 1.15) || Math.abs(got - budget) <= 0.75;
         rows.heal.push({ hero: id, ability: a.id, level: e.level, got, budget, ratio, ok });

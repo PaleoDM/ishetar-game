@@ -429,6 +429,10 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     else if (byLevel?.length) def.damage = byLevel[0].damage;
     if (byLevel) def.damageByLevel = byLevel;
     if (a.heal) def.heal = parseDice(a.heal);
+    if (a.healPerLevel) {
+      if (!a.heal) err(`${where} healPerLevel`, 'healPerLevel needs heal (the dice rolled once per level)');
+      def.healPerLevel = { ...a.healPerLevel };
+    }
     if (a.restore) def.restore = parseDice(a.restore);
     if (a.condition) def.condition = rider(a.condition, `${where} condition`);
     if (a.cleanse) def.cleanse = { count: a.cleanse.count, kinds: a.cleanse.kinds, ...(a.cleanse.ids ? { ids: a.cleanse.ids } : {}) };

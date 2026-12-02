@@ -17,7 +17,7 @@
  * from its definition ("+2 Defense", "1d4 damage a turn"). The prose is the description's first sentence (up to the first colon or
  * full stop), so a description can go on to spell out its numbers for whoever reads the data without the card saying them twice.
  */
-import type { AbilityDef, Campaign, ConditionDef, ConditionRider, DiceSpec, ShapeKind, ZoneDef } from '../../campaign';
+import { type AbilityDef, type Campaign, type ConditionDef, type ConditionRider, type DiceSpec, type ShapeKind, type StatKey, type ZoneDef, abilityHeal } from '../../campaign';
 import { shapeTiles } from '../../rules/shapes';
 import { joinWords, showDice, words } from './words';
 
@@ -51,6 +51,14 @@ export interface CardOptions {
   pool?: string;
   /** The user's level: picks the right step of a level-scaled damage die. Missing: the first step, marked as growing. */
   level?: number;
+  /** The user's stats at that level, for a heal that adds one (D-253). */
+  stats?: Partial<Record<StatKey, number>>;
+}
+
+/** The heal at this level (D-253: a growing heal rolls once per level and adds the caster's stat), and whether it grows. */
+function healAt(a: AbilityDef, o: CardOptions): { dice: DiceSpec; grows: boolean } | null {
+  const dice = abilityHeal(a, o.level ?? 1, o.stats);
+  return dice ? { dice, grows: !!a.healPerLevel && o.level === undefined } : null;
 }
 
 /** A duration as a player reads it: "1 turn", "3 turns", "1d4 turns". */
@@ -111,7 +119,8 @@ function effectsOf(a: AbilityDef, c: Campaign, o: CardOptions): string[] {
   const dmg = damageAt(a, o.level);
   if (dmg) out.push(words(c, dmg.grows ? 'card.effect.damage-grows' : 'card.effect.damage', { dice: showDice(dmg.dice) }));
   for (const b of a.bonusDamage ?? []) out.push(words(c, 'card.effect.bonus', { dice: showDice(b.damage), name: c.conditions[b.userHas]?.name ?? b.userHas }));
-  if (a.heal) out.push(words(c, 'card.effect.heal', { dice: showDice(a.heal) }));
+  const heal = healAt(a, o);
+  if (heal) out.push(words(c, heal.grows ? 'card.effect.heal-grows' : 'card.effect.heal', { dice: showDice(heal.dice) }));
   if (a.restore) out.push(words(c, 'card.effect.restore', { dice: showDice(a.restore), pool: poolWord(c, o.pool) }));
   if (a.cleanse) out.push(a.cleanse.count === 'all' ? words(c, 'card.effect.cleanse-all') : words(c, a.cleanse.count === 1 ? 'card.effect.cleanse-one' : 'card.effect.cleanse-n', { n: a.cleanse.count }));
   if (a.zone) {
@@ -231,7 +240,8 @@ export function abilityCard(a: AbilityDef, c: Campaign, o: CardOptions = {}): Ab
 function shortEffect(a: AbilityDef, c: Campaign, o: CardOptions): string {
   const dmg = damageAt(a, o.level);
   if (dmg) return words(c, 'card.short.damage', { dice: showDice(dmg.dice) });
-  if (a.heal) return words(c, 'card.short.heal', { dice: showDice(a.heal) });
+  const heal = healAt(a, o);
+  if (heal) return words(c, 'card.short.heal', { dice: showDice(heal.dice) });
   if (a.restore) return words(c, 'card.short.restore', { dice: showDice(a.restore) });
   if (a.condition) return c.conditions[a.condition.id]?.name ?? a.condition.id;
   if (a.cleanse) return words(c, 'card.short.cleanse');

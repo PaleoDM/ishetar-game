@@ -127,7 +127,9 @@ export class StatusPage extends Phaser.GameObjects.Container {
     const right = ix + iw - PAD - 2;
     add(new PixelText(this.scene, tx, TOP + 7, m.name, { color: UiColor.gold }));
     add(new PixelText(this.scene, right, TOP + 7, m.className, { align: 'right' }));
-    add(new PixelText(this.scene, tx, TOP + 18, clipTo(m.role, Math.floor((right - tx + 1) / CH)), { color: UiColor.gray }));
+    // The role line; from the Party menu, the hero's XP in its place (orange while earning less for being ahead, D-249).
+    if (m.xp) add(new PixelText(this.scene, tx, TOP + 18, m.xp.text, { color: m.xp.less ? UiColor.orange : UiColor.white }));
+    else add(new PixelText(this.scene, tx, TOP + 18, clipTo(m.role, Math.floor((right - tx + 1) / CH)), { color: UiColor.gray }));
     add(this.scene.add.rectangle(tx, TOP + 29, right - tx, 1, UiColor.dim).setOrigin(0));
     const colW = Math.floor((right - tx - 8) / 2);
     const stats = (list: HeroStatusModel['left'], x0: number) =>
@@ -219,7 +221,7 @@ export class StatusPage extends Phaser.GameObjects.Container {
     // The card sits just under the cursor's row when it fits, else just above it.
     // (no "learned at" row here: the list's Lv column says it, right beside the card)
     const c = campaign();
-    const h = this.card.show(abilityCard(c.abilities[a.id], c, { pool: m.pool, level: m.level }));
+    const h = this.card.show(abilityCard(c.abilities[a.id], c, { pool: m.pool, level: m.level, stats: m.stats }));
     this.card.setY(rowY + LINE + h <= BOTTOM ? rowY + LINE : Math.max(TOP, rowY - 2 - h));
   }
 }

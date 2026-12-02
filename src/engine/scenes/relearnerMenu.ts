@@ -11,6 +11,7 @@ import { Menu, UI_DEPTH, type MenuItem } from '../../ui';
 import { session } from '../session';
 import { textOf } from '../text';
 import { abilityCard, abilitySummary } from '../ui/abilityText';
+import { statsAt } from '../ui/heroStatus';
 import { AbilityCard, cardHeight, type CardShowOptions } from '../ui/AbilityCard';
 import { RELEARNER } from './serviceText';
 import { LIST_ROWS, LIST_W, LIST_X, LIST_Y, choose, clip, eachHero, heroName, poolName, say, type ServiceHost } from './serviceKit';
@@ -26,7 +27,7 @@ function cardUnder(host: ServiceHost, rows: number): AbilityCard {
 
 /** Show an ability on the card, with its title when there is room for it, and a footer line about this slot. */
 function showAbility(card: AbilityCard, id: string, hero: HeroProgress, footer?: string): void {
-  const m = abilityCard(getAbility(id), campaign(), { pool: poolName(hero), level: hero.level });
+  const m = abilityCard(getAbility(id), campaign(), { pool: poolName(hero), level: hero.level, stats: statsAt(getHero(hero.id), hero.level) });
   const room = CARD_BOTTOM - card.y;
   const full: CardShowOptions = { tag: heroName(hero), footer };
   card.show(m, cardHeight(m, card.w, full) <= room ? full : { ...full, title: false });

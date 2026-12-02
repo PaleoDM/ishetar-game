@@ -344,6 +344,8 @@ export interface AbilityDef {
   /** Cantrip-style scaling (D-048): the last entry whose level <= unit level wins. */
   damageByLevel?: { level: number; damage: DiceSpec }[];
   heal?: DiceSpec;
+  /** The heal grows with its caster (D-253): `heal`'s dice once per caster level, plus the caster's `plus` stat (`abilityHeal`). */
+  healPerLevel?: { plus?: StatKey };
   /** Pool restore (Mana or Ki). */
   restore?: DiceSpec;
   /** Condition rider: on a hit, or on a failed save (weakened on a pass), or always for roll 'none'. */

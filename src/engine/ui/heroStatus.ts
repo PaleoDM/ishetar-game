@@ -9,7 +9,8 @@
  *
  * Attack, Resilience and Speed are modifiers and show a sign; Defense and Magic are target numbers (D-043).
  */
-import type { Campaign, HeroDef, TraitDef } from '../../campaign';
+import { type Campaign, type HeroDef, type StatRow, type TraitDef, xpToNext } from '../../campaign';
+import type { HeroProgress } from '../../rules';
 import { abilityCard, abilitySummary, type AbilityCardModel, type AbilitySummary, type CardRow } from './abilityText';
 import { joinWords, signed, words } from './words';
 import { traitText } from '../loadoutText';
@@ -45,6 +46,16 @@ export interface HeroStatusModel {
   /** Plain-words lines for traits and an unusual way of moving. */
   special: string[];
   abilities: StatusAbility[];
+  /** The stats at this level, for an ability card whose numbers depend on them (a growing heal, D-253). */
+  stats: StatRow;
+  /** From the Party menu (the hero as they stand now): the XP line, in the role line's place. Orange when earning less (D-249). */
+  xp?: { text: string; less: boolean };
+}
+
+/** The Party menu's view of a hero: their own HP, pool and XP, and whether they're earning less for being ahead (D-249). */
+export interface HeroNow {
+  progress: HeroProgress;
+  less: boolean;
 }
 
 /** A trait in the guide's words (guide.json `traits`, `{hero}` and `{n}` filled), or the blacksmith's line when the guide has none. */
@@ -67,8 +78,14 @@ function moveLine(h: HeroDef, c: Campaign): string | null {
   return words(c, 'status.move', { type: words(c, `move.type.${h.moveType}`), costs: joinWords(c, diffs, 'semi') });
 }
 
-/** The hero's status page at a level (clamped to the hero's growth table). */
-export function heroStatus(c: Campaign, heroId: string, level = 1): HeroStatusModel {
+/** A hero's growth row at a level (clamped to the table). */
+export const statsAt = (h: HeroDef, level: number): StatRow => h.growth[Math.max(1, Math.min(level, h.growth.length || 1)) - 1] ?? h.growth[0];
+
+/**
+ * The hero's status page at a level (clamped to the hero's growth table). From the Party menu (`now`), HP and the pool read as the
+ * hero has them now, and the XP line takes the role line's place.
+ */
+export function heroStatus(c: Campaign, heroId: string, level = 1, now?: HeroNow): HeroStatusModel {
   const h = c.heroes[heroId];
   if (!h) throw new Error(`no hero "${heroId}"`);
   const lv = Math.max(1, Math.min(level, h.growth.length || 1));
@@ -77,6 +94,15 @@ export function heroStatus(c: Campaign, heroId: string, level = 1): HeroStatusMo
   const left = [stat('level', lv), stat('hp', s.maxHp)];
   if (h.poolName) left.push({ label: h.poolName, value: String(s.maxMana) });
   left.push(stat('speed', signed(s.speed)));
+  let xp: HeroStatusModel['xp'];
+  if (now) {
+    const p = now.progress;
+    left[1] = stat('hp', `${p.knockedOut ? 0 : p.hp}/${p.maxHp}`);
+    if (h.poolName) left[2] = { label: h.poolName, value: `${p.mana}/${p.maxMana}` };
+    const atCap = lv >= h.growth.length;
+    const less = now.less && !atCap;
+    xp = { text: atCap ? words(c, 'status.xp-max') : words(c, less ? 'status.xp-less' : 'status.xp', { xp: p.xp, max: xpToNext(p.level) }), less };
+  }
   const right = [stat('attack', signed(s.attack)), stat('defense', s.defense), stat('magic', s.magic), stat('resilience', signed(s.resilience))];
   const special = h.traits.map((t) => traitLine(h, t, c));
   const move = moveLine(h, c);
@@ -85,15 +111,15 @@ export function heroStatus(c: Campaign, heroId: string, level = 1): HeroStatusMo
   for (const l of h.learnset) {
     const a = c.abilities[l.abilityId];
     if (!a) continue;
-    abilities.push({ ...abilitySummary(a, c, { pool: h.poolName, level: lv }), level: l.level, learned: l.level <= lv, costShort: a.cost > 0 ? String(a.cost) : words(c, 'card.cost.free') });
+    abilities.push({ ...abilitySummary(a, c, { pool: h.poolName, level: lv, stats: s }), level: l.level, learned: l.level <= lv, costShort: a.cost > 0 ? String(a.cost) : words(c, 'card.cost.free') });
   }
-  return { id: h.id, name: h.name, className: h.className, pool: h.poolName, role: c.guide?.roles?.[h.id] ?? '', art: h.art, level: lv, left, right, special, abilities };
+  return { id: h.id, name: h.name, className: h.className, pool: h.poolName, role: c.guide?.roles?.[h.id] ?? '', art: h.art, level: lv, left, right, special, abilities, stats: s, ...(xp ? { xp } : {}) };
 }
 
 /** The full card for one of the hero's abilities, with the level it is learned at as an extra row. */
 export function heroAbilityCard(c: Campaign, heroId: string, abilityId: string, level = 1): AbilityCardModel {
   const h = c.heroes[heroId];
-  const card = abilityCard(c.abilities[abilityId], c, { pool: h?.poolName, level });
+  const card = abilityCard(c.abilities[abilityId], c, { pool: h?.poolName, level, stats: h ? statsAt(h, level) : undefined });
   const at = h?.learnset.find((l) => l.abilityId === abilityId)?.level;
   if (at !== undefined) {
     const learn: CardRow = { key: 'learn', label: words(c, 'card.label.learn'), value: words(c, 'card.learn', { n: at }) };

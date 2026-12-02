@@ -318,6 +318,8 @@ export const AbilitySchema = z.strictObject({
   damage: Dice.optional(),
   damageByLevel: z.array(z.strictObject({ level: z.number().int().positive(), damage: Dice })).optional(),
   heal: Dice.optional(),
+  /** The heal grows with its caster (D-253): `heal`'s dice are rolled once per caster level, plus the caster's `plus` stat. */
+  healPerLevel: z.strictObject({ plus: StatKeySchema.optional() }).optional(),
   restore: Dice.optional(),
   condition: ConditionRiderSchema.optional(),
   cleanse: CleanseSchema.optional(),

@@ -26,8 +26,8 @@ export function hudMember(h: HeroProgress): HudPartyMember {
   };
 }
 
-/** The party proper (no guest), measured as a battle measures it (D-249). */
-function isAheadInParty(h: HeroProgress): boolean {
+/** Earning less for being ahead of the party proper (no guest), measured as a battle measures it (D-249). */
+export function isAheadInParty(h: HeroProgress): boolean {
   if (session.guest?.id === h.id) return false;
   return earnsLess(h, session.party);
 }

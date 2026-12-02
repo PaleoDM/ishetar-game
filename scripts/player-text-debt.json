@@ -96,7 +96,6 @@
    "{} has it now. Taking it leaves them without."
   ],
   "src/engine/scenes/fieldMenu.ts": [
-   "HP 0/{}  (down)",
    "{} is down. Rest at a shrine.",
    "{}'s HP is already full.",
    "{}'s {} is already full.",

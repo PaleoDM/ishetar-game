@@ -27,6 +27,14 @@ const DECIDED = {
   monsterMana: { divine_wisp: 2, divine_wisp_dark: 7 } as Record<string, number>,
   /** D-234: the den is two hellhounds and six death dogs, tougher each. */
   monsterHp: { hellhound: 20, death_dog: 15 } as Record<string, number>,
+  /** D-253: the heroes' two heals grow with the healer: these dice once per level, plus the healer's Resilience. */
+  heroHeal: { cure_light_wounds: '1d8', healing_hands: '1d4' } as Record<string, string>,
+  /**
+   * D-253: the divine wisp keeps the original's Cure Light Wounds (2d6) as its own spell, renamed Healing Spark (the user's name),
+   * so the heroes' change doesn't reach it.
+   */
+  monsterAbility: { 'divine_wisp:cure_light_wounds': 'healing-spark' } as Record<string, string>,
+  monsterAbilityName: { 'healing-spark': 'Healing Spark' } as Record<string, string>,
 };
 const json = (f: string) => JSON.parse(readFileSync(join(REF, 'data', f), 'utf8'));
 const heroesRef = json('heroes.json');
@@ -114,14 +122,15 @@ describe('the five heroes, levels 1 to 4, against heroes.json and SaveManager.ts
   });
 });
 
-/** Compare one of our abilities with the original's definition of it. */
-function expectAbilityParity(origId: string): void {
+/** Compare one of our abilities with the original's definition of it (a hero's, unless `forMonster` names the monster's copy). */
+function expectAbilityParity(origId: string, forMonster?: string): void {
   const o = abilitiesRef[origId];
-  const id = kebab(origId);
+  const id = forMonster ?? kebab(origId);
+  const grows = forMonster === undefined ? DECIDED.heroHeal[origId] : undefined;
   const a = campaign().abilities[id];
   expect(a, `${id} exists`).toBeDefined();
   const w = (what: string) => `${id} ${what}`;
-  expect(a.name, w('name')).toBe(o.name);
+  expect(a.name, w('name')).toBe(DECIDED.monsterAbilityName[id] ?? o.name);
   expect(a.cost, w('cost')).toBe(o.cost);
   expect(a.range, w('range')).toBe(o.range);
   expect(a.target, w('target')).toBe({ enemy: 'enemy', ally: 'ally', self: 'self', area: 'ground' }[o.targetType]);
@@ -142,7 +151,8 @@ function expectAbilityParity(origId: string): void {
   expect(a.damageByLevel, w('no cantrip scaling')).toBeUndefined();
   if (o.damage && o.type === 'spell') expect(o.damageOnSave, `${origId} damageOnSave`).toBe('half');
   if (o.healing) {
-    expect(a.heal, w('healing')).toEqual(dice(o.healing));
+    expect(a.heal, w('healing')).toEqual(dice(grows ?? o.healing));
+    expect(a.healPerLevel, w('healing grows with the healer (D-253)')).toEqual(grows ? { plus: 'resilience' } : undefined);
     expect(a.verb, w('verb')).toBe('heal');
   } else expect(a.heal, w('no healing')).toBeUndefined();
 
@@ -250,10 +260,11 @@ describe("Chapter 1's monsters, against enemies.json", () => {
         speed: o.speed,
       });
       expect(m.moveType === 'flying', 'flies').toBe(o.flying === true);
-      expect(m.abilities).toEqual(o.abilities.map(kebab));
+      expect(m.abilities).toEqual(o.abilities.map((x: string) => DECIDED.monsterAbility[`${origId}:${x}`] ?? kebab(x)));
       expect(m.immune, 'the original has no immunities').toEqual([]);
     });
-    for (const abilityId of enemiesRef[origId].abilities) it(`${id}: ${abilitiesRef[abilityId].name} is as the original defines it`, () => expectAbilityParity(abilityId));
+    for (const abilityId of enemiesRef[origId].abilities)
+      it(`${id}: ${abilitiesRef[abilityId].name} is as the original defines it`, () => expectAbilityParity(abilityId, DECIDED.monsterAbility[`${origId}:${abilityId}`] ?? kebab(abilityId)));
   }
 
   it('every monster in Chapter 1 is one of the original\'s eleven, and the original has no others', () => {

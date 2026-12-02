@@ -1,4 +1,4 @@
-import { type AbilityDef, type AiProfileDef, type AiTierDef, type Point, getAbility, getCondition, rampAt, tuning } from '../campaign';
+import { type AbilityDef, type AiProfileDef, type AiTierDef, type Point, abilityHeal, getAbility, getCondition, rampAt, tuning } from '../campaign';
 import { moveUnit } from './battle';
 import { aimsWithPreview, gateError, resolveAction } from './combat';
 import { avgDice, maxDice, probAtLeast } from './dice';
@@ -204,7 +204,7 @@ function evaluateAbility(ctx: Ctx, ability: AbilityDef, unitIds: string[]): { sc
       parts.push(`FRIENDLY FIRE ${u.name} -${pen.toFixed(1)}`);
     } else if (ability.verb === 'heal' && ability.heal) {
       const missing = u.knockedOut ? u.maxHp : u.maxHp - u.hp;
-      const gain = Math.min(avgDice(ability.heal), missing) + (u.knockedOut ? tuning().ai.koPoints * 0.8 : 0);
+      const gain = Math.min(avgDice(abilityHeal(ability, actor.level, actor) ?? ability.heal), missing) + (u.knockedOut ? tuning().ai.koPoints * 0.8 : 0);
       score += gain * prof.support;
       parts.push(`heal ${u.name} +${gain.toFixed(1)}`);
     } else if (ability.verb === 'restore' && ability.restore) {
