@@ -2,7 +2,7 @@
 
     python3 -I export.py        # writes content/ishetar/art/sprites/<id>-portrait.json
 
-Shipped versions (D-128): Lyra A, Rooker A, Azrael A, Thump (A with the softer blush), Vicas E, Miss Tibbets D, Lady Rowena (pass A, D-165), and Meris, Vessan and Sombra (the hand passes, D-191, Q-33), and Hrothgar and Quetzi (the hand-drawn stand-ins, PM-approved per the user, 2026-11-29).
+Nothing is shipped from here any more: all thirteen portraits come from shrink.py, D-205 and D-242 (the old modules in this folder are no longer exported).
 Each file holds the palette (key -> "#rrggbb") and three frames of 64 keyed rows of 48 characters:
 `neutral`, `talking` (mouth only) and `closed` (eyes only, the blink). Modules are imported read-only;
 every character key is used by its module's own `frames()`.
@@ -17,23 +17,8 @@ sys.path.insert(0, HERE)
 
 # module -> the art id content/ishetar/art/catalog.json uses
 SHIPPED = {
-    "lyra": "lyra",
-    "azrael": "azrael",
-    "rooker": "rooker",
-    "thump": "thump",
-    "vicas_e": "vicas",
-    "miss_tibbets": "miss-tibbets",
-    "rowena": "rowena",  # pass A, the Eric pass, with lilac eyes (D-158, D-165)
-    # the hand-drawn portraits, approved in D-191 and wired in Q-33: Meris on Sheela, Vessan on Kazin (silver hair),
-    # Sombra's hand pass on Slade (sombra.py).
-    "meris": "meris",
-    "vessan": "vessan",
-    "sombra": "sombra",
-    # the hand-drawn stand-ins the user asked for "decent" so Chapter 1's art is done (2026-11-29, the exception to
-    # D-198): Hrothgar on mirrored Gyan (hrothgar.py), Quetzi on the
-    # Wyvern and the Pyrohydra (quetzi.py)
-    "hrothgar": "hrothgar",
-    "quetzi": "quetzi",
+    # Empty: all thirteen portraits (the five heroes, Miss Tibbets, Rowena, Sombra, Meris, Vessan, Hrothgar, Quetzi and Vespa) now come
+    # straight from the user's paintings through shrink.py (D-205, D-242, 2026-12-01). Their old modules here are no longer exported.
 }
 DEST = os.path.normpath(os.path.join(HERE, "..", "..", "content", "ishetar", "art", "sprites"))
 

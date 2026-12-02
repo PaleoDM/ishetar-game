@@ -19,13 +19,13 @@ beforeAll(() => {
 });
 
 describe('approved portraits in dialogue', () => {
-  it('the twelve approved characters show their portrait', () => {
-    for (const who of ['lyra', 'rooker', 'azrael', 'thump', 'vicas', 'rowena', 'sombra', 'hrothgar']) expect(resolveLine({ speaker: who, text: 'x' }).portrait, who).toBeTruthy();
+  it('the approved characters show their portrait', () => {
+    for (const who of ['lyra', 'rooker', 'azrael', 'thump', 'vicas', 'rowena', 'sombra', 'hrothgar', 'vespa']) expect(resolveLine({ speaker: who, text: 'x' }).portrait, who).toBeTruthy();
     expect(resolveLine({ speaker: 'rowena', text: 'x' }).speaker).toBe('Lady Rowena');
   });
 
   it('anyone else talks with their name and no portrait', () => {
-    for (const who of ['gertrude', 'young-boy', 'young-girl', 'dalrick', 'mickell', 'vespa']) {
+    for (const who of ['gertrude', 'young-boy', 'young-girl', 'dalrick', 'mickell']) {
       const l = resolveLine({ speaker: who, text: 'x' });
       expect(l.portrait, who).toBeUndefined();
       expect(l.speaker, who).toBeTruthy();

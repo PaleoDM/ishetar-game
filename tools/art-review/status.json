@@ -426,43 +426,56 @@
     {
      "name": "Lyra",
      "json": "lyra-portrait.json",
-     "status": "approved"
+     "status": "approved",
+     "note": "user, 2026-12-01, D-205, still only"
     },
     {
      "name": "Rooker",
      "json": "rooker-portrait.json",
-     "status": "approved"
+     "status": "approved",
+     "note": "user, 2026-12-01, D-205, still only"
     },
     {
      "name": "Azrael",
      "json": "azrael-portrait.json",
-     "status": "approved"
+     "status": "approved",
+     "note": "user, 2026-12-01, D-205, still only"
     },
     {
      "name": "Thump",
      "json": "thump-portrait.json",
-     "status": "approved"
+     "status": "approved",
+     "note": "user, 2026-12-01, D-205, still only"
     },
     {
      "name": "Vicas",
      "json": "vicas-portrait.json",
-     "status": "approved"
+     "status": "approved",
+     "note": "user, 2026-12-01, D-205, still only"
     },
     {
      "name": "Miss Tibbets",
      "json": "miss-tibbets-portrait.json",
-     "status": "approved"
+     "status": "approved",
+     "note": "user, 2026-12-01, D-242, still only"
     },
     {
      "name": "Lady Rowena",
      "json": "rowena-portrait.json",
-     "status": "approved"
+     "status": "approved",
+     "note": "user, 2026-12-01, D-242, still only"
     },
     {
      "name": "Sombra (hand pass)",
-     "png": "tools/art-portrait/out/sombra-portrait.png",
+     "json": "sombra-portrait.json",
      "status": "approved",
-     "note": "in game"
+     "note": "user, 2026-12-01, D-242, still only"
+    },
+    {
+     "name": "Keeper Vespa",
+     "json": "vespa-portrait.json",
+     "status": "approved",
+     "note": "user, 2026-12-01, D-242, still only"
     }
    ]
   },
@@ -471,27 +484,27 @@
    "items": [
     {
      "name": "Meris",
-     "png": "tools/art-portrait/out/meris-portrait.png",
+     "json": "meris-portrait.json",
      "status": "approved",
-     "note": "in game"
+     "note": "user, 2026-12-01, D-242, still only"
     },
     {
      "name": "Vessan",
-     "png": "tools/art-portrait/out/vessan-portrait.png",
+     "json": "vessan-portrait.json",
      "status": "approved",
-     "note": "in game"
+     "note": "user, 2026-12-01, D-242, still only"
     },
     {
      "name": "Hrothgar",
-     "png": "tools/art-portrait/out/hrothgar-portrait.png",
+     "json": "hrothgar-portrait.json",
      "status": "approved",
-     "note": "stand-in, PM-approved per the user (2026-11-29)"
+     "note": "user, 2026-12-01, D-242, still only"
     },
     {
      "name": "Quetzi",
-     "png": "tools/art-portrait/out/quetzi-portrait.png",
+     "json": "quetzi-portrait.json",
      "status": "approved",
-     "note": "stand-in, PM-approved per the user (2026-11-29)"
+     "note": "user, 2026-12-01, D-242, still only"
     }
    ]
   },

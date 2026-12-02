@@ -255,8 +255,8 @@ describe('portraits (notes 9, 25)', () => {
     const r = checkPortraits(c, catalog);
     expect(r.problems).toEqual([]);
     const silent = r.allowed.map((a) => a.where.replace('speaker ', ''));
-    for (const who of ['gertrude', 'young-boy', 'young-girl', 'dalrick', 'mickell', 'vespa']) expect(silent).toContain(who);
-    for (const who of ['rowena', 'sombra', 'lyra', 'meris', 'vessan']) expect(silent).not.toContain(who);
+    for (const who of ['gertrude', 'young-boy', 'young-girl', 'dalrick', 'mickell']) expect(silent).toContain(who);
+    for (const who of ['rowena', 'sombra', 'lyra', 'meris', 'vessan', 'vespa']) expect(silent).not.toContain(who);
   });
 
   it('fails a line that points at a portrait that is not approved, in a dialogue or inline in an event', () => {
@@ -278,7 +278,7 @@ describe('portraits (notes 9, 25)', () => {
   });
 
   it('lists the twelve approved portraits', () => {
-    expect([...c.approvedPortraits!].sort()).toEqual(['azrael', 'hrothgar', 'lyra', 'meris', 'miss-tibbets', 'quetzi', 'rooker', 'rowena', 'sombra', 'thump', 'vessan', 'vicas']);
+    expect([...c.approvedPortraits!].sort()).toEqual(['azrael', 'hrothgar', 'lyra', 'meris', 'miss-tibbets', 'quetzi', 'rooker', 'rowena', 'sombra', 'thump', 'vespa', 'vessan', 'vicas']);
   });
 });
 

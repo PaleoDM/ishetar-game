@@ -7,7 +7,7 @@ import { BackdropKey, HeroKey, IconKey, IllustrationKey, MonsterKey, OverlayKey,
 import { NPC_IDS, NPC_WALKERS, npcFrames, npcPalette } from './npcs';
 import { tileImg } from './tiles';
 import { MONSTER_IDS, MONSTER_PALETTES, monsterFrames } from './monsters';
-import { APPROVED_PORTRAIT_IDS, BUST_H, BUST_W, TIBBETS_BUSTS, TIBBETS_PAL } from './portraits';
+import { APPROVED_PORTRAIT_IDS, ANIMATED_PORTRAIT_IDS, BUST_H, BUST_W, TIBBETS_BUSTS, TIBBETS_PAL } from './portraits';
 import { APPROVED_MAP_IDS, FACE_FROM_MAP, MONSTER_BATTLE_IDS, MONSTER_MAP_IDS, NPC_MAP_IDS } from './sprites';
 import { heroPlaceholderKeys, placeholderFrames, placeholderPalettes } from './placeholders';
 import { HEROES } from './refs';
@@ -135,6 +135,44 @@ describe('ishetar title art and portraits', () => {
       ...Object.values(catalog.illustrations),
     ];
     for (const k of named) expect(drawn.has(k), k).toBe(true);
+  });
+});
+
+describe('approved portraits (Q-21, D-205)', () => {
+  type Portrait = { id: string; width: number; height: number; format?: string; palette?: Record<string, string>; frames: Record<string, string[]> };
+  const all = import.meta.glob<Portrait>('./sprites/*-portrait.json', { eager: true, import: 'default' });
+  const files = Object.keys(all).map((k) => k.replace('./sprites/', ''));
+  const load = (f: string) => all[`./sprites/${f}`];
+  const STILLS = ['lyra', 'azrael', 'rooker', 'thump', 'vicas', 'miss-tibbets', 'rowena', 'sombra', 'meris', 'vessan', 'hrothgar', 'quetzi', 'vespa'];
+
+  it('every portrait is exactly 48x64 with a neutral frame, keyed over its palette or full-colour; talking and closed are optional but come as a pair', () => {
+    expect(files.map((f) => load(f).id).sort()).toEqual([...APPROVED_PORTRAIT_IDS].sort());
+    for (const f of files) {
+      const d = load(f);
+      expect([d.width, d.height], d.id).toEqual([48, 64]);
+      expect(d.frames.neutral, d.id).toBeDefined();
+      expect(Object.keys(d.frames).every((k) => ['neutral', 'talking', 'closed'].includes(k)), d.id).toBe(true);
+      expect('talking' in d.frames, d.id).toBe('closed' in d.frames);
+      for (const rows of Object.values(d.frames)) {
+        expect(rows.length, d.id).toBe(64);
+        if (d.format === 'rgb') {
+          expect(rows.every((r) => /^[0-9a-f]+$/.test(r) && r.length === 48 * 6), d.id).toBe(true);
+        } else {
+          expect([...new Set(rows.map((r) => r.length))], d.id).toEqual([48]);
+          expect([...new Set(rows.join(''))].filter((c) => d.palette?.[c] === undefined), d.id).toEqual([]);
+        }
+      }
+    }
+  });
+
+  it('the five heroes and the eight NPCs ship one full-colour still frame (D-205, D-242), so no portrait animates', () => {
+    for (const id of STILLS) {
+      const d = load(`${id}-portrait.json`);
+      expect(Object.keys(d.frames), id).toEqual(['neutral']);
+      expect(d.format, id).toBe('rgb');
+    }
+    expect(ANIMATED_PORTRAIT_IDS.some((id) => STILLS.includes(id))).toBe(false);
+    expect([...ANIMATED_PORTRAIT_IDS].sort()).toEqual(APPROVED_PORTRAIT_IDS.filter((id) => !STILLS.includes(id)).sort());
   });
 });
 

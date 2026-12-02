@@ -41,16 +41,21 @@ def hexrgb(h):
 
 def render_json(path, kind):
     d = json.load(open(path))
-    pal = {k: hexrgb(v) for k, v in d["palette"].items()}
+    rgb = d.get("format") == "rgb"  # a full-colour portrait: rows of rrggbb pixels, no palette
+    pal = {} if rgb else {k: hexrgb(v) for k, v in d["palette"].items()}
     frames = d["frames"]
     keys = [k for k in MAP_ORDER if k in frames] if kind == "map" else list(frames.keys())
     if kind == "battle":
         keys = [k for k in keys if k in ("idle0", "attack1", "cast0")] or keys[:3]
     rows0 = frames[keys[0]]
-    h, w = len(rows0), len(rows0[0])
+    h, w = len(rows0), d["width"] if rgb else len(rows0[0])
     strip = Image.new("RGBA", (w * len(keys), h), (0, 0, 0, 0))
     for i, k in enumerate(keys):
         for y, row in enumerate(frames[k]):
+            if rgb:
+                for x in range(w):
+                    strip.putpixel((i * w + x, y), hexrgb(row[x * 6:x * 6 + 6]) + (255,))
+                continue
             for x, ch in enumerate(row):
                 if ch in pal:
                     strip.putpixel((i * w + x, y), pal[ch] + (255,))
@@ -134,7 +139,7 @@ def main():
     titles = {
         "map": "ALL MAP SPRITES (24x24, 8 frames: up, right, left, down), 3x",
         "battle": "ALL ATTACK-SCENE SPRITES (96x96: idle, attack, cast), 1x",
-        "portrait": "ALL PORTRAITS (48x64: neutral, talking, eyes closed), 2x",
+        "portrait": "ALL PORTRAITS (48x64: neutral, then talking and eyes closed where they exist), 2x",
     }
     for kind in ("map", "battle", "portrait"):
         print(build(kind, status[kind], titles[kind]))

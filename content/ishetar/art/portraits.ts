@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { Img, blit, img, sheetFromFrames, type Palette } from '../../../src/art/pixel';
+import { Canvas, Img, addSheet, blit, img, sheetFromFrames, type Palette } from '../../../src/art/pixel';
 import { compose, rigLayer } from '../../../src/art/rig';
 import { HeroKey, PortraitKey } from './keys';
 import lyraPortrait from './sprites/lyra-portrait.json';
@@ -13,6 +13,7 @@ import vessanPortrait from './sprites/vessan-portrait.json';
 import sombraPortrait from './sprites/sombra-portrait.json';
 import hrothgarPortrait from './sprites/hrothgar-portrait.json';
 import quetziPortrait from './sprites/quetzi-portrait.json';
+import vespaPortrait from './sprites/vespa-portrait.json';
 import tibbetsPortrait from './sprites/miss-tibbets-portrait.json';
 
 /**
@@ -320,25 +321,33 @@ export const TIBBETS_BUSTS = { real: () => bust(HEAD_REAL), sf2: () => bust(HEAD
 export const TIBBETS_VARIANTS = [{ key: 'bust-miss-tibbets-real', label: 'closer to the reference', draw: TIBBETS_BUSTS.real }] as const;
 
 /**
- * THE APPROVED 48x64 PORTRAITS (Q-21, D-128): the six heroes, Miss Tibbets (D), Rowena, and the hand-drawn Meris, Vessan and Sombra (D-191, Q-33) and stand-ins Hrothgar and Quetzi (PM-approved per the user, 2026-11-29), drawn by tools/art-portrait and exported by
- * tools/art-portrait/export.py into sprites/<id>-portrait.json. Each has three frames: neutral, talking (mouth only) and eyes
- * closed. The catalog's `portrait` key holds the neutral frame; the dialogue box swaps to `<key>-talk` while a line types and to
- * `<key>-blink` now and then (src/ui/dialogue.ts finds them by those suffixes).
+ * THE APPROVED 48x64 PORTRAITS (Q-21, D-128; all thirteen redone from the user's paintings, D-205 and D-242, 2026-12-01, one full-colour still frame each): the six heroes, Miss Tibbets (D), Rowena, and the hand-drawn Meris, Vessan and Sombra (D-191, Q-33) and stand-ins Hrothgar and Quetzi (PM-approved per the user, 2026-11-29), drawn by tools/art-portrait and exported by
+ * tools/art-portrait/export.py into sprites/<id>-portrait.json. Each has a neutral frame, and may have a talking (mouth only) and
+ * an eyes-closed frame; the five heroes (D-205, the user's paintings) have the neutral frame alone. The catalog's `portrait` key
+ * holds the neutral frame; the dialogue box swaps to `<key>-talk` while a line types and to `<key>-blink` now and then, only for a
+ * portrait that has those textures (src/ui/dialogue.ts finds them by those suffixes and shows the still frame when they are missing).
  */
 interface PortraitData {
   id: string;
   width: number;
   height: number;
-  palette: Record<string, string>;
-  frames: { neutral: string[]; talking: string[]; closed: string[] };
+  /** The keyed format's colours (key -> "#rrggbb"); a full-colour portrait has none. */
+  palette?: Record<string, string>;
+  /** "rgb": each frame row is `width` pixels of 6 hex digits (rrggbb), every colour kept (the five heroes, shrunk from the user's paintings, D-205). Absent: keyed rows over `palette`. */
+  format?: string;
+  /** `talking` and `closed` are optional (D-205): the five heroes ship one still frame, and a portrait without them is simply never animated. */
+  frames: { neutral: string[]; talking?: string[]; closed?: string[] };
 }
-const PORTRAITS: readonly PortraitData[] = [lyraPortrait, azraelPortrait, rookerPortrait, thumpPortrait, vicasPortrait, tibbetsPortrait, rowenaPortrait, merisPortrait, vessanPortrait, sombraPortrait, hrothgarPortrait, quetziPortrait];
+const PORTRAITS: readonly PortraitData[] = [lyraPortrait, azraelPortrait, rookerPortrait, thumpPortrait, vicasPortrait, tibbetsPortrait, rowenaPortrait, merisPortrait, vessanPortrait, sombraPortrait, hrothgarPortrait, quetziPortrait, vespaPortrait];
 
 /** The art ids whose portrait is the approved one. */
 export const APPROVED_PORTRAIT_IDS: readonly string[] = PORTRAITS.map((p) => p.id);
 
 /** The texture key a character's approved portrait is drawn under (the catalog's `portrait`). */
 export const approvedPortraitKey = (id: string): string => (id === 'miss-tibbets' ? PortraitKey.missTibbets : HeroKey.portrait(id));
+
+/** The ids whose portrait ships with a talking and a blink frame (the rest are stills). */
+export const ANIMATED_PORTRAIT_IDS: readonly string[] = PORTRAITS.filter((p) => p.frames.talking && p.frames.closed).map((p) => p.id);
 
 export const TALK_SUFFIX = '-talk';
 export const BLINK_SUFFIX = '-blink';
@@ -348,11 +357,20 @@ export function generatePortraits(scene: Phaser.Scene): void {
   sheetFromFrames(scene, PortraitKey.missTibbetsBust, [TIBBETS_BUSTS.sf2()], TIBBETS_PAL, BUST_W, BUST_H);
   for (const v of TIBBETS_VARIANTS) sheetFromFrames(scene, v.key, [v.draw()], TIBBETS_PAL, BUST_W, BUST_H);
   for (const p of PORTRAITS) {
-    const pal: Palette = Object.fromEntries(Object.entries(p.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)]));
-    const frame = (rows: string[]) => new Img(p.width, p.height, [...rows.join('')]);
     const key = approvedPortraitKey(p.id);
+    if (p.format === 'rgb') {
+      for (const [suffix, rows] of [['', p.frames.neutral], [TALK_SUFFIX, p.frames.talking], [BLINK_SUFFIX, p.frames.closed]] as const) {
+        if (!rows) continue;
+        const c = new Canvas(p.width, p.height);
+        rows.forEach((row, y) => { for (let x = 0; x < p.width; x++) c.pixel(x, y, parseInt(row.slice(x * 6, x * 6 + 6), 16)); });
+        addSheet(scene, key + suffix, c, p.width, p.height);
+      }
+      continue;
+    }
+    const pal: Palette = Object.fromEntries(Object.entries(p.palette ?? {}).map(([k, v]) => [k, parseInt(v.slice(1), 16)]));
+    const frame = (rows: string[]) => new Img(p.width, p.height, [...rows.join('')]);
     sheetFromFrames(scene, key, [frame(p.frames.neutral)], pal, p.width, p.height);
-    sheetFromFrames(scene, key + TALK_SUFFIX, [frame(p.frames.talking)], pal, p.width, p.height);
-    sheetFromFrames(scene, key + BLINK_SUFFIX, [frame(p.frames.closed)], pal, p.width, p.height);
+    if (p.frames.talking) sheetFromFrames(scene, key + TALK_SUFFIX, [frame(p.frames.talking)], pal, p.width, p.height);
+    if (p.frames.closed) sheetFromFrames(scene, key + BLINK_SUFFIX, [frame(p.frames.closed)], pal, p.width, p.height);
   }
 }

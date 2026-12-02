@@ -300,10 +300,7 @@
     },
     "vespa": {
       "map": "map-vespa",
-      "portrait": "face-vespa-lg",
-      "placeholder": [
-        "portrait"
-      ]
+      "portrait": "face-vespa-lg"
     },
     "minor-key": {
       "map": "map-minor-key",
