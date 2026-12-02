@@ -54,7 +54,7 @@ Python with PIL, run with `python3 -I <script>` from the tool's own folder. Each
 | `tools/art-tiles/` | Terrain tiles, town objects, and Chapter 1's five battle maps |
 | `tools/art-map/` | 24×24 map sprites |
 | `tools/art-battle/` | 96×96 attack-scene sprites |
-| `tools/art-portrait/` | 48×64 dialogue portraits |
+| `tools/art-portrait/` | 48×64 dialogue portraits: the user's paintings shrunk straight by `shrink.py` (D-242) |
 | `tools/art-title/` | The title screen |
 | `tools/art-review/` | The review sheets and `status.json`, the approval record |
 | `tools/original-ref/` | Reference shots from the original game |

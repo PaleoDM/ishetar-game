@@ -1,8 +1,10 @@
 # art-portrait: 48×64 dialogue portraits
 
-Portraits drawn as palette-keyed text grids, measured against Shining Force II's real portraits. The tools use plain Python and PIL. Run every script with `python3 -I` from this folder. The rules are in `planning/design/portrait-grammar.md`. **Read its §10 first: how a portrait is made.** Every approved portrait was drawn by hand on the base's own drawing, never generated.
+**How portraits are made now (D-242, D-247):** the user's own painting, cut 3:4 around the head (the user picks the width) and shrunk straight to 48×64 with every colour kept. One still frame, no talking or blinking. `python3 -I shrink.py` writes every shipped portrait to `content/ishetar/art/sprites/<id>-portrait.json` from its painting and cut in `CUTS`. Paintings the user generated live in `paintings/`; the rest are read from `Archive/Ishetar Web Game/Art Assets/`. A character with no painting gets an image prompt from the PM, in chat. Townsfolk get no portrait (D-193).
 
-**Approved and wired** (`export.py` writes them to `content/ishetar/art/sprites/<id>-portrait.json`; the approval record is `../art-review/status.json`): Lyra, Rooker, Azrael, Thump, Vicas (`vicas_e.py`), Miss Tibbets (`miss_tibbets.py`, drawn in `miss_tibbets_d.py`), Lady Rowena, Sombra, Meris, Vessan, and the stand-ins Hrothgar and Quetzi. No other character gets a portrait (D-198, D-202); the scripts for the rest were removed, and git keeps them.
+**Shipped:** all thirteen Chapter 1 portraits: the five heroes, Miss Tibbets, Lady Rowena, Sombra, Meris, Vessan, Hrothgar, Quetzi and Keeper Vespa. The approval record is `../art-review/status.json`.
+
+**Everything below is a record** of the hand-drawn method that came before, kept for reference. Nothing ships from it: `export.py` exports nothing. The tools use plain Python and PIL, run with `python3 -I` from this folder, and their rules are in `planning/design/portrait-grammar.md`.
 
 | File | What it does |
 |---|---|
