@@ -121,14 +121,6 @@ export interface RulesTuning {
     profiles: Record<AiProfileId, AiProfileDef>;
     tiers: Record<AiTier, AiTierDef>;
   };
-  conditions: {
-    /** Total shift to any one stat from conditions is capped at +/- this (power-curve.md §7.2). */
-    statShiftCap: number;
-    /** A weak condition on a boss lasts at most this many turns (§7.3). */
-    bossWeakTurnCap: number;
-    /** After a boss weakens a strong condition, that condition can't land again for this many turns. */
-    bossResolveTurns: number;
-  };
   /** Land effect from terrain and zones never exceeds this (D-046: +2 at most). */
   landEffectCap: number;
   /** Cover (D-241): what each kind of cover gives. Terrain names its cover (stone, plants); the bonus lives only here. */
@@ -183,35 +175,16 @@ export interface ConditionDef {
   magnitude: number;
   /** Stat shifts as signs (or multipliers): the effective shift is shifts[stat] * magnitude. */
   shifts: Partial<Record<StatKey, number>>;
-  /** Move multiplier (Slowed 0.5, rounded down). */
-  moveMultiplier?: number;
-  /** Can't move at all (Rooted). */
-  noMove?: boolean;
-  /** Skips its turn (Held, Asleep). */
+  /** Skips its turn (Held). */
   skipsTurn?: boolean;
-  /** Ends the moment the holder takes damage (Asleep). */
+  /** Ends the moment the holder takes damage (Hidden). */
   endsOnDamage?: boolean;
   /** Ends when the holder uses a damaging ability (Hidden). */
   endsOnAttack?: boolean;
   /** Ends the moment an ATTACK (an attack roll that hits) lands on the holder: Exposed is spent by the next attack against it. Spells do not use it up. */
   endsOnHit?: boolean;
-  /** Damage over time: `magnitude` damage at the start of the holder's turn (Burning, Poisoned). */
+  /** Damage over time: `magnitude` damage at the start of the holder's turn (Poisoned). */
   dot?: boolean;
-  /** Extra damage dice added to the holder's damaging abilities (Hidden's sneak attack, §Azrael). */
-  bonusDamage?: DiceSpec;
-  /** Condition ids the holder is immune to while this lasts (Aura of Purity). */
-  grantsImmunity: string[];
-  /** Movement type the holder uses while this lasts (Wings of Dawn: 'flying'). */
-  moveTypeOverride?: MoveType;
-  /**
-   * A temporary HP buffer (Wild Shape): applying the condition gives the holder this many points that absorb damage before HP.
-   * The buffer lasts as long as the condition and ends with the battle (it is never carried out). Re-applying refills it; it does not stack.
-   */
-  tempHp?: number;
-  /** The holder's movement passes through enemy-held tiles (Blink Step). It still cannot end its move on one. */
-  passesEnemies?: boolean;
-  /** Boss rule (D-043, §7.3): on a boss this lands as another condition instead. null = no change. */
-  bossWeakensTo: { id: string; turns: number } | null;
   /** How much the AI values landing this (HP-ish points). */
   aiValue: number;
   description: string;
@@ -254,9 +227,6 @@ export interface ZoneDef {
   name: string;
   /** Art id of the tile overlay drawn on each zone tile (art catalog `overlays`). */
   overlay: string;
-  /** Land effect inside the zone. Combined with the tile's own as the higher of the two. */
-  landDefense: number;
-  landResilience: number;
   /** Extra Move cost to enter a zone tile. */
   extraMoveCost: number;
   /** Flying units ignore the zone's movement cost, entry damage and entry condition. */
@@ -265,12 +235,10 @@ export interface ZoneDef {
   damageOnEnter?: DiceSpec;
   /** Damage to a unit that starts its turn inside. */
   damageAtTurnStart?: DiceSpec;
-  /** Condition applied to a unit that enters, or starts its turn inside. */
-  condition?: ConditionRider;
-  /** Zone damage and conditions allow a save against the caster's Magic (half damage, weakened condition). */
+  /** Zone damage allows a save against the caster's Magic (half damage). */
   save: boolean;
   /** Who the zone's harmful effects hit, relative to the caster's side. Land effects help everyone inside. */
-  affects: 'enemies' | 'allies' | 'all';
+  affects: 'enemies' | 'allies';
   /** How hard the AI avoids ending a move inside (HP-ish points per turn). */
   aiAvoid: number;
   description: string;
@@ -280,53 +248,36 @@ export interface ZoneDef {
 // Abilities (abilities.json)
 // ---------------------------------------------------------------------------------------------
 
-export type AbilityVerb = 'damage' | 'heal' | 'buff' | 'debuff' | 'restore' | 'terrain';
-export type ShapeKind = 'single' | 'cross' | 'diamond' | 'square' | 'line' | 'cone' | 'self';
-/**
- * How an ability resolves against a target. `attack-then-save` is two stages: an attack roll, then, only on a hit, the target's
- * save; the damage lands on the hit and the rider only if the save fails (Stunning Strike).
- */
-export type RollType = 'attack' | 'save' | 'attack-then-save' | 'none';
-export type FriendlyFire = 'enemies' | 'allies' | 'all';
+export type AbilityVerb = 'damage' | 'heal' | 'buff' | 'debuff' | 'restore';
+export type ShapeKind = 'single' | 'cross' | 'square';
+/** How an ability resolves against a target. */
+export type RollType = 'attack' | 'save' | 'none';
+export type FriendlyFire = 'enemies' | 'allies';
 /**
  * What the player or AI aims at:
  *  self      no aim; centred on / applied to the caster
  *  enemy     a living enemy unit's tile
  *  ally      an ally's tile (the caster counts; knocked-out allies count for heals)
- *  unit      any unit's tile
  *  ground    any tile in range (area spells placed within range)
- *  direction any tile; its direction from the caster picks line/cone orientation
  */
-export type TargetKind = 'self' | 'enemy' | 'ally' | 'unit' | 'ground' | 'direction';
+export type TargetKind = 'self' | 'enemy' | 'ally' | 'ground';
 /** Art fx id (art catalog `fx`), or 'none'. */
 export type FxHint = string;
 
 /** Removes conditions (the Restore verb's cleanse; Antidote, Celestial Tears). */
 export interface CleanseSpec {
-  /** How many to remove; 'all' removes every match. Highest aiValue first. */
-  count: number | 'all';
+  /** How many to remove. Highest aiValue first. */
+  count: number;
   /** Which kinds qualify. Default ['debuff']. */
   kinds: ('buff' | 'debuff')[];
   /** If set, only these condition ids qualify. */
   ids?: string[];
 }
 
-/** Preconditions on using an ability (power-curve §15.6, heroes.md Azrael). */
+/** Preconditions on using an ability. */
 export interface AbilityGates {
-  /** The user must not have moved this turn (Psychic Volley, Deathblow, Phantom Blades). */
-  notMoved?: boolean;
-  /** The user must hold all of these conditions (Deathblow: 'hidden'). */
-  userHas?: string[];
-  /** The user must hold none of these. */
+  /** The user must hold none of these (Hide: not while already Hidden). */
   userLacks?: string[];
-}
-
-/** What using an ability does to its user afterwards (Deathblow leaves Azrael Exposed 1 turn). */
-export interface AfterUse {
-  /** Conditions the user gains. */
-  userGains: ConditionRider[];
-  /** Condition ids the user loses (consumed). */
-  userLoses: string[];
 }
 
 export interface AbilityDef {
@@ -334,20 +285,16 @@ export interface AbilityDef {
   name: string;
   verb: AbilityVerb;
   shape: ShapeKind;
-  /** Placement range for placed shapes; length for line; ignored for cone and self. */
+  /** Placement range. Ignored for self. */
   range: number;
   /** Pool cost (Mana or Ki). 0 = free. */
   cost: number;
   roll: RollType;
   target: TargetKind;
   damage?: DiceSpec;
-  /** Cantrip-style scaling (D-048): the last entry whose level <= unit level wins. */
-  damageByLevel?: { level: number; damage: DiceSpec }[];
   heal?: DiceSpec;
   /** The heal grows with its caster (D-253): `heal`'s dice once per caster level, plus the caster's `plus` stat (`abilityHeal`). */
   healPerLevel?: { plus?: StatKey };
-  /** Pool restore (Mana or Ki). */
-  restore?: DiceSpec;
   /** Condition rider: on a hit, or on a failed save (weakened on a pass), or always for roll 'none'. */
   condition?: ConditionRider;
   /** Condition removal (Restore verb). */
@@ -360,11 +307,8 @@ export interface AbilityDef {
   /** Extra damage dice added while the user holds a condition (Psychic Dagger adds 1d10 while Hidden). Rolled after the ability's own dice. */
   bonusDamage?: { userHas: string; damage: DiceSpec }[];
   gates: AbilityGates;
-  afterUse: AfterUse;
   friendlyFire: FriendlyFire;
   fx: FxHint;
-  /** Reveals every concealed enemy whose tile the shape covers (Lyra's Revealing Light). */
-  reveals?: boolean;
   description: string;
 }
 
@@ -385,14 +329,6 @@ export type TraitDef =
    * time and zones count once per round, on its first turn.
    */
   | { kind: 'extra-turn'; slots: number }
-  /** Immune to these conditions (Amulet of Purity, D-053). */
-  | { kind: 'immune'; conditions: string[] }
-  /** Heals this much HP at the start of each of the unit's rounds (not its extra turns), until it is doused (an item with `douse`). */
-  | { kind: 'regenerate'; amount: number }
-  /** Entering terrain of this kind costs this much (Pathfinder's Boots: rough costs 1). */
-  | { kind: 'move-cost'; terrainKind: TerrainKind; cost: number }
-  /** Attacks crit on a natural `min` or higher (D-043: some classes crit on 19-20). */
-  | { kind: 'crit-range'; min: number }
   /** Ambusher's Ring: +`amount` Attack on the unit's first attack each battle. */
   | { kind: 'first-attack-bonus'; amount: number }
   /** Healer's Pendant: +`amount` to the unit's first healing roll each battle. */
@@ -411,20 +347,12 @@ export type TraitDef =
 export interface ItemDef {
   id: string;
   name: string;
-  /** consumable: healing, restores, cures. tonic: a short battle buff (D-053). key: story items, never used. */
-  kind: 'consumable' | 'tonic' | 'key';
   rarity: 'common' | 'uncommon' | 'rare';
   heal?: DiceSpec;
   /** Healing an item does can revive a knocked-out ally. */
   revives: boolean;
   restoreMana?: DiceSpec;
   cleanse?: CleanseSpec;
-  /** Condition the item applies to its target (tonics). */
-  condition?: ConditionRider;
-  /** Can be used outside battle (pause menu). */
-  field: boolean;
-  /** Used on an adjacent enemy: ends its `regenerate` trait for the battle (holy water). */
-  douse: boolean;
   description: string;
 }
 
@@ -490,14 +418,11 @@ export interface MonsterDef {
   art: string;
   stats: StatRow;
   abilities: string[];
-  immune: string[];
   traits: TraitDef[];
-  /** Boss rules apply (D-043 boss weakening, §7.3). */
+  /** A boss: the kill bonus is the boss's (rules.xp.kill.boss). */
   boss: boolean;
   /** Drop table id (drops.json), or null for none. */
   drops: string | null;
-  /** Leaves the field at 0 HP instead of lying knocked out (storyboard §6.3: the T-rex, the peryton). Counts as down. */
-  fleesAtZero: boolean;
   description: string;
 }
 
@@ -527,14 +452,6 @@ export interface EncounterEnemy {
   tag?: string;
   /** This enemy's chance to drop something, in place of its drop table's `chance` (D-211). */
   dropChance?: number;
-  /** Accepted but ignored (D-196): every enemy follows the aggression rule. validate-content warns when it is set. */
-  awake?: boolean;
-  /**
-   * Starts concealed (B9's invisible stalker): untargetable until revealed. The list says how it can be revealed:
-   * `ability` (an ability with `reveals` covers its tile), `damage` (an area effect hurts it), `adjacent` (it is seen
-   * only while a foe stands next to it). A story `reveal` action reveals it for good whatever the list says.
-   */
-  hidden?: RevealWay[];
   /** Not drawn until a story `appear` action brings in its `tag` (needs a tag). The rules still count it; no turn is taken before the opening scene ends. */
   offstage?: boolean;
   /** A back-line enemy (D-231): it holds its square until `untilRound` or until a hero is within `heroWithin` squares. */
@@ -548,9 +465,6 @@ export interface HoldBack {
   untilRound: number;
   heroWithin: number;
 }
-
-/** The ways a concealed unit can be revealed (rules/hidden.ts). */
-export type RevealWay = 'ability' | 'damage' | 'adjacent';
 
 export type WaveTrigger =
   /** When every enemy on the field is down (and the battle would otherwise be won). */
@@ -799,10 +713,6 @@ export type StoryAction =
   /** Battle-only actions. */
   | { do: 'spawnWave'; wave: string }
   | { do: 'defeatTag'; tag: string }
-  /** Put a condition on every living enemy with that tag (a portrait destroyed mid-fight weakens the founders, B7). */
-  | { do: 'applyCondition'; tag: string; condition: string; turns: number }
-  /** Reveal every concealed enemy with that tag for good (B9: the stalker shows itself). Battle only. */
-  | { do: 'reveal'; tag: string }
   /** Fade in every `offstage` enemy with that tag, and start the encounter's music if it was waiting (`musicOnAppear`). Battle only. */
   | { do: 'appear'; tag: string; ms?: number }
   /** Battle scenes (battleStart, victoryScene and the other battle triggers): stage actors on the battle map. All the moves run together; the action ends when the slowest does. */

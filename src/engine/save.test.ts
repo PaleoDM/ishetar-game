@@ -117,17 +117,17 @@ describe('saved loadouts: gear, runes and chosen ability slots (no format change
   it('a chosen slot list, the equipped gear and rune and the pools round-trip as they were', () => {
     const st = memory();
     session.party[0].equipped = ['blade', 'flame-cross', 'guard', 'frost-lance'];
-    session.party[0].gear = 'pathfinder-boots';
+    session.party[0].gear = 'stillfoot-charm';
     session.party[0].rune = 'rune-of-might';
-    session.gear = ['keen-edge'];
+    session.gear = ['stillfoot-charm'];
     session.runes = ['rune-of-warding'];
     writeSave(st, session, c, 1);
     const r = loadSave(st, c, 1);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.repairs).toEqual([]);
-    expect(r.session.party[0]).toMatchObject({ equipped: ['blade', 'flame-cross', 'guard', 'frost-lance'], gear: 'pathfinder-boots', rune: 'rune-of-might' });
-    expect(r.session.gear).toEqual(['keen-edge']);
+    expect(r.session.party[0]).toMatchObject({ equipped: ['blade', 'flame-cross', 'guard', 'frost-lance'], gear: 'stillfoot-charm', rune: 'rune-of-might' });
+    expect(r.session.gear).toEqual(['stillfoot-charm']);
     expect(r.session.runes).toEqual(['rune-of-warding']);
   });
 

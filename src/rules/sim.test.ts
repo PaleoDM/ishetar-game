@@ -37,7 +37,7 @@ describe('combat simulator', () => {
     expect(r.rollType).toBe('save');
     expect(r.savePct).toBeCloseTo(45, 0);
     expect(r.failPct).toBeCloseTo(55, 0);
-    expect(r.conditionPct).toBeCloseTo(55, 0); // Slowed only on a failed save
+    expect(r.conditionPct).toBe(0); // Frost Lance carries no condition
     expect(r.minDamage).toBe(2); // floor(5/2)
     expect(r.maxDamage).toBe(8);
     expect(r.avgDamage).toBeCloseTo(0.55 * 6.5 + 0.45 * 3.25, 0);

@@ -43,9 +43,6 @@
       "claw",
       "cinder-spit"
     ],
-    "immune": [
-      "burning"
-    ],
     "drops": "emberling",
     "description": "A flying cinder imp. Keeps its distance and spits embers."
   },
@@ -70,7 +67,7 @@
       "claw"
     ],
     "boss": true,
-    "description": "Building-block test boss (boss weakening, resolve, kill-bonus multiplier). No slice scene uses it."
+    "description": "Building-block test boss (kill-bonus multiplier). No slice scene uses it."
   },
   {
     "id": "test-fleer",
@@ -92,8 +89,7 @@
     "abilities": [
       "claw"
     ],
-    "fleesAtZero": true,
-    "description": "Building-block test monster: flees at 0 HP instead of lying down. No slice scene uses it."
+    "description": "Building-block test monster. No slice scene uses it."
   },
   {
     "id": "test-boss-twice",

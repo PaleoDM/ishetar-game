@@ -1,4 +1,4 @@
-import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type MoveType, type Point, type RevealWay, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, tuning, xpToNext } from '../campaign';
+import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type Point, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, tuning, xpToNext } from '../campaign';
 import type { ConditionInstance, HeroProgress, LevelUpInfo, Unit } from './types';
 
 /** Ability ids a hero knows at `level` (learnset order); the first four fill the slots. */
@@ -72,12 +72,11 @@ export function statRowAt(def: HeroDef, level: number): StatRow {
   return def.growth[Math.min(Math.max(level, 1), def.growth.length) - 1];
 }
 
-/** Damage dice for an ability at a unit level (cantrip scaling, D-048). */
+/** Damage dice for an ability. `level` is kept for callers; no ability scales with level. */
 export function abilityDamage(ability: AbilityDef, level: number): DiceSpec {
+  void level;
   if (!ability.damage) throw new Error(`${ability.id} has no damage`);
-  let d = ability.damage;
-  for (const step of ability.damageByLevel ?? []) if (step.level <= level) d = step.damage;
-  return d;
+  return ability.damage;
 }
 
 export interface CreateUnitOptions {
@@ -131,14 +130,12 @@ export function createHeroUnit(progress: HeroProgress, pos: Point, opts: CreateU
     xp: progress.xp,
     profile: null,
     tier: null,
-    immune: [],
     traits: [...def.traits, ...(progress.gear ? getGear(progress.gear).traits : [])],
     gear: progress.gear,
     rune: progress.rune,
     customLoadout: custom,
     damageBonus: runeDamage(progress.rune),
     spent: [],
-    resolve: {},
     ai: { lastHitBy: null, memory: [], pack: 'heroes' },
   };
 }
@@ -174,7 +171,6 @@ export interface CreateMonsterOptions extends CreateUnitOptions {
   dropChance?: number;
   pack?: string;
   tag?: string;
-  hidden?: RevealWay[];
   holdBack?: { untilRound: number; heroWithin: number };
   charge?: boolean;
 }
@@ -208,19 +204,16 @@ export function createMonsterUnit(monsterId: string, pos: Point, opts: CreateMon
     xp: 0,
     profile: def.profile,
     tier: def.tier,
-    immune: [...def.immune],
     traits: [...def.traits],
     gear: null,
     rune: null,
     customLoadout: false,
     damageBonus: 0,
     spent: [],
-    resolve: {},
     ai: { lastHitBy: null, memory: [], pack: opts.pack ?? 'a' },
   };
   if (opts.tag !== undefined) u.tag = opts.tag;
   if (opts.dropChance !== undefined) u.dropChance = opts.dropChance;
-  if (opts.hidden?.length) u.hidden = [...opts.hidden];
   if (opts.holdBack) u.holdBack = { ...opts.holdBack };
   if (opts.charge) u.charge = true;
   return u;
@@ -237,14 +230,13 @@ function heldDefs(u: Unit): { inst: ConditionInstance; def: ConditionDef }[] {
 }
 
 /**
- * Total shift to a stat from held conditions (power-curve 7.2): the sum of `shifts[stat] * magnitude`,
- * clamped to +/- `tuning().conditions.statShiftCap`. Guarded +2 Defense is `{ defense: 1 }` at magnitude 2.
+ * Total shift to a stat from held conditions: the sum of `shifts[stat] * magnitude`, with no cap, as in the original
+ * (Hidden and Barkskin together are +4 Defense). Guarded +2 Defense is `{ defense: 1 }` at magnitude 2.
  */
 export function statShift(u: Unit, stat: StatKey): number {
   let total = 0;
   for (const { inst, def } of heldDefs(u)) total += (def.shifts[stat] ?? 0) * inst.magnitude;
-  const cap = tuning().conditions.statShiftCap;
-  return Math.max(-cap, Math.min(cap, total));
+  return total;
 }
 
 /** A stat as the dice see it: the unit's base value plus its condition shift. */
@@ -253,40 +245,6 @@ export const effectiveStat = (u: Unit, stat: StatKey): number => u[stat] + statS
 /** Defense including condition shifts (Guarded +2). Land effect is added separately. */
 export const effectiveDefense = (u: Unit): number => effectiveStat(u, 'defense');
 export const conditionDefenseBonus = (u: Unit): number => statShift(u, 'defense');
-
-/** Whether any held condition grants this unit immunity to `id` (Aura of Purity). */
-function grantedImmunity(u: Unit, id: string): boolean {
-  return heldDefs(u).some(({ def }) => def.grantsImmunity.includes(id));
-}
-
-/** Immune by definition (monster `immune`), by an `immune` trait (gear), or by a held condition. */
-export function isImmune(u: Unit, id: string): boolean {
-  if (u.immune.includes(id)) return true;
-  if (u.traits.some((t) => t.kind === 'immune' && t.conditions.includes(id))) return true;
-  return grantedImmunity(u, id);
-}
-
-/** The movement type the unit walks with now: a held condition may override it (Wings of Dawn: flying). */
-export function unitMoveType(u: Unit): MoveType {
-  for (const { def } of heldDefs(u)) if (def.moveTypeOverride) return def.moveTypeOverride;
-  return u.moveType;
-}
-
-/** Whether a held condition lets the unit's movement pass through enemy-held tiles (Blink Step). */
-export const passesEnemies = (u: Unit): boolean => heldDefs(u).some(({ def }) => def.passesEnemies === true);
-
-/** The temporary HP the unit has now: its buffer, but only while a condition that grants one is still held (it ends with the condition). */
-export const tempHpOf = (u: Unit): number => ((u.tempHp ?? 0) > 0 && heldDefs(u).some(({ def }) => !!def.tempHp) ? (u.tempHp as number) : 0);
-
-/** Spend temporary HP first. Returns how much it took and how much is left for HP. */
-export function absorbTempHp(u: Unit, amount: number): { absorbed: number; rest: number } {
-  const absorbed = Math.min(tempHpOf(u), amount);
-  if (absorbed > 0) u.tempHp = (u.tempHp as number) - absorbed;
-  return { absorbed, rest: amount - absorbed };
-}
-
-/** Whether a held condition stops the unit from moving at all (Rooted). */
-export const isRooted = (u: Unit): boolean => heldDefs(u).some(({ def }) => def.noMove === true);
 
 export function hasTrait<K extends TraitDef['kind']>(u: Unit, kind: K): Extract<TraitDef, { kind: K }> | undefined {
   return u.traits.find((t): t is Extract<TraitDef, { kind: K }> => t.kind === kind);
@@ -314,61 +272,41 @@ export function applyCondition(u: Unit, id: string, turns: number, isActiveTurn:
     const longer = turns > existing.turns;
     const stronger = mag > existing.magnitude;
     if (!longer && !stronger) return false;
-    if (longer) existing.turns = turns;
+    if (longer) {
+      existing.turns = turns;
+      delete existing.slotsLeft; // a longer refresh counts its first turn in full (D-258)
+    }
     if (stronger) existing.magnitude = mag;
     if (isActiveTurn) existing.fresh = true;
-    if (def.tempHp) u.tempHp = def.tempHp; // a refresh refills the buffer; it never stacks
     return true;
   }
   u.conditions.push(isActiveTurn ? { id, turns, magnitude: mag, fresh: true } : { id, turns, magnitude: mag });
-  if (def.tempHp) u.tempHp = def.tempHp;
   return true;
 }
 
-/** A condition that will actually land on a unit, after immunity and the boss rules. */
+/** A condition that will land on a unit. */
 export interface PlannedCondition {
   id: string;
   turns: number;
   magnitude: number;
-  /** Set when a boss weakened a strong condition into this one: the original id (resolve is set on apply). */
-  weakenedFrom?: string;
 }
 
 export interface ConditionPlan {
   landed: PlannedCondition | null;
-  /** The id that did not land (immune, or the boss's resolve held), for the "resisted" line. */
+  /** The id that did not land (its turns came to 0), for the "cancelled by the save" line. */
   cancelled: string | null;
-  /** Why it did not land. */
-  reason: 'immune' | 'resolve' | null;
 }
 
-/**
- * Decide what a condition does to this target (power-curve 7.3). Immune: nothing. A boss weakens a
- * strong condition into its `bossWeakensTo` (and then resists the original for a while), and caps weak
- * debuffs at `bossWeakTurnCap` turns. Pure: it reads the unit but changes nothing.
- */
+/** Decide what a condition does to this target: it lands as rolled, or not at all when its turns are 0. Pure. */
 export function planCondition(target: Unit, id: string, turns: number, magnitude: number): ConditionPlan {
-  if (turns <= 0) return { landed: null, cancelled: id, reason: null };
-  if (isImmune(target, id)) return { landed: null, cancelled: id, reason: 'immune' };
-  const def = getCondition(id);
-  const boss = target.kind === 'monster' && getMonster(target.defId).boss;
-  if (boss) {
-    if (def.strength === 'strong' && def.bossWeakensTo) {
-      if ((target.resolve[id] ?? 0) > 0) return { landed: null, cancelled: id, reason: 'resolve' };
-      const to = def.bossWeakensTo;
-      if (isImmune(target, to.id)) return { landed: null, cancelled: id, reason: 'immune' };
-      return { landed: { id: to.id, turns: to.turns, magnitude: getCondition(to.id).magnitude, weakenedFrom: id }, cancelled: null, reason: null };
-    }
-    if (def.strength === 'weak' && def.kind === 'debuff') turns = Math.min(turns, tuning().conditions.bossWeakTurnCap);
-  }
-  return { landed: { id, turns, magnitude }, cancelled: null, reason: null };
+  void target;
+  if (turns <= 0) return { landed: null, cancelled: id };
+  return { landed: { id, turns, magnitude }, cancelled: null };
 }
 
 /** Apply a planned condition to its target. Returns whether anything changed. */
 export function applyPlanned(u: Unit, p: PlannedCondition, isActiveTurn: boolean): boolean {
-  const changed = applyCondition(u, p.id, p.turns, isActiveTurn, p.magnitude);
-  if (p.weakenedFrom) u.resolve[p.weakenedFrom] = tuning().conditions.bossResolveTurns;
-  return changed;
+  return applyCondition(u, p.id, p.turns, isActiveTurn, p.magnitude);
 }
 
 /**

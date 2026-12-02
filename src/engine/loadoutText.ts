@@ -3,7 +3,7 @@
  * never needs a line written here. Pure. (An ability is described by the shared ability card, `ui/abilityText.ts`.)
  */
 import { textOf } from './text';
-import { getCondition, type GearDef, type RuneDef, type TraitDef } from '../campaign';
+import { type GearDef, type RuneDef, type TraitDef } from '../campaign';
 
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -14,14 +14,6 @@ export function traitText(t: TraitDef): string {
       return `+${t.actions} action on a turn you don't move`;
     case 'extra-turn':
       return `${t.slots} extra turn${t.slots === 1 ? '' : 's'} each round`;
-    case 'immune':
-      return `Immune: ${t.conditions.map((id) => getCondition(id).name).join(', ')}`;
-    case 'move-cost':
-      return `${cap(t.terrainKind)} ground costs ${t.cost} to enter`;
-    case 'crit-range':
-      return `Crits on ${t.min}-20`;
-    case 'regenerate':
-      return `Heals ${t.amount} HP each round until doused`;
     case 'first-attack-bonus':
       return textOf('menu.trait-first-attack-bonus', { amount: t.amount });
     case 'first-heal-bonus':

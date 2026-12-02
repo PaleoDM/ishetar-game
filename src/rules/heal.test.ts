@@ -32,7 +32,7 @@ describe('heals grow with the healer (D-253)', () => {
     expect(vicas.hp).toBe(1 + 3 + 5);
   });
 
-  it('other heals are as written', () => {
-    expect(abilityHeal(getAbility('mending-touch'), 7, { resilience: 9 })).toEqual({ count: 1, sides: 6, fixed: 10 });
+  it("other heals are as written: the divine wisp's Cure Light Wounds is the original's 2d6", () => {
+    expect(abilityHeal(getAbility('wisp-cure-light-wounds'), 7, { resilience: 9 })).toEqual({ count: 2, sides: 6, fixed: 0 });
   });
 });

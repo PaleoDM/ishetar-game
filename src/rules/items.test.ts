@@ -75,9 +75,9 @@ describe('the four consumables, as the original has them', () => {
     s.bag.antidote = 2;
     expect(validateAction(s, 'vicas', use('antidote'))).toMatch(/nothing to cleanse/);
     applyCondition(vicas, 'poisoned', 3, false, 2);
-    applyCondition(vicas, 'slowed', 3, false);
+    applyCondition(vicas, 'exposed', 3, false);
     resolveAction(s, 'vicas', use('antidote'), scriptedRng([]));
-    expect(vicas.conditions.map((c) => c.id)).toEqual(['slowed']);
+    expect(vicas.conditions.map((c) => c.id)).toEqual(['exposed']);
   });
 
   it('Celestial Tears cure any one condition, the worst first', () => {

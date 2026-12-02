@@ -91,7 +91,7 @@ interface Directive {
   build: (c: Campaign) => GuideBlock;
 }
 
-const kindWord = (c: Campaign, d: ConditionDef) => words(c, d.kind === 'buff' ? 'guide.cond.boost' : 'guide.cond.harm');
+const kindWord = (c: Campaign, d: ConditionDef) => words(c, d.kind === 'buff' ? 'guide.cond.buff' : 'guide.cond.debuff');
 
 function itemLine(c: Campaign, it: ItemDef): string {
   const parts: string[] = [];
@@ -101,12 +101,11 @@ function itemLine(c: Campaign, it: ItemDef): string {
     const names = it.cleanse.ids?.map((id) => c.conditions[id]?.name ?? id);
     parts.push(names?.length ? words(c, 'guide.item.cure', { names: joinWords(c, names, 'or') }) : words(c, 'guide.item.cure-any'));
   }
-  if (it.condition) parts.push(c.conditions[it.condition.id]?.name ?? it.condition.id);
   return joinWords(c, parts, 'semi');
 }
 
 const DIRECTIVES: Record<string, Directive> = {
-  /** Every condition: its name, boost or harm, and what it does (its own description). */
+  /** Every condition: its name, Buff or Debuff (D-256), and what it does (its own description). */
   conditions: {
     watch: ['cond'],
     build: (c) => ({
@@ -148,7 +147,6 @@ const DIRECTIVES: Record<string, Directive> = {
       kind: 'table',
       header: [words(c, 'guide.col.item'), words(c, 'guide.col.does')],
       rows: Object.values(c.items)
-        .filter((it) => it.kind !== 'key')
         .map((it) => [it.name, itemLine(c, it)])
         .filter((r) => r[1]),
     }),

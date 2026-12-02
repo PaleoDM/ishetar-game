@@ -40,7 +40,7 @@
           "## Spells",
           "| Roll | the target's d20 + its Resilience |",
           "| Resists | when it reaches the caster's Magic |",
-          "| On a resist | half damage; a harm is shorter or stopped |",
+          "| On a resist | half damage; a debuff is shorter |",
           "| Criticals | never |"
         ]
       ]
@@ -53,9 +53,7 @@
       "screens": [
         [
           "- A turn is a move and an action, in either order.",
-          "- Some abilities only work if you haven't moved.",
-          "- An area is a cross, diamond, square, line or cone. You see it before you confirm.",
-          "- Area attacks can hit your own side.",
+          "- An area is a cross or a square. You see it before you confirm.",
           "- Hold good ground and block the paths.",
           "- Sturdy heroes in front, the fragile behind.",
           "- Keep a healer in reach."
@@ -85,14 +83,13 @@
       "id": "conditions",
       "title": "Conditions",
       "watch": [],
-      "stamp": "012695ad0ea2ad",
+      "stamp": "1f85684d6f0201",
       "screens": [
         [
           "- A condition lasts a number of turns, or until something breaks it.",
-          "- A boost helps. A harm hurts.",
-          "- A passed save weakens a harm: it lasts less, or doesn't land.",
-          "- Each ability's card says what a save leaves of it.",
-          "- Conditions never move a stat by more than {rules.conditions.statShiftCap}."
+          "- A buff helps. A debuff hurts.",
+          "- A passed save shortens a debuff.",
+          "- Each ability's card says what a save leaves of it."
         ],
         [
           "@conditions"
@@ -144,7 +141,7 @@
       "id": "hp",
       "title": "HP, Healing and Knock-out",
       "watch": [],
-      "stamp": "1f3cbfbe75a2fb",
+      "stamp": "1523c2035189a0",
       "screens": [
         [
           "- At 0 HP a hero is knocked out and can't act.",
@@ -161,11 +158,7 @@
   ],
   "traits": {
     "extra-action-if-stationary": "Stand still to act {n+1} times",
-    "extra-turn": "{n} extra turn(s) every round",
-    "immune": "Immune to some conditions",
-    "regenerate": "Heals {n} HP every round",
-    "move-cost": "Some ground costs less to cross",
-    "crit-range": "Crits on a natural {n} or more"
+    "extra-turn": "{n} extra turn(s) every round"
   },
   "roles": {
     "vicas": "Front-liner and off-healer",
@@ -174,5 +167,5 @@
     "thump": "Battlefield control",
     "rooker": "Ranged and area damage"
   },
-  "heroStamp": "08ad8978165656"
+  "heroStamp": "146e29193c467f"
 }

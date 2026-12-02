@@ -1,6 +1,5 @@
-import { type MoveType, type Point, type TerrainDef, type TerrainKind, baseMove, getCondition, getZone, moveCost, terrainOf, tuning } from '../campaign';
+import { type MoveType, type Point, type TerrainDef, type TerrainKind, baseMove, getZone, moveCost, terrainOf, tuning } from '../campaign';
 import type { BattleState, Unit, ZoneInstance } from './types';
-import { isRooted, passesEnemies, unitMoveType } from './units';
 
 /** 4-directional only. */
 export const DIRS: readonly Point[] = [
@@ -28,19 +27,10 @@ export function zonesAt(s: BattleState, x: number, y: number): ZoneInstance[] {
   return s.zones.filter((z) => z.tiles.some((p) => p.x === x && p.y === y));
 }
 
-/**
- * Land effect (D-046) for whoever stands on (x, y): the tile's own, or a zone's if that is higher,
- * never above `tuning().landEffectCap`.
- */
+/** Land effect (D-046) for whoever stands on (x, y): the tile's own, never above `tuning().landEffectCap`. */
 export function landAt(s: BattleState, x: number, y: number): { defense: number; resilience: number } {
   const t = terrainAt(s, x, y);
-  let defense = t.defense;
-  let resilience = t.resilience;
-  for (const z of zonesAt(s, x, y)) {
-    const def = getZone(z.zoneId);
-    defense = Math.max(defense, def.landDefense);
-    resilience = Math.max(resilience, def.landResilience);
-  }
+  const { defense, resilience } = t;
   const cap = tuning().landEffectCap;
   return { defense: Math.min(cap, defense), resilience: Math.min(cap, resilience) };
 }
@@ -65,14 +55,9 @@ export const livingUnits = (s: BattleState, side?: Unit['side']) =>
 export const foesOf = (s: BattleState, u: Unit) => s.units.filter((v) => !v.knockedOut && v.side !== u.side);
 export const alliesOf = (s: BattleState, u: Unit) => s.units.filter((v) => !v.knockedOut && v.side === u.side && v.id !== u.id);
 
-/** Move after conditions: Slowed halves it (rounded down). */
+/** The unit's Move. */
 export function unitMove(u: Unit): number {
-  let m = u.move || baseMove();
-  for (const c of u.conditions) {
-    const mult = getCondition(c.id).moveMultiplier;
-    if (mult !== undefined) m = Math.floor(m * mult);
-  }
-  return m;
+  return u.move || baseMove();
 }
 
 export function tileCost(moveType: MoveType, kind: TerrainKind): number {
@@ -82,19 +67,14 @@ export function costToEnter(s: BattleState, moveType: MoveType, x: number, y: nu
   return tileCost(moveType, terrainAt(s, x, y).kind);
 }
 
-/**
- * What it costs this unit to enter a tile: its movement type (a held condition may override it, Wings
- * of Dawn), then any `move-cost` trait (Pathfinder's Boots: rough ground costs 1). A trait only ever
- * lowers a cost, and never lets a unit onto a tile its movement type cannot enter.
- */
+/** What it costs this unit to enter a tile: its movement type, plus any zone's extra cost. */
 export function stepCost(s: BattleState, unit: Unit, x: number, y: number): number {
   if (s.props.some((p) => p.x === x && p.y === y)) return Infinity;
   const kind = terrainAt(s, x, y).kind;
-  let c = tileCost(unitMoveType(unit), kind);
+  let c = tileCost(unit.moveType, kind);
   if (!Number.isFinite(c)) return c;
-  for (const t of unit.traits) if (t.kind === 'move-cost' && t.terrainKind === kind) c = Math.min(c, t.cost);
   // Zones add to the cost of entering their tiles (not for flyers, if the zone is ground only).
-  const flying = unitMoveType(unit) === 'flying';
+  const flying = unit.moveType === 'flying';
   for (const z of zonesAt(s, x, y)) {
     const def = getZone(z.zoneId);
     if (def.groundOnly && flying) continue;
@@ -120,7 +100,6 @@ export function reachable(s: BattleState, unit: Unit, budget: number = unitMove(
   const nodes: ReachMap = new Map();
   const startKey = pointKey(from);
   nodes.set(startKey, { x: from.x, y: from.y, cost: 0, prev: null });
-  if (isRooted(unit)) return nodes;
   const done = new Set<string>();
   for (;;) {
     let bestKey: string | null = null;
@@ -141,7 +120,7 @@ export function reachable(s: BattleState, unit: Unit, budget: number = unitMove(
       if (!Number.isFinite(c)) continue;
       const total = best.cost + c;
       if (total > budget) continue;
-      const blocker = !passesEnemies(unit) && s.units.find((u) => u.x === nx && u.y === ny && !u.knockedOut && u.side !== unit.side && u.id !== unit.id);
+      const blocker = s.units.find((u) => u.x === nx && u.y === ny && !u.knockedOut && u.side !== unit.side && u.id !== unit.id);
       if (blocker) continue;
       const k = `${nx},${ny}`;
       const existing = nodes.get(k);

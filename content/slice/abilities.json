@@ -1,88 +1,237 @@
 [
   {
-    "id": "blade", "name": "Blade", "verb": "damage", "shape": "single", "range": 1, "cost": 0, "roll": "attack", "target": "enemy",
+    "id": "blade",
+    "name": "Blade",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
     "damage": "1d8",
-    "damageByLevel": [{ "level": 1, "damage": "1d8" }, { "level": 4, "damage": "1d8+2" }, { "level": 6, "damage": "2d8" }],
-    "friendlyFire": "enemies", "fx": "slash", "description": "Free sword strike. Grows with level."
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "description": "Free sword strike."
   },
   {
-    "id": "frost-lance", "name": "Frost Lance", "verb": "damage", "shape": "single", "range": 4, "cost": 3, "roll": "save", "target": "enemy",
-    "damage": "4+1d4", "condition": { "id": "slowed", "turns": 2, "savedTurns": 0 },
-    "friendlyFire": "enemies", "fx": "bolt", "description": "Ice shard. Failed save: Slowed 2 turns."
+    "id": "frost-lance",
+    "name": "Frost Lance",
+    "verb": "damage",
+    "shape": "single",
+    "range": 4,
+    "cost": 3,
+    "roll": "save",
+    "target": "enemy",
+    "damage": "4+1d4",
+    "friendlyFire": "enemies",
+    "fx": "bolt",
+    "description": "Ice shard. Failed save: Slowed 2 turns."
   },
   {
-    "id": "flame-cross", "name": "Flame Cross", "verb": "damage", "shape": "cross", "range": 3, "cost": 5, "roll": "save", "target": "ground",
-    "damage": "3+1d4", "friendlyFire": "all", "fx": "burst", "description": "Fire cross. Burns allies in it too!"
+    "id": "flame-cross",
+    "name": "Flame Cross",
+    "verb": "damage",
+    "shape": "cross",
+    "range": 3,
+    "cost": 5,
+    "roll": "save",
+    "target": "ground",
+    "damage": "3+1d4",
+    "friendlyFire": "enemies",
+    "fx": "burst",
+    "description": "Fire cross. Burns allies in it too!"
   },
   {
-    "id": "guard", "name": "Guard", "verb": "buff", "shape": "single", "range": 0, "cost": 2, "roll": "none", "target": "self",
-    "condition": { "id": "guarded", "turns": 2 }, "friendlyFire": "allies", "fx": "none", "description": "+2 Defense for 2 turns."
+    "id": "guard",
+    "name": "Guard",
+    "verb": "buff",
+    "shape": "single",
+    "range": 0,
+    "cost": 2,
+    "roll": "none",
+    "target": "self",
+    "condition": {
+      "id": "guarded",
+      "turns": 2
+    },
+    "friendlyFire": "allies",
+    "fx": "none",
+    "description": "+2 Defense for 2 turns."
   },
   {
-    "id": "claw", "name": "Claw", "verb": "damage", "shape": "single", "range": 1, "cost": 0, "roll": "attack", "target": "enemy",
-    "damage": "1d6", "friendlyFire": "enemies", "fx": "slash", "description": "A swipe of claws."
+    "id": "claw",
+    "name": "Claw",
+    "verb": "damage",
+    "shape": "single",
+    "range": 1,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "damage": "1d6",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "description": "A swipe of claws."
   },
   {
-    "id": "cinder-spit", "name": "Cinder Spit", "verb": "damage", "shape": "single", "range": 3, "cost": 3, "roll": "save", "target": "enemy",
-    "damage": "2+1d4", "condition": { "id": "burning", "turns": 2 }, "friendlyFire": "enemies", "fx": "bolt", "description": "Embers. Failed save: Burning 2 turns."
-  },
-
-  {
-    "id": "test-entangle", "name": "Entangle", "verb": "debuff", "shape": "cross", "range": 3, "cost": 3, "roll": "save", "target": "ground",
-    "condition": { "id": "rooted", "turns": 1 }, "friendlyFire": "enemies", "fx": "burst", "description": "Test: Rooted 1 turn."
-  },
-  {
-    "id": "test-sleep", "name": "Sleep", "verb": "debuff", "shape": "square", "range": 3, "cost": 4, "roll": "save", "target": "ground",
-    "condition": { "id": "asleep", "turns": 1 }, "friendlyFire": "enemies", "fx": "burst", "description": "Test: Asleep until damaged."
-  },
-  {
-    "id": "test-expose", "name": "Expose Weakness", "verb": "debuff", "shape": "single", "range": 2, "cost": 0, "roll": "none", "target": "enemy",
-    "condition": { "id": "exposed", "turns": 2 }, "friendlyFire": "enemies", "fx": "bolt", "description": "Test: Exposed 2 turns, no roll."
-  },
-  {
-    "id": "test-poison", "name": "Poison", "verb": "debuff", "shape": "single", "range": 2, "cost": 2, "roll": "save", "target": "enemy",
-    "condition": { "id": "poisoned", "turns": 3, "magnitudeByLevel": [{ "level": 1, "magnitude": 2 }, { "level": 5, "magnitude": 3 }, { "level": 9, "magnitude": 4 }] },
-    "friendlyFire": "enemies", "fx": "bolt", "description": "Test: damage over time that scales with the caster's level."
+    "id": "cinder-spit",
+    "name": "Cinder Spit",
+    "verb": "damage",
+    "shape": "single",
+    "range": 3,
+    "cost": 3,
+    "roll": "save",
+    "target": "enemy",
+    "damage": "2+1d4",
+    "condition": {
+      "id": "burning",
+      "turns": 2
+    },
+    "friendlyFire": "enemies",
+    "fx": "bolt",
+    "description": "Embers. Failed save: Burning 2 turns."
   },
   {
-    "id": "test-hide", "name": "Hide", "verb": "buff", "shape": "single", "range": 0, "cost": 0, "roll": "none", "target": "self",
-    "condition": { "id": "hidden", "turns": 3 }, "friendlyFire": "allies", "fx": "none", "description": "Test: Hidden."
+    "id": "test-expose",
+    "name": "Expose Weakness",
+    "verb": "debuff",
+    "shape": "single",
+    "range": 2,
+    "cost": 0,
+    "roll": "none",
+    "target": "enemy",
+    "condition": {
+      "id": "exposed",
+      "turns": 2
+    },
+    "friendlyFire": "enemies",
+    "fx": "bolt",
+    "description": "Test: Exposed 2 turns, no roll."
   },
   {
-    "id": "test-deathblow", "name": "Deathblow", "verb": "damage", "shape": "single", "range": 1, "cost": 0, "roll": "attack", "target": "enemy",
-    "damage": "2d8", "gates": { "notMoved": true, "userHas": ["hidden"] }, "afterUse": { "userGains": [{ "id": "exposed", "turns": 1 }], "userLoses": ["hidden"] },
-    "friendlyFire": "enemies", "fx": "slash", "description": "Test: gated (Hidden, not moved); leaves the user Exposed."
+    "id": "test-poison",
+    "name": "Poison",
+    "verb": "debuff",
+    "shape": "single",
+    "range": 2,
+    "cost": 2,
+    "roll": "save",
+    "target": "enemy",
+    "condition": {
+      "id": "poisoned",
+      "turns": 3,
+      "magnitudeByLevel": [
+        {
+          "level": 1,
+          "magnitude": 2
+        },
+        {
+          "level": 5,
+          "magnitude": 3
+        },
+        {
+          "level": 9,
+          "magnitude": 4
+        }
+      ]
+    },
+    "friendlyFire": "enemies",
+    "fx": "bolt",
+    "description": "Test: damage over time that scales with the caster's level."
   },
   {
-    "id": "test-psychic-blade", "name": "Psychic Blade", "verb": "damage", "shape": "single", "range": 2, "cost": 0, "roll": "attack", "target": "enemy",
-    "damage": "1d6", "friendlyFire": "enemies", "fx": "slash", "description": "Test: free range-2 attack."
+    "id": "test-hide",
+    "name": "Hide",
+    "verb": "buff",
+    "shape": "single",
+    "range": 0,
+    "cost": 0,
+    "roll": "none",
+    "target": "self",
+    "condition": {
+      "id": "hidden",
+      "turns": 3
+    },
+    "friendlyFire": "allies",
+    "fx": "none",
+    "description": "Test: Hidden."
   },
   {
-    "id": "test-restoration", "name": "Lesser Restoration", "verb": "restore", "shape": "single", "range": 3, "cost": 2, "roll": "none", "target": "ally",
-    "cleanse": { "count": 1 }, "friendlyFire": "allies", "fx": "none", "description": "Test: removes one debuff."
+    "id": "test-psychic-blade",
+    "name": "Psychic Blade",
+    "verb": "damage",
+    "shape": "single",
+    "range": 2,
+    "cost": 0,
+    "roll": "attack",
+    "target": "enemy",
+    "damage": "1d6",
+    "friendlyFire": "enemies",
+    "fx": "slash",
+    "description": "Test: free range-2 attack."
   },
   {
-    "id": "test-spike-growth", "name": "Spike Growth", "verb": "terrain", "shape": "square", "range": 3, "cost": 4, "roll": "none", "target": "ground",
-    "zone": { "id": "thorns", "turns": 3 }, "friendlyFire": "all", "fx": "burst", "description": "Test: a thorns zone for 3 turns."
+    "id": "test-restoration",
+    "name": "Lesser Restoration",
+    "verb": "restore",
+    "shape": "single",
+    "range": 3,
+    "cost": 2,
+    "roll": "none",
+    "target": "ally",
+    "cleanse": {
+      "count": 1
+    },
+    "friendlyFire": "allies",
+    "fx": "none",
+    "description": "Test: removes one debuff."
   },
   {
-    "id": "test-bless", "name": "Bless", "verb": "buff", "shape": "cross", "range": 3, "cost": 3, "roll": "none", "target": "ally",
-    "condition": { "id": "blessed", "turns": 2 }, "friendlyFire": "allies", "fx": "none", "description": "Test: +2 Attack and Resilience in a cross."
+    "id": "test-bless",
+    "name": "Bless",
+    "verb": "buff",
+    "shape": "cross",
+    "range": 3,
+    "cost": 3,
+    "roll": "none",
+    "target": "ally",
+    "condition": {
+      "id": "blessed",
+      "turns": 2
+    },
+    "friendlyFire": "allies",
+    "fx": "none",
+    "description": "Test: +2 Attack and Resilience in a cross."
   },
   {
-    "id": "test-stun-strike", "name": "Stunning Strike", "verb": "damage", "shape": "single", "range": 1, "cost": 3, "roll": "attack-then-save", "target": "enemy",
-    "damage": "3+1d6", "condition": { "id": "held", "turns": 1 }, "friendlyFire": "enemies", "fx": "slash", "description": "Test: an attack roll; on a hit, a save against Held."
+    "id": "test-heal-word",
+    "name": "Healing Word",
+    "verb": "heal",
+    "shape": "single",
+    "range": 4,
+    "cost": 1,
+    "roll": "none",
+    "target": "ally",
+    "heal": "2+1d4",
+    "friendlyFire": "allies",
+    "fx": "none",
+    "description": "Test: a small heal at range 4; it also revives a knocked-out ally."
   },
   {
-    "id": "test-bear-hide", "name": "Bear Hide", "verb": "buff", "shape": "single", "range": 0, "cost": 3, "roll": "none", "target": "self",
-    "condition": { "id": "test-buffered", "turns": 3 }, "friendlyFire": "allies", "fx": "none", "description": "Test: 6 temporary HP and +2 Defense for 3 turns."
-  },
-  {
-    "id": "test-phase-step", "name": "Phase Step", "verb": "buff", "shape": "single", "range": 0, "cost": 0, "roll": "none", "target": "self",
-    "condition": { "id": "test-phasing", "turns": 1 }, "friendlyFire": "allies", "fx": "none", "description": "Test: move through enemies this turn."
-  },
-  {
-    "id": "test-heal-word", "name": "Healing Word", "verb": "heal", "shape": "single", "range": 4, "cost": 1, "roll": "none", "target": "ally",
-    "heal": "2+1d4", "friendlyFire": "allies", "fx": "none", "description": "Test: a small heal at range 4; it also revives a knocked-out ally."
+    "id": "test-spike-growth",
+    "name": "Spike Growth",
+    "verb": "damage",
+    "shape": "square",
+    "range": 3,
+    "cost": 4,
+    "roll": "save",
+    "target": "ground",
+    "damage": "1d4",
+    "zone": {
+      "id": "thorns",
+      "turns": 3
+    },
+    "friendlyFire": "enemies",
+    "fx": "burst",
+    "description": "Test: 1d4 (half on a save) over a square, and a thorns zone for 3 turns, like Entangle."
   }
 ]

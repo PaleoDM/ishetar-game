@@ -129,7 +129,7 @@ function expectation(ability: AbilityDef, actor: Unit, t: { defense: number; res
   let ev = 0;
   let pKo = 0;
   let pCond = 0;
-  if (ability.roll === 'attack' || ability.roll === 'attack-then-save') {
+  if (ability.roll === 'attack') {
     const odds = attackOdds(effectiveStat(actor, 'attack'), t.defense);
     if (spec) {
       const critAvg = maxDice(spec) + (spec.count * (spec.sides + 1)) / 2;
@@ -140,10 +140,6 @@ function expectation(ability: AbilityDef, actor: Unit, t: { defense: number; res
       }
     }
     pCond = rider ? odds.hit : 0;
-    if (rider && ability.roll === 'attack-then-save') {
-      const pass = saveOdds(t.resilience, effectiveStat(actor, 'magic'));
-      pCond = odds.hit * (1 - pass + (rider.savedTurns ? pass * 0.5 : 0));
-    }
   } else if (ability.roll === 'save') {
     const pass = saveOdds(t.resilience, effectiveStat(actor, 'magic'));
     if (spec) {
@@ -207,9 +203,6 @@ function evaluateAbility(ctx: Ctx, ability: AbilityDef, unitIds: string[]): { sc
       const gain = Math.min(avgDice(abilityHeal(ability, actor.level, actor) ?? ability.heal), missing) + (u.knockedOut ? tuning().ai.koPoints * 0.8 : 0);
       score += gain * prof.support;
       parts.push(`heal ${u.name} +${gain.toFixed(1)}`);
-    } else if (ability.verb === 'restore' && ability.restore) {
-      const gain = Math.min(avgDice(ability.restore), u.maxMana - u.mana) * 0.3;
-      score += gain * prof.support;
     } else if (ability.verb === 'buff' && ability.condition && !hasCondition(u, ability.condition.id)) {
       const gain = getCondition(ability.condition.id).aiValue;
       score += gain * prof.support;
@@ -318,7 +311,7 @@ export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice
     const pos = positionTerm(ctx, dest);
     for (const id of actor.abilities) {
       const ability = getAbility(id);
-      if (ability.verb === 'terrain' || actor.mana < ability.cost) continue;
+      if (actor.mana < ability.cost) continue;
       if (gateError(actor, ability, (turn?.moved ?? false) || moving)) continue;
       for (const { aim, preview } of aimsWithPreview(s, actor, dest, ability)) {
         if (preview.unitIds.length === 0) continue;

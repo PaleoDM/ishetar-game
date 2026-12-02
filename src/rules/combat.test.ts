@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { campaign, getAbility } from '../campaign';
-import { abilityDamage, applyCondition, createRng, dice, endTurn, halfDamage, previewAbility, resolveAction, rollDamage, scriptedRng, startNextTurn, validTargets } from './index';
+import { abilityDamage, applyCondition, createRng, endTurn, halfDamage, previewAbility, resolveAction, rollDamage, scriptedRng, startNextTurn, validTargets } from './index';
 import { constantRng } from './rng';
 import { arena, ember, gloom, hero } from './testkit';
 
@@ -82,7 +82,7 @@ describe('attack rolls', () => {
 });
 
 describe('saves', () => {
-  it('a failed save takes full damage and the rider (Frost Lance Slowed 2)', () => {
+  it('a failed save takes full damage', () => {
     const g = gloom('g', 6, 4);
     const s = arena([hero('wren', 3, 4), g]);
     const r = resolveAction(s, 'wren', lance(g), scriptedRng([11, 4])); // 11+1 = 12 < 13
@@ -90,18 +90,15 @@ describe('saves', () => {
     expect(t.outcome).toBe('fail');
     expect(t.roll?.text).toBe('SAVE d20 11 +1 = 12 vs MAG 13');
     expect(t.damage).toBe(8);
-    expect(g.conditions).toEqual([{ id: 'slowed', turns: 2, magnitude: 0 }]);
     expect(s.units[0].mana).toBe(12 - 3);
   });
-  it('a passed save halves damage (rounded down) and cancels Slowed', () => {
+  it('a passed save halves damage (rounded down)', () => {
     const g = gloom('g', 6, 4);
     const s = arena([hero('wren', 3, 4), g]);
     const r = resolveAction(s, 'wren', lance(g), scriptedRng([12, 3])); // 12+1 = 13 >= 13
     const t = r.targets[0];
     expect(t.outcome).toBe('saved');
     expect(t.damage).toBe(3); // floor(7/2)
-    expect(g.conditions).toHaveLength(0);
-    expect(t.conditionsCancelled).toContain('slowed');
   });
   it('half damage never drops below 1', () => {
     // Emberling Cinder Spit (2+1d4 = 3 minimum) vs a passing Wren: floor(3/2) = 1
@@ -146,7 +143,6 @@ describe('strong conditions (Held)', () => {
       target: 'enemy',
       condition: { id: 'held', turns: 1 },
       gates: {},
-      afterUse: { userGains: [], userLoses: [] },
       friendlyFire: 'enemies',
       fx: 'bolt',
       description: 'test',
@@ -266,8 +262,8 @@ describe('initiative', () => {
   });
 });
 
-describe('Flame Cross friendly fire', () => {
-  it('previews the cross and includes allies and the caster, not just enemies', () => {
+describe('Flame Cross hits only enemies', () => {
+  it('previews the cross and catches only the enemies in it, never allies or the caster', () => {
     const wren = hero('wren', 3, 3);
     const lyra = hero('lyra', 4, 4);
     const g = gloom('g', 5, 3);
@@ -276,41 +272,22 @@ describe('Flame Cross friendly fire', () => {
     const p = previewAbility(s, 'wren', 'flame-cross', { x: 4, y: 3 });
     expect(p.valid).toBe(true);
     expect(p.tiles).toHaveLength(5);
-    expect(p.unitIds.sort()).toEqual(['g', 'lyra', 'wren']);
-    expect(p.allyIds.sort()).toEqual(['lyra', 'wren']);
-    expect(p.enemyIds).toEqual(['g']);
-    // aimed further out it only catches the enemy
-    const clean = previewAbility(s, 'wren', 'flame-cross', { x: 6, y: 3 });
-    expect(clean.unitIds).toEqual(['g']);
+    expect(p.unitIds).toEqual(['g']);
+    expect(p.allyIds).toEqual([]);
     // out of range is invalid (range 3)
     expect(previewAbility(s, 'wren', 'flame-cross', { x: 7, y: 3 }).valid).toBe(false);
   });
-  it('actually burns allies and flags them as friendly fire', () => {
-    const wren = hero('wren', 3, 3);
-    const lyra = hero('lyra', 4, 4);
-    const g = gloom('g', 5, 3);
-    const s = arena([wren, lyra, g]);
-    // order: wren? preview sorts by distance to aim (4,3): wren 1, g 1, lyra 1 -> ties by id: g, lyra, wren
-    const r = resolveAction(s, 'wren', { type: 'ability', abilityId: 'flame-cross', target: { x: 4, y: 3 } }, scriptedRng([1, 2, 1, 2, 1, 2]));
-    expect(r.targets.map((t) => t.unitId)).toEqual(['g', 'lyra', 'wren']);
-    expect(r.targets.find((t) => t.unitId === 'lyra')?.friendlyFire).toBe(true);
-    expect(r.targets.find((t) => t.unitId === 'g')?.friendlyFire).toBe(false);
-    expect(lyra.hp).toBeLessThan(26);
-    expect(wren.hp).toBeLessThan(26);
-    // Frost Lance spares allies
-    const lanceAllies = previewAbility(s, 'wren', 'frost-lance', { x: 5, y: 3 });
-    expect(lanceAllies.unitIds).toEqual(['g']);
-  });
-  it('an area action earns once for the action, with MP on top, never over the cap; friendly fire earns nothing', () => {
+  it('an area action earns once for the action, with MP on top, never over the cap', () => {
     const wren = hero('wren', 3, 3);
     const lyra = hero('lyra', 4, 4);
     const g1 = gloom('g1', 5, 3, { level: 3 });
     const g2 = gloom('g2', 4, 2, { level: 3 });
     const s = arena([wren, lyra, g1, g2]);
     // both foes fail their saves (nat 1): the action works (5), Flame Cross costs 5 MP (+10), and the cap is 10
-    const r = resolveAction(s, 'wren', { type: 'ability', abilityId: 'flame-cross', target: { x: 4, y: 3 } }, scriptedRng([1, 2, 1, 2, 1, 2, 1, 2]));
+    const r = resolveAction(s, 'wren', { type: 'ability', abilityId: 'flame-cross', target: { x: 4, y: 3 } }, scriptedRng([1, 2, 1, 2]));
+    expect(r.targets.map((t) => t.unitId).sort()).toEqual(['g1', 'g2']);
     expect(r.xp.map((x) => [x.unitId, x.amount, x.label])).toEqual([['wren', 5, 'hit'], ['wren', 5, 'MP']]);
-    expect(r.targets.some((t) => t.friendlyFire)).toBe(true);
+    expect(lyra.hp).toBe(lyra.maxHp);
   });
 });
 
@@ -411,17 +388,5 @@ describe('items', () => {
     const s = arena([hero('wren', 3, 4), hero('lyra', 6, 4, { hp: 5 }), gloom('g', 9, 7)]);
     s.bag.potion = 1;
     expect(resolveAction(s, 'wren', { type: 'item', itemId: 'potion', targetId: 'lyra' }, scriptedRng([])).ok).toBe(false);
-  });
-});
-
-describe('dice data', () => {
-  it('Blade scales like a cantrip and never shrinks', () => {
-    const avg = (lvl: number) => {
-      const d = abilityDamage(getAbility('blade'), lvl);
-      return d.fixed + (d.count * (d.sides + 1)) / 2;
-    };
-    expect(abilityDamage(getAbility('blade'), 3)).toEqual(dice('1d8'));
-    for (let l = 2; l <= 7; l++) expect(avg(l)).toBeGreaterThanOrEqual(avg(l - 1));
-    expect(avg(7)).toBeGreaterThan(avg(1));
   });
 });

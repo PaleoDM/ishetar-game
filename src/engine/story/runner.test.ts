@@ -164,7 +164,7 @@ describe('pure actions', () => {
       [
         { do: 'giveItem', item: 'potion', count: 2 },
         { do: 'takeItem', item: 'ether' },
-        { do: 'giveGear', gear: 'pathfinder-boots' },
+        { do: 'giveGear', gear: 'opening-ring' },
         { do: 'giveRune', rune: 'rune-of-might' },
         { do: 'addVar', name: 'trust', amount: 2 },
         { do: 'setStage', map: 'outskirts', stage: 3 },
@@ -173,7 +173,7 @@ describe('pure actions', () => {
       0,
     );
     expect(session.bag).toEqual({ potion: 4 });
-    expect(session.gear).toEqual(['pathfinder-boots']);
+    expect(session.gear).toEqual(['opening-ring']);
     expect(session.runes).toEqual(['rune-of-might']);
     expect(session.vars).toEqual({ trust: 2, 'stage:outskirts': 3 });
     expect(session.guest).toMatchObject({ id: 'test-rogue', level: 3 });

@@ -487,7 +487,7 @@
           "advance": 800
         },
         {
-          "eval": "(async () => { const f = window.game.scene.getScene('Field'); await f.runner.runActions([{\"do\": \"setFlag\", \"flag\": \"qa_services\"}, {\"do\": \"giveGear\", \"gear\": \"pathfinder-boots\"}, {\"do\": \"giveGear\", \"gear\": \"amulet-of-purity\"}, {\"do\": \"giveGear\", \"gear\": \"keen-edge\"}, {\"do\": \"giveGear\", \"gear\": \"ember-ward\"}, {\"do\": \"giveGear\", \"gear\": \"swift-anklet\"}, {\"do\": \"giveGear\", \"gear\": \"marsh-greaves\"}], 0); f.refresh(); })()"
+          "eval": "(async () => { const f = window.game.scene.getScene('Field'); await f.runner.runActions([{\"do\": \"setFlag\", \"flag\": \"qa_services\"}, {\"do\": \"giveGear\", \"gear\": \"opening-ring\"}, {\"do\": \"giveGear\", \"gear\": \"mending-charm\"}, {\"do\": \"giveGear\", \"gear\": \"ward-charm\"}, {\"do\": \"giveGear\", \"gear\": \"quick-anklet\"}, {\"do\": \"giveGear\", \"gear\": \"blood-charm\"}, {\"do\": \"giveGear\", \"gear\": \"stillfoot-charm\"}], 0); f.refresh(); })()"
         },
         {
           "advance": 300

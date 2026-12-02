@@ -62,7 +62,7 @@ export interface HeroNow {
 export function traitLine(h: HeroDef, t: TraitDef, c: Campaign): string {
   const tpl = c.guide?.traits[t.kind];
   if (!tpl) return traitText(t); // a kind the guide has no line for: the blacksmith's plain words
-  const n = 'actions' in t ? t.actions : 'slots' in t ? t.slots : 'amount' in t ? t.amount : 'min' in t ? t.min : '';
+  const n = 'actions' in t ? t.actions : 'slots' in t ? t.slots : 'amount' in t ? t.amount : '';
   return tpl.split('{hero}').join(h.name).split('{n}').join(String(n)).split('{n+1}').join(String(typeof n === 'number' ? n + 1 : n));
 }
 

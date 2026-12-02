@@ -19,7 +19,7 @@
     "name": "Antidote",
     "rarity": "uncommon",
     "cleanse": {
-      "count": "all",
+      "count": 1,
       "ids": [
         "poisoned"
       ]
@@ -37,102 +37,5 @@
       ]
     },
     "description": "Cures any one condition."
-  },
-  {
-    "id": "quetzi-boon",
-    "name": "Quetzi's Boon",
-    "kind": "tonic",
-    "rarity": "rare",
-    "condition": {
-      "id": "blessed",
-      "turns": 3
-    },
-    "field": false,
-    "description": "A one-time blessing from the couatl: +2 Attack and Resilience for 3 turns. Use it in battle, when it matters most."
-  },
-  {
-    "id": "holy-water",
-    "name": "Holy Water",
-    "kind": "consumable",
-    "rarity": "uncommon",
-    "field": false,
-    "description": "Vespa's last flask from the lighthouse font. Pour it on an adjacent enemy that regenerates: the regrowth stops for good.",
-    "douse": true
-  },
-  {
-    "id": "joys-shards",
-    "name": "Joy's Shards",
-    "kind": "key",
-    "rarity": "rare",
-    "field": false,
-    "description": "Warm grey stone, gathered from the Lily's halls: Joy, Th0l's partner, in pieces. Lyra means to put her back."
-  },
-  {
-    "id": "scroll-of-bless",
-    "name": "Scroll of Bless",
-    "kind": "tonic",
-    "rarity": "uncommon",
-    "condition": {
-      "id": "blessed",
-      "turns": 3
-    },
-    "field": false,
-    "description": "Read it in battle: +2 Attack and Resilience for 3 turns. Found among the palace garden's ruined spoils and the mine's dead."
-  },
-  {
-    "id": "golden-scarab",
-    "name": "Golden Scarab",
-    "kind": "key",
-    "rarity": "rare",
-    "field": false,
-    "description": "A palm-sized scarab of gold, warm as a pocket watch. It stretches Feign Death from a night to three days."
-  },
-  {
-    "id": "xonas-papers",
-    "name": "Xona's Papers",
-    "kind": "key",
-    "rarity": "rare",
-    "field": false,
-    "description": "A satchel of sermons, ledgers and a courier's route, tied in moon-grey ribbon. Half of it is the Seven Eyes. The other half is Assam."
-  },
-  {
-    "id": "syrgauls-logs",
-    "name": "Syrgaul's Logs",
-    "kind": "key",
-    "rarity": "rare",
-    "field": false,
-    "description": "The Admiral's sea-logs for the Tammeraut, damp to the spine. The last entries are not about the sea."
-  },
-  {
-    "id": "rift-charts",
-    "name": "Rift Charts",
-    "kind": "key",
-    "rarity": "rare",
-    "field": false,
-    "description": "Prior Borisanth's soundings of the Rift, in a careful hand. The deep marks are circled, then crossed out."
-  },
-  {
-    "id": "deft-scrimshaw",
-    "name": "Deft's Scrimshaw",
-    "kind": "key",
-    "rarity": "rare",
-    "field": false,
-    "description": "A whalebone carving of the monastery under a full moon. Deft made it in the cellar, and gave it away."
-  },
-  {
-    "id": "janores-letter",
-    "name": "Janore's Letter",
-    "kind": "key",
-    "rarity": "rare",
-    "field": false,
-    "description": "Folded small, in the hand of a man who could still see. It is addressed to Lyra."
-  },
-  {
-    "id": "myreshade-seed",
-    "name": "Seed of the Myreshade",
-    "kind": "key",
-    "rarity": "rare",
-    "field": false,
-    "description": "A bright green kernel the size of a fist, given up by the juggernaut. Thump means to put it back where it was taken from."
   }
 ]

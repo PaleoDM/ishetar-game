@@ -1,4 +1,4 @@
-import type { AiProfileId, AiTier, EncounterEnemy, EncounterProp, MoveType, Point, RevealWay, Side, TraitDef, WaveTrigger } from '../campaign';
+import type { AiProfileId, AiTier, EncounterEnemy, EncounterProp, MoveType, Point, Side, TraitDef, WaveTrigger } from '../campaign';
 
 export type { Point, Side };
 
@@ -34,6 +34,11 @@ export interface ConditionInstance {
   magnitude: number;
   /** Applied during the holder's own turn: skips the tick at the end of that same turn. */
   fresh?: boolean;
+  /**
+   * On a unit with extra turns (the `extra-turn` trait): how many more of its turns pass before `turns` next counts down, so one
+   * condition turn is one full round of the holder's turns, in any order (D-258). Unset means a full round from now.
+   */
+  slotsLeft?: number;
 }
 
 export type MemoryKind = 'saw-heal' | 'saw-buff' | 'save-failed' | 'save-passed' | 'attack-hit' | 'attack-missed';
@@ -72,7 +77,7 @@ export interface Unit {
   resilience: number;
   speed: number;
   moveType: MoveType;
-  /** Base Move (`baseMove()`). Slowed halves it at move time. */
+  /** Base Move (`baseMove()`). */
   move: number;
   conditions: ConditionInstance[];
   knockedOut: boolean;
@@ -82,7 +87,6 @@ export interface Unit {
   xp: number;
   profile: AiProfileId | null;
   tier: AiTier | null;
-  immune: string[];
   /** Rule-bending traits from the hero or monster definition plus equipped gear (D-053). */
   traits: TraitDef[];
   /** Equipped gear id (heroes). */
@@ -95,10 +99,6 @@ export interface Unit {
   spent: string[];
   /** True when the hero's ability slots were chosen (HeroProgress.equipped was non-empty). */
   customLoadout: boolean;
-  /** Boss resolve: strong condition id -> own turns left in which it cannot land again (power-curve 7.3). */
-  resolve: Record<string, number>;
-  /** Temporary HP from a held condition with `tempHp` (Wild Shape); read it through `tempHpOf`, which is 0 once the condition is gone. */
-  tempHp?: number;
   /** Its chance to drop something when it falls, when the encounter set one (else its drop table's own). */
   dropChance?: number;
   /** Story-event handle from the encounter (defeatTag, unitDown triggers). */
@@ -107,12 +107,8 @@ export interface Unit {
   holdBack?: { untilRound: number; heroWithin: number };
   /** It charges: no cautious opening rounds, and it closes to arm's reach of the party. */
   charge?: boolean;
-  /** Left the field at 0 HP instead of lying knocked out (monster.fleesAtZero). Counts as down. */
+  /** Gone from the field (a story `defeatTag` or the battle's close sends it off). Counts as down. */
   fled?: boolean;
-  /** Concealed (rules/hidden.ts): untargetable until revealed. The ways it can be revealed; absent once it has been revealed for good. */
-  hidden?: RevealWay[];
-  /** Doused (holy water): its `regenerate` trait is out for the rest of the battle. */
-  doused?: boolean;
   ai: AiState;
 }
 
@@ -237,7 +233,7 @@ export interface RollDetail {
   text: string;
 }
 
-export type TargetOutcome = 'hit' | 'crit' | 'miss' | 'fail' | 'saved' | 'heal' | 'restore' | 'buff' | 'douse' | 'none';
+export type TargetOutcome = 'hit' | 'crit' | 'miss' | 'fail' | 'saved' | 'heal' | 'restore' | 'buff' | 'none';
 
 export interface TargetResult {
   unitId: string;
@@ -246,10 +242,6 @@ export interface TargetResult {
   y: number;
   outcome: TargetOutcome;
   roll: RollDetail | null;
-  /** The save of an attack-then-save ability: rolled only when the attack hit. */
-  saveRoll: RollDetail | null;
-  /** Damage the target's temporary HP took instead of its HP. */
-  absorbed: number;
   damage: number;
   diceRolls: number[];
   healed: number;
@@ -259,9 +251,9 @@ export interface TargetResult {
   manaBefore: number;
   manaAfter: number;
   conditionsApplied: { id: string; turns: number }[];
-  /** Condition prevented (immune, boss resolve) or cancelled by a passed save. */
+  /** Condition cancelled by a passed save. */
   conditionsCancelled: string[];
-  /** Conditions that ended because the target took damage (Asleep). */
+  /** Conditions that ended because the target took damage (Hidden). */
   conditionsEnded: string[];
   /** Conditions removed by a cleanse. */
   conditionsRemoved: string[];
@@ -337,8 +329,6 @@ export interface ActionResult {
   /** Reinforcements that arrived because this action cleared the field (the last foe went down). */
   waveSpawned?: string;
   waveUnitIds?: string[];
-  /** Concealed enemies this action revealed for good (an ability with `reveals`, or area damage). */
-  revealed?: string[];
   /** A terrain zone this action placed. */
   zonePlaced?: { zoneId: string; uid: string; tiles: Point[]; turns: number };
   outcome: BattleOutcome;
@@ -359,11 +349,9 @@ export type TurnEvent =
       knockedOut: boolean;
       xp: XpAward[];
       levelUps: LevelUpInfo[];
-      /** Conditions that ended because the unit took damage (Asleep). */
+      /** Conditions that ended because the unit took damage (Hidden). */
       conditionsEnded: string[];
     }
-  /** A unit with the `regenerate` trait healed at the start of its turn. */
-  | { type: 'regen'; unitId: string; healed: number; hpBefore: number; hpAfter: number }
   /** A unit starting its turn inside a zone was hit by it. */
   | { type: 'zone'; unitId: string; zoneId: string; result: TargetResult; xp: XpAward[]; levelUps: LevelUpInfo[] }
   | { type: 'zone-expired'; zoneId: string; uid: string }

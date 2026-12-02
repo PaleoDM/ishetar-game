@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { campaign, getEncounter, terrainOf } from '../campaign';
-import { findPath, manhattan, moveUnit, reachableTiles, shapeTiles, unitMove } from './index';
-import { applyCondition } from './units';
+import { findPath, moveUnit, reachableTiles, shapeTiles } from './index';
 import { arena, gloom, hero } from './testkit';
 
 const has = (tiles: { x: number; y: number }[], x: number, y: number) => tiles.some((t) => t.x === x && t.y === y);
@@ -72,16 +71,6 @@ describe('movement', () => {
     r = reachableTiles(s, wren);
     expect(has(r, 6, 4)).toBe(false);
   });
-  it('Slowed halves Move, rounded down', () => {
-    const s = arena([hero('wren', 6, 4), gloom('g', 11, 8)]);
-    const wren = s.units[0];
-    expect(unitMove(wren)).toBe(6);
-    applyCondition(wren, 'slowed', 2, false);
-    expect(unitMove(wren)).toBe(3);
-    const r = reachableTiles(s, wren);
-    expect(has(r, 9, 4)).toBe(true);
-    expect(has(r, 10, 4)).toBe(false);
-  });
   it('finds the cheapest path and moveUnit enforces one move per turn', () => {
     const s = arena([hero('wren', 1, 1), gloom('g', 11, 8)]);
     const wren = s.units[0];
@@ -115,38 +104,15 @@ describe('ridge encounter', () => {
 describe('shapes', () => {
   const dims = { width: 12, height: 9 };
   const caster = { x: 5, y: 4 };
-  it('single, cross, diamond, square counts', () => {
+  it('single, cross, square counts', () => {
     expect(shapeTiles(dims, 'single', caster, { x: 7, y: 4 })).toHaveLength(1);
     const cross = shapeTiles(dims, 'cross', caster, { x: 7, y: 4 });
     expect(cross).toHaveLength(5);
     for (const [x, y] of [[7, 4], [6, 4], [8, 4], [7, 3], [7, 5]]) expect(has(cross, x, y)).toBe(true);
     expect(has(cross, 8, 5)).toBe(false);
-    expect(shapeTiles(dims, 'diamond', caster, { x: 7, y: 4 })).toHaveLength(13);
     expect(shapeTiles(dims, 'square', caster, { x: 7, y: 4 })).toHaveLength(9);
   });
   it('clips to the grid', () => {
     expect(shapeTiles(dims, 'cross', caster, { x: 0, y: 0 })).toHaveLength(3);
-  });
-  it('line goes straight out from the caster', () => {
-    const line = shapeTiles(dims, 'line', caster, { x: 9, y: 4 }, 4);
-    expect(line.map((t) => `${t.x},${t.y}`)).toEqual(['6,4', '7,4', '8,4', '9,4']);
-    const down = shapeTiles(dims, 'line', caster, { x: 5, y: 8 }, 3);
-    expect(down.map((t) => `${t.x},${t.y}`)).toEqual(['5,5', '5,6', '5,7']);
-  });
-  it('cone is 1, 3, 5 wide', () => {
-    const cone = shapeTiles(dims, 'cone', caster, { x: 9, y: 4 });
-    expect(cone).toHaveLength(9);
-    const col = (x: number) => cone.filter((t) => t.x === x).map((t) => t.y).sort();
-    expect(col(6)).toEqual([4]);
-    expect(col(7)).toEqual([3, 4, 5]);
-    expect(col(8)).toEqual([2, 3, 4, 5, 6]);
-    const up = shapeTiles(dims, 'cone', caster, { x: 5, y: 0 });
-    expect(up.filter((t) => t.y === 1)).toHaveLength(5);
-  });
-  it('around-self is the 8-tile ring', () => {
-    const ring = shapeTiles(dims, 'self', caster, caster);
-    expect(ring).toHaveLength(8);
-    expect(has(ring, 5, 4)).toBe(false);
-    expect(ring.every((t) => manhattan(t, caster) <= 2 && manhattan(t, caster) >= 1)).toBe(true);
   });
 });

@@ -2,7 +2,7 @@ import { type EncounterEnemy, getMonster } from '../campaign';
 import { inBounds, terrainAt, tileCost } from './grid';
 import { koUnit } from './outcome';
 import type { BattleState, Unit, WaveReport } from './types';
-import { applyCondition, createMonsterUnit } from './units';
+import { createMonsterUnit } from './units';
 
 /**
  * WAVES, FLEEING AND TAGS (storyboard battles B2, B8, B14, B18).
@@ -38,7 +38,6 @@ function addEnemy(s: BattleState, e: EncounterEnemy, waveId: string | null): Uni
     id: `${e.monster}-${n}`,
     pack: e.pack ?? (waveId ? `wave:${waveId}` : 'a'),
     tag: e.tag,
-    hidden: e.hidden,
     dropChance: e.dropChance,
     holdBack: e.holdBack,
     charge: e.charge,
@@ -79,15 +78,6 @@ export function takeWaveReports(s: BattleState): WaveReport[] {
   return s.waveReports.splice(0);
 }
 
-/** Put a condition on every living unit carrying `tag` (story: a portrait is destroyed and the founders weaken). Returns their ids. */
-export function conditionTag(s: BattleState, tag: string, condition: string, turns: number): string[] {
-  const ids: string[] = [];
-  for (const u of s.units) {
-    if (u.knockedOut || u.fled || u.tag !== tag) continue;
-    if (applyCondition(u, condition, turns, false)) ids.push(u.id);
-  }
-  return ids;
-}
 
 /**
  * Knock out every living unit carrying `tag` (a hive mind collapsing, B14). Returns their ids. The

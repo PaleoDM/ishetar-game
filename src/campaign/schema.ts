@@ -62,7 +62,7 @@ export const ConditionRiderSchema = z.strictObject({
 });
 
 const CleanseSchema = z.strictObject({
-  count: z.union([z.number().int().positive(), z.literal('all')]),
+  count: z.number().int().positive(),
   kinds: z.array(z.enum(['buff', 'debuff'])).default(['debuff']),
   ids: z.array(Id).optional(),
 });
@@ -70,10 +70,6 @@ const CleanseSchema = z.strictObject({
 const TraitSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('extra-action-if-stationary'), actions: z.number().int().positive() }),
   z.strictObject({ kind: z.literal('extra-turn'), slots: z.number().int().min(1).max(3) }),
-  z.strictObject({ kind: z.literal('immune'), conditions: z.array(Id).min(1) }),
-  z.strictObject({ kind: z.literal('regenerate'), amount: z.number().int().positive() }),
-  z.strictObject({ kind: z.literal('move-cost'), terrainKind: Id, cost: z.number().int().positive() }),
-  z.strictObject({ kind: z.literal('crit-range'), min: z.number().int().min(2).max(20) }),
   // The original's accessories (D-210). "First" means the first time in each battle.
   z.strictObject({ kind: z.literal('first-attack-bonus'), amount: z.number().int().positive() }),
   z.strictObject({ kind: z.literal('first-heal-bonus'), amount: z.number().int().positive() }),
@@ -231,11 +227,6 @@ export const RulesSchema = z.strictObject({
     profiles: z.record(Id, AiProfileSchema),
     tiers: z.record(Id, AiTierSchema),
   }),
-  conditions: z.strictObject({
-    statShiftCap: z.number().int().positive(),
-    bossWeakTurnCap: z.number().int().positive(),
-    bossResolveTurns: z.number().int().nonnegative(),
-  }),
   landEffectCap: z.number().int().nonnegative(),
   /** Cover (D-241): what each kind of cover gives whoever stands on it. Terrain names its cover; only this table holds the bonus. */
   cover: z.record(Id, z.strictObject({ defense: z.number().int().nonnegative().default(0), resilience: z.number().int().nonnegative().default(0) })).default({}),
@@ -272,19 +263,11 @@ export const ConditionSchema = z.strictObject({
   icon: Id,
   magnitude: z.number().default(0),
   shifts: z.partialRecord(StatKeySchema, z.number()).default({}),
-  moveMultiplier: z.number().min(0).max(1).optional(),
-  noMove: z.boolean().optional(),
   skipsTurn: z.boolean().optional(),
   endsOnDamage: z.boolean().optional(),
   endsOnAttack: z.boolean().optional(),
   endsOnHit: z.boolean().optional(),
   dot: z.boolean().optional(),
-  bonusDamage: Dice.optional(),
-  grantsImmunity: z.array(Id).default([]),
-  moveTypeOverride: Id.optional(),
-  tempHp: z.number().int().positive().optional(),
-  passesEnemies: z.boolean().optional(),
-  bossWeakensTo: z.strictObject({ id: Id, turns: z.number().int().positive() }).nullable().default(null),
   aiValue: z.number(),
   description: z.string().default(''),
 });
@@ -293,15 +276,12 @@ export const ZoneSchema = z.strictObject({
   id: Id,
   name: z.string().min(1),
   overlay: Id,
-  landDefense: z.number().int().default(0),
-  landResilience: z.number().int().default(0),
   extraMoveCost: z.number().int().nonnegative().default(0),
   groundOnly: z.boolean().default(false),
   damageOnEnter: Dice.optional(),
   damageAtTurnStart: Dice.optional(),
-  condition: ConditionRiderSchema.optional(),
   save: z.boolean().default(false),
-  affects: z.enum(['enemies', 'allies', 'all']),
+  affects: z.enum(['enemies', 'allies']),
   aiAvoid: z.number().nonnegative().default(0),
   description: z.string().default(''),
 });
@@ -309,47 +289,36 @@ export const ZoneSchema = z.strictObject({
 export const AbilitySchema = z.strictObject({
   id: Id,
   name: z.string().min(1),
-  verb: z.enum(['damage', 'heal', 'buff', 'debuff', 'restore', 'terrain']),
-  shape: z.enum(['single', 'cross', 'diamond', 'square', 'line', 'cone', 'self']),
+  verb: z.enum(['damage', 'heal', 'buff', 'debuff', 'restore']),
+  shape: z.enum(['single', 'cross', 'square']),
   range: z.number().int().nonnegative(),
   cost: z.number().int().nonnegative(),
-  roll: z.enum(['attack', 'save', 'attack-then-save', 'none']),
-  target: z.enum(['self', 'enemy', 'ally', 'unit', 'ground', 'direction']),
+  roll: z.enum(['attack', 'save', 'none']),
+  target: z.enum(['self', 'enemy', 'ally', 'ground']),
   damage: Dice.optional(),
-  damageByLevel: z.array(z.strictObject({ level: z.number().int().positive(), damage: Dice })).optional(),
   heal: Dice.optional(),
   /** The heal grows with its caster (D-253): `heal`'s dice are rolled once per caster level, plus the caster's `plus` stat. */
   healPerLevel: z.strictObject({ plus: StatKeySchema.optional() }).optional(),
-  restore: Dice.optional(),
   condition: ConditionRiderSchema.optional(),
   cleanse: CleanseSchema.optional(),
   zone: z.strictObject({ id: Id, turns: DiceTurns }).optional(),
   bonusDamage: z.array(z.strictObject({ userHas: Id, damage: Dice })).optional(),
   gates: z
-    .strictObject({ notMoved: z.boolean().optional(), userHas: z.array(Id).optional(), userLacks: z.array(Id).optional() })
+    .strictObject({ userLacks: z.array(Id).optional() })
     .default({}),
-  afterUse: z
-    .strictObject({ userGains: z.array(ConditionRiderSchema).default([]), userLoses: z.array(Id).default([]) })
-    .default({ userGains: [], userLoses: [] }),
-  friendlyFire: z.enum(['enemies', 'allies', 'all']),
+  friendlyFire: z.enum(['enemies', 'allies']),
   fx: Id,
-  reveals: z.boolean().optional(),
   description: z.string().default(''),
 });
 
 export const ItemSchema = z.strictObject({
   id: Id,
   name: z.string().min(1),
-  kind: z.enum(['consumable', 'tonic', 'key']).default('consumable'),
   rarity: z.enum(['common', 'uncommon', 'rare']),
   heal: Dice.optional(),
   revives: z.boolean().default(false),
   restoreMana: Dice.optional(),
   cleanse: CleanseSchema.optional(),
-  condition: ConditionRiderSchema.optional(),
-  field: z.boolean().default(true),
-  /** Used on an adjacent ENEMY instead of an ally: puts out its `regenerate` trait for the rest of the battle (holy water). */
-  douse: z.boolean().default(false),
   description: z.string().default(''),
 });
 
@@ -393,11 +362,9 @@ export const MonsterSchema = z.strictObject({
   art: Id,
   stats: StatRowSchema,
   abilities: z.array(Id).min(1),
-  immune: z.array(Id).default([]),
   traits: z.array(TraitSchema).default([]),
   boss: z.boolean().default(false),
   drops: Id.nullable().default(null),
-  fleesAtZero: z.boolean().default(false),
   description: z.string().default(''),
 });
 
@@ -421,12 +388,10 @@ const EncounterEnemySchema = z.strictObject({
   y: z.number().int().nonnegative(),
   pack: Id.optional(),
   tag: Id.optional(),
-  awake: z.boolean().optional(),
   /** This enemy's chance to drop something (0 to 1), when it is not its drop table's own `chance` (Chapter 1: the same wisp drops 15% at the shrine, 20% at the maple). */
   dropChance: z.number().min(0).max(1).optional(),
   /** Not on the map until a story `appear` action brings its `tag` in (the maple's shadows, notes 55a). Needs a `tag`. Presentation only: the rules still count it. */
   offstage: z.boolean().optional(),
-  hidden: z.array(z.enum(['ability', 'damage', 'adjacent'])).min(1).optional(),
   /**
    * A back-line enemy (D-231): it stays where it stands, still acting from there, until `untilRound` or until a hero comes
    * within `heroWithin` squares of it, whichever is first. Then it follows the aggression rule like everyone else.
@@ -571,8 +536,6 @@ export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
     z.strictObject({ do: z.literal('run'), event: Id }),
     z.strictObject({ do: z.literal('spawnWave'), wave: Id }),
     z.strictObject({ do: z.literal('defeatTag'), tag: Id }),
-    z.strictObject({ do: z.literal('applyCondition'), tag: Id, condition: Id, turns: z.number().int().positive().max(10) }),
-    z.strictObject({ do: z.literal('reveal'), tag: Id }),
     z.strictObject({ do: z.literal('appear'), tag: Id, ms: z.number().int().positive().max(10000).optional() }),
     z.strictObject({
       do: z.literal('stage'),

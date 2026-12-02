@@ -141,7 +141,7 @@ function cleanseHero(h: HeroProgress, spec: CleanseSpec): string[] {
       return def && spec.kinds.includes(def.kind) && (!spec.ids || spec.ids.includes(x.id));
     })
     .sort((a, b) => c.conditions[b.id].aiValue - c.conditions[a.id].aiValue);
-  const take = spec.count === 'all' ? matches : matches.slice(0, spec.count);
+  const take = matches.slice(0, spec.count);
   h.conditions = h.conditions.filter((x) => !take.includes(x));
   return take.map((x) => c.conditions[x.id].name);
 }
@@ -209,7 +209,7 @@ export function openItems(host: FieldMenuHost, back: () => void): void {
   };
   const build = (start: number) => {
     const ids = Object.keys(session.bag).filter((id) => session.bag[id] > 0 && c.items[id]);
-    const entries = ids.length ? ids.map((id) => ({ label: c.items[id].name, detail: `x${session.bag[id]}`, disabled: !c.items[id].field || c.items[id].kind === 'key' })) : [{ label: '(empty)', disabled: true }];
+    const entries = ids.length ? ids.map((id) => ({ label: c.items[id].name, detail: `x${session.bag[id]}`, disabled: false })) : [{ label: '(empty)', disabled: true }];
     menu?.destroy();
     menu = new Menu(scene, 8, 24, entries, {
       width: 148,

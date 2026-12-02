@@ -30,11 +30,11 @@ const DECIDED = {
   /** D-253: the heroes' two heals grow with the healer: these dice once per level, plus the healer's Resilience. */
   heroHeal: { cure_light_wounds: '1d8', healing_hands: '1d4' } as Record<string, string>,
   /**
-   * D-253: the divine wisp keeps the original's Cure Light Wounds (2d6) as its own spell, renamed Healing Spark (the user's name),
-   * so the heroes' change doesn't reach it.
+   * D-253: the divine wisp keeps the original's Cure Light Wounds (2d6) as its own spell, under the original's name, so the
+   * heroes' change doesn't reach it (D-260: the name "Healing Spark" was the PM's, not the user's).
    */
-  monsterAbility: { 'divine_wisp:cure_light_wounds': 'healing-spark' } as Record<string, string>,
-  monsterAbilityName: { 'healing-spark': 'Healing Spark' } as Record<string, string>,
+  monsterAbility: { 'divine_wisp:cure_light_wounds': 'wisp-cure-light-wounds' } as Record<string, string>,
+  monsterAbilityName: {} as Record<string, string>,
 };
 const json = (f: string) => JSON.parse(readFileSync(join(REF, 'data', f), 'utf8'));
 const heroesRef = json('heroes.json');
@@ -261,7 +261,6 @@ describe("Chapter 1's monsters, against enemies.json", () => {
       });
       expect(m.moveType === 'flying', 'flies').toBe(o.flying === true);
       expect(m.abilities).toEqual(o.abilities.map((x: string) => DECIDED.monsterAbility[`${origId}:${x}`] ?? kebab(x)));
-      expect(m.immune, 'the original has no immunities').toEqual([]);
     });
     for (const abilityId of enemiesRef[origId].abilities)
       it(`${id}: ${abilitiesRef[abilityId].name} is as the original defines it`, () => expectAbilityParity(abilityId, DECIDED.monsterAbility[`${origId}:${abilityId}`] ?? kebab(abilityId)));

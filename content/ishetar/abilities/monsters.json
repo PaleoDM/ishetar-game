@@ -1,3 +1,0 @@
-[
-  {"id":"hellhound-breath","name":"Fire Breath","verb":"damage","shape":"cone","range":3,"cost":3,"roll":"save","target":"direction","friendlyFire":"enemies","fx":"burst","damage":"2+1d4","description":"A cone of flame. Failed save: Burning 2 turns.","condition":{"id":"burning","turns":2}}
-]

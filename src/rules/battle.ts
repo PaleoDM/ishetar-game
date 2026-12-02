@@ -6,7 +6,7 @@ import { nextClearedWave, spawnRoundWaves, spawnWave, takeWaveReports } from './
 import { killXp, settleAwards } from './xp';
 import { koUnit } from './outcome';
 import { tickOrphanZones, tickZones, triggerZonesAtTurnStart, triggerZonesOnMove } from './zones';
-import { absorbTempHp, createHeroUnit, createMonsterUnit, effectiveStat, endConditionsOnDamage, hasTrait, isRooted } from './units';
+import { createHeroUnit, createMonsterUnit, effectiveStat, endConditionsOnDamage, hasTrait } from './units';
 
 const signed = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 
@@ -23,7 +23,7 @@ export function createBattle(encounter: string | EncounterDef, heroes: HeroProgr
   const seen: Record<string, number> = {};
   for (const e of enc.enemies) {
     const n = (seen[e.monster] = (seen[e.monster] ?? 0) + 1);
-    const unit = createMonsterUnit(e.monster, e, { id: `${e.monster}-${n}`, pack: e.pack, tag: e.tag, hidden: e.hidden, dropChance: e.dropChance, holdBack: e.holdBack, charge: e.charge });
+    const unit = createMonsterUnit(e.monster, e, { id: `${e.monster}-${n}`, pack: e.pack, tag: e.tag, dropChance: e.dropChance, holdBack: e.holdBack, charge: e.charge });
     if (counts[e.monster] > 1) unit.name = `${unit.name} ${String.fromCharCode(64 + n)}`;
     units.push(unit);
   }
@@ -158,14 +158,18 @@ export function spendAction(s: BattleState, u: Unit): void {
 
 export const activeUnit = (s: BattleState): Unit | null => (s.turn ? getUnit(s, s.turn.unitId) : null);
 
-/** Tick conditions at the end of the active unit's own turn (D-043). Idempotent when no turn is active. */
+/**
+ * Tick conditions at the end of the active unit's own turn (D-043). Idempotent when no turn is active.
+ * On a unit with extra turns, a condition turn is one full round of its holder's turns (D-258): every one of its turns counts
+ * toward it, in any order, so Held 1 on Vessan covers his next two turns wherever they fall. Its zones still count once a round.
+ */
 export function endTurn(s: BattleState): TurnEvent[] {
   const events: TurnEvent[] = [];
   if (!s.turn) return events;
   const u = getUnit(s, s.turn.unitId);
   const extra = s.turn.extra === true;
   s.turn = null;
-  if (extra) return events; // a later turn in the same round: durations, zones and resolve count once per round
+  const perRound = 1 + (hasTrait(u, 'extra-turn')?.slots ?? 0);
   const kept = [];
   for (const c of u.conditions) {
     if (c.fresh) {
@@ -177,17 +181,19 @@ export function endTurn(s: BattleState): TurnEvent[] {
       kept.push(c); // lasts until something breaks it (Hidden, Exposed): it never counts down
       continue;
     }
+    const left = (c.slotsLeft ?? perRound) - 1;
+    if (left > 0) {
+      c.slotsLeft = left;
+      kept.push(c);
+      continue;
+    }
+    delete c.slotsLeft;
     c.turns -= 1;
     if (c.turns <= 0) events.push({ type: 'expired', unitId: u.id, conditionId: c.id });
     else kept.push(c);
   }
   u.conditions = kept;
-  events.push(...tickZones(s, u.id));
-  // A boss's resolve against a strong condition wears off over its own turns.
-  for (const id of Object.keys(u.resolve)) {
-    u.resolve[id] -= 1;
-    if (u.resolve[id] <= 0) delete u.resolve[id];
-  }
+  if (!extra) events.push(...tickZones(s, u.id)); // a later turn in the same round: the unit's zones count once per round
   return events;
 }
 
@@ -241,21 +247,13 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
     const extra = s.order.slice(0, s.turnIndex).includes(u.id); // the extra-turn trait: this is the unit's later turn this round
     s.turn = { unitId: u.id, moved: false, acted: false, actions: 0, ...(extra ? { extra } : {}) };
 
-    // Regeneration (the `regenerate` trait): heals at the start of the unit's first turn each round, until it is doused.
-    const regen = extra || u.doused ? undefined : hasTrait(u, 'regenerate');
-    if (regen && u.hp < u.maxHp) {
-      const hpBefore = u.hp;
-      u.hp = Math.min(u.maxHp, u.hp + regen.amount);
-      events.push({ type: 'regen', unitId: u.id, healed: u.hp - hpBefore, hpBefore, hpAfter: u.hp });
-    }
-
-    // Damage over time (Burning, Poisoned): each condition hits at the start of the holder's turn.
+    // Damage over time (Poisoned): each condition hits at the start of the holder's turn.
     let downed = false;
     for (const c of extra ? [] : [...u.conditions]) {
       const def = getCondition(c.id);
       if (!def.dot || c.magnitude <= 0) continue;
       const hpBefore = u.hp;
-      u.hp = Math.max(0, u.hp - absorbTempHp(u, c.magnitude).rest); // temporary HP takes it first
+      u.hp = Math.max(0, u.hp - c.magnitude);
       const ko = u.hp === 0;
       let xp: ReturnType<typeof killXp> = [];
       const levelUps: LevelUpInfo[] = [];
@@ -290,7 +288,7 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
       events.push(...endTurn(s));
       continue;
     }
-    // Held, Asleep: skip the turn (the condition still ticks down at its end).
+    // Held: skip the turn (the condition still ticks down at its end).
     const skipper = u.conditions.find((c) => getCondition(c.id).skipsTurn);
     if (skipper) {
       events.push({ type: 'held', unitId: u.id, conditionId: skipper.id });
@@ -340,7 +338,6 @@ export function moveUnit(s: BattleState, unitId: string, to: Point, rng?: Rng): 
     }
     return { ok: true, error: null, path: [], cost: 0, zoneHits: [], xp: [], levelUps: [], waves: [] };
   }
-  if (isRooted(u)) return fail('rooted: cannot move');
   const path = findPath(s, u, to);
   if (!path) return fail('tile not reachable');
   const cost = path.reduce((sum, p) => sum + (Number.isFinite(costOf(s, u, p)) ? costOf(s, u, p) : 0), 0);

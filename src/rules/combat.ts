@@ -6,11 +6,10 @@ import { type BonusRoll, type RollMods, type TimingRoll, rollDamageEffect, rollR
 import type { Rng } from './rng';
 import { shapeTiles } from './shapes';
 import type { Action, ActionResult, BattleState, GearProc, TargetOutcome, TargetResult, Unit, XpAward } from './types';
-import { abilityDamage, applyPlanned, endConditionsOnHit, hasCondition, hasTrait, planCondition } from './units';
+import { abilityDamage, applyPlanned, endConditionsOnHit, hasCondition, planCondition } from './units';
 import { applyDamage, blankTarget, condName } from './outcome';
 import { placeZone, rollZoneTurns } from './zones';
 import { takeWaveReports } from './waves';
-import { isConcealed, revealOnTiles, revealUnit } from './hidden';
 import { type XpTally, actionXp, killXp, recordContribution, settleAwards } from './xp';
 
 // ---- gates (power-curve 15.6) -------------------------------------------------------
@@ -18,14 +17,10 @@ import { type XpTally, actionXp, killXp, recordContribution, settleAwards } from
 /** Whether the unit has moved on the turn it is taking now. */
 export const movedThisTurn = (s: BattleState, u: Unit): boolean => !!s.turn && s.turn.unitId === u.id && s.turn.moved;
 
-/**
- * Why a unit cannot use an ability right now, going by its gates alone (null when it can): must not
- * have moved (Psychic Volley, Deathblow), must hold some conditions (Hidden), must hold none.
- */
+/** Why a unit cannot use an ability right now, going by its gates alone (null when it can): must hold none of `userLacks` (Hide). */
 export function gateError(actor: Unit, ability: AbilityDef, moved: boolean): string | null {
+  void moved;
   const g = ability.gates;
-  if (g.notMoved && moved) return 'Must not have moved';
-  for (const id of g.userHas ?? []) if (!hasCondition(actor, id)) return `Needs ${getCondition(id).name}`;
   for (const id of g.userLacks ?? []) if (hasCondition(actor, id)) return `Not while ${getCondition(id).name}`;
   return null;
 }
@@ -50,7 +45,7 @@ const posOf = (u: Unit, actor: Unit, origin: Point): Point => (u.id === actor.id
 /** Preview as if `actor` stood on `origin` (the AI evaluates hypothetical positions with this). */
 export function previewAreaFrom(s: BattleState, actor: Unit, origin: Point, ability: AbilityDef, aim?: Point): AreaPreview {
   const bad = (error: string, inRange = false): AreaPreview => ({ valid: false, error, inRange, tiles: [], unitIds: [], enemyIds: [], allyIds: [] });
-  const selfAimed = ability.target === 'self' || ability.shape === 'self';
+  const selfAimed = ability.target === 'self';
   const a: Point | undefined = selfAimed ? origin : aim;
   if (!a) return bad('no target chosen');
   if (!inBounds(s, a.x, a.y)) return bad('off the map');
@@ -62,29 +57,22 @@ export function previewAreaFrom(s: BattleState, actor: Unit, origin: Point, abil
       inRange = dist >= 1 && dist <= ability.range;
       break;
     case 'ally':
-    case 'unit':
       inRange = dist <= ability.range;
       break;
     case 'ground':
       inRange = dist >= 1 && dist <= ability.range;
-      break;
-    case 'direction':
-      inRange = dist >= 1;
       break;
     case 'self':
       break;
   }
   if (!inRange) return bad('out of range');
 
-  // A concealed foe cannot be aimed at (rules/hidden.ts); the actor standing at `origin` may be what makes it visible.
-  const unseen = (u: Unit): boolean => u.side !== actor.side && isConcealed(s, u, { id: actor.id, at: origin });
   const occupant = s.units.find((u) => {
     const p = posOf(u, actor, origin);
-    return !u.fled && p.x === a.x && p.y === a.y && !unseen(u) && (!u.knockedOut || (ability.verb === 'heal' && u.side === actor.side));
+    return !u.fled && p.x === a.x && p.y === a.y && (!u.knockedOut || (ability.verb === 'heal' && u.side === actor.side));
   });
   if (ability.target === 'enemy' && (!occupant || occupant.side === actor.side)) return bad('needs an enemy target', true);
   if (ability.target === 'ally' && (!occupant || occupant.side !== actor.side)) return bad('needs an ally target', true);
-  if (ability.target === 'unit' && !occupant) return bad('needs a unit target', true);
 
   const tiles = shapeTiles(s, ability.shape, origin, a, ability.range);
   const keys = new Set(tiles.map(pointKey));
@@ -96,10 +84,8 @@ export function previewAreaFrom(s: BattleState, actor: Unit, origin: Point, abil
     if (ability.friendlyFire === 'enemies' && same) continue;
     if (ability.friendlyFire === 'allies' && !same) continue;
     if (u.knockedOut && !same) continue;
-    if (ability.shape === 'single' && unseen(u)) continue; // an area still finds a concealed foe, a single target never does
     const p = posOf(u, actor, origin);
-    const inArea = keys.has(pointKey(p)) || (ability.shape === 'self' && ability.friendlyFire === 'allies' && u.id === actor.id);
-    if (inArea) hit.push(u);
+    if (keys.has(pointKey(p))) hit.push(u);
   }
   hit.sort((u, v) => manhattan(posOf(u, actor, origin), a) - manhattan(posOf(v, actor, origin), a) || u.id.localeCompare(v.id));
   return {
@@ -130,13 +116,8 @@ export function aimsWithPreview(s: BattleState, actor: Unit, origin: Point, abil
     const preview = previewAreaFrom(s, actor, origin, ability, p);
     if (preview.valid) out.push({ aim: p, preview });
   };
-  if (ability.target === 'self' || ability.shape === 'self') consider({ x: origin.x, y: origin.y });
-  else if (ability.target === 'direction') {
-    consider({ x: origin.x, y: origin.y - 1 });
-    consider({ x: origin.x + 1, y: origin.y });
-    consider({ x: origin.x, y: origin.y + 1 });
-    consider({ x: origin.x - 1, y: origin.y });
-  } else {
+  if (ability.target === 'self') consider({ x: origin.x, y: origin.y });
+  else {
     const r = ability.range;
     for (let dy = -r; dy <= r; dy++)
       for (let dx = -r; dx <= r; dx++) if (Math.abs(dx) + Math.abs(dy) <= r) consider({ x: origin.x + dx, y: origin.y + dy });
@@ -173,7 +154,7 @@ export function cleansable(u: Unit, spec: CleanseSpec): string[] {
 /** Remove up to `count` matching conditions from the unit. Returns the removed ids, in order. */
 function applyCleanse(u: Unit, spec: CleanseSpec): string[] {
   const found = cleansable(u, spec);
-  const removed = spec.count === 'all' ? found : found.slice(0, spec.count);
+  const removed = found.slice(0, spec.count);
   if (removed.length) u.conditions = u.conditions.filter((c) => !removed.includes(c.id));
   return removed;
 }
@@ -194,30 +175,21 @@ export function validateAction(s: BattleState, actorId: string, action: Action):
     if (!actor.abilities.includes(ability.id)) return `${actor.name} does not know ${ability.name}`;
     const gated = gateError(actor, ability, movedThisTurn(s, actor));
     if (gated) return gated;
-    if (ability.verb === 'terrain' && !ability.zone) return `${ability.name} places no terrain zone`;
     if (actor.mana < ability.cost) return `not enough Mana for ${ability.name}`;
     const p = previewAreaFrom(s, actor, actor, ability, action.target);
     return p.valid ? null : p.error;
   }
   const item = getItem(action.itemId);
-  if (item.kind === 'key') return `${item.name} cannot be used`;
   if ((s.bag[item.id] ?? 0) < 1) return `no ${item.name} left`;
   const target = s.units.find((u) => u.id === (action.targetId ?? actorId));
   if (!target) return 'no such target';
-  if (item.douse) {
-    if (target.side === actor.side) return `${item.name} is poured on an enemy`;
-    if (manhattan(actor, target) !== 1) return 'the target must be adjacent';
-    if (target.knockedOut || target.fled) return `${target.name} is gone`;
-    if (!hasTrait(target, 'regenerate') || target.doused) return `${target.name} has nothing to douse`;
-    return null;
-  }
   if (target.side !== actor.side) return 'items can only be used on allies';
   if (target.id !== actor.id && manhattan(actor, target) !== 1) return 'the target must be adjacent';
   if (target.fled) return `${target.name} is gone`;
-  if (item.heal && !target.knockedOut && target.hp >= target.maxHp && !item.restoreMana && !item.cleanse && !item.condition) return `${target.name} is already at full HP`;
+  if (item.heal && !target.knockedOut && target.hp >= target.maxHp && !item.restoreMana && !item.cleanse) return `${target.name} is already at full HP`;
   if (item.heal && target.knockedOut && !item.revives) return `${item.name} cannot revive ${target.name}`;
-  if (item.restoreMana && !item.heal && !item.cleanse && !item.condition && (target.knockedOut || target.mana >= target.maxMana)) return `${target.name} has full Mana`;
-  if (item.cleanse && !item.heal && !item.restoreMana && !item.condition && cleansable(target, item.cleanse).length === 0) return `${target.name} has nothing to cleanse`;
+  if (item.restoreMana && !item.heal && !item.cleanse && (target.knockedOut || target.mana >= target.maxMana)) return `${target.name} has full Mana`;
+  if (item.cleanse && !item.heal && !item.restoreMana && cleansable(target, item.cleanse).length === 0) return `${target.name} has nothing to cleanse`;
   return null;
 }
 
@@ -342,18 +314,17 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
   const hostile = ability.verb === 'damage' || ability.verb === 'debuff';
   const tally: XpTally = {
     targets: [],
-    workedLabel: ability.verb === 'damage' ? 'hit' : ability.verb === 'debuff' ? 'debuff' : ability.verb === 'heal' ? 'heal' : ability.verb === 'terrain' ? 'zone' : 'buff',
-    failedLabel: ability.roll === 'attack' || ability.roll === 'attack-then-save' ? 'miss' : 'resisted',
+    workedLabel: ability.verb === 'damage' ? 'hit' : ability.verb === 'debuff' ? 'debuff' : ability.verb === 'heal' ? 'heal' : 'buff',
+    failedLabel: ability.roll === 'attack' ? 'miss' : 'resisted',
     spent: ability.cost,
     detail: ability.name,
   };
   // Ambusher's Ring: +Attack on the first attack each battle. Healer's Pendant: +1 to the first heal.
-  const ringTrait = hostile && (ability.roll === 'attack' || ability.roll === 'attack-then-save') ? freshGear(actor, 'first-attack-bonus') : undefined;
+  const ringTrait = hostile && ability.roll === 'attack' ? freshGear(actor, 'first-attack-bonus') : undefined;
   const pendantTrait = ability.verb === 'heal' ? freshGear(actor, 'first-heal-bonus') : undefined;
   let healBonusUsed = false;
 
-  // A terrain ability has no per-unit effect: it places a zone (below) that acts when units move in.
-  for (const id of ability.verb === 'terrain' ? [] : preview.unitIds) {
+  for (const id of preview.unitIds) {
     const u = getUnit(s, id);
     const t = blankTarget(u, actor);
     const foe = u.side !== actor.side;
@@ -361,36 +332,28 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
 
     if (ability.verb === 'damage' || ability.verb === 'debuff') {
       // Wardstone: +Resilience on the target's first save of the battle (only a save the ability actually rolls).
-      const wardTrait = ability.roll === 'save' || ability.roll === 'attack-then-save' ? freshGear(u, 'first-save-bonus') : undefined;
+      const wardTrait = ability.roll === 'save' ? freshGear(u, 'first-save-bonus') : undefined;
       const mods: RollMods = { attackBonus: ringTrait?.amount ?? 0, saveBonus: wardTrait?.amount ?? 0 };
       const fx = rollDamageEffect(rng, ability, actor, u, landAt(s, u.x, u.y), mods);
-      if (wardTrait && (fx.roll?.kind === 'save' || fx.saveRoll)) spendGear(u, 'first-save-bonus', wardTrait.amount, procs);
+      if (wardTrait && fx.roll?.kind === 'save') spendGear(u, 'first-save-bonus', wardTrait.amount, procs);
       t.outcome = fx.outcome;
       t.roll = fx.roll;
-      t.saveRoll = fx.saveRoll;
       t.damage = fx.damage;
       t.diceRolls = fx.diceRolls;
       if (fx.roll) t.lines.push(fx.roll.text);
       const dl = damageLine(spec, fx.bonus, t, fx.flat);
       if (dl) t.lines.push(dl);
-      if (fx.saveRoll) t.lines.push(fx.saveRoll.text);
       if (t.damage > 0) applyDamage(u, t.damage, t, newlyDown);
       // An attack that hits spends what ends on a hit (Exposed). It goes before the rider, so an attack that Exposes does not undo itself.
       if ((fx.outcome === 'hit' || fx.outcome === 'crit') && !u.knockedOut) t.conditionsEnded.push(...endConditionsOnHit(u));
-      // Cleanse comes before the rider ("strip Hidden, then Exposed"), and only when the effect lands.
-      if (ability.cleanse && !u.knockedOut && (fx.outcome === 'hit' || fx.outcome === 'crit' || fx.outcome === 'fail')) {
-        t.conditionsRemoved.push(...applyCleanse(u, ability.cleanse));
-        for (const c of t.conditionsRemoved) t.lines.push(`${condName(c)} stripped from ${u.name}`);
-      }
       if (fx.durationRoll) t.lines.push(`${condName(ability.condition?.id ?? '')}: ${timingLine(fx.durationRoll, 'turns')}`);
       if (fx.magnitudeRoll) t.lines.push(`${condName(ability.condition?.id ?? '')}: ${timingLine(fx.magnitudeRoll, 'a turn')}`);
       if (fx.condition && !u.knockedOut) {
         if (applyPlanned(u, fx.condition, activeId === u.id)) t.conditionsApplied.push({ id: fx.condition.id, turns: fx.condition.turns });
-        if (fx.condition.weakenedFrom) t.lines.push(`${u.name} resists ${condName(fx.condition.weakenedFrom)}: ${condName(fx.condition.id)} instead`);
       }
       if (fx.conditionCancelled) {
         t.conditionsCancelled.push(fx.conditionCancelled);
-        const why = fx.cancelReason === 'immune' ? 'resisted (immune)' : fx.cancelReason === 'resolve' ? 'resisted (resolve)' : 'cancelled by the save';
+        const why = 'cancelled by the save';
         t.lines.push(`${condName(fx.conditionCancelled)} ${why}`);
       }
       for (const c of t.conditionsApplied) t.lines.push(`${u.name} is ${condName(c.id)} for ${c.turns}`);
@@ -432,16 +395,11 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
       noteSupport(s, actor, u, 'heal', t.healed > 0 || cleansed > 0);
       if (t.healed > 0 || cleansed > 0) tally.targets.push({ foe: null, worked: true, affected: true });
     } else if (ability.verb === 'restore') {
-      const rolled = ability.restore ? rollDice(ability.restore, rng) : { total: 0, rolls: [] as number[] };
-      t.manaRestored = ability.restore ? Math.min(rolled.total, u.maxMana - u.mana) : 0;
       t.outcome = 'restore';
-      u.mana += t.manaRestored;
-      t.manaAfter = u.mana;
-      if (t.manaRestored > 0) t.lines.push(`+${t.manaRestored} Mana`);
       let cleansed = 0;
       if (ability.cleanse && !u.knockedOut) cleansed = doCleanse(s, actor, u, t, ability.cleanse);
-      noteSupport(s, actor, u, 'buff', t.manaRestored > 0 || cleansed > 0);
-      if (t.manaRestored > 0 || cleansed > 0) tally.targets.push({ foe: null, worked: true, affected: true });
+      noteSupport(s, actor, u, 'buff', cleansed > 0);
+      if (cleansed > 0) tally.targets.push({ foe: null, worked: true, affected: true });
     } else if (ability.verb === 'buff') {
       t.outcome = 'buff';
       let cleansed = 0;
@@ -463,24 +421,15 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     spendGear(actor, 'first-kill-heal', healed, procs);
   }
 
-  // What using the ability does to its user: conditions that end on attacking (Hidden), consumed
-  // conditions, and conditions gained afterwards (Deathblow leaves Azrael Exposed).
+  // What using the ability does to its user: conditions that end on attacking (Hidden).
   const userLost: string[] = [];
   const userGained: { id: string; turns: number }[] = [];
   if (ability.verb === 'damage') {
     for (const c of actor.conditions) if (getCondition(c.id).endsOnAttack) userLost.push(c.id);
   }
-  for (const cid of ability.afterUse.userLoses) if (hasCondition(actor, cid) && !userLost.includes(cid)) userLost.push(cid);
   if (userLost.length) actor.conditions = actor.conditions.filter((c) => !userLost.includes(c.id));
-  if (!actor.knockedOut) {
-    for (const rider of ability.afterUse.userGains) {
-      const rt = rollRiderTurns(rng, rider, false);
-      const plan = planCondition(actor, rider.id, rt.turns, rollRiderMagnitude(rng, rider, actor.level).magnitude);
-      if (plan.landed && applyPlanned(actor, plan.landed, activeId === actor.id)) userGained.push({ id: plan.landed.id, turns: plan.landed.turns });
-    }
-  }
 
-  // A zone is placed by a Terrain ability, or by a damage ability that leaves one behind (Entangle).
+  // A zone is placed by a damage ability that leaves one behind (Entangle).
   let zonePlaced: ActionResult['zonePlaced'];
   let zoneRoll: TimingRoll | null = null;
   if (ability.zone) {
@@ -488,23 +437,9 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     zoneRoll = zt.roll;
     const zone = placeZone(s, actor, { id: ability.zone.id, turns: zt.turns }, preview.tiles, activeId === actor.id);
     zonePlaced = { zoneId: zone.zoneId, uid: zone.uid, tiles: zone.tiles, turns: zone.turnsLeft };
-    if (isHero && ability.verb === 'terrain') tally.targets.push({ foe: null, worked: true, affected: false });
-  }
-
-  // Concealed foes: a `reveals` ability uncovers those on its tiles; area damage uncovers those it hurt (rules/hidden.ts).
-  const revealed: string[] = [];
-  if (ability.reveals) revealed.push(...revealOnTiles(s, actor.side, preview.tiles, 'ability'));
-  for (const t of targets) {
-    const u = getUnit(s, t.unitId);
-    if (u.side !== actor.side && t.damage > 0 && u.hidden?.includes('damage') && revealUnit(u)) revealed.push(u.id);
   }
 
   const result = finish(s, actor, action, ability.id, null, ability.fx, ability.roll, ability.name, preview.tiles, targets, ability.cost, tally, newlyDown, userGained, userLost, procs);
-  if (revealed.length) {
-    result.revealed = revealed;
-    for (const id of revealed) result.readouts.push(`${getUnit(s, id).name} is revealed!`);
-    result.summary += ` ${revealed.map((id) => getUnit(s, id).name).join(', ')} revealed!`;
-  }
   if (zonePlaced) {
     const zoneName = getZone(zonePlaced.zoneId).name;
     result.zonePlaced = zonePlaced;
@@ -529,7 +464,7 @@ function doCleanse(s: BattleState, actor: Unit, u: Unit, t: TargetResult, spec: 
   return u.side === actor.side ? removed.length : 0;
 }
 
-/** Put a buff rider on a unit (a buff verb, or a tonic). Returns whether it took. A rider with dice (Barkskin's 1d4+2) rolls them here. */
+/** Put a buff rider on a unit (a buff verb). Returns whether it took. A rider with dice (Barkskin's 1d4+2) rolls them here. */
 function landBuff(u: Unit, rider: ConditionRider, sourceLevel: number, isActiveTurn: boolean, t: TargetResult, rng: Rng): boolean {
   const rt = rollRiderTurns(rng, rider, false);
   const rm = rollRiderMagnitude(rng, rider, sourceLevel);
@@ -564,12 +499,6 @@ function resolveItem(s: BattleState, actor: Unit, action: Extract<Action, { type
   const procs: GearProc[] = [];
   s.bag[item.id] -= 1;
   spendAction(s, actor);
-  if (item.douse) {
-    u.doused = true;
-    t.outcome = 'douse';
-    t.lines.push(`${actor.name} pours ${item.name} over ${u.name}.`);
-    return finish(s, actor, action, null, item.id, 'none', 'none', item.name, [{ x: u.x, y: u.y }], [t], 0, null, [], [], [], procs);
-  }
   const tally: XpTally = { targets: [], workedLabel: item.heal ? 'heal' : 'buff', failedLabel: 'resisted', spent: 0, detail: item.name };
   let worked = false;
   if (item.heal) {
@@ -606,12 +535,6 @@ function resolveItem(s: BattleState, actor: Unit, action: Extract<Action, { type
     if (t.outcome === 'none') t.outcome = 'restore';
     noteSupport(s, actor, u, 'buff', cleansed > 0);
     worked ||= cleansed > 0;
-  }
-  if (item.condition && !u.knockedOut) {
-    const took = landBuff(u, item.condition, actor.level, s.turn?.unitId === u.id, t, rng);
-    if (t.outcome === 'none') t.outcome = 'buff';
-    noteSupport(s, actor, u, 'buff', took);
-    worked ||= took;
   }
   if (worked) tally.targets.push({ foe: null, worked: true, affected: true });
   return finish(s, actor, action, null, item.id, 'none', 'none', item.name, [{ x: u.x, y: u.y }], [t], 0, tally, [], [], [], procs);

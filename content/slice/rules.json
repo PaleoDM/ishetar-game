@@ -33,7 +33,6 @@
       "tactical": { "topK": 2, "spread": 0.08, "decay": 0.3, "knowsHp": true, "knowsStats": true, "usesMemory": false, "seesTerrain": true, "weighsSafety": true }
     }
   },
-  "conditions": { "statShiftCap": 3, "bossWeakTurnCap": 2, "bossResolveTurns": 2 },
   "landEffectCap": 2,
   "cover": { "forest": { "defense": 1 }, "rubble": { "defense": 2 }, "holy": { "resilience": 1 } }
 }

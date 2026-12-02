@@ -57,7 +57,7 @@ function supportCutaway(s: BattleState, r: ActionResult, t: TargetResult): Cutaw
     right: other ? (casterLeft ? c : other) : { ...c },
     attackerSide: casterLeft ? 'left' : 'right',
     ability: { name, kind: 'support', fx: null },
-    outcome: { rollText: '', resultText: headline, damage: 0, crit: false, missed: false, manaRestored: t.manaRestored || undefined, condition: cond },
+    outcome: { rollText: '', resultText: headline, damage: 0, crit: false, missed: false, manaRestored: t.manaRestored || undefined, condition: cond, conditionsRemoved: t.conditionsRemoved.length ? t.conditionsRemoved.map((id) => getCondition(id).name) : undefined },
     backdrop: backdropArt(s.backdrop),
   };
 }

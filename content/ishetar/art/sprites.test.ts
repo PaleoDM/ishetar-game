@@ -84,11 +84,10 @@ describe('ishetar townsfolk map sprites (D-154 to D-161, Q-24)', () => {
 
 describe('ishetar monster map sprites (drafts, 2026-11-28)', () => {
   const artIds = new Set((monstersJson as { art: string }[]).map((m) => m.art));
-  const guestHeroArt = ['sombra-guest', 'rowena-guest', 'divine-wisp-dark']; // divine-wisp-dark (Q-29) is approved art no monster uses yet; // a guest hero's later-chapter map art (Q-24): a hero's art id, not a monster's
 
-  it('gives every drafted sprite an art id a monster uses, and lists only its battle and face parts as stand-ins', () => {
+  // Art outlives the monsters it was drawn for (D-201, D-260): a drafted sprite needs a catalog entry, not a monster.
+  it('catalogues every drafted sprite, and lists only its battle and face parts as stand-ins', () => {
     for (const id of MONSTER_MAP_IDS) {
-      expect(artIds.has(id) || guestHeroArt.includes(id), id).toBe(true);
       const c = chars[id];
       expect(c.map, id).toBe(`map-${id}`);
       expect(c.placeholder === true || (Array.isArray(c.placeholder) && c.placeholder.includes('map')), id).toBe(false); // no stand-in part, or not the map
@@ -100,7 +99,6 @@ describe('ishetar monster map sprites (drafts, 2026-11-28)', () => {
   });
 
   it('keeps Morty off the hellhound sheet', () => {
-    expect((monstersJson as { id: string; art: string }[]).find((m) => m.id === 'morty')?.art).toBe('morty');
     expect(chars.morty.map).toBe('map-morty');
   });
 

@@ -66,9 +66,6 @@ export function targetLines(actorName: string, t: TargetResult): string[] {
       else say('battle.heal-full');
       if (t.revived) say('battle.revived');
       break;
-    case 'douse':
-      say('battle.douse');
-      break;
     case 'restore':
       if (t.manaRestored > 0) say('battle.mana', { mana: t.manaRestored });
       else if (!t.conditionsRemoved.length) say('battle.restore-none');

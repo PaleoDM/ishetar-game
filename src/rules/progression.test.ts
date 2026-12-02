@@ -161,7 +161,7 @@ describe('drops (D-053)', () => {
     expect(s.bag).toEqual({ potion: 1 });
     expect(c.heroes[0].id).toBe('wren');
     const bag: Record<string, number> = {};
-    applyDrops(bag, [{ itemId: 'ether', fromUnitId: 'g', guaranteed: false }, { itemId: 'keen-edge', gear: true, fromUnitId: 'g', guaranteed: false }]);
+    applyDrops(bag, [{ itemId: 'ether', fromUnitId: 'g', guaranteed: false }, { itemId: 'mending-charm', gear: true, fromUnitId: 'g', guaranteed: false }]);
     expect(bag).toEqual({ ether: 1 }); // gear is not an item: it goes to the gear pool, not the bag
   });
 });

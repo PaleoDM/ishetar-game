@@ -70,8 +70,6 @@ export function addCondition(def: Partial<ConditionDef> & { id: string }): Condi
     icon: 'held',
     magnitude: 0,
     shifts: {},
-    grantsImmunity: [],
-    bossWeakensTo: null,
     aiValue: 1,
     description: 'test',
     ...def,

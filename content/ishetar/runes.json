@@ -1,54 +1,5 @@
 [
   {
-    "id": "rune-of-resolve",
-    "name": "Rune of Resolve",
-    "stat": "resilience",
-    "amount": 1,
-    "description": "+1 Resilience. Left behind when Vessan fell."
-  },
-  {
-    "id": "rune-of-the-crater",
-    "name": "Rune of the Crater",
-    "stat": "defense",
-    "amount": 1,
-    "description": "+1 Defense. A meteor's old heat, found in the Red Vale."
-  },
-  {
-    "id": "rune-of-release",
-    "name": "Rune of Release",
-    "stat": "resilience",
-    "amount": 1,
-    "description": "+1 Resilience. Left behind when Kareth Varn laid down his oath."
-  },
-  {
-    "id": "rune-of-the-mosaic",
-    "name": "Rune of the Mosaic",
-    "stat": "magic",
-    "amount": 1,
-    "description": "+1 Magic. The sun-and-moon mosaic at the Lily, given by Sylvari and Solara."
-  },
-  {
-    "id": "rune-of-the-passages",
-    "name": "Rune of the Passages",
-    "stat": "speed",
-    "amount": 1,
-    "description": "+1 Speed. Scratched into a nook of the Duchess's spy passages, where someone once waited to run."
-  },
-  {
-    "id": "rune-of-the-lantern",
-    "name": "Rune of the Lantern",
-    "stat": "magic",
-    "amount": 1,
-    "description": "+1 Magic. Warm to the touch, scratched into the lantern's base on Firewatch hill, the place a good man lit his own light."
-  },
-  {
-    "id": "rune-of-the-ledger",
-    "name": "Rune of the Ledger",
-    "stat": "attack",
-    "amount": 1,
-    "description": "+1 Attack. Pressed into the cover of Tolvane's own account book, where the Timbermaster tallied the camp's blood against the camp's timber."
-  },
-  {
     "id": "damage-rune",
     "name": "+1 Damage Rune",
     "stat": "damage",

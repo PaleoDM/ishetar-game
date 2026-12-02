@@ -10,7 +10,7 @@
  *   Effect      the dice: damage, healing, a restore, a cleanse, a zone
  *   Save        only for a spell or an attack with a save: what a passed save does
  *   Conditions  only when it puts a condition on someone: which, how long, and how long on a passed save
- *   Note        only when a rule gates it: "Only if you haven't moved", "Hits allies too"
+ *   Note        only when a rule gates it: "Not while Hidden"
  *
  * Every word is a `text.json` entry (`card.*`); every number is the data's: a rolled duration shows its dice ("Held 1d4 turns (1 on
  * a save)"), a condition that lasts until broken says so and how it breaks, never a counter, and a condition's effect is worked out
@@ -74,15 +74,10 @@ export function proseOf(description: string): string {
 
 const poolWord = (c: Campaign, pool?: string): string => pool || words(c, 'card.pool');
 
-/** The damage die at this level (the last step at or under it), and whether more steps follow. */
+/** The damage die. No ability's damage grows with level; `level` is kept for callers. */
 function damageAt(a: AbilityDef, level?: number): { dice: DiceSpec; grows: boolean } | null {
-  if (!a.damage) return null;
-  const steps = a.damageByLevel ?? [];
-  if (steps.length < 2) return { dice: a.damage, grows: false };
-  if (level === undefined) return { dice: steps[0].damage, grows: true };
-  let at = steps[0];
-  for (const s of steps) if (s.level <= level) at = s;
-  return { dice: at.damage, grows: steps.some((s) => s.level > level) };
+  void level;
+  return a.damage ? { dice: a.damage, grows: false } : null;
 }
 
 /** How many squares a shape covers (from the rules' own shape code, so a new or resized shape counts itself). */
@@ -94,11 +89,13 @@ export function shapeSize(shape: ShapeKind, range: number): number {
 
 const isArea = (a: AbilityDef): boolean => a.shape !== 'single';
 
+/** The card's Type (D-256): Attack, Spell Save, Heal, Buff, Debuff, Cleanse, Terrain, and Special for anything else. */
 function typeOf(a: AbilityDef, c: Campaign): string {
   if (a.roll === 'attack') return words(c, 'card.type.attack');
   if (a.roll === 'save') return words(c, 'card.type.spell');
-  if (a.roll === 'attack-then-save') return words(c, 'card.type.attack-save');
-  return words(c, `card.type.${a.verb}`);
+  if (a.zone && !a.damage) return words(c, 'card.type.terrain');
+  if (a.verb === 'heal' || a.verb === 'buff' || a.verb === 'debuff' || a.verb === 'restore') return words(c, `card.type.${a.verb}`);
+  return words(c, 'card.type.special');
 }
 
 function targetOf(a: AbilityDef, c: Campaign): { key: 'target' | 'area'; value: string } {
@@ -107,7 +104,7 @@ function targetOf(a: AbilityDef, c: Campaign): { key: 'target' | 'area'; value: 
 }
 
 function rangeOf(a: AbilityDef, c: Campaign): string {
-  if (a.target === 'self' || a.shape === 'self' || a.shape === 'cone' || a.range <= 0) return words(c, 'card.range.self');
+  if (a.target === 'self' || a.range <= 0) return words(c, 'card.range.self');
   return String(a.range);
 }
 
@@ -121,22 +118,19 @@ function effectsOf(a: AbilityDef, c: Campaign, o: CardOptions): string[] {
   for (const b of a.bonusDamage ?? []) out.push(words(c, 'card.effect.bonus', { dice: showDice(b.damage), name: c.conditions[b.userHas]?.name ?? b.userHas }));
   const heal = healAt(a, o);
   if (heal) out.push(words(c, heal.grows ? 'card.effect.heal-grows' : 'card.effect.heal', { dice: showDice(heal.dice) }));
-  if (a.restore) out.push(words(c, 'card.effect.restore', { dice: showDice(a.restore), pool: poolWord(c, o.pool) }));
-  if (a.cleanse) out.push(a.cleanse.count === 'all' ? words(c, 'card.effect.cleanse-all') : words(c, a.cleanse.count === 1 ? 'card.effect.cleanse-one' : 'card.effect.cleanse-n', { n: a.cleanse.count }));
+  if (a.cleanse) out.push(words(c, a.cleanse.count === 1 ? 'card.effect.cleanse-one' : 'card.effect.cleanse-n', { n: a.cleanse.count }));
   if (a.zone) {
     const z = c.zones[a.zone.id];
     const base = words(c, 'card.effect.zone', { zone: z?.name ?? a.zone.id, turns: turnsOf(c, a.zone.turns, a.zone.turnsDice) });
     const does = z ? zoneEffect(z, c) : '';
     out.push(does ? words(c, 'card.cond.does', { base, does }) : base);
   }
-  if (a.reveals) out.push(words(c, 'card.effect.reveals'));
   return out;
 }
 
-const hasSave = (a: AbilityDef): boolean => a.roll === 'save' || a.roll === 'attack-then-save';
+const hasSave = (a: AbilityDef): boolean => a.roll === 'save';
 
 function saveOf(a: AbilityDef, c: Campaign): string | null {
-  if (a.roll === 'attack-then-save') return words(c, 'card.save.after-hit');
   if (a.roll !== 'save') return null;
   return words(c, a.damage ? 'card.save.half' : 'card.save.resist');
 }
@@ -152,21 +146,15 @@ export function conditionEffect(def: ConditionDef, c: Campaign, r?: ConditionRid
     parts.push(words(c, sign > 0 ? 'card.cond.up' : 'card.cond.down', { n, stat: words(c, `stat.${stat}`) }));
   }
   if (def.skipsTurn) parts.push(words(c, 'card.cond.skips'));
-  if (def.noMove) parts.push(words(c, 'card.cond.no-move'));
-  else if (def.moveMultiplier !== undefined) parts.push(words(c, 'card.cond.slow'));
-  if (def.moveTypeOverride) parts.push(words(c, 'card.cond.moves-as', { type: words(c, `move.type.${def.moveTypeOverride}`) }));
   return joinWords(c, parts, 'comma');
 }
 
-/** What a zone does to whoever is in it, from its definition: "+1 Move, 1d6 damage in it, +2 Defense". */
+/** What a zone does to whoever is in it, from its definition: "+1 Move, 1d6 damage in it". */
 export function zoneEffect(z: ZoneDef, c: Campaign): string {
   const parts: string[] = [];
   if (z.extraMoveCost) parts.push(words(c, 'card.zone.move', { n: z.extraMoveCost }));
   const hurt = z.damageAtTurnStart ?? z.damageOnEnter;
   if (hurt) parts.push(words(c, 'card.zone.damage', { dice: showDice(hurt) }));
-  if (z.condition) parts.push(c.conditions[z.condition.id]?.name ?? z.condition.id);
-  if (z.landDefense) parts.push(words(c, 'card.cond.up', { n: z.landDefense, stat: words(c, 'stat.defense') }));
-  if (z.landResilience) parts.push(words(c, 'card.cond.up', { n: z.landResilience, stat: words(c, 'stat.resilience') }));
   return joinWords(c, parts, 'comma');
 }
 
@@ -198,21 +186,16 @@ function riderText(r: ConditionRider, c: Campaign, saved: boolean): string {
 function conditionsOf(a: AbilityDef, c: Campaign): string[] {
   const out: string[] = [];
   if (a.condition) out.push(riderText(a.condition, c, hasSave(a)));
-  for (const r of a.afterUse.userGains) out.push(words(c, 'card.cond.self', { text: riderText(r, c, false) }));
   return out;
 }
 
 function notesOf(a: AbilityDef, c: Campaign): string[] {
   const out: string[] = [];
   const onUser = a.target === 'self';
-  for (const r of [a.condition, ...a.afterUse.userGains]) {
-    const b = r?.untilBroken ? breaksOf(c.conditions[r.id], c, onUser || r !== a.condition) : null;
-    if (b) out.push(b);
-  }
-  if (a.gates?.notMoved) out.push(words(c, 'card.note.not-moved'));
-  if (a.gates?.userHas?.length) out.push(words(c, 'card.note.needs', { names: joinWords(c, a.gates.userHas.map((id) => c.conditions[id]?.name ?? id), 'comma') }));
+  const r = a.condition;
+  const b = r?.untilBroken ? breaksOf(c.conditions[r.id], c, onUser) : null;
+  if (b) out.push(b);
   if (a.gates?.userLacks?.length) out.push(words(c, 'card.note.not-while', { names: joinWords(c, a.gates.userLacks.map((id) => c.conditions[id]?.name ?? id), 'or') }));
-  if (isArea(a) && a.friendlyFire === 'all' && (a.verb === 'damage' || a.verb === 'debuff' || a.verb === 'terrain')) out.push(words(c, 'card.note.friendly'));
   return out;
 }
 
@@ -242,12 +225,9 @@ function shortEffect(a: AbilityDef, c: Campaign, o: CardOptions): string {
   if (dmg) return words(c, 'card.short.damage', { dice: showDice(dmg.dice) });
   const heal = healAt(a, o);
   if (heal) return words(c, 'card.short.heal', { dice: showDice(heal.dice) });
-  if (a.restore) return words(c, 'card.short.restore', { dice: showDice(a.restore) });
   if (a.condition) return c.conditions[a.condition.id]?.name ?? a.condition.id;
   if (a.cleanse) return words(c, 'card.short.cleanse');
   if (a.zone) return c.zones[a.zone.id]?.name ?? a.zone.id;
-  if (a.afterUse.userGains[0]) return c.conditions[a.afterUse.userGains[0].id]?.name ?? a.afterUse.userGains[0].id;
-  if (a.reveals) return words(c, 'card.short.reveals');
   return '';
 }
 

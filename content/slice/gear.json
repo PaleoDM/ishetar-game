@@ -1,9 +1,8 @@
 [
-  { "id": "pathfinder-boots", "name": "Pathfinder's Boots", "traits": [{ "kind": "move-cost", "terrainKind": "rough", "cost": 1 }], "description": "Rough ground costs 1. (Building-block test content.)" },
-  { "id": "amulet-of-purity", "name": "Amulet of Purity", "traits": [{ "kind": "immune", "conditions": ["poisoned"] }], "description": "Immune to poison. (Building-block test content.)" },
-  { "id": "keen-edge", "name": "Keen Edge", "traits": [{ "kind": "crit-range", "min": 19 }], "description": "A whetted blade that finds the gap in armor. (Building-block test content.)" },
   { "id": "stillfoot-charm", "name": "Stillfoot Charm", "traits": [{ "kind": "extra-action-if-stationary", "actions": 1 }], "description": "Stand your ground and swing twice. (Building-block test content.)" },
-  { "id": "ember-ward", "name": "Ember Ward", "traits": [{ "kind": "immune", "conditions": ["burning"] }], "description": "A soot-black clasp that shrugs off flame. (Building-block test content.)" },
-  { "id": "swift-anklet", "name": "Swift Anklet", "traits": [{ "kind": "immune", "conditions": ["slowed", "rooted"] }], "description": "Nothing holds the wearer back. (Building-block test content.)" },
-  { "id": "marsh-greaves", "name": "Marsh Greaves", "traits": [{ "kind": "move-cost", "terrainKind": "water", "cost": 2 }], "description": "Wade the shallows at a walker's pace. (Building-block test content.)" }
+  { "id": "opening-ring", "name": "Opening Ring", "traits": [{ "kind": "first-attack-bonus", "amount": 2 }], "description": "+2 to the first attack of a battle. (Building-block test content.)" },
+  { "id": "mending-charm", "name": "Mending Charm", "traits": [{ "kind": "first-heal-bonus", "amount": 1 }], "description": "+1 to the first heal of a battle. (Building-block test content.)" },
+  { "id": "ward-charm", "name": "Ward Charm", "traits": [{ "kind": "first-save-bonus", "amount": 2 }], "description": "+2 to the first save of a battle. (Building-block test content.)" },
+  { "id": "quick-anklet", "name": "Quick Anklet", "traits": [{ "kind": "initiative-bonus", "amount": 2 }], "description": "+2 initiative. (Building-block test content.)" },
+  { "id": "blood-charm", "name": "Blood Charm", "traits": [{ "kind": "first-kill-heal", "amount": 2 }], "description": "Heal 2 on the first kill of a battle. (Building-block test content.)" }
 ]

@@ -8,6 +8,7 @@ import { FX_AURA_KEY } from '../../art/fx';
 import { PixelText, StatBar, UiColor, UiWindow, addText } from '../../ui';
 import { demoCutaways } from '../battle/cutawayBridge';
 import { settings } from '../settings';
+import { textOf } from '../text';
 import { onQaSettleScene } from '../../platform/qa';
 import { CUTAWAY_DONE, type CutawayCombatant, type CutawayRequest } from './cutawayContract';
 import { SceneKey } from './keys';
@@ -331,6 +332,7 @@ export class CutawayScene extends Phaser.Scene {
       if (gain > 0) return { segs: [{ text: `${name} recovers ${gain} HP.`, color: UiColor.green }] };
       if (o.manaRestored) return { segs: [{ text: `${name} recovers ${o.manaRestored} MP.`, color: UiColor.blue }] };
       if (cond) return { segs: [{ text: `${name} is ${cond.text}.` }], icon: cond.icon };
+      if (o.conditionsRemoved?.length) return { segs: [{ text: o.conditionsRemoved.map((condition) => textOf('battle.cond-removed', { name, condition })).join(' ') }] };
       return { segs: [{ text: 'It has no effect.' }] };
     }
     if (o.missed) {

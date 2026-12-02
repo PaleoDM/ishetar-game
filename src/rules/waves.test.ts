@@ -1,13 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { type EncounterDef, campaign } from '../campaign';
+import type { EncounterDef } from '../campaign';
 import { useSliceCampaign } from '../campaign/testing';
-import { applyCondition, checkOutcome, conditionTag, createBattle, defeatTag, newHeroProgress, previewAbility, reachableTiles, resolveAction, scriptedRng, spawnWave, startNextTurn, unitAt, validateAction } from './index';
-import { arena, gloom, hero } from './testkit';
+import { applyCondition, checkOutcome, createBattle, defeatTag, newHeroProgress, resolveAction, scriptedRng, spawnWave, startNextTurn } from './index';
+import { hero } from './testkit';
 
-afterEach(() => {
-  campaign().monsters.gloomling.fleesAtZero = false;
-  useSliceCampaign();
-});
+afterEach(() => useSliceCampaign());
 
 const grid = (w: number, h: number, fill = 'grass') => Array.from({ length: h }, () => Array.from({ length: w }, () => fill));
 
@@ -146,41 +143,6 @@ describe('spawning by event and by round (5.3.8)', () => {
   });
 });
 
-describe('monsters that flee at zero (5.3.8)', () => {
-  it('leave the board but count as down; the tile is free and they cannot be revived or targeted', () => {
-    campaign().monsters.gloomling.fleesAtZero = true;
-    const w = hero('wren', 3, 4, { abilities: ['blade', 'frost-lance'] });
-    const g = gloom('g', 4, 4, { hp: 1 });
-    const other = gloom('h', 9, 8);
-    const s = arena([w, g, other]);
-    const r = resolveAction(s, 'wren', { type: 'ability', abilityId: 'blade', target: { x: 4, y: 4 } }, scriptedRng([15, 6]));
-    expect(r.knockedOut).toEqual(['g']);
-    expect(g).toMatchObject({ knockedOut: true, fled: true });
-    expect(unitAt(s, 4, 4)).toBeUndefined();
-    expect(reachableTiles(s, w).some((t) => t.x === 4 && t.y === 4)).toBe(true);
-    expect(previewAbility(s, 'wren', 'blade', { x: 4, y: 4 }).valid).toBe(false);
-    s.bag.potion = 1;
-    const medic = hero('lyra', 3, 5);
-    s.units.push(medic);
-    medic.x = 3;
-    medic.y = 5;
-    expect(validateAction(s, 'lyra', { type: 'item', itemId: 'potion', targetId: 'g' })).toBeTruthy();
-    // it counts as down for victory
-    other.knockedOut = true;
-    expect(checkOutcome(s)).toBe('victory');
-  });
-
-  it('a unit that flees from damage over time at turn start leaves too', () => {
-    campaign().monsters.gloomling.fleesAtZero = true;
-    const w = hero('wren', 9, 8);
-    const g = gloom('g', 1, 1, { hp: 2 });
-    applyCondition(g, 'burning', 2, false);
-    const s = arena([w, g, gloom('h', 8, 8)]);
-    startNextTurn(s, scriptedRng([1, 20, 1])); // the gloom goes first, burns, and flees
-    expect(g).toMatchObject({ knockedOut: true, fled: true });
-  });
-});
-
 describe('defeatTag (5.3.8)', () => {
   it('knocks out every living unit with the tag and runs the outcome check', () => {
     const s = createBattle(
@@ -210,27 +172,5 @@ describe('defeatTag (5.3.8)', () => {
     defeatTag(s, 'mind');
     expect(checkOutcome(s)).toBe('ongoing');
     expect(s.waves[0].spawned).toBe(true);
-  });
-});
-
-describe('conditionTag (a story condition on a tag, architecture 7.4)', () => {
-  it('puts the condition on every living unit with the tag, and only those', () => {
-    const s = createBattle(
-      encounter({
-        enemies: [
-          { monster: 'gloomling', x: 6, y: 3, tag: 'twin' },
-          { monster: 'gloomling', x: 6, y: 4, tag: 'twin' },
-          { monster: 'emberling', x: 6, y: 5, tag: 'other' },
-        ],
-        waves: [],
-      }),
-      newHeroProgress('wren', 3),
-    );
-    s.units.find((u) => u.id === 'gloomling-2')!.knockedOut = true;
-    expect(conditionTag(s, 'twin', 'poisoned', 2)).toEqual(['gloomling-1']);
-    expect(s.units.find((u) => u.id === 'gloomling-1')!.conditions.map((c) => c.id)).toEqual(['poisoned']);
-    expect(s.units.find((u) => u.id === 'emberling-1')!.conditions).toEqual([]);
-    expect(conditionTag(s, 'twin', 'poisoned', 2)).toEqual([]); // already as long and as strong: nothing changed
-    expect(conditionTag(s, 'nobody', 'poisoned', 2)).toEqual([]);
   });
 });

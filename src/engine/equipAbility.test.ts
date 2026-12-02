@@ -21,7 +21,7 @@ beforeAll(() => {
   // The game stops at level 4 (D-237), so the fixture also gives Azrael two test-only levels to learn them at.
   const az = files['heroes/azrael.json'] as { learnset: { level: number; ability: string }[]; growth: number[][] };
   az.growth = [...az.growth, az.growth[3], az.growth[3]];
-  az.learnset = [...az.learnset, { level: 5, ability: 'hamstring' }, { level: 6, ability: 'wings-of-dawn' }];
+  az.learnset = [...az.learnset, { level: 5, ability: 'eldritch-blast' }, { level: 6, ability: 'shatter' }];
   const r = compileCampaign('ishetar', files, files['art/catalog.json']);
   expect(r.errors).toEqual([]);
   c = r.campaign ?? ({ ...r.building!, manifest: { ...r.building!.manifest, start: r.building!.manifest.start!, defeatSpot: r.building!.manifest.defeatSpot! } } as Campaign);
@@ -33,33 +33,33 @@ describe('equipAbility', () => {
     replaceSession(newGameSession(c));
     const az = session.party.find((h) => h.id === 'azrael')!;
     az.level = 6;
-    expect(heroSlots(c.heroes.azrael, az)).toEqual(['psychic-dagger', 'hide', 'expose-weakness', 'hamstring']);
-    await act('azrael', 'wings-of-dawn');
-    expect(az.equipped).toEqual(['psychic-dagger', 'hide', 'expose-weakness', 'wings-of-dawn']);
-    await act('azrael', 'wings-of-dawn'); // already there: unchanged
-    expect(az.equipped).toEqual(['psychic-dagger', 'hide', 'expose-weakness', 'wings-of-dawn']);
+    expect(heroSlots(c.heroes.azrael, az)).toEqual(['psychic-dagger', 'hide', 'expose-weakness', 'eldritch-blast']);
+    await act('azrael', 'shatter');
+    expect(az.equipped).toEqual(['psychic-dagger', 'hide', 'expose-weakness', 'shatter']);
+    await act('azrael', 'shatter'); // already there: unchanged
+    expect(az.equipped).toEqual(['psychic-dagger', 'hide', 'expose-weakness', 'shatter']);
   });
 
   it('does nothing for an ability not learned yet, for the free attack, or for a hero off the roster', async () => {
     replaceSession(newGameSession(c));
     const az = session.party.find((h) => h.id === 'azrael')!;
     az.level = 5;
-    await act('azrael', 'wings-of-dawn');
+    await act('azrael', 'shatter');
     await act('azrael', 'psychic-dagger');
-    await act('rowena-not-here', 'wings-of-dawn');
+    await act('rowena-not-here', 'shatter');
     expect(az.equipped).toEqual([]);
   });
 
   it('fills an empty slot first (a hero with fewer abilities equipped than slots)', () => {
     const az = { ...newGameSessionHero(), equipped: ['psychic-dagger', 'hide'], level: 6 };
-    expect(equipLearned(c.heroes.azrael, az, 'wings-of-dawn')).toEqual(['psychic-dagger', 'hide', 'wings-of-dawn']);
+    expect(equipLearned(c.heroes.azrael, az, 'shatter')).toEqual(['psychic-dagger', 'hide', 'shatter']);
   });
 
   it('is checked at compile time: unknown hero or ability is an error', () => {
     const files = testCampaignFiles('ishetar');
     const bad = (act: unknown) =>
       compileCampaign('ishetar', { ...files, 'events/zz-test.json': [{ id: 'zz-test', trigger: { on: 'newGame' }, actions: [act] }] }, files['art/catalog.json']).errors.join('\n');
-    expect(bad({ do: 'equipAbility', hero: 'nobody', ability: 'wings-of-dawn' })).toContain('nobody');
+    expect(bad({ do: 'equipAbility', hero: 'nobody', ability: 'shatter' })).toContain('nobody');
     expect(bad({ do: 'equipAbility', hero: 'azrael', ability: 'no-such-ability' })).toContain('no-such-ability');
   });
 });

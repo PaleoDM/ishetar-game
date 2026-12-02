@@ -20,10 +20,7 @@
   ],
   "src/engine/loadoutText.ts": [
    "+{} action on a turn you don't move",
-   "{} extra turn{} each round",
-   "{} ground costs {} to enter",
-   "Crits on {}-20",
-   "Heals {} HP each round until doused"
+   "{} extra turn{} each round"
   ],
   "src/engine/save.ts": [
    "not a save file",
@@ -146,30 +143,21 @@
    "not this unit's turn",
    "already moved this turn",
    "already used its extra action: cannot move",
-   "rooted: cannot move",
    "tile not reachable"
   ],
   "src/rules/combat.ts": [
-   "Must not have moved",
    "no target chosen",
    "off the map",
    "out of range",
    "needs an enemy target",
    "needs an ally target",
-   "needs a unit target",
    "unknown unit \"{}\"",
    "the battle is over",
    "{} is knocked out",
    "it is not {}'s turn",
    "{} already acted this turn",
-   "{} places no terrain zone",
-   "{} cannot be used",
    "no {} left",
    "no such target",
-   "{} is poured on an enemy",
-   "the target must be adjacent",
-   "{} is gone",
-   "{} has nothing to douse",
    "items can only be used on allies",
    "the target must be adjacent",
    "{} is gone",
@@ -183,27 +171,18 @@
    "no effect",
    ", knocked out",
    "unknown unit",
-   "{} resists {}: {} instead",
    "cancelled by the save",
    " (back on their feet)",
-   "{} is revealed!",
    " (no targets).",
    ": places {} for {} turns.",
    "{} for {} turns",
-   "{} pours {} over {}.",
    " (back on their feet)",
    " (no targets)",
    " {} is {} for {}.",
    " Reinforcements arrive!"
   ],
-  "src/rules/outcome.ts": [
-   " (no damage taken)"
-  ],
   "src/rules/roll.ts": [
    " NAT {} CRIT"
-  ],
-  "src/rules/zones.ts": [
-   "cancelled by the save"
   ],
   "src/ui/domOverlay.ts": [
    "Save code",

@@ -218,15 +218,15 @@
       },
       {
         "do": "giveGear",
-        "gear": "pathfinder-boots"
+        "gear": "opening-ring"
       },
       {
         "do": "giveGear",
-        "gear": "amulet-of-purity"
+        "gear": "ward-charm"
       },
       {
         "do": "giveGear",
-        "gear": "keen-edge"
+        "gear": "stillfoot-charm"
       },
       {
         "do": "giveRune",

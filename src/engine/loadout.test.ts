@@ -10,7 +10,7 @@ import { newHeroProgress } from '../rules';
 beforeEach(() => {
   useTestEngine();
   session.party = [newHeroProgress('wren', 3), newHeroProgress('test-rogue', 3)];
-  session.gear = ['pathfinder-boots', 'amulet-of-purity'];
+  session.gear = ['opening-ring', 'ward-charm'];
   session.runes = ['rune-of-might', 'rune-of-might', 'rune-of-warding'];
 });
 
@@ -19,53 +19,53 @@ const rogue = () => session.party[1];
 
 describe('the blacksmith: gear', () => {
   it('equips from the pool and the piece leaves the pool', () => {
-    expect(equip(session, 'wren', 'gear', 'pathfinder-boots')).toEqual({ ok: true, returned: null, tookFrom: null });
-    expect(wren().gear).toBe('pathfinder-boots');
-    expect(session.gear).toEqual(['amulet-of-purity']);
+    expect(equip(session, 'wren', 'gear', 'opening-ring')).toEqual({ ok: true, returned: null, tookFrom: null });
+    expect(wren().gear).toBe('opening-ring');
+    expect(session.gear).toEqual(['ward-charm']);
   });
 
   it('swapping a piece sends the old one back to the pool', () => {
-    equip(session, 'wren', 'gear', 'pathfinder-boots');
-    const r = equip(session, 'wren', 'gear', 'amulet-of-purity');
-    expect(r).toEqual({ ok: true, returned: 'pathfinder-boots', tookFrom: null });
-    expect(wren().gear).toBe('amulet-of-purity');
-    expect(session.gear).toEqual(['pathfinder-boots']);
+    equip(session, 'wren', 'gear', 'opening-ring');
+    const r = equip(session, 'wren', 'gear', 'ward-charm');
+    expect(r).toEqual({ ok: true, returned: 'opening-ring', tookFrom: null });
+    expect(wren().gear).toBe('ward-charm');
+    expect(session.gear).toEqual(['opening-ring']);
   });
 
   it('unequips back to the pool, and says so when there is nothing to take off', () => {
-    equip(session, 'wren', 'gear', 'pathfinder-boots');
-    expect(unequip(session, 'wren', 'gear')).toBe('pathfinder-boots');
+    equip(session, 'wren', 'gear', 'opening-ring');
+    expect(unequip(session, 'wren', 'gear')).toBe('opening-ring');
     expect(wren().gear).toBeNull();
-    expect(session.gear).toContain('pathfinder-boots');
+    expect(session.gear).toContain('opening-ring');
     expect(unequip(session, 'wren', 'gear')).toBeNull();
   });
 
   it('gear is unique: equipping what another hero holds moves it, and the pool is untouched', () => {
-    equip(session, 'test-rogue', 'gear', 'pathfinder-boots');
-    expect(gearHolder(session, 'pathfinder-boots')?.id).toBe('test-rogue');
-    const r = equip(session, 'wren', 'gear', 'pathfinder-boots');
+    equip(session, 'test-rogue', 'gear', 'opening-ring');
+    expect(gearHolder(session, 'opening-ring')?.id).toBe('test-rogue');
+    const r = equip(session, 'wren', 'gear', 'opening-ring');
     expect(r).toEqual({ ok: true, returned: null, tookFrom: 'test-rogue' });
     expect(rogue().gear).toBeNull();
-    expect(wren().gear).toBe('pathfinder-boots');
-    expect(session.gear).toEqual(['amulet-of-purity']);
-    expect(session.party.filter((h) => h.gear === 'pathfinder-boots')).toHaveLength(1);
+    expect(wren().gear).toBe('opening-ring');
+    expect(session.gear).toEqual(['ward-charm']);
+    expect(session.party.filter((h) => h.gear === 'opening-ring')).toHaveLength(1);
   });
 
   it('refuses gear nobody owns, an unknown hero, and what the hero already wears', () => {
-    expect(equip(session, 'wren', 'gear', 'keen-edge').ok).toBe(false);
-    expect(equip(session, 'nobody', 'gear', 'pathfinder-boots').ok).toBe(false);
-    equip(session, 'wren', 'gear', 'pathfinder-boots');
-    expect(equip(session, 'wren', 'gear', 'pathfinder-boots').ok).toBe(false);
-    expect(session.gear).toEqual(['amulet-of-purity']);
+    expect(equip(session, 'wren', 'gear', 'mending-charm').ok).toBe(false);
+    expect(equip(session, 'nobody', 'gear', 'opening-ring').ok).toBe(false);
+    equip(session, 'wren', 'gear', 'opening-ring');
+    expect(equip(session, 'wren', 'gear', 'opening-ring').ok).toBe(false);
+    expect(session.gear).toEqual(['ward-charm']);
   });
 
   it('offers the pool first, then what other heroes hold, never the hero\'s own piece', () => {
-    equip(session, 'test-rogue', 'gear', 'amulet-of-purity');
+    equip(session, 'test-rogue', 'gear', 'ward-charm');
     expect(offers(session, 'wren', 'gear')).toEqual([
-      { id: 'pathfinder-boots', heldBy: null },
-      { id: 'amulet-of-purity', heldBy: 'test-rogue' },
+      { id: 'opening-ring', heldBy: null },
+      { id: 'ward-charm', heldBy: 'test-rogue' },
     ]);
-    expect(offers(session, 'test-rogue', 'gear')).toEqual([{ id: 'pathfinder-boots', heldBy: null }]);
+    expect(offers(session, 'test-rogue', 'gear')).toEqual([{ id: 'opening-ring', heldBy: null }]);
   });
 });
 
@@ -96,9 +96,7 @@ describe('the blacksmith: runes', () => {
 
 describe('what the windows say', () => {
   it('describes every trait kind in plain words', () => {
-    expect(gearEffects(getGear('pathfinder-boots'))).toEqual(['Rough ground costs 1 to enter']);
-    expect(gearEffects(getGear('amulet-of-purity'))).toEqual(['Immune: Poisoned']);
-    expect(traitText({ kind: 'crit-range', min: 19 })).toBe('Crits on 19-20');
+    expect(gearEffects(getGear('stillfoot-charm'))).toEqual(["+1 action on a turn you don't move"]);
     expect(traitText({ kind: 'extra-turn', slots: 1 })).toBe('1 extra turn each round');
     expect(traitText({ kind: 'extra-action-if-stationary', actions: 1 })).toBe("+1 action on a turn you don't move");
     expect(runeEffect(getRune('rune-of-might'))).toBe('+1 Attack');

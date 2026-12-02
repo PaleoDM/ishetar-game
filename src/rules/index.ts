@@ -36,7 +36,7 @@
  *   reachableTiles(state, unit) end-able tiles with cost;  reachable(...) Dijkstra map;  findPath(state, unit, to)
  *   unitMove(unit) (Slowed halves), landAt(state,x,y), terrainAt, manhattan, distanceField
  * Areas
- *   shapeTiles(dims, shape, caster, aim, length)   single, cross, diamond, square, line, cone, self
+ *   shapeTiles(dims, shape, caster, aim, length)   single, cross, square
  *   previewAbility(state, id, abilityId, aim) -> {tiles, unitIds, enemyIds, allyIds, valid, error}
  *   validTargets(state, id, abilityId) legal aim tiles;  validateAction(state, id, action) -> error|null
  * Actions
@@ -94,5 +94,4 @@ export * from './ai';
 export * from './drops';
 export * from './zones';
 export * from './waves';
-export * from './hidden';
 export * from './sim';

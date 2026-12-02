@@ -27,32 +27,34 @@ describe('the ability card', () => {
 
   it('shows a spell\'s save, and what a passed save leaves of its condition', () => {
     const lance = c.abilities['frost-lance'];
-    expect(rows(lance)).toMatchObject({ type: 'Spell', effect: '1d4+4 damage', save: 'Resilience vs Magic: half damage', conditions: 'Slowed 2 turns (none on a save): half Move' });
+    expect(rows(lance)).toMatchObject({ type: 'Spell Save', effect: '1d4+4 damage', save: 'Resilience vs Magic: half damage' });
+    expect(labels(lance)).not.toContain('Conditions'); // no condition, no Conditions row
     expect(rows(c.abilities['cinder-spit']).conditions).toBe('Burning 2 turns (half on a save): 2 damage a turn'); // a weak condition halves
-    expect(rows(c.abilities['test-stun-strike'])).toMatchObject({ type: 'Attack', save: 'On a hit: Resilience vs Magic', conditions: 'Held 1 turn (none on a save): loses its turns' });
+  });
+
+  it('labels every Type the way D-256 says: Attack, Spell Save, Heal, Buff, Debuff, Cleanse, Terrain, Special', () => {
+    const type = (a: AbilityDef) => rows(a).type;
+    expect(type(c.abilities.blade)).toBe('Attack');
+    expect(type(c.abilities['frost-lance'])).toBe('Spell Save');
+    expect(type(c.abilities['test-heal-word'])).toBe('Heal');
+    expect(type(c.abilities.guard)).toBe('Buff');
+    expect(type(c.abilities['test-expose'])).toBe('Debuff');
+    expect(type(c.abilities['test-restoration'])).toBe('Cleanse');
+    expect(type({ ...c.abilities['test-spike-growth'], roll: 'none', damage: undefined })).toBe('Terrain');
+    expect(type({ ...c.abilities.blade, roll: 'none' })).toBe('Special');
   });
 
   it('names an area by its shape and counts its squares from the rules\' shape code', () => {
-    expect(rows(c.abilities['flame-cross'])).toMatchObject({ target: 'Cross, 5 squares', note: 'Hits allies too' });
+    expect(rows(c.abilities['flame-cross'])).toMatchObject({ target: 'Cross, 5 squares' });
     expect(labels(c.abilities['flame-cross'])).toContain('Area');
-    expect(rows(c.abilities['test-sleep']).target).toBe('Square, 9 squares');
-    expect(shapeSize('diamond', 3)).toBe(13);
-  });
-
-  it('picks the damage step for the level, and says when it grows', () => {
-    const blade = c.abilities.blade;
-    expect(rows(blade, { level: 1 }).effect).toBe('1d8 damage, more at higher levels');
-    expect(rows(blade, { level: 6 }).effect).toBe('2d8 damage');
-  });
-
-  it('shows gates and what the user gains afterwards', () => {
-    expect(rows(c.abilities['test-deathblow'])).toMatchObject({ conditions: 'You: Exposed 1 turn: -2 Defense', note: "Only if you haven't moved; Needs Hidden" });
+    expect(rows(c.abilities['test-spike-growth']).target).toBe('Square, 9 squares');
+    expect(shapeSize('square', 3)).toBe(9);
   });
 
   it('reads new kinds of data without new text: a rolled duration, a saved duration, a condition that lasts until broken', () => {
-    const lance = c.abilities['frost-lance'];
-    const rolled = { ...lance, condition: { ...lance.condition!, turns: 3, turnsDice: { fixed: 0, count: 1, sides: 4 }, savedTurns: 1 } };
-    expect(rows(rolled).conditions).toBe('Slowed 1d4 turns (1 on a save): half Move');
+    const spit = c.abilities['cinder-spit'];
+    const rolled = { ...spit, condition: { ...spit.condition!, turns: 3, turnsDice: { fixed: 0, count: 1, sides: 4 }, savedTurns: 1 } };
+    expect(rows(rolled).conditions).toBe('Burning 1d4 turns (1 on a save): 2 damage a turn');
     const hide = c.abilities['test-hide'];
     const held = { ...hide, condition: { ...hide.condition!, turns: 99, untilBroken: true } };
     expect(rows(held)).toMatchObject({ conditions: 'Hidden until broken: +2 Defense', note: 'Ends when you attack' });
@@ -83,7 +85,7 @@ describe('the layout', () => {
   it('pairs Type with Cost and Range with the target when both fit, and keeps every run inside the card', () => {
     const m = abilityCard(c.abilities['frost-lance'], c, { pool: 'Mana' });
     const l = layoutCard(m, 236, { title: false });
-    const typeRun = l.runs.find((r) => r.text === 'Spell')!;
+    const typeRun = l.runs.find((r) => r.text === 'Spell Save')!;
     expect(l.runs.find((r) => r.text === '3 Mana')!.y).toBe(typeRun.y); // Type | Cost on one line
     for (const r of l.runs) expect(r.x + textW(r.text)).toBeLessThanOrEqual(236);
     const narrow = layoutCard(m, 140, { title: false });

@@ -108,8 +108,8 @@ const BUILDING_DOORS = ['door', 'doorTimber', 'doorPlank', 'doorHoly'];
 const FLOATING_CHECKED = new Set(['timber', 'plank', 'marble', 'doorTimber', 'doorPlank', 'doorHoly']);
 const BUILDING_CELLS = new Set([...BUILDING_ROOFS, ...BUILDING_WALLS, ...BUILDING_DOORS]);
 
-const BATTLE_ACTIONS = new Set<StoryAction['do']>(['say', 'ask', 'if', 'setFlag', 'clearFlag', 'setVar', 'addVar', 'giveItem', 'takeItem', 'spawnWave', 'defeatTag', 'applyCondition', 'reveal', 'appear', 'stage', 'wait', 'run']);
-const FIELD_ONLY_FORBIDDEN = new Set<StoryAction['do']>(['spawnWave', 'defeatTag', 'applyCondition', 'reveal', 'appear', 'stage']);
+const BATTLE_ACTIONS = new Set<StoryAction['do']>(['say', 'ask', 'if', 'setFlag', 'clearFlag', 'setVar', 'addVar', 'giveItem', 'takeItem', 'spawnWave', 'defeatTag', 'appear', 'stage', 'wait', 'run']);
+const FIELD_ONLY_FORBIDDEN = new Set<StoryAction['do']>(['spawnWave', 'defeatTag', 'appear', 'stage']);
 
 export function compileCampaign(folderId: string, files: CampaignFiles, catalogInput: unknown): CompileResult {
   const errors: string[] = [];
@@ -336,26 +336,17 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   const conditions: Campaign['conditions'] = {};
   for (const [id, { where, value: c }] of raw.conditions as Map<string, { where: string; value: Raw<typeof ConditionSchema> }>) {
     if (!(c.icon in art.icons)) artErr(`${where} icon`, `unknown icon art "${c.icon}"`);
-    for (const g of c.grantsImmunity) ref('conditions', g, `${where} grantsImmunity`, 'condition');
-    if (c.bossWeakensTo) ref('conditions', c.bossWeakensTo.id, `${where} bossWeakensTo`, 'condition');
-    if (c.moveTypeOverride) moveTypeRef(c.moveTypeOverride, `${where} moveTypeOverride`);
     if (c.dot && !(c.magnitude > 0)) err(`${where} magnitude`, 'a damage-over-time condition needs a magnitude above 0');
     if (Object.keys(c.shifts).length && !(c.magnitude > 0)) err(`${where} magnitude`, 'a stat-shift condition needs a magnitude above 0');
     const def: ConditionDef = {
       id, name: c.name, kind: c.kind, strength: c.strength, icon: c.icon, magnitude: c.magnitude, shifts: c.shifts,
-      grantsImmunity: c.grantsImmunity, bossWeakensTo: c.bossWeakensTo, aiValue: c.aiValue, description: c.description,
+      aiValue: c.aiValue, description: c.description,
     };
-    if (c.moveMultiplier !== undefined) def.moveMultiplier = c.moveMultiplier;
-    if (c.noMove) def.noMove = true;
     if (c.skipsTurn) def.skipsTurn = true;
     if (c.endsOnDamage) def.endsOnDamage = true;
     if (c.endsOnAttack) def.endsOnAttack = true;
     if (c.endsOnHit) def.endsOnHit = true;
     if (c.dot) def.dot = true;
-    if (c.bonusDamage) def.bonusDamage = parseDice(c.bonusDamage);
-    if (c.moveTypeOverride) def.moveTypeOverride = c.moveTypeOverride;
-    if (c.tempHp) def.tempHp = c.tempHp;
-    if (c.passesEnemies) def.passesEnemies = true;
     conditions[id] = def;
   }
   /** Turns written as a number or dice ("1d4+2"): the stand-in number (the average for dice) and the dice, if any. */
@@ -392,12 +383,11 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   for (const [id, { where, value: z }] of raw.zones as Map<string, { where: string; value: Raw<typeof ZoneSchema> }>) {
     if (!(z.overlay in art.overlays)) artErr(`${where} overlay`, `unknown overlay art "${z.overlay}"`);
     const def: ZoneDef = {
-      id, name: z.name, overlay: z.overlay, landDefense: z.landDefense, landResilience: z.landResilience,
+      id, name: z.name, overlay: z.overlay,
       extraMoveCost: z.extraMoveCost, groundOnly: z.groundOnly, save: z.save, affects: z.affects, aiAvoid: z.aiAvoid, description: z.description,
     };
     if (z.damageOnEnter) def.damageOnEnter = parseDice(z.damageOnEnter);
     if (z.damageAtTurnStart) def.damageAtTurnStart = parseDice(z.damageAtTurnStart);
-    if (z.condition) def.condition = rider(z.condition, `${where} condition`);
     zones[id] = def;
   }
 
@@ -405,68 +395,50 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   const abilities: Campaign['abilities'] = {};
   for (const [id, { where, value: a }] of raw.abilities as Map<string, { where: string; value: Raw<typeof AbilitySchema> }>) {
     if (a.fx !== 'none' && !(a.fx in art.fx)) artErr(`${where} fx`, `unknown fx art "${a.fx}"`);
-    if (a.verb === 'damage' && !a.damage && !a.damageByLevel) err(where, 'a damage ability needs damage or damageByLevel');
+    if (a.verb === 'damage' && !a.damage) err(where, 'a damage ability needs damage');
     if (a.verb === 'heal' && !a.heal) err(where, 'a heal ability needs heal');
-    if (a.verb === 'restore' && !a.restore && !a.cleanse) err(where, 'a restore ability needs restore or cleanse');
-    if (a.verb === 'terrain' && !a.zone) err(where, 'a terrain ability needs zone');
+    if (a.verb === 'restore' && !a.cleanse) err(where, 'a restore ability needs cleanse');
     if ((a.verb === 'buff' || a.verb === 'debuff') && !a.condition && !a.cleanse) err(where, `a ${a.verb} ability needs a condition (or a cleanse)`);
-    if (a.roll === 'attack-then-save' && !a.condition) err(`${where} roll`, 'an attack-then-save ability needs a condition rider (the save is what the rider waits on)');
-    if (a.target === 'self' && a.shape !== 'single' && a.shape !== 'self') warn(where, `target "self" with shape "${a.shape}" ignores the shape`);
+    if (a.target === 'self' && a.shape !== 'single') warn(where, `target "self" with shape "${a.shape}" ignores the shape`);
     if (a.zone) ref('zones', a.zone.id, `${where} zone`, 'zone');
     for (const c of a.cleanse?.ids ?? []) ref('conditions', c, `${where} cleanse.ids`, 'condition');
     for (const b of a.bonusDamage ?? []) ref('conditions', b.userHas, `${where} bonusDamage.userHas`, 'condition');
-    for (const c of a.gates.userHas ?? []) ref('conditions', c, `${where} gates.userHas`, 'condition');
     for (const c of a.gates.userLacks ?? []) ref('conditions', c, `${where} gates.userLacks`, 'condition');
-    for (const c of a.afterUse.userLoses) ref('conditions', c, `${where} afterUse.userLoses`, 'condition');
-    const byLevel = a.damageByLevel?.map((s) => ({ level: s.level, damage: parseDice(s.damage) }));
     const def: AbilityDef = {
       id, name: a.name, verb: a.verb, shape: a.shape, range: a.range, cost: a.cost, roll: a.roll, target: a.target,
       gates: { ...a.gates },
-      afterUse: { userGains: a.afterUse.userGains.map((r, i) => rider(r, `${where} afterUse.userGains[${i}]`)), userLoses: a.afterUse.userLoses },
       friendlyFire: a.friendlyFire, fx: a.fx, description: a.description,
     };
     if (a.damage) def.damage = parseDice(a.damage);
-    else if (byLevel?.length) def.damage = byLevel[0].damage;
-    if (byLevel) def.damageByLevel = byLevel;
     if (a.heal) def.heal = parseDice(a.heal);
     if (a.healPerLevel) {
       if (!a.heal) err(`${where} healPerLevel`, 'healPerLevel needs heal (the dice rolled once per level)');
       def.healPerLevel = { ...a.healPerLevel };
     }
-    if (a.restore) def.restore = parseDice(a.restore);
     if (a.condition) def.condition = rider(a.condition, `${where} condition`);
     if (a.cleanse) def.cleanse = { count: a.cleanse.count, kinds: a.cleanse.kinds, ...(a.cleanse.ids ? { ids: a.cleanse.ids } : {}) };
     if (a.zone) def.zone = { id: a.zone.id, ...turnsOf(a.zone.turns) };
     if (a.bonusDamage) def.bonusDamage = a.bonusDamage.map((b) => ({ userHas: b.userHas, damage: parseDice(b.damage) }));
-    if (a.reveals) def.reveals = true;
     abilities[id] = def;
   }
 
   // ---- traits --------------------------------------------------------------------------------
-  const traits = (list: TraitDef[], where: string): TraitDef[] => {
-    list.forEach((t, i) => {
-      if (t.kind === 'immune') for (const c of t.conditions) ref('conditions', c, `${where}[${i}] conditions`, 'condition');
-      if (t.kind === 'move-cost' && !kinds.has(t.terrainKind)) err(`${where}[${i}] terrainKind`, `unknown terrain kind "${t.terrainKind}"`);
-    });
-    return list.map((t) => ({ ...t }));
-  };
+  const traits = (list: TraitDef[]): TraitDef[] => list.map((t) => ({ ...t }));
 
   // ---- items, gear, runes --------------------------------------------------------------------
   const items: Campaign['items'] = {};
   for (const [id, { where, value: it }] of raw.items as Map<string, { where: string; value: Raw<typeof ItemSchema> }>) {
     for (const c of it.cleanse?.ids ?? []) ref('conditions', c, `${where} cleanse.ids`, 'condition');
-    if (it.douse && (it.heal || it.restoreMana || it.cleanse || it.condition || it.kind === 'key')) err(where, 'a douse item does nothing else, and cannot be a key item');
-    else if (it.kind !== 'key' && !it.douse && !it.heal && !it.restoreMana && !it.cleanse && !it.condition) err(where, 'a usable item needs heal, restoreMana, cleanse, condition or douse');
+    if (!it.heal && !it.restoreMana && !it.cleanse) err(where, 'an item needs heal, restoreMana or cleanse');
     items[id] = {
-      id, name: it.name, kind: it.kind, rarity: it.rarity, revives: it.revives, field: it.field, douse: it.douse, description: it.description,
+      id, name: it.name, rarity: it.rarity, revives: it.revives, description: it.description,
       ...(it.heal ? { heal: parseDice(it.heal) } : {}),
       ...(it.restoreMana ? { restoreMana: parseDice(it.restoreMana) } : {}),
       ...(it.cleanse ? { cleanse: { count: it.cleanse.count, kinds: it.cleanse.kinds, ...(it.cleanse.ids ? { ids: it.cleanse.ids } : {}) } } : {}),
-      ...(it.condition ? { condition: rider(it.condition, `${where} condition`) } : {}),
     };
   }
   const gear: Campaign['gear'] = {};
-  for (const [id, { where, value: g }] of raw.gear) gear[id] = { id, name: g.name, traits: traits(g.traits as TraitDef[], `${where} traits`), description: g.description };
+  for (const [id, { value: g }] of raw.gear) gear[id] = { id, name: g.name, traits: traits(g.traits as TraitDef[]), description: g.description };
   const runes: Campaign['runes'] = {};
   for (const [id, { value: r }] of raw.runes) runes[id] = { id, name: r.name, stat: r.stat, amount: r.amount, description: r.description };
 
@@ -484,7 +456,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     const def: HeroDef = {
       id, name: h.name, className: h.className, moveType: h.moveType, art: h.art, poolName: h.poolName,
       growth: h.growth.map((r) => ({ ...r })), learnset: h.learnset.map((l) => ({ level: l.level, abilityId: l.ability })),
-      traits: traits(h.traits as TraitDef[], `${where} traits`), guest: h.guest, description: h.description,
+      traits: traits(h.traits as TraitDef[]), guest: h.guest, description: h.description,
     };
     heroes[id] = def;
   }
@@ -497,12 +469,11 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     moveTypeRef(m.moveType, `${where} moveType`);
     charArt(m.art, `${where} art`, ['map', 'battle', 'face']);
     m.abilities.forEach((a, i) => ref('abilities', a, `${where} abilities[${i}]`, 'ability'));
-    m.immune.forEach((c, i) => ref('conditions', c, `${where} immune[${i}]`, 'condition'));
     if (m.drops) ref('drops', m.drops, `${where} drops`, 'drop table');
     const def: MonsterDef = {
       id, name: m.name, level: m.level, profile: m.profile, tier: m.tier, moveType: m.moveType, art: m.art,
-      stats: { ...m.stats }, abilities: m.abilities, immune: m.immune, traits: traits(m.traits as TraitDef[], `${where} traits`),
-      boss: m.boss, drops: m.drops, fleesAtZero: m.fleesAtZero, description: m.description,
+      stats: { ...m.stats }, abilities: m.abilities, traits: traits(m.traits as TraitDef[]),
+      boss: m.boss, drops: m.drops, description: m.description,
     };
     monsters[id] = def;
   }
@@ -555,12 +526,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     };
     e.heroStarts.forEach((p, i) => place(p, `hero start ${i + 1}`, `${where} heroStarts[${i}]`));
     if (e.guestStart) place(e.guestStart, 'guest start', `${where} guestStart`);
-    let awakeWarned = false;
     const enemy = (en: EncounterEnemy, where2: string): EncounterEnemy => {
-      if (en.awake !== undefined && !awakeWarned) {
-        awakeWarned = true;
-        warn(where2, 'awake is ignored (D-196)');
-      }
       if (en.offstage && !en.tag) err(where2, 'an offstage enemy needs a tag (the `appear` action names it)');
       ref('monsters', en.monster, `${where2} monster`, 'monster');
       place(en, en.monster, where2);
@@ -805,13 +771,6 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
             break;
           case 'appear':
             if (![...encs].some((e) => encounters[e]?.enemies.some((en) => en.offstage && en.tag === a.tag))) err(w2, `no offstage enemy tagged "${a.tag}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);
-            break;
-          case 'reveal':
-            if (![...encs].some((e) => encounterTags(e).has(a.tag))) err(w2, `no enemy tagged "${a.tag}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);
-            break;
-          case 'applyCondition':
-            if (![...encs].some((e) => encounterTags(e).has(a.tag))) err(w2, `no enemy tagged "${a.tag}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);
-            ref('conditions', a.condition, w2, 'condition');
             break;
           default:
             break;

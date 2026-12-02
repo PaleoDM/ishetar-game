@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { type ZoneDef, campaign } from '../campaign';
 import { useSliceCampaign } from '../campaign/testing';
-import { chooseAction, createRng, endTurn, landAt, moveUnit, reachableTiles, resolveAction, scriptedRng, startNextTurn, zoneDanger } from './index';
+import { chooseAction, createRng, endTurn, moveUnit, reachableTiles, resolveAction, scriptedRng, startNextTurn, zoneDanger } from './index';
 import { placeZone } from './zones';
 import { arena, ember, gloom, hero } from './testkit';
 import type { Unit } from './types';
@@ -15,12 +15,10 @@ const addZone = (over: Partial<ZoneDef> & { id: string }): ZoneDef => {
   const z: ZoneDef = {
     name: over.id,
     overlay: 'thorns',
-    landDefense: 0,
-    landResilience: 0,
     extraMoveCost: 0,
     groundOnly: true,
     save: false,
-    affects: 'all',
+    affects: 'enemies',
     aiAvoid: 0,
     description: 'test',
     ...over,
@@ -52,7 +50,6 @@ describe('placing a zone (5.3.7)', () => {
     expect(s.zones[0]).toMatchObject({ zoneId: 'thorns', casterId: 'wren', side: 'hero', magic: w.magic, turnsLeft: 3, fresh: true });
     expect(r.targets).toEqual([]);
     expect(r.summary).toContain('places Thorns for 3 turns');
-    expect(r.xp.map((x) => [x.amount, x.label])).toEqual([[5, 'zone'], [5, 'MP']]); // works 5, 4 MP is 8, capped at 10
     expect(w.mana).toBe(12 - 4);
   });
 
@@ -107,20 +104,7 @@ describe('zone lifetime (5.3.7)', () => {
   });
 });
 
-describe('zone land effect and movement cost (5.3.7)', () => {
-  it('uses the higher of the tile and the zone, capped at the land-effect cap', () => {
-    addZone({ id: 'test-dark', landDefense: 2, landResilience: 1 });
-    addZone({ id: 'test-huge', landDefense: 5 });
-    const w = hero('wren', 1, 1);
-    const s = arena([w, gloom('g', 9, 8)], 12, 9, { '5,4': 'forest', '2,2': 'holy' });
-    expect(landAt(s, 5, 4)).toEqual({ defense: 1, resilience: 0 });
-    placeZone(s, w, { id: 'test-dark', turns: 2 }, [{ x: 5, y: 4 }, { x: 2, y: 2 }], false);
-    expect(landAt(s, 5, 4)).toEqual({ defense: 2, resilience: 1 });
-    expect(landAt(s, 2, 2)).toEqual({ defense: 2, resilience: 1 });
-    placeZone(s, w, { id: 'test-huge', turns: 2 }, [{ x: 7, y: 7 }], false);
-    expect(landAt(s, 7, 7).defense).toBe(2); // capped
-  });
-
+describe('zone movement cost (5.3.7)', () => {
   it('entering a zone tile costs extra Move, except for flyers over a ground-only zone', () => {
     const w = hero('wren', 1, 4);
     const e = ember('e', 1, 5);
@@ -166,14 +150,13 @@ describe('entering a zone (5.3.7)', () => {
     expect(hit.zoneHits[0]).toMatchObject({ unitId: 'g', damage: 4 });
   });
 
-  it('with a save: half damage and a weakened condition on a pass, full on a fail', () => {
+  it('with a save: half damage on a pass, full on a fail', () => {
     addZone({
       id: 'test-fire',
       name: 'Fire',
       affects: 'enemies',
       save: true,
       damageOnEnter: { fixed: 4, count: 0, sides: 0 },
-      condition: { id: 'burning', turns: 2 },
     });
     const w = hero('wren', 1, 4);
     const make = () => {
@@ -186,11 +169,9 @@ describe('entering a zone (5.3.7)', () => {
     const pass = make();
     const p = moveUnit(pass.s, 'g', { x: 3, y: 6 }, scriptedRng([20]));
     expect(p.zoneHits[0]).toMatchObject({ outcome: 'saved', damage: 2 });
-    expect(pass.g.conditions).toEqual([{ id: 'burning', turns: 1, magnitude: 2 }]);
     const fail = make();
     const f = moveUnit(fail.s, 'g', { x: 3, y: 6 }, scriptedRng([1]));
     expect(f.zoneHits[0]).toMatchObject({ outcome: 'fail', damage: 4 });
-    expect(fail.g.conditions).toEqual([{ id: 'burning', turns: 2, magnitude: 2 }]);
     expect(f.zoneHits[0].roll?.targetNumber).toBe(w.magic); // the caster Magic when cast
   });
 
@@ -208,21 +189,11 @@ describe('entering a zone (5.3.7)', () => {
     expect(s.outcome).toBe('victory');
   });
 
-  it('damage from a zone ends Asleep on the victim', () => {
-    const w = hero('wren', 1, 1);
-    const g = gloom('g', 1, 6);
-    const s = arena([w, g]);
-    placeZone(s, w, { id: 'thorns', turns: 3 }, [{ x: 2, y: 6 }], false);
-    // Asleep units do not walk, but a push or a story move can still carry one in; the rule is simply damage ends it.
-    g.conditions.push({ id: 'asleep', turns: 2, magnitude: 0 });
-    const r = moveUnit(s, 'g', { x: 2, y: 6 }, scriptedRng([2]));
-    expect(r.zoneHits[0].conditionsEnded).toEqual(['asleep']);
-  });
 });
 
 describe('a unit starting its turn inside a zone (5.3.7)', () => {
-  it('takes the turn-start damage and condition, as a zone event', () => {
-    addZone({ id: 'test-burn', name: 'Brazier', damageAtTurnStart: { fixed: 3, count: 0, sides: 0 }, condition: { id: 'slowed', turns: 2 } });
+  it('takes the turn-start damage, as a zone event', () => {
+    addZone({ id: 'test-burn', name: 'Brazier', damageAtTurnStart: { fixed: 3, count: 0, sides: 0 } });
     const w = hero('wren', 5, 5);
     const g = gloom('g', 9, 8);
     const s = arena([w, g]);
@@ -231,7 +202,6 @@ describe('a unit starting its turn inside a zone (5.3.7)', () => {
     const t = startNextTurn(s, scriptedRng([20, 1]));
     expect(t.unitId).toBe('wren');
     expect(t.events.find((e) => e.type === 'zone')).toMatchObject({ unitId: 'wren', zoneId: 'test-burn', result: { damage: 3, hpBefore: hp, hpAfter: hp - 3 } });
-    expect(w.conditions.map((c) => c.id)).toEqual(['slowed']);
   });
 
   it('a zone that knocks the unit out ends its turn (and can end the battle)', () => {

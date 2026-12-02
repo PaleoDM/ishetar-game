@@ -2,16 +2,16 @@ import { type ZoneDef, getZone } from '../campaign';
 import { type DiceSpec, rollDice } from './dice';
 import { landAt } from './grid';
 import { applyDamage, blankTarget, condName } from './outcome';
-import { type TimingRoll, halfDamage, rollRiderMagnitude, rollRiderTurns, rollSaveAgainst } from './roll';
+import { type TimingRoll, halfDamage, rollSaveAgainst } from './roll';
 import type { Rng } from './rng';
 import type { BattleState, LevelUpInfo, Point, TargetResult, TurnEvent, Unit, XpAward, ZoneInstance } from './types';
-import { applyPlanned, effectiveStat, planCondition, unitMoveType } from './units';
+import { effectiveStat } from './units';
 import { killXp, recordContribution, settleAwards } from './xp';
 
 /**
- * TERRAIN ZONES (verb 'terrain', power-curve 9). A zone is placed on the tiles of an ability's shape.
- * It lasts a few of its caster's turns, changes the land effect and the cost of entering its tiles
- * (see grid.ts), and can hurt or afflict whoever it `affects`: once per move that enters it, and
+ * TERRAIN ZONES (Entangle). A zone is placed on the tiles of an ability's shape.
+ * It lasts a few of its caster's turns, adds to the cost of entering its tiles (see grid.ts),
+ * and can hurt whoever it `affects`: once per move that enters it, and
  * at the start of the turn of a unit standing inside. Zone damage is credited to the caster.
  */
 
@@ -51,8 +51,7 @@ export function placeZone(s: BattleState, caster: Unit, zone: { id: string; turn
 
 /** Whether the zone's harmful effects reach this unit (`affects` is relative to the caster's side). */
 export function zoneAffects(zone: ZoneInstance, def: ZoneDef, u: Unit): boolean {
-  if (def.groundOnly && unitMoveType(u) === 'flying') return false;
-  if (def.affects === 'all') return true;
+  if (def.groundOnly && u.moveType === 'flying') return false;
   return def.affects === 'allies' ? u.side === zone.side : u.side !== zone.side;
 }
 
@@ -90,9 +89,9 @@ export function tickOrphanZones(s: BattleState): TurnEvent[] {
   return events;
 }
 
-/** One zone effect on one unit: save if the zone allows one, damage, condition, credit to the caster. */
+/** One zone effect on one unit: save if the zone allows one, damage, credit to the caster. */
 function strike(s: BattleState, zone: ZoneInstance, def: ZoneDef, u: Unit, spec: DiceSpec | undefined, rng: Rng): ZoneStrike | null {
-  if (!spec && !def.condition) return null;
+  if (!spec) return null;
   const caster = s.units.find((v) => v.id === zone.casterId) ?? u;
   const t = blankTarget(u, caster);
   t.friendlyFire = false;
@@ -106,26 +105,11 @@ function strike(s: BattleState, zone: ZoneInstance, def: ZoneDef, u: Unit, spec:
     t.outcome = passed ? 'saved' : 'fail';
   }
   const newlyDown: Unit[] = [];
-  if (spec) {
-    const rolled = rollDice(spec, rng);
-    t.diceRolls = rolled.rolls;
-    t.damage = passed ? halfDamage(Math.max(1, rolled.total)) : Math.max(1, rolled.total);
-    t.lines.push(`${def.name}: ${t.damage} damage`);
-    applyDamage(u, t.damage, t, newlyDown);
-  }
-  const rider = def.condition;
-  if (rider && !u.knockedOut) {
-    const rt = rollRiderTurns(rng, rider, passed);
-    const plan = planCondition(u, rider.id, rt.turns, rollRiderMagnitude(rng, rider, caster.level).magnitude);
-    if (plan.landed && applyPlanned(u, plan.landed, s.turn?.unitId === u.id)) {
-      t.conditionsApplied.push({ id: plan.landed.id, turns: plan.landed.turns });
-      t.lines.push(`${u.name} is ${condName(plan.landed.id)} for ${plan.landed.turns}`);
-    }
-    if (plan.cancelled) {
-      t.conditionsCancelled.push(plan.cancelled);
-      t.lines.push(`${condName(plan.cancelled)} ${plan.reason === 'immune' ? 'resisted (immune)' : plan.reason === 'resolve' ? 'resisted (resolve)' : 'cancelled by the save'}`);
-    }
-  }
+  const rolled = rollDice(spec, rng);
+  t.diceRolls = rolled.rolls;
+  t.damage = passed ? halfDamage(Math.max(1, rolled.total)) : Math.max(1, rolled.total);
+  t.lines.push(`${def.name}: ${t.damage} damage`);
+  applyDamage(u, t.damage, t, newlyDown);
   for (const c of t.conditionsEnded) t.lines.push(`${condName(c)} ends`);
 
   // A zone's hit is not a hero's action, so it earns no action XP (D-207); it does count as helping, for the kill bonus.
@@ -175,7 +159,7 @@ export function zoneDanger(s: BattleState, u: Unit, dest: Point): number {
   let total = 0;
   for (const zone of s.zones) {
     const def = getZone(zone.zoneId);
-    if (!def.damageOnEnter && !def.damageAtTurnStart && !def.condition) continue;
+    if (!def.damageOnEnter && !def.damageAtTurnStart) continue;
     if (onTile(zone.tiles, dest) && zoneAffects(zone, def, u)) total += def.aiAvoid;
   }
   return total;

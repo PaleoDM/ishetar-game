@@ -629,7 +629,7 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
       }
     };
     for (const e of c.events) if (e.id.startsWith('c1-')) walk(e.actions);
-    expect(given.filter((id) => c.items[id]?.kind === 'key')).toEqual([]);
+    for (const id of given) expect(c.items[id].heal ?? c.items[id].restoreMana ?? c.items[id].cleanse, id).toBeDefined();
     expect(c.items['hound-heart']).toBeUndefined();
   });
 

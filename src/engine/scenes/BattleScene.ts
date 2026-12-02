@@ -21,9 +21,6 @@ import {
   chooseAction,
   concludeBattle,
   createBattle,
-  conditionTag,
-  isConcealed,
-  revealTag,
   createRng,
   defeatTag,
   findPath,
@@ -62,6 +59,7 @@ import { textOf } from '../text';
 import type { UiLine } from '../story/lines';
 import { heroInfoLine } from '../battle/infoLine';
 import { StoryRunner, type StoryHost, type TriggerEvent } from '../story/runner';
+import { SETTINGS_MENU_WIDTH, openSettingsMenu } from './settingsMenu';
 import { CUTSCENE_DONE, SceneKey } from './keys';
 import type { FieldData } from './FieldScene';
 
@@ -100,8 +98,11 @@ type Mode = 'busy' | 'menu' | 'move' | 'aim' | 'itemTarget' | 'look';
 const tilePx = (x: number) => x * TILE;
 const tilePy = (y: number) => GRID_Y + y * TILE;
 
-/** The hero's battle menu. `leave` is the practice fight's only (D-240); `autowin` is dev mode's (Q-32). */
-type CommandId = 'move' | 'ability' | 'item' | 'wait' | 'look' | 'leave' | 'autowin';
+/** How long the cursor and camera stay on an enemy that holds its ground and does nothing (D-257). */
+const HOLD_VISIT_MS = 500;
+
+/** The hero's battle menu. `settings` is D-255's; `leave` is the practice fight's only (D-240); `autowin` is dev mode's (Q-32). */
+type CommandId = 'move' | 'ability' | 'item' | 'wait' | 'look' | 'settings' | 'leave' | 'autowin';
 
 export class BattleScene extends Phaser.Scene implements StoryHost {
   private params!: BattleParams;
@@ -122,8 +123,6 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   readonly battle = {
     spawnWave: (wave: string) => this.storySpawnWave(wave),
     defeatTag: (tag: string) => this.storyDefeatTag(tag),
-    applyCondition: (tag: string, condition: string, turns: number) => this.storyApplyCondition(tag, condition, turns),
-    reveal: (tag: string) => this.storyReveal(tag),
     appear: (tag: string, ms?: number) => this.storyAppear(tag, ms),
     stage: (moves: StageMove[]) => this.storyStage(moves),
   };
@@ -362,7 +361,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   /** Put a unit's sprite on a tile (lying down and grey when knocked out). */
   private place(v: UnitView, x: number, y: number): void {
     const u = v.unit;
-    v.sprite.setVisible(!u.fled && !isConcealed(this.state, u) && !this.offstage.has(u.id));
+    v.sprite.setVisible(!u.fled && !this.offstage.has(u.id));
     if (u.knockedOut) {
       v.sprite.setOrigin(0.5, 0.5).setPosition(tilePx(x) + HALF, tilePy(y) + HALF + 1).setAngle(90).setTint(0x707078).setAlpha(0.85).setDepth(tilePy(y) + 1);
       v.sprite.setFrame(mapFrameIndex('down0'));
@@ -443,7 +442,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const g = this.hpGfx;
     g.clear();
     for (const v of this.views.values()) {
-      if (v.unit.knockedOut || v.unit.fled || isConcealed(this.state, v.unit) || this.offstage.has(v.unit.id) || v.sprite.alpha < 0.99) continue;
+      if (v.unit.knockedOut || v.unit.fled || this.offstage.has(v.unit.id) || v.sprite.alpha < 0.99) continue;
       const barW = TILE - 2;
       const left = Math.round(v.sprite.x) - barW / 2;
       const top = Math.round(v.sprite.y) + (this.isFlyer(v.unit) ? FLYER_LIFT : 0) - 2;
@@ -466,13 +465,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const st = this.state;
     const turnOrder = st.order.map((id, i) => {
       const u = st.units.find((v) => v.id === id) as Unit;
-      const concealed = isConcealed(st, u);
       return {
         id,
-        name: concealed ? '???' : u.name,
+        name: u.name,
         portraitKey: faceKey(unitArt(u.kind, u.defId)),
         spriteKey: mapKey(unitArt(u.kind, u.defId)), // the strip cuts the unit's own face from its map sprite (note 13)
-        ...(concealed ? { concealed: true } : {}),
         side: u.side === 'hero' ? ('hero' as const) : ('monster' as const),
         knockedOut: u.knockedOut,
         // By position, not by id: a unit with the extra-turn trait is in the order more than once.
@@ -513,7 +510,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   }
 
   private subjectAt(p: Point): Unit | undefined {
-    const seen = this.state.units.filter((u) => !isConcealed(this.state, u));
+    const seen = this.state.units;
     return seen.find((u) => u.x === p.x && u.y === p.y && !u.knockedOut) ?? seen.find((u) => u.x === p.x && u.y === p.y);
   }
 
@@ -990,14 +987,6 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
           await this.sayText(textOf('battle.round', { round: e.round }));
           await this.story({ on: 'round', encounter: this.encounterId, round: e.round });
           break;
-        case 'regen':
-          if (view) {
-            this.setCursor(view.unit.x, view.unit.y);
-            view.hp = e.hpAfter;
-            this.sync(view);
-            await this.sayText(textOf('battle.regen', { name: view.unit.name, healed: e.healed }));
-          }
-          break;
         case 'dot':
           if (view) {
             this.setCursor(view.unit.x, view.unit.y);
@@ -1083,10 +1072,6 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       this.syncAll();
       await this.sayText(textOf('battle.reinforcements'));
     }
-    if (r.revealed?.length) {
-      this.syncAll();
-      await this.sayText(r.revealed.length > 1 ? textOf('battle.revealed-many') : textOf('battle.revealed', { name: this.nameOf(r.revealed[0]) }));
-    }
     await this.unitsDown(r.knockedOut);
     return r;
   }
@@ -1170,6 +1155,12 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       if (this.params.ai) this.showDebug(u, choice);
       if (choice.idle || (!choice.moveTo && choice.action.type !== 'ability')) {
         this.hideDebug();
+        // A holding enemy's turn is shown (D-257): the cursor and camera visit it for about half a second, with no message and
+        // no press, so the turn order reads true (the original spent about a second a turn).
+        if (step === 0 && !u.knockedOut) {
+          await this.setCursor(u.x, u.y);
+          await this.delay(HOLD_VISIT_MS);
+        }
         break;
       }
       const v = this.views.get(u.id) as UnitView;
@@ -1315,6 +1306,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     }
     entries.push({ id: 'wait', item: { label: textOf('battle.cmd.wait'), ...key('wait') } });
     entries.push({ id: 'look', item: { label: textOf('battle.cmd.look'), ...key('menuToggle') } }); // free the cursor to look around the map (note 49)
+    entries.push({ id: 'settings', item: { label: textOf('battle.cmd.settings') } }); // the field menu's settings, mid-fight (D-255)
     if (campaign().encounters[this.encounterId].practice) entries.push({ id: 'leave', item: { label: textOf('battle.cmd.leave') } }); // the training arena (D-240)
     if (devWinEnabled(this.params.debug)) entries.push({ id: 'autowin', item: { label: textOf('battle.cmd.autowin') } }); // dev mode only (Q-32)
     this.cmdIds = entries.map((e) => e.id);
@@ -1331,6 +1323,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const u = this.heroUnit as Unit;
     this.cmdIndex = index;
     if (id === 'look') return this.beginLook();
+    if (id === 'settings') return this.openBattleSettings(index);
     void this.snapBack(); // a command is chosen: the camera goes back to the acting unit
     if (id === 'autowin') {
       if (!devWinEnabled(this.params.debug)) return;
@@ -1532,6 +1525,13 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.drawOverlays();
   }
 
+  /** The same settings list as the field menu (D-255). Changes apply at once; B goes back to the command menu. */
+  private openBattleSettings(index: number): void {
+    this.closeMenu();
+    this.mode = 'busy';
+    openSettingsMenu(this, Math.floor((NATIVE_WIDTH - SETTINGS_MENU_WIDTH) / 2), GRID_Y + 4, () => this.openCommand(index));
+  }
+
   private openItems(index: number): void {
     this.closeMenu();
     const ids = Object.keys(this.state.bag).filter((k) => this.state.bag[k] > 0);
@@ -1547,17 +1547,12 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const u = this.heroUnit as Unit;
     this.closeMenu();
     this.pendingItem = itemId;
-    const douse = getItem(itemId).douse; // holy water: poured on an adjacent enemy that regenerates
     this.itemTiles = this.state.units
-      .filter((v) =>
-        douse
-          ? v.side === 'enemy' && !v.knockedOut && !v.fled && !v.doused && Math.abs(v.x - u.x) + Math.abs(v.y - u.y) === 1 && v.traits.some((t) => t.kind === 'regenerate')
-          : v.side === 'hero' && (v.id === u.id || Math.abs(v.x - u.x) + Math.abs(v.y - u.y) === 1),
-      )
+      .filter((v) => v.side === 'hero' && (v.id === u.id || Math.abs(v.x - u.x) + Math.abs(v.y - u.y) === 1))
       .map((v) => ({ x: v.x, y: v.y }));
     this.drawOverlays();
     this.mode = 'itemTarget';
-    this.setHelp(textOf(douse ? 'battle.hint.douse' : 'battle.hint.item'));
+    this.setHelp(textOf('battle.hint.item'));
     this.setCursor(u.x, u.y);
   }
 
@@ -1716,7 +1711,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       this.runHeroAction(() => this.perform(u.id, { type: 'ability', abilityId: aid, target: aim }), () => this.updateAimPreview());
     } else if (this.mode === 'itemTarget') {
       const target = this.subjectAt(this.cur);
-      if (!at(this.itemTiles) || !target || !this.pendingItem) return this.flashMsg(textOf(this.pendingItem && getItem(this.pendingItem).douse ? 'battle.hint.douse' : 'battle.hint.item'));
+      if (!at(this.itemTiles) || !target || !this.pendingItem) return this.flashMsg(textOf('battle.hint.item'));
       const item = this.pendingItem;
       this.runHeroAction(() => this.perform(u.id, { type: 'item', itemId: item, targetId: target.id }), () => undefined);
     }
@@ -1881,13 +1876,6 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.syncAll();
   }
 
-  private async storyReveal(tag: string): Promise<void> {
-    const ids = revealTag(this.state, tag);
-    if (!ids.length) return;
-    this.syncAll();
-    for (const id of ids) await this.sayText(textOf('battle.revealed', { name: this.nameOf(id) }));
-  }
-
   /** The `stage` action: every move starts together; resolves when the slowest ends. The camera first frames where the actors are and where they go. */
   private async storyStage(moves: StageMove[]): Promise<void> {
     const actors = moves.map((m) => ({ m, a: this.stageActor(m.actor) }));
@@ -1959,13 +1947,6 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   private faceActor(a: NonNullable<ReturnType<BattleScene['stageActor']>>, dir: Direction): void {
     if (a.view) a.view.facing = dir;
     a.sprite.setFrame(mapFrameIndex(`${dir}0` as MapFrame));
-  }
-
-  private async storyApplyCondition(tag: string, condition: string, turns: number): Promise<void> {
-    const ids = conditionTag(this.state, tag, condition, turns);
-    if (!ids.length) return;
-    this.syncAll();
-    for (const id of ids) await this.sayText(textOf('battle.cond-now', { name: this.nameOf(id), condition: getCondition(condition).name }));
   }
 
   private async storyDefeatTag(tag: string): Promise<void> {

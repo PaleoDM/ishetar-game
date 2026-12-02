@@ -1,15 +1,16 @@
 // npm run verify: the one-command gate. Every agent runs it before calling work finished; unattended overnight
 // runs use it as the pass/fail. No human, no visible browser: headless Chromium on a fake clock, battles in Node.
 //
-//   npm run verify                         everything (static, balance, power-curve report, screenshots)
+//   npm run verify                         everything (static, balance, the pacing report, screenshots)
 //   npm run verify -- --quick              static only (typecheck, tests, validate-content, the Combat Guide's staleness check)
 //   npm run verify -- --update-baselines   accept the current screenshots as the new baselines (also: npm run baselines)
 //   --head                                 run the gate against a clean copy of HEAD (a temporary git worktree), so other
 //                                          agents' uncommitted files cannot fail it. Use this for per-item checks. Also: npm run verify:head
-//   --only static|balance|abilities|powercurve|pacing|screens   run just those steps (comma list)
+//   --only static|balance|pacing|screens   run just those steps (comma list)
 //   --campaign <id>                        balance: one campaign folder only
-// Exit code 1 on any gated failure: static, balance targets, screenshots. The power-curve report never fails the
-// gate by its numbers (it is a report), only by crashing.
+// Exit code 1 on any gated failure: static, balance targets, screenshots. The pacing report never fails the gate by its
+// numbers (it is a report), only by crashing. (The ability-budget and power-curve reports were retired on 2026-12-02: they
+// priced the PM's power-curve guide, which D-208 and D-237 replaced, with rules D-260 removed.)
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -76,15 +77,7 @@ async function staticStep() {
   return { ok: subs.every((x) => x.ok), subs, lines };
 }
 
-// ---- 2b. ability budgets ---------------------------------------------------------------------------------------------
-async function abilitiesStep() {
-  const { runAbilityChecks, formatAbilityChecks, markdown } = await import('./balance/abilities.mjs');
-  const res = await runAbilityChecks();
-  writeFileSync(join(OUT, 'ability-budgets.md'), markdown(res));
-  return { ok: res.ok, res, lines: [formatAbilityChecks(res), '      report: qa/out/ability-budgets.md'] };
-}
-
-// ---- 2 and 3. balance and power-curve ------------------------------------------------------------------------------
+// ---- 2 and 3. balance and pacing ------------------------------------------------------------------------------------
 let pool = null;
 const getPool = () => (pool ??= new BattlePool());
 
@@ -93,12 +86,6 @@ async function balanceStep() {
   const res = await runBalance({ pool: getPool(), campaigns: arg('--campaign') ? [arg('--campaign')] : undefined });
   const lines = formatBalance(res).split('\n').map((l) => `    ${l}`);
   return { ok: res.ok, res, lines };
-}
-
-async function powerCurveStep() {
-  const { runPowerCurve } = await import('./balance/powercurve.mjs');
-  const o = await runPowerCurve({ pool: getPool() });
-  return { ok: true, headline: o.headline, report: 'qa/out/power-curve-measurements.md', lines: [`      ${o.headline}`, '      report: qa/out/power-curve-measurements.md (a report, not a gate)'] };
 }
 
 async function pacingStep() {
@@ -126,9 +113,6 @@ mkdirSync(OUT, { recursive: true });
 try {
   if (want('static')) await timed('static', 'Static: typecheck, test, validate-content', true, staticStep);
   if (want('balance')) await timed('balance', 'Balance: seeded battles vs targets', true, balanceStep);
-  // Report only since D-208: the heroes' abilities are the user's original ones, not the power-curve budgets this step prices.
-  if (want('abilities')) await timed('abilities', 'Abilities: budgets and hit/save odds (content/ishetar)', false, abilitiesStep);
-  if (want('powercurve')) await timed('powercurve', 'Power-curve measurements (report)', false, powerCurveStep);
   // Report only (D-200): the Chapter 1 battles in order with the party carried through, the levels after each (D-207).
   if (want('pacing')) await timed('pacing', 'Chapter 1 pacing (report)', false, pacingStep);
   if (pool) await pool.close();
@@ -153,7 +137,6 @@ if (failed.length) {
     md.push(`### ${s.title}`, '');
     if (s.error) md.push(`The step crashed: \`${s.error.split('\n')[0]}\``, '');
     if (s.subs) for (const x of s.subs.filter((y) => !y.ok)) md.push(`- \`npm run ${x.name}\` failed. Full output: \`${x.log}\`. Last lines:`, '', '```', ...x.tail.slice(-10), '```', '');
-    if (s.id === 'abilities') for (const p of s.res?.problems ?? []) md.push(`- ${p} (report: qa/out/ability-budgets.md)`);
     if (s.id === 'balance') {
       for (const e of s.res?.errors ?? []) md.push(`- ${e}`);
       for (const c of s.res?.campaigns ?? []) for (const r of c.encounters.filter((e) => e.status === 'fail')) md.push(`- **${c.id}/${r.id}**: ${r.problems.join('; ')} (n = ${r.summary.n}; targets in qa/balance/targets.json)`);
@@ -183,8 +166,6 @@ if (bal) {
   }
   md.push('');
 }
-const pc = steps.find((s) => s.id === 'powercurve');
-if (pc?.headline) md.push('## Power-curve measurements (report, not a gate)', '', pc.headline + '.', '', `Full report: \`${pc.report}\`.`, '');
 const pace = steps.find((s) => s.id === 'pacing');
 if (pace?.headline) md.push('## Chapter 1 pacing (report, not a gate)', '', pace.headline + '.', '', `Full report: \`${pace.report}\`.`, '');
 const sc = steps.find((s) => s.id === 'screens')?.res;

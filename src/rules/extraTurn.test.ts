@@ -1,5 +1,5 @@
-// Building block: the `extra-turn` trait (power-curve 15.2, D-083). A unit with it gets extra initiative slots, each
-// rolled separately, so a boss acts more than once a round; conditions, burns, zones and resolve count once per round.
+// Building block: the `extra-turn` trait (D-083). A unit with it gets extra initiative slots, each rolled separately, so a boss
+// acts more than once a round. Burns and zones count once per round; a condition turn is one full round of its turns (D-258).
 import { describe, expect, it } from 'vitest';
 import { applyCondition, createRng, endTurn, scriptedRng, startNextTurn, startRound } from './index';
 import { arena, gloom, hero, twin } from './testkit';
@@ -76,38 +76,64 @@ describe('extra-turn trait', () => {
     expect(s.turn?.actions).toBe(0); // each turn has its own action budget
   });
 
-  it('counts conditions, burns and resolve once per round, on the first turn only', () => {
+  it('burns once per round, on the first turn only, and counts a condition turn over a full round of its turns (D-258)', () => {
     const w = hero('wren', 1, 1);
     const t = twin('t', 8, 5);
     const s = arena([w, t]);
     flat(s);
     applyCondition(t, 'burning', 3, false, 2);
-    applyCondition(t, 'slowed', 2, false);
+    applyCondition(t, 'exposed', 2, false);
     t.conditions.forEach((c) => delete c.fresh);
     const hp = t.hp;
     const rng = scriptedRng([10, 20, 5]);
     startNextTurn(s, rng); // t, turn 1: burns
     expect(t.hp).toBe(hp - 2);
-    startNextTurn(s, rng); // ends t's first turn: one tick. wren next
-    expect(t.conditions.map((c) => [c.id, c.turns])).toEqual([['burning', 2], ['slowed', 1]]);
+    startNextTurn(s, rng); // ends t's first turn: half a round of its turns, so nothing counts down yet. wren next
+    expect(t.conditions.map((c) => [c.id, c.turns])).toEqual([['burning', 3], ['exposed', 2]]);
     startNextTurn(s, rng); // t's extra turn: no second burn
     expect(t.hp).toBe(hp - 2);
     expect(s.turn?.extra).toBe(true);
-    const events = endTurn(s); // ends the extra turn: nothing ticks
+    const events = endTurn(s); // ends the extra turn: a full round of its turns, so each counts down once
     expect(events).toEqual([]);
-    expect(t.conditions.map((c) => [c.id, c.turns])).toEqual([['burning', 2], ['slowed', 1]]);
+    expect(t.conditions.map((c) => [c.id, c.turns])).toEqual([['burning', 2], ['exposed', 1]]);
   });
 
-  it('a sleeping holder is skipped, and a knocked-out one loses its later slot', () => {
+  it('Held 1 covers the next two turns of a two-turn unit, wherever they fall (D-258, Hold on Vessan)', () => {
+    // Both of the twin's turns come after the caster's: both are skipped, and it is free in the next round.
+    const s = arena([hero('wren', 1, 1), twin('t', 8, 5)]);
+    flat(s);
+    const rng = scriptedRng([20, 10, 5, 20, 10, 5]); // wren, t, t each round
+    expect(startNextTurn(s, rng).unitId).toBe('wren');
+    applyCondition(s.units[1], 'held', 1, false);
+    const next = startNextTurn(s, rng);
+    expect(next.events.filter((e) => e.type === 'skipped' && e.unitId === 't')).toHaveLength(2);
+    expect(next.unitId).toBe('wren');
+    expect(s.units[1].conditions).toEqual([]);
+    expect(startNextTurn(s, rng).unitId).toBe('t');
+    // The twin's turns fall either side of the caster's: its later turn this round and its first next round are skipped.
+    const s2 = arena([hero('wren', 1, 1), twin('t', 8, 5)]);
+    flat(s2);
+    const r2 = scriptedRng([10, 20, 5, 10, 20, 5]); // t, wren, t each round
+    expect(startNextTurn(s2, r2).unitId).toBe('t');
+    expect(startNextTurn(s2, r2).unitId).toBe('wren');
+    applyCondition(s2.units[1], 'held', 1, false);
+    const a = startNextTurn(s2, r2);
+    expect(a.events.filter((e) => e.type === 'skipped' && e.unitId === 't')).toHaveLength(2);
+    expect(a.unitId).toBe('wren');
+    expect(startNextTurn(s2, r2).unitId).toBe('t');
+    expect(s2.turn?.extra).toBe(true);
+  });
+
+  it('a Held holder is skipped, and a knocked-out one loses its later slot', () => {
     const w = hero('wren', 1, 1);
     const t = twin('t', 8, 5);
     const s = arena([w, t]);
     flat(s);
-    applyCondition(t, 'asleep', 3, false);
+    applyCondition(t, 'held', 3, false);
     t.conditions.forEach((c) => delete c.fresh);
     const rng = scriptedRng([10, 20, 5, 30, 30, 30]);
     const first = startNextTurn(s, rng);
-    expect(first.unitId).toBe('wren'); // both of the sleeper's slots are skipped on the way
+    expect(first.unitId).toBe('wren'); // both of the held unit's slots are skipped on the way
     expect(first.events.filter((e) => e.type === 'skipped' && e.unitId === 't')).toHaveLength(1);
     const s2 = arena([hero('wren', 1, 1), twin('t', 8, 5), gloom('g', 9, 6)]);
     flat(s2);

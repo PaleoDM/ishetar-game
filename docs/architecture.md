@@ -143,9 +143,9 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 
 ### 3.3 Rules tuning: `rules.json` and `movement.json`
 
-`rules.json` holds every balance number the rules engine uses. Nothing balance-related lives in engine code. A new campaign copies one and retunes it from `planning/design/power-curve.md`.
+`rules.json` holds every balance number the rules engine uses. Nothing balance-related lives in engine code. A new campaign copies one and retunes it.
 
-**What moves hit and save chances.** Neither `rules.json` nor any other tuning file holds a hit or save scale: the odds are fixed by the d20 formulas (power-curve §3.1) and by the Attack, Defense, Magic and Resilience numbers on the heroes' growth tables and the monsters. Retuning the odds means editing those stat tables (power-curve §2). What `rules.json` does shape is the XP numbers (`xp`, D-207), the AI's guess at stats it cannot see (`ai.guess`), and the caps (`conditions`, `landEffectCap`). `content/ishetar` is tuned to the guide: its XP is systems-spec §1, its land effects are +1 (§9), its condition magnitudes are ±2 with damage over time scaled by the rider (§7.2), and its `ai.guess` is the level-5 hero (power-curve §2.2).
+**What moves hit and save chances.** Neither `rules.json` nor any other tuning file holds a hit or save scale: the odds are fixed by the d20 formulas (power-curve §3.1) and by the Attack, Defense, Magic and Resilience numbers on the heroes' growth tables and the monsters. Retuning the odds means editing those stat tables (power-curve §2). What `rules.json` does shape is the XP numbers (`xp`, D-207), the AI's guess at stats it cannot see (`ai.guess`), and the land-effect cap (`landEffectCap`). `content/ishetar` is tuned to the guide: its XP is systems-spec §1, its land effects are +1 (§9), its condition magnitudes are ±2 with damage over time scaled by the rider, and its `ai.guess` is the level-5 hero (power-curve §2.2).
 
 | Section | Fields |
 |---|---|
@@ -153,7 +153,6 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 | `xp` | D-207, systems-spec §1. `firstLevel` (XP from level 1 to 2: 50) and `perLevel` (every later level: 100; a hero's `xp` is toward the next level, `xpToNext(level)`); `action` `{ works: 5, fails: 3, perPoint: 2, perExtraTarget: 3, cap: 10 }` (an action that works, one that misses or is resisted, per MP or Ki spent, per extra target of an area ability, the most one action earns before kill bonuses); `kill` `{ helper: 5, boss: 20 }` (each hero who helped when an enemy falls); `together` `{ halfAt: 0.5, zeroAt: 1 }` (D-249: a hero half a level or more ahead of the party's lowest hero, counting XP toward the next level, earns half; a full level ahead, nothing, and no award carries it past that; a hero still at level 1 always earns in full; the card reads XP- while it's earning less). No level-gap table, no X(L) table, no role multipliers: D-051's are gone. |
 | `drops` | `nextBattleBonus` (the bad-luck bonus added to every chance after a one-drop battle), `maxChance` (the most a bonus can lift a chance to; an enemy's own chance is never lowered by it): D-053. |
 | `ai` | `leash` `{ base: 5 }` (D-250, optional: an enemy advances only once a hero is within `base` + the round number squares, Manhattan, checked every turn; until then it keeps its square but still acts from it; an encounter's `leash` replaces `base`; a `charge` enemy has none); `aggression` (D-212): `commitRound` (4) and four ramps `{ from, to }`, each linear from `from` in round 1 to `to` in the commit round and flat after (`rampAt`): `safety` (the weight on the unit's own safety and cover, 1.6 down to 0.1), `approach` (its pull toward the party, 0.3 up to 1.5), `focus` (how hard it goes for the best target, 0.5 up to 1.5) and `pace` (the share of its Move it will use to advance, 0.5 up to 1); `koPoints`; `guess` (what a non-Tactical AI assumes about stats it can't see); `profiles` (D-054 personalities, by id); `tiers` (Instinct, Cunning, Tactical, by id). |
-| `conditions` | `statShiftCap` (total shift to one stat, ±3), `bossWeakTurnCap` (2), `bossResolveTurns` (2): power-curve §7.2 and §7.3. |
 | `landEffectCap` | D-046: land effect never exceeds +2. |
 
 `movement.json`: `baseMove` (everyone's Move, 6, D-045); `kinds` (terrain kinds: `open`, `rough`, `water`, `blocked`, and any a campaign adds, such as `sand`); `cost[moveType][kind]` (Move to enter; `null` = can't enter); `fieldMoveType` (how the party walks on hubs and overland maps). New movement types are data (D-045).
@@ -162,13 +161,13 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 
 **`terrain`**: `{ id, kind, defense = 0, resilience = 0, label, tile, animate?, char? }`. `kind` is from `movement.json`; `defense`/`resilience` are the land effect (D-046); `tile` is a tile art id; `animate` cycles tile art ids (water); `char` is its default legend character. A tile's art and its terrain are one thing (D-056).
 
-**`conditions`** (D-043, power-curve §7): `{ id, name, kind: buff|debuff, strength: weak|strong, icon, magnitude = 0, shifts = {}, moveMultiplier?, noMove?, skipsTurn?, endsOnDamage?, endsOnAttack?, endsOnHit?, dot?, bonusDamage?, grantsImmunity = [], moveTypeOverride?, bossWeakensTo = null, aiValue, description }`.
-- **Magnitudes.** `shifts` gives each stat a sign (or multiplier); the shift is `shifts[stat] × magnitude`. Guarded: `{ defense: 1 }`, magnitude 2. Bless: `{ attack: 1, resilience: 1 }`, magnitude 2. A damage-over-time condition (`dot`) deals `magnitude` damage at the start of its holder's turn. A rider can override the magnitude, flat or by the source's level (§3.5), which is how damage over time scales with level.
-- **The standard set**, by building block: Slowed (`moveMultiplier 0.5`), Rooted (`noMove`), Held (`skipsTurn`), Asleep (`skipsTurn` + `endsOnDamage`), Burning and Poisoned (`dot`), stat shifts (Guarded, Exposed, Blessed, Frail, Weakened, tonics), Hidden (`shifts` + `endsOnAttack` + `endsOnDamage`; a rider that lasts until broken), Exposed (`shifts` + `endsOnHit`), Aura of Purity (`shifts` + `grantsImmunity`), Wings of Dawn (`moveTypeOverride: "flying"`).
+**`conditions`** (D-043): `{ id, name, kind: buff|debuff, strength: weak|strong, icon, magnitude = 0, shifts = {}, skipsTurn?, endsOnDamage?, endsOnAttack?, endsOnHit?, dot?, aiValue, description }`.
+- **Magnitudes.** `shifts` gives each stat a sign (or multiplier); the shift is `shifts[stat] × magnitude`. Barkskin: `{ defense: 1 }`, magnitude 2. Shifts add with no cap, as in the original (Hidden and Barkskin together are +4 Defense). A damage-over-time condition (`dot`) deals `magnitude` damage at the start of its holder's turn. A rider can override the magnitude, flat or by the source's level (§3.5), which is how damage over time scales with level.
+- **The set is the original's five** (D-260): Held (`skipsTurn`), Poisoned (`dot`), Barkskin (`shifts`), Hidden (`shifts` + `endsOnAttack` + `endsOnDamage`; a rider that lasts until broken), Exposed (`shifts` + `endsOnHit`). The slice keeps a few test ones (Burning, Guarded, Blessed).
 - **Strength** (§7.2): a passed save halves a weak condition (minimum 1 turn) and cancels a strong one, unless the rider says otherwise (`savedTurns`). A rider's duration can also be dice or until broken, and its magnitude dice (the next block).
-- **Bosses** (§7.3): on a monster with `boss: true`, a strong condition with `bossWeakensTo` lands as that condition instead and gives the boss resolve against the original; weak conditions are capped at `rules.conditions.bossWeakTurnCap` turns.
+- **Bosses** take conditions exactly as anyone does (D-259).
 
-**`zones`** (the Terrain verb, D-047, power-curve §9): `{ id, name, overlay, landDefense = 0, landResilience = 0, extraMoveCost = 0, groundOnly = false, damageOnEnter?, damageAtTurnStart?, condition?, save = false, affects: enemies|allies|all, aiAvoid = 0, description }`. An ability places a zone on its shape's tiles for a number of turns. Land effects inside combine with the tile's as the higher of the two (capped); harmful effects hit the side `affects` names, relative to the caster; entering triggers once per move, not per tile.
+**`zones`**: `{ id, name, overlay, extraMoveCost = 0, groundOnly = false, damageOnEnter?, damageAtTurnStart?, save = false, affects: enemies|allies, aiAvoid = 0, description }`. A damage ability places a zone on its shape's tiles for a number of turns (Entangle, the only one). Its damage hits the side `affects` names, relative to the caster; entering triggers once per move, not per tile.
 
 ### 3.5 Abilities
 
@@ -177,40 +176,35 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 | Field | Meaning |
 |---|---|
 | `id`, `name`, `description = ""` | |
-| `verb` | `damage`, `heal`, `buff`, `debuff`, `restore`, `terrain` (D-047). The verb is the ability's job; shape, range, cost and riders make two damage spells feel different. |
-| `shape` | `single`, `cross` (5), `diamond` (13), `square` (3×3), `line`, `cone` (1-3-5), `self` (the 8 around the caster) (D-049). |
-| `range` | Placement range; length for `line`; ignored for `cone` and `self`. |
-| `target` | `self`, `enemy`, `ally`, `unit`, `ground`, `direction` (what the player aims at). |
+| `verb` | `damage`, `heal`, `buff`, `debuff`, `restore` (a cleanse). The verb is the ability's job. The card's Type label comes from the roll and the verb (D-256): Attack, Spell Save, Heal, Buff, Debuff, Cleanse, Terrain, Special. |
+| `shape` | `single`, `cross` (5), `square` (3×3) (D-049). |
+| `range` | Placement range. |
+| `target` | `self`, `enemy`, `ally`, `ground` (what the player aims at). |
 | `cost` | Pool cost (Mana or Ki); 0 = free. |
-| `roll` | `attack` (the attacker rolls d20 + Attack vs Defense: can miss and crit), `save` (the target rolls d20 + Resilience vs the caster's Magic: always lands, half on a pass), `attack-then-save` (an attack roll; on a hit, then the target's save, and the rider needs both: §8.2), `none` (D-043). |
-| `damage?`, `damageByLevel?` | Dice; `damageByLevel` is the cantrip ladder (D-048): the last step at or below the user's level wins. |
-| `heal?`, `restore?` | Dice. `restore` refills the pool. |
-| `healPerLevel?` | `{ plus?: stat }` (D-253): the heal grows with its caster, `heal`'s dice rolled once per caster level plus the caster's own stat (buffs and debuffs don't count). `abilityHeal` works it out; cards show it at the hero's level. Cure Light Wounds is `1d8` + Resilience, Healing Hands `1d4` + Resilience; the divine wisp's Healing Spark keeps the original's 2d6. |
+| `roll` | `attack` (the attacker rolls d20 + Attack vs Defense: can miss, and crits only on a natural 20), `save` (the target rolls d20 + Resilience vs the caster's Magic: always lands, half on a pass), `none` (D-043). |
+| `damage?` | Dice. |
+| `heal?` | Dice. |
+| `healPerLevel?` | `{ plus?: stat }` (D-253): the heal grows with its caster, `heal`'s dice rolled once per caster level plus the caster's own stat (buffs and debuffs don't count). `abilityHeal` works it out; cards show it at the hero's level. Cure Light Wounds is `1d8` + Resilience, Healing Hands `1d4` + Resilience; the divine wisp's own Cure Light Wounds (`wisp-cure-light-wounds`) keeps the original's 2d6. |
 | `condition?` | The rider: `{ id, turns, savedTurns?, magnitude?, magnitudeByLevel? }`. Lands on a hit, on a failed save (weakened on a pass), or always for `roll: none`. `turns` is a number, dice rolled each time it lands (`"1d4"`, `"1d4+2"`), or `"until-broken"`; `savedTurns` is the fixed duration on a passed save; `magnitude` may be dice rolled once and kept (§5.3.9). |
-| `cleanse?` | `{ count: n or "all", kinds = ["debuff"], ids? }`: removes conditions (highest AI value first). Runs before the rider, so "strip Hidden, then Exposed" is one ability. |
-| `zone?` | `{ id, turns }`: places a zone (`turns` may be dice). The Terrain verb places only this; a `damage` ability may place one as well (Entangle). |
+| `cleanse?` | `{ count: n, kinds = ["debuff"], ids? }`: removes conditions from an ally (highest AI value first). |
+| `zone?` | `{ id, turns }`: a `damage` ability that also places a zone (Entangle; `turns` may be dice). |
 | `bonusDamage?` | `[{ userHas, damage }]`: extra dice while the user holds a condition (Psychic Dagger adds 1d10 while Hidden). Rolled after the ability's own dice; a crit maxes and re-rolls them. |
-| `gates = {}` | `{ notMoved?, userHas?, userLacks? }`: preconditions (Azrael: "must not have moved", "must be Hidden"). |
-| `afterUse = {}` | `{ userGains = [riders], userLoses = [ids] }`: what using it does to the user (Deathblow leaves Azrael Exposed 1 turn and ends Hidden). |
-| `friendlyFire` | `enemies`, `allies`, `all` (D-049): who in the area is affected. |
+| `gates = {}` | `{ userLacks? }`: Hide can't be used while Hidden. |
+| `friendlyFire` | `enemies` or `allies`: which side in the area is affected. Nothing hits both sides (D-260). |
 | `fx` | Fx art id, or `"none"`. |
 
 ### 3.6 Heroes, monsters, items, gear, runes, drops
 
 **`heroes`** (one file each is the convention): `{ id, name, className = "", moveType, art, poolName = "Mana", growth: [stat rows, level 1 first], learnset: [{ level, ability }], traits = [], guest = false, description }`. `growth` is the exact stats at every level, the same in every playthrough (D-052); its length is the hero's own cap. The learnset draws from the shared library (D-047); until the player picks (the relearner), the first learned abilities fill the slots in order, and slot 1 is the free attack (D-048), always a hero's first learned ability. `poolName` is what the UI calls the pool (`"Ki"` for Vicas, `""` for none). `guest: true` marks guest-seat characters (storyboard §4.6).
 
-**`monsters`**: `{ id, name, level, profile, tier, moveType, art, stats, abilities, immune = [], traits = [], boss = false, drops = null, fleesAtZero = false, description }`. `profile` and `tier` are AI ids from `rules.json` (D-054). Monsters use the same ability library and aren't limited to four. `fleesAtZero` removes the monster at 0 HP instead of knocking it out (it still counts as down: storyboard §6.3).
+**`monsters`**: `{ id, name, level, profile, tier, moveType, art, stats, abilities, traits = [], boss = false, drops = null, description }`. `profile` and `tier` are AI ids from `rules.json` (D-054). Monsters use the same ability library and aren't limited to four. `boss` only sets the kill bonus (`rules.xp.kill.boss`).
 
 **Traits** (heroes, monsters, gear): a list of engine building blocks, each `{ kind, ... }`:
 - `extra-action-if-stationary` `{ actions }`: Azrael's Steady Hands (D-045, D-070).
 - `extra-turn` `{ slots }`: extra turns each round (boss pacing, D-083); see §8.2.
-- `immune` `{ conditions }`: Amulet of Purity.
-- `move-cost` `{ terrainKind, cost }`: Pathfinder's Boots.
-- `crit-range` `{ min }`: crits on `min`-20 (D-043).
 - The original's accessories (D-210), each once a battle (`Unit.spent` lists the ones already used; a unit is built fresh for every battle): `first-attack-bonus` `{ amount }` (Ambusher's Ring: +Attack on the first attack action, every roll of it), `first-heal-bonus` `{ amount }` (Healer's Pendant: +amount to each target's roll of the first heal, an ability's or a potion's), `first-save-bonus` `{ amount }` (Wardstone: +Resilience on the first save the unit rolls against a spell; an attack that rolls no save does not spend it, and a terrain zone's save is not covered), `first-kill-heal` `{ amount }` (Bloodstone: heals the unit on its first killing blow by an action). `initiative-bonus` `{ amount }` (Swift Anklet) is permanent: it adds to every initiative roll and shows in the roll. `ActionResult.gear` lists what took effect, for the scene's line.
-- `regenerate` `{ amount }`: heals `amount` HP (never above max) at the start of the unit's first turn each round, and reports it as a `regen` turn event, until it is doused (an item with `douse`; `unit.doused` is set for the rest of the battle). Kareth's lieutenant (`src/rules/battle.ts` `startNextTurn`, tests in `src/rules/regenerate.test.ts`).
 
-**`items`** (D-053): `{ id, name, kind = consumable|tonic|key, rarity, heal?, revives = false, restoreMana?, cleanse?, condition?, field = true, douse = false, description }`. Using one is the unit's action, on itself or an adjacent ally. **`douse`** items go the other way: they are poured on an adjacent *enemy* that has the `regenerate` trait and nothing else (a douse item has no heal, mana, cleanse or condition, and is not a key item), and end that trait for the battle (holy water, Chapter 2). The battle's item menu then offers adjacent regenerating enemies as targets; the AI never uses items. `field` allows use from the pause menu. Tonics are items with a condition rider (+2 to a stat for 3 turns). Key items are never used.
+**`items`** (D-053): `{ id, name, rarity, heal?, revives = false, restoreMana?, cleanse?, description }`. An item needs a heal, a Mana restore or a cleanse. Using one is the unit's action, on itself or an adjacent ally, and every item can also be used from the field menu.
 
 **`gear`**: `{ id, name, traits, description }`. Rule-bending, never a number, each unique (D-053). **`runes`**: `{ id, name, stat, amount = 1, description }`, placed by hand. `stat` is a stat or `damage`: a flat bonus to every damage roll of the holder (the original's +1 Damage Rune; `Unit.damageBonus`, added to the ability's damage before a passed save halves it; zone damage does not get it). Both are equipped at the blacksmith.
 
@@ -228,8 +222,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 - `heroStarts` are taken in party order; the guest uses `guestStart` or the next free start.
 - `props` (`[{ art, x, y }]`; optional) is scenery lying on the battle map (Q-26b): Meris on the field at the South Gate, Quetzi at the shrine. `art` is a character art id whose map sprite is drawn on its side, under the standing units. A prop is not a unit: it never acts, can't be targeted and takes no turn, and its tile can't be entered by anyone (`stepCost` is infinite there), so it can wall off a corridor. Like a unit, it needs an in-bounds tile that nothing else uses, and the art id must exist and have a map sprite. `BattleState.props` carries them; `BattleScene.drawProps` draws them.
 - `difficulty` (`normal`, `hard` or `boss`; optional) is the tier the encounter is tuned as (power-curve §11.2). `party` (`[{ hero, level }]`; optional) is the party it is tuned for. Both are QA data: the game ignores them, and the real party fights. The balance runner (`qa/README.md`) judges an encounter against its tier's bands with its `party` (default: the campaign's start party, cut to the number of `heroStarts`); with no `difficulty` it only measures. `party` heroes must exist and the levels must be inside their growth tables.
-- `enemies` are the first wave: `{ monster, x, y, pack?, tag?, hidden?, dropChance? }`. Every enemy acts from round 1, holding its square until a hero is within its leash (D-250), and grows bolder each round (D-212: no asleep state, no waking); `awake` is still accepted but ignored, and validate-content warns; `tag` is a handle for story events ("when the master goes down").
-- **Hidden units** (`hidden: ["ability" | "damage" | "adjacent", ...]`, `rules/hidden.ts`): the unit is concealed from the heroes. It cannot be aimed at, a single-target ability never finds it, the battle scene does not draw it (the turn strip calls it "???"), and the battle is not won while it lives. The list says how it can be revealed: `adjacent` (seen only while a foe stands next to it, so a hero can pin it for the others), `ability` (revealed for good when an ability with `reveals: true` covers its tile, e.g. Revealing Light), `damage` (revealed for good when an area effect hurts it). A story `reveal` action reveals a tag for good whatever the list says. Area effects still hit a concealed unit.
+- `enemies` are the first wave: `{ monster, x, y, pack?, tag?, dropChance? }`. Every enemy acts from round 1, holding its square until a hero is within its leash (D-250), and grows bolder each round (D-212: no asleep state, no waking); `tag` is a handle for story events ("when the master goes down").
 - `waves`: `{ id, trigger, enemies }`, with `trigger` one of `{ "type": "cleared" }` (when the field is clear), `{ "type": "round", "round": n }` (at that round, or sooner if the field is cleared first), `{ "type": "event" }` (only when a story event spawns it). The battle is won when every enemy is down and no cleared- or round-triggered wave is left (D-050 still holds for the last wave).
 
 ### 3.8 Field maps: hubs and overland (D-055)
@@ -256,7 +249,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 
 ### 3.10 The slice test campaign
 
-`content/slice/` is the pre-production slice as data (the prototype is archived), with its exact values, so the promoted rules tests pass against it. It also holds **building-block test content** no slice scene uses (Rooted, Asleep, Exposed, Hidden, Poisoned, Blessed, the thorns zone, gated and cleansing abilities, a test boss, a Steady Hands test hero). Its values are frozen: changing an existing one is a test change and needs a reason. Balance work happens in `content/ishetar/`.
+`content/slice/` is the pre-production slice as data (the prototype is archived), with its exact values, so the promoted rules tests pass against it. It also holds **building-block test content** no slice scene uses (Exposed, Hidden, Poisoned, Blessed, the thorns zone and Spike Growth that places it, cleansing abilities, a test boss, a Steady Hands test hero). Its values are frozen: changing an existing one is a test change and needs a reason. Balance work happens in `content/ishetar/`.
 
 ---
 
@@ -265,7 +258,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 `src/campaign/compile.ts` runs in three places: the browser at boot, the tests, and `npm run validate-content` (Node, through Vite's module runner). Same code, same errors.
 
 1. **Schema**: each file against its zod schema in `src/campaign/schema.ts` (strict keys, types, ranges, defaults).
-2. **References**: every id resolves: abilities in learnsets and monster lists; conditions in riders, immunities, cleanses, gates, traits, boss rules; zones; items in drop tables, bags and story actions; drop tables; heroes; monsters in encounters; terrain in legends; NPCs in entities and dialogue; maps, spots and entities in triggers and warps; encounters, waves and tags in battle events; dialogue, illustrations and events in actions; AI profiles and tiers; movement types and terrain kinds; and every art id against the art pack's catalog.
+2. **References**: every id resolves: abilities in learnsets and monster lists; conditions in riders, cleanses and gates; zones; items in drop tables, bags and story actions; drop tables; heroes; monsters in encounters; terrain in legends; NPCs in entities and dialogue; maps, spots and entities in triggers and warps; encounters, waves and tags in battle events; dialogue, illustrations and events in actions; AI profiles and tiers; movement types and terrain kinds; and every art id against the art pack's catalog.
 3. **Shape**: map rows rectangular, every character in the legend; positions in bounds; no two units on one tile; starts and spots on enterable terrain; a level-1 ability for every hero; learnset levels within the growth table; level-gap rows sorted.
 4. **Story legality**: battle-only actions (`spawnWave`, `defeatTag`) only in battle events; field-only actions (moving entities, warps, battles, menus) never in battle events; battle and field triggers never mixed in one event.
 
@@ -445,8 +438,6 @@ Run in order; each waits for the previous one (a `say` waits for the player's pr
 | `wait` `{ ms }` | A pause. | both |
 | `run` `{ event }` | Runs another event's actions (shared scripts). | both |
 | `spawnWave` `{ wave }`, `defeatTag` `{ tag }` | Battle choreography (reinforcements, a hive mind collapsing). | battle |
-| `applyCondition` `{ tag, condition, turns }` | Puts a condition on every living enemy with that tag (a portrait destroyed mid-fight weakens the founders, B7). Battle hosts may omit it. | battle |
-| `reveal` `{ tag }` | Reveals every concealed enemy with that tag for good (B9's stalker). Battle hosts may omit it. See "Hidden units" below. | battle |
 | `stage` `{ moves }` | Stages actors on the battle map for a scene (Q-34a). `moves` is a list that runs **together**, the action ending when the slowest move does; use `wait` between steps. A move is `{ actor, pose?, to? \| exit?, face?, ms? }`: `actor` is a prop's `id` (else its art id), an enemy's `tag`, or a unit id (a hero's id); `pose` `upright` turns a prop that lies on its side upright and `lying` lays it down (props only); `to` walks it in a straight line to a tile (it may be off the map); `exit` `left`/`right`/`up`/`down` walks it off that edge and hides it (a unit that exits is out of the battle). A pose comes first, then the walk, each taking `ms` (default 500). `face` (`up`/`down`/`left`/`right`) sets the way the actor faces when the move ends (props and units; a walk otherwise leaves it facing the way it walked). The camera first frames where the actors are and go. Battle hosts may omit it. Example, the original's rescue: step 1 `[{actor:"dalrick",pose:"upright",ms:500},{actor:"mickell",pose:"upright",ms:500}]`; step 2 both `to` Quetzi's column, 800; `wait` 300; step 3 all three `exit: "left"`, 1500. | battle |
 
 The pure actions (state, bag, party, rest) are done by the runner on the session. The rest go to the scene's `StoryHost`:
@@ -458,7 +449,7 @@ interface StoryHost {
   wait(ms: number): Promise<void>;
   refresh(): void;                       // re-check entity and patch conditions
   field?: { moveEntity, faceEntity, warp, startBattle, openSaveMenu, openService, illustration };
-  battle?: { spawnWave, defeatTag, applyCondition?, reveal?, stage?, illustration };
+  battle?: { spawnWave, defeatTag, stage?, illustration };
 }
 ```
 
@@ -488,31 +479,27 @@ concludeBattle(state, rng, pity)            heroes back to HeroProgress, drops (
 
 ### 8.2 Building blocks the design needs
 
-From D-070, D-072 and power-curve.md §7 to §9 and §15.6. The content shapes are in `src/campaign/types.ts` and §3; the rules live in `src/rules`, each block with tests on the slice's test content.
+From D-070, D-072 and D-208, cut to the original's in the 2026-12-02 audit (D-260). The content shapes are in `src/campaign/types.ts` and §3; the rules live in `src/rules`, each block with tests on the slice's test content.
 
 | Building block | Content | Rules |
 |---|---|---|
 | Conditions with stat-shift magnitudes, damage over time with a magnitude | `shifts`, `magnitude`, `dot`, rider `magnitude` / `magnitudeByLevel` | §5.3.1 |
-| Rooted, Asleep, boss weakening and resolve | `noMove`, `skipsTurn` + `endsOnDamage`, `bossWeakensTo`, monster `boss` | §5.3.2 |
 | Cleanse | ability and item `cleanse` | §5.3.3 |
-| Gated abilities (not moved, Hidden, Exposed after) | `gates`, `afterUse`, condition `endsOnAttack` / `bonusDamage` | §5.3.4 |
+| Hide's gate (not while Hidden), Hidden's bonus dice | `gates.userLacks`, condition `endsOnAttack`, ability `bonusDamage` | §5.3.4 |
 | Steady Hands: stand still, act twice | trait `extra-action-if-stationary` | §5.3.5 |
 | Boss pacing: more than one turn a round (D-083) | trait `extra-turn` `{ slots }` | `battle.ts` `startRound`, below |
 | XP (D-207): per action, per MP or Ki, per extra target, kills, catch-up, no XP from far-below foes | `rules.xp`; `rules/xp.ts` | §5.3.6 |
 | Terrain-creating abilities | `zones`, ability `zone` | §5.3.7 |
 | The original's heroes (D-208): rolled durations and magnitudes, until-broken conditions, ends-on-hit, damage plus a zone, a level-up refill | rider `turns` / `magnitude` as dice, `"until-broken"`, condition `endsOnHit` / `endsOnDamage`, ability `bonusDamage`, `zone` on a `damage` ability | §5.3.9 |
-| Waves, fleeing, tags | encounter `waves`, monster `fleesAtZero`, enemy `tag` | §5.3.8 |
+| Waves, tags | encounter `waves`, enemy `tag` | §5.3.8 |
 | Gear and runes in battle | trait list, rune stat | §5.3.0 |
-| Two-stage roll: attack, then a save for the rider (Stunning Strike, Wing Grapple) | ability `roll: "attack-then-save"` (needs a `condition`) | `roll.ts` `rollDamageEffect`, below |
-| Temporary HP buffer (Wild Shape: Bear) | condition `tempHp` | `units.ts` `tempHpOf` / `absorbTempHp`, `outcome.ts` `applyDamage`, below |
-| Movement through enemies (Blink Step) | condition `passesEnemies` | `grid.ts` `reachable`, below |
 
 **The original's building blocks (D-208, §5.3.9).** Hide, Hold, Poison, Barkskin, Expose Weakness and Entangle needed these. Tests: `src/rules/original.test.ts`, against `content/ishetar` itself; the parity test is `src/campaign/originalParity.test.ts` (§5.3.10).
 - **Rolled durations.** A rider's `turns` may be dice (`roll.ts` `rollRiderTurns`): Hold is `"1d4"`, Poison `"1d6"`, Barkskin `"1d4+2"`, Entangle's zone `"1d4"` (`zones.ts` `rollZoneTurns`). Draw order inside `resolveAction`, per target: the d20, the damage dice, bonus dice, then the duration, then the magnitude, so a rider with fixed numbers draws nothing extra. A passed save uses the rider's fixed `savedTurns` and rolls no duration (Hold 1, Poison 2); with none, a weak condition's rolled duration is halved (minimum 1) and a strong one is cancelled. `ConditionRider.turns` is then only the dice's average, for the AI and for text; the real duration is rolled when it lands, and the readout shows the roll ("1d4 = 3 turns").
 - **Rolled magnitude.** A rider's `magnitude` may be dice, rolled once when the condition lands and kept for its whole life: Poison deals the same `1d4` roll every turn (as the original's `statusEffect.value`).
 - **Until broken.** `"turns": "until-broken"` lands the condition with `UNTIL_BROKEN` (99) turns, which the end-of-turn tick never counts down. It ends only by what its definition says or a cleanse. A UI shows no turn counter for it (`isUntilBroken(turns)`). Hide's Hidden and Expose Weakness's Exposed are this.
 - **No condition outlives its battle** (D-251): `heroProgressFromUnit` writes every hero back with none, since conditions count down in turns and no turns pass outside a battle. HP, Mana or Ki and knock-outs still carry over until a shrine rest (D-047).
-- **Ends on damage, on attack, on hit.** `endsOnDamage` (Asleep, and Hidden: any damage that gets through), `endsOnAttack` (Hidden: using a damaging ability, hit or miss), `endsOnHit` (Exposed): spent by an attack roll that hits the holder (`units.ts` `endConditionsOnHit`), after the damage and before the attack's own rider. A miss and a spell's save do not use it up, and the hit itself already counts the -2.
+- **Ends on damage, on attack, on hit.** `endsOnDamage` (Hidden: any damage that gets through), `endsOnAttack` (Hidden: using a damaging ability, hit or miss), `endsOnHit` (Exposed): spent by an attack roll that hits the holder (`units.ts` `endConditionsOnHit`), after the damage and before the attack's own rider. A miss and a spell's save do not use it up, and the hit itself already counts the -2.
 - **Damage plus a zone.** An ability with a `zone` places it whatever its verb (`combat.ts` `resolveAction`). Entangle is a `damage` ability: the cross takes `1d6` (half on a save), then the vines stay as a zone that is difficult ground, hurts a unit that enters it, and again at the start of each of its turns there (`zones.json`: `extraMoveCost`, `damageOnEnter`, `damageAtTurnStart`, `save`; ground only). A zone's hit earns no action XP (it is not a hero's action); it counts as helping, for the kill bonus.
 - **Level-up.** `grantXp` fully refills HP and the pool, Mana or Ki (D-208), and leaves a knocked-out hero down.
 
@@ -526,18 +513,12 @@ From D-070, D-072 and power-curve.md §7 to §9 and §15.6. The content shapes a
 
 **The `extra-turn` trait (boss pacing).** A unit with `{ "kind": "extra-turn", "slots": n }` has `n` extra initiative slots, so it acts `1 + n` times a round.
 - **Initiative.** Every unit rolls its usual d20 + Speed first; then each extra slot rolls separately (after all first rolls, so a battle without the trait consumes the random numbers exactly as before). A slot can land anywhere in the round, Shining Force style: the boss can act twice in a row, or open and close the round. `state.order` holds the unit id once per slot, and `state.initiative` has one entry per slot, the extras marked "(extra turn)".
-- **One round, one tick.** Conditions, damage over time, zone effects and a boss's resolve count once per round, on the unit's first turn in the order. A later turn (`state.turn.extra`) has a full move and action but does not tick any of them. So a Slowed 2 lasts two rounds, not one, and a Burning does not hit twice.
-- **Skips.** A sleeping or Held holder is skipped on every slot; a knocked-out unit loses its remaining slots.
+- **Once a round, and whole rounds of its turns.** Damage over time and the unit's zones count once per round, on its first turn in the order; a later turn (`state.turn.extra`) has a full move and action but does not repeat them, so Poisoned does not hit twice. A condition's turns count whole rounds of the unit's turns (D-258): every one of its turns counts toward the next tick (`ConditionInstance.slotsLeft`, `battle.ts` `endTurn`), so Held 1 on Vessan covers his next two turns in a row, in any order.
+- **Skips.** A Held holder is skipped on every slot; a knocked-out unit loses its remaining slots.
 - **Display.** The turn-order panel shows one chip per slot. The active chip is the one at `turnIndex` (not any chip with the unit's id), and a later chip of the same unit has a gold bar under it and a `2` suffix on its label (`HudTurnEntry.extra`).
-- **Balance.** Two turns at the one-action damage is far too hard (power-curve boss tier 10%, against a 40-65% band). A boss with the trait deals less per action; the measurement fixture uses 0.7 (47%). The slice's `test-boss-twice` carries the trait (rules tests: `src/rules/extraTurn.test.ts`; the `battle-boss-turn-order` screenshot case).
+- **Tests.** The slice's `test-boss-twice` carries the trait (rules tests: `src/rules/extraTurn.test.ts`; the `battle-boss-turn-order` screenshot case).
 
-**The `attack-then-save` roll.** One target, two stages, in this draw order: the attacker's d20 against Defense; on a hit, the damage dice (a crit maxes and re-rolls them, as for an attack); then, only on a hit, the target's save (d20 + Resilience vs the attacker's Magic). The damage is full on any hit (a passed save never halves it). The rider lands only if the attack hit AND the save failed; a passed save cancels it outright unless the rider names `savedTurns`, and a miss never rolls the save. A crit still has to beat the save for the rider. `TargetResult.saveRoll` carries the second roll (its text is also in `lines`); `outcome` stays `hit`/`crit`/`miss`. The AI prices the rider at P(hit) x P(fail the save). The budget gate (`qa/balance/budget.mjs`) prices the rider's chance as the hit chance times the save-fail chance (0.7 x 0.55), so the damage the same budget leaves for the hit is higher: Stunning Strike is `5+1d6` (it was `3+1d6` as a plain attack). The compiler rejects the roll without a rider.
-
-**Temporary HP.** A condition with `tempHp: n` gives its holder an `n`-point buffer when it lands (`Unit.tempHp`). Damage from abilities, zones and damage over time spends the buffer before HP; a hit it fully covers costs no HP, wakes no sleeper and ends no damage-ended condition (`TargetResult.absorbed`, and a line in the result). The buffer lasts exactly as long as the condition: read it through `tempHpOf`, which is 0 once the condition has expired or been removed or the unit is down. Re-applying refills it, never stacks. It ends with the battle: `heroProgressFromUnit` does not carry such a condition out, and nothing about it is saved (no save-format change). Wild Shape: Bear's `bear-form` is 12 temporary HP plus the +2 Defense.
-
-**Passing through enemies.** A condition with `passesEnemies: true` lets the holder's movement path through enemy-held tiles (normally only allies may be passed). It still cannot end on an occupied tile, so `reachableTiles` and `findPath` never return one. Blink Step's `blinking` has it, with the flying move type that ignores terrain.
-
-**Healing Word revives at range.** Not a new block: a `heal`-verb ability may aim at a knocked-out ally (target `ally`/`unit`) and revives it with the healed HP, at any range the ability has. Tested with the slice's `test-heal-word` at its full range 4 (`src/rules/heroBlocks.test.ts`).
+**Healing Word revives at range.** Not a new block: a `heal`-verb ability may aim at a knocked-out ally (target `ally`) and revives it with the healed HP, at any range the ability has. Tested with the slice's `test-heal-word` at its full range 4 (`src/rules/heroBlocks.test.ts`).
 
 ### 8.3 The battle scene's loop
 
@@ -683,3 +664,164 @@ Two halves (`scenes/guideMenu.ts`; the words come from `engine/guide.ts` and `en
 ## 14. Maps: the floating-wall rule
 
 On any map, a building wall or door cell from the town tile set (`timber`, `plank`, `marble`, `doorTimber`, `doorPlank`, `doorHoly`) must have a roof, wall or door cell directly above it. Otherwise it reads as a loose plaster square, and `validate-content` fails with the cell's coordinates ("floating wall"). The older generic `wall` and `door` tiles (dungeons, castles and interiors, where a wall row stands alone) are not checked.
+
+## 15. Notes moved from the decision log (the 2026-12-02 audit)
+
+*These were logged as "PM calls". They're code and engine notes, not the user's decisions (DECISIONS.md, "How this log works"). Where one touches the game's content or rules, the original game and the user's decisions win.*
+
+**From D-012 (2026-11-27)**
+Everything is drawn at the game's low native resolution with pixel fonts, then scaled up by whole multiples so the edges stay crisp. The output format (SVG, canvas or pre-rendered images) is decided by the tests.
+
+**From D-058 (2026-11-27)**
+**Technical choices for the slice.** These are made by Claude and tested by the slice.
+- **Engine:** Phaser 4 (latest stable), TypeScript, Vite.
+- **Screen:** a native resolution of 256×224 (SNES), 16×16 tiles. The game is drawn at native size and scaled up by whole multiples, so pixels stay crisp.
+- **Phones:** portrait, laid out like a Game Boy: the game screen on top and the controls below it.
+- **Desktop:** the screen only, played with the keyboard.
+- **Controls:**
+  - **Touch:** an on-screen D-pad, A (confirm), B (cancel) and Start (menu). In battle you can also tap a square directly.
+  - **Keyboard:** arrow keys or WASD, Z or Enter (confirm), X or Escape (cancel).
+- **Art:** palette-based pixel art defined entirely in code and turned into images when the game starts. There are no image files, and the pixel font is defined in code too.
+- **Sprite sizes:** map sprites are 16×24 (a 16×16 tile with the head overlapping the tile above). Battle cutaway sprites are about 64×64.
+- **Basic animation set:**
+  - **Map:** 2 walking frames in each of 4 directions.
+  - **Cutaway:** idle, attack, cast and hurt.
+- **UI:** all game UI is drawn inside the game screen at native resolution. Only the touch controls are HTML, below the screen.
+- **Content:** stored in data files.
+- **Rules:** written as plain TypeScript, separate from the engine, with automated tests (Vitest).
+- **Location:** `prototype/` in this folder. It's throwaway (D-032), so no git (D-039). Its build folders are excluded from Dropbox sync (D-041).
+- **Playing it on a phone:** a local dev server reachable over Wi-Fi. Putting it on a hosted public URL waits for the user's permission.
+
+**From D-063 (2026-11-27)** (replaces D-032)
+**Proven prototype modules are promoted into the real codebase, not rewritten.** Each one is reviewed first, then promoted:
+- the rules engine with its tests (`src/rules`, `src/data` as the first campaign's data)
+- the art toolkit and rig (`src/art`)
+- the UI kit (`src/ui`)
+- the platform layer: input, integer scaling, the phone layout (`src/platform`, `index.html`)
+- the companion panel (`src/hud`)
+- the dev preview page and the QA snapshot harness
+
+The scenes (overworld, battle, cutaway, combat tester) are rebuilt on a proper scene and story-event framework, reusing their proven pieces.
+
+**From D-078 (2026-11-27)**
+**The engine's foundations (foundation sprint, mini-phase 2).** The full design is in `ishetar/docs/architecture.md`; these are the calls in it a later session shouldn't re-decide.
+- **Content is JSON** in `content/<campaign>/`, validated by zod schemas (zod 4.6.7, the one dependency added) and compiled into one typed campaign with every reference checked. `npm run validate-content` checks every campaign folder.
+- **The rules engine reads content through one registry** (`src/campaign`), not content passed into every call: one campaign runs at a time, and it's the smallest change to the proven rules code (D-063).
+- **`content/slice/` is the frozen test campaign:** the prototype's values plus test content for every building block. Balance work happens only in `content/ishetar/`.
+- **Every balance number lives in the campaign's `rules.json`.** There are no hidden engine defaults.
+- **Art is named by id** through a catalog per art pack. Character designs live in the campaign's art pack (`content/<pack>/art/`); the toolkit stays in `src/art/`.
+- **Story events: one trigger runs one event,** the first match in file order. Hubs change with the story through conditions on entities and tile patches, not copies per stage (D-055).
+- **One field scene serves hubs and overland maps,** and switches maps in place so an event can continue across a warp.
+- **Saves are per campaign,** versioned with migrations, and repaired against the current content on load instead of failing.
+
+**From D-079 (2026-11-27)**
+**Mini-phase 2 (engine) is complete.** `ishetar/` (private repo `PaleoDM/ishetar`) has:
+- the architecture and content format (`docs/architecture.md`)
+- zod-validated campaign content, and a swap-test check that fails if engine code names campaign content
+- versioned saves
+- story events as data
+- the promoted modules, with 260 tests
+- every rules building block from the design docs
+- the slice rebuilt as the test campaign `content/slice/`
+
+**Parity checked by the PM** with a headless Playwright run at the Razr's size (`qa/pm-parity.mjs`): the field, the Sage (as a story event), a full battle with cutaways to victory in round 7, and the return to the field. No console errors.
+
+**Open items for Chapter 1** (architecture.md §11):
+- bosses act once per round, so they may need an extra-action trait
+- there's no title screen or load menu yet
+- the blacksmith and relearner menus
+- save export and import, in case a phone clears its storage
+- NPC moves don't persist between visits
+- the battle panel doesn't show live XP
+
+The architect's own calls are logged as D-078.
+
+**From D-082 (2026-11-27)** (mini-phase 3 logistics and one engine call)
+- **Settings are device-wide player preferences, not save data.** Text speed, battle animations and auto-advance live in one storage key, so they apply before a save is chosen and are the same for every slot. The menus builder moves them out of the session properly: either a save migration, or a documented legacy field that is ignored.
+- **Mini-phase 3 runs three agents in one shared clone** (the user approved the third). Each agent owns named paths. Each commits with a pathspec (`git commit -- <paths>`), so none sweeps up another's staged work. No pulls are needed, since `ishetar/` is the only clone.
+- **The power-curve measurements used a QA-only fixture** of the five heroes, built from `heroes.md`. Retired on 2026-12-02 with the report (`qa/README.md`).
+
+**From D-099 (2026-11-27)** (art trial 2, sizes, and the screen)
+- **Trial 2 (pxl) is the closest yet, but it does not pass the bar.**
+  - **What works:** Lyra reads as a Shining Force-style battle sprite at the right size (about 71 px in 96×96), with clean outlines and a good stance. Building the attack frame as a patch over the idle frame works.
+  - **What's weak:** flat cloth, blob hands, flat hair, a small profile face, a blob-like weapon head, and soft contrast.
+  - **Next:** pxl is the method for the next passes. The pass is judged against the real Sarah sheets at native size, and an independent critic scores each one. Trial 1's 3D render stays a possible base for form. It isn't shown to the user until it passes.
+- **Every format adopts Shining Force II's measured sizes (D-097, D-098):**
+  - map sprites in 24×24 frames
+  - map tiles at 24×24
+  - battle sprites in 96×96 frames
+  - portraits at 48×64
+
+  The conversion is queue item Q-18, run overnight before the Chapter 1 events are wired in. Placeholder art is padded into the new frames.
+- **The screen stays 256×224 (PM call).** The user didn't take up the 256-versus-320 question, so the recommended option stands. The phone layout and every menu stay as they are. The trade-off is about 10×9 tiles visible instead of Shining Force II's 13×9. It's open to the user's veto.
+
+**From D-213 (2026-11-29)** (commits `891ce06`, `83761a8` and `b47540a`; the user may veto any of these)
+- **Built:**
+  - the original's hero stats, HP, Mana and Ki for levels 1 to 5
+  - the learnsets: two abilities at level 1, the third at level 3
+  - all 15 hero abilities and the 11 Chapter 1 monsters, exactly as the original defines them
+  - the cross shapes for Shatter, Entangle and Fire Breath
+  - a full refill on level-up
+  - a parity test (`src/campaign/originalParity.test.ts`) that fails if any of these drift from `tools/original-ref`
+- **Where the original's data and code disagree, the data's stated intent wins:**
+  - **Hide** breaks when Azrael attacks or takes damage. That's the data's `breaksOn`; the code only broke it on a hit.
+  - **Azrael's double action** applies only if he doesn't move. That follows the trait's name, `double_action_if_stationary`; the code allowed act, move, act.
+  - **Poison's 1d4** is rolled once when it lands and kept, as the original does.
+- **Entangle's zone** is in the original's data, but its code never ran it. It's built from the data: 1d4 turns, difficult ground, 1d6 on entering and at turn start, half on a save, affecting enemies on the ground only.
+- **Immunities removed:** the death dog's poison immunity and the hellhound's burn immunity, because the original has none.
+- **Vessan keeps his extra turn.** That's the boss pacing the user accepted earlier (D-087), not in the original.
+- **The verify step "Abilities: budgets"** checked the PM's own power-curve budgets, which the original's abilities don't meet. It became report-only (D-200), then was retired on 2026-12-02 (`qa/README.md`).
+- **Level-ups still happen mid-battle,** which D-208 says they shouldn't. It's fixed in 4b with XP, at the end of the battle.
+- **Measured, not tuned (D-200):**
+
+  | Battle | Party level | Win rate |
+  |---|---|---|
+  | South Gate | 1 | 98% |
+  | Hunting Paths | 2 | 96% |
+  | Shrine | 2 | 46% |
+  | Den | 3 | 100% |
+  | Maple | 3 | 44% |
+
+**From D-214 (2026-11-29)** (commits `d14e42b`, `61291b5`, `0b7761b`; the user may veto)
+- **XP is built as D-207,** with these details:
+  - The catch-up bonus is its own line ("+3 catch-up"), applied after the cap.
+  - A zone's damage earns no action XP, but it still counts as helping toward a kill.
+  - A heal or buff that changes nothing earns nothing.
+  - Level-ups and the full refill happen when a battle ends, whether it's won or lost (a defeat keeps its XP, D-050).
+- **Items are built as D-210 and D-211:**
+  - **Consumables:** the original's four. Celestial Tears cures one condition, as the original did.
+  - **Gear:** the original's five accessories, each working once per battle, except the Swift Anklet, which always applies.
+  - **Rune:** the +1 Damage Rune adds 1 to every damage roll, before a passed save halves it.
+  - **Drops:** one Chapter 1 drop table with the original's weights. Gear the party owns leaves the table. The chance of a drop is set per encounter.
+- **Aggression is built as D-212,** using four ramps that run from round 1 to a commit round of 4. Two are the spec's: safety goes down and the pull toward the party goes up. The coder added two more: target focus goes up, and the advance pace grows from 3 to 6 squares a turn. The pace ramp is what keeps units in formation early on.
+- **Land effect (D-046) is restored on the five Chapter 1 maps:**
+  - **+1 Defense:** trees, undergrowth, logs, mossy rocks and den boulders. The maple's crown, bole and roots also give it, which is a coder's call: they give the wisps that fly over the tree some cover.
+  - **+1 Resilience:** the shrine's dais and the maple's spring.
+  - **No bonus:** the steps and the shallow pond.
+- **The PM also removed the five heroes' level 5 to 10 learnset entries** (`ebe4989`). They were the PM's own inventions (rule 3), and they showed up dimmed in the new guide pages. Chapter 2 decides levels 5 and up.
+- **Open issue for the user: how far apart the heroes level.** The pacing report (`npm run pacing`) shows the party's average on target: about level 1.6 after the South Gate, 3.0 after the shrine and 4.1 after the maple. But the heroes spread far apart, up to about 3 levels by the maple. Vicas and Lyra fall behind, and Thump and Rooker pull ahead. That breaks D-207's half-level test. Tuning the cap or the +2 didn't close it, so it needs the user's decision.
+
+**From D-216 (2026-11-29)** (commits `ca90861` and `303df07`, merged and pushed; the user may veto)
+- **The hero status pages are SF2-style:** the portrait, class, a one-line role, a two-column stat block, and one row per ability. Pressing A on a row opens the ability card. The card can't stay open next to the list, because three rows plus the card don't fit.
+- **One ability card is used everywhere:** in Relearn, on the status pages and in battle. It's one line of prose, then Type, Target or Area, Range, Cost and Effect with its dice. Save, Conditions and Note appear only when they apply.
+  - **In battle, the card replaces D-147's one-line help** (the user's note 4).
+  - **The Type labels are:** Attack, Spell, Heal, Boost, Weaken, Restore, Terrain.
+- **Hrothgar's seven pages are bullets and tables,** and every number comes from the data. The Experience page teaches D-207.
+- **The turn strip** shows ROUND, then NOW and NEXT with full names, then the rest of the round. Each face is cut from the unit's own map sprite. Initiative numbers aren't shown.
+- **The catch-up flag** shows on the party card as a green "XP+", not on the strip.
+- **Copy the 4c designer wrote,** for the user's copy edit: the heroes' one-line role labels (`guide.json` `roles`) and the shorter trait lines.
+- **Still open:** the field menu's Party status screen is still the old small window. It's a candidate for the new status page.
+
+**From D-219 (2026-11-29)** (commits `b87072b`, `e0a1f98`, `d7da364`, `03f523e` and `4c33bf0`; the user may veto)
+- **Walk-on locations:** a map can list `locations`, which are blocks of squares.
+  - Any square inside one can be stood on, and stepping onto it from outside fires its `enter` trigger once.
+  - Art in a location, or any art that isn't solid, draws under the hero.
+- **The dev scene select:** in a dev build with `?debug=1`, the title opens a list of checkpoints, and `?debug=1&at=<id>` jumps straight to one.
+  - The 12 Chapter 1 checkpoints are in `content/ishetar/dev-checkpoints.json`.
+  - The coder added the flag `alarm_sounded`, so a checkpoint doesn't replay the gate alarm.
+- **Approved portraits only:** `content/ishetar/approved-portraits.json` lists the user's 12. Every other speaker talks under their name with no portrait, so the stand-in portraits are gone (D-193).
+- **Content checks:** `src/campaign/checks.ts`, run by validate-content, covers walk-on triggers, art hiding the hero, exits landing at the right gate, approved portraits, the terrain port against the original's grids, reachability, and the starting gap.
+  - The terrain port, reachability and starting gap already pass on all five battles. The maple is marked `ambush: true` (D-203).
+  - The other checks report their findings with a `PHASE 5` marker. They become blocking as Phase 5 fixes each one.
+
+**From D-087 (verify lesson):** verify must check committed work, not the shared working tree. `npm run verify:head` checks a clean copy of HEAD.

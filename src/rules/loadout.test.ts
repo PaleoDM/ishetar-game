@@ -57,9 +57,10 @@ describe('hero progress: loadout, gear, rune (5.3.0)', () => {
   });
 
   it('gear traits join the hero traits, and monsters carry their definition traits', () => {
-    const rogue = createHeroUnit({ ...newHeroProgress('test-rogue', 3), gear: 'pathfinder-boots' }, { x: 0, y: 0 });
-    expect(rogue.traits.map((t) => t.kind).sort()).toEqual(['extra-action-if-stationary', 'move-cost']);
-    expect(heroProgressFromUnit(rogue).gear).toBe('pathfinder-boots');
+    const plain = createHeroUnit(newHeroProgress('wren', 3), { x: 0, y: 0 });
+    const charmed = createHeroUnit({ ...newHeroProgress('wren', 3), gear: 'stillfoot-charm' }, { x: 0, y: 0 });
+    expect(charmed.traits.map((t) => t.kind).sort()).toEqual([...plain.traits.map((t) => t.kind), 'extra-action-if-stationary'].sort());
+    expect(heroProgressFromUnit(charmed).gear).toBe('stillfoot-charm');
   });
 
   it("a save's conditions come into a battle with their magnitude, and none go out of it (D-251)", () => {

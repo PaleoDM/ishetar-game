@@ -349,11 +349,8 @@ export function monsterReach(c: Campaign, m: MonsterDef): number {
     if (!a || (a.verb !== 'damage' && a.verb !== 'debuff')) continue;
     const reach =
       a.shape === 'single' ? a.range :
-      a.shape === 'line' ? a.range :
-      a.shape === 'cone' ? 3 :
-      a.shape === 'self' ? 2 :
       a.shape === 'cross' ? a.range + 1 :
-      a.range + 2; // square and diamond reach two squares past the aim, counting corners
+      a.range + 2; // a square reaches two squares past the aim, counting corners
     best = Math.max(best, reach);
   }
   return best;

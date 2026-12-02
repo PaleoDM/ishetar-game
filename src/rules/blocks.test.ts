@@ -1,15 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { campaign } from '../campaign';
 import { useSliceCampaign } from '../campaign/testing';
-import { applyCondition, canStillMove, chooseAction, cleansable, createRng, endTurn, gateError, moveUnit, previewAbility, resolveAction, runEnemyTurn, scriptedRng, validTargets, validateAction } from './index';
+import { applyCondition, canStillMove, cleansable, createRng, moveUnit, resolveAction, runEnemyTurn, scriptedRng, validateAction } from './index';
 import { arena, gloom, hero, rogue } from './testkit';
-import type { AbilityDef } from '../campaign';
 import type { Action, Unit } from './types';
 
-afterEach(() => {
-  delete campaign().abilities['test-reveal'];
-  useSliceCampaign();
-});
+afterEach(() => useSliceCampaign());
 
 const ability = (id: string, target: { x: number; y: number }): Action => ({ type: 'ability', abilityId: id, target });
 const startTurn = (s: ReturnType<typeof arena>, u: Unit) => {
@@ -21,16 +16,16 @@ describe('cleanse (5.3.3)', () => {
     const w = hero('wren', 3, 4, { abilities: ['test-restoration'] });
     const ally = hero('ally', 4, 4);
     applyCondition(ally, 'poisoned', 3, false, 2); // aiValue 1.2
-    applyCondition(ally, 'slowed', 3, false); // aiValue 2.5
+    applyCondition(ally, 'exposed', 3, false); // aiValue 2.5
     applyCondition(ally, 'blessed', 3, false); // a buff: never a default target
     const g = gloom('g', 9, 8);
     const s = arena([w, ally, g]);
-    expect(cleansable(ally, { count: 1, kinds: ['debuff'] })).toEqual(['slowed', 'poisoned']);
+    expect(cleansable(ally, { count: 1, kinds: ['debuff'] })).toEqual(['exposed', 'poisoned']);
     const r = resolveAction(s, 'wren', ability('test-restoration', ally), scriptedRng([]));
     expect(r.ok).toBe(true);
-    expect(r.targets[0]).toMatchObject({ outcome: 'restore', conditionsRemoved: ['slowed'] });
+    expect(r.targets[0]).toMatchObject({ outcome: 'restore', conditionsRemoved: ['exposed'] });
     expect(ally.conditions.map((c) => c.id)).toEqual(['poisoned', 'blessed']);
-    expect(r.summary).toContain('cleansed of Slowed');
+    expect(r.summary).toContain('cleansed of Exposed');
   });
 
   it('a cleanse that removes a condition from an ally is an action that works (D-207)', () => {
@@ -50,111 +45,18 @@ describe('cleanse (5.3.3)', () => {
     s.bag.antidote = 2;
     expect(validateAction(s, 'wren', { type: 'item', itemId: 'antidote' })).toMatch(/nothing to cleanse/);
     applyCondition(w, 'poisoned', 3, false, 2);
-    applyCondition(w, 'slowed', 3, false);
+    applyCondition(w, 'exposed', 3, false);
     const r = resolveAction(s, 'wren', { type: 'item', itemId: 'antidote' }, scriptedRng([]));
     expect(r.ok).toBe(true);
     expect(r.targets[0].conditionsRemoved).toEqual(['poisoned']);
-    expect(w.conditions.map((c) => c.id)).toEqual(['slowed']);
+    expect(w.conditions.map((c) => c.id)).toEqual(['exposed']);
     expect(s.bag.antidote).toBe(1);
   });
 
-  it('strips an enemy buff before landing a rider, and counts as a contribution on that enemy', () => {
-    campaign().abilities['test-reveal'] = {
-      id: 'test-reveal',
-      name: 'Revealing Light',
-      verb: 'debuff',
-      shape: 'single',
-      range: 3,
-      cost: 0,
-      roll: 'none',
-      target: 'enemy',
-      cleanse: { count: 'all', kinds: ['buff'], ids: ['hidden'] },
-      condition: { id: 'exposed', turns: 2 },
-      gates: {},
-      afterUse: { userGains: [], userLoses: [] },
-      friendlyFire: 'enemies',
-      fx: 'bolt',
-      description: 'test',
-    } as AbilityDef;
-    const w = hero('wren', 3, 4, { abilities: ['test-reveal'] });
-    const g = gloom('g', 5, 4);
-    applyCondition(g, 'hidden', 3, false);
-    applyCondition(g, 'guarded', 3, false);
-    const s = arena([w, g]);
-    const r = resolveAction(s, 'wren', ability('test-reveal', g), scriptedRng([]));
-    expect(r.targets[0].conditionsRemoved).toEqual(['hidden']);
-    expect(g.conditions.map((c) => c.id).sort()).toEqual(['exposed', 'guarded']);
-    expect(s.contributors.g).toEqual(['wren']);
-  });
 });
 
-describe('gated abilities (5.3.4)', () => {
-  it('Deathblow needs Hidden and no movement, with readable errors', () => {
-    const r = rogue('rogue', 3, 4);
-    const g = gloom('g', 4, 4);
-    const s = arena([r, g]);
-    startTurn(s, r);
-    const deathblow = campaign().abilities['test-deathblow'];
-    expect(gateError(r, deathblow, false)).toBe('Needs Hidden');
-    expect(validateAction(s, 'rogue', ability('test-deathblow', g))).toBe('Needs Hidden');
-    expect(previewAbility(s, 'rogue', 'test-deathblow', g)).toMatchObject({ valid: false, error: 'Needs Hidden' });
-    expect(validTargets(s, 'rogue', 'test-deathblow')).toEqual([]);
-
-    applyCondition(r, 'hidden', 3, false);
-    expect(validateAction(s, 'rogue', ability('test-deathblow', g))).toBeNull();
-    expect(validTargets(s, 'rogue', 'test-deathblow')).toEqual([{ x: 4, y: 4 }]);
-    expect(gateError(r, deathblow, true)).toBe('Must not have moved');
-    s.turn!.moved = true;
-    expect(validateAction(s, 'rogue', ability('test-deathblow', g))).toBe('Must not have moved');
-  });
-
-  it('afterUse: Deathblow leaves the user Exposed for a turn and spends Hidden', () => {
-    const r = rogue('rogue', 3, 4);
-    const g = gloom('g', 4, 4, { hp: 40, maxHp: 40 });
-    applyCondition(r, 'hidden', 3, false);
-    const s = arena([r, g]);
-    startTurn(s, r);
-    const res = resolveAction(s, 'rogue', ability('test-deathblow', g), scriptedRng([15, 3, 3, 4, 4]));
-    expect(res.ok).toBe(true);
-    expect(res.userLost).toEqual(['hidden']);
-    expect(res.userGained).toEqual([{ id: 'exposed', turns: 1 }]);
-    expect(r.conditions.map((c) => c.id)).toEqual(['exposed']);
-    expect(res.summary).toContain('Rogue is Exposed for 1');
-    // applied on its own turn, so it survives the end of this turn and lasts through the enemy turn
-    endTurn(s);
-    expect(r.conditions).toHaveLength(1);
-    s.turn = { unitId: 'rogue', moved: false, acted: false, actions: 0 };
-    endTurn(s);
-    expect(r.conditions).toHaveLength(0);
-  });
-
-  it('Hidden adds its sneak die to a damaging ability, then ends on the attack', () => {
-    const r = rogue('rogue', 3, 4);
-    const g = gloom('g', 5, 4, { hp: 40, maxHp: 40 });
-    applyCondition(r, 'hidden', 3, false);
-    const s = arena([r, g]);
-    // psychic blade 1d6 (range 2): d20, 1d6, then the sneak 1d6
-    const res = resolveAction(s, 'rogue', ability('test-psychic-blade', g), scriptedRng([15, 3, 5]));
-    expect(res.targets[0]).toMatchObject({ outcome: 'hit', damage: 8, diceRolls: [3] });
-    expect(res.targets[0].lines.join(' ')).toContain('1d6 + 1d6 Hidden = 8');
-    expect(res.userLost).toEqual(['hidden']);
-    expect(r.conditions).toHaveLength(0);
-    // a second attack has no sneak die
-    const again = resolveAction(s, 'rogue', ability('test-psychic-blade', g), scriptedRng([15, 3]));
-    expect(again.targets[0].damage).toBe(3);
-  });
-
-  it('a crit maxes the sneak die and rolls it again', () => {
-    const r = rogue('rogue', 3, 4);
-    const g = gloom('g', 5, 4, { hp: 80, maxHp: 80 });
-    applyCondition(r, 'hidden', 3, false);
-    const s = arena([r, g]);
-    // d20 20 (crit), base 1d6: max 6 + reroll 2 = 8, sneak 1d6: max 6 + reroll 4 = 10
-    const res = resolveAction(s, 'rogue', ability('test-psychic-blade', g), scriptedRng([20, 2, 4]));
-    expect(res.targets[0]).toMatchObject({ outcome: 'crit', damage: 18 });
-  });
-
-  it('bonus dice do not apply to a non-damage verb, and a miss still spends Hidden', () => {
+describe('Hidden ends on an attack', () => {
+  it('a miss still spends Hidden, and a debuff verb does not', () => {
     const r = rogue('rogue', 3, 4);
     const g = gloom('g', 5, 4);
     applyCondition(r, 'hidden', 3, false);
@@ -169,13 +71,6 @@ describe('gated abilities (5.3.4)', () => {
     expect(e.conditions.map((c) => c.id)).toEqual(['hidden']); // debuff verb: not an attack
   });
 
-  it('the AI never plans a gated ability it cannot use', () => {
-    const r = hero('wren', 3, 4);
-    const g = gloom('g', 4, 4, { abilities: ['test-deathblow'] });
-    const s = arena([r, g]);
-    const c = chooseAction(s, 'g', createRng(5));
-    expect(c.ability).not.toBe('test-deathblow');
-  });
 });
 
 describe('Steady Hands (5.3.5)', () => {

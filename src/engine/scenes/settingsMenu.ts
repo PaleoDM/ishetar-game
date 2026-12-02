@@ -1,6 +1,6 @@
 /**
  * The settings list (D-081): battle animations, auto-advance messages, text speed, music and sound volume. One builder for
- * the save-select screen and the field's pause menu, so both edit the same device-wide store
+ * the save-select screen, the field's pause menu and the battle command menu (D-255), so both edit the same device-wide store
  * (engine/settings.ts). Confirm or right changes the highlighted value, left steps a speed back.
  */
 import type Phaser from 'phaser';
@@ -9,6 +9,9 @@ import { Menu, UI_DEPTH } from '../../ui';
 import { cycleTextSpeed, settings } from '../settings';
 
 const onOff = (v: boolean) => (v ? 'ON' : 'OFF');
+
+/** The list's width, so a caller can centre it. */
+export const SETTINGS_MENU_WIDTH = 176;
 
 /** Opens the list at (x, y); calls `onClose` after it is destroyed (B or Back). */
 export function openSettingsMenu(scene: Phaser.Scene, x: number, y: number, onClose: () => void, depth = UI_DEPTH + 10): { destroy(): void } {
@@ -44,7 +47,7 @@ export function openSettingsMenu(scene: Phaser.Scene, x: number, y: number, onCl
         { label: 'Back' },
       ],
       {
-        width: 176,
+        width: SETTINGS_MENU_WIDTH,
         startIndex: start,
         onCancel: close,
         onSelect: (i) => change(i, 1),

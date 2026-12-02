@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { PNG } from 'pngjs';
 import { compare } from './screens/compare.mjs';
 import { judge, resolveTarget } from './balance/run.mjs';
-import { toDice } from './balance/fixtures/powercurve.mjs';
 import { wilson } from './balance/stats.mjs';
 import { dialogueProblem, hiddenShare } from './lib/dialogueCheck.mjs';
 import { judge as judgeText, scanSource } from '../scripts/check-player-text.mjs';
@@ -31,14 +30,6 @@ assert.equal(judge(sum({ winRate: 0.55 }), resolveTarget(targets, 'c', 'b')).sta
 assert.throws(() => resolveTarget({ ...targets, campaigns: { c: { x: { tier: 'nope' } } } }, 'c', 'x'), /unknown tier/);
 const [lo, hi] = wilson(50, 100);
 assert.ok(lo < 0.5 && hi > 0.5 && lo > 0.39 && hi < 0.61);
-
-// dice strings for the fixture stay parseable and near their average
-for (const avg of [3.2, 4.5, 9, 17.5, 40]) {
-  const m = /^(?:(\d+)\+)?(\d+)d(\d+)$/.exec(toDice(avg));
-  assert.ok(m, `toDice(${avg}) = ${toDice(avg)}`);
-  const mean = Number(m[1] ?? 0) + (Number(m[2]) * (Number(m[3]) + 1)) / 2;
-  assert.ok(Math.abs(mean - avg) <= 1.3, `toDice(${avg}) averages ${mean}`);
-}
 
 // screenshots: identical passes, a change fails, a mask hides it, a size change fails, tolerance admits a speck
 const png = (w, h, paint) => { const p = new PNG({ width: w, height: h }); for (let i = 0; i < w * h; i++) { p.data[i * 4] = p.data[i * 4 + 1] = p.data[i * 4 + 2] = 40; p.data[i * 4 + 3] = 255; } paint?.(p); return PNG.sync.write(p); };

@@ -24,8 +24,7 @@ describe('the slice test campaign', () => {
     expect(getHero('wren').growth[2]).toEqual({ maxHp: 26, maxMana: 12, attack: 5, defense: 14, magic: 13, resilience: 3, speed: 2 });
     expect(getHero('wren').learnset.map((l) => l.abilityId)).toEqual(['blade', 'frost-lance', 'guard', 'flame-cross']);
     expect(getAbility('frost-lance').damage).toEqual({ fixed: 4, count: 1, sides: 4 });
-    expect(getAbility('blade').damageByLevel?.[1].damage).toEqual({ fixed: 2, count: 1, sides: 8 });
-    expect(getMonster('emberling')).toMatchObject({ level: 3, profile: 'hunter', tier: 'cunning', moveType: 'flying', immune: ['burning'], drops: 'emberling' });
+    expect(getMonster('emberling')).toMatchObject({ level: 3, profile: 'hunter', tier: 'cunning', moveType: 'flying', drops: 'emberling' });
     expect(terrainOf('rubble')).toMatchObject({ kind: 'rough', defense: 2 });
     expect(moveCost('foot', 'rough')).toBe(2);
     expect(moveCost('foot', 'water')).toBe(Infinity);
@@ -117,22 +116,6 @@ describe('validation errors', () => {
     expect(r.errors.join('\n')).toContain('only allowed in a battle event');
   });
 
-  it('rejects applyCondition in field events', () => {
-    const r = compileWith((f) => f['events/outskirts.json'][4].actions.push({ do: 'applyCondition', tag: 'boss', condition: 'poisoned', turns: 2 }));
-    expect(r.errors.join('\n')).toContain('only allowed in a battle event');
-  });
-
-  it('rejects reveal in field events', () => {
-    const r = compileWith((f) => f['events/outskirts.json'][4].actions.push({ do: 'reveal', tag: 'boss' }));
-    expect(r.errors.join('\n')).toContain('only allowed in a battle event');
-  });
-
-  it('accepts an encounter enemy\'s awake field but warns that it is ignored (D-196)', () => {
-    const r = compileWith((f) => (f['encounters/ridge.json'].enemies[0].awake = true));
-    expect(r.errors).toEqual([]);
-    expect(r.warnings.join('\n')).toContain('awake is ignored (D-196)');
-  });
-
   it('stage and victoryScene are battle-only and checked', () => {
     const stage = (moves: unknown[], trigger: unknown = { on: 'victoryScene', encounter: 'test-scene' }) =>
       compileWith((f) => f['events/test-scene.json'].push({ id: 'stage-test', trigger, actions: [{ do: 'stage', moves }] }));
@@ -181,7 +164,7 @@ describe('validation errors', () => {
     const f = structuredClone(testCampaignFiles('ishetar'));
     const { start: _start, defeatSpot: _defeat, ...manifest } = f['campaign.json'] as Record<string, unknown>;
     f['campaign.json'] = { ...manifest, status: 'building', notes: 'test' };
-    delete (f['art/catalog.json'] as { icons: Record<string, string> }).icons.slowed;
+    delete (f['art/catalog.json'] as { icons: Record<string, string> }).icons.poisoned;
     return f;
   };
 
@@ -235,12 +218,12 @@ describe('validation errors', () => {
       const r = compileBuilding(buildingFiles());
       const gap = r.warnings.filter((w) => w.includes('not drawn yet'));
       expect(gap).toHaveLength(1);
-      expect(gap[0]).toContain('icon art "slowed"');
+      expect(gap[0]).toContain('icon art "poisoned"');
     });
 
     it('still checks its content and every reference like a playable campaign', () => {
       const bad = buildingFiles();
-      (bad['conditions.json'] as { bossWeakensTo?: unknown }[])[0].bossWeakensTo = { id: 'nope', turns: 1 };
+      (bad['abilities.json'] as { condition?: unknown }[])[0].condition = { id: 'nope', turns: 1 };
       expect(compileBuilding(bad).errors.join('\n')).toContain('unknown condition "nope"');
       const dup = buildingFiles();
       (dup['terrain.json'] as { id: string }[])[1].id = 'grass';
@@ -267,7 +250,7 @@ describe('validation errors', () => {
       // with a start state it is a playable manifest, and undrawn art is an error, not a warning
       const { notes: _notes, ...manifest } = f['campaign.json'] as Record<string, unknown>;
       const art = compileBuilding({ ...buildingFiles(), 'campaign.json': { ...manifest, start: { map: 'm', spot: 's', party: [{ hero: 'h', level: 1 }] }, defeatSpot: { map: 'm', spot: 's' } } });
-      expect(art.errors.join('\n')).toContain('unknown icon art "slowed"');
+      expect(art.errors.join('\n')).toContain('unknown icon art "poisoned"');
     });
 
     it('carries the power-curve rules base (Q-1)', () => {
@@ -275,18 +258,12 @@ describe('validation errors', () => {
       const t = b.tuning;
       // D-207: the XP numbers (systems-spec 1)
       expect(t.xp).toEqual({ firstLevel: 50, perLevel: 100, action: { works: 5, fails: 3, perPoint: 2, perExtraTarget: 3, cap: 10 }, kill: { helper: 5, boss: 20 }, together: { halfAt: 0.5, zeroAt: 1 } });
-      // 7.2 and 7.3: stat shifts cap at 3, a boss caps weak conditions at 2 turns and gains 2 turns of resolve
-      expect(t.conditions).toEqual({ statShiftCap: 3, bossWeakTurnCap: 2, bossResolveTurns: 2 });
       // 9 and D-046: map land effects are +1 and never more than +2
       expect(t.landEffectCap).toBe(2);
       for (const tile of Object.values(b.terrain)) expect(Math.max(tile.defense ?? 0, tile.resilience ?? 0)).toBeLessThanOrEqual(1);
-      // 7.1: one-stat shifts are +/-2 (Bless is two stats at 2); damage over time starts at 2 (scaled by the rider with level)
+      // 7.1: one-stat shifts are +/-2; damage over time starts at 2 (scaled by the rider with level)
       for (const c of Object.values(b.conditions)) expect([0, 2]).toContain(c.magnitude);
-      expect(b.conditions.burning.magnitude).toBe(2);
-      // 7.3: the boss-weakening table
-      expect(b.conditions.held.bossWeakensTo).toEqual({ id: 'rooted', turns: 1 });
-      expect(b.conditions.asleep.bossWeakensTo).toEqual({ id: 'slowed', turns: 2 });
-      expect(b.conditions.rooted.bossWeakensTo).toEqual({ id: 'slowed', turns: 1 });
+      expect(b.conditions.poisoned.magnitude).toBe(2);
       // D-045: everyone's Move is 6
       expect(b.movement.baseMove).toBe(6);
     });

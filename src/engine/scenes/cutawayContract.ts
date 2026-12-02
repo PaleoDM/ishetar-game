@@ -52,6 +52,8 @@ export interface CutawayRequest {
     manaRestored?: number;
     /** Condition applied on this action. */
     condition?: { name: string; turns: number; iconKey: string };
+    /** Names of the conditions a cleanse removed (shown as "is no longer Poisoned"). */
+    conditionsRemoved?: string[];
     /**
      * Closing XP line, e.g. "Wren gains 10 XP." (Shining Force style, D-061). Only on the last
      * cutaway of an action (an area attack plays one cutaway per target).
