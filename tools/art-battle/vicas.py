@@ -1,4 +1,6 @@
-"""Vicas's attack-scene sprite (96x96), a reskin (D-103) on Shining Force II's Gerhalt, wolfman row.
+"""Vicas's attack-scene sprite (96x96), a reskin (D-103). Passes 1 and 2 were on Shining Force II's Gerhalt; pass 3
+(2026-12-01, the user's call) is on Zynk: the idle on his standing frame, the attack on his punch, turned toward us,
+the punch in Vicas's right hand as the game shows him (see the pass 3 note above idle()).
 Grammar: planning/design/battle-sprite-grammar.md. Provenance: README.md.
 
     python3 -I vicas.py                    # writes out/vicas-battle.png (idle, attack)
@@ -38,8 +40,7 @@ BASE_KEYS = {
     "#4A2408": "1", "#6B2408": "2", "#6B4908": "3", "#B56D10": "4", "#B59252": "5", "#FFB65A": "6",  # fur
     "#FFFFFF": "0",                                                     # the shared white
 }
-BASE_FRAMES = {"idle": ("gerhalt", 0), "attack": ("gerhalt", 3)}
-BASE_AT = {"idle": (40, 21), "attack": (20, 29)}
+BASE_AT = {"idle": (40, 21), "attack": (20, 29)}  # pass 2's placement of Gerhalt (kept for the record)
 SETTLED = {}
 
 
@@ -273,7 +274,17 @@ def sleeve(x0, y0, x1, y1, keys="qqRRRrr"):
 
 
 def forearm(x0, y0, x1, y1):
-    """A bandaged forearm from the elbow to the wrist: light and shade bands slanting across it."""
+    """A bandaged forearm from the elbow to the wrist: light and shade bands slanting across it. A level forearm (the
+    punch at full stretch) is filled as a band 4 px deep, which the segment's sampling leaves gappy when level."""
+    if y0 == y1:
+        part = B.new()
+        B.fill(part, B.poly_pts([(min(x0, x1), y0 - 2), (max(x0, x1) + 1, y0 - 2), (max(x0, x1) + 1, y0 + 2),
+                                 (min(x0, x1), y0 + 2)]), "W")
+        for y in range(B.N):
+            for x in range(B.N):
+                if part[y][x] == "W":
+                    part[y][x] = "W" if (x + 2 * y) % 4 < 2 else "w"
+        return part
     part = B.segment(x0, y0, x1, y1, "WWww")
     for y in range(B.N):
         for x in range(B.N):
@@ -335,55 +346,113 @@ JOINTS = {
 }
 
 
-def idle():
-    ox, oy = BASE_AT["idle"]
-    g = B.from_base("gerhalt", 0, BASE_KEYS, ox, oy)
-    B.erase(g, {(x, y) for x in range(30, 96) for y in range(0, 59)})
-    B.erase(g, {(x, y) for x in range(B.N) for y in range(84, 92) if g[y][x] == "#" and not any(
-        B.inside(x + a, y + b) and g[y + b][x + a] not in ".#" for a, b in B.NB4)})
-    legs(g, ox, oy, P(ox, oy, (6, 37), (38, 37), (38, 50), (4, 50)), P(ox, oy, (4, 49), (38, 49), (38, 62), (4, 62)),
-         P(ox, oy, (0, 64), (44, 64), (44, 71), (0, 71)), P(ox, oy, (3, 62), (40, 62), (40, 65), (3, 65)),
-         limit=P(ox, oy, (2, 37), (42, 37), (42, 52), (0, 52)))
+# ------------------------------------------------------------------ pass 3 (2026-12-01), on ZYNK. The user, on pass 2:
+# "it's based off of gerhalt. but its backwards. it shows his arms on his back, and he punches with the wrong hand",
+# then "Honestly looking at it now, Zynk might be a better/easyer comp". The base is now Shining Force II's Zynk
+# (art-reference/sf2/full/zynk.png): the idle on his standing frame (sprite 0), the attack on his punch (sprite 4,
+# row 3's second frame). Zynk stands turned toward us, facing left, as these frames are drawn; export.py mirrors them,
+# so the game shows Vicas facing right, turned toward us. Zynk punches with the arm nearest us, his left; mirrored,
+# the arm nearest us is Vicas's RIGHT, so a straight flip gives the right-handed punch the user wants, and the other
+# arm stays back. One change from Zynk: his fist flies out on a cable (he's a robot); Vicas's punch is a normal arm at
+# full stretch with a bandaged fist.
+#
+# Kept from Zynk: the stance, the arms' layout, the legs' outline and the ragged cloak's fall, recoloured as Vicas's
+# olive robe (the user: keep the robe falling the way Zynk's cloak does). Drawn new: the dragon head (head2), the
+# sleeves, bandaged forearms and clawed fists, the rope belt, the satchel and its strap, the pale throat in the
+# collar's V, and the scaled legs and clawed feet (flat-filled and repainted, the wraps' lines gone).
+
+ZYNK_KEYS = {
+    "#000000": "#",
+    "#004400": "r", "#668844": "R", "#888844": "q",          # the cloak: Vicas's robe, dark, olive, light
+    "#664400": "1", "#AA8844": "2", "#CCCC88": "3",          # the wraps (repainted below)
+    "#444466": "m", "#AAAACC": "M", "#EEEEEE": "0",          # the metal (repainted below)
+    "#EE2222": "X", "#880000": "x",                          # the shoulder gem (erased)
+}
+CLOAK_KEYS = {"3": "q", "2": "R", "1": "r", "m": "r", "M": "R", "0": "q", "X": "R", "x": "r"}
+ZYNK_AT = {"idle": (24, 21), "attack": (4, 26)}
+BASE_FRAMES = {"idle": ("zynk", 0), "attack": ("zynk", 4)}
+
+COLLAR = """
+.ccc.
+#ccc#
+.#cc#
+..#c#
+...##
+"""
+KNOT_ROPE = """
+WwW
+wWw
+.w.
+"""
+
+
+def zynk(name, erase_keep, erase_all, cloak):
+    """Zynk's frame laid in: the head's and arms' boxes cleared (erase_keep keeps the cloak's colours in them,
+    erase_all clears everything), the cloak's wraps and metal turned to the robe's tones, and the legs and feet
+    flat-filled and repainted as green scales, with pale claws at the toes."""
+    i = BASE_FRAMES[name][1]
+    ox, oy = ZYNK_AT[name]
+    g = B.from_base("zynk", i, ZYNK_KEYS, ox, oy)
+    for (x0, y0, x1, y1) in erase_keep:
+        B.erase(g, {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) if g[y][x] not in "rRq"})
+    for (x0, y0, x1, y1) in erase_all:
+        B.erase(g, {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)})
+    body = B.poly_pts(cloak)
+    for x, y in body:
+        if g[y][x] in CLOAK_KEYS:
+            g[y][x] = CLOAK_KEYS[g[y][x]]
+    legs_pts = {(x, y) for y in range(B.N) for x in range(B.N) if g[y][x] in "123mM0Xx"}
+    scales(g, legs_pts)
     B.outline(g, colour_only=True)
-    B.shadow(g, 88, [(44, 84), (40, 88), (42, 86), (50, 78)])
-    # the far arm first: its sleeve at the far shoulder, the bandaged forearm crossing to a raised fist
-    B.layer(g, sleeve(73, 40, 73, 53, "qRRRrrr"))
-    shape = B.poly_pts([(50, 38), (57, 36), (68, 36), (75, 38), (78, 43), (77, 58), (74, 62), (51, 62),
-                        (48, 58), (47, 43)])
-    torso_robe(g, shape, [((55, 40), (71, 58)), ((60, 38), (74, 50)), ((66, 38), (76, 46)), ((52, 46), (55, 60))],
-               57, (56, 38, 75, 55), (74, 54))
-    B.layer(g, forearm(73, 53, 62, 47))
-    B.paste(g, FIST_UP, 56, 40)
-    # the near arm: the sleeve at the near shoulder, the forearm rising to the guard fist
-    arm(g, (51, 40), (49, 53), (45, 46), FIST_UP, (40, 39))
-    head2(g, 47, 22)
+    return g
+
+
+def claws(g, pts):
+    for x, y in pts:
+        if B.inside(x, y) and g[y][x] in "gGv":
+            g[y][x] = "c"
+    return g
+
+
+def front_robe(g, belt, belt_x, strap_line, satchel_at, collar_at, knot_at):
+    """Vicas's robe details over Zynk's cloak: the rope belt with its knot in front, the satchel's strap across the
+    chest, the satchel at the hip, the pale throat in the collar's V."""
+    rope(g, belt, *belt_x)
+    for x, y in B.line_pts(*strap_line):
+        for d in (0, 1):
+            if B.inside(x + d, y) and g[y][x + d] in "Rqr":
+                g[y][x + d] = "l" if d == 0 else "r"
+    B.paste(g, SATCHEL, *satchel_at)
+    B.paste(g, COLLAR, *collar_at)
+    B.paste(g, KNOT_ROPE, *knot_at)
+    return g
+
+
+def idle():
+    g = zynk("idle", erase_keep=[(20, 18, 66, 37), (20, 36, 41, 60), (36, 36, 45, 45), (57, 36, 70, 50)], erase_all=[],
+             cloak=[(41, 34), (60, 34), (63, 48), (59, 63), (52, 73), (46, 73), (45, 62), (45, 50), (41, 46)])
+    claws(g, [(32, 88), (34, 89), (36, 89), (53, 86), (55, 87), (57, 87)])
+    B.shadow(g, 88, [(36, 74), (32, 78), (34, 76), (42, 68)])
+    front_robe(g, 50, (45, 58), (58, 37, 47, 58), (55, 49), (43, 35), (48, 49))
+    # the far arm (his left in the game), as Zynk's: up the far side, the fist raised beside the head
+    arm(g, (58, 39), (65, 47), (65, 38), FIST_UP, (61, 31), "qRRRrrr")
+    head2(g, 33, 20)
+    # the near arm (his right in the game), as Zynk's: forward and down in front of him, the fist ready at the front
+    arm(g, (44, 40), (37, 49), (31, 47), FIST_UP, (25, 42))
     return finish(g, "idle")
 
 
 def attack():
-    ox, oy = BASE_AT["attack"]
-    g = B.from_base("gerhalt", 3, BASE_KEYS, ox, oy)
-    B.erase(g, {(x, y) for x in range(0, 68) for y in range(0, 59)})
-    B.erase(g, {(x, y) for x in range(68, 96) for y in range(0, 52)})
-    B.erase(g, {(x, y) for x in range(B.N) for y in range(84, 92) if g[y][x] == "#" and not any(
-        B.inside(x + a, y + b) and g[y + b][x + a] not in ".#" for a, b in B.NB4)})
-    legs(g, ox, oy, P(ox, oy, (26, 30), (60, 26), (62, 40), (44, 44), (28, 46)),
-         P(ox, oy, (26, 44), (46, 44), (46, 58), (26, 58)) | P(ox, oy, (58, 24), (76, 24), (76, 42), (58, 42)),
-         P(ox, oy, (24, 56), (48, 56), (48, 63), (24, 63)),
-         limit=P(ox, oy, (22, 26), (64, 22), (66, 44), (44, 48), (24, 50)))
-    B.outline(g, colour_only=True)
-    g = B.shear(g, 54, 74, 5, 66, 95)  # the kicked leg swings further back (the front foot stays whole)
-    B.reshadow(g, [(42, 80), (38, 84), (40, 82), (48, 74)])
-    # the rear arm, cocked high behind the head: its root covered by the torso
-    B.layer(g, sleeve(61, 44, 69, 40, "qRRRrr"))
-    B.layer(g, forearm(69, 40, 72, 32))
-    B.paste(g, FIST_UP, 69, 25)
-    shape = B.poly_pts([(38, 46), (46, 42), (58, 40), (65, 44), (67, 57), (63, 62), (43, 62), (38, 55)])
-    torso_robe(g, shape, [((45, 46), (60, 61)), ((51, 43), (64, 55)), ((57, 42), (66, 50)), ((41, 50), (44, 60))],
-               58, (47, 44, 63, 60), (61, 57))
-    # the punching arm: out of the near shoulder, under the snout, the fist the furthest point forward
-    arm(g, (44, 47), (33, 49), (25, 50), FIST_PUNCH, (16, 47), "qqRRRr")
-    head2(g, 38, 27)
+    g = zynk("attack", erase_keep=[(30, 22, 58, 41), (54, 41, 78, 62)], erase_all=[(0, 36, 43, 52), (43, 36, 56, 43)],
+             cloak=[(43, 40), (58, 40), (64, 58), (63, 70), (56, 70), (48, 66), (46, 55), (43, 48)])
+    claws(g, [(31, 88), (33, 89), (35, 89), (65, 86), (67, 86), (69, 86)])
+    B.shadow(g, 88, [(32, 76), (28, 80), (30, 78), (38, 72)])
+    front_robe(g, 52, (46, 57), (57, 43, 49, 60), (58, 53), (41, 40), (50, 51))
+    # the arm kept back (his left in the game), as Zynk's: down and back on the far side, the fist at his hip
+    arm(g, (58, 44), (64, 51), (68, 55), FIST_UP, (64, 53), "qRRRrr")
+    head2(g, 28, 25)
+    # the punch (his right in the game): the arm nearest us thrown straight out at the enemy at full stretch, no cable
+    arm(g, (46, 44), (34, 45), (24, 45), FIST_PUNCH, (17, 41), "qqRRRr")
     return finish(g, "attack")
 
 
