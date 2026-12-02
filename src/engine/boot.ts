@@ -57,6 +57,9 @@ export async function boot(): Promise<void> {
   const route = readRoute();
   // Player settings are device-wide (settings.ts): load them once, and let the text box read the typing speed.
   settings.attach(browserStorage());
+  // Ask the browser to keep this site's data (the saves, the settings) rather than clear it when space runs low (D-269).
+  // It may say no; the game works the same either way.
+  void navigator.storage?.persist?.().catch(() => undefined);
   setTypingSpeed(() => CHARS_PER_TICK[settings.get().textSpeed]);
   const id = await pickCampaign(route.campaign);
   if (!id) return showErrors('No playable campaign', [route.campaign ? `content/${route.campaign}/ is missing or a stub` : 'every campaign folder is a stub, still being built or fails to compile']);

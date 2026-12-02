@@ -2,6 +2,8 @@
 
 An SNES-style tactical RPG built from the Ishetar campaign, and the engine for future Astoria campaigns. Plan, decisions and design live in the sibling `../planning/` folder (start at its `README.md`); the pre-production prototype is archived at `../Archive/prototype-preproduction-slice/`.
 
+**Play it:** https://www.peredocm.com/ishetar-game/
+
 **The engine's architecture and the content format (the source of truth): [`docs/architecture.md`](docs/architecture.md).**
 
 ## Run it
@@ -13,6 +15,10 @@ npm run dev     # http://localhost:5174 (also on the LAN, for the phone)
 
 - `dev.html` shows the desktop view and the Razr phone side by side.
 - `gallery.html` is the art review page, and `audio.html` is the music and sound-effect review page. Both are dev-only.
+
+## Publishing
+
+Every push to `main` goes live at the address above (D-263, D-265): `.github/workflows/deploy.yml` builds the game and publishes `dist/` to GitHub Pages. The gate runs before each commit, locally, so the workflow only builds.
 
 ## URL flags
 
@@ -43,7 +49,7 @@ npm run baselines       # accept the current screenshots as the new baselines
 npm run typecheck && npm test && npm run validate-content && npm run check:text
 ```
 
-`npm run balance` and `npm run powercurve` run the balance runner and the power-curve report on their own; `npm run guide:check` is the Combat Guide's staleness check.
+`npm run balance` runs the balance runner on its own; `npm run guide:check` is the Combat Guide's staleness check.
 
 ## Art tools
 
@@ -63,4 +69,4 @@ Review output goes to `.snaps/` (git-ignored and Dropbox-ignored).
 
 ## Unused Chapter 2+ material
 
-Chapter 2 onward has no story (D-201), but the content folder still holds their art-backed data, none of it live: 22 of the 24 maps (all but `ishetar-town` and `world-map`), 19 of the 24 encounters (all but `south-gate`, `ogre-toll`, `oracles-shrine`, `hellhound-den` and `maple-tree`), and 56 of the 67 monsters (all but the 11 those five encounters use).
+Chapter 2 onward has no story (D-201). The content folder still holds 22 maps drawn for later chapters, none of them live (all but `ishetar-town` and `world-map`). Every ability, monster, encounter and item not in the original game was removed (D-260).

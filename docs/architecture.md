@@ -552,7 +552,7 @@ interface SaveFile {
 - **Loadouts need no format change** (Q-6). What the blacksmith and the relearner write was already in the format: each roster hero's `gear`, `rune` and `equipped` (the chosen ability slots; `[]` = the default), and the session's `gear` and `runes` pool. `SAVE_FORMAT` was 3 then; it is 5 now. A save that never visited either NPC loads exactly as before, because an empty `equipped` still means "the first learned abilities in order".
 - **Load results are explicit:** `{ ok: true, session, repairs }` or `{ ok: false, reason: 'empty' | 'corrupt' | 'newer' | 'other-campaign' }`, so the slot menu can tell "empty" from "broken" (the prototype could not).
 - **One judge for every save.** `parseSaveFile` (shape, migration, campaign) and `sanitizeSession` are used by slot loading and by import alike. The summary of an imported file is rebuilt from its sanitized session, never trusted.
-- **Phone storage** can be cleared by the browser (D-056), which is what export is for (§9.2).
+- **Phone storage** can be cleared by the browser (D-056), which is what export is for (§9.2). Boot asks the browser to keep the site's data (`navigator.storage.persist()`); it may say no. An iPhone can clear a site after about a week away, unless the game is installed to the Home Screen (D-269).
 
 ### 9.1 Slots and the chapter seam
 
@@ -715,7 +715,7 @@ The scenes (overworld, battle, cutaway, combat tester) are rebuilt on a proper s
 - **Saves are per campaign,** versioned with migrations, and repaired against the current content on load instead of failing.
 
 **From D-079 (2026-11-27)**
-**Mini-phase 2 (engine) is complete.** `ishetar/` (private repo `PaleoDM/ishetar`) has:
+**Mini-phase 2 (engine) is complete.** `ishetar/` (repo `PaleoDM/ishetar-game`; named `ishetar` and private until 2026-12-02, D-263) has:
 - the architecture and content format (`docs/architecture.md`)
 - zod-validated campaign content, and a swap-test check that fails if engine code names campaign content
 - versioned saves
