@@ -377,6 +377,15 @@
       ]
     },
     {
+      "id": "console-theme",
+      "description": "On a phone, Settings has a Console line (D-272); cycling it repaints the console below the screen. Three steps right from the default: Ishetar, Game Boy, Azrael, Lyra.",
+      "url": "/?scene=field&map=ishetar-town&spot=start&seed=7",
+      "profiles": [
+        "razr"
+      ],
+      "script": "consoleTheme"
+    },
+    {
       "id": "save-select-screen",
       "description": "Ishetar's save select: Miss Tibbets hosts with her current bust (64x96, shown as it is while she is redrawn).",
       "url": "/?scene=saves",

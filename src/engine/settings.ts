@@ -19,12 +19,14 @@ export interface Settings {
   autoMessages: boolean;
   /** How fast the text box types. */
   textSpeed: TextSpeed;
-  /** Music and sound-effect volume (D-114): off, low, medium or high. */
+  /** Music and sound-effect volume (D-114): off, low, medium or high. Low by default (D-274). */
   musicVolume: VolumeLevel;
   sfxVolume: VolumeLevel;
+  /** The phone console's theme id (D-272), from the campaign's consoles.json; null (or an id the campaign lacks) is its default. */
+  consoleTheme: string | null;
 }
 
-export const DEFAULT_SETTINGS: Readonly<Settings> = { skipCutaways: false, autoMessages: false, textSpeed: 'normal', musicVolume: 'medium', sfxVolume: 'medium' };
+export const DEFAULT_SETTINGS: Readonly<Settings> = { skipCutaways: false, autoMessages: false, textSpeed: 'normal', musicVolume: 'low', sfxVolume: 'low', consoleTheme: null };
 
 /** Characters the text box reveals per 22 ms tick. `Infinity` shows the whole page at once. */
 export const CHARS_PER_TICK: Readonly<Record<TextSpeed, number>> = { slow: 0.5, normal: 1, fast: 2.5, instant: Infinity };
@@ -39,6 +41,7 @@ export function normalizeSettings(raw: unknown): Settings {
     textSpeed: speed,
     musicVolume: isVolumeLevel(r.musicVolume) ? r.musicVolume : DEFAULT_SETTINGS.musicVolume,
     sfxVolume: isVolumeLevel(r.sfxVolume) ? r.sfxVolume : DEFAULT_SETTINGS.sfxVolume,
+    consoleTheme: typeof r.consoleTheme === 'string' && r.consoleTheme ? r.consoleTheme : DEFAULT_SETTINGS.consoleTheme,
   };
 }
 

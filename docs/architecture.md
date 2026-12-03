@@ -575,10 +575,10 @@ The save-select card can show a chapter, but **the campaign format has no chapte
 `src/engine/settings.ts`. **PM call (D-081): settings are device-wide player preferences, so they live in one storage key, `ishetar:settings`, shared by every campaign and slot.** A player who turns battle animations off should not have to do it again per save, and an imported save must not overwrite the preferences of the device it lands on.
 
 ```ts
-interface Settings { skipCutaways: boolean; autoMessages: boolean; textSpeed: 'slow' | 'normal' | 'fast' | 'instant'; musicVolume: VolumeLevel; sfxVolume: VolumeLevel } // VolumeLevel: 'off' | 'low' | 'medium' | 'high' (default medium)
+interface Settings { skipCutaways: boolean; autoMessages: boolean; textSpeed: 'slow' | 'normal' | 'fast' | 'instant'; musicVolume: VolumeLevel; sfxVolume: VolumeLevel; consoleTheme: string | null } // VolumeLevel: 'off' | 'low' | 'medium' | 'high' (default low, D-274); consoleTheme: §9.6
 ```
 
-`settings.get()` is read by the scenes at the moment they need it (battle, cutaway, the text box); `settings.set(patch)` persists and notifies. The save-select list and the field's pause menu are the same builder (`scenes/settingsMenu.ts`), so they edit the same store. Bad or missing stored values fall back to the defaults.
+`settings.get()` is read by the scenes at the moment they need it (battle, cutaway, the text box); `settings.set(patch)` persists and notifies. The save-select list, the field's pause menu and the battle menu's Settings are the same builder (`scenes/settingsMenu.ts`, a list of rows), so they edit the same store. Bad or missing stored values fall back to the defaults. Nothing is stored until the player changes a setting, so a new default (Low volume, D-274) reaches everyone who never has; a player who has changed any setting keeps the whole set they saved.
 
 **Migration choice:** a save-format bump, not a documented legacy field. `SAVE_FORMAT` went 1 to 2; `MIGRATIONS[1]` removes `session.settings` from older files (on load and on import), and `sanitizeSession` strips it from any session object. Old per-save settings are not carried over to the device store (there were only two toggles, and the player sets them once more). Tests: `settings.test.ts`, `slots.test.ts` (migration), `saveCode.test.ts`.
 
@@ -590,6 +590,15 @@ A phone's browser can clear a site's saves (an iPhone after about a week away); 
 - **When it doesn't ask:** inside the installed app (`display-mode: standalone`, or Safari's `navigator.standalone`), after Chrome reported an install (`ishetar:installed`), a second time in one visit (Yes or No), on a computer, or in an automated browser unless `?install=1` / `?install=ios`.
 - **Saves don't cross on iPhones:** the installed app keeps its storage apart from Safari's, so the iPhone steps point to export and import (§9.2).
 - **Boot asks the browser to keep the site's data** (`navigator.storage.persist()`), which helps on Android; it may say no.
+
+### 9.6 The phone console's themes (D-271, D-272)
+
+The console under the phone's screen is page markup in `index.html` (`#pad`), coloured by CSS variables on `:root`: `--module`/`--module-lo` (the console, a gradient), `--key`/`--key-hi` (the D-pad, the pills and the stick's ring), `--hub`, `--ab`/`--ab-hi`, `--ab-text` and `--label`.
+- **The themes are content:** a campaign's optional `consoles.json` lists them in the order Settings cycles them, the first being the default (`ConsolesSchema`). Ishetar's seven are the user's (D-272): Ishetar, Game Boy and one per hero, each coloured from the user's portrait. A campaign without the file keeps `index.html`'s colours, which equal Ishetar's default.
+- **The contrast rule** (`campaign/consoles.ts`): the keys and A/B at 3:1 against both ends of the console, the labels at 4.5:1 and the A/B letters at 3:1 against A/B. The campaign fails to compile when a theme breaks it, and `consoles.test.ts` checks every campaign's themes and that `index.html`'s defaults are still Ishetar's.
+- **Painting:** boot applies the stored theme once the campaign loads and repaints on every settings change (`platform/console.ts` sets or clears the variables on `<html>`).
+- **The Settings line** ("Console", the theme's name in capitals) shows only on a touchscreen (`body.touch`, or `?pad=1`) and only when the campaign has two or more themes. Right or confirm steps forward, left back. The pick is `consoleTheme` in the device's settings (§9.3); an id the campaign lacks falls back to its default.
+- **Screens:** the `console-theme` case (Razr) shows the line on Ishetar, Game Boy and Lyra.
 
 ### 9.4 Save select (Miss Tibbets)
 

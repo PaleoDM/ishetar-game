@@ -1,0 +1,11 @@
+{
+  "themes": [
+    {"id": "ishetar", "name": "Ishetar", "console": "#2a2742", "consoleLow": "#221f37", "keys": "#7a73a6", "keysPressed": "#a49dd0", "hub": "#4a4570", "ab": "#cc4f8a", "abPressed": "#e27aab", "abLetters": "#ffffff", "labels": "#b9b3d9"},
+    {"id": "game-boy", "name": "Game Boy", "console": "#c9c5bd", "consoleLow": "#bcb8af", "keys": "#2b2b33", "keysPressed": "#4a4a55", "hub": "#16161b", "ab": "#9b2456", "abPressed": "#b8346c", "abLetters": "#f3e9ee", "labels": "#2c3070"},
+    {"id": "azrael", "name": "Azrael", "console": "#1e2632", "consoleLow": "#171d27", "keys": "#6b8399", "keysPressed": "#93aabf", "hub": "#2c3644", "ab": "#45cfe2", "abPressed": "#8be6f1", "abLetters": "#0b1a22", "labels": "#9fdbe6"},
+    {"id": "lyra", "name": "Lyra", "console": "#eadbb4", "consoleLow": "#dfcda1", "keys": "#6e3a22", "keysPressed": "#8e5232", "hub": "#4a2414", "ab": "#b0441f", "abPressed": "#c95a32", "abLetters": "#fbf1dc", "labels": "#6e3a22"},
+    {"id": "rooker", "name": "Rooker", "console": "#18244c", "consoleLow": "#111b3d", "keys": "#7f96bf", "keysPressed": "#a9bcdc", "hub": "#2a3a66", "ab": "#e2b847", "abPressed": "#f2d27a", "abLetters": "#18244c", "labels": "#c8d4ea"},
+    {"id": "thump", "name": "Thump", "console": "#3b4618", "consoleLow": "#323c13", "keys": "#b9b46e", "keysPressed": "#d6d194", "hub": "#6e6a34", "ab": "#e8862a", "abPressed": "#f4a456", "abLetters": "#2a1806", "labels": "#d8d29a"},
+    {"id": "vicas", "name": "Vicas", "console": "#93b063", "consoleLow": "#86a357", "keys": "#1d2733", "keysPressed": "#33414f", "hub": "#0f151c", "ab": "#8a1f1a", "abPressed": "#a83028", "abLetters": "#f6e2d6", "labels": "#1a2a12"}
+  ]
+}

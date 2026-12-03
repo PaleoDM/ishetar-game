@@ -1299,12 +1299,13 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     // On a keyboard, each entry shows its hotkey (D-232); on a phone, nothing extra.
     const key = (h: Hotkey) => (keyboardHints() ? { detail: HOTKEY_LETTER[h] } : {});
     if (canMove) entries.push({ id: 'move', item: { label: textOf('battle.cmd.move'), ...key('move') } });
+    if (!turn.acted) entries.push({ id: 'ability', item: { label: textOf('battle.cmd.ability') } });
+    // Wait before Item: waiting is one of the commonest commands, early in a fight especially (D-273).
+    entries.push({ id: 'wait', item: { label: textOf('battle.cmd.wait'), ...key('wait') } });
     if (!turn.acted) {
-      entries.push({ id: 'ability', item: { label: textOf('battle.cmd.ability') } });
       const stock = Object.values(this.state.bag).some((n) => n > 0);
       entries.push({ id: 'item', item: { label: textOf('battle.cmd.item'), disabled: !stock, ...key('item') } });
     }
-    entries.push({ id: 'wait', item: { label: textOf('battle.cmd.wait'), ...key('wait') } });
     entries.push({ id: 'look', item: { label: textOf('battle.cmd.look'), ...key('menuToggle') } }); // free the cursor to look around the map (note 49)
     entries.push({ id: 'settings', item: { label: textOf('battle.cmd.settings') } }); // the field menu's settings, mid-fight (D-255)
     if (campaign().encounters[this.encounterId].practice) entries.push({ id: 'leave', item: { label: textOf('battle.cmd.leave') } }); // the training arena (D-240)

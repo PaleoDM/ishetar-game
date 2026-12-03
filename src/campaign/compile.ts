@@ -17,6 +17,7 @@
  */
 import type { z } from 'zod';
 import { AnyMusicSchema, SfxFileSchema, type AudioBank } from '../audio/schema';
+import { consoleThemeProblems } from './consoles';
 import { parseDice } from './dice';
 import {
   COLLECTIONS,
@@ -26,6 +27,7 @@ import {
   GuideSchema,
   DevCheckpointsSchema,
   ApprovedPortraitsSchema,
+  ConsolesSchema,
   BuildingManifestSchema,
   StubManifestSchema,
   type ArtCatalog,
@@ -174,7 +176,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (path.startsWith('audio/')) continue; // the audio folder: checked below
     const seg = path.split('/');
     const top = seg[0].replace(/\.json$/, '');
-    if (seg.length === 1 && (top in SINGLETONS || top === 'text' || top === 'guide' || top === 'dev-checkpoints' || top === 'approved-portraits')) continue; // text.json, guide.json, dev-checkpoints.json and approved-portraits.json are optional singletons, read below
+    if (seg.length === 1 && (top in SINGLETONS || top === 'text' || top === 'guide' || top === 'dev-checkpoints' || top === 'approved-portraits' || top === 'consoles')) continue; // text.json, guide.json, dev-checkpoints.json, approved-portraits.json and consoles.json are optional singletons, read below
     if (!(top in COLLECTIONS)) {
       err(path, `unknown file (collections: ${Object.keys(COLLECTIONS).join(', ')}; singletons: ${Object.keys(SINGLETONS).join(', ')})`);
       continue;
@@ -223,6 +225,19 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     const r = ApprovedPortraitsSchema.safeParse(files['approved-portraits.json']);
     if (r.success) approvedPortraits = r.data;
     else for (const i of r.error.issues) err(`approved-portraits.json ${i.path.join('.')}`, i.message);
+  }
+  let consoles: Campaign['consoles'];
+  if ('consoles.json' in files) {
+    const r = ConsolesSchema.safeParse(files['consoles.json']);
+    if (r.success) {
+      consoles = r.data.themes;
+      const seen = new Set<string>();
+      consoles.forEach((t, i) => {
+        if (seen.has(t.id)) err(`consoles.json themes[${i}]`, `duplicate theme id "${t.id}"`);
+        seen.add(t.id);
+        for (const p of consoleThemeProblems(t)) err(`consoles.json themes[${i}] (${t.id})`, p);
+      });
+    } else for (const i of r.error.issues) err(`consoles.json ${i.path.join('.')}`, i.message);
   }
   let devCheckpoints: Campaign['devCheckpoints'];
   if ('dev-checkpoints.json' in files) {
@@ -870,6 +885,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     ...(guide ? { guide } : {}),
     ...(devCheckpoints ? { devCheckpoints } : {}),
     ...(approvedPortraits ? { approvedPortraits } : {}),
+    ...(consoles ? { consoles } : {}),
   };
   return { campaign, status, errors, warnings };
 }

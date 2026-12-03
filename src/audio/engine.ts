@@ -72,8 +72,8 @@ export class AudioEngine {
   private unlocked = false;
   private hidden = false;
   private wantedMusic: string | null = null;
-  private musicLevel: VolumeLevel = 'medium';
-  private sfxLevel: VolumeLevel = 'medium';
+  private musicLevel: VolumeLevel = 'low';
+  private sfxLevel: VolumeLevel = 'low';
   private lastSfx = new Map<string, number>();
 
   constructor(ctor: CtxCtor | null = webAudioCtor()) {

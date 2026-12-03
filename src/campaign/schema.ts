@@ -746,6 +746,35 @@ export type DevCheckpoint = z.infer<typeof DevCheckpointSchema>;
  */
 export const ApprovedPortraitsSchema = z.array(Id).min(1);
 
+/** A `#rrggbb` colour. */
+const Hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'a #rrggbb colour');
+
+/**
+ * `consoles.json` (optional): the phone console's colour themes (D-271, D-272), in the order Settings cycles them; the first is the
+ * default. The console is the page's controls module (index.html), so a theme recolours only it. Each theme keeps its keys and A/B
+ * at 3:1 against the console, its labels at 4.5:1 and its A/B letters at 3:1 (campaign/consoles.ts, checked when the campaign compiles).
+ */
+export const ConsoleThemeSchema = z.strictObject({
+  id: Id,
+  /** Shown in Settings, in capitals. */
+  name: z.string().min(1),
+  /** The console's top and bottom (a gradient). */
+  console: Hex,
+  consoleLow: Hex,
+  /** The D-pad, the START and PAD pills and the stick's ring; lighter while pressed. */
+  keys: Hex,
+  keysPressed: Hex,
+  /** The D-pad's centre dimple. */
+  hub: Hex,
+  ab: Hex,
+  abPressed: Hex,
+  abLetters: Hex,
+  /** START and PAD under the pills. */
+  labels: Hex,
+});
+export const ConsolesSchema = z.strictObject({ themes: z.array(ConsoleThemeSchema).min(1) });
+export type ConsoleTheme = z.infer<typeof ConsoleThemeSchema>;
+
 /** Singleton files at the campaign root. */
 export const SINGLETONS = {
   campaign: ManifestSchema,

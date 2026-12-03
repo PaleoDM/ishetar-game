@@ -816,6 +816,8 @@ export interface Campaign {
   devCheckpoints?: import('./schema').DevCheckpoint[];
   /** `approved-portraits.json`: the art ids whose portraits may show. Absent: every portrait shows. */
   approvedPortraits?: string[];
+  /** `consoles.json`: the phone console's colour themes, the default first (see ConsolesSchema). Absent: index.html's own colours. */
+  consoles?: import('./schema').ConsoleTheme[];
 }
 
 /**

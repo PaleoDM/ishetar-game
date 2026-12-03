@@ -12,6 +12,22 @@ function compileWith(mutate: (files: Record<string, any>) => void) {
   return compileCampaign('slice', files, files['art/catalog.json']);
 }
 
+describe('consoles.json (D-272)', () => {
+  const ok = { id: 'dusk', name: 'Dusk', console: '#2a2742', consoleLow: '#221f37', keys: '#7a73a6', keysPressed: '#a49dd0', hub: '#4a4570', ab: '#cc4f8a', abPressed: '#e27aab', abLetters: '#ffffff', labels: '#b9b3d9' };
+  it('carries the themes through in order, and is optional', () => {
+    expect(compileWith(() => undefined).campaign?.consoles).toBeUndefined();
+    const r = compileWith((f) => (f['consoles.json'] = { themes: [ok, { ...ok, id: 'dawn', name: 'Dawn' }] }));
+    expect(r.errors).toEqual([]);
+    expect(r.campaign?.consoles?.map((t) => t.id)).toEqual(['dusk', 'dawn']);
+  });
+  it('refuses a theme under the contrast floor, a repeated id or a bad colour', () => {
+    const errs = (themes: unknown[]) => compileWith((f) => (f['consoles.json'] = { themes })).errors.join('\n');
+    expect(errs([{ ...ok, keys: '#17151f' }])).toMatch(/consoles\.json themes\[0\] \(dusk\).*keys against the console is 1\.\d\d:1, under 3:1/);
+    expect(errs([ok, ok])).toContain('duplicate theme id "dusk"');
+    expect(errs([{ ...ok, ab: 'pink' }])).toContain('a #rrggbb colour');
+  });
+});
+
 describe('the slice test campaign', () => {
   it('compiles with no errors', () => {
     const r = compileCampaign('slice', sliceFiles(), catalog());

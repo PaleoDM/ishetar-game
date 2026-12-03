@@ -14,6 +14,8 @@ import { HudScene } from '../hud/HudScene';
 import { attachKeyboard, attachTouchPad } from '../platform/input';
 import { attachIntegerScaling, detectTouchLayout } from '../platform/scale';
 import { captureInstallPrompt } from '../platform/install';
+import { applyConsoleTheme } from '../platform/console';
+import { consoleThemeFor } from '../campaign/consoles';
 import { setArtCatalog } from './art';
 import { loadArtPack } from './artPack';
 import { checkpointSession, checkpointStart, devSelectEnabled, findCheckpoint, type CheckpointStart } from './devCheckpoints';
@@ -72,6 +74,10 @@ export async function boot(): Promise<void> {
   for (const w of loaded.warnings) console.warn(`[ishetar] content: ${w}`);
   setActiveCampaign(loaded.campaign);
   setArtCatalog(loaded.catalog);
+  // The phone console's theme (D-272): the campaign's themes, the player's pick, repainted whenever Settings changes it.
+  const consoles = loaded.campaign.consoles;
+  applyConsoleTheme(consoleThemeFor(consoles, settings.get().consoleTheme));
+  settings.subscribe((s) => applyConsoleTheme(consoleThemeFor(consoles, s.consoleTheme)));
   // Audio (D-114): the campaign's tracks and effects, the device's volumes, and the first-gesture unlock (browsers keep sound off until a touch).
   audio.load(loaded.campaign.audio);
   audio.setFiles({ url: (file) => soundFileUrl(id, file) }); // sound-file music tracks (D-152)

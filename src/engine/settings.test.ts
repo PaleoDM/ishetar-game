@@ -18,7 +18,7 @@ describe('settings store', () => {
     a.set({ textSpeed: 'fast', skipCutaways: true });
     expect([...st.map.keys()]).toEqual([SETTINGS_KEY]);
     const b = new SettingsStore(st);
-    expect(b.get()).toEqual({ skipCutaways: true, autoMessages: false, textSpeed: 'fast', musicVolume: 'medium', sfxVolume: 'medium' });
+    expect(b.get()).toEqual({ skipCutaways: true, autoMessages: false, textSpeed: 'fast', musicVolume: 'low', sfxVolume: 'low', consoleTheme: null });
   });
 
   it('repairs bad or partial stored values instead of throwing', () => {
@@ -26,18 +26,18 @@ describe('settings store', () => {
     st.setItem(SETTINGS_KEY, '{not json');
     expect(loadSettings(st)).toEqual(DEFAULT_SETTINGS);
     st.setItem(SETTINGS_KEY, JSON.stringify({ skipCutaways: 'yes', autoMessages: true, textSpeed: 'warp' }));
-    expect(loadSettings(st)).toEqual({ skipCutaways: false, autoMessages: true, textSpeed: 'normal', musicVolume: 'medium', sfxVolume: 'medium' });
+    expect(loadSettings(st)).toEqual({ skipCutaways: false, autoMessages: true, textSpeed: 'normal', musicVolume: 'low', sfxVolume: 'low', consoleTheme: null });
     expect(normalizeSettings(null)).toEqual(DEFAULT_SETTINGS);
     expect(normalizeSettings(42)).toEqual(DEFAULT_SETTINGS);
   });
 
-  it('keeps music and sound volume, defaulting to medium and repairing bad values', () => {
-    expect(DEFAULT_SETTINGS.musicVolume).toBe('medium');
-    expect(DEFAULT_SETTINGS.sfxVolume).toBe('medium');
+  it('keeps music and sound volume, defaulting to low (D-274) and repairing bad values', () => {
+    expect(DEFAULT_SETTINGS.musicVolume).toBe('low');
+    expect(DEFAULT_SETTINGS.sfxVolume).toBe('low');
     const st = memory();
     new SettingsStore(st).set({ musicVolume: 'off', sfxVolume: 'high' });
     expect(loadSettings(st)).toMatchObject({ musicVolume: 'off', sfxVolume: 'high' });
-    expect(normalizeSettings({ musicVolume: 'loud', sfxVolume: 3 })).toMatchObject({ musicVolume: 'medium', sfxVolume: 'medium' });
+    expect(normalizeSettings({ musicVolume: 'loud', sfxVolume: 3 })).toMatchObject({ musicVolume: 'low', sfxVolume: 'low', consoleTheme: null });
   });
 
   it('notifies subscribers and attaches storage late', () => {

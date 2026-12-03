@@ -456,6 +456,25 @@ export const scripts = {
     await s.shot('05-back-on-lyra');
   },
 
+  /** Settings' Console line on a phone (D-272): the default, then one and three steps right (Game Boy, then Lyra). */
+  async consoleTheme(s) {
+    await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 30);
+    await s.advance(600);
+    await s.key('Tab', { after: 500 }); // the pause menu: Party, Inventory, Guide, Settings, Close
+    for (let i = 0; i < 3; i++) await s.key('ArrowDown', { after: 250 });
+    await s.key('Enter', { after: 500 }); // Settings
+    for (let i = 0; i < 5; i++) await s.key('ArrowDown', { after: 250 }); // the Console line, last before Back
+    await s.advance(300);
+    await s.shot('ishetar');
+    await s.key('ArrowRight', { after: 500 });
+    await s.advance(300);
+    await s.shot('game-boy');
+    await s.key('ArrowRight', { after: 300 });
+    await s.key('ArrowRight', { after: 500 });
+    await s.advance(300);
+    await s.shot('lyra');
+  },
+
   async ishetarNpcMenus(s) {
     const fire = (entity) => s.eval(`void ${FIELD}.fire({ on: 'interact', map: 'ishetar-town', entity: ${JSON.stringify(entity)} })`);
     await pressThrough(s, 'the opening', async () => (await active(s, 'Field')) && !(await active(s, 'Cutscene')) && !(await s.eval(`${FIELD}.ui === true`)), 30);
