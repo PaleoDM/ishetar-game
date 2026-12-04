@@ -186,7 +186,8 @@ describe('winning (D-323, D-326, D-349, D-354, D-355)', () => {
       expect(session.flags[flag]).toBeFalsy();
       expect(await fire({ on: 'victory', encounter: id })).toBe(true);
       expect(session.flags[flag]).toBe(true);
-      expect(said).toEqual([]); // no story lines: piece 11 puts them around the fights
+      // fight 1's victory plays Kareth's arrival lines after the warp (piece 11a); the sites' victories say nothing yet (piece 11b)
+      expect(said.length).toBe(id === 'great-pike-ambush' ? 6 : 0);
       expect(session.runes).toEqual([]); // fights 1 to 4 give the normal loot table only
       expect(session.flags.released).toBeFalsy();
     });

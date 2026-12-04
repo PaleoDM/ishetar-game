@@ -40,6 +40,8 @@ describe('the checkpoints', () => {
       'c2-fight-3',
       'c2-fight-4',
       'c2-fight-5',
+      'c2-kareth-arrive',
+      'c2-kareth-met',
     ]);
     // the ten battles: the five Chapter 1 encounters, then Chapter 2's five fights
     expect(c.devCheckpoints!.filter((d) => d.encounter).map((d) => d.encounter)).toEqual(['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den', 'maple-tree', 'great-pike-ambush', 'helm-faced-pool', 'braided-spear', 'breached-hollow', 'great-pike-release']);

@@ -1680,6 +1680,11 @@
       "width": 72,
       "height": 32
     },
+    "kareth-varn-pike": {
+      "key": "obj-kareth-varn-pike",
+      "width": 72,
+      "height": 72
+    },
     "kareth-pike": {
       "key": "obj-kareth-pike",
       "width": 24,

@@ -1,0 +1,63 @@
+{
+  "id": "great-pike",
+  "name": "The Great Pike",
+  "music": "overland",
+  "kind": "hub",
+  "rows": [
+    "nnnnnnnnnnnnnnnnnnnn",
+    "nnnnnnnnnnnnnnnnnnnn",
+    "nnnnainnnnnnnniannnn",
+    "nnmaiiiiii?Ytiiimann",
+    "naiii&iii&=0Ytii%aan",
+    "nakiii$iii=i0Ytikaan",
+    "aa@i&iiiii=ii0Ytiaaa",
+    "akaaaii&ia=aii0Ytaka",
+    "aaamaa&aaa=aa&a0Ytaa",
+    "a@@aaakaaa=aaaka0Yta",
+    "aaaa&aa@aa=aa@aaa0Yt",
+    "aakaaaaa$a=aaaaaaa0Y",
+    "amaa@aa&aa=a&aa@aam0",
+    "aaaakaaaaa=aaaaa%aaa",
+    "a&aaaa@aa==aa@aaaa&a",
+    "aa@akaaa&=aaaaaak@aa",
+    "aaamaaaa=aa&aamaaaaa",
+    "akaaaaaa=aaaaaaakaaa",
+    "aaaaaaa==aaaaaaaaaaa",
+    "aaaaaaa=aaaaaaaaaaaa"
+  ],
+  "entities": [
+    {
+      "id": "kareth",
+      "kind": "object",
+      "art": "kareth-varn-pike",
+      "at": {
+        "x": 10,
+        "y": 3
+      },
+      "solid": true
+    }
+  ],
+  "locations": [
+    {
+      "id": "exit",
+      "at": {
+        "x": 6,
+        "y": 19
+      },
+      "w": 3,
+      "h": 1
+    }
+  ],
+  "spots": {
+    "from-vale": {
+      "x": 7,
+      "y": 18,
+      "facing": "up"
+    },
+    "talk": {
+      "x": 10,
+      "y": 4,
+      "facing": "up"
+    }
+  }
+}

@@ -305,6 +305,9 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     const px = v.x * TILE + TILE / 2;
     const py = v.y * TILE + TILE;
     if (v.def.kind === 'object') {
+      const key = objectArt(v.def.art).key;
+      // an object sheet with several frames (Kareth's pike with its crows) is a sprite the idle beat steps through
+      if (this.textures.get(key).frameTotal > 2) return this.add.sprite(px, py, key, 0).setOrigin(0.5, 1).setDepth(this.entityDepth(v, py));
       const img = this.add.image(px, py, objectArt(v.def.art).key).setOrigin(0.5, 1);
       return img.setDepth(this.entityDepth(v, img.y));
     }
@@ -328,6 +331,11 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     for (const v of this.entities.values()) {
       i++;
       if (!(v.obj instanceof Phaser.GameObjects.Sprite)) continue;
+      if (v.def.kind === 'object') {
+        const n = this.textures.get(v.obj.texture.key).frameTotal - 1; // the base frame is not one of the sheet's
+        v.obj.setFrame((this.beat + i) % n);
+        continue;
+      }
       if (v.def.idle === 'step') v.obj.setFrame(mapFrameIndex(((this.beat + i) & 1 ? 'down1' : 'down0') as MapFrame));
       else if (v.def.idle === 'sway' && this.beat % 4 === 0 && !this.ui) {
         v.alt = !v.alt;
@@ -343,6 +351,10 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     for (const v of this.entities.values()) {
       i++;
       if (!(v.obj instanceof Phaser.GameObjects.Sprite)) continue;
+      if (v.def.kind === 'object') {
+        v.obj.setFrame(0);
+        continue;
+      }
       v.alt = false;
       if (v.def.idle === 'step') v.obj.setFrame(mapFrameIndex((i & 1 ? 'down1' : 'down0') as MapFrame));
       else if (v.def.idle === 'sway') v.obj.setFrame(mapFrameIndex(this.frameName(v.facing, 0)));

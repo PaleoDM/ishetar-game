@@ -1,0 +1,83 @@
+[
+  {
+    "id": "c2-kareth-talk-first",
+    "trigger": {
+      "on": "interact",
+      "map": "great-pike",
+      "entity": "kareth"
+    },
+    "when": {
+      "all": [
+        {
+          "notFlag": "kareth_met"
+        },
+        {
+          "notFlag": "released"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-kareth-talk"
+      },
+      {
+        "do": "setFlag",
+        "flag": "kareth_met"
+      }
+    ]
+  },
+  {
+    "id": "c2-kareth-talk-again",
+    "trigger": {
+      "on": "interact",
+      "map": "great-pike",
+      "entity": "kareth"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "kareth_met"
+        },
+        {
+          "any": [
+            {
+              "notFlag": "shroud_recovered"
+            },
+            {
+              "notFlag": "edge_recovered"
+            },
+            {
+              "notFlag": "dawncatcher_recovered"
+            }
+          ]
+        },
+        {
+          "notFlag": "released"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-kareth-relics"
+      }
+    ]
+  },
+  {
+    "id": "c2-great-pike-exit",
+    "trigger": {
+      "on": "enter",
+      "map": "great-pike",
+      "location": "exit"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "red-vale",
+        "spot": "kareth-front",
+        "facing": "down"
+      }
+    ]
+  }
+]

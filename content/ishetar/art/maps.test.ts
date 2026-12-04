@@ -55,7 +55,7 @@ const encounters = Object.values(import.meta.glob('../encounters/*.json', { eage
 
 describe('ishetar maps and battle layouts', () => {
   it('has the Chapter 1 to 10 field maps', () => {
-    expect(maps.map((m) => m.id).sort()).toEqual(['anis-academy', 'emberspost-canal', 'emberspost-palace', 'emberspost-road', 'firewatch-beach', 'firewatch-cellar', 'firewatch-fort', 'goldwarren', 'ishetar-town', 'juggernaut-hull', 'lily-shrine', 'logging-road', 'majilis-lobby', 'manor-harsk', 'myreshade', 'palace-passages', 'red-vale', 'restful-lily', 'shooting-star', 'shrine-road', 'siege-field', 'ttt-compound', 'vegepygmy-village', 'world-map']);
+    expect(maps.map((m) => m.id).sort()).toEqual(['anis-academy', 'emberspost-canal', 'emberspost-palace', 'emberspost-road', 'firewatch-beach', 'firewatch-cellar', 'firewatch-fort', 'goldwarren', 'great-pike', 'ishetar-town', 'juggernaut-hull', 'lily-shrine', 'logging-road', 'majilis-lobby', 'manor-harsk', 'myreshade', 'palace-passages', 'red-vale', 'restful-lily', 'shooting-star', 'shrine-road', 'siege-field', 'ttt-compound', 'vegepygmy-village', 'world-map']);
   });
 
   for (const l of [...maps, ...encounters]) {
@@ -75,7 +75,7 @@ describe('ishetar maps and battle layouts', () => {
 
   it('every named spot is walkable and reachable from the start of each field map', () => {
     for (const m of maps) {
-      const start = m.id === 'ishetar-town' ? m.spots!.start : m.id === 'red-vale' ? m.spots!['from-pass'] : m.id === 'vegepygmy-village' ? m.spots!['from-vale'] : m.spots!['from-town'];
+      const start = m.id === 'ishetar-town' ? m.spots!.start : m.id === 'red-vale' ? m.spots!['from-pass'] : m.id === 'vegepygmy-village' || m.id === 'great-pike' ? m.spots!['from-vale'] : m.spots!['from-town'];
       // story gates (a marker with a `when`) are open once their beat is done; the Red Vale's own test holds them shut
       const gated = m.id === 'world-map' || m.id === 'red-vale' || m.id === 'myreshade' || m.id === 'goldwarren'; // the Myreshade's gates hold in their own test below; the mine's signs open one by one in Chapter 5's flow test
       const solid = new Set((m.entities ?? []).filter((e) => e.kind !== 'npc' && !(gated && e.when)).map((e) => `${e.at.x},${e.at.y}`));

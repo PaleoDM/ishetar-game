@@ -62,8 +62,8 @@ describe('the training arena (D-240)', () => {
       acts.some((a) => (a.do === 'startBattle' && a.encounter === 'training-arena') || (a.do === 'ask' && a.choices.some((ch) => starts(ch.then))) || (a.do === 'if' && (starts(a.then) || starts(a.else ?? []))));
     const talks = c.events.filter((e) => e.triggers.some((t) => t.on === 'interact' && t.entity === 'gertrude-start'));
     const offering = talks.filter((e) => starts(e.actions)).map((e) => e.id);
-    expect(offering).toEqual(expect.arrayContaining(['c1-gate-talk-gertrude', 'c1-quetzi-talk-gertrude', 'c1-end-talk-gertrude']));
-    expect(offering).toHaveLength(3);
+    expect(offering).toEqual(expect.arrayContaining(['c1-gate-talk-gertrude', 'c1-quetzi-talk-gertrude', 'c1-end-talk-gertrude', 'c2-ishetar-gertrude']));
+    expect(offering).toHaveLength(4);
     expect(talks.find((e) => e.id === 'c1-start-talk-gertrude')).toBeDefined();
     expect(offering).not.toContain('c1-start-talk-gertrude');
     // and nothing else starts it

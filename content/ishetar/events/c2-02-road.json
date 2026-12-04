@@ -179,8 +179,10 @@
     },
     "actions": [
       {
-        "do": "wait",
-        "ms": 1
+        "do": "warp",
+        "map": "great-pike",
+        "spot": "from-vale",
+        "facing": "up"
       }
     ]
   },

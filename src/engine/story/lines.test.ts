@@ -57,7 +57,7 @@ describe('a line\'s camera focus (notes 46, 48, 55)', () => {
     expect(resolveLine({ speaker: 'thump', text: 'x' }).focus).toBeUndefined();
   });
 
-  it('the maple ritual names each hero it is about, and every focus in the content is a hero, a prop or an enemy tag', () => {
+  it('the maple ritual names each hero it is about, and every focus in the content is a hero, a prop, an enemy tag or an entity on a map', () => {
     const ritual = c.dialogue['c1-maple-ritual'].lines;
     const focused = Object.fromEntries(ritual.filter((l) => l.focus).map((l) => [l.text.split(' ')[0], l.focus]));
     expect(focused).toEqual({ Rooker: 'rooker', Thump: 'thump', Lyra: 'lyra', Vicas: 'vicas', Azrael: 'azrael' });
@@ -66,6 +66,7 @@ describe('a line\'s camera focus (notes 46, 48, 55)', () => {
       for (const p of e.props ?? []) known.add(p.id ?? p.art);
       for (const en of [...e.enemies, ...e.waves.flatMap((w) => w.enemies)]) if (en.tag) known.add(en.tag);
     }
+    for (const m of Object.values(c.maps)) for (const e of m.entities) known.add(e.id); // a map's own entity (Kareth on his pike, D-325)
     const lines = [...Object.values(c.dialogue).flatMap((d) => d.lines), ...Object.values(c.illustrations).flatMap((i) => i.narration)];
     for (const l of lines) if (l.focus) expect(known.has(l.focus), l.focus).toBe(true);
   });

@@ -44,7 +44,7 @@ export const PHASE5_PENDING: ReadonlySet<CheckName> = new Set<CheckName>();
 export const CHAPTER_1_MAPS = ['world-map', 'ishetar-town'] as const;
 
 /** The maps the hides-hero check covers: Chapter 1's, and the Chapter 2 maps with tall art the party walks past (Vegepygmy Village's huts, caps and wagon). */
-export const HIDES_HERO_MAPS = [...CHAPTER_1_MAPS, 'vegepygmy-village'] as const;
+export const HIDES_HERO_MAPS = [...CHAPTER_1_MAPS, 'vegepygmy-village', 'great-pike'] as const;
 
 export const CHAPTER_1_BATTLES = ['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den', 'maple-tree'] as const;
 

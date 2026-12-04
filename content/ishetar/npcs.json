@@ -185,5 +185,11 @@
     "id": "thorny-2",
     "name": "Thorny",
     "art": "thorny"
+  },
+  {
+    "id": "kareth",
+    "name": "Kareth Varn",
+    "art": "kareth",
+    "description": "Once the Vale's Oathwarden, staked on a pike by Zariel."
   }
 ]

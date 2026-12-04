@@ -89,6 +89,7 @@ import vegepygmyBoyNpc from './sprites/vegepygmy-boy-map.json';
 import vegepygmyGirlNpc from './sprites/vegepygmy-girl-map.json';
 import thornyNpc from './sprites/thorny-map.json';
 import karethNpc from './sprites/kareth-map.json';
+import karethPikeObject from './sprites/kareth-varn-pike-object.json';
 import youngBoyNpc from './sprites/young-boy-map.json';
 import youngGirlNpc from './sprites/young-girl-map.json';
 import sombraGuestMon from './sprites/sombra-guest-map.json';
@@ -324,4 +325,19 @@ export function generateRedValeBackdrops(scene: Phaser.Scene): void {
     sheetFromFrames(scene, k.key, [g.backdrop], g.palette, d.width, d.height);
     sheetFromFrames(scene, k.ground, [g.ground], g.palette, d.width, d.groundHeight);
   }
+}
+
+/**
+ * KARETH VARN ON HIS PIKE (D-337, D-339, D-379): the great-pike map's object, 72x72 (three cells by three), anchored bottom-centre on the pike's square,
+ * three frames looped by the field scene (the crows flapping and pecking). Exported by tools/art-tiles/redvale_kareth.py.
+ */
+export const KARETH_PIKE_SIZE = { width: 72, height: 72 } as const;
+export const KARETH_PIKE_FRAMES = karethPikeObject.frames.length;
+export function generateKarethPike(scene: Phaser.Scene): void {
+  const pal: Palette = Object.fromEntries(Object.entries(karethPikeObject.palette).map(([k, v]) => [k, parseInt((v as string).slice(1), 16)]));
+  const frames = karethPikeObject.frames.map((rows: string[]) => {
+    if (rows.length !== 72 || rows.some((r) => r.length !== 72)) throw new Error('[art] kareth-varn-pike: a frame is not 72x72');
+    return new Img(72, 72, [...rows.join('')]);
+  });
+  sheetFromFrames(scene, ObjectKey['kareth-varn-pike'], frames, pal, 72, 72);
 }

@@ -394,12 +394,12 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
     expect(saidHas("I'm finally starting to feel warm again")).toBe(true);
     expect(shown('hero-vicas-0') && shown('hero-azrael-1') && shown('hero-thump-2') && shown('hero-rooker-3')).toBe(true);
     for (const [id, line] of [
-      ['rowena-start', "Rest now, heroes. You've earned it."],
+      ['rowena-start', 'Please escort Pinto to Vegepygmy Village'], // Chapter 2's opening (D-306): the card has played by now
       ['guard-north-2', 'First the devils, then those hellhounds'],
-      ['guard-east', 'Word is you cleared out a whole pack of hellhounds!'],
-      ['baker', 'Free bread for you, anytime.'],
-      ['gertrude-start', 'you saved Meris AND her family'],
-      ['young-boy', 'You fought HELLHOUNDS'],
+      ['guard-east', "I'm glad to see her color back."],
+      ['baker', "I'll keep my oven burning as long as she needs."],
+      ['gertrude-start', 'Get that wagon through, heroes.'],
+      ['young-boy', 'Bring me back a bone!'],
       ['young-girl', 'a little dragon'],
       ['vespa', 'I lit a candle in thanks for each of you.'],
       ['hero-vicas-0', "Glad these hands are still steady"],
@@ -412,12 +412,13 @@ describe('Chapter 1 plays start to finish (1A, then 1B)', () => {
       await r.fire({ on: 'interact', map: 'ishetar-town', entity: id });
       expect(saidHas(line), id).toBe(true);
     }
-    await hrothgarSays(r, 'Hellhound fangs and devil spines... fine materials indeed.');
+    await hrothgarSays(r, 'Be sure to try out new abilities in Gertrude');
     said.length = 0;
     session.party[0].hp = 1;
     answers = [0];
     await r.fire({ on: 'interact', map: 'ishetar-town', entity: 'shrine' });
-    expect(saidHas('*The flame burns bright. You sense the gods are pleased with your heroism.*')).toBe(true);
+    expect(saidHas('*The flame burns bright. You sense the gods are pleased with your heroism.*')).toBe(false); // D-309: Pelor's shrine is the same in every version
+    expect(saidHas('You burn your offering at the shrine. You find yourself fully rested.')).toBe(true);
     expect(session.party[0].hp).toBe(session.party[0].maxHp);
     expect(services).toEqual(['save']);
     services.length = 0;

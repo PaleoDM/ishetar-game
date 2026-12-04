@@ -9,6 +9,16 @@
       {
         "do": "setFlag",
         "flag": "ambush_won"
+      },
+      {
+        "do": "warp",
+        "map": "great-pike",
+        "spot": "from-vale",
+        "facing": "up"
+      },
+      {
+        "do": "say",
+        "dialogue": "c2-kareth-arrive"
       }
     ]
   },
@@ -176,6 +186,32 @@
       {
         "do": "appear",
         "tag": "devils"
+      }
+    ]
+  },
+  {
+    "id": "c2-great-pike-ambush-intro",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "great-pike-ambush"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-ambush-intro"
+      }
+    ]
+  },
+  {
+    "id": "c2-great-pike-ambush-scene",
+    "trigger": {
+      "on": "victoryScene",
+      "encounter": "great-pike-ambush"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-ambush-win"
       }
     ]
   }

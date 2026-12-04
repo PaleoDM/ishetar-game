@@ -236,7 +236,7 @@ export const ObjectKey = {
   // Quetzi's shrine on the world map (Q-36): tools/art-tiles/coast.py, exported with the town's
   'quetzi-ruins': 'obj-quetzi-ruins',
   // Chapter 2's Red Vale overworld (D-292, D-344): the three sites, Kareth on his pike (the tall version) and Pinto's wagon
-  'helm-faced-pool': 'obj-helm-faced-pool', 'braided-spear': 'obj-braided-spear', 'breached-hollow': 'obj-breached-hollow', 'kareth-pike': 'obj-kareth-pike', 'pinto-wagon': 'obj-pinto-wagon',
+  'helm-faced-pool': 'obj-helm-faced-pool', 'braided-spear': 'obj-braided-spear', 'breached-hollow': 'obj-breached-hollow', 'kareth-pike': 'obj-kareth-pike', 'pinto-wagon': 'obj-pinto-wagon', 'kareth-varn-pike': 'obj-kareth-varn-pike',
   // Vegepygmy Village (D-347, D-357, D-333): the huts, caps, toadstools, stalls, fungal horn, compost pit and Melora's shrine
   'hut-dome-a': 'obj-hut-dome-a', 'hut-dome-b': 'obj-hut-dome-b', 'hut-toad': 'obj-hut-toad', 'hut-truffle': 'obj-hut-truffle', 'hut-sprigg': 'obj-hut-sprigg', 'cap-tall': 'obj-cap-tall', 'cap-low': 'obj-cap-low', 'toadstool-a': 'obj-toadstool-a', 'toadstool-b': 'obj-toadstool-b', 'toadstool-c': 'obj-toadstool-c', 'compost-pit': 'obj-compost-pit', 'stall-a': 'obj-stall-a', 'stall-b': 'obj-stall-b', 'fungal-horn': 'obj-fungal-horn', 'anvil-vegepygmy': 'obj-anvil-vegepygmy', 'melora-shrine-cradle': 'obj-melora-shrine-cradle',
 } as const;

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "c2-ishetar-rowena",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "rowena-start"
+    },
+    "when": {
+      "chapterAtLeast": 2
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-ishetar-rowena"
+      }
+    ]
+  },
+  {
+    "id": "c2-ishetar-guard-east",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "guard-east"
+    },
+    "when": {
+      "chapterAtLeast": 2
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-ishetar-guard-east"
+      }
+    ]
+  },
+  {
+    "id": "c2-ishetar-boy",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "young-boy"
+    },
+    "when": {
+      "chapterAtLeast": 2
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-ishetar-boy"
+      }
+    ]
+  },
+  {
+    "id": "c2-ishetar-baker",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "baker"
+    },
+    "when": {
+      "chapterAtLeast": 2
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-ishetar-baker"
+      }
+    ]
+  },
+  {
+    "id": "c2-ishetar-gertrude",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "gertrude-start"
+    },
+    "when": {
+      "chapterAtLeast": 2
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-ishetar-gertrude"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "gertrude",
+          "text": "@town.gertrude.arena"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "startBattle",
+                "encounter": "training-arena"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2-ishetar-hrothgar",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "hrothgar"
+    },
+    "when": {
+      "chapterAtLeast": 2
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-ishetar-hrothgar"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "hrothgar",
+          "text": "@town.hrothgar.2"
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-general"
+              }
+            ]
+          },
+          {
+            "label": "Manage Equipment",
+            "then": [
+              {
+                "do": "service",
+                "service": "blacksmith"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c1-start-hrothgar-bye"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

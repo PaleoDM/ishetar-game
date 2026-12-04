@@ -1,0 +1,143 @@
+[
+  {
+    "id": "c2-ambush-intro",
+    "lines": [
+      {
+        "speaker": "azrael",
+        "text": "Wait...do you hear something?"
+      },
+      {
+        "speaker": "rooker",
+        "text": "I sure hope not."
+      },
+      {
+        "speaker": "lyra",
+        "text": "The air here is...profane. Something is wrong."
+      },
+      {
+        "speaker": "thump",
+        "text": "Yes. The spirits are...absent."
+      },
+      {
+        "speaker": "vicas",
+        "text": "I got a bad feeling about this."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Alright heroes. Undead are strong, but slow. Avoid getting surrounded at all costs!"
+      },
+      {
+        "text": "Roll for Initiative!"
+      }
+    ]
+  },
+  {
+    "id": "c2-ambush-win",
+    "lines": [
+      {
+        "text": "As the final enemy falls, our heroes push on to their destination"
+      }
+    ]
+  },
+  {
+    "id": "c2-kareth-arrive",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "Is that...a man? Impaled on a pike 20 feet in the air?",
+        "focus": "kareth"
+      },
+      {
+        "speaker": "azrael",
+        "text": "Why hasn't he decom...oh holy Gatekeeper; he's alive!",
+        "focus": "kareth"
+      },
+      {
+        "speaker": "lyra",
+        "text": "Not exactly, I wouldn't go that far. I've never beheld such a tortured soul.",
+        "focus": "kareth"
+      },
+      {
+        "speaker": "thump",
+        "text": "Honestly, he looks better than Rooker, all things considered.",
+        "focus": "kareth"
+      },
+      {
+        "speaker": "rooker",
+        "text": "Aww come on! There are crows pecking at his entrails!",
+        "focus": "kareth"
+      },
+      {
+        "speaker": "sprigg",
+        "text": "I think...I think we found the source of our undead.",
+        "focus": "kareth"
+      }
+    ]
+  },
+  {
+    "id": "c2-kareth-talk",
+    "lines": [
+      {
+        "speaker": "kareth",
+        "text": "Stay back, devils! Don't think I won't still smite you after all this time!"
+      },
+      {
+        "speaker": "vicas",
+        "text": "Easy, friend. We're not here to hurt you. Who are you?"
+      },
+      {
+        "speaker": "kareth",
+        "text": "Oh. You're not devils. I am Kareth Varn, once the Vale's Oathwarden."
+      },
+      {
+        "speaker": "lyra",
+        "text": "You're a paladin. Who would do this to one of the faithful?"
+      },
+      {
+        "speaker": "kareth",
+        "text": "The gods traded this Vale to the devils and ordered me to retreat. But I had sworn to defend its people until the end. So I stayed."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Okay... but how are you not dead?"
+      },
+      {
+        "speaker": "kareth",
+        "text": "My oath was until the end, and no steel or hellfire could bring it. So Zariel staked me here. Every dawn I mend, and every day the crows undo me."
+      },
+      {
+        "speaker": "thump",
+        "text": "The spirits here aren't absent after all. They're bound to something."
+      },
+      {
+        "speaker": "kareth",
+        "text": "To me. My soldiers swore the same oath, and they still guard the fields where we fell."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Your soldiers are the dead that haunt my people. How do we set them free?"
+      },
+      {
+        "speaker": "kareth",
+        "text": "Make me whole. My plate lies in the Breached Hollow, my helm in the Helm-Faced Pool, and my spear at the Braided Spear."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Fascinating. So the relics complete the oath, and the oath lets you go?"
+      },
+      {
+        "speaker": "kareth",
+        "text": "Only then may I lay my oath down at last, and my soldiers with me. Go... before the dawn comes for me again."
+      }
+    ]
+  },
+  {
+    "id": "c2-kareth-relics",
+    "lines": [
+      {
+        "speaker": "kareth",
+        "text": "Make me whole. My plate lies in the Breached Hollow, my helm in the Helm-Faced Pool, and my spear at the Braided Spear."
+      }
+    ]
+  }
+]

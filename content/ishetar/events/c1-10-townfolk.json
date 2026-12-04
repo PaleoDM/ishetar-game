@@ -358,7 +358,16 @@
       }
     ],
     "when": {
-      "flag": "ch1_done"
+      "all": [
+        {
+          "flag": "ch1_done"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 2
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -396,7 +405,16 @@
       }
     ],
     "when": {
-      "flag": "ch1_done"
+      "all": [
+        {
+          "flag": "ch1_done"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 2
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -415,7 +433,16 @@
       }
     ],
     "when": {
-      "flag": "ch1_done"
+      "all": [
+        {
+          "flag": "ch1_done"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 2
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -434,7 +461,16 @@
       }
     ],
     "when": {
-      "flag": "ch1_done"
+      "all": [
+        {
+          "flag": "ch1_done"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 2
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -475,7 +511,16 @@
       }
     ],
     "when": {
-      "flag": "ch1_done"
+      "all": [
+        {
+          "flag": "ch1_done"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 2
+          }
+        }
+      ]
     },
     "actions": [
       {

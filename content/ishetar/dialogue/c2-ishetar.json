@@ -1,0 +1,64 @@
+[
+  {
+    "id": "c2-ishetar-rowena",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "You've done it. Quetzi is safe, the beasts are slain, and Ishetar breathes easier."
+      },
+      {
+        "speaker": "rowena",
+        "text": "I hate to ask more of you already, but times are dire."
+      },
+      {
+        "speaker": "rowena",
+        "text": "Our neighbors in the Red Vale need our help, and a traveling merchant is heading there soon. Please escort Pinto to Vegepygmy Village after you've had a rest."
+      }
+    ]
+  },
+  {
+    "id": "c2-ishetar-guard-east",
+    "lines": [
+      {
+        "speaker": "guard",
+        "text": "Quetzi looked so pale when you carried her in. I'm glad to see her color back."
+      }
+    ]
+  },
+  {
+    "id": "c2-ishetar-boy",
+    "lines": [
+      {
+        "speaker": "young-boy",
+        "text": "You're going to the RED VALE?! Real actual skeletons?! Bring me back a bone!"
+      }
+    ]
+  },
+  {
+    "id": "c2-ishetar-baker",
+    "lines": [
+      {
+        "speaker": "baker",
+        "text": "The poor dear's finally warm, thanks to you! Don't you worry; I'll keep my oven burning as long as she needs."
+      }
+    ]
+  },
+  {
+    "id": "c2-ishetar-gertrude",
+    "lines": [
+      {
+        "speaker": "gertrude",
+        "text": "Winter's coming for the Red Vale too. Get that wagon through, heroes. We all have to rely on each other."
+      }
+    ]
+  },
+  {
+    "id": "c2-ishetar-hrothgar",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "The Red Vale, eh? It's deadly out there. Be sure to try out new abilities in Gertrude's training arena before rushing off into danger."
+      }
+    ]
+  }
+]

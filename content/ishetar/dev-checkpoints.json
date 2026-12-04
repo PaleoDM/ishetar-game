@@ -275,7 +275,8 @@
       "ch1_done",
       "escorting_pinto",
       "village_visited",
-      "ambush_won"
+      "ambush_won",
+      "kareth_met"
     ],
     "level": 4,
     "chapter": 2,
@@ -298,7 +299,8 @@
       "ch1_done",
       "escorting_pinto",
       "village_visited",
-      "ambush_won"
+      "ambush_won",
+      "kareth_met"
     ],
     "level": 4,
     "chapter": 2,
@@ -321,7 +323,8 @@
       "ch1_done",
       "escorting_pinto",
       "village_visited",
-      "ambush_won"
+      "ambush_won",
+      "kareth_met"
     ],
     "level": 4,
     "chapter": 2,
@@ -345,6 +348,7 @@
       "escorting_pinto",
       "village_visited",
       "ambush_won",
+      "kareth_met",
       "shroud_recovered",
       "edge_recovered",
       "dawncatcher_recovered"
@@ -355,5 +359,50 @@
     "encounter": "great-pike-release",
     "map": "red-vale",
     "spot": "kareth-front"
+  },
+  {
+    "id": "c2-kareth-arrive",
+    "name": "Kareth's map, before the talk",
+    "note": "Level 4, with Sprigg. The Great Pike at the bottom of the map, ambush won, Kareth not yet met.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared",
+      "ch1_done",
+      "escorting_pinto",
+      "village_visited",
+      "ambush_won"
+    ],
+    "level": 4,
+    "chapter": 2,
+    "guest": "sprigg",
+    "map": "great-pike",
+    "spot": "from-vale"
+  },
+  {
+    "id": "c2-kareth-met",
+    "name": "Kareth's map, after the talk",
+    "note": "Level 4, with Sprigg. The Great Pike with Kareth met: the three sites open.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared",
+      "ch1_done",
+      "escorting_pinto",
+      "village_visited",
+      "ambush_won",
+      "kareth_met"
+    ],
+    "level": 4,
+    "chapter": 2,
+    "guest": "sprigg",
+    "map": "great-pike",
+    "spot": "from-vale"
   }
 ]
