@@ -537,9 +537,15 @@
       "kind": "object",
       "art": "pinto-wagon",
       "at": {
-        "x": 19,
+        "x": 16,
         "y": 10
       },
+      "footprint": [
+        { "dx": 1, "dy": 0 },
+        { "dx": -1, "dy": -1 },
+        { "dx": 0, "dy": -1 },
+        { "dx": 1, "dy": -1 }
+      ],
       "when": {
         "all": [
           {
@@ -549,8 +555,7 @@
             "notFlag": "escorting_pinto"
           }
         ]
-      },
-      "solid": false
+      }
     },
     {
       "id": "well",

@@ -75,7 +75,7 @@ describe('ishetar maps and battle layouts', () => {
 
   it('every named spot is walkable and reachable from the start of each field map', () => {
     for (const m of maps) {
-      const start = m.id === 'ishetar-town' ? m.spots!.start : m.id === 'red-vale' ? m.spots!['from-pass'] : m.spots!['from-town'];
+      const start = m.id === 'ishetar-town' ? m.spots!.start : m.id === 'red-vale' ? m.spots!['from-pass'] : m.id === 'vegepygmy-village' ? m.spots!['from-vale'] : m.spots!['from-town'];
       // story gates (a marker with a `when`) are open once their beat is done; the Red Vale's own test holds them shut
       const gated = m.id === 'world-map' || m.id === 'red-vale' || m.id === 'myreshade' || m.id === 'goldwarren'; // the Myreshade's gates hold in their own test below; the mine's signs open one by one in Chapter 5's flow test
       const solid = new Set((m.entities ?? []).filter((e) => e.kind !== 'npc' && !(gated && e.when)).map((e) => `${e.at.x},${e.at.y}`));

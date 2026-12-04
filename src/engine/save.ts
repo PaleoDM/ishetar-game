@@ -321,7 +321,7 @@ export function sanitizeSession(input: Session, c: Campaign): { session: Session
     const walkable = kind !== undefined && Number.isFinite(c.movement.cost[c.movement.fieldMoveType]?.[kind] ?? Infinity);
     const onSolid = map.entities.some((e) => {
       const at = s.entities[`${map.id}/${e.id}`] ?? e.at; // where it stands now, after any story move
-      return e.solid && at.x === x && at.y === y;
+      return e.solid && ((at.x === x && at.y === y) || !!e.footprint?.some((f) => at.x + f.dx === x && at.y + f.dy === y));
     });
     if (!walkable || onSolid) {
       repairs.push(`position: ${x},${y} on "${map.id}" is no longer walkable; moved to the start`);

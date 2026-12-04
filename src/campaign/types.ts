@@ -564,6 +564,8 @@ export interface MapEntity {
   facing: Facing;
   /** Blocks walking. */
   solid: boolean;
+  /** Extra squares blocked while the entity is shown (offsets from `at`). Only for solid entities. */
+  footprint?: { dx: number; dy: number }[];
   /** Shown only while this holds (hub stages, cleared packs). Re-checked after every story event. */
   when?: Condition;
   /** Idle animation: 'step' alternates walk frames (monster packs), 'sway' turns slowly (NPCs), 'none'. */

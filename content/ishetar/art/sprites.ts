@@ -82,6 +82,13 @@ import guardNpc from './sprites/guard-map.json';
 import bakerNpc from './sprites/baker-map.json';
 import gertrudeNpc from './sprites/gertrude-map.json';
 import villagerMaleNpc from './sprites/villager-male-map.json';
+import pintoNpc from './sprites/pinto-map.json';
+import vegepygmyManNpc from './sprites/vegepygmy-man-map.json';
+import vegepygmyWomanNpc from './sprites/vegepygmy-woman-map.json';
+import vegepygmyBoyNpc from './sprites/vegepygmy-boy-map.json';
+import vegepygmyGirlNpc from './sprites/vegepygmy-girl-map.json';
+import thornyNpc from './sprites/thorny-map.json';
+import karethNpc from './sprites/kareth-map.json';
 import youngBoyNpc from './sprites/young-boy-map.json';
 import youngGirlNpc from './sprites/young-girl-map.json';
 import sombraGuestMon from './sprites/sombra-guest-map.json';
@@ -145,7 +152,7 @@ export const FACE_FROM_MAP: readonly string[] = ['training-dummy-sword', 'traini
 const FACE_WINDOW = { x: 4, y: 0 } as const;
 
 /** The starting town's townsfolk (D-154 to D-161, Q-24): approved NPC map sprites, drawn under the NPC art ids (`map-<id>`). */
-const NPC_DATA: readonly MapSpriteData[] = [hrothgarNpc, sombraNpc, rowenaNpc, guardNpc, bakerNpc, gertrudeNpc, youngBoyNpc, youngGirlNpc, merisNpc, quetziNpc, vespaNpc, villagerMaleNpc];
+const NPC_DATA: readonly MapSpriteData[] = [hrothgarNpc, sombraNpc, rowenaNpc, guardNpc, bakerNpc, gertrudeNpc, youngBoyNpc, youngGirlNpc, merisNpc, quetziNpc, vespaNpc, villagerMaleNpc, pintoNpc, vegepygmyManNpc, vegepygmyWomanNpc, vegepygmyBoyNpc, vegepygmyGirlNpc, thornyNpc, karethNpc];
 
 interface BattleSpriteData {
   id: string;

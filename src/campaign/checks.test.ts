@@ -113,6 +113,25 @@ describe('hides-hero (note 16)', () => {
     for (const [x, y] of [[14, 20], [14, 21], [15, 21]]) m.tiles[y][x] = 'tree'; // (15,20), (16,20) and (16,21) are hills
     expect(checkHidesHero(d, catalog, { kinds: ['overland'] }).problems.filter((p) => p.where.includes('den-mouth-rock'))).toEqual([]);
   });
+
+  describe("Pinto's wagon (Chapter 2): a solid footprint covers the squares its bonnet reaches over", () => {
+    const wagon = () => {
+      const d = fresh();
+      const e = d.maps['ishetar-town'].entities.find((x) => x.id === 'pinto-wagon')!;
+      return { d, e };
+    };
+    it('passes in Ishetar: the wagon is solid and its footprint blocks the row above', () => {
+      const { d, e } = wagon();
+      expect(e.solid).toBe(true);
+      expect(e.footprint?.length).toBeGreaterThan(0);
+      expect(checkHidesHero(d, catalog).problems.filter((p) => p.where.includes('pinto-wagon'))).toEqual([]);
+    });
+    it('fails without the footprint', () => {
+      const { d, e } = wagon();
+      delete e.footprint;
+      expect(checkHidesHero(d, catalog).problems.some((p) => p.where === 'ishetar-town entity pinto-wagon')).toBe(true);
+    });
+  });
 });
 
 describe('exits in pairs (note 38)', () => {

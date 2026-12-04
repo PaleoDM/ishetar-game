@@ -1,0 +1,133 @@
+[
+  {
+    "id": "c2-village-pinto",
+    "lines": [
+      {
+        "speaker": "pinto",
+        "text": "Made it, and not a single skeleton! Told you there was no need to push our luck."
+      }
+    ]
+  },
+  {
+    "id": "c2-village-truffle",
+    "lines": [
+      {
+        "speaker": "truffle",
+        "text": "Heroes, in our village? Bring me your gear. Not much iron out here that isn't rust, but I make do."
+      }
+    ]
+  },
+  {
+    "id": "c2-village-truffle-bye",
+    "lines": [
+      {
+        "speaker": "truffle",
+        "text": "Mind the bog. It eats iron, and it isn't picky."
+      }
+    ]
+  },
+  {
+    "id": "c2-village-toad",
+    "lines": [
+      {
+        "speaker": "toad",
+        "text": "Strangers who fight with spells? Sit, sit. Old Toad remembers more than most."
+      }
+    ]
+  },
+  {
+    "id": "c2-village-boy",
+    "lines": [
+      {
+        "speaker": "villager-boy",
+        "text": "Pinto brought fresh meat and salt! I LOVE bacon!"
+      }
+    ]
+  },
+  {
+    "id": "c2-village-girl",
+    "lines": [
+      {
+        "speaker": "villager-girl",
+        "text": "Don't mind the grown-ups, they only whistle. Us kids learned Common from Pinto!"
+      }
+    ]
+  },
+  {
+    "id": "c2-village-man",
+    "lines": [
+      {
+        "speaker": "villager-man",
+        "text": "Fweet-fweet! Tk-tk-tk... SHREEEE!"
+      }
+    ]
+  },
+  {
+    "id": "c2-village-woman",
+    "lines": [
+      {
+        "speaker": "villager-woman",
+        "text": "Tk... tk... fwee-oo?"
+      }
+    ]
+  },
+  {
+    "id": "c2-village-thorny-1",
+    "lines": [
+      {
+        "text": "*The thorny rattles its thorns and sniffs at your boots.*"
+      }
+    ]
+  },
+  {
+    "id": "c2-village-thorny-2",
+    "lines": [
+      {
+        "text": "*The thorny curls up in the sun, thorns bristling.*"
+      }
+    ]
+  },
+  {
+    "id": "c2-village-sprigg",
+    "lines": [
+      {
+        "speaker": "sprigg",
+        "text": "Thank you so much for shepherding Pinto to us safely."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "The undead in the Vale have become restless, and my people are in great danger."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "We're Ishetar's oldest, and only, ally. I'm afraid I must ask for help."
+      }
+    ]
+  },
+  {
+    "id": "c2-village-sprigg-no",
+    "lines": [
+      {
+        "speaker": "sprigg",
+        "text": "Let me know if you change your mind."
+      }
+    ]
+  },
+  {
+    "id": "c2-village-sprigg-yes",
+    "lines": [
+      {
+        "speaker": "sprigg",
+        "text": "I knew I could count on you. You won't be without help!"
+      }
+    ]
+  },
+  {
+    "id": "c2-village-sprigg-joins",
+    "lines": [
+      {
+        "text": "*Sprigg the Vegepygmy joins the Party*"
+      }
+    ]
+  }
+]

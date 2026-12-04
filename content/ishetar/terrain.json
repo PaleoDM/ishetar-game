@@ -153,5 +153,6 @@
   {"id": "villageNW", "kind": "blocked", "tile": "villageNW", "char": "B"},
   {"id": "villageNE", "kind": "blocked", "tile": "villageNE", "char": "C"},
   {"id": "villageSW", "kind": "blocked", "tile": "villageSW", "char": "U"},
-  {"id": "villageSE", "kind": "blocked", "tile": "villageSE", "char": "V"}
+  {"id": "villageSE", "kind": "blocked", "tile": "villageSE", "char": "V"},
+  {"id": "valeBlocked", "kind": "blocked", "tile": "valeGrass", "char": "!"}
 ]

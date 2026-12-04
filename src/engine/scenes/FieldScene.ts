@@ -363,7 +363,9 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     const cost = kind === undefined ? Infinity : (c.movement.cost[c.movement.fieldMoveType]?.[kind] ?? Infinity);
     if (!Number.isFinite(cost)) return true;
     const e = this.entityAt(x, y);
-    return !!e && e.def.solid;
+    if (e && e.def.solid) return true;
+    for (const v of this.entities.values()) if (v.obj && v.def.solid && v.def.footprint?.some((f) => v.x + f.dx === x && v.y + f.dy === y)) return true; // a wide or tall solid object's other squares
+    return false;
   }
 
   // ---------------------------------------------------------------- hero movement

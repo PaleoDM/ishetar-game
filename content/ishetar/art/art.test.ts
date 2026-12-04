@@ -246,7 +246,7 @@ describe('ishetar placeholder tiles, objects and monsters (Q-14, Q-15)', () => {
       const c = catalog.characters[n.art as keyof typeof catalog.characters] as Record<string, unknown>;
       expect(c, `${n.id} art ${n.art}`).toBeDefined();
       expect(c.map, n.id).toBeDefined();
-      if (!APPROVED_MAP_IDS.includes(n.art)) expect(NPC_IDS, n.id).toContain(n.art); // a hero standing in town wears the hero's own approved art
+      if (!APPROVED_MAP_IDS.includes(n.art) && !NPC_MAP_IDS.includes(n.art) && !MONSTER_MAP_IDS.includes(n.art)) expect(NPC_IDS, n.id).toContain(n.art); // a hero standing in town wears the hero's own approved art; Chapter 2's villagers and Sprigg wear approved map sprites with no stand-in
     }
     for (const id of NPC_IDS) {
       const pal = npcPalette(id);

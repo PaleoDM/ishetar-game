@@ -601,6 +601,8 @@ const EntitySchema = z.strictObject({
   at: PointSchema,
   facing: FacingSchema.default('down'),
   solid: z.boolean().default(true),
+  /** Extra squares a solid entity blocks while it is shown, as offsets from `at`: art wider or taller than one square (a wagon), and the squares its overhang would hide a hero on. */
+  footprint: z.array(z.strictObject({ dx: z.number().int(), dy: z.number().int() })).default([]),
   when: ConditionExpr.optional(),
   idle: z.enum(['step', 'sway', 'none']).optional(),
   /** 'lying' draws the sprite on its side: asleep, knocked out or resting (note 54). */

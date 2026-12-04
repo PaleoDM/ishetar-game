@@ -1,0 +1,446 @@
+[
+  {
+    "id": "c2-village-exit",
+    "trigger": {
+      "on": "enter",
+      "map": "vegepygmy-village",
+      "location": "south-gate"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "red-vale",
+        "spot": "village-gate",
+        "facing": "right"
+      }
+    ]
+  },
+  {
+    "id": "c2-village-shrine",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "shrine"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Shrine",
+            "text": "@town.shrine.rest"
+          }
+        ]
+      },
+      {
+        "do": "ask",
+        "line": {
+          "label": "Shrine",
+          "text": "@town.shrine.ask"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "service",
+                "service": "save"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2-village-truffle",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "truffle"
+    },
+    "when": {
+      "notFlag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-village-truffle"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "truffle",
+          "text": "Find anything out there still worth wearing? I can fit it to you."
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-general"
+              }
+            ]
+          },
+          {
+            "label": "Manage Equipment",
+            "then": [
+              {
+                "do": "service",
+                "service": "blacksmith"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c2-village-truffle-bye"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2-village-toad",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "toad"
+    },
+    "when": {
+      "notFlag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-village-toad"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "toad",
+          "text": "Forgotten a trick or two on the road? Old Toad can help you dig it back up."
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-heroes"
+              }
+            ]
+          },
+          {
+            "label": "Relearn",
+            "then": [
+              {
+                "do": "service",
+                "service": "relearner"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2-village-pinto",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "pinto"
+    },
+    "when": {
+      "notFlag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-village-pinto"
+      }
+    ]
+  },
+  {
+    "id": "c2-villager-boy",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "villager-boy"
+    },
+    "when": {
+      "notFlag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-village-boy"
+      }
+    ]
+  },
+  {
+    "id": "c2-villager-girl",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "villager-girl"
+    },
+    "when": {
+      "notFlag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-village-girl"
+      }
+    ]
+  },
+  {
+    "id": "c2-villager-man",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "villager-man"
+    },
+    "when": {
+      "notFlag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-village-man"
+      }
+    ]
+  },
+  {
+    "id": "c2-villager-woman",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "villager-woman"
+    },
+    "when": {
+      "notFlag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-village-woman"
+      }
+    ]
+  },
+  {
+    "id": "c2-thorny-1",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "thorny-1"
+    },
+    "when": {
+      "notFlag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-village-thorny-1"
+      }
+    ]
+  },
+  {
+    "id": "c2-thorny-2",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "thorny-2"
+    },
+    "when": {
+      "notFlag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-village-thorny-2"
+      }
+    ]
+  },
+  {
+    "id": "c2-village-sprigg-again",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "sprigg"
+    },
+    "when": {
+      "all": [
+        {
+          "notFlag": "guest_sprigg_joined"
+        },
+        {
+          "notFlag": "released"
+        },
+        {
+          "flag": "sprigg_asked"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "sprigg",
+          "text": "Will you travel with me into the Vale and investigate the source of the undead?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c2-village-sprigg-yes"
+              },
+              {
+                "do": "guestJoin",
+                "hero": "sprigg"
+              },
+              {
+                "do": "say",
+                "dialogue": "c2-village-sprigg-joins"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c2-village-sprigg-no"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2-village-sprigg",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "sprigg"
+    },
+    "when": {
+      "all": [
+        {
+          "notFlag": "guest_sprigg_joined"
+        },
+        {
+          "notFlag": "released"
+        },
+        {
+          "notFlag": "sprigg_asked"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-village-sprigg"
+      },
+      {
+        "do": "setFlag",
+        "flag": "sprigg_asked"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "sprigg",
+          "text": "Will you travel with me into the Vale and investigate the source of the undead?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c2-village-sprigg-yes"
+              },
+              {
+                "do": "guestJoin",
+                "hero": "sprigg"
+              },
+              {
+                "do": "say",
+                "dialogue": "c2-village-sprigg-joins"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c2-village-sprigg-no"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

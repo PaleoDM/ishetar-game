@@ -439,12 +439,16 @@
     "pinto": {
       "map": "map-pinto",
       "portrait": "face-pinto-lg",
-      "placeholder": true
+      "placeholder": [
+        "portrait"
+      ]
     },
     "kareth": {
       "map": "map-kareth",
       "portrait": "face-kareth-lg",
-      "placeholder": true
+      "placeholder": [
+        "portrait"
+      ]
     },
     "sproutling": {
       "map": "map-sproutling",
@@ -1558,6 +1562,21 @@
       "placeholder": [
         "face"
       ]
+    },
+    "vegepygmy-man": {
+      "map": "map-vegepygmy-man"
+    },
+    "vegepygmy-woman": {
+      "map": "map-vegepygmy-woman"
+    },
+    "vegepygmy-boy": {
+      "map": "map-vegepygmy-boy"
+    },
+    "vegepygmy-girl": {
+      "map": "map-vegepygmy-girl"
+    },
+    "thorny": {
+      "map": "map-thorny"
     }
   },
   "objects": {
@@ -1678,6 +1697,86 @@
     },
     "breached-hollow": {
       "key": "obj-breached-hollow",
+      "width": 24,
+      "height": 24
+    },
+    "hut-dome-a": {
+      "key": "obj-hut-dome-a",
+      "width": 72,
+      "height": 48
+    },
+    "hut-dome-b": {
+      "key": "obj-hut-dome-b",
+      "width": 72,
+      "height": 48
+    },
+    "hut-toad": {
+      "key": "obj-hut-toad",
+      "width": 72,
+      "height": 72
+    },
+    "hut-truffle": {
+      "key": "obj-hut-truffle",
+      "width": 72,
+      "height": 72
+    },
+    "hut-sprigg": {
+      "key": "obj-hut-sprigg",
+      "width": 120,
+      "height": 96
+    },
+    "cap-tall": {
+      "key": "obj-cap-tall",
+      "width": 72,
+      "height": 72
+    },
+    "cap-low": {
+      "key": "obj-cap-low",
+      "width": 72,
+      "height": 48
+    },
+    "toadstool-a": {
+      "key": "obj-toadstool-a",
+      "width": 24,
+      "height": 24
+    },
+    "toadstool-b": {
+      "key": "obj-toadstool-b",
+      "width": 24,
+      "height": 24
+    },
+    "toadstool-c": {
+      "key": "obj-toadstool-c",
+      "width": 24,
+      "height": 24
+    },
+    "compost-pit": {
+      "key": "obj-compost-pit",
+      "width": 72,
+      "height": 24
+    },
+    "stall-a": {
+      "key": "obj-stall-a",
+      "width": 72,
+      "height": 48
+    },
+    "stall-b": {
+      "key": "obj-stall-b",
+      "width": 72,
+      "height": 48
+    },
+    "fungal-horn": {
+      "key": "obj-fungal-horn",
+      "width": 72,
+      "height": 72
+    },
+    "anvil-vegepygmy": {
+      "key": "obj-anvil-vegepygmy",
+      "width": 24,
+      "height": 24
+    },
+    "melora-shrine-cradle": {
+      "key": "obj-melora-shrine-cradle",
       "width": 24,
       "height": 24
     }

@@ -642,7 +642,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       }
       if (en.when) cond(en.when, `${w2} when`);
       const idle = en.idle ?? (en.kind === 'npc' ? 'sway' : en.kind === 'marker' ? 'step' : 'none');
-      return { id: en.id, kind: en.kind, ...(en.npc ? { npc: en.npc } : {}), art: artId, at: { ...en.at }, facing: en.facing, solid: en.solid, ...(en.when ? { when: en.when } : {}), idle, pose: en.pose, faceOnTalk: en.faceOnTalk };
+      return { id: en.id, kind: en.kind, ...(en.npc ? { npc: en.npc } : {}), art: artId, at: { ...en.at }, facing: en.facing, solid: en.solid, ...(en.footprint.length ? { footprint: en.footprint.map((f) => ({ ...f })) } : {}), ...(en.when ? { when: en.when } : {}), idle, pose: en.pose, faceOnTalk: en.faceOnTalk };
     });
     const patches = m.patches.map((p, i) => {
       const t = grid(p.rows, m.legend, `${where} patches[${i}]`);

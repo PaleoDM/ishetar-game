@@ -43,6 +43,9 @@ export const PHASE5_PENDING: ReadonlySet<CheckName> = new Set<CheckName>();
 /** The maps Chapter 1 plays on, which the field checks cover (later chapters' maps are drafts nothing can reach, note 39). */
 export const CHAPTER_1_MAPS = ['world-map', 'ishetar-town'] as const;
 
+/** The maps the hides-hero check covers: Chapter 1's, and the Chapter 2 maps with tall art the party walks past (Vegepygmy Village's huts, caps and wagon). */
+export const HIDES_HERO_MAPS = [...CHAPTER_1_MAPS, 'vegepygmy-village'] as const;
+
 export const CHAPTER_1_BATTLES = ['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den', 'maple-tree'] as const;
 
 /** The fights written as ambushes, each with the decision that allows it (`ambush: true` in the encounter file). */
@@ -161,7 +164,7 @@ export function checkHidesHero(c: Campaign, catalog: Pick<ArtCatalog, 'objects'>
   const TILE = 24;
   const kinds = opts.kinds ?? ['overland', 'hub'];
   for (const m of Object.values(c.maps)) {
-    if (!kinds.includes(m.kind) || !(opts.maps ?? CHAPTER_1_MAPS).includes(m.id)) continue;
+    if (!kinds.includes(m.kind) || !(opts.maps ?? HIDES_HERO_MAPS).includes(m.id)) continue;
     // A square is walkable if it is in any state of the map (patches change tiles) and nothing solid stands on it.
     const states = [m.tiles, ...m.patches.map((p) => {
       const g = m.tiles.map((row) => [...row]);
@@ -169,8 +172,11 @@ export function checkHidesHero(c: Campaign, catalog: Pick<ArtCatalog, 'objects'>
       return g;
     })];
     const inLocation = (x: number, y: number) => m.locations.some((l) => x >= l.at.x && x < l.at.x + l.w && y >= l.at.y && y < l.at.y + l.h);
-    const solidAt = (x: number, y: number) => m.entities.some((e) => e.solid && !e.when && e.at.x === x && e.at.y === y);
-    const walkable = (x: number, y: number) => x >= 0 && y >= 0 && y < m.height && x < m.width && !solidAt(x, y) && (inLocation(x, y) || states.some((g) => enterable(c, c.movement.fieldMoveType, g, x, y)));
+    const solidAt = (x: number, y: number, own?: { solid: boolean; at: Point; footprint?: { dx: number; dy: number }[] }) =>
+      m.entities.some((e) => e.solid && !e.when && e.at.x === x && e.at.y === y) ||
+      // a footprint blocks while its entity is shown: always, if the entity has no condition, and for the entity's own overhang check
+      m.entities.some((e) => e.solid && (!e.when || e === own) && !!e.footprint?.some((f) => e.at.x + f.dx === x && e.at.y + f.dy === y));
+    const walkable = (x: number, y: number, own?: Parameters<typeof solidAt>[2]) => x >= 0 && y >= 0 && y < m.height && x < m.width && !solidAt(x, y, own) && (inLocation(x, y) || states.some((g) => enterable(c, c.movement.fieldMoveType, g, x, y)));
     for (const e of m.entities) {
       if (e.kind !== 'object' || !e.solid || inLocation(e.at.x, e.at.y)) continue;
       const art = catalog.objects[e.art];
@@ -180,7 +186,7 @@ export function checkHidesHero(c: Campaign, catalog: Pick<ArtCatalog, 'objects'>
       const top = Math.floor(((e.at.y + 1) * TILE - art.height) / TILE);
       for (let y = top; y < e.at.y; y++)
         for (let x = left; x <= right; x++)
-          if (walkable(x, y)) r.problems.push({ check: r.check, where: `${m.id} entity ${e.id}`, message: `${e.art} (${art.width}x${art.height}) draws over ${x},${y}, which the party can walk on: it would hide the hero there (block the square, or draw the art under the hero)` });
+          if (walkable(x, y, e)) r.problems.push({ check: r.check, where: `${m.id} entity ${e.id}`, message: `${e.art} (${art.width}x${art.height}) draws over ${x},${y}, which the party can walk on: it would hide the hero there (block the square, or draw the art under the hero)` });
     }
   }
   return r;

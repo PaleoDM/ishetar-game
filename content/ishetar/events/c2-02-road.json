@@ -124,6 +124,12 @@
       {
         "do": "setFlag",
         "flag": "village_visited"
+      },
+      {
+        "do": "warp",
+        "map": "vegepygmy-village",
+        "spot": "from-vale",
+        "facing": "up"
       }
     ]
   },

@@ -131,5 +131,59 @@
     "name": "Pinto Gambino",
     "art": "pinto",
     "description": "A traveling merchant with a wagon of the last supplies before winter, bound for Vegepygmy Village."
+  },
+  {
+    "id": "sprigg",
+    "name": "Sprigg",
+    "art": "sprigg",
+    "description": "The head elder of Vegepygmy Village. He gives the quest and joins the heroes as Chapter 2's guest."
+  },
+  {
+    "id": "truffle",
+    "name": "Truffle",
+    "art": "vegepygmy-man",
+    "services": [
+      "blacksmith"
+    ],
+    "description": "An elder of Vegepygmy Village's council. He offers Hrothgar's services."
+  },
+  {
+    "id": "toad",
+    "name": "Toad",
+    "art": "vegepygmy-woman",
+    "services": [
+      "relearner"
+    ],
+    "description": "An elder of Vegepygmy Village's council. She offers Sombra's services."
+  },
+  {
+    "id": "villager-man",
+    "name": "Vegepygmy Man",
+    "art": "vegepygmy-man"
+  },
+  {
+    "id": "villager-woman",
+    "name": "Vegepygmy Woman",
+    "art": "vegepygmy-woman"
+  },
+  {
+    "id": "villager-boy",
+    "name": "Vegepygmy Boy",
+    "art": "vegepygmy-boy"
+  },
+  {
+    "id": "villager-girl",
+    "name": "Vegepygmy Girl",
+    "art": "vegepygmy-girl"
+  },
+  {
+    "id": "thorny-1",
+    "name": "Thorny",
+    "art": "thorny"
+  },
+  {
+    "id": "thorny-2",
+    "name": "Thorny",
+    "art": "thorny"
   }
 ]

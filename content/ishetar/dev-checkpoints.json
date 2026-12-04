@@ -218,5 +218,25 @@
     "chapter": 2,
     "map": "red-vale",
     "spot": "from-pass"
+  },
+  {
+    "id": "c2-village",
+    "name": "Vegepygmy Village, first visit",
+    "note": "After the Red Vale: at the village's south entrance, Sprigg at his hut waiting to be asked. Melora's shrine saves here.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared",
+      "ch1_done",
+      "escorting_pinto",
+      "village_visited"
+    ],
+    "level": 4,
+    "chapter": 2,
+    "map": "vegepygmy-village",
+    "spot": "from-vale"
   }
 ]

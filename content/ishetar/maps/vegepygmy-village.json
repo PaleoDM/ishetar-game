@@ -4,49 +4,478 @@
   "music": "overland",
   "kind": "hub",
   "rows": [
-    "TTTTTTTTTTTTTTTTTTTTTT",
-    "T..,..OOOO....,...,..T",
-    "T.....OOOO..OOOO.....T",
-    "T.....WDWW..WWDW.....T",
-    "T..,.................T",
-    "T....hhhhhhh....f....T",
-    "T..f.hhhhhhh.........T",
-    "T....hhhhhhh..,..,...T",
-    "T....................T",
-    "T..,.....,.....f.....T",
-    "T....................T",
-    "T..........==........T",
-    "TTTTTTTTTTT==TTTTTTTTT"
+    "nnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+    "nnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+    "nn!!!!!!!!!!!!!!!!!!!!!!!nnn",
+    "nn!a!!!!!!!!!!!!!!!!!!!a!nnn",
+    "nkaai!a!iai!!!!!iai!a!iaakin",
+    "naiaaaaaaia!!a!!aiaaaaaaaian",
+    "naaaa=================aaaaan",
+    "n!!!i!!!aaaa===aaa!!!===!!!n",
+    "n!!!i!!!aaaa===aai!a!===!a!n",
+    "niiiiiiiiaa=====aaaaa!!!aaan",
+    "niiiiiiiia=======aaia!!!aian",
+    "niiii================!a!aaan",
+    "n!!!iiiiia=======aaa====aaan",
+    "naaaaa!a!aa=====aaaaka=!!!an",
+    "naaaaaaaaaaa===aaaakaa=aa!kn",
+    "nkaaaaiaaaaka==aa!!!iaaaaakn",
+    "nkk!!!a!!!kai==aa!!!aaaaaaan",
+    "naa!a!a!!!aaa==iaaaaa!!!aaan",
+    "naaaaaaaaaaia==aiaaaa!a!aain",
+    "nai!!!kaaakaa==aakaaaaa!!!an",
+    "nkaaaaaaiaaka==akaaiaaaaaakn",
+    "nnnnnnnnnnnnn==nnnnnnnnnnnnn"
   ],
   "entities": [
     {
-      "id": "offering-village",
+      "id": "hut-west",
       "kind": "object",
-      "art": "offering",
+      "art": "hut-dome-a",
       "at": {
-        "x": 14,
+        "x": 3,
+        "y": 3
+      }
+    },
+    {
+      "id": "hut-toad",
+      "kind": "object",
+      "art": "hut-toad",
+      "at": {
+        "x": 6,
+        "y": 4
+      }
+    },
+    {
+      "id": "cap-nw",
+      "kind": "object",
+      "art": "cap-tall",
+      "at": {
+        "x": 9,
+        "y": 4
+      }
+    },
+    {
+      "id": "hut-sprigg",
+      "kind": "object",
+      "art": "hut-sprigg",
+      "at": {
+        "x": 13,
+        "y": 5
+      }
+    },
+    {
+      "id": "cap-ne",
+      "kind": "object",
+      "art": "cap-tall",
+      "at": {
+        "x": 17,
+        "y": 4
+      }
+    },
+    {
+      "id": "hut-truffle",
+      "kind": "object",
+      "art": "hut-truffle",
+      "at": {
+        "x": 20,
+        "y": 4
+      }
+    },
+    {
+      "id": "anvil",
+      "kind": "object",
+      "art": "anvil-vegepygmy",
+      "at": {
+        "x": 21,
+        "y": 5
+      }
+    },
+    {
+      "id": "hut-east",
+      "kind": "object",
+      "art": "hut-dome-b",
+      "at": {
+        "x": 23,
+        "y": 3
+      }
+    },
+    {
+      "id": "cap-grove-w",
+      "kind": "object",
+      "art": "cap-tall",
+      "at": {
+        "x": 2,
         "y": 9
       }
     },
     {
-      "id": "sign-hollow",
+      "id": "shrine",
       "kind": "object",
-      "art": "sign",
+      "art": "melora-shrine-cradle",
       "at": {
-        "x": 12,
+        "x": 4,
         "y": 10
       }
+    },
+    {
+      "id": "cap-grove-e",
+      "kind": "object",
+      "art": "cap-tall",
+      "at": {
+        "x": 6,
+        "y": 9
+      }
+    },
+    {
+      "id": "cap-grove-s",
+      "kind": "object",
+      "art": "cap-low",
+      "at": {
+        "x": 2,
+        "y": 13
+      }
+    },
+    {
+      "id": "toadstool-1",
+      "kind": "object",
+      "art": "toadstool-a",
+      "at": {
+        "x": 11,
+        "y": 8
+      }
+    },
+    {
+      "id": "toadstool-2",
+      "kind": "object",
+      "art": "toadstool-b",
+      "at": {
+        "x": 15,
+        "y": 8
+      }
+    },
+    {
+      "id": "toadstool-3",
+      "kind": "object",
+      "art": "toadstool-c",
+      "at": {
+        "x": 10,
+        "y": 9
+      }
+    },
+    {
+      "id": "toadstool-4",
+      "kind": "object",
+      "art": "toadstool-a",
+      "at": {
+        "x": 16,
+        "y": 9
+      }
+    },
+    {
+      "id": "toadstool-5",
+      "kind": "object",
+      "art": "toadstool-b",
+      "at": {
+        "x": 9,
+        "y": 10
+      }
+    },
+    {
+      "id": "toadstool-6",
+      "kind": "object",
+      "art": "toadstool-c",
+      "at": {
+        "x": 17,
+        "y": 10
+      }
+    },
+    {
+      "id": "toadstool-7",
+      "kind": "object",
+      "art": "toadstool-a",
+      "at": {
+        "x": 9,
+        "y": 12
+      }
+    },
+    {
+      "id": "toadstool-8",
+      "kind": "object",
+      "art": "toadstool-b",
+      "at": {
+        "x": 17,
+        "y": 12
+      }
+    },
+    {
+      "id": "toadstool-9",
+      "kind": "object",
+      "art": "toadstool-c",
+      "at": {
+        "x": 10,
+        "y": 13
+      }
+    },
+    {
+      "id": "toadstool-10",
+      "kind": "object",
+      "art": "toadstool-a",
+      "at": {
+        "x": 16,
+        "y": 13
+      }
+    },
+    {
+      "id": "toadstool-11",
+      "kind": "object",
+      "art": "toadstool-b",
+      "at": {
+        "x": 11,
+        "y": 14
+      }
+    },
+    {
+      "id": "toadstool-12",
+      "kind": "object",
+      "art": "toadstool-c",
+      "at": {
+        "x": 15,
+        "y": 14
+      }
+    },
+    {
+      "id": "compost-pit",
+      "kind": "object",
+      "art": "compost-pit",
+      "at": {
+        "x": 7,
+        "y": 13
+      }
+    },
+    {
+      "id": "stall-west",
+      "kind": "object",
+      "art": "stall-a",
+      "at": {
+        "x": 19,
+        "y": 8
+      }
+    },
+    {
+      "id": "stall-east",
+      "kind": "object",
+      "art": "stall-b",
+      "at": {
+        "x": 25,
+        "y": 8
+      }
+    },
+    {
+      "id": "fungal-horn",
+      "kind": "object",
+      "art": "fungal-horn",
+      "at": {
+        "x": 22,
+        "y": 11
+      }
+    },
+    {
+      "id": "pinto-wagon",
+      "kind": "object",
+      "art": "pinto-wagon",
+      "at": {
+        "x": 24,
+        "y": 14
+      }
+    },
+    {
+      "id": "hut-sw",
+      "kind": "object",
+      "art": "hut-dome-a",
+      "at": {
+        "x": 4,
+        "y": 17
+      }
+    },
+    {
+      "id": "cap-sw",
+      "kind": "object",
+      "art": "cap-tall",
+      "at": {
+        "x": 8,
+        "y": 18
+      }
+    },
+    {
+      "id": "cap-sw-low",
+      "kind": "object",
+      "art": "cap-low",
+      "at": {
+        "x": 4,
+        "y": 20
+      }
+    },
+    {
+      "id": "cap-se",
+      "kind": "object",
+      "art": "cap-tall",
+      "at": {
+        "x": 18,
+        "y": 17
+      }
+    },
+    {
+      "id": "hut-se",
+      "kind": "object",
+      "art": "hut-dome-b",
+      "at": {
+        "x": 22,
+        "y": 18
+      }
+    },
+    {
+      "id": "cap-se-low",
+      "kind": "object",
+      "art": "cap-low",
+      "at": {
+        "x": 24,
+        "y": 20
+      }
+    },
+    {
+      "id": "sprigg",
+      "kind": "npc",
+      "npc": "sprigg",
+      "at": {
+        "x": 13,
+        "y": 6
+      },
+      "facing": "down",
+      "when": {
+        "not": {
+          "all": [
+            {
+              "flag": "guest_sprigg_joined"
+            },
+            {
+              "notFlag": "guest_sprigg_left"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "toad",
+      "kind": "npc",
+      "npc": "toad",
+      "at": {
+        "x": 6,
+        "y": 5
+      },
+      "facing": "down"
+    },
+    {
+      "id": "truffle",
+      "kind": "npc",
+      "npc": "truffle",
+      "at": {
+        "x": 20,
+        "y": 5
+      },
+      "facing": "down"
+    },
+    {
+      "id": "pinto",
+      "kind": "npc",
+      "npc": "pinto",
+      "at": {
+        "x": 23,
+        "y": 14
+      },
+      "facing": "down"
+    },
+    {
+      "id": "villager-man",
+      "kind": "npc",
+      "npc": "villager-man",
+      "at": {
+        "x": 11,
+        "y": 10
+      },
+      "facing": "right"
+    },
+    {
+      "id": "villager-woman",
+      "kind": "npc",
+      "npc": "villager-woman",
+      "at": {
+        "x": 15,
+        "y": 12
+      },
+      "facing": "left"
+    },
+    {
+      "id": "villager-boy",
+      "kind": "npc",
+      "npc": "villager-boy",
+      "at": {
+        "x": 12,
+        "y": 12
+      },
+      "facing": "up"
+    },
+    {
+      "id": "villager-girl",
+      "kind": "npc",
+      "npc": "villager-girl",
+      "at": {
+        "x": 14,
+        "y": 10
+      },
+      "facing": "down"
+    },
+    {
+      "id": "thorny-1",
+      "kind": "npc",
+      "npc": "thorny-1",
+      "at": {
+        "x": 10,
+        "y": 12
+      },
+      "facing": "right"
+    },
+    {
+      "id": "thorny-2",
+      "kind": "npc",
+      "npc": "thorny-2",
+      "at": {
+        "x": 16,
+        "y": 10
+      },
+      "facing": "left"
+    }
+  ],
+  "locations": [
+    {
+      "id": "south-gate",
+      "at": {
+        "x": 13,
+        "y": 21
+      },
+      "w": 2,
+      "h": 1
     }
   ],
   "spots": {
-    "from-town": {
-      "x": 11,
-      "y": 10,
+    "from-vale": {
+      "x": 13,
+      "y": 20,
       "facing": "up"
     },
-    "fire": {
-      "x": 8,
-      "y": 9,
+    "shrine-front": {
+      "x": 4,
+      "y": 11,
       "facing": "up"
     }
   }
