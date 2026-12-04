@@ -474,18 +474,124 @@ ROCK_L = [
 ]
 
 
+# The Breached Hollow's ruined farmhouse (the map's pass 2, after the overworld icon): its gable end still standing,
+# daub lit on the left, the timber frame dark, the rafters crossed over the peak, a dark window and doorway with the
+# door hanging; the east half fallen to a ragged edge and a heap of rubble
+GABLE = [
+    "..........h...h.............",
+    "...........h.h..............",
+    "............h...............",
+    "...........hwh..............",
+    "..........hwwvh.............",
+    ".........hwwwvvh............",
+    "........hwwwwvvvh...........",
+    ".......hwwwwwvvvvh..........",
+    "......hiiiiiiiiiiih.........",
+    ".....hwwwwwwwwvvvvv.........",
+    ".....iwwUUUwwwwvvvu.........",
+    ".....iwwUUUwwwwvvu..........",
+    ".....iwwiiiwwwwvvvu.........",
+    ".....iwwwwwwiUUUvvu.........",
+    ".....iwwwwwwiUUUvvvu........",
+    ".....iwwwwwwiUUhvvvu........",
+    ".....iwwwwwwiUUhvvu.........",
+    ".....ivwwwwwiUUUhvvu........",
+    ".....ivvwwwwiUUUhvvvu.......",
+    ".....ivvvvvviUUUivvvvu.vu...",
+    "....uivvvvvviUUUivvvvvuvvu..",
+    "...uvvuvvuvvuuuuuvuvvuvvvvu.",
+    "..))))))))))))))))))))))))))",
+]
+# the smaller ruin west of it, down to two wall stubs and rubble
+STUBS = [
+    "..hw.......",
+    "..iwv...hw.",
+    "..iwv...iwv",
+    "..iwvu..iwv",
+    ".uivvuv.ivv",
+    "uvuvuvuvuvu",
+    ")))))))))))",
+]
+# the broken yard fence: posts lit on the left, rails, a gap where one fell
+FENCE = [
+    "u......u......u.............u......u",
+    "uiiiiiiuiiiiiiu..i..........uiiiiiiu",
+    "ut.....ut.....ut...i........ut.....ut",
+    "uiiiiiiuiiiiii.......i......uiiiiiiu",
+    "ut.....ut.....ut............ut.....ut",
+]
+# a torch on its post: the flame (yellow core, orange, a red edge), the pitch-wrapped head, the post lit on its left
+TORCH = [
+    "..9..",
+    ".989.",
+    ".8P8.",
+    "78P87",
+    ".777.",
+    ".UUU.",
+    "..ut.",
+    "..ut.",
+    "..ut.",
+    "..ut.",
+    "..ut.",
+    "..ut.",
+    ".uutt",
+]
+TORCH_FAR = [
+    ".9.",
+    "8P8",
+    ".7.",
+    ".U.",
+    ".u.",
+    ".u.",
+    ".u.",
+    "uut",
+]
+
+
+def trail(c, pts, widths):
+    """A worn trail: `pts` its centre from far to near, placed by hand, `widths` its width there; tan earth with its
+    darker edges and a few pale specks."""
+    cy = {}
+    for (x0, y0, w0), (x1, y1, w1) in zip([p + (w,) for p, w in zip(pts, widths)], [p + (w,) for p, w in zip(pts[1:], widths[1:])]):
+        for y in range(y0, y1 + 1):
+            t = 0 if y1 == y0 else (y - y0) / (y1 - y0)
+            cy[y] = (x0 + (x1 - x0) * t, w0 + (w1 - w0) * t)
+    for y, (x, w) in cy.items():
+        l, r = round(x - w / 2), round(x + w / 2)
+        for xx in range(l, r + 1):
+            c.px(xx, y, "k")
+        c.px(l, y, "j")
+        c.px(r, y, "j")
+        if w > 6:
+            c.px(l - 1, y, "j" if bayer(l - 1, y) < 0.5 else "/")
+        if (x * 7 + y * 3) % 11 == 0:
+            c.px(round(x), y, "l")
+
+
 def place(c, items):
     for rows, x, y in items:
         stamp(c, rows, x, y)
 
 
 # ================================================================ the ground strip
-def ground(seed=7, stain=()):
+def ground(seed=7, stain=(), trail=None):
     """The 48 px strip the fighters stand on: the vale's olive up close (the floor's nearest band carried on), tufts
     of dry grass lit at the tip with their roots in shade, specks, a few small stones lit on top with their shadow.
-    `stain`: (x0, x1) runs where the rust's stain crosses the strip."""
+    `stain`: (x0, x1) runs where the rust's stain crosses the strip. `trail`: (x0, x1 at the top, x0, x1 at the
+    bottom), the worn trail carried on from the backdrop, widening as it comes nearer."""
     c = Canvas(W, GH)
     bands(c, 0, W, [0, 24, GH], [",", "/"], 3)
+    if trail:
+        a0, a1, b0, b1 = trail
+        for y in range(GH):
+            t = y / (GH - 1)
+            l, rr = round(a0 + (b0 - a0) * t), round(a1 + (b1 - a1) * t)
+            for x in range(l, rr + 1):
+                c.px(x, y, "k")
+            c.px(l, y, "j")
+            c.px(l - 1, y, "j" if bayer(l - 1, y) < 0.5 else "/")
+            c.px(rr, y, "j")
+            c.px(rr + 1, y, "/" if bayer(rr + 1, y) < 0.5 else ",")
     for x0, x1 in stain:
         for y in range(GH):
             for x in range(x0 + y // 3, x1 + y // 3):
@@ -498,6 +604,9 @@ def ground(seed=7, stain=()):
         for x in range(0, W, step):
             px = x + r.randrange(step)
             if r.random() > 0.12 + depth * 0.16:
+                continue
+            if c.at(px, y) in ("k", "j") or c.at(px + 2, y) in ("k", "j"):
+                c.px(px, y, "l" if c.at(px, y) == "k" else c.at(px, y))
                 continue
             if r.random() < 0.8:
                 # a tuft: two or three blades lit at the tips, the roots dark
@@ -573,15 +682,61 @@ def helm_pool():
     return c, ground(9)
 
 
+# the Hollow's cliff is nearer, so its buttresses are broader and less even
+HOLLOW_GULLIES = [(-6, -9), (14, 9), (26, 22), (49, 44), (63, 60), (90, 88), (101, 100), (131, 131), (156, 158),
+                  (167, 170), (194, 199), (220, 226), (233, 240), (262, 270)]
+HOLLOW_LEDGES = [(0, 0.45, 12), (2, 0.3, 14), (3, 0.62, 9), (5, 0.4, 16), (7, 0.25, 14), (7, 0.6, 18), (9, 0.5, 16),
+                 (10, 0.35, 12), (12, 0.55, 18)]
+
+
+def hollow():
+    """The Breached Hollow: the crater's cliff close behind along the north, long low ridges of boulders curving
+    through the hollow, the ruined farmhouse's standing gable with the smaller ruin's stubs and the broken yard
+    fence, the worn trail from the breach up to its door, torches at the ridges' ends, dead trees."""
+    c = Canvas(W, H)
+    sky(c, [0, 10, 18, 26, 40])
+    top = [(x, max(6, y - 10)) for x, y in WALL]
+    foot = [(x, y + 4) for x, y in FOOT]
+    wall(c, top=top, foot=foot, gullies=HOLLOW_GULLIES, ledges=HOLLOW_LEDGES)
+    floor(c, [62, 68, 78, 92, 112], seed=4)
+    # the trail from the breach (near, at the strip) winding up to the farmhouse's door
+    trail(c, [(125, 84), (122, 90), (118, 95), (122, 101), (129, 107), (131, 112)], [3, 4, 6, 8, 10, 12])
+    place(c, [
+        (TREE_FAR, 176, 60), (flip(TREE_MID), 226, 62), (TREE_MID, 20, 60),
+        (STUBS, 86, 76),
+        (GABLE, 109, 61),
+        (FENCE, 100, 85),
+        # the ridges of boulders: one curving down the west, one round the east, a short one from the cliff's foot,
+        # and two across the near with the breach between them
+        (ROCK_M, 0, 68), (ROCK_L, 4, 73), (ROCK_M, 12, 79), (ROCK_L, 16, 84), (ROCK_M, 26, 89), (ROCK_L, 30, 94),
+        (ROCK_S, 40, 97),
+        (ROCK_M, 50, 66), (ROCK_S, 60, 69), (ROCK_M, 66, 72), (ROCK_S, 76, 75),
+        (ROCK_S, 168, 70), (ROCK_M, 176, 69), (ROCK_L, 186, 70), (ROCK_M, 198, 73), (ROCK_L, 206, 76),
+        (ROCK_M, 218, 80), (ROCK_S, 228, 83),
+        (ROCK_M, 238, 66), (ROCK_L, 246, 70),
+        (ROCK_L, 50, 100), (ROCK_M, 60, 98), (ROCK_L, 70, 101), (ROCK_M, 82, 99), (ROCK_L, 92, 102), (ROCK_M, 104, 104),
+        (ROCK_M, 146, 104), (ROCK_L, 156, 100), (ROCK_M, 168, 98), (ROCK_L, 178, 101), (ROCK_M, 190, 98),
+        (ROCK_L, 200, 101), (ROCK_M, 212, 97), (ROCK_L, 222, 99), (ROCK_M, 236, 96), (ROCK_L, 244, 99),
+        (TORCH_FAR, 148, 72), (TORCH_FAR, 46, 64), (TORCH_FAR, 234, 61),
+        (TORCH, 106, 92), (TORCH, 142, 92),
+        (SCRUB_S, 150, 80), (SCRUB_M, 236, 86), (SCRUB_S, 70, 84), (SCRUB_M, 4, 102),
+    ])
+    return c, ground(11, trail=(124, 138, 118, 150))
+
+
 BACKDROPS = {
     "red-vale": red_vale,
     "helm-pool": helm_pool,
+    "hollow": hollow,
 }
 NOTES = {
     "red-vale": "fight 1, the ambush at Kareth Varn's place: the vale floor, braided channels of the rust bog, dead "
                 "trees and scrub, the crater's fluted wall with the pines on its rim",
     "helm-pool": "the Helm-Faced Pool: still dark pools ringed by boulders in the basin, mist on the water, green brush "
                  "at the corners, the crater's wall hazed farther off",
+    "hollow": "the Breached Hollow: the crater's cliff close behind, low ridges of boulders, the ruined farmhouse's "
+              "standing gable with the smaller ruin's stubs and the broken fence, the trail from the breach to its "
+              "door, torches",
 }
 
 

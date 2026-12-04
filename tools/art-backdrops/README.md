@@ -16,5 +16,6 @@ The Red Vale's attack-scene backdrops, first drafts (the art conveyor's item 5; 
 |---|---|---|---|
 | `red-vale` | Fight 1, the ambush at Kareth Varn's place | The vale floor, braided channels of the rust bog, dead trees and scrub, the crater's fluted wall with the pines on its rim | 33 |
 | `helm-pool` | The Helm-Faced Pool | Still dark pools ringed by boulders in the basin, mist on the water, green brush at the corners, the crater's wall hazed farther off | 33 |
+| `hollow` | The Breached Hollow | The crater's cliff close behind, low ridges of boulders, the ruined farmhouse's standing gable with the smaller ruin's stubs and the broken fence, the trail from the breach to its door, torches | 33 |
 
 Nothing of the story goes in beyond what the battle maps already show.
