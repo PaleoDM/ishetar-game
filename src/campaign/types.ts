@@ -668,6 +668,8 @@ export type Condition =
   | { leader: string }
   /** The party is in this chapter or a later one (`session.chapter`). */
   | { chapterAtLeast: number }
+  /** The guest in the sixth seat is carrying gear or a rune (what `guestLeave` would return, D-351). */
+  | { guestHasGear: true }
   | { all: Condition[] }
   | { any: Condition[] }
   | { not: Condition };
@@ -739,11 +741,13 @@ export type StoryAction =
   | { do: 'wait'; ms: number }
   /** Run another event's actions (shared scripts). */
   | { do: 'run'; event: string }
+  /** Field only: play one-shot animation strips (object art ids, each a multi-frame sheet) together over a map object, then leave the object hidden (the story hides it for good with a flag). `ms` is the time per frame. */
+  | { do: 'objectAnim'; entity: string; strips: string[]; ms?: number }
   /** Battle-only actions. */
   | { do: 'spawnWave'; wave: string }
   | { do: 'defeatTag'; tag: string }
   /** Fade in every `offstage` enemy with that tag, and start the encounter's music if it was waiting (`musicOnAppear`). Battle only. */
-  | { do: 'appear'; tag: string; ms?: number }
+  | { do: 'appear'; tag: string; ms?: number; frame?: boolean }
   /** Battle scenes (battleStart, victoryScene and the other battle triggers): stage actors on the battle map. All the moves run together; the action ends when the slowest does. */
   | { do: 'stage'; moves: StageMove[] };
 

@@ -123,7 +123,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   readonly battle = {
     spawnWave: (wave: string) => this.storySpawnWave(wave),
     defeatTag: (tag: string) => this.storyDefeatTag(tag),
-    appear: (tag: string, ms?: number) => this.storyAppear(tag, ms),
+    appear: (tag: string, ms?: number, frame?: boolean) => this.storyAppear(tag, ms, frame),
     stage: (moves: StageMove[]) => this.storyStage(moves),
   };
   /** Enemies not on the map yet (an encounter enemy's `offstage`): drawn only once a story `appear` brings their tag in. */
@@ -1869,9 +1869,16 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   }
 
   /** The `appear` action: the offstage enemies with a tag fade onto the map (and the battle music, if it was waiting, starts with them). */
-  private async storyAppear(tag: string, ms = 900): Promise<void> {
+  private async storyAppear(tag: string, ms = 900, frame = false): Promise<void> {
     const views = [...this.views.values()].filter((v) => v.unit.tag === tag && this.offstage.has(v.unit.id));
     if (!views.length) return;
+    if (frame) {
+      // `frame`: the camera glides to where they come in first (the middle of their tiles; the first of them is the scene's focus), so the player sees them arrive
+      const xs = views.map((v) => v.unit.x);
+      const ys = views.map((v) => v.unit.y);
+      this.sceneFocus = views[0].sprite;
+      await this.scrollTo([{ x: Math.round(xs.reduce((a, b) => a + b, 0) / xs.length), y: Math.round(ys.reduce((a, b) => a + b, 0) / ys.length) }]);
+    }
     this.startWaitingMusic();
     for (const v of views) {
       this.offstage.delete(v.unit.id);

@@ -36,13 +36,15 @@ export interface FieldHost {
   /** Save to a slot, or open the save menu when no slot is given. */
   save(slot?: number): Promise<void>;
   openService(service: ServiceKind): Promise<void>;
+  /** Optional building block: play one-shot strips over a map object, together, and leave the object hidden. Resolves when the last frame is shown. */
+  playObjectAnim?(entity: string, strips: string[], ms?: number): Promise<void>;
 }
 
 export interface BattleHost {
   spawnWave(wave: string): Promise<void>;
   defeatTag(tag: string): Promise<void>;
   /** Optional building block: fade in the offstage enemies with a tag (and start the music that waited for them). */
-  appear?(tag: string, ms?: number): Promise<void>;
+  appear?(tag: string, ms?: number, frame?: boolean): Promise<void>;
   /** Optional building block: stage actors on the battle map (poses and walks, all together). Resolves when the slowest move is done. */
   stage?(moves: StageMove[]): Promise<void>;
 }
@@ -296,6 +298,9 @@ export class StoryRunner {
           return 'stop';
         }
         return 'go';
+      case 'objectAnim':
+        if (h.field?.playObjectAnim) await h.field.playObjectAnim(a.entity, a.strips, a.ms);
+        return 'go';
       case 'spawnWave':
         if (h.battle) await h.battle.spawnWave(a.wave);
         return 'go';
@@ -303,7 +308,7 @@ export class StoryRunner {
         if (h.battle) await h.battle.defeatTag(a.tag);
         return 'go';
       case 'appear':
-        if (h.battle?.appear) await h.battle.appear(a.tag, a.ms);
+        if (h.battle?.appear) await h.battle.appear(a.tag, a.ms, a.frame);
         return 'go';
       case 'stage':
         if (h.battle?.stage) await h.battle.stage(a.moves);

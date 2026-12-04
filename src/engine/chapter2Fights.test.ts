@@ -202,7 +202,7 @@ describe('winning (D-323, D-326, D-349, D-354, D-355)', () => {
     await fire({ on: 'victory', encounter: 'great-pike-release' });
     expect(session.runes).toEqual(['damage-rune']);
     expect(session.flags.released).toBe(true);
-    expect(said).toEqual(['Found a +1 Damage Rune!']);
+    expect(said[0]).toBe('Found a +1 Damage Rune!');
   });
   it('the devils do not drop anything of their own: the rune is the only reward', () => {
     for (const m of Object.keys(counts('great-pike-release'))) expect(c.monsters[m].drops ?? null, m).toBeNull();
@@ -273,7 +273,7 @@ describe('the Red Vale\'s places start the fights (the gating is scene 3\'s)', (
   it('fight 5 starts with the story action piece 11 calls: startBattle great-pike-release, and the devils appear on its battleStart', async () => {
     expect(await fire({ on: 'battleStart', encounter: 'great-pike-release' })).toBe(true);
     const ev = c.events.find((e) => e.id === 'c2-great-pike-release-appear')!;
-    expect(ev.actions).toEqual([{ do: 'appear', tag: 'devils' }]);
+    expect(ev.actions[0]).toMatchObject({ do: 'appear', tag: 'devils' });
     expect(c.encounters['great-pike-release']).toBeDefined();
   });
 });

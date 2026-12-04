@@ -65,6 +65,59 @@
     ]
   },
   {
+    "id": "c2-kareth-release",
+    "trigger": {
+      "on": "interact",
+      "map": "great-pike",
+      "entity": "kareth"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "kareth_met"
+        },
+        {
+          "flag": "shroud_recovered"
+        },
+        {
+          "flag": "edge_recovered"
+        },
+        {
+          "flag": "dawncatcher_recovered"
+        },
+        {
+          "notFlag": "released"
+        },
+        {
+          "notFlag": "kareth_gone"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-release-talk"
+      },
+      {
+        "do": "objectAnim",
+        "entity": "kareth",
+        "strips": [
+          "kareth-varn-pike-release",
+          "kareth-varn-crows-scatter"
+        ],
+        "ms": 150
+      },
+      {
+        "do": "setFlag",
+        "flag": "kareth_gone"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "great-pike-release"
+      }
+    ]
+  },
+  {
     "id": "c2-great-pike-exit",
     "trigger": {
       "on": "enter",

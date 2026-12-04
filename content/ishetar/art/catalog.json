@@ -1685,6 +1685,16 @@
       "width": 72,
       "height": 72
     },
+    "kareth-varn-pike-release": {
+      "key": "obj-kareth-varn-pike-release",
+      "width": 72,
+      "height": 72
+    },
+    "kareth-varn-crows-scatter": {
+      "key": "obj-kareth-varn-crows-scatter",
+      "width": 72,
+      "height": 72
+    },
     "kareth-pike": {
       "key": "obj-kareth-pike",
       "width": 24,

@@ -99,6 +99,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     startBattle: (enc) => this.startBattle(enc),
     save: (slot) => this.saveTo(slot),
     openService: (k) => this.openService(k),
+    playObjectAnim: (id, strips, ms) => this.playObjectAnim(id, strips, ms),
   };
 
   constructor() {
@@ -765,6 +766,33 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
         });
       };
       stepTo(0);
+    });
+  }
+
+  /**
+   * The `objectAnim` action: the strips (multi-frame object sheets) play together over the entity's square, anchored like the object itself, one frame
+   * every `ms`. The entity's own art is hidden while they play and stays hidden after: the story takes it off the map with a flag.
+   */
+  private playObjectAnim(id: string, strips: string[], ms = 150): Promise<void> {
+    const v = this.entities.get(id);
+    if (!v || !v.obj) return Promise.resolve();
+    v.obj.setVisible(false);
+    const px = v.x * TILE + TILE / 2;
+    const py = v.y * TILE + TILE;
+    const sprites = strips.map((s, i) => this.add.sprite(px, py, objectArt(s).key, 0).setOrigin(0.5, 1).setDepth(this.entityDepth(v, py) + i * 0.01));
+    const frames = Math.max(...sprites.map((sp) => this.textures.get(sp.texture.key).frameTotal - 1));
+    return new Promise((resolve) => {
+      let f = 0;
+      const next = () => {
+        f++;
+        if (f >= frames || !this.scene.isActive()) {
+          sprites.forEach((sp) => sp.destroy());
+          return resolve();
+        }
+        sprites.forEach((sp) => sp.setFrame(Math.min(f, this.textures.get(sp.texture.key).frameTotal - 2)));
+        this.time.delayedCall(ms, next);
+      };
+      this.time.delayedCall(ms, next);
     });
   }
 

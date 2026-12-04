@@ -353,16 +353,23 @@
       },
       "facing": "down",
       "when": {
-        "not": {
-          "all": [
-            {
-              "flag": "guest_sprigg_joined"
-            },
-            {
-              "notFlag": "guest_sprigg_left"
+        "any": [
+          {
+            "flag": "released"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "flag": "guest_sprigg_joined"
+                },
+                {
+                  "notFlag": "guest_sprigg_left"
+                }
+              ]
             }
-          ]
-        }
+          }
+        ]
       }
     },
     {

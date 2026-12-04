@@ -1,0 +1,242 @@
+[
+  {
+    "id": "c2-pool-warning",
+    "lines": [
+      {
+        "text": "The pools lie still. Too still. Something beneath the surface seems to be watching."
+      }
+    ]
+  },
+  {
+    "id": "c2-pool-pre",
+    "lines": [
+      {
+        "speaker": "azrael",
+        "text": "Is it just me, or did my reflection just smirk at me?"
+      },
+      {
+        "speaker": "rooker",
+        "text": "Mine's telling me to turn back. Honestly, it makes a good point."
+      },
+      {
+        "speaker": "thump",
+        "text": "That's just the normal reaction to seeing your face, Rooker."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Kareth said his helm lies in these pools. Whatever guards it doesn't want it found."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Too bad. He's waited long enough for it."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "The water's stirring! Keep your backs to each other, heroes!"
+      },
+      {
+        "text": "Roll for Initiative!"
+      }
+    ]
+  },
+  {
+    "id": "c2-pool-post",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "Got it. Not a scratch on it, after all these years under the water."
+      },
+      {
+        "speaker": "lyra",
+        "text": "There's a name etched inside the brow: Arbiter's Shroud."
+      },
+      {
+        "speaker": "thump",
+        "text": "The laughter has stopped. The spirits have let the helm go."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Shame. My reflection was the only one who laughed at my jokes."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Every piece we bring back is a step closer to his rest."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "I'm impressed heroes. You lot remind me of heroes I knew in my youth..."
+      },
+      {
+        "text": "*The party recovers Arbiter's Shroud!*"
+      }
+    ]
+  },
+  {
+    "id": "c2-pool-closing",
+    "lines": [
+      {
+        "text": "The pools lie still now that the Shroud has been recovered."
+      }
+    ]
+  },
+  {
+    "id": "c2-spear-warning",
+    "lines": [
+      {
+        "text": "Rusted shields litter the field. The wind tugs at a tattered banner, and for a moment you hear marching."
+      }
+    ]
+  },
+  {
+    "id": "c2-spear-pre",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "Look, in the middle of the field. Someone's still standing."
+      },
+      {
+        "speaker": "rooker",
+        "text": "In that uniform? He's been standing there a long, long time."
+      },
+      {
+        "speaker": "lyra",
+        "text": "He's holding a spear. That must be Kareth's."
+      },
+      {
+        "speaker": "azrael",
+        "text": "I'll slip in and grab it. Quick and quiet."
+      },
+      {
+        "speaker": "thump",
+        "text": "Azrael, wait! The spirits here think the battle never ended!"
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Too late, they're rising! Hold the line, heroes!"
+      },
+      {
+        "text": "Roll for Initiative!"
+      }
+    ]
+  },
+  {
+    "id": "c2-spear-post",
+    "lines": [
+      {
+        "speaker": "azrael",
+        "text": "His body fell, but his spirit still won't let go of the spear."
+      },
+      {
+        "speaker": "lyra",
+        "text": "That's because the spirit hasn't relinquished its oath."
+      },
+      {
+        "speaker": "thump",
+        "text": "The spirit is wrought with guilt over what it became."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Magic can be altered by perception though..."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Then let's not dwell on how he died. He was a soldier in life. Noble, and Just. Let him go back to it."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "The fields are quiet. I haven't heard them this quiet in years."
+      },
+      {
+        "text": "*The party recovers Verity's Edge!*"
+      }
+    ]
+  },
+  {
+    "id": "c2-spear-closing",
+    "lines": [
+      {
+        "text": "The fields lie quiet now that Verity's Edge has been recovered."
+      }
+    ]
+  },
+  {
+    "id": "c2-hollow-warning",
+    "lines": [
+      {
+        "text": "Torchlight flickers in the hollow, though no one is there to tend the flames."
+      }
+    ]
+  },
+  {
+    "id": "c2-hollow-pre",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "These were farmhouses. People lived here."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Kareth said his plate lies here. He must have made his stand for these families."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Then who's been lighting the torches? Please say the farmers."
+      },
+      {
+        "speaker": "thump",
+        "text": "Not the farmers. His soldiers. They still guard these homes."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Then let's take the plate and let them rest."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Here they come! Don't let them pin you against the walls, heroes!"
+      },
+      {
+        "text": "Roll for Initiative!"
+      }
+    ]
+  },
+  {
+    "id": "c2-hollow-post",
+    "lines": [
+      {
+        "speaker": "azrael",
+        "text": "There, under the rubble. His plate."
+      },
+      {
+        "speaker": "lyra",
+        "text": "It's warm to the touch, like morning light."
+      },
+      {
+        "speaker": "rooker",
+        "text": "'Dawncatcher,' it says. Bit of a grand name for a breastplate."
+      },
+      {
+        "speaker": "thump",
+        "text": "Look. The torches are going out, one by one."
+      },
+      {
+        "speaker": "vicas",
+        "text": "They kept these homes safe long after the families left. They've earned their rest."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Kareth stood for strangers he'd never met. So did you, for my people."
+      },
+      {
+        "text": "*The party recovers Dawncatcher!*"
+      }
+    ]
+  },
+  {
+    "id": "c2-hollow-closing",
+    "lines": [
+      {
+        "text": "The hollow lies dark now that Dawncatcher has been recovered."
+      }
+    ]
+  }
+]

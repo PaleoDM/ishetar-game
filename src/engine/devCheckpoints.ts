@@ -23,8 +23,9 @@ export function checkpointSession(c: Campaign, cp: DevCheckpoint, leader?: strin
   for (const f of cp.flags) s.flags[f] = true;
   if (cp.chapter) s.chapter = cp.chapter;
   if (cp.guest) {
-    s.guest = newHeroProgress(cp.guest, cp.level);
+    if (!cp.guestLeft) s.guest = newHeroProgress(cp.guest, cp.level);
     s.flags[guestFlag(cp.guest, 'joined')] = true;
+    if (cp.guestLeft) s.flags[guestFlag(cp.guest, 'left')] = true;
   }
   if (cp.map && cp.spot) {
     const spot = c.maps[cp.map].spots[cp.spot];

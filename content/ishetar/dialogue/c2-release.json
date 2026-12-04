@@ -1,0 +1,238 @@
+[
+  {
+    "id": "c2-release-talk",
+    "lines": [
+      {
+        "speaker": "rooker",
+        "text": "Plate, helm and spear, Oathwarden. Every piece accounted for."
+      },
+      {
+        "speaker": "kareth",
+        "text": "Dawncatcher. Arbiter's Shroud. Verity's Edge. I never thought I'd see them whole again."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Then let us finish this properly. Speak your oath one last time."
+      },
+      {
+        "speaker": "kareth",
+        "text": "I swore to defend the people of this Vale until the end. My vows are unbroken."
+      },
+      {
+        "speaker": "azrael",
+        "text": "By the Gatekeeper, I name this your end. Your watch is over."
+      },
+      {
+        "speaker": "kareth",
+        "text": "But who will guard them, when I lay it down?"
+      },
+      {
+        "speaker": "vicas",
+        "text": "We will. I swear it: we'll protect this Vale and its people in your stead."
+      },
+      {
+        "speaker": "kareth",
+        "text": "Then I give my oath into your keeping. Carry it well."
+      },
+      {
+        "speaker": "thump",
+        "text": "The spirits are gathering. His soldiers have come to see him off."
+      },
+      {
+        "speaker": "kareth",
+        "text": "Stand down, my friends. Our watch is ended. We can go home."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Rest now, Oathwarden. My people will remember your name."
+      },
+      {
+        "speaker": "kareth",
+        "text": "At last... the dawn comes, and I do not have to mend."
+      }
+    ]
+  },
+  {
+    "id": "c2-release-erinyes",
+    "lines": [
+      {
+        "label": "Erinyes",
+        "text": "You don't think we'd let him go easily, did you!",
+        "focus": "devils"
+      }
+    ]
+  },
+  {
+    "id": "c2-after-fight-5",
+    "lines": [
+      {
+        "speaker": "azrael",
+        "text": "That's the last of them. Kareth's free."
+      },
+      {
+        "speaker": "lyra",
+        "text": "And his soldiers with him. Dawnfather, guide them home."
+      },
+      {
+        "speaker": "thump",
+        "text": "The spirits are gone. Not absent this time... at peace."
+      },
+      {
+        "speaker": "rooker",
+        "text": "So we're the Vale's protectors now. I don't remember reading the fine print."
+      },
+      {
+        "speaker": "vicas",
+        "text": "We gave him our word. We'll keep it."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "Come, heroes. My people need to hear that the dead are at rest. Let's go back to the village."
+      }
+    ]
+  },
+  {
+    "id": "c2-after-pinto",
+    "lines": [
+      {
+        "speaker": "pinto",
+        "text": "Quiet nights in the Vale, finally! Think I'll stick around. Somebody's gotta keep teaching these kids Common."
+      }
+    ]
+  },
+  {
+    "id": "c2-after-truffle",
+    "lines": [
+      {
+        "speaker": "truffle",
+        "text": "The Vale's protectors, back in one piece. Your gear took a beating for us. Let me make it right."
+      }
+    ]
+  },
+  {
+    "id": "c2-after-toad",
+    "lines": [
+      {
+        "speaker": "toad",
+        "text": "Old Toad has outlived most of the elders, and never once heard the fields this quiet. Sit, sit."
+      }
+    ]
+  },
+  {
+    "id": "c2-after-boy",
+    "lines": [
+      {
+        "speaker": "villager-boy",
+        "text": "The grown-ups haven't stopped whistling since you got back! That means they're happy!"
+      }
+    ]
+  },
+  {
+    "id": "c2-after-girl",
+    "lines": [
+      {
+        "speaker": "villager-girl",
+        "text": "Elder Sprigg says you're heroes of the whole Vale now. I want to visit Ishetar someday!"
+      }
+    ]
+  },
+  {
+    "id": "c2-after-man",
+    "lines": [
+      {
+        "speaker": "villager-man",
+        "text": "Fweee-oo! Fweee-oo! Tk-tk... FWEEEE!"
+      }
+    ]
+  },
+  {
+    "id": "c2-after-woman",
+    "lines": [
+      {
+        "speaker": "villager-woman",
+        "text": "Fwee-oo... tk-tk... fwee-oo."
+      }
+    ]
+  },
+  {
+    "id": "c2-after-thorny-1",
+    "lines": [
+      {
+        "text": "*The thorny trots up and drops a bone at your feet.*"
+      }
+    ]
+  },
+  {
+    "id": "c2-after-thorny-2",
+    "lines": [
+      {
+        "text": "*The thorny sleeps in the sun, its thorns lying flat for once.*"
+      }
+    ]
+  },
+  {
+    "id": "c2-farewell",
+    "lines": [
+      {
+        "speaker": "sprigg",
+        "text": "You did it. The dead are at rest, and my people can finally sleep without fear."
+      },
+      {
+        "speaker": "sprigg",
+        "text": "When I asked Ishetar for help, I hoped for allies. I never expected friends."
+      }
+    ]
+  },
+  {
+    "id": "c2-farewell-yes",
+    "lines": [
+      {
+        "speaker": "sprigg",
+        "text": "Then go with my thanks, heroes. You'll always have a home here."
+      }
+    ]
+  },
+  {
+    "id": "c2-farewell-no",
+    "lines": [
+      {
+        "speaker": "sprigg",
+        "text": "Take your time. The village is yours as long as you like."
+      }
+    ]
+  },
+  {
+    "id": "c2-farewell-foot",
+    "lines": [
+      {
+        "speaker": "sprigg",
+        "text": "Safe roads, heroes. Come back and visit!"
+      }
+    ]
+  },
+  {
+    "id": "c2-farewell-leaves",
+    "lines": [
+      {
+        "text": "*Sprigg the Vegepygmy leaves the Party*"
+      }
+    ]
+  },
+  {
+    "id": "c2-farewell-gear",
+    "lines": [
+      {
+        "text": "*Sprigg's gear returns to your inventory.*"
+      }
+    ]
+  },
+  {
+    "id": "c2-sprigg-after",
+    "lines": [
+      {
+        "speaker": "sprigg",
+        "text": "The Vale is quiet, thanks to you. Come back anytime, heroes."
+      }
+    ]
+  }
+]

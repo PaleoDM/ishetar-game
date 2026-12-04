@@ -491,6 +491,7 @@ export const ConditionExpr: z.ZodType<Condition> = z.lazy(() =>
     z.strictObject({ inParty: Id }),
     z.strictObject({ leader: Id }),
     z.strictObject({ chapterAtLeast: z.number().int().positive() }),
+    z.strictObject({ guestHasGear: z.literal(true) }),
     z.strictObject({ all: z.array(ConditionExpr).min(1) }),
     z.strictObject({ any: z.array(ConditionExpr).min(1) }),
     z.strictObject({ not: ConditionExpr }),
@@ -562,9 +563,10 @@ export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
     z.strictObject({ do: z.literal('ending') }),
     z.strictObject({ do: z.literal('wait'), ms: z.number().int().positive().max(10000) }),
     z.strictObject({ do: z.literal('run'), event: Id }),
+    z.strictObject({ do: z.literal('objectAnim'), entity: Id, strips: z.array(Id).min(1), ms: z.number().int().positive().max(2000).optional() }),
     z.strictObject({ do: z.literal('spawnWave'), wave: Id }),
     z.strictObject({ do: z.literal('defeatTag'), tag: Id }),
-    z.strictObject({ do: z.literal('appear'), tag: Id, ms: z.number().int().positive().max(10000).optional() }),
+    z.strictObject({ do: z.literal('appear'), tag: Id, ms: z.number().int().positive().max(10000).optional(), frame: z.boolean().optional() }),
     z.strictObject({
       do: z.literal('stage'),
       moves: z
@@ -767,6 +769,8 @@ export const DevCheckpointSchema = z.strictObject({
   encounter: Id.optional(),
   /** A guest PC in the sixth seat from the start (Chapter 2's Sprigg, who is in every fight from fight 1 on): his hero id. Sets his `guest_<id>_joined` flag, as joining does. */
   guest: Id.optional(),
+  /** With `guest`: he has already gone home (Chapter 2's after-Sprigg state). Sets his joined and left flags and leaves the seat empty. */
+  guestLeft: z.boolean().optional(),
   /** Run the new-game events (the opening) on starting here. */
   newGame: z.boolean().default(false),
   /** The chapter the party is in (1-based), for a checkpoint past Chapter 1. Absent: Chapter 1. */

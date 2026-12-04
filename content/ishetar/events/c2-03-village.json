@@ -1,5 +1,57 @@
 [
   {
+    "id": "c2-village-exit-foot",
+    "trigger": {
+      "on": "enter",
+      "map": "vegepygmy-village",
+      "location": "south-gate"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "released"
+        },
+        {
+          "flag": "guest_sprigg_joined"
+        },
+        {
+          "notFlag": "guest_sprigg_left"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-farewell-foot"
+      },
+      {
+        "do": "say",
+        "dialogue": "c2-farewell-leaves"
+      },
+      {
+        "do": "if",
+        "cond": {
+          "guestHasGear": true
+        },
+        "then": [
+          {
+            "do": "say",
+            "dialogue": "c2-farewell-gear"
+          }
+        ]
+      },
+      {
+        "do": "guestLeave"
+      },
+      {
+        "do": "warp",
+        "map": "red-vale",
+        "spot": "village-gate",
+        "facing": "right"
+      }
+    ]
+  },
+  {
     "id": "c2-village-exit",
     "trigger": {
       "on": "enter",
@@ -440,6 +492,454 @@
             ]
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "c2-after-truffle",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "truffle"
+    },
+    "when": {
+      "flag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-after-truffle"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "truffle",
+          "text": "Find anything out there still worth wearing? I can fit it to you."
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-general"
+              }
+            ]
+          },
+          {
+            "label": "Manage Equipment",
+            "then": [
+              {
+                "do": "service",
+                "service": "blacksmith"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c2-village-truffle-bye"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2-after-toad",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "toad"
+    },
+    "when": {
+      "flag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-after-toad"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "toad",
+          "text": "Forgotten a trick or two on the road? Old Toad can help you dig it back up."
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-heroes"
+              }
+            ]
+          },
+          {
+            "label": "Relearn",
+            "then": [
+              {
+                "do": "service",
+                "service": "relearner"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2-after-pinto",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "pinto"
+    },
+    "when": {
+      "flag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-after-pinto"
+      }
+    ]
+  },
+  {
+    "id": "c2-after-boy",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "villager-boy"
+    },
+    "when": {
+      "flag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-after-boy"
+      }
+    ]
+  },
+  {
+    "id": "c2-after-girl",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "villager-girl"
+    },
+    "when": {
+      "flag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-after-girl"
+      }
+    ]
+  },
+  {
+    "id": "c2-after-man",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "villager-man"
+    },
+    "when": {
+      "flag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-after-man"
+      }
+    ]
+  },
+  {
+    "id": "c2-after-woman",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "villager-woman"
+    },
+    "when": {
+      "flag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-after-woman"
+      }
+    ]
+  },
+  {
+    "id": "c2-after-thorny-1",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "thorny-1"
+    },
+    "when": {
+      "flag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-after-thorny-1"
+      }
+    ]
+  },
+  {
+    "id": "c2-after-thorny-2",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "thorny-2"
+    },
+    "when": {
+      "flag": "released"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-after-thorny-2"
+      }
+    ]
+  },
+  {
+    "id": "c2-sprigg-farewell",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "sprigg"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "released"
+        },
+        {
+          "flag": "guest_sprigg_joined"
+        },
+        {
+          "notFlag": "guest_sprigg_left"
+        },
+        {
+          "notFlag": "sprigg_farewell_asked"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-farewell"
+      },
+      {
+        "do": "setFlag",
+        "flag": "sprigg_farewell_asked"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "sprigg",
+          "text": "Are you ready to go home to Ishetar? I know the quickest way."
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c2-farewell-yes"
+              },
+              {
+                "do": "say",
+                "dialogue": "c2-farewell-leaves"
+              },
+              {
+                "do": "if",
+                "cond": {
+                  "guestHasGear": true
+                },
+                "then": [
+                  {
+                    "do": "say",
+                    "dialogue": "c2-farewell-gear"
+                  }
+                ]
+              },
+              {
+                "do": "guestLeave"
+              },
+              {
+                "do": "warp",
+                "map": "ishetar-town",
+                "spot": "north-gate",
+                "facing": "down"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c2-farewell-no"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2-sprigg-farewell-again",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "sprigg"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "released"
+        },
+        {
+          "flag": "guest_sprigg_joined"
+        },
+        {
+          "notFlag": "guest_sprigg_left"
+        },
+        {
+          "flag": "sprigg_farewell_asked"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "sprigg",
+          "text": "Are you ready to go home to Ishetar? I know the quickest way."
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c2-farewell-yes"
+              },
+              {
+                "do": "say",
+                "dialogue": "c2-farewell-leaves"
+              },
+              {
+                "do": "if",
+                "cond": {
+                  "guestHasGear": true
+                },
+                "then": [
+                  {
+                    "do": "say",
+                    "dialogue": "c2-farewell-gear"
+                  }
+                ]
+              },
+              {
+                "do": "guestLeave"
+              },
+              {
+                "do": "warp",
+                "map": "ishetar-town",
+                "spot": "north-gate",
+                "facing": "down"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c2-farewell-no"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2-sprigg-after",
+    "trigger": {
+      "on": "interact",
+      "map": "vegepygmy-village",
+      "entity": "sprigg"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "released"
+        },
+        {
+          "flag": "guest_sprigg_left"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-sprigg-after"
       }
     ]
   }

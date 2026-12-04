@@ -34,7 +34,10 @@
         "x": 10,
         "y": 3
       },
-      "solid": true
+      "solid": true,
+      "when": {
+        "notFlag": "kareth_gone"
+      }
     }
   ],
   "locations": [

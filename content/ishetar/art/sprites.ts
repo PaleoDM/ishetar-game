@@ -90,6 +90,8 @@ import vegepygmyGirlNpc from './sprites/vegepygmy-girl-map.json';
 import thornyNpc from './sprites/thorny-map.json';
 import karethNpc from './sprites/kareth-map.json';
 import karethPikeObject from './sprites/kareth-varn-pike-object.json';
+import karethPikeRelease from './sprites/kareth-varn-pike-release.json';
+import karethCrowsScatter from './sprites/kareth-varn-crows-scatter.json';
 import youngBoyNpc from './sprites/young-boy-map.json';
 import youngGirlNpc from './sprites/young-girl-map.json';
 import sombraGuestMon from './sprites/sombra-guest-map.json';
@@ -333,11 +335,26 @@ export function generateRedValeBackdrops(scene: Phaser.Scene): void {
  */
 export const KARETH_PIKE_SIZE = { width: 72, height: 72 } as const;
 export const KARETH_PIKE_FRAMES = karethPikeObject.frames.length;
-export function generateKarethPike(scene: Phaser.Scene): void {
-  const pal: Palette = Object.fromEntries(Object.entries(karethPikeObject.palette).map(([k, v]) => [k, parseInt((v as string).slice(1), 16)]));
-  const frames = karethPikeObject.frames.map((rows: string[]) => {
-    if (rows.length !== 72 || rows.some((r) => r.length !== 72)) throw new Error('[art] kareth-varn-pike: a frame is not 72x72');
+/**
+ * Kareth's release (D-345, D-379): two one-shot strips on the pike's anchor, played together by the story's `objectAnim` action. The release strip is
+ * the pike as it stands, a pale flash, then an ordered dither eating Kareth and the shaft away from the top; the crows-scatter strip is the pike's crows
+ * and three more taking off. Six frames each, 72x72.
+ */
+const KARETH_STRIPS = [
+  { key: 'kareth-varn-pike-release', data: karethPikeRelease },
+  { key: 'kareth-varn-crows-scatter', data: karethCrowsScatter },
+] as const;
+export const KARETH_STRIP_IDS: readonly string[] = KARETH_STRIPS.map((x) => x.key);
+export const KARETH_STRIP_FRAMES = Object.fromEntries(KARETH_STRIPS.map((x) => [x.key, x.data.frames.length])) as Record<string, number>;
+function karethSheet(scene: Phaser.Scene, key: string, d: { palette: Record<string, string>; frames: string[][] }): void {
+  const pal: Palette = Object.fromEntries(Object.entries(d.palette).map(([k, v]) => [k, parseInt((v as string).slice(1), 16)]));
+  const frames = d.frames.map((rows: string[]) => {
+    if (rows.length !== 72 || rows.some((r) => r.length !== 72)) throw new Error(`[art] ${key}: a frame is not 72x72`);
     return new Img(72, 72, [...rows.join('')]);
   });
-  sheetFromFrames(scene, ObjectKey['kareth-varn-pike'], frames, pal, 72, 72);
+  sheetFromFrames(scene, key, frames, pal, 72, 72);
+}
+export function generateKarethPike(scene: Phaser.Scene): void {
+  karethSheet(scene, ObjectKey['kareth-varn-pike'], karethPikeObject);
+  for (const x of KARETH_STRIPS) karethSheet(scene, ObjectKey[x.key], x.data);
 }

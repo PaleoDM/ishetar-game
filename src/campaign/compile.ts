@@ -794,6 +794,9 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
             if (a.event === id) err(w2, 'an event cannot run itself');
             else ref('events', a.event, w2, 'event');
             break;
+          case 'objectAnim':
+            a.strips.forEach((st) => { if (!art.objects[st]) err(w2, `no object art "${st}" in the art catalog`); });
+            break;
           case 'spawnWave':
             if (![...encs].some((e) => encounters[e]?.waves.some((wv) => wv.id === a.wave))) err(w2, `no wave "${a.wave}" in ${[...encs].join(', ') || 'this event\'s encounter'}`);
             break;

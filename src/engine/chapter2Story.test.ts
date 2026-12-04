@@ -235,10 +235,10 @@ describe('scene 6: Kareth Varn\'s map', () => {
     await fire(pike('kareth'));
     expect(said).toEqual(shown(SCENES['c2-kareth-relics']));
   });
-  it('with all three recovered there is nothing yet: the release is piece 11b', async () => {
+  it('with all three recovered the talk is the release (piece 11b), not a talk line', async () => {
     Object.assign(session.flags, { kareth_met: true, shroud_recovered: true, edge_recovered: true, dawncatcher_recovered: true });
-    expect(await fire(pike('kareth'))).toBe(false);
-    expect(said).toEqual([]);
+    expect(await fire(pike('kareth'))).toBe(true);
+    expect(said[0]).toBe('Rooker|Plate, helm and spear, Oathwarden. Every piece accounted for.');
   });
   it('leaving the way it came: the exit goes back to the Red Vale in front of Kareth\'s place', async () => {
     await fire({ on: 'enter', map: 'great-pike', location: 'exit' });

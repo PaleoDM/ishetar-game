@@ -32,6 +32,12 @@
       {
         "do": "setFlag",
         "flag": "shroud_recovered"
+      },
+      {
+        "do": "warp",
+        "map": "red-vale",
+        "spot": "pool-front",
+        "facing": "up"
       }
     ]
   },
@@ -45,6 +51,12 @@
       {
         "do": "setFlag",
         "flag": "edge_recovered"
+      },
+      {
+        "do": "warp",
+        "map": "red-vale",
+        "spot": "spear-front",
+        "facing": "up"
       }
     ]
   },
@@ -58,6 +70,12 @@
       {
         "do": "setFlag",
         "flag": "dawncatcher_recovered"
+      },
+      {
+        "do": "warp",
+        "map": "red-vale",
+        "spot": "hollow-front",
+        "facing": "up"
       }
     ]
   },
@@ -81,8 +99,24 @@
         ]
       },
       {
+        "do": "warp",
+        "map": "great-pike",
+        "spot": "talk",
+        "facing": "up"
+      },
+      {
+        "do": "say",
+        "dialogue": "c2-after-fight-5"
+      },
+      {
         "do": "setFlag",
         "flag": "released"
+      },
+      {
+        "do": "warp",
+        "map": "red-vale",
+        "spot": "kareth-front",
+        "facing": "down"
       }
     ]
   },
@@ -185,7 +219,12 @@
     "actions": [
       {
         "do": "appear",
-        "tag": "devils"
+        "tag": "devils",
+        "frame": true
+      },
+      {
+        "do": "say",
+        "dialogue": "c2-release-erinyes"
       }
     ]
   },
@@ -212,6 +251,84 @@
       {
         "do": "say",
         "dialogue": "c2-ambush-win"
+      }
+    ]
+  },
+  {
+    "id": "c2-helm-faced-pool-intro",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "helm-faced-pool"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-pool-pre"
+      }
+    ]
+  },
+  {
+    "id": "c2-helm-faced-pool-scene",
+    "trigger": {
+      "on": "victoryScene",
+      "encounter": "helm-faced-pool"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-pool-post"
+      }
+    ]
+  },
+  {
+    "id": "c2-braided-spear-intro",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "braided-spear"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-spear-pre"
+      }
+    ]
+  },
+  {
+    "id": "c2-braided-spear-scene",
+    "trigger": {
+      "on": "victoryScene",
+      "encounter": "braided-spear"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-spear-post"
+      }
+    ]
+  },
+  {
+    "id": "c2-breached-hollow-intro",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "breached-hollow"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-hollow-pre"
+      }
+    ]
+  },
+  {
+    "id": "c2-breached-hollow-scene",
+    "trigger": {
+      "on": "victoryScene",
+      "encounter": "breached-hollow"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-hollow-post"
       }
     ]
   }

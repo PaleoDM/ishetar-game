@@ -226,12 +226,13 @@ describe('the villagers and Pinto (D-316, D-352)', () => {
     expect(d['c2-village-pinto'].lines[0].speaker).toBe('pinto');
   });
 
-  it('every line is switchable by "released": after it, the first-visit lines are gone and piece 11 adds the new ones', async () => {
+  it('every line is switchable by "released": after it, the first-visit lines are gone and the after lines (piece 11b) replace them', async () => {
     session.flags.released = true;
-    for (const [ent] of lines) expect(await talk(ent)).toBe(false);
-    expect(await talk('truffle')).toBe(false);
-    expect(await talk('toad')).toBe(false);
-    expect(said).toEqual([]);
+    for (const [ent, first] of lines) {
+      said.length = 0;
+      expect(await talk(ent)).toBe(true);
+      expect(said, ent).not.toContain(first);
+    }
   });
 });
 
