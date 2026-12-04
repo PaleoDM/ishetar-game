@@ -428,7 +428,7 @@ No concept art of the user's exists for these twelve (`Archive/.../Monster Sprit
 | Burning Lieutenant (`lieutenant`) | `ch2_lieutenant.py` | the skeleton, 0 and 4 | 0.29 / 0.10, 0.31 / 0.10 | 12 |
 | Shieldbearer | `ch2_shieldbearer.py` | the skeleton, 0 and 4 | 0.48 / 0.12, 0.37 / 0.12 | 15 |
 | Torchbearer | `ch2_torchbearer.py` | the skeleton, 0 and 4 | 0.43 / 0.11, 0.34 / 0.12 | 14 |
-| Erinyes | `ch2_erinyes.py` | the harpy queen, 0 and 3 | 0.34 / 0.10, 0.40 / 0.09 | 14 |
+| Erinyes | `ch2_erinyes.py` | the harpy queen, 0 and 3 | 0.34 / 0.09, 0.40 / 0.09 | 14 |
 
 - **Skeleton Soldier:** the dented kettle helm, the ember eyes, rusted mail to mid-thigh (rows of rings, rust blooms), the plank shield and the sword. Idle square, the sword up and the shield forward; the attack lunges into a forward cut, the blade driven down at the heroes, the shield swung back, the jaw dropped. Its `helm()`, `skull()`, `torso()`, `leg()` and `arm()` are the shared body for the archer, shieldbearer, torchbearer and Lieutenant. Measured: ink share 28–30% (near SF2's p10) and clusters 3.8–4.7 px (over p90), broad like Chapter 1's monsters.
 - **Skeleton Archer:** on the soldier's skull, arms and legs (imported): the peaked crimson hood, the ragged mantle, the leather jerkin open on the ribs (the spine and ribs drawn by hand), the quiver with crimson fletching behind the near shoulder, the longbow. Idle with the bow lowered in the far hand and an arrow ready in the near; the attack braces wide, the far arm straight at the heroes and the string drawn to the jaw. Ink share 33–34%; clusters 3.7–4.7 px.

@@ -1,0 +1,24 @@
+{
+ "id": "snared",
+ "size": 8,
+ "source": "tools/art-icons/conditions.py (first draft, approved by default, D-379: Thorn Whip (D-297): a bramble loop with pale thorns; Rooted keeps its sprout)",
+ "palette": {
+  "A": "#70B048",
+  "W": "#F8F8F8",
+  "o": "#080818",
+  "w": "#603820",
+  "x": "#8C5830"
+ },
+ "frames": {
+  "icon": [
+   ".WooooW.",
+   ".oxxxwo.",
+   "oxAoowwo",
+   "Wxo..owW",
+   "oxo..oAo",
+   "owwoowwo",
+   ".owwwwo.",
+   ".WooooW."
+  ]
+ }
+}
