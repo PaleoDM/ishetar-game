@@ -19,3 +19,17 @@ Chapter 2's new ability effects, first drafts (the art conveyor's item 5; approv
 | `spore-shot` | Sprigg's Spore Shot (D-358) | 32 | A brown pellet flies in from the left and bursts into a pale spore cloud and green motes |
 | `thorn-whip` | Thump's Thorn Whip (D-297) | 48 | A thorned vine lashes in from the left, then coils round the target and pulls tight |
 | `fear` | Rooker's Fear (D-294) | 48 | Dark violet dread wells up into a hooded shade with pale eyes and a gaping mouth, looms larger, then thins to wisps |
+
+## Kareth's release
+
+D-345 asks for a visual change at Kareth's release: "at least the spear disappearing or something". `kareth_release.py` draws two one-shot strips over the approved pike sprite (`kareth-varn-pike-object.json`, D-339), in its palette and on its anchor (72×72, bottom-centre on the pike's square).
+
+- `python3 -I kareth_release.py` writes the review sheet, `.snaps/art/fx/kareth-release.png`.
+- `python3 -I kareth_release.py export` writes both strips to `content/ishetar/art/sprites/`.
+
+| Id | Frames | What happens |
+|---|---|---|
+| `kareth-varn-pike-release` | 6 | The pike as it stands with the crows lifted off, a pale flash through Kareth and the shaft, an ordered dither eating them away from the top, then a few pale motes. The pike's square keeps its mound tile. |
+| `kareth-varn-crows-scatter` | 6 | The crows where they sit in the pike's first frame, then taking off with three more from behind Kareth, flying out and up past the edges. Their wing poses are the pike sprite's own. |
+
+Played together over the release's first frame, the two look like the pike sprite as it stands. The engine has no one-shot object animation yet, so playing them is build work. When the release plays is the release scene's, which the user sets.
