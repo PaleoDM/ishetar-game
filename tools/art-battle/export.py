@@ -39,6 +39,11 @@ MONSTERS = [
     ("training_dummy", "PAL", "training-dummy-sword", "sword"), ("training_dummy", "PAL", "training-dummy-bow", "bow"),
     ("training_dummy", "PAL", "training-dummy-hat", "hat"),
 ]
+# Chapter 2's enemies (D-364 to D-378): first drafts, approved by default (D-379), drawn from their approved map sprites
+# with an SF2 enemy giving the scale and the stance (ch2_kit.py). Facing right, mirrored like Chapter 1's.
+CH2_MONSTERS = [
+    ("ch2_skeleton_soldier", "skeleton-soldier", "D-364"),
+]
 # The five heroes' attack-scene sprites (D-126, D-137): Lyra, Rooker, Azrael and Thump approved; Vicas's pass 2 kept as is by
 # the user ("pretty bad but leave it for now") until the user draws a model. They are drawn the SF2 way, facing LEFT; the
 # engine's heroes face RIGHT (they stand on the left), so they are mirrored like the monsters.
@@ -89,6 +94,16 @@ def main():
             s["source"] = "tools/art-battle/%s.py, %s (the idle is the straight-on front, the attack faces %s; %s; " \
                           "poses: %s)" % (mod, kind[0], "left" if left else "right",
                                           "not mirrored" if left else "mirrored to face left", ", ".join(drawn))
+        path = os.path.join(DEST, "%s-battle.json" % art_id)
+        with open(path, "w") as f:
+            json.dump(s, f, indent=1)
+            f.write("\n")
+        print("wrote", path)
+    for mod, art_id, d in CH2_MONSTERS:
+        m = importlib.import_module(mod)
+        s = sprite(art_id, mod, m.frames(), m.PAL)
+        s["source"] = "tools/art-battle/%s.py (first draft, approved by default: %s, D-379; drawn facing right, mirrored " \
+                      "to face left; poses: %s)" % (mod, d, ", ".join(m.frames()))
         path = os.path.join(DEST, "%s-battle.json" % art_id)
         with open(path, "w") as f:
             json.dump(s, f, indent=1)
