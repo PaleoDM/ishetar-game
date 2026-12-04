@@ -1,0 +1,184 @@
+{
+  "id": "great-pike-release",
+  "name": "The Great Pike Breaks (Erinyes)",
+  "tempo": 168,
+  "rowsPerBeat": 2,
+  "patternRows": 16,
+  "channels": [
+    {
+      "id": "bass",
+      "voice": "saw",
+      "volume": 0.38,
+      "gate": 0.7
+    },
+    {
+      "id": "lead",
+      "voice": "pulse",
+      "duty": 0.25,
+      "volume": 0.32,
+      "gate": 0.9,
+      "envelope": {
+        "a": 0.01,
+        "d": 0.15,
+        "s": 0.75,
+        "r": 0.15
+      },
+      "vibrato": {
+        "rate": 6,
+        "depth": 24,
+        "delay": 0.12
+      }
+    },
+    {
+      "id": "harm",
+      "voice": "pulse",
+      "duty": 0.5,
+      "volume": 0.16,
+      "gate": 0.85,
+      "envelope": {
+        "a": 0.01,
+        "d": 0.15,
+        "s": 0.7,
+        "r": 0.12
+      }
+    },
+    {
+      "id": "brass",
+      "voice": "fm",
+      "ratio": 1,
+      "index": 5,
+      "volume": 0.24,
+      "gate": 0.5,
+      "envelope": {
+        "a": 0.004,
+        "d": 0.12,
+        "s": 0.45,
+        "r": 0.08
+      }
+    },
+    {
+      "id": "arp",
+      "voice": "pulse",
+      "duty": 0.125,
+      "volume": 0.12,
+      "gate": 0.5
+    },
+    {
+      "id": "drums",
+      "voice": "noise",
+      "volume": 0.55
+    },
+    {
+      "id": "hats",
+      "voice": "noise",
+      "volume": 0.18
+    }
+  ],
+  "patterns": {
+    "I": {
+      "bass": "D2 . . . . . D2 . | Bb2 . . . A2 . A2 A2",
+      "lead": "-- . . . . . . . | A5 . . . . . . .",
+      "harm": "-- . . . . . . . | F5 . . . E5 . . .",
+      "brass": "D4 . . . . . D4 . | Bb3 . . . A3 . A3 A3",
+      "arp": "-- . . . . . . . | Bb3 D4 F4 Bb4 A4 C#5 E5 A5",
+      "drums": "k . . . . . k . | k . s . t t s s",
+      "hats": "o . . . . . o . | o . . . . . . ."
+    },
+    "A": {
+      "bass": "D2 D2 D3 D2 D2 C#3 D2 A2 | Bb2 Bb2 Bb3 Bb2 Bb2 A2 Bb2 F2",
+      "lead": "D5 . . A5 . . . . | Bb5 . A5 . G5 . F5 .",
+      "harm": "A4 . . F5 . . . . | D5 . C5 . Bb4 . A4 .",
+      "brass": "D4 . . D4 . . D4 . | Bb3 . . Bb3 . . Bb3 .",
+      "arp": "-- . . . . . . . | . . . . . . . .",
+      "drums": "k . s k k . s . | k . s k k . s .",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    },
+    "A2": {
+      "bass": "G2 G2 G3 G2 G2 F2 G2 D2 | A2 A2 A3 A2 A2 G2 A2 E2",
+      "lead": "G5 . . . D6 . . . | C#6 . . . A5 . . .",
+      "harm": "D5 . . . Bb5 . . . | E5 . . . C#5 . . .",
+      "brass": "G3 . . G3 . . G3 . | A3 . . A3 . . A3 .",
+      "arp": "-- . . . . . . . | . . . . . . . .",
+      "drums": "k . s k k . s . | k . s k k . s .",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    },
+    "A3": {
+      "bass": "G2 G2 G3 G2 G2 F2 G2 D2 | A2 A2 A3 A2 A2 G2 A2 C#3",
+      "lead": "G5 . . . D6 . . . | E6 . . . C#6 . . .",
+      "harm": "D5 . . . Bb5 . . . | A5 . . . E5 . . .",
+      "brass": "G3 . . G3 . . G3 . | A3 . . A3 . A3 A3 A3",
+      "arp": "-- . . . . . . . | . . . . . . . .",
+      "drums": "k . s k k . s . | k . s k k s s s",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    },
+    "B": {
+      "bass": "D3 D3 D4 D3 D3 D4 D3 D3 | C#3 C#3 C#4 C#3 C#3 C#4 C#3 C#3",
+      "lead": "A5 . . . D6 . C#6 D6 | E6 . . . C#6 . A5 .",
+      "harm": "F5 . . . A5 . . . | C#6 . . . A5 . E5 .",
+      "brass": "D4 . . D4 . . D4 . | C#4 . . C#4 . . C#4 .",
+      "arp": "D4 F4 A4 F4 D4 F4 A4 F4 | C#4 E4 A4 E4 C#4 E4 A4 E4",
+      "drums": "k k s . k k s . | k k s . k k s .",
+      "hats": "h o h o h o h o | h o h o h o h o"
+    },
+    "B2": {
+      "bass": "C3 C3 C4 C3 C3 C4 C3 C3 | B2 B2 B3 B2 B2 B3 B2 B2",
+      "lead": "G5 . . . C6 . B5 C6 | D6 . . . B5 . G5 .",
+      "harm": "E5 . . . G5 . . . | B5 . . . G5 . D5 .",
+      "brass": "C4 . . C4 . . C4 . | B3 . . B3 . . B3 .",
+      "arp": "C4 E4 G4 E4 C4 E4 G4 E4 | B3 D4 G4 D4 B3 D4 G4 D4",
+      "drums": "k k s . k k s . | k k s . k k s .",
+      "hats": "h o h o h o h o | h o h o h o h o"
+    },
+    "B3": {
+      "bass": "Bb2 Bb2 Bb3 Bb2 Bb2 Bb3 Bb2 Bb2 | A2 A2 A3 A2 A2 A3 A2 A2",
+      "lead": "F5 . . . Bb5 . A5 Bb5 | C#6 . . . . . . .",
+      "harm": "D5 . . . F5 . . . | E5 . . . . . A5 .",
+      "brass": "Bb3 . . Bb3 . . Bb3 . | A3 . . A3 . . A3 .",
+      "arp": "Bb3 D4 F4 D4 Bb3 D4 F4 D4 | A3 C#4 E4 C#4 A3 C#4 E4 C#4",
+      "drums": "k k s . k k s . | k . s s t t s s",
+      "hats": "h o h o h o h o | h o h o h h h h"
+    },
+    "C": {
+      "bass": "Bb2 . . Bb2 . . Bb2 . | E2 . . E2 . . E2 .",
+      "lead": "D6 . . . . . C6 Bb5 | B5 . . . . . G#5 .",
+      "harm": "F5 . . . . . . . | G#5 . . . . . E5 .",
+      "brass": "Bb3 . . Bb3 . . Bb3 . | G#3 . . G#3 . . G#3 .",
+      "arp": "Bb3 D4 F4 Bb4 F4 D4 Bb3 D4 | G#3 B3 E4 G#4 E4 B3 G#3 B3",
+      "drums": "k . . . s . . . | k . . k s . . .",
+      "hats": "o . h . o . h . | o . h . o . h ."
+    },
+    "C2": {
+      "bass": "Bb2 . . Bb2 . . Bb2 . | E2 . . E2 . . E2 .",
+      "lead": "Bb5 . . . D6 . . . | E6 . . . D6 . B5 .",
+      "harm": "D5 . . . Bb5 . . . | G#5 . . . B5 . G#5 .",
+      "brass": "Bb3 . . Bb3 . . Bb3 . | G#3 . . G#3 . . G#3 .",
+      "arp": "Bb3 D4 F4 Bb4 F4 D4 Bb3 D4 | G#3 B3 E4 G#4 E4 B3 G#3 B3",
+      "drums": "k . . . s . . . | k . . k s . s s",
+      "hats": "o . h . o . h . | o . h . o . h ."
+    },
+    "T": {
+      "bass": "A2 A2 A3 A2 A2 A3 A2 A2 | A2 A2 A3 A2 A2 G2 F2 E2",
+      "lead": "C#6 . . . E6 . . . | A5 . . . . . . .",
+      "harm": "A5 . . . C#6 . . . | E5 . . . . . . .",
+      "brass": "A3 . . A3 . . A3 . | A3 . A3 . A3 A3 A3 A3",
+      "arp": "A3 C#4 E4 C#4 A3 C#4 E4 C#4 | A3 C#4 E4 G4 A4 C#5 E5 G5",
+      "drums": "k . s . k k s . | s s t t s s s s",
+      "hats": "h h h h h h h h | h h h h o . o ."
+    }
+  },
+  "order": [
+    "I",
+    "A",
+    "A2",
+    "A",
+    "A3",
+    "B",
+    "B2",
+    "B3",
+    "C",
+    "C2",
+    "T"
+  ],
+  "loopStart": 1,
+  "loop": true
+}

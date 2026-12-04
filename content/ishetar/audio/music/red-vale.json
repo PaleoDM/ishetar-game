@@ -1,0 +1,140 @@
+{
+  "id": "red-vale",
+  "name": "The Red Vale",
+  "tempo": 100,
+  "rowsPerBeat": 2,
+  "patternRows": 16,
+  "channels": [
+    {
+      "id": "lead",
+      "voice": "pulse",
+      "duty": 0.25,
+      "volume": 0.34,
+      "gate": 0.92,
+      "envelope": {
+        "a": 0.03,
+        "d": 0.2,
+        "s": 0.7,
+        "r": 0.25
+      },
+      "vibrato": {
+        "rate": 5,
+        "depth": 18,
+        "delay": 0.25
+      }
+    },
+    {
+      "id": "lute",
+      "voice": "pulse",
+      "duty": 0.125,
+      "volume": 0.14,
+      "gate": 0.5,
+      "envelope": {
+        "a": 0.003,
+        "d": 0.18,
+        "s": 0.25,
+        "r": 0.12
+      }
+    },
+    {
+      "id": "bass",
+      "voice": "triangle",
+      "volume": 0.44,
+      "gate": 0.85
+    },
+    {
+      "id": "pad",
+      "voice": "fm",
+      "ratio": 1,
+      "index": 1.2,
+      "volume": 0.12,
+      "gate": 1,
+      "envelope": {
+        "a": 0.5,
+        "d": 0.3,
+        "s": 0.8,
+        "r": 0.6
+      }
+    },
+    {
+      "id": "drums",
+      "voice": "noise",
+      "volume": 0.42
+    },
+    {
+      "id": "hats",
+      "voice": "noise",
+      "volume": 0.14
+    }
+  ],
+  "patterns": {
+    "A": {
+      "lead": "A4 . D5 . E5 F5 E5 . | G4 . C5 . D5 E5 D5 .",
+      "lute": "-- F4 . D4 . A4 . E4 | . E4 . G4 . D4 . G4",
+      "bass": "D3 . A2 . C#3 . A2 . | C3 . G2 . B2 . G2 .",
+      "pad": "D4 . . . . . . . | . . . . . . . .",
+      "drums": "k . . . t . . . | k . . . t . . .",
+      "hats": ". . h . . . h . | . . h . . . h ."
+    },
+    "B": {
+      "lead": "F5 . E5 D5 Bb4 . D5 . | C#5 . . . . . -- .",
+      "lute": "-- D4 . F4 . D4 . G4 | . C#4 . E4 . A4 . E4",
+      "bass": "Bb2 . F2 . G2 . D2 . | A2 . E2 . A2 . C#3 .",
+      "pad": "D4 . . . . . . . | C#4 . . . . . . .",
+      "drums": "k . . . t . . . | k . . . t . t .",
+      "hats": ". . h . . . h . | . . h . . . h ."
+    },
+    "C": {
+      "lead": "F5 . E5 D5 Bb4 . D5 . | E5 . . . G5 . . .",
+      "lute": "-- D4 . F4 . D4 . G4 | . E4 . G4 . C5 . G4",
+      "bass": "Bb2 . F2 . G2 . D2 . | C3 . G2 . C3 . E2 .",
+      "pad": "D4 . . . . . . . | C4 . . . . . . .",
+      "drums": "k . . . t . . . | k . . . t . t t",
+      "hats": ". . h . . . h . | . . h . . . h ."
+    },
+    "D": {
+      "lead": "A5 . . . G5 . . E5 | F5 . . . E5 . C5 .",
+      "lute": "F4 A4 C5 A4 E4 G4 C5 G4 | D4 F4 A4 F4 C4 E4 A4 E4",
+      "bass": "F2 . C3 . E2 . C3 . | D2 . A2 . C2 . A2 .",
+      "pad": "A3 . . . G3 . . . | F3 . . . E3 . . .",
+      "drums": "k . . . s . . . | k . . . s . . .",
+      "hats": ". h . h . h . h | . h . h . h . h"
+    },
+    "E": {
+      "lead": "D5 . . F5 C5 . . A4 | Bb4 . . D5 C#5 . . .",
+      "lute": "D4 F4 Bb4 F4 C4 F4 A4 F4 | D4 G4 Bb4 G4 C#4 E4 A4 E4",
+      "bass": "Bb2 . F2 . A2 . F2 . | G2 . D2 . A2 . E2 .",
+      "pad": "F3 . . . . . . . | G3 . . . E3 . . .",
+      "drums": "k . . . s . . . | k . . . s . . k",
+      "hats": ". h . h . h . h | . h . h . h . h"
+    },
+    "D2": {
+      "lead": "C6 . . . Bb5 . . G5 | A5 . . . G5 . E5 .",
+      "lute": "F4 A4 C5 A4 E4 G4 C5 G4 | D4 F4 A4 F4 C4 E4 A4 E4",
+      "bass": "F2 . C3 . E2 . C3 . | D2 . A2 . C2 . A2 .",
+      "pad": "A3 . . . G3 . . . | F3 . . . E3 . . .",
+      "drums": "k . . . s . . . | k . . . s . . .",
+      "hats": ". h . h . h . h | . h . h . h . h"
+    },
+    "F": {
+      "lead": "D5 . C#5 D5 Bb4 . G4 . | A4 . . . C#5 . E5 .",
+      "lute": "-- D4 . F4 . D4 . G4 | . C#4 . E4 . G4 . E4",
+      "bass": "Bb2 . F2 . G2 . D2 . | A2 . E2 . A2 . C#3 .",
+      "pad": "F3 . . . G3 . . . | E3 . . . . . . .",
+      "drums": "k . . . s . . . | k . t . t . t t",
+      "hats": ". h . h . h . h | . h . h . . o ."
+    }
+  },
+  "order": [
+    "A",
+    "B",
+    "A",
+    "C",
+    "D",
+    "E",
+    "D2",
+    "F"
+  ],
+  "loopStart": 0,
+  "loop": true
+}

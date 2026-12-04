@@ -1,0 +1,145 @@
+{
+  "id": "vegepygmy-village",
+  "name": "The Vegepygmy Village",
+  "tempo": 88,
+  "rowsPerBeat": 3,
+  "patternRows": 24,
+  "channels": [
+    {
+      "id": "horn",
+      "voice": "fm",
+      "ratio": 1,
+      "index": 3.5,
+      "volume": 0.26,
+      "gate": 0.95,
+      "envelope": {
+        "a": 0.02,
+        "d": 0.2,
+        "s": 0.7,
+        "r": 0.08
+      }
+    },
+    {
+      "id": "whistle",
+      "voice": "triangle",
+      "volume": 0.38,
+      "gate": 0.9,
+      "envelope": {
+        "a": 0.03,
+        "d": 0.1,
+        "s": 0.9,
+        "r": 0.08
+      },
+      "vibrato": {
+        "rate": 6.5,
+        "depth": 22,
+        "delay": 0.12
+      }
+    },
+    {
+      "id": "kalimba",
+      "voice": "pulse",
+      "duty": 0.5,
+      "volume": 0.18,
+      "gate": 0.6,
+      "envelope": {
+        "a": 0.002,
+        "d": 0.22,
+        "s": 0.12,
+        "r": 0.1
+      }
+    },
+    {
+      "id": "chirp",
+      "voice": "pulse",
+      "duty": 0.125,
+      "volume": 0.1,
+      "gate": 0.3,
+      "envelope": {
+        "a": 0.001,
+        "d": 0.04,
+        "s": 0.4,
+        "r": 0.02
+      }
+    },
+    {
+      "id": "drums",
+      "voice": "noise",
+      "volume": 0.38
+    },
+    {
+      "id": "clicks",
+      "voice": "noise",
+      "volume": 0.16
+    }
+  ],
+  "patterns": {
+    "A": {
+      "horn": "D2 . . D2 . D2 . . D2 . D2 . | D2 . . D2 . D2 . . D2 A2 . .",
+      "whistle": "A5 . B5 A5 . F#5 G5 . . F#5 . E5 | D5 . . . . . -- . . . . .",
+      "kalimba": "D4 . A4 F#4 . A4 D4 . A4 F#4 . A4 | D4 . A4 F#4 . A4 C4 . G4 E4 . G4",
+      "chirp": "-- . . . . . . . . . . . | . . . . . . D7 . A6 D7 . .",
+      "drums": "k . . t . t k . . t . . | k . . t . t k . . t . .",
+      "clicks": ". . h . . h . . h . . h | . . h . . h . . h . . h"
+    },
+    "B": {
+      "horn": "D2 . . D2 . D2 . . D2 . D2 . | D2 . . D2 . D2 . . D2 A2 . .",
+      "whistle": "C6 . B5 A5 . G5 E5 . G5 A5 . . | G5 . F#5 E5 . . D5 . . -- . .",
+      "kalimba": "C4 . G4 E4 . G4 C4 . G4 E4 . G4 | B3 . G4 D4 . G4 D4 . A4 F#4 . A4",
+      "chirp": "-- . . . . . . . . . . . | . . . . . . . . . F#6 A6 D7",
+      "drums": "k . . t . t k . . t . . | k . . t . t k . t t . t",
+      "clicks": ". . h . . h . . h . . h | . . h . . h . . h . . h"
+    },
+    "A2": {
+      "horn": "D2 . . D2 . D2 . . D2 . D2 . | D2 . . D2 . D2 . . D2 A2 . .",
+      "whistle": "A5 . B5 A5 . F#5 G5 . . F#5 . E5 | D5 . . . . . -- . . . . .",
+      "kalimba": "D4 . A4 F#4 . A4 D4 . A4 F#4 . A4 | D4 . A4 F#4 . A4 C4 . G4 E4 . G4",
+      "chirp": "-- . . . . . . E7 D7 . . . | . . . . . . D7 . A6 D7 . A6",
+      "drums": "k . . t . t k . . t . . | k . . t . t k . . t . .",
+      "clicks": ". . h . . h . . h . . h | . . h . . h . . h . . h"
+    },
+    "B2": {
+      "horn": "D2 . . D2 . D2 . . D2 . D2 . | D2 . . D2 . D2 . . D2 A2 . .",
+      "whistle": "C6 . B5 A5 . G5 E5 . G5 A5 . . | G5 . F#5 E5 . . D5 . . -- . .",
+      "kalimba": "C4 . G4 E4 . G4 C4 . G4 E4 . G4 | B3 . G4 D4 . G4 D4 . A4 F#4 . A4",
+      "chirp": "-- . . . . . . . . . . . | . . . . . . . . . A6 . A6",
+      "drums": "k . . t . t k . . t . . | k . . t . t k . t t t t",
+      "clicks": ". . h . . h . . h . . h | . . h . . h . . h . o ."
+    },
+    "C": {
+      "horn": "D2 . . . . . . . . . . . | D2 . . . . . . . . D2 . D2",
+      "whistle": "D6 . C6 -- . . . . . . . . | A5 . B5 -- . . . . . . . .",
+      "kalimba": "D4 . A4 F#4 . A4 D4 . A4 F#4 . A4 | B3 . G4 D4 . G4 B3 . G4 D4 . G4",
+      "chirp": "-- . . . . . D7 . E7 D7 . -- | . . . . . . A6 . B6 A6 . F#6",
+      "drums": "k . . . . . k . . . . . | k . . . . . k . . t t .",
+      "clicks": "h . h . h . h . h . h . | h . h . h . h . h . h ."
+    },
+    "D": {
+      "horn": "D2 . . D2 . D2 . . D2 . D2 . | D2 . . D2 . D2 . . D2 A2 . .",
+      "whistle": "E6 . D6 C6 . . G5 . A5 C6 . . | D6 . . C6 . A5 G5 . . . . .",
+      "kalimba": "C4 . G4 E4 . G4 C4 . G4 E4 . G4 | B3 . G4 D4 . G4 B3 . G4 D4 . G4",
+      "chirp": "-- . . . . . . . . . . . | . . . . . . . . . D7 . B6",
+      "drums": "k . . t . t k . . t . . | k . . t . t k . . t . .",
+      "clicks": ". . h . . h . . h . . h | . . h . . h . h h . . h"
+    },
+    "E": {
+      "horn": "D2 . . D2 . D2 . . D2 . D2 . | D2 . . D2 . D2 . . D2 . D2 .",
+      "whistle": "F#5 . G5 A5 . . D6 . . A5 . G5 | F#5 . E5 D5 . . . . . E5 F#5 G5",
+      "kalimba": "D4 . A4 F#4 . A4 D4 . A4 F#4 . A4 | D4 . A4 F#4 . A4 C4 . G4 E4 . G4",
+      "chirp": "-- . . . . . . . . . . . | . . . . . . A6 . D7 . . .",
+      "drums": "k . . t . t k . . t . . | k . . t . t k . t t . t",
+      "clicks": ". . h . . h . . h . . h | . . h . . h . . h o . ."
+    }
+  },
+  "order": [
+    "A",
+    "B",
+    "A2",
+    "B2",
+    "C",
+    "D",
+    "E"
+  ],
+  "loopStart": 0,
+  "loop": true
+}
