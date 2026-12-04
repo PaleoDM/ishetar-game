@@ -203,7 +203,7 @@
   "card.cond.with-save": "{base} ({after})",
   "card.cond.saved-n": "{n} on a save",
   "card.cond.saved-half": "half on a save",
-  "card.cond.saved-mag": "only {n} on a save",
+  "card.cond.saved-mag": "{n} on a save",
   "card.cond.saved-none": "none on a save",
   "card.short.damage": "{dice} dmg",
   "card.short.heal": "{dice} HP",
@@ -273,6 +273,8 @@
   "card.cond.dot": "{n} damage a turn",
   "card.cond.up": "+{n} {stat}",
   "card.cond.down": "-{n} {stat}",
+  "card.cond.up-n": "+{n}",
+  "card.cond.down-n": "-{n}",
   "card.cond.skips": "loses its turns",
   "card.cond.hot": "heals {n} HP a turn",
   "card.cond.rooted": "cannot move",
@@ -290,6 +292,7 @@
   "card.sep.semi": ";",
   "card.sep.comma": ",",
   "card.sep.or": "or",
+  "card.sep.and": "and",
   "status.hint": "A: details",
   "turns.next-round": "R{n}"
 }

@@ -1,7 +1,7 @@
 {
   "id": "sprigg",
   "name": "Sprigg",
-  "className": "Elder",
+  "className": "Shaman",
   "moveType": "foot",
   "art": "sprigg",
   "poolName": "Mana",

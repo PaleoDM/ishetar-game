@@ -25,6 +25,16 @@ describe('the card says the dice the unit has', () => {
     expect(effect('cure-light-wounds', 4)).not.toContain('2d'); // a heal is its own thing
   });
 
+  it("Sprigg's Spore Shot, drawn at his fixed level 4 as the battle and his page draw it, never says it grows (D-390)", () => {
+    expect(effect('spore-shot', 4)).toBe('1d6 damage');
+    expect(heroStatus(c, 'sprigg').abilities.find((a) => a.id === 'spore-shot')?.effect).not.toContain('more');
+  });
+
+  it("Fear's card says its save after the effect, so it can't read as one turn (D-390)", () => {
+    const conds = abilityCard(c.abilities.fear, c, { level: 5 }).rows.find((r) => r.key === 'conditions')?.value;
+    expect(conds).toBe('Fear 1d4 turns: -2 Attack, -2 Defense (-1 and -1 on a save)');
+  });
+
   it("Psychic Dagger's Hidden bonus line grows with the dagger", () => {
     expect(effect('psychic-dagger', 4)).toBe('1d6 damage; +1d10 while Hidden');
     expect(effect('psychic-dagger', 5)).toBe('2d6 damage; +2d10 while Hidden');

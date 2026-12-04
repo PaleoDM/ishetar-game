@@ -179,19 +179,33 @@ function breaksOf(def: ConditionDef | undefined, c: Campaign, onUser: boolean): 
   return ways.length ? words(c, 'card.breaks', { ways: joinWords(c, ways, 'or') }) : null;
 }
 
-/** "Held 1d4 turns (1 on a save): loses its turns": a rider, what a passed save leaves of it, and what it does. */
+/** What a passed save leaves of an effect that shrinks rather than shortens: Fear's "-1 and -1". */
+function savedEffect(def: ConditionDef, c: Campaign, n: number): string {
+  const parts = Object.values(def.shifts)
+    .filter((sign): sign is number => !!sign)
+    .map((sign) => words(c, sign > 0 ? 'card.cond.up-n' : 'card.cond.down-n', { n: Math.abs(sign * n) }));
+  return parts.length ? joinWords(c, parts, 'and') : String(n);
+}
+
+/**
+ * "Held 1d4 turns (1 on a save): loses its turns": a rider, what a passed save leaves of it, and what it does. A save that shrinks the
+ * effect instead of the turns (Fear) is said after the effect, "Fear 1d4 turns: -2 Attack, -2 Defense (-1 and -1 on a save)" (D-390).
+ */
 function riderText(r: ConditionRider, c: Campaign, saved: boolean): string {
   const def = c.conditions[r.id];
   const turns = r.untilBroken ? words(c, 'card.turns.until-broken') : turnsOf(c, r.turns, r.turnsDice);
   let base = words(c, 'card.cond.on', { name: def?.name ?? r.id, turns });
+  let does = def ? conditionEffect(def, c, r) : '';
   if (saved && !r.untilBroken) {
-    let after: string;
-    if (r.savedMagnitude !== undefined) after = words(c, 'card.cond.saved-mag', { n: r.savedMagnitude }); // Fear: the same turns, a smaller effect
-    else if (r.savedTurns !== undefined) after = r.savedTurns === 0 ? words(c, 'card.cond.saved-none') : words(c, 'card.cond.saved-n', { n: r.savedTurns });
-    else after = def?.strength === 'strong' ? words(c, 'card.cond.saved-none') : words(c, 'card.cond.saved-half');
-    base = words(c, 'card.cond.with-save', { base, after });
+    if (r.savedMagnitude !== undefined && def && does) {
+      does = words(c, 'card.cond.with-save', { base: does, after: words(c, 'card.cond.saved-mag', { n: savedEffect(def, c, r.savedMagnitude) }) });
+    } else {
+      let after: string;
+      if (r.savedTurns !== undefined) after = r.savedTurns === 0 ? words(c, 'card.cond.saved-none') : words(c, 'card.cond.saved-n', { n: r.savedTurns });
+      else after = def?.strength === 'strong' ? words(c, 'card.cond.saved-none') : words(c, 'card.cond.saved-half');
+      base = words(c, 'card.cond.with-save', { base, after });
+    }
   }
-  const does = def ? conditionEffect(def, c, r) : '';
   return does ? words(c, 'card.cond.does', { base, does }) : base;
 }
 

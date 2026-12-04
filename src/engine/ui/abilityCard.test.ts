@@ -61,6 +61,10 @@ describe('the ability card', () => {
     expect(Object.values(rows(held)).join(' ')).not.toContain('99');
     const dagger = { ...c.abilities['test-psychic-blade'], bonusDamage: [{ userHas: 'hidden', damage: { fixed: 0, count: 1, sides: 10 } }] };
     expect(rows(dagger).effect).toBe('1d6 damage; +1d10 while Hidden');
+    // a save that shrinks the effect, not the turns, is said after the effect (D-390: "(only 1 on a save)" read as one turn)
+    const expose = c.abilities['test-expose'];
+    const fear = { ...expose, roll: 'save' as const, condition: { ...expose.condition!, turns: 3, turnsDice: { fixed: 0, count: 1, sides: 4 }, savedMagnitude: 1 } };
+    expect(rows(fear).conditions).toBe('Exposed 1d4 turns: -2 Defense (-1 on a save)');
   });
 
   it("takes the description's first sentence as the prose, so the numbers it spells out aren't said twice", () => {

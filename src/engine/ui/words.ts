@@ -39,7 +39,7 @@ export const signed = (n: number): string => (n > 0 ? `+${n}` : String(n));
  * Join a list the way a card reads it: "a; b" (`semi`), "a, b" (`comma`) or "a or b" (`or`). The separator words are text.json
  * entries without their spaces (`card.sep.*`), so the story-script tool round-trips them; the spacing is added here.
  */
-export function joinWords(c: Pick<Campaign, 'text'>, parts: string[], how: 'semi' | 'comma' | 'or'): string {
+export function joinWords(c: Pick<Campaign, 'text'>, parts: string[], how: 'semi' | 'comma' | 'or' | 'and'): string {
   const sep = words(c, `card.sep.${how}`);
-  return parts.join(how === 'or' ? ` ${sep} ` : `${sep} `);
+  return parts.join(how === 'or' || how === 'and' ? ` ${sep} ` : `${sep} `);
 }
