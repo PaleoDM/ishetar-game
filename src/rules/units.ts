@@ -244,6 +244,16 @@ export function statShift(u: Unit, stat: StatKey): number {
   return total;
 }
 
+/** Whether a held condition halves the damage the unit takes (Uncanny Dodge). */
+export const takesHalfDamage = (u: Unit): boolean => u.conditions.some((c) => getCondition(c.id).halvesDamage);
+
+/** Whether a held condition pins the unit in place (Snared). */
+export const isRooted = (u: Unit): boolean => u.conditions.some((c) => getCondition(c.id).rooted);
+
+/** Damage as the unit takes it: halved (rounded down, minimum 1) while it holds a halving condition. */
+export const incomingDamage = (u: Unit, amount: number): number =>
+  amount > 0 && takesHalfDamage(u) ? Math.max(1, Math.floor(amount / 2)) : amount;
+
 /** A stat as the dice see it: the unit's base value plus its condition shift. */
 export const effectiveStat = (u: Unit, stat: StatKey): number => u[stat] + statShift(u, stat);
 

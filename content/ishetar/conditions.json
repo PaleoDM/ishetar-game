@@ -3,5 +3,11 @@
   { "id": "exposed", "name": "Exposed", "kind": "debuff", "strength": "weak", "icon": "exposed", "shifts": {"defense": -1}, "magnitude": 2, "endsOnHit": true, "aiValue": 2.5, "description": "-2 Defense until the next attack against it." },
   { "id": "hidden", "name": "Hidden", "kind": "buff", "strength": "weak", "icon": "hidden", "shifts": {"defense": 1}, "magnitude": 2, "endsOnAttack": true, "endsOnDamage": true, "aiValue": 2, "description": "+2 Defense. Ends when it attacks or takes damage." },
   { "id": "barkskin", "name": "Barkskin", "kind": "buff", "strength": "weak", "icon": "guarded", "shifts": {"defense": 1}, "magnitude": 2, "aiValue": 2.2, "description": "+2 Defense: skin hard as bark." },
-  { "id": "held", "name": "Held", "kind": "debuff", "strength": "strong", "icon": "held", "skipsTurn": true, "aiValue": 5.4, "description": "Loses its turns." }
+  { "id": "held", "name": "Held", "kind": "debuff", "strength": "strong", "icon": "held", "skipsTurn": true, "aiValue": 5.4, "description": "Loses its turns." },
+  { "id": "spored", "name": "Spored", "kind": "debuff", "strength": "weak", "icon": "poisoned", "dot": true, "magnitude": 2, "aiValue": 2, "description": "Spore damage at the start of its next turn. A separate condition from Poisoned: it can have both." },
+  { "id": "mending", "name": "Mending", "kind": "buff", "strength": "weak", "icon": "blessed", "hot": true, "magnitude": 2, "aiValue": 2.5, "description": "Heals at the start of each of its turns." },
+  { "id": "snared", "name": "Snared", "kind": "debuff", "strength": "weak", "icon": "rooted", "dot": true, "rooted": true, "magnitude": 2, "aiValue": 3.5, "description": "Cannot move, and takes damage at the start of each of its turns." },
+  { "id": "fear", "name": "Fear", "kind": "debuff", "strength": "weak", "icon": "frail", "shifts": {"attack": -1, "defense": -1}, "magnitude": 2, "aiValue": 3, "description": "-2 Attack and -2 Defense (-1 and -1 after a passed save)." },
+  { "id": "shielded", "name": "Shielded", "kind": "buff", "strength": "weak", "icon": "guarded", "shifts": {"defense": 1}, "magnitude": 2, "aiValue": 2.2, "description": "+2 Defense." },
+  { "id": "uncanny-dodge", "name": "Uncanny Dodge", "kind": "buff", "strength": "weak", "icon": "blinking", "halvesDamage": true, "endsAtTurnStart": true, "aiValue": 3, "description": "Takes half damage until its next turn." }
 ]

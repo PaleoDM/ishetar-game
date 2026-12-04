@@ -372,6 +372,13 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (c.endsOnAttack) def.endsOnAttack = true;
     if (c.endsOnHit) def.endsOnHit = true;
     if (c.dot) def.dot = true;
+    if (c.hot) {
+      if (!(c.magnitude > 0)) err(`${where} magnitude`, 'a healing-over-time condition needs a magnitude above 0');
+      def.hot = true;
+    }
+    if (c.rooted) def.rooted = true;
+    if (c.halvesDamage) def.halvesDamage = true;
+    if (c.endsAtTurnStart) def.endsAtTurnStart = true;
     conditions[id] = def;
   }
   /** Turns written as a number or dice ("1d4+2"): the stand-in number (the average for dice) and the dice, if any. */
@@ -383,13 +390,14 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   };
   const rider = (r: Raw<typeof ConditionRiderSchema>, where: string): ConditionRider => {
     ref('conditions', r.id, where, 'condition');
-    const { turns, savedTurns, magnitude, magnitudeByLevel } = r;
+    const { turns, savedTurns, savedMagnitude, magnitude, magnitudeByLevel } = r;
     const out: ConditionRider = { id: r.id, turns: 1 };
     if (turns === 'until-broken') {
       out.turns = UNTIL_BROKEN;
       out.untilBroken = true;
     } else Object.assign(out, turnsOf(turns));
     if (savedTurns !== undefined) out.savedTurns = savedTurns;
+    if (savedMagnitude !== undefined) out.savedMagnitude = savedMagnitude;
     if (typeof magnitude === 'number') out.magnitude = magnitude;
     else if (typeof magnitude === 'string') {
       const d = parseDice(magnitude);

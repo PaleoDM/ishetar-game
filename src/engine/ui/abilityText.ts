@@ -152,6 +152,9 @@ export function conditionEffect(def: ConditionDef, c: Campaign, r?: ConditionRid
     const n = r?.magnitudeDice ? mag : String(Math.abs(sign * Number(r?.magnitude ?? def.magnitude)));
     parts.push(words(c, sign > 0 ? 'card.cond.up' : 'card.cond.down', { n, stat: words(c, `stat.${stat}`) }));
   }
+  if (def.hot) parts.push(words(c, 'card.cond.hot', { n: mag }));
+  if (def.rooted) parts.push(words(c, 'card.cond.rooted'));
+  if (def.halvesDamage) parts.push(words(c, 'card.cond.halves'));
   if (def.skipsTurn) parts.push(words(c, 'card.cond.skips'));
   return joinWords(c, parts, 'comma');
 }

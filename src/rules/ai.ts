@@ -7,7 +7,7 @@ import type { Rng } from './rng';
 import { attackOdds, riderTurnsOnSave, saveOdds } from './roll';
 import type { Action, ActionResult, BattleState, Unit } from './types';
 import { zoneDanger } from './zones';
-import { abilityDamage, effectiveStat, hasCondition, statShift } from './units';
+import { abilityDamage, effectiveStat, hasCondition, isRooted, statShift } from './units';
 
 export interface AiConsidered {
   abilityId: string | null;
@@ -304,7 +304,7 @@ export function chooseAction(s: BattleState, unitId: string, rng: Rng): AiChoice
   const plans: Plan[] = [];
   const approach: Plan[] = [];
   // How far it will advance this turn: a share of its Move that grows each round (D-212), so the group closes in together.
-  const budget = Math.max(1, Math.floor(unitMove(actor) * rampAt(agg.pace, round)));
+  const budget = isRooted(actor) ? 0 : Math.max(1, Math.floor(unitMove(actor) * rampAt(agg.pace, round)));
   const dests = holdStill ? [{ x: actor.x, y: actor.y, cost: 0 }] : reachableTiles(s, actor, budget);
   for (const dest of dests) {
     const moving = dest.x !== actor.x || dest.y !== actor.y;

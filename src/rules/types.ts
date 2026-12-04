@@ -352,6 +352,8 @@ export type TurnEvent =
       /** Conditions that ended because the unit took damage (Hidden). */
       conditionsEnded: string[];
     }
+  /** A healing-over-time condition healed its holder at the start of its turn (Mending). */
+  | { type: 'hot'; unitId: string; conditionId: string; healed: number; hpBefore: number; hpAfter: number }
   /** A unit starting its turn inside a zone was hit by it. */
   | { type: 'zone'; unitId: string; zoneId: string; result: TargetResult; xp: XpAward[]; levelUps: LevelUpInfo[] }
   | { type: 'zone-expired'; zoneId: string; uid: string }

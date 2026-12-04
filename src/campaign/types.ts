@@ -189,6 +189,14 @@ export interface ConditionDef {
   endsOnHit?: boolean;
   /** Damage over time: `magnitude` damage at the start of the holder's turn (Poisoned). */
   dot?: boolean;
+  /** Healing over time: heals `magnitude` HP at the start of the holder's turn, up to its maximum (D-358). */
+  hot?: boolean;
+  /** The holder cannot move (Snared, D-296). */
+  rooted?: boolean;
+  /** Damage the holder takes is halved, rounded down, minimum 1 (Uncanny Dodge, D-298). */
+  halvesDamage?: boolean;
+  /** Ends when the holder's next turn begins, before anything else happens in it (Uncanny Dodge: "until Azrael's next turn"). */
+  endsAtTurnStart?: boolean;
   /** How much the AI values landing this (HP-ish points). */
   aiValue: number;
   description: string;
@@ -217,6 +225,11 @@ export interface ConditionRider {
    * Default: weak halves the duration (min 1), strong cancels.
    */
   savedTurns?: number;
+  /**
+   * A passed save still lands the condition for its full duration (never halved or cancelled), at this magnitude instead
+   * of the rolled or default one (Fear: -2 on a failed save, -1 on a pass, D-294).
+   */
+  savedMagnitude?: number;
   /** Overrides the condition's magnitude. */
   magnitude?: number;
   /** A magnitude rolled once each time the condition lands and then kept for its whole duration (Poison's 1d4 a turn). `magnitude` is then the dice's average. */

@@ -1002,6 +1002,14 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
             if (e.knockedOut) await this.unitsDown([view.unit.id]);
           }
           break;
+        case 'hot':
+          if (view) {
+            this.setCursor(view.unit.x, view.unit.y);
+            view.hp = e.hpAfter;
+            this.sync(view);
+            await this.sayText(textOf('battle.hot', { name: view.unit.name, healed: e.healed, condition: getCondition(e.conditionId).name }));
+          }
+          break;
         case 'zone':
           if (view) {
             this.setCursor(view.unit.x, view.unit.y);

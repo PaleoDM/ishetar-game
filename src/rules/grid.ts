@@ -1,5 +1,6 @@
 import { type MoveType, type Point, type TerrainDef, type TerrainKind, baseMove, getZone, moveCost, terrainOf, tuning } from '../campaign';
 import type { BattleState, Unit, ZoneInstance } from './types';
+import { isRooted } from './units';
 
 /** 4-directional only. */
 export const DIRS: readonly Point[] = [
@@ -57,6 +58,7 @@ export const alliesOf = (s: BattleState, u: Unit) => s.units.filter((v) => !v.kn
 
 /** The unit's Move. */
 export function unitMove(u: Unit): number {
+  if (isRooted(u)) return 0; // Snared
   return u.move || baseMove();
 }
 

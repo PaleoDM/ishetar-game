@@ -6,7 +6,7 @@ import { nextClearedWave, spawnRoundWaves, spawnWave, takeWaveReports } from './
 import { killXp, settleAwards } from './xp';
 import { koUnit } from './outcome';
 import { tickOrphanZones, tickZones, triggerZonesAtTurnStart, triggerZonesOnMove } from './zones';
-import { createHeroUnit, createMonsterUnit, effectiveStat, endConditionsOnDamage, hasTrait } from './units';
+import { createHeroUnit, createMonsterUnit, effectiveStat, endConditionsOnDamage, hasTrait, incomingDamage } from './units';
 
 const signed = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 
@@ -247,13 +247,28 @@ export function startNextTurn(s: BattleState, rng: Rng): TurnStart {
     const extra = s.order.slice(0, s.turnIndex).includes(u.id); // the extra-turn trait: this is the unit's later turn this round
     s.turn = { unitId: u.id, moved: false, acted: false, actions: 0, ...(extra ? { extra } : {}) };
 
+    // Conditions that end when their holder's next turn begins (Uncanny Dodge).
+    if (!extra) {
+      const lapsed = u.conditions.filter((c) => getCondition(c.id).endsAtTurnStart);
+      if (lapsed.length) {
+        u.conditions = u.conditions.filter((c) => !lapsed.includes(c));
+        for (const c of lapsed) events.push({ type: 'expired', unitId: u.id, conditionId: c.id });
+      }
+    }
+    // Healing over time (Mending): each condition heals at the start of the holder's turn, never past full.
+    for (const c of extra ? [] : [...u.conditions]) {
+      if (!getCondition(c.id).hot || c.magnitude <= 0 || u.hp >= u.maxHp) continue;
+      const hpBefore = u.hp;
+      u.hp = Math.min(u.maxHp, u.hp + c.magnitude);
+      events.push({ type: 'hot', unitId: u.id, conditionId: c.id, healed: u.hp - hpBefore, hpBefore, hpAfter: u.hp });
+    }
     // Damage over time (Poisoned): each condition hits at the start of the holder's turn.
     let downed = false;
     for (const c of extra ? [] : [...u.conditions]) {
       const def = getCondition(c.id);
       if (!def.dot || c.magnitude <= 0) continue;
       const hpBefore = u.hp;
-      u.hp = Math.max(0, u.hp - c.magnitude);
+      u.hp = Math.max(0, u.hp - incomingDamage(u, c.magnitude));
       const ko = u.hp === 0;
       let xp: ReturnType<typeof killXp> = [];
       const levelUps: LevelUpInfo[] = [];

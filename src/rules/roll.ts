@@ -83,8 +83,9 @@ export function rollDamage(rng: Rng, spec: DiceSpec, crit: boolean): { amount: n
 export const halfDamage = (full: number) => Math.max(1, Math.floor(full / 2));
 
 /** Turns of a rider after a PASSED save: strong conditions are cancelled, weak ones shortened. */
-export function riderTurnsOnSave(rider: { id: string; turns: number; savedTurns?: number }): number {
+export function riderTurnsOnSave(rider: { id: string; turns: number; savedTurns?: number; savedMagnitude?: number }): number {
   if (rider.savedTurns !== undefined) return rider.savedTurns;
+  if (rider.savedMagnitude !== undefined) return rider.turns;
   if (getCondition(rider.id).strength === 'strong') return 0;
   return Math.max(1, Math.floor(rider.turns / 2));
 }
@@ -110,6 +111,7 @@ export interface RiderTurns {
  */
 export function rollRiderTurns(rng: Rng, rider: ConditionRider, passed: boolean): RiderTurns {
   if (passed && rider.savedTurns !== undefined) return { turns: rider.savedTurns, roll: null };
+  if (passed && rider.savedMagnitude !== undefined) passed = false; // a smaller effect for the full time, not a shorter one
   if (passed && !rider.untilBroken && getCondition(rider.id).strength === 'strong') return { turns: 0, roll: null };
   let turns = rider.untilBroken ? UNTIL_BROKEN : rider.turns;
   let roll: TimingRoll | null = null;
@@ -123,7 +125,8 @@ export function rollRiderTurns(rng: Rng, rider: ConditionRider, passed: boolean)
 }
 
 /** The magnitude a rider lands with: dice are rolled once, here, and kept for the condition's whole life (Poison's 1d4 a turn). */
-export function rollRiderMagnitude(rng: Rng, rider: ConditionRider, sourceLevel: number): { magnitude: number; roll: TimingRoll | null } {
+export function rollRiderMagnitude(rng: Rng, rider: ConditionRider, sourceLevel: number, passed = false): { magnitude: number; roll: TimingRoll | null } {
+  if (passed && rider.savedMagnitude !== undefined) return { magnitude: rider.savedMagnitude, roll: null };
   if (!rider.magnitudeDice) return { magnitude: riderMagnitude(rider, sourceLevel), roll: null };
   const r = rollDice(rider.magnitudeDice, rng);
   return { magnitude: Math.max(1, r.total), roll: { dice: rider.magnitudeDice, rolls: r.rolls, total: r.total } };
@@ -240,7 +243,7 @@ export function rollDamageEffect(rng: Rng, ability: AbilityDef, actor: Unit, tar
   if (rider) {
     // Durations and magnitudes written as dice are rolled here, after everything else (so a rider with fixed numbers draws nothing).
     const rt = landing ? rollRiderTurns(rng, rider, passed) : { turns: 0, roll: null };
-    const rm = rt.turns > 0 ? rollRiderMagnitude(rng, rider, actor.level) : { magnitude: riderMagnitude(rider, actor.level), roll: null };
+    const rm = rt.turns > 0 ? rollRiderMagnitude(rng, rider, actor.level, passed) : { magnitude: riderMagnitude(rider, actor.level), roll: null };
     durationRoll = rt.roll;
     magnitudeRoll = rm.roll;
     const plan = planCondition(target, rider.id, rt.turns, rm.magnitude);

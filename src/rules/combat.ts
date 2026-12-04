@@ -6,7 +6,7 @@ import { type BonusRoll, type RollMods, type TimingRoll, rollDamageEffect, rollR
 import type { Rng } from './rng';
 import { shapeTiles } from './shapes';
 import type { Action, ActionResult, BattleState, GearProc, TargetOutcome, TargetResult, Unit, XpAward } from './types';
-import { abilityDamage, applyPlanned, endConditionsOnHit, hasCondition, planCondition } from './units';
+import { abilityDamage, applyPlanned, endConditionsOnHit, hasCondition, incomingDamage, planCondition } from './units';
 import { applyDamage, blankTarget, condName } from './outcome';
 import { placeZone, rollZoneTurns } from './zones';
 import { takeWaveReports } from './waves';
@@ -337,7 +337,7 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
       if (wardTrait && fx.roll?.kind === 'save') spendGear(u, 'first-save-bonus', wardTrait.amount, procs);
       t.outcome = fx.outcome;
       t.roll = fx.roll;
-      t.damage = fx.damage;
+      t.damage = incomingDamage(u, fx.damage);
       t.diceRolls = fx.diceRolls;
       if (fx.roll) t.lines.push(fx.roll.text);
       const dl = damageLine(spec, fx.bonus, t, fx.flat);

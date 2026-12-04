@@ -5,7 +5,7 @@ import { applyDamage, blankTarget, condName } from './outcome';
 import { type TimingRoll, halfDamage, rollSaveAgainst } from './roll';
 import type { Rng } from './rng';
 import type { BattleState, LevelUpInfo, Point, TargetResult, TurnEvent, Unit, XpAward, ZoneInstance } from './types';
-import { effectiveStat } from './units';
+import { effectiveStat, incomingDamage } from './units';
 import { killXp, recordContribution, settleAwards } from './xp';
 
 /**
@@ -107,7 +107,7 @@ function strike(s: BattleState, zone: ZoneInstance, def: ZoneDef, u: Unit, spec:
   const newlyDown: Unit[] = [];
   const rolled = rollDice(spec, rng);
   t.diceRolls = rolled.rolls;
-  t.damage = passed ? halfDamage(Math.max(1, rolled.total)) : Math.max(1, rolled.total);
+  t.damage = incomingDamage(u, passed ? halfDamage(Math.max(1, rolled.total)) : Math.max(1, rolled.total));
   t.lines.push(`${def.name}: ${t.damage} damage`);
   applyDamage(u, t.damage, t, newlyDown);
   for (const c of t.conditionsEnded) t.lines.push(`${condName(c)} ends`);

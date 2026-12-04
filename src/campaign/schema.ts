@@ -56,6 +56,8 @@ export const ConditionRiderSchema = z.strictObject({
   id: Id,
   turns: RiderTurns,
   savedTurns: z.number().int().nonnegative().optional(),
+  /** Fear: a passed save still lands the condition for its full duration, at this smaller magnitude. */
+  savedMagnitude: z.number().optional(),
   /** A number, or dice rolled once when it lands ("1d4"). */
   magnitude: z.union([z.number(), z.string().refine(isDice, { message: 'not a number or dice like "1d4"' })]).optional(),
   magnitudeByLevel: z.array(z.strictObject({ level: z.number().int().positive(), magnitude: z.number() })).optional(),
@@ -281,6 +283,10 @@ export const ConditionSchema = z.strictObject({
   endsOnAttack: z.boolean().optional(),
   endsOnHit: z.boolean().optional(),
   dot: z.boolean().optional(),
+  hot: z.boolean().optional(),
+  rooted: z.boolean().optional(),
+  halvesDamage: z.boolean().optional(),
+  endsAtTurnStart: z.boolean().optional(),
   aiValue: z.number(),
   description: z.string().default(''),
 });
