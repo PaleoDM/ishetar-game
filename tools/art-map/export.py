@@ -83,6 +83,7 @@ CH2_MONSTERS = [
     ("mon_mocking_reflection", "mocking-reflection", "D-368"), ("mon_wraith", "wraith", "D-369"),
     ("mon_ghoul", "ghoul", "D-370"), ("mon_ghast", "ghast", "D-372"), ("mon_lieutenant", "lieutenant", "D-373"),
     ("mon_shieldbearer", "shieldbearer", "D-374"), ("mon_torchbearer", "torchbearer", "D-375"),
+    ("mon_erinyes", "erinyes", "D-378"),
 ]
 
 # The approved Chapter 1 map sprites (Q-27, D-169, D-171), drawn to the user's own designs (ch1_<id>.py); they replace the
