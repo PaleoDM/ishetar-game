@@ -51,6 +51,7 @@ CH2_MONSTERS = [
     ("ch2_ghoul", "ghoul", "D-370"),
     ("ch2_ghast", "ghast", "D-372"),
     ("ch2_lieutenant", "lieutenant", "D-373"),
+    ("ch2_shieldbearer", "shieldbearer", "D-374"),
 ]
 # The five heroes' attack-scene sprites (D-126, D-137): Lyra, Rooker, Azrael and Thump approved; Vicas's pass 2 kept as is by
 # the user ("pretty bad but leave it for now") until the user draws a model. They are drawn the SF2 way, facing LEFT; the
