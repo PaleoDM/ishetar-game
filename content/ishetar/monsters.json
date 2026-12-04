@@ -640,9 +640,9 @@
     "moveType": "flying",
     "art": "spined-devil",
     "stats": {
-      "maxHp": 24,
+      "maxHp": 23,
       "maxMana": 0,
-      "attack": 6,
+      "attack": 5,
       "defense": 14,
       "magic": 12,
       "resilience": 3,
@@ -664,12 +664,12 @@
     "moveType": "foot",
     "art": "hellhound",
     "stats": {
-      "maxHp": 30,
+      "maxHp": 25,
       "maxMana": 6,
-      "attack": 7,
+      "attack": 6,
       "defense": 13,
-      "magic": 13,
-      "resilience": 3,
+      "magic": 12,
+      "resilience": 2,
       "speed": 3
     },
     "abilities": [
@@ -688,12 +688,12 @@
     "moveType": "flying",
     "art": "imp",
     "stats": {
-      "maxHp": 14,
+      "maxHp": 11,
       "maxMana": 0,
       "attack": 5,
       "defense": 12,
-      "magic": 12,
-      "resilience": 2,
+      "magic": 11,
+      "resilience": 1,
       "speed": 3
     },
     "abilities": [

@@ -175,7 +175,8 @@ describe('the maps are used as drawn', () => {
     }
   });
   it('every fight uses an existing music track', () => {
-    for (const id of CHAPTER_2_BATTLES) expect(enc(id).music, id).toBe('battle');
+    for (const id of CHAPTER_2_BATTLES) expect(enc(id).music, id).toBe(id === 'great-pike-release' ? 'great-pike-release' : 'battle'); // fight 5 has its own track (piece 13)
+    for (const id of CHAPTER_2_BATTLES) expect(c.audio.music[enc(id).music!], id).toBeDefined();
   });
 });
 

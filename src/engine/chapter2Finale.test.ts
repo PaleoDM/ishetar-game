@@ -464,3 +464,14 @@ describe('the dev checkpoints', () => {
     expect(cp('c2-fight-5').flags.kareth_gone).toBe(true);
   });
 });
+
+describe('the music (piece 13)', () => {
+  it('the Red Vale, the village and fight 5 have their own tracks; the Great Pike carries on; fights 1 to 4 keep battle', () => {
+    expect(c.maps['red-vale'].music).toBe('red-vale');
+    expect(c.maps['vegepygmy-village'].music).toBe('vegepygmy-village');
+    expect(c.maps['great-pike'].music).toBeUndefined();
+    expect(c.encounters['great-pike-release'].music).toBe('great-pike-release');
+    for (const e of ['great-pike-ambush', 'helm-faced-pool', 'braided-spear', 'breached-hollow']) expect(c.encounters[e].music, e).toBe('battle');
+    for (const id of ['red-vale', 'vegepygmy-village', 'great-pike-release']) expect(c.audio.music[id], id).toBeDefined();
+  });
+});

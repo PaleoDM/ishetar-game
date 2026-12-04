@@ -12,6 +12,9 @@ npm run verify -- --only balance        one or more steps: static, balance, paci
 npm run verify -- --campaign ishetar    balance for one campaign folder only
 npm run baselines                       accept the current screenshots as the new baselines (see below)
 npm run balance / pacing                the balance runner / the Chapter 1 pacing report on their own
+node qa/balance/chapter2.mjs             Chapter 2's pacing and per-fight report (D-362; measure-only, writes qa/out/chapter-2-balance.md)
+node qa/play-ch2.mjs                     the headless Chapter 2 playthrough from the kept end-of-Chapter-1 save
+node qa/check-ch2-music.mjs              the right track starts on each Chapter 2 map and fight
 ```
 
 **`--head` is the mode for per-item checks.** The checkout is shared, so another agent's half-written files can fail your run, and your

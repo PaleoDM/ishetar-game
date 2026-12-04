@@ -2,7 +2,7 @@
 // (qa/lib/engine.mjs), so it can import the TypeScript rules engine directly. Nothing in src/ is changed:
 // both sides are driven by the engine's own AI (`runEnemyTurn`); heroes just get an AI profile and tier from
 // a small policy, because a hero unit has none (profile/tier are null until a scene sets them).
-import { campaign, setActiveCampaign, tuning, xpToNext } from '../../src/campaign/index.ts';
+import { campaign, setActiveCampaign, setChapterSource, tuning, xpToNext } from '../../src/campaign/index.ts';
 import { compileCampaign } from '../../src/campaign/compile.ts';
 import { concludeBattle, createBattle, createRng, newHeroProgress, runEnemyTurn, startNextTurn } from '../../src/rules/index.ts';
 
@@ -15,6 +15,8 @@ export function loadCampaign(id, files, catalog) {
   return { ok: !!r.campaign, stub: !!r.stub, building: !!r.building, status: r.status, errors: r.errors, warnings: r.warnings };
 }
 
+/** The chapter the simulated party is in (its level cap): 1 unless a job says otherwise (Chapter 2's report plays chapter 2, cap 5). */
+export const setChapter = (n) => setChapterSource(() => n);
 export const activeCampaign = () => campaign();
 export const encounterIds = () => Object.keys(campaign().encounters);
 export const startParty = () => (campaign().manifest.start?.party ?? []).map((p) => ({ hero: p.hero, level: p.level }));

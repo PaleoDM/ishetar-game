@@ -30,7 +30,7 @@ The game installs to a phone's Home Screen (D-269, D-270): `public/manifest.webm
 
 | Path | What |
 |---|---|
-| `content/ishetar/` | The real game as data: Chapter 1 only (see "Unused Chapter 2+ material" below). Its art pack is `content/ishetar/art/`. |
+| `content/ishetar/` | The real game as data: Chapters 1 and 2 (see "Chapter 2" below). Its art pack is `content/ishetar/art/`. |
 | `content/slice/` | The engine's test campaign. Its values are frozen. |
 | `src/campaign/` | Content types, zod schemas, the compiler, the registry, the loader. |
 | `src/rules/` | The pure rules engine. |
@@ -51,7 +51,7 @@ npm run baselines       # accept the current screenshots as the new baselines
 npm run typecheck && npm test && npm run validate-content && npm run check:text
 ```
 
-`npm run balance` runs the balance runner on its own; `npm run guide:check` is the Combat Guide's staleness check.
+`npm run balance` runs the balance runner on its own; `npm run guide:check` is the Combat Guide's staleness check. `node qa/balance/chapter2.mjs` is Chapter 2's pacing and per-fight balance report (a report, not a gate; writes `qa/out/chapter-2-balance.md`). `node qa/play-ch2.mjs` is the headless start-to-finish Chapter 2 playthrough from the kept end-of-Chapter-1 save, and `node qa/check-ch2-music.mjs` checks the Red Vale, village and fight tracks.
 
 ## Art tools
 
@@ -69,6 +69,17 @@ Python with PIL, run with `python3 -I <script>` from the tool's own folder. Each
 
 Review output goes to `.snaps/` (git-ignored and Dropbox-ignored).
 
-## Unused Chapter 2+ material
+## Chapter 2
 
-Chapter 2 onward has no story (D-201). The content folder still holds 22 maps drawn for later chapters, none of them live (all but `ishetar-town` and `world-map`). Every ability, monster, encounter and item not in the original game was removed (D-260).
+Chapter 2 (the Red Vale) is playable end to end: the card and Ishetar's new lines, Pinto's wagon and the road, Vegepygmy Village and Sprigg (a guest in the sixth seat), the five fights (the ambush, the three sites, Kareth Varn's release), the release, the village afterward and Sprigg's farewell, ending in Ishetar. A Chapter 1 save carries straight into it. Where each piece lives:
+
+| What | Where |
+|---|---|
+| Story events and lines | `content/ishetar/events/c2-*.json`, `content/ishetar/dialogue/c2-*.json` |
+| Maps, fights, monsters | `content/ishetar/maps/` (`red-vale`, `vegepygmy-village`, `great-pike`), `encounters/` (five fights), `monsters.json` |
+| Music | `content/ishetar/audio/music/` (`red-vale`, `vegepygmy-village`, `great-pike-release`; fights 1 to 4 keep `battle`) |
+| Dev checkpoints | `content/ishetar/dev-checkpoints.json` (`?debug=1&at=<id>`; `c2-*` ones) |
+| What was built, piece by piece | `docs/architecture.md`, section 8.2 (the Chapter 2 notes) |
+| Balance | `qa/balance/chapter2.mjs`; `qa/out/chapter-2-balance.md` |
+
+Chapter 3 onward has no story yet (D-201). The content folder still holds maps drawn for later chapters, none of them live. Every ability, monster, encounter and item not in the original game was removed (D-260), except Chapter 2's, which were made with the user.

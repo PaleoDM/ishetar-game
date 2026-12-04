@@ -22,6 +22,7 @@ function ensure(spec) {
 parentPort.on('message', (job) => {
   try {
     ensure(job.campaign);
+    sim.setChapter(job.opts?.chapter ?? 1);
     const results = [];
     // A chain job (qa/balance/pacing.mjs): whole campaigns' battles in order, one result per seed.
     if (job.chain) {
