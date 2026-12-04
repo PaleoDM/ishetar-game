@@ -1,0 +1,552 @@
+"""The Red Vale's attack-scene backdrops, first drafts (the art conveyor's item 5; approved by default, D-379): one for
+each Chapter 2 battle map, 256x112 with the 48 px ground strip under it (planning/design/style-guide.md: banded sky,
+ridged hills, the fighters' ground), so the attack scenes stand where the map's fight is.
+
+    python3 -I redvale_backdrops.py            # writes .snaps/art/backdrops/red-vale-backdrops.png, the review sheet
+    python3 -I redvale_backdrops.py <id>       # the same, for one backdrop
+
+Drawn the way Chapter 1's own backdrop is (content/ishetar/art/backdrops.ts, cliff(): Quetzi's Shrine's cliff-top in its
+battle map's colours): flat bands with a short ordered-dither seam between them, as SNES skies did; the big shapes
+(the crater's wall, its rim, the pines, the channels, the pools) are polygons and polylines whose points are placed by
+hand; the small things (dead trees, scrub, boulders, the banner, the ruin, the torches, the lances) are stamps drawn by
+hand and placed one by one; only the ground's tufts and specks are a seeded scatter, as cliff()'s are. The colours
+are the Red Vale tiles' own (tools/art-tiles/redvale.py VPAL, imported read-only), so each backdrop matches its map;
+the look is the user's concept art's (art-reference/red-vale/concept.webp, read for colour and mood only): a crater
+valley of tan fluted cliffs, dull yellow-olive ground, braided rust-red channels, bare dead trees and low scrub, pines
+massed on the north-east rim. By day, as the vale's tiles are drawn.
+
+The backdrops, by battle map (tools/art-tiles/drafts/redvale/battle/):
+  red-vale      fight 1, the ambush at Kareth Varn's place (red-vale-ambush.json): the vale floor, a channel of the
+                rust bog across it, dead trees and scrub, the crater's wall behind and the pines on its rim
+  helm-pool     the Helm-Faced Pool (helm-faced-pool.json): still dark pools ringed by boulders in the basin
+  braided-spear the Braided Spear (braided-spear.json): open ground with the two dry rust streaks, the tattered red
+                banner on its pole, a fallen shield
+  hollow        the Breached Hollow (breached-hollow.json): the crater's cliff close behind, ridges of boulders, the
+                ruined farmhouse's gable, two torches
+  great-pike    Kareth Varn's map, fight 5 (kareth-varn.json): the crater's back wall close, the field of broken
+                lances, blighted weeds, the rust's streak. The pike and Kareth are left out: whether he hangs there
+                during the fight is the story's to say.
+Nothing of the story beyond what the battle maps already show.
+"""
+import os
+import random
+import sys
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, os.path.join(HERE, "..", "art-tiles"))
+import redvale as RV  # noqa: E402  (read-only: the vale's palette)
+
+SNAPS = os.path.join(ROOT, ".snaps", "art", "backdrops")
+W, H, GH = 256, 112, 48
+PAL = dict(RV.VPAL)
+
+BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+
+
+def bayer(x, y):
+    return (BAYER[y & 3][x & 3] + 0.5) / 16
+
+
+class Canvas:
+    def __init__(self, w, h, k="."):
+        self.w, self.h = w, h
+        self.g = [[k] * w for _ in range(h)]
+
+    def px(self, x, y, k, where=None):
+        x, y = int(x), int(y)
+        if 0 <= x < self.w and 0 <= y < self.h and (where is None or self.g[y][x] in where):
+            self.g[y][x] = k
+
+    def at(self, x, y):
+        return self.g[y][x] if 0 <= x < self.w and 0 <= y < self.h else None
+
+    def rows(self):
+        return ["".join(r) for r in self.g]
+
+
+def bands(c, x0, x1, stops, keys, seam=3):
+    """Banded vertical fill, as backdrops.ts's bands(): keys[i] covers rows stops[i]..stops[i+1], with ordered-dither
+    seams `seam` rows tall."""
+    for y in range(stops[0], stops[-1]):
+        i = 0
+        while i < len(stops) - 2 and y >= stops[i + 1]:
+            i += 1
+        nxt = min(len(keys) - 1, i + 1)
+        into = stops[i + 1] - y
+        for x in range(x0, x1):
+            k = keys[i]
+            if into <= seam and nxt != i and bayer(x, y) < 1 - (into - 0.5) / seam:
+                k = keys[nxt]
+            c.px(x, y, k)
+
+
+def lerp_line(pts):
+    """A polyline's y at every whole x (the points placed by hand, left to right)."""
+    out = {}
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        for x in range(int(x0), int(x1) + 1):
+            t = 0 if x1 == x0 else (x - x0) / (x1 - x0)
+            out[x] = round(y0 + (y1 - y0) * t)
+    return out
+
+
+def poly(pts):
+    """The pixels inside a polygon (pixel centres, even-odd)."""
+    ys = [p[1] for p in pts]
+    inside = set()
+    for y in range(int(min(ys)), int(max(ys)) + 1):
+        cy = y + 0.5
+        xs = []
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+            if (y0 <= cy < y1) or (y1 <= cy < y0):
+                xs.append(x0 + (cy - y0) * (x1 - x0) / (y1 - y0))
+        xs.sort()
+        for a, b in zip(xs[::2], xs[1::2]):
+            for x in range(int(round(a)), int(round(b))):
+                inside.add((x, y))
+    return inside
+
+
+def fill(c, pix, k, where=None):
+    for x, y in pix:
+        c.px(x, y, k, where)
+
+
+def line(c, pts, k, where=None):
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = max(abs(x1 - x0), abs(y1 - y0), 1)
+        for i in range(int(n) + 1):
+            c.px(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n), k, where)
+
+
+def stamp(c, rows, x, y, where=None):
+    """Literal rows ('.' skips), placed by hand with their top-left at (x, y)."""
+    for dy, r in enumerate(rows):
+        for dx, k in enumerate(r):
+            if k != ".":
+                c.px(x + dx, y + dy, k, where)
+
+
+def flip(rows):
+    return [r[::-1] for r in rows]
+
+
+# ================================================================ the sky
+# A dull, dusty day: muted blue overhead paling to a warm haze at the crater's rim, with thin streaks of cloud.
+SKY_STOPS = [0, 12, 24, 36, 60]
+SKY = ["Z", "r", "s", "x"]
+# streaks of cloud: (x, y, length); each a lit top over its grey underside, placed by hand
+CLOUDS = [(18, 9, 38), (30, 12, 22), (150, 6, 46), (168, 10, 30), (206, 16, 26), (96, 20, 30)]
+
+
+def sky(c, stops=SKY_STOPS):
+    bands(c, 0, W, stops, SKY)
+    for x, y, n in CLOUDS:
+        for i in range(n):
+            taper = min(i, n - 1 - i)
+            c.px(x + i, y, "I")
+            if taper >= 3:
+                c.px(x + i, y - 1, "I")
+            if 2 <= taper:
+                c.px(x + i, y + 1, "r" if y < 14 else "w")
+
+
+# ================================================================ the crater's wall
+# The wall's top edge and its foot, placed by hand left to right. Lit from the upper left. The face is fluted, as the
+# concept's cliffs are: a row of buttresses split by gullies (GULLIES: the x where each gully meets the rim and the
+# foot, so they fan), each buttress lit down its left side and shaded down its right, its top bulging a little above
+# the gullies' notches in the rim; a few short ledges cross single buttresses; the foot darkens into fallen rock.
+WALL = [(0, 16), (20, 18), (38, 24), (56, 28), (74, 36), (94, 41), (116, 43), (138, 42), (158, 38), (176, 31),
+        (194, 26), (214, 22), (236, 20), (256, 19)]
+FOOT = [(0, 62), (40, 61), (90, 60), (140, 60), (200, 61), (256, 62)]
+GULLIES = [(-4, -6), (9, 5), (24, 18), (35, 31), (51, 47), (66, 63), (86, 84), (104, 103), (127, 127), (149, 151),
+           (166, 169), (186, 190), (203, 208), (221, 227), (240, 247), (260, 266)]
+# ledges: (gully index of the buttress, fraction down the face, length): short, one buttress each
+LEDGES = [(1, 0.35, 7), (3, 0.6, 9), (5, 0.3, 10), (7, 0.5, 12), (9, 0.4, 12), (11, 0.55, 11), (13, 0.3, 9)]
+
+
+def wall(c, top=WALL, foot=FOOT, gullies=GULLIES, ledges=LEDGES, far=False):
+    """The crater's wall: tan buttresses between `top` and `foot`, fluted by gullies, its rim lit with the vale's olive
+    lip on it. `far` fades it a step toward the sky's haze (the farther walls)."""
+    t, f = lerp_line(top), lerp_line(foot)
+    lit, mid, shade, deep = ("w", "v", "u", "t") if far else ("k", "j", "i", "h")
+    tops = {}
+    for (xa, xba), (xb, xbb) in zip(gullies, gullies[1:]):
+        # the buttress between two gullies: its top bulges up to 2 px over the notches
+        for x in range(max(0, xa), min(W, xb)):
+            u = (x - xa) / max(1, xb - xa)
+            bulge = round(1.4 * (1 - (2 * u - 1) ** 2))
+            tops[x] = t[x] - bulge + (1 if u < 0.08 or u > 0.92 else 0)
+    for x in range(W):
+        tt = tops.get(x, t[x])
+        for y in range(tt, f[x] + 1):
+            c.px(x, y, mid)
+    for (xa, xba), (xb, xbb) in zip(gullies, gullies[1:]):
+        for x in range(max(0, min(xa, xba)), min(W, max(xb, xbb))):
+            for y in range(tops.get(x, t[x]), f[x] + 1):
+                d = (y - t[x]) / max(1, f[x] - t[x])
+                # where this buttress spans at row y (its gullies slant)
+                l = xa + (xba - xa) * d
+                r = xb + (xbb - xb) * d
+                if not (l <= x < r):
+                    continue
+                u = (x - l) / max(1, r - l)
+                k = mid
+                if u < 0.3:
+                    k = lit
+                elif u > 0.78:
+                    k = shade
+                if d > 0.82 and k == lit:
+                    k = mid
+                elif d > 0.82:
+                    k = shade
+                if y - tops.get(x, t[x]) < 1:
+                    k = lit if u < 0.75 else mid
+                c.px(x, y, k)
+    # the gullies: a dark cleft from the notch in the rim to the foot
+    for xt, xb in gullies:
+        x0 = min(W - 1, max(0, xt))
+        y0 = t[x0]
+        y1 = f[min(W - 1, max(0, xb))]
+        for y in range(y0, y1 + 1):
+            x = round(xt + (xb - xt) * (y - y0) / max(1, y1 - y0))
+            c.px(x, y, deep)
+            if y > y0 + 3:
+                c.px(x + 1, y, deep if bayer(x, y) < 0.3 else shade)
+    # short ledges across single buttresses: a dark seam with a lit lip under it
+    for i, frac, n in ledges:
+        (xa, xba), (xb, xbb) = gullies[i], gullies[i + 1]
+        mx = (xa + xb) // 2
+        x0 = mx - n // 2
+        for x in range(x0, x0 + n):
+            if not 0 <= x < W:
+                continue
+            y = round(t[x] + (f[x] - t[x]) * frac)
+            c.px(x, y, shade)
+            c.px(x, y + 1, lit)
+    # the rim: the vale's olive lip along the tops, its blades lit
+    for x in range(W):
+        tt = tops.get(x, t[x])
+        c.px(x, tt - 1, ",")
+        if (x * 7) % 5:
+            c.px(x, tt - 2, "'")
+        if (x * 13) % 7 == 0:
+            c.px(x, tt - 3, "'")
+    # the talus at the foot: fallen rock, dark at the very foot
+    for x in range(W):
+        for y in range(f[x] - 3, f[x] + 1):
+            if bayer(x, y) < (0.3 if y < f[x] - 1 else 0.7):
+                c.px(x, y, deep)
+
+
+# Pines massed on the rim (the north-east woods): (x, height), placed by hand; each a stacked cone, lit on its left.
+PINES = [(176, 14), (183, 18), (190, 15), (196, 21), (203, 17), (209, 23), (216, 19), (222, 25), (229, 20),
+         (236, 24), (243, 21), (250, 26), (256, 22)]
+
+
+def pines(c, top=WALL, ps=PINES):
+    t = lerp_line(top)
+    for x0, h in ps:
+        base = t[min(W - 1, x0)] - 1
+        for dy in range(h):
+            y = base - dy
+            half = max(0, round((h - dy) * 0.32 + (1 if dy % 4 == 1 else 0)))
+            for dx in range(-half, half + 1):
+                k = "b"
+                if dx < -half // 2 and dy % 4 != 0:
+                    k = "c"
+                elif dx > half // 3:
+                    k = "a"
+                c.px(x0 + dx, y, k)
+        c.px(x0, base - h, "a")
+
+
+# ================================================================ the vale floor
+FLOOR_STOPS = [58, 64, 74, 90, 112]
+FLOOR = ["'", "'", ",", ","]
+
+
+def floor(c, stops=FLOOR_STOPS, seed=1):
+    """The vale floor from the wall's foot to the strip: hazed pale far off, the vale's olive up close, with tufts
+    and specks that grow as they come nearer (a seeded scatter, as cliff()'s ground)."""
+    bands(c, 0, W, stops, FLOOR, 2)
+    r = random.Random(seed)
+    y0 = stops[0] + 4
+    for y in range(y0, H):
+        depth = (y - y0) / (H - y0)
+        step = max(5, round(16 - depth * 9))
+        for x in range(0, W, step):
+            px = x + r.randrange(step)
+            if r.random() > 0.14 + depth * 0.2:
+                continue
+            if c.at(px, y) not in ("}", "'", ","):
+                continue
+            if depth < 0.3:
+                c.px(px, y, "'" if c.at(px, y) == "," else ",")
+            else:
+                c.px(px, y, "'")
+                if depth > 0.55:
+                    c.px(px - 1, y + 1, "/")
+                    c.px(px + 1, y + 1, "/")
+
+
+def channel(c, centre, widths, seed=3, glints=True):
+    """A channel of the rust bog across the floor: `centre` a polyline placed by hand, `widths` its width at each
+    point (thin far, wide near). Rust-red water with a dark far bank and a lit near lip, a few still glints on it,
+    and the stain bleeding into the olive on both banks."""
+    cy = lerp_line(centre)
+    wd = lerp_line(list(zip([p[0] for p in centre], widths)))
+    r = random.Random(seed)
+    for x in range(int(centre[0][0]), int(centre[-1][0]) + 1):
+        if x not in cy:
+            continue
+        top = cy[x] - wd[x] // 2
+        bot = top + wd[x]
+        for y in range(top, bot + 1):
+            c.px(x, y, "|")
+        c.px(x, top, "`")
+        if wd[x] >= 3:
+            c.px(x, top + 1, "`" if bayer(x, top + 1) < 0.5 else "|")
+        c.px(x, bot, "?")
+        # the stain on the banks
+        for dy in (-1, -2):
+            if bayer(x, top + dy) < (0.7 if dy == -1 else 0.3):
+                c.px(x, top + dy, '"')
+        for dy in (1, 2):
+            if bayer(x, bot + dy) < (0.8 if dy == 1 else 0.35):
+                c.px(x, bot + dy, '"')
+    if glints:
+        for _ in range(int((centre[-1][0] - centre[0][0]) / 9)):
+            x = r.randrange(int(centre[0][0]) + 2, int(centre[-1][0]) - 4)
+            if x not in cy or wd[x] < 3:
+                continue
+            y = cy[x] + r.randrange(-max(0, wd[x] // 2 - 2), max(1, wd[x] // 2 - 1))
+            for i in range(2 + wd[x] // 3):
+                c.px(x + i, y, "?", where=("|",))
+
+
+# ================================================================ stamps (drawn by hand)
+# Dead trees: bare, the trunk lit on its left (u) and shaded (t), the twigs dark
+TREE_FAR = [
+    "t..t.t",
+    ".t.tt.",
+    "..tt..",
+    "t.ut..",
+    ".tut..",
+    "..ut..",
+    "..ut..",
+]
+TREE_MID = [
+    "..t.....t.....",
+    "...t..t.t..t..",
+    "t...t.t.t.t...",
+    ".t..tt.ttt....",
+    "..tt..ut.t..t.",
+    "......ut..tt..",
+    ".....tutt.....",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    ".....uutt.....",
+]
+TREE_NEAR = [
+    "....t.........t.....",
+    ".t...t...t...t...t..",
+    "..t..t..t...t...t...",
+    "...tt...t..t..tt....",
+    "....t..ut.t..t......",
+    ".....tut..tt........",
+    "t.....ut.tt.....tt..",
+    ".tt...utt.....tt....",
+    "...tt.ut....tt......",
+    ".....tut..tt........",
+    "......uttt..........",
+    "......ut............",
+    "......ut............",
+    "......ut............",
+    "......ut............",
+    "......ut............",
+    ".....uutt...........",
+    "....uuttt...........",
+]
+# Low scrub: lit on its upper left (> <), dark under (; :)
+SCRUB_S = [
+    ".><.",
+    "><<;",
+    ";;::",
+]
+SCRUB_M = [
+    "..>><..",
+    ".><<<;.",
+    "><<;;;:",
+    ";;;;:::",
+]
+SCRUB_L = [
+    "...>>.<>..",
+    "..><<<<<;.",
+    ".><<<;<;;;",
+    "><<;;;;;;:",
+    ";;;;;;::::",
+]
+# Boulders: the vale's grey rock, lit on its upper left, its shadow on the ground
+ROCK_S = [
+    ".~^.",
+    "~^@=",
+    "^@=-",
+    ".--)",
+]
+ROCK_M = [
+    "..~~^..",
+    ".~^^@@.",
+    "~^@@@==",
+    "^@@@==-",
+    ".==---+",
+    "..)))).",
+]
+ROCK_L = [
+    "...~~~^...",
+    "..~^^^@@..",
+    ".~^^@@@@=.",
+    "~^^@@@@===",
+    "^@@@@====-",
+    "@@@====---",
+    ".===----+.",
+    "..))))))..",
+]
+
+
+def place(c, items):
+    for rows, x, y in items:
+        stamp(c, rows, x, y)
+
+
+# ================================================================ the ground strip
+def ground(seed=7, stain=()):
+    """The 48 px strip the fighters stand on: the vale's olive up close (the floor's nearest band carried on), tufts
+    of dry grass lit at the tip with their roots in shade, specks, a few small stones lit on top with their shadow.
+    `stain`: (x0, x1) runs where the rust's stain crosses the strip."""
+    c = Canvas(W, GH)
+    bands(c, 0, W, [0, 24, GH], [",", "/"], 3)
+    for x0, x1 in stain:
+        for y in range(GH):
+            for x in range(x0 + y // 3, x1 + y // 3):
+                if bayer(x, y) < 0.6:
+                    c.px(x, y, '"')
+    r = random.Random(seed)
+    for y in range(1, GH - 1):
+        depth = y / GH
+        step = max(6, round(14 - depth * 6))
+        for x in range(0, W, step):
+            px = x + r.randrange(step)
+            if r.random() > 0.12 + depth * 0.16:
+                continue
+            if r.random() < 0.8:
+                # a tuft: two or three blades lit at the tips, the roots dark
+                c.px(px, y, "'")
+                c.px(px + 2, y, "'")
+                if depth > 0.4:
+                    c.px(px + 1, y - 1, "'")
+                c.px(px + 1, y + 1, "/")
+                c.px(px, y + 1, ")" if depth > 0.5 else "/")
+            else:
+                c.px(px, y, "^")
+                c.px(px + 1, y, "@")
+                c.px(px, y + 1, ")")
+                c.px(px + 1, y + 1, ")")
+    return c
+
+
+# ================================================================ the backdrops
+def red_vale():
+    """Fight 1, the ambush at Kareth Varn's place: the vale floor with a channel of the rust bog across it, a thin
+    far channel braiding off it, dead trees and scrub, the crater's wall behind with the pines on its rim."""
+    c = Canvas(W, H)
+    sky(c)
+    wall(c)
+    pines(c)
+    floor(c)
+    # the far channel, thin, under the wall; a braid running down from it to the near one round an island of scrub
+    channel(c, [(-2, 68), (26, 66), (52, 69), (80, 71), (104, 69), (126, 66), (150, 65), (176, 67), (200, 66)],
+            [2, 2, 2, 3, 2, 2, 2, 2, 1], 11)
+    channel(c, [(146, 66), (152, 69), (160, 73), (168, 77), (176, 80)], [1, 2, 2, 3, 3], 12, glints=False)
+    # the near channel, wide, meandering across the floor before the fighters
+    channel(c, [(-2, 84), (20, 82), (44, 85), (70, 90), (100, 92), (128, 89), (150, 84), (172, 80), (196, 78),
+                (222, 79), (258, 82)], [5, 5, 5, 6, 6, 6, 5, 5, 5, 5, 5], 13)
+    place(c, [
+        (TREE_FAR, 40, 57), (TREE_FAR, 134, 55), (flip(TREE_FAR), 206, 58),
+        (TREE_MID, 70, 61), (flip(TREE_MID), 178, 63),
+        (TREE_NEAR, 8, 80), (flip(TREE_NEAR), 226, 84),
+        (SCRUB_S, 22, 66), (SCRUB_S, 112, 64), (SCRUB_S, 160, 70), (SCRUB_S, 246, 67),
+        (SCRUB_M, 92, 73), (SCRUB_M, 196, 74), (SCRUB_M, 140, 94),
+        (SCRUB_L, 44, 96), (SCRUB_L, 170, 100),
+        (ROCK_S, 120, 75), (ROCK_M, 210, 94),
+    ])
+    return c, ground(7)
+
+
+BACKDROPS = {
+    "red-vale": red_vale,
+}
+NOTES = {
+    "red-vale": "fight 1, the ambush at Kareth Varn's place: the vale floor, braided channels of the rust bog, dead "
+                "trees and scrub, the crater's fluted wall with the pines on its rim",
+}
+
+
+# ================================================================ the review sheet
+def rgb(k):
+    v = PAL[k]
+    return (v >> 16, v >> 8 & 255, v & 255)
+
+
+def colours(*cs):
+    return sorted({k for c in cs for r in c.g for k in r if k != "."})
+
+
+def sheet(ids, path):
+    """Each backdrop with its ground strip under it as the attack scene stacks them, at 2x, with a hero and a
+    Chapter 2 enemy standing on it (their exported idle frames), then at 1x; its colour count beside it."""
+    import json
+    from PIL import Image, ImageDraw
+    spr = os.path.join(ROOT, "content", "ishetar", "art", "sprites")
+
+    def sprite(name):
+        d = json.load(open(os.path.join(spr, name), encoding="utf-8"))
+        p = {k: (int(v[1:3], 16), int(v[3:5], 16), int(v[5:7], 16)) for k, v in d["palette"].items()}
+        return d["frames"]["idle0"], p
+
+    hero, hp = sprite("lyra-battle.json")
+    foe, fp = sprite("zombie-battle.json")
+    S = 2
+    pad = 10
+    im = Image.new("RGB", (W * S + W + pad * 3 + 180, (H + GH) * S * len(ids) + pad * (len(ids) + 1) + 20), (40, 40, 48))
+    d = ImageDraw.Draw(im)
+    d.text((pad, 4), "Red Vale attack-scene backdrops, first drafts: backdrop + ground strip at 2x with Lyra and the zombie; 1x", fill=(230, 230, 230))
+    for n, cid in enumerate(ids):
+        bd, gr = BACKDROPS[cid]()
+        oy = 20 + pad + n * ((H + GH) * S + pad)
+        full = Image.new("RGB", (W, H + GH))
+        for y, r in enumerate(bd.rows() + gr.rows()):
+            for x, k in enumerate(r):
+                full.putpixel((x, y), rgb(k) if k != "." else (255, 0, 255))
+        scene = full.copy()
+        for rows, p, x0 in ((hero, hp, 30), (foe, fp, 256 - 30 - len(foe[0]))):
+            y0 = H + 30 - len(rows)
+            for y, r in enumerate(rows):
+                for x, k in enumerate(r):
+                    if k != "." and 0 <= y0 + y < H + GH:
+                        scene.putpixel((x0 + x, y0 + y), p[k])
+        im.paste(scene.resize((W * S, (H + GH) * S), Image.NEAREST), (pad, oy))
+        im.paste(full, (W * S + pad * 2, oy))
+        d.text((W * S + W + pad * 3, oy), "%s\n%d colours" % (cid, len(colours(bd, gr))), fill=(230, 230, 230))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    im.save(path)
+    return path
+
+
+if __name__ == "__main__":
+    ids = sys.argv[1:] or list(BACKDROPS)
+    print(sheet(ids, os.path.join(SNAPS, "red-vale-backdrops.png" if len(ids) > 1 else "%s.png" % ids[0])))
