@@ -418,5 +418,7 @@ No concept art of the user's exists for these twelve (`Archive/.../Monster Sprit
 | Enemy | File | Base (scale and stance) | Silhouette / ink IoU (idle, attack) | Colours |
 |---|---|---|---|---|
 | Skeleton Soldier | `ch2_skeleton_soldier.py` | the skeleton, 0 and 4 | 0.42 / 0.11, 0.38 / 0.10 | 14 |
+| Skeleton Archer | `ch2_skeleton_archer.py` | the death archer, 0 and 3 | 0.25 / 0.10, 0.26 / 0.09 | 14 |
 
 - **Skeleton Soldier:** the dented kettle helm, the ember eyes, rusted mail to mid-thigh (rows of rings, rust blooms), the plank shield and the sword. Idle square, the sword up and the shield forward; the attack lunges into a forward cut, the blade driven down at the heroes, the shield swung back, the jaw dropped. Its `helm()`, `skull()`, `torso()`, `leg()` and `arm()` are the shared body for the archer, shieldbearer, torchbearer and Lieutenant. Measured: ink share 28–30% (near SF2's p10) and clusters 3.8–4.7 px (over p90), broad like Chapter 1's monsters.
+- **Skeleton Archer:** on the soldier's skull, arms and legs (imported): the peaked crimson hood, the ragged mantle, the leather jerkin open on the ribs (the spine and ribs drawn by hand), the quiver with crimson fletching behind the near shoulder, the longbow. Idle with the bow lowered in the far hand and an arrow ready in the near; the attack braces wide, the far arm straight at the heroes and the string drawn to the jaw. Ink share 33–34%; clusters 3.7–4.7 px.

@@ -43,6 +43,7 @@ MONSTERS = [
 # with an SF2 enemy giving the scale and the stance (ch2_kit.py). Facing right, mirrored like Chapter 1's.
 CH2_MONSTERS = [
     ("ch2_skeleton_soldier", "skeleton-soldier", "D-364"),
+    ("ch2_skeleton_archer", "skeleton-archer", "D-365"),
 ]
 # The five heroes' attack-scene sprites (D-126, D-137): Lyra, Rooker, Azrael and Thump approved; Vicas's pass 2 kept as is by
 # the user ("pretty bad but leave it for now") until the user draws a model. They are drawn the SF2 way, facing LEFT; the
