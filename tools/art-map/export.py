@@ -17,6 +17,9 @@ sprites/cave-mouth-object.json. Modules are imported read-only.
 Chapter 2's people (D-245, D-248, D-316): Kareth Varn, Pinto Gambino, Elder Sprigg, and the vegepygmy man, woman, boy,
 girl and the thorny, under the art ids in CH2_NPCS. Exported, not yet wired (sprites.ts imports each file by name).
 
+Chapter 2's enemies (CH2_MONSTERS, D-364 to D-378): the first draft of each map sprite counts as approved (D-379); the
+ghoul, ghast and lieutenant keep their art ids with their pass 2. The new ones are exported, not yet wired.
+
 The training arena's dummies (mon_training_dummy.py; the user approved the front): training-dummy-sword, -bow and -hat.
 They are exported but not wired (no catalog entry, no sprites.ts import); the bare body is not exported.
 
@@ -65,12 +68,22 @@ import npc_vegepygmy_woman  # noqa: E402
 MONSTERS = {
     "ch1_hell_hound": "hellhound", "ch1_death_dog": "death-dog", "ch1_divine_wisp": "divine-wisp", "ch1_imp": "imp",
     "ch1_lemure": "lemure", "ch1_spined_devil": "spined-devil", "ch1_ogre_club": "ogre",
-    "mon_grue": "grue", "mon_mangler": "mangler", "mon_star_seer": "star-seer", "mon_ghoul": "ghoul", "mon_ghast": "ghast",
-    "mon_lieutenant": "lieutenant", "mon_giant_crocodile": "giant-crocodile", "mon_giant_snake": "giant-snake",
+    "mon_grue": "grue", "mon_mangler": "mangler", "mon_star_seer": "star-seer",
+    "mon_giant_crocodile": "giant-crocodile", "mon_giant_snake": "giant-snake",
     "mon_cursed_sylvari": "cursed-sylvari", "mon_cursed_solara": "cursed-solara", "mon_greensong": "greensong",
     "mon_azirsa_hag": "azirsa-hag", "mon_morgana_hag": "morgana-hag", "mon_morty": "morty", "mon_gargoyle": "gargoyle",
     "mon_hyena": "hyena", "mon_ethereal_scorpion": "ethereal-scorpion", "mon_invisible_stalker": "invisible-stalker",
 }
+
+# Chapter 2's enemies (D-364 to D-378): the first draft of each map sprite counts as approved (D-379). The ghoul, ghast and
+# Burning Lieutenant are their pass 2 (the old drafts redrawn for the locked designs) under their old art ids.
+CH2_MONSTERS = [
+    ("mon_skeleton_soldier", "skeleton-soldier", "D-364"), ("mon_skeleton_archer", "skeleton-archer", "D-365"),
+    ("mon_zombie", "zombie", "D-366"), ("mon_restless_spirit", "restless-spirit", "D-367"),
+    ("mon_mocking_reflection", "mocking-reflection", "D-368"), ("mon_wraith", "wraith", "D-369"),
+    ("mon_ghoul", "ghoul", "D-370"), ("mon_ghast", "ghast", "D-372"), ("mon_lieutenant", "lieutenant", "D-373"),
+    ("mon_shieldbearer", "shieldbearer", "D-374"),
+]
 
 # The approved Chapter 1 map sprites (Q-27, D-169, D-171), drawn to the user's own designs (ch1_<id>.py); they replace the
 # PM's mon_* drafts above for the lemure, imp, spined devil, death dog, hell hound, divine wisp and club ogre (art id `ogre`).
@@ -138,6 +151,10 @@ def main():
         m = importlib.import_module(mod)
         src = "tools/art-map/%s.py" % mod
         sprites.append(sprite(art_id, m.build(), m.PAL, src if mod.startswith("ch1_") else src + " (draft)"))
+    for mod, art_id, d in CH2_MONSTERS:
+        m = importlib.import_module(mod)
+        sprites.append(sprite(art_id, m.build(), m.PAL, "tools/art-map/%s.py (first draft, approved by default: %s, D-379)"
+                              % (mod, d)))
     for mod, art_id, pal in CH1_EXTRA:
         m = importlib.import_module(mod)
         sprites.append(sprite(art_id, m.build(), getattr(m, pal), "tools/art-map/%s.py%s" % (mod, ", DARK_PAL" if pal == "DARK_PAL" else "")))

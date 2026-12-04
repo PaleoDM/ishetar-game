@@ -1277,3 +1277,24 @@ The front (down A) is kept exactly as approved; `export.py` writes the three pro
 - **Right (three-quarter, facing right; left mirrors it, as the heroes do):** the sack's seam and the cords' knots turned to the facing side; the trunk a step narrower; the crossbar turned with the body, its near half (the dummy's right arm) out in front of the trunk to the viewer's left, its far half (the left arm) behind the trunk on the right and a row higher; the legs side by side with the feet pointing the way it faces. The sword stays in the near hand, the bow in the far hand behind the body, the hat's tip trailing behind.
 - **The walk:** stiff and small, as a dummy's. B is A with everything above the legs one pixel lower (A is the high frame, so the sword's point and the hat's tip never leave the frame), the legs a pixel shorter to meet it, and one foot lifted a pixel off the ground (the viewer's right foot from the front, the left from behind, the front foot in profile). No stride, no arm swing.
 - **Measured:** 10–12 colours, ink share 49–56%, inside SF2's heroes' p10–p90. The back view's clusters run 2.9–3.0 px against SF2's p90 of 2.6 (inside its range): the whole crossbar shows from behind as a long lit top and a long shaded underside. The hat's top on row 0 keeps its edge ink at 95–100%, and its lightest colour is the straw's (L 218), as in pass 1.
+
+## Chapter 2's enemies, first drafts (D-364 to D-378; approved by default, D-379)
+
+Drawn from scratch to the locked stat blocks, on `mon_kit.py`'s way (raw layers with hand-drawn inner ink, outlined and stacked, lit from the upper left). The Breached Hollow's and fight 1's soldiers share one body: `mon_skeleton_soldier.py` holds the bones, helm and mail, and the shared review-sheet machinery (`review_sheet()`, crowd shots on the Red Vale's battle tiles, imported from `../art-tiles/redvale_spear.py` and `redvale_pools.py`, never run). Each script's header describes the drawing; `python3 -I <script> --sheet` writes its sheet to `.snaps/art/map/`. `export.py` writes them under the art ids in `CH2_MONSTERS` (exported, not yet wired, except the ghoul, ghast and lieutenant, whose old drafts were already wired).
+
+| Sprite | Art id | The read at 1x | Sheet |
+|---|---|---|---|
+| Skeleton Soldier (`mon_skeleton_soldier.py`) | `skeleton-soldier` | iron grey: a dented half-helm, rusted mail, sword and a round wooden shield, ember eyes | `mon-skeleton-soldier-pass1.png` |
+| Skeleton Archer (`mon_skeleton_archer.py`) | `skeleton-archer` | Kareth's crimson hood, a leather jerkin, a bow | `mon-skeleton-archer-pass1.png` |
+| Zombie (`mon_zombie.py`) | `zombie` | dusky mauve flesh in torn mail, a broken spear haft on the shoulder, a lurch | `mon-zombie-pass1.png` |
+| Restless Spirit (`mon_restless_spirit.py`) | `restless-spirit` | bright spectral mint, a ghostly half-helm, a spell's spark, wisps for legs; translucency faked | `mon-restless-spirit-pass1.png` |
+| Mocking Reflection (`mon_mocking_reflection.py`) | `mocking-reflection` | the Pool's own water palette, a splash crest, a sly grin, a wagging finger, a ripple ring | `mon-mocking-reflection-pass1.png` |
+| Wraith (`mon_wraith.py`) | `wraith` | dark violet: a hooded cloak, a void with two cold eyes, claws, a tattered hem | `mon-wraith-pass1.png` |
+| Ghoul, pass 2 (`mon_ghoul.py`) | `ghoul` | pass 1's grave green raised from a crouch to a predator on its haunches, claws high, a red tongue | `mon-ghoul-pass2.png` |
+| Ghast, pass 2 (`mon_ghast.py`) | `ghast` | pass 1's violet and crimson, the stench curls dropped (they didn't read at 1x), an open maw, both arms hanging | `mon-ghast-pass2.png` |
+| Burning Lieutenant, pass 2 (`mon_lieutenant.py`) | `lieutenant` | pass 1, with the fireball made a small flame sphere (D-373) and a glow between the ribs that flickers | `mon-lieutenant-pass2.png` |
+| Shieldbearer (`mon_shieldbearer.py`) | `shieldbearer` | the soldier behind a great crimson heater shield, iron-banded and bossed; no sword (Slam is the shield) | `mon-shieldbearer-pass1.png` |
+
+**Walks:** the soldiers plod (each B frame sinks 1 px with the legs bent or striding); the zombie lurches; the ghoul scuttles (B rises 1 px); the spirit, the reflection and the wraith hover over a small detached shadow (B rides 1 px higher, the wisps, ripples or hem changed).
+
+**Measured** (each sheet's `measure.py` table; the ranges are SF2's heroes'): mostly inside p10–p90, with these honest outliers: the soldier's and shieldbearer's ink share (36–41%) and the zombie's and wraith's (37%) under p10 (broad areas of mail, flesh or cloak); the spirit's edge ink (67%) and ink share (30%), by design (its tail's outline is softened to fake translucency); the reflection's 5 colours and 3.1 px clusters (water is broad and few-toned); the lieutenant's edge ink (97%, the flames on row 0).
