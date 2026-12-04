@@ -327,6 +327,62 @@ def channel(c, centre, widths, seed=3, glints=True):
                 c.px(x + i, y, "?", where=("|",))
 
 
+def still_pool(c, pts, seed=5, mist=()):
+    """A still pool (the Helm-Faced Pool's: the overworld icon's dark slate water, not the rust bog), its outline a
+    polygon placed by hand: dark water, the far bank's shadow lying across its top, the sky's pale light in long
+    flat streaks toward the near side, a few glints, and a rim of small wet stones where it meets the land. `mist`:
+    (x, y, length) wisps lying over it, placed by hand."""
+    inside = poly(pts)
+    fill(c, inside, "$")
+    cols = {}
+    for x, y in inside:
+        lo, hi = cols.get(x, (y, y))
+        cols[x] = (min(lo, y), max(hi, y))
+    r = random.Random(seed)
+    for x, (lo, hi) in cols.items():
+        for y in range(lo, min(hi, lo + 2) + 1):
+            c.px(x, y, "!")
+        if hi - lo > 4 and bayer(x, lo + 2) < 0.5:
+            c.px(x, lo + 2, "!")
+    ys = sorted({y for _, y in inside})
+    for y in ys[3::2]:
+        row = sorted(x for x, yy in inside if yy == y)
+        depth = (y - ys[0]) / max(1, ys[-1] - ys[0])
+        x = row[0] + r.randrange(2, 8)
+        while x < row[-1] - 3:
+            n = r.randrange(3, 6 + int(depth * 10))
+            k = "&" if depth > 0.55 and r.random() < 0.5 else "%"
+            for i in range(n):
+                c.px(x + i, y, k, where=("$",))
+            x += n + r.randrange(4, 14)
+    for _ in range(len(inside) // 90):
+        x, y = r.choice(sorted(inside))
+        if c.at(x, y) == "$" and c.at(x + 1, y) == "$":
+            c.px(x, y, "*")
+    for x, y, n in mist:
+        for i in range(n):
+            taper = min(i, n - 1 - i)
+            if taper > 1 or bayer(x + i, y) < 0.5:
+                c.px(x + i, y, "~" if taper > 2 else "&")
+            if taper > 3 and bayer(x + i, y - 1) < 0.5:
+                c.px(x + i, y - 1, "&")
+    # the rim: small wet stones on the land round the water, lit on top
+    for x, y in sorted(inside):
+        for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1)):
+            q = (x + dx, y + dy)
+            if q in inside or c.at(*q) in (None, "$", "!", "%", "&", "*", "~"):
+                continue
+            k = "=" if (q[0] + q[1]) % 3 else "^"
+            if dy == -1:
+                k = "-"
+            c.px(q[0], q[1], k)
+
+
+def green(rows):
+    """Scrub stamps in the woods' green (the map's corner brush is Chapter 1's bushes)."""
+    return [r.translate(str.maketrans({">": "e", "<": "d", ";": "c", ":": "b"})) for r in rows]
+
+
 # ================================================================ stamps (drawn by hand)
 # Dead trees: bare, the trunk lit on its left (u) and shaded (t), the twigs dark
 TREE_FAR = [
@@ -487,12 +543,45 @@ def red_vale():
     return c, ground(7)
 
 
+def helm_pool():
+    """The Helm-Faced Pool: rock-ringed still pools in a basin on the vale floor, boulders round them, green brush at
+    the corners; the crater's wall farther off, hazed, with the pines on its rim. No channel: the pools aren't the bog."""
+    c = Canvas(W, H)
+    sky(c)
+    top = [(x, y + 10) for x, y in WALL]
+    wall(c, top=top, far=True)
+    pines(c, top=top)
+    floor(c, seed=2)
+    # the far pools, joined by a narrow channel of still water, and the near one off to the right
+    still_pool(c, [(14, 74), (30, 70), (56, 69), (78, 71), (88, 74), (80, 79), (56, 81), (30, 80), (16, 78)], 21,
+               mist=[(22, 72, 30), (50, 75, 22)])
+    still_pool(c, [(86, 75), (100, 74), (106, 75), (100, 77), (88, 77)], 22)
+    still_pool(c, [(104, 72), (126, 68), (160, 67), (188, 69), (200, 73), (190, 78), (160, 81), (124, 80), (106, 77)],
+               23, mist=[(118, 70, 40), (150, 74, 34)])
+    still_pool(c, [(150, 96), (172, 90), (206, 87), (240, 88), (258, 90), (258, 108), (230, 106), (190, 104),
+                   (160, 102)], 24, mist=[(176, 93, 44), (214, 97, 40)])
+    place(c, [
+        (ROCK_S, 10, 69), (ROCK_M, 26, 64), (ROCK_S, 60, 64), (ROCK_M, 84, 67), (ROCK_S, 92, 78), (ROCK_M, 120, 61),
+        (ROCK_S, 146, 62), (ROCK_M, 186, 64), (ROCK_S, 200, 75), (ROCK_M, 48, 78), (ROCK_S, 140, 79),
+        (ROCK_L, 140, 88), (ROCK_M, 168, 84), (ROCK_L, 228, 79), (ROCK_M, 152, 100), (ROCK_S, 204, 103),
+        (ROCK_M, 4, 74), (ROCK_S, 36, 80), (ROCK_M, 70, 78), (ROCK_S, 104, 66), (ROCK_M, 170, 62), (ROCK_S, 196, 66),
+        (ROCK_L, 110, 78), (ROCK_M, 184, 79), (ROCK_S, 246, 84), (ROCK_M, 136, 99), (ROCK_L, 176, 101),
+        (TREE_FAR, 236, 60), (TREE_MID, 98, 79),
+        (green(SCRUB_M), 4, 84), (green(SCRUB_L), 20, 96), (green(SCRUB_S), 2, 104), (green(SCRUB_M), 214, 64),
+        (SCRUB_S, 70, 92), (SCRUB_M, 110, 98), (SCRUB_S, 66, 62),
+    ])
+    return c, ground(9)
+
+
 BACKDROPS = {
     "red-vale": red_vale,
+    "helm-pool": helm_pool,
 }
 NOTES = {
     "red-vale": "fight 1, the ambush at Kareth Varn's place: the vale floor, braided channels of the rust bog, dead "
                 "trees and scrub, the crater's fluted wall with the pines on its rim",
+    "helm-pool": "the Helm-Faced Pool: still dark pools ringed by boulders in the basin, mist on the water, green brush "
+                 "at the corners, the crater's wall hazed farther off",
 }
 
 
