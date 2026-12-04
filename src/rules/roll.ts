@@ -2,7 +2,7 @@ import { type AbilityDef, type ConditionRider, UNTIL_BROKEN, getCondition } from
 import { type DiceSpec, rollDice } from './dice';
 import type { Rng } from './rng';
 import type { RollDetail, Unit } from './types';
-import { type PlannedCondition, abilityDamage, effectiveStat, hasCondition, planCondition, riderMagnitude, statShift } from './units';
+import { type PlannedCondition, abilityDamage, bonusDamageDice, effectiveStat, hasCondition, planCondition, riderMagnitude, statShift } from './units';
 
 export interface Land {
   defense: number;
@@ -169,7 +169,7 @@ function rollBonus(rng: Rng, actor: Unit, crit: boolean, ability: AbilityDef): B
     }
   };
   // Dice the ability itself adds while its user holds a condition (Psychic Dagger: +1d10 while Hidden).
-  for (const b of ability.bonusDamage ?? []) if (hasCondition(actor, b.userHas)) add(b.userHas, b.damage);
+  for (const b of ability.bonusDamage ?? []) if (hasCondition(actor, b.userHas)) add(b.userHas, bonusDamageDice(ability, b.damage, actor.level));
   return out;
 }
 

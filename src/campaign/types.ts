@@ -83,6 +83,8 @@ export interface Ramp {
 export interface RulesTuning {
   /** Equipped ability slots per hero (D-047). Slot 1 is the free attack (D-048). */
   abilitySlots: number;
+  /** Where the free attack gains a die (D-301); see the rules schema. */
+  freeAttack?: { dieAt: number[] };
   /** XP and levelling (D-207, systems-spec §1). */
   xp: {
     /** XP from level 1 to level 2. */

@@ -1,5 +1,6 @@
 {
   "abilitySlots": 4,
+  "freeAttack": { "dieAt": [5, 11] },
   "xp": {
     "firstLevel": 50,
     "perLevel": 100,

@@ -193,6 +193,12 @@ const AggressionSchema = z.strictObject({
 });
 export const RulesSchema = z.strictObject({
   abilitySlots: z.number().int().min(1).max(8),
+  /**
+   * The free attack's growth (D-048, D-291, D-301, D-369), like a 5e cantrip: a free attack (cost 0, verb damage) gains one more die of its own size
+   * at each of these levels (Ishetar: 5 and 11), and so does the damage it adds while its user holds a condition (Psychic Dagger's Hidden bonus).
+   * Applies to heroes and monsters alike, by the unit's level. Absent: no growth.
+   */
+  freeAttack: z.strictObject({ dieAt: z.array(z.number().int().min(2).max(20)).min(1) }).optional(),
   xp: z.strictObject({
     /** XP from level 1 to level 2 (D-207: 50). */
     firstLevel: z.number().int().positive(),

@@ -79,6 +79,22 @@ export function moveCost(moveType: MoveType, kind: TerrainKind): number {
   return row[kind] ?? Infinity;
 }
 
+/**
+ * The extra dice a free attack has at a level (D-301, D-369): one per step of `freeAttack.dieAt` the unit's level has reached. A free attack is
+ * a damaging ability that costs nothing; anything else (a spell, a heal, a buff) never grows this way. Pure, for the rules and the card text alike.
+ */
+export function freeAttackDice(rules: RulesTuning, ability: AbilityDef, level: number): number {
+  const steps = rules.freeAttack?.dieAt;
+  if (!steps || ability.cost !== 0 || ability.verb !== 'damage' || !ability.damage) return 0;
+  return steps.filter((l) => level >= l).length;
+}
+
+/** The most extra dice a free attack ever gets under these rules (its top step). */
+export const freeAttackMaxDice = (rules: RulesTuning, ability: AbilityDef): number => freeAttackDice(rules, ability, Infinity);
+
+/** A dice spec with `n` more dice of its own size. */
+export const addDice = <T extends { count: number }>(d: T, n: number): T => (n ? { ...d, count: d.count + n } : d);
+
 /** XP a hero at `level` needs to reach the next level, for any rules (D-207: 50 for level 2, then 100 each; `toLevel` overrides, D-278: 250 for level 5). */
 export function xpNeeded(x: RulesTuning['xp'], level: number): number {
   return x.toLevel?.[String(level + 1)] ?? (level <= 1 ? x.firstLevel : x.perLevel);

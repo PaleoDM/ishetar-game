@@ -1,4 +1,4 @@
-import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type Point, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, levelCapNow, tuning, xpToNext } from '../campaign';
+import { type AbilityDef, addDice, freeAttackDice, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type Point, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, levelCapNow, tuning, xpToNext } from '../campaign';
 import type { ConditionInstance, HeroProgress, LevelUpInfo, Unit } from './types';
 
 /** Ability ids a hero knows at `level` (learnset order); the first four fill the slots. */
@@ -73,11 +73,15 @@ export function statRowAt(def: HeroDef, level: number): StatRow {
   return def.growth[Math.min(Math.max(level, 1), def.growth.length) - 1];
 }
 
-/** Damage dice for an ability. `level` is kept for callers; no ability scales with level. */
+/** Damage dice for an ability at the user's level: a free attack gains a die at each of the rules' steps (D-301, D-369); everything else is as written. */
 export function abilityDamage(ability: AbilityDef, level: number): DiceSpec {
-  void level;
   if (!ability.damage) throw new Error(`${ability.id} has no damage`);
-  return ability.damage;
+  return addDice(ability.damage, freeAttackDice(tuning(), ability, level));
+}
+
+/** The dice an ability adds while its user holds a condition, at a level: a free attack's bonus grows with it (D-301: Hidden +1d10, +2d10 at 5, +3d10 at 11). */
+export function bonusDamageDice(ability: AbilityDef, bonus: DiceSpec, level: number): DiceSpec {
+  return addDice(bonus, freeAttackDice(tuning(), ability, level));
 }
 
 export interface CreateUnitOptions {

@@ -17,7 +17,7 @@
  * from its definition ("+2 Defense", "1d4 damage a turn"). The prose is the description's first sentence (up to the first colon or
  * full stop), so a description can go on to spell out its numbers for whoever reads the data without the card saying them twice.
  */
-import { type AbilityDef, type Campaign, type ConditionDef, type ConditionRider, type DiceSpec, type ShapeKind, type StatKey, type ZoneDef, abilityHeal } from '../../campaign';
+import { type AbilityDef, type Campaign, type ConditionDef, type ConditionRider, type DiceSpec, type ShapeKind, type StatKey, type ZoneDef, abilityHeal, addDice, freeAttackDice, freeAttackMaxDice } from '../../campaign';
 import { shapeTiles } from '../../rules/shapes';
 import { joinWords, showDice, words } from './words';
 
@@ -74,11 +74,18 @@ export function proseOf(description: string): string {
 
 const poolWord = (c: Campaign, pool?: string): string => pool || words(c, 'card.pool');
 
-/** The damage die. No ability's damage grows with level; `level` is kept for callers. */
-function damageAt(a: AbilityDef, level?: number): { dice: DiceSpec; grows: boolean } | null {
-  void level;
-  return a.damage ? { dice: a.damage, grows: false } : null;
+/**
+ * The damage die at a level: a free attack has the dice that level has earned (D-301). With no level it is the first step, marked as growing
+ * (the card says "more at higher levels") when the rules give this ability more dice later.
+ */
+function damageAt(a: AbilityDef, c: Campaign, level?: number): { dice: DiceSpec; grows: boolean } | null {
+  if (!a.damage) return null;
+  if (level === undefined) return { dice: a.damage, grows: freeAttackMaxDice(c.tuning, a) > 0 };
+  return { dice: addDice(a.damage, freeAttackDice(c.tuning, a, level)), grows: false };
 }
+
+/** What a condition-triggered bonus adds at a level (Psychic Dagger's +1d10 while Hidden, +2d10 at level 5). */
+const bonusAt = (a: AbilityDef, c: Campaign, b: { damage: DiceSpec }, level?: number): DiceSpec => (level === undefined ? b.damage : addDice(b.damage, freeAttackDice(c.tuning, a, level)));
 
 /** How many squares a shape covers (from the rules' own shape code, so a new or resized shape counts itself). */
 export function shapeSize(shape: ShapeKind, range: number): number {
@@ -113,9 +120,9 @@ const costOf = (a: AbilityDef, c: Campaign, o: CardOptions): string =>
 
 function effectsOf(a: AbilityDef, c: Campaign, o: CardOptions): string[] {
   const out: string[] = [];
-  const dmg = damageAt(a, o.level);
+  const dmg = damageAt(a, c, o.level);
   if (dmg) out.push(words(c, dmg.grows ? 'card.effect.damage-grows' : 'card.effect.damage', { dice: showDice(dmg.dice) }));
-  for (const b of a.bonusDamage ?? []) out.push(words(c, 'card.effect.bonus', { dice: showDice(b.damage), name: c.conditions[b.userHas]?.name ?? b.userHas }));
+  for (const b of a.bonusDamage ?? []) out.push(words(c, 'card.effect.bonus', { dice: showDice(bonusAt(a, c, b, o.level)), name: c.conditions[b.userHas]?.name ?? b.userHas }));
   const heal = healAt(a, o);
   if (heal) out.push(words(c, heal.grows ? 'card.effect.heal-grows' : 'card.effect.heal', { dice: showDice(heal.dice) }));
   if (a.cleanse) out.push(words(c, 'card.effect.cleanse'));
@@ -221,7 +228,7 @@ export function abilityCard(a: AbilityDef, c: Campaign, o: CardOptions = {}): Ab
 
 /** The short effect for a one-row list: the first thing it does, in a few letters ("1d10 dmg", "Heal 2d6", "Held"). */
 function shortEffect(a: AbilityDef, c: Campaign, o: CardOptions): string {
-  const dmg = damageAt(a, o.level);
+  const dmg = damageAt(a, c, o.level);
   if (dmg) return words(c, 'card.short.damage', { dice: showDice(dmg.dice) });
   const heal = healAt(a, o);
   if (heal) return words(c, 'card.short.heal', { dice: showDice(heal.dice) });
