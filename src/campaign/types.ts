@@ -641,6 +641,8 @@ export type Condition =
   | { inParty: string }
   /** The hero the player chose at the start (`session.leader`). */
   | { leader: string }
+  /** The party is in this chapter or a later one (`session.chapter`). */
+  | { chapterAtLeast: number }
   | { all: Condition[] }
   | { any: Condition[] }
   | { not: Condition };
@@ -658,6 +660,8 @@ export type Trigger =
   | { on: 'enterMap'; map: string }
   /** A new game starts (before the first map is shown). */
   | { on: 'newGame' }
+  /** A saved game is loaded (Continue, or a debug jump), before the map's `enterMap`. Not fired by a warp or a return from battle. */
+  | { on: 'load' }
   /** Battle-scoped triggers. */
   | { on: 'battleStart'; encounter: string }
   | { on: 'round'; encounter: string; round: number }
@@ -703,6 +707,8 @@ export type StoryAction =
   | { do: 'service'; service: ServiceKind }
   | { do: 'startBattle'; encounter: string }
   | { do: 'illustration'; id: string }
+  /** Field: moves the party into chapter `chapter` (`session.chapter`) and plays that chapter's card, "<title> / Level Cap: <levelCap>" (D-303). */
+  | { do: 'chapterCard'; chapter: number }
   /** The end of the game (D-132): rolls the manifest's credits, then returns to the title. It ends the event. */
   | { do: 'ending' }
   | { do: 'wait'; ms: number }
@@ -775,6 +781,8 @@ export interface CampaignManifest {
   panelTitle: string;
   /** Music track ids by role: the title theme and the victory and level-up jingles (all optional). */
   music?: { title?: string; victory?: string; levelUp?: string };
+  /** The chapters in order (D-303); see the manifest schema. */
+  chapters?: ChapterDef[];
   /** The credits the `ending` story action rolls before the title (D-132). */
   credits?: { heading?: string; lines: string[] }[];
 }
@@ -783,6 +791,13 @@ export interface CampaignManifest {
 export type BuildingManifest = Omit<CampaignManifest, 'start' | 'defeatSpot'> & { notes: string; start?: CampaignManifest['start']; defeatSpot?: CampaignManifest['defeatSpot'] };
 
 export type DevCheckpoint = import('./schema').DevCheckpoint;
+
+/** One chapter: the label on the save card, the title on its card, and its level cap (the cap is enforced from piece 2 of the Chapter 2 build). */
+export interface ChapterDef {
+  label: string;
+  title: string;
+  levelCap: number;
+}
 
 export interface Campaign {
   id: string;

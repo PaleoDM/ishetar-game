@@ -121,6 +121,7 @@ A campaign is one folder, `content/<id>/`. The folder name is the campaign id.
 | `status = "playable"` | `"stub"`, `"building"` or `"playable"`; see the status table below. |
 | `artPack` | Campaign folder whose `art/` this campaign draws with (usually its own id). |
 | `levelCap` | Hero level cap (D-068: 7 to 10 for Ishetar). Growth tables shorter than this warn. |
+| `chapters` | Optional list, in order, of `{ label, title, levelCap }` (D-303). `label` is the save card's chapter ("Chapter 2"); `title` and `levelCap` make the chapter card ("CHAPTER 2" over "Level Cap: 5"). `session.chapter` (1-based) says which one the party is in. Ishetar has two. A campaign without it has no chapters (the slice): `chapterLabel` is null and no card plays. |
 | `partySize`, `guestSeats` | Five heroes and one guest seat for Ishetar (storyboard §4.6). |
 | `panelTitle = ""` | Companion-panel title when nothing better applies. |
 | `start` | `{ map, spot, party: [{ hero, level }], bag: { item: count }, flags }`: the new-game state. Playable only. |
@@ -288,6 +289,7 @@ interface Session {
   campaign: string;
   party: HeroProgress[];          // the roster in order; party[0] leads on the field
   leader: string;                 // the hero the player chose at the start (D-136; save format 5): who you walk as, and who `{hero}` names
+  chapter: number;                // the chapter the party is in, 1-based (D-303; save format 6); the save card's label, moved forward by `chapterCard`
   guest: HeroProgress | null;     // the guest seat
   bag: Record<string, number>;    // shared party bag (D-053)
   gear: string[]; runes: string[];// owned and not equipped
@@ -331,10 +333,11 @@ Validation checks content against the catalog; boot checks the catalog against t
 | Battle | `Battle` | The grid battle: the turn loop on the rules engine, the command menus, aiming with area previews, enemy turns, cutaways, battle story events, the end-of-battle sequence. |
 | Cutaway | `Cutaway` | Plays one already-resolved action (D-009). Launched over the battle by contract. |
 | Cutscene | `Cutscene` | A full-screen illustration with narration (D-075). Launched over the field or a battle by a story action. |
+| Chapter card | `ChapterCard` | White-on-black "CHAPTER n / Level Cap: c" from the manifest's `chapters` (D-303), about three seconds, or a press once it has been up a moment. Launched over the field by the `chapterCard` story action; emits `CHAPTER_CARD_DONE`. |
 | Credits | `Credits` | The `ending` action's credits roll (D-132), then the title. |
 | Companion panel | `HudBoot`, `Hud` (second Phaser game) | Party cards and the turn order, fed only through `hudBus` (D-063). On the title and save-select screens it shows a quiet idle card (`mode: 'other'`) and no party. |
 
-Flow: **Title → Saves → Heroes (New Game) → Field** (New Game starts the field with the `newGame` trigger, Continue loads the slot and runs `enterMap`; B on Saves goes back to the title). **Field → (startBattle) → Battle ⇄ Cutaway → Field** with the result, which runs the encounter's `victory` or `defeat` event. Cutscenes play on top of whatever is running and return to it.
+Flow: **Title → Saves → Heroes (New Game) → Field** (New Game starts the field with the `newGame` trigger, Continue loads the slot and runs `load`, then `enterMap`; B on Saves goes back to the title). **Field → (startBattle) → Battle ⇄ Cutaway → Field** with the result, which runs the encounter's `victory` or `defeat` event. Cutscenes play on top of whatever is running and return to it.
 
 ### 6.2 Contracts between scenes
 
@@ -401,6 +404,7 @@ Story beats are data (D-055): which NPC says what, what a shrine asks, what star
 | `step` `{ map, tiles }` | The player ends a step on one of the tiles. |
 | `enterMap` `{ map }` | The party arrives on the map (new game, warp, return from battle). |
 | `newGame` | A new game starts, before the first map is shown. |
+| `load` | A saved game is loaded (Continue, `&slot=`, a dev checkpoint jump), before the map's `enterMap`. Not fired by a warp, a new game or a return from battle. The seam for upgrading an old save with story (D-268): an event here with a `when` that is true only for the old state runs once and changes it (the Chapter 2 card, D-381). |
 | `battleStart` `{ encounter }` | Battle-scoped: after the battle is set up, with the units placed, before initiative. **The pre-battle scene plays here, on the battle map (playtest note 19, Q-34a).** |
 | `round` `{ encounter, round }` | Battle-scoped: at the start of that round. |
 | `unitDown` `{ encounter, tag?, monster? }` | Battle-scoped: a unit with that tag (or of that monster) goes down. |
@@ -409,7 +413,7 @@ Story beats are data (D-055): which NPC says what, what a shrine asks, what star
 
 ### 7.3 Conditions
 
-`{ flag }`, `{ notFlag }`, `{ var, eq?, gte?, lte? }`, `{ item, atLeast }`, `{ inParty: hero }`, `{ leader: hero }` (the hero the player chose at the start, `session.leader`; the town's other four heroes use it to stand at the well), `{ all: [...] }`, `{ any: [...] }`, `{ not: {...} }`. Used by event `when`, `if` actions, entity `when` and map patches. An unset var is 0.
+`{ flag }`, `{ notFlag }`, `{ var, eq?, gte?, lte? }`, `{ item, atLeast }`, `{ inParty: hero }`, `{ chapterAtLeast: n }` (the party is in chapter n or later, `session.chapter`), `{ leader: hero }` (the hero the player chose at the start, `session.leader`; the town's other four heroes use it to stand at the well), `{ all: [...] }`, `{ any: [...] }`, `{ not: {...} }`. Used by event `when`, `if` actions, entity `when` and map patches. An unset var is 0.
 
 ### 7.4 Actions
 
@@ -435,6 +439,7 @@ Run in order; each waits for the previous one (a `say` waits for the player's pr
 | `service` `{ service }` | Opens an NPC service: `rest`, `save`, `blacksmith`, `relearner` (§3.6), or one of the menu screens an NPC's own menu offers: `party` and `inventory` (the field menu's screens), `guide-general`, `guide-heroes` and `guide` (both) (the Combat Guide, below). When an NPC's own `interact` event runs it, that NPC speaks the service's lines; run from anywhere else, the lines have no speaker. To give a service its own voice, `say` first and then `service`. | field |
 | `startBattle` `{ encounter }` | Ends the event and starts the battle; its `victory`/`defeat` events carry on. | field |
 | `illustration` `{ id }` | Plays an illustrated cutscene. | both |
+| `chapterCard` `{ chapter }` | Moves the party into that chapter (`session.chapter`, never backwards) and plays its card (§6.1). `chapter` must be in the manifest's `chapters`. | field |
 | `ending` | The end of the game (D-132): fades out, rolls the manifest's `credits` (`[{ heading?, lines }]`) in the Credits scene, then returns to the title. Ends the event; there is no end-of-game save. | field |
 | `wait` `{ ms }` | A pause. | both |
 | `run` `{ event }` | Runs another event's actions (shared scripts). | both |
@@ -539,7 +544,7 @@ Start: build units from the session's party and guest, publish the panel, fire `
 
 ```ts
 interface SaveFile {
-  format: number;          // the save format version (SAVE_FORMAT, now 5)
+  format: number;          // the save format version (SAVE_FORMAT, now 6)
   campaign: string;        // campaign id; a save never loads into another campaign
   savedAt: string;         // ISO time
   summary: { level: number; map: string; mapName: string; playMs: number; chapter?: string };  // for the slot cards
@@ -550,6 +555,8 @@ interface SaveFile {
 - **Versioned with migrations.** `SAVE_FORMAT` is bumped whenever the session shape changes; `MIGRATIONS[n]` upgrades a format-n file to n+1, applied in order. A save from a newer format is refused, never guessed at. Format 2 removed `session.settings` (§9.3); `MIGRATIONS[1]` drops it. Format 3 added `session.entities`, where story events left moved NPCs and objects (§7.4); `MIGRATIONS[2]` gives an older save an empty one, so its entities stand where their maps put them.
 - **Sanitized against the content on load.** Content changes between versions (an item renamed, a map redrawn), so loading drops what no longer exists and repairs what can be repaired: unknown items, gear, runes and conditions are removed; unknown heroes leave the party; equipped abilities the hero no longer knows are dropped, and a chosen list that lost the free attack gets it back in slot 1; HP and pool are clamped to the hero's current maxima; a position on a missing map or a blocked tile moves to the manifest's start; a remembered entity move whose map or entity is gone, or whose tile is off the map or cannot be entered, is dropped (the entity returns to its map's own place), and the party's position is checked against entities where they now stand. Each repair is reported, so a save never crashes the game. A stray legacy `settings` field is stripped here too.
 - **Format 5 (Q-22)** added `session.leader`, the hero chosen at the hero choice. `MIGRATIONS[4]` gives an older save the first hero in its party (who led it), and the sanitizer puts the first hero in if the leader is not on the roster. A new game puts the chosen hero first in the party (`newGameSession(c, leader)`).
+- **Format 6 (D-303, Chapter 2)** added `session.chapter`, the chapter the party is in (1-based). `MIGRATIONS[5]` makes every older save Chapter 1, including a save made in Ishetar after the maple: that one then meets the `load` event `c2-card-on-load` (`content/ishetar/events/c2-01-chapter-seam.json`), which plays the "CHAPTER 2 / Level Cap: 5" card once and moves it to chapter 2 (D-381). The sanitizer clamps `chapter` to the manifest's chapters (a campaign without any is always 1). The guest seat (`session.guest`) and the story flags were already in the format, so Sprigg and Chapter 2's flags need no bump.
+- **Kept saves (D-268).** `qa/saves/` holds a real save file from each published point; `chapterSeam.test.ts` loads every one on each `npm test` and checks it loads with no repairs, in the same place with the same party and flags. See `qa/saves/README.md` for adding one.
 - **Loadouts need no format change** (Q-6). What the blacksmith and the relearner write was already in the format: each roster hero's `gear`, `rune` and `equipped` (the chosen ability slots; `[]` = the default), and the session's `gear` and `runes` pool. `SAVE_FORMAT` was 3 then; it is 5 now. A save that never visited either NPC loads exactly as before, because an empty `equipped` still means "the first learned abilities in order".
 - **Load results are explicit:** `{ ok: true, session, repairs }` or `{ ok: false, reason: 'empty' | 'corrupt' | 'newer' | 'other-campaign' }`, so the slot menu can tell "empty" from "broken" (the prototype could not).
 - **One judge for every save.** `parseSaveFile` (shape, migration, campaign) and `sanitizeSession` are used by slot loading and by import alike. The summary of an imported file is rebuilt from its sanitized session, never trusted.
@@ -559,7 +566,7 @@ interface SaveFile {
 
 `src/engine/slots.ts` lists a campaign's slots as `empty`, `filled` or `broken` (unreadable: corrupt, newer, another campaign's), picks the newest filled slot (that is "Continue"), and formats play time and the saved-at time. Delete empties a slot (`deleteSave`).
 
-The save-select card can show a chapter, but **the campaign format has no chapters yet**, so none is shown. The seam is `chapterLabel(campaign, session)` in `save.ts`: it returns `null` today. When a campaign defines chapters, make it return the label; `summary.chapter` is then written and the card shows it. Nothing else changes.
+The save-select card shows the chapter (`summary.chapter`, written by `chapterLabel(campaign, session)` in `save.ts` from the manifest's `chapters`, §3.2). A save made before chapters existed has no label on its card until it is saved again; the card shows the first chapter's label for it. A campaign without chapters shows none.
 
 ### 9.2 Export and import
 

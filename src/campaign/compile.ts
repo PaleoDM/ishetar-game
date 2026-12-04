@@ -653,6 +653,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if ('item' in c) ref('items', c.item, `${where} item`, 'item');
     else if ('inParty' in c) ref('heroes', c.inParty, `${where} inParty`, 'hero');
     else if ('leader' in c) ref('heroes', c.leader, `${where} leader`, 'hero');
+    else if ('chapterAtLeast' in c && !manifest?.chapters?.[c.chapterAtLeast - 1]) err(where, `chapterAtLeast ${c.chapterAtLeast} is not in the manifest's chapters`);
     else if ('all' in c) c.all.forEach((x, i) => cond(x, `${where}.all[${i}]`));
     else if ('any' in c) c.any.forEach((x, i) => cond(x, `${where}.any[${i}]`));
     else if ('not' in c) cond(c.not, `${where}.not`);
@@ -764,6 +765,9 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
           case 'illustration':
             ref('illustrations', a.id, w2, 'illustration');
             break;
+          case 'chapterCard':
+            if (!manifest.chapters?.[a.chapter - 1]) err(w2, `chapter ${a.chapter} is not in the manifest's chapters`);
+            break;
           case 'run':
             if (a.event === id) err(w2, 'an event cannot run itself');
             else ref('events', a.event, w2, 'event');
@@ -855,7 +859,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     const m = manifest as unknown as BuildingCampaign['manifest'];
     const gaps = [...new Set(artGaps)];
     if (gaps.length) warnings.push(`building campaign: ${gaps.length} art id${gaps.length === 1 ? '' : 's'} not drawn yet (${gaps.join('; ')})`);
-    const bm: BuildingCampaign['manifest'] = { id: m.id, name: m.name, formatVersion: m.formatVersion, artPack: m.artPack, levelCap: m.levelCap, partySize: m.partySize, guestSeats: m.guestSeats, panelTitle: m.panelTitle, ...(m.music ? { music: m.music } : {}), notes: m.notes, ...(m.start ? { start: { ...m.start } } : {}), ...(m.defeatSpot ? { defeatSpot: { ...m.defeatSpot } } : {}) };
+    const bm: BuildingCampaign['manifest'] = { id: m.id, name: m.name, formatVersion: m.formatVersion, artPack: m.artPack, levelCap: m.levelCap, partySize: m.partySize, guestSeats: m.guestSeats, panelTitle: m.panelTitle, ...(m.music ? { music: m.music } : {}), ...(m.chapters ? { chapters: m.chapters } : {}), notes: m.notes, ...(m.start ? { start: { ...m.start } } : {}), ...(m.defeatSpot ? { defeatSpot: { ...m.defeatSpot } } : {}) };
     const built: BuildingCampaign = { id: m.id, manifest: bm, tuning: rules, movement, terrain, conditions, zones, abilities, items, gear, runes, heroes, monsters, dropTables, encounters, maps, npcs, dialogue, illustrations, audio, events };
     return { campaign: null, status, building: built, errors, warnings: [...warnings, 'building campaign: validated and compiled, not playable'] };
   }

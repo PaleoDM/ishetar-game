@@ -27,6 +27,7 @@ import { newGameSession, replaceSession } from './session';
 import { BattleScene } from './scenes/BattleScene';
 import { BootScene } from './scenes/BootScene';
 import { CutawayScene } from './scenes/CutawayScene';
+import { ChapterCardScene } from './scenes/ChapterCardScene';
 import { CutsceneScene } from './scenes/CutsceneScene';
 import { CreditsScene } from './scenes/CreditsScene';
 import { FieldScene } from './scenes/FieldScene';
@@ -123,7 +124,7 @@ export async function boot(): Promise<void> {
     roundPixels: true,
     scale: { mode: Phaser.Scale.NONE },
     input: { activePointers: 2 },
-    scene: [BootScene, TitleScene, DevSelectScene, SaveSelectScene, HeroChoiceScene, FieldScene, BattleScene, CutawayScene, CutsceneScene, CreditsScene],
+    scene: [BootScene, TitleScene, DevSelectScene, SaveSelectScene, HeroChoiceScene, FieldScene, BattleScene, CutawayScene, CutsceneScene, ChapterCardScene, CreditsScene],
   });
 
   // The companion panel (party cards + turn order, src/hud/bus.ts) is a second small game at the

@@ -1,0 +1,111 @@
+{
+  "format": 5,
+  "campaign": "ishetar",
+  "savedAt": "2026-12-03T09:00:00.000Z",
+  "summary": {
+    "level": 4,
+    "map": "ishetar-town",
+    "mapName": "Ishetar",
+    "playMs": 3600000
+  },
+  "session": {
+    "campaign": "ishetar",
+    "party": [
+      {
+        "id": "azrael",
+        "level": 4,
+        "xp": 0,
+        "hp": 21,
+        "maxHp": 21,
+        "mana": 0,
+        "maxMana": 0,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      },
+      {
+        "id": "vicas",
+        "level": 4,
+        "xp": 0,
+        "hp": 36,
+        "maxHp": 36,
+        "mana": 7,
+        "maxMana": 7,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      },
+      {
+        "id": "lyra",
+        "level": 4,
+        "xp": 0,
+        "hp": 25,
+        "maxHp": 25,
+        "mana": 14,
+        "maxMana": 14,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      },
+      {
+        "id": "thump",
+        "level": 4,
+        "xp": 0,
+        "hp": 24,
+        "maxHp": 24,
+        "mana": 14,
+        "maxMana": 14,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      },
+      {
+        "id": "rooker",
+        "level": 4,
+        "xp": 0,
+        "hp": 17,
+        "maxHp": 17,
+        "mana": 14,
+        "maxMana": 14,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      }
+    ],
+    "leader": "azrael",
+    "guest": null,
+    "bag": {},
+    "gear": [],
+    "runes": [],
+    "position": {
+      "map": "ishetar-town",
+      "x": 14,
+      "y": 4,
+      "facing": "down"
+    },
+    "entities": {},
+    "heroArt": {},
+    "flags": {
+      "alarm_sounded": true,
+      "gate_cleared": true,
+      "o1_cleared": true,
+      "oracle_cleared": true,
+      "den_open": true,
+      "den_cleared": true,
+      "ch1_done": true
+    },
+    "vars": {},
+    "dropPity": 0,
+    "playMs": 3600000
+  }
+}

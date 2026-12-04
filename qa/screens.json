@@ -779,6 +779,44 @@
         "razr"
       ],
       "script": "battleSceneStage"
+    },
+    {
+      "id": "chapter-card-1",
+      "description": "The Chapter 1 card (D-303): a new game's opening narration under the maple, then white-on-black CHAPTER 1 over Level Cap: 4, then town. Dev checkpoint 'start'.",
+      "url": "/?debug=1&at=start&seed=7",
+      "steps": [
+        {
+          "waitFor": "scene:Cutscene"
+        },
+        {
+          "pressUntil": "window.game.scene.isActive('ChapterCard')",
+          "max": 16,
+          "after": 300,
+          "press": "Enter"
+        },
+        {
+          "advance": 1200
+        },
+        {
+          "shot": "card"
+        }
+      ]
+    },
+    {
+      "id": "chapter-card-2",
+      "description": "An end-of-Chapter-1 save loads (the dev checkpoint 'town-end' is one, in Ishetar after the maple): the CHAPTER 2 / Level Cap: 5 card plays once, then the party is in Ishetar (D-303, D-381).",
+      "url": "/?debug=1&at=town-end&seed=7",
+      "steps": [
+        {
+          "waitFor": "scene:ChapterCard"
+        },
+        {
+          "advance": 1200
+        },
+        {
+          "shot": "card"
+        }
+      ]
     }
   ]
 }

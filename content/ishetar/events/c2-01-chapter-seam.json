@@ -1,0 +1,26 @@
+[
+  {
+    "id": "c2-card-on-load",
+    "trigger": {
+      "on": "load"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "ch1_done"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 2
+          }
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "chapterCard",
+        "chapter": 2
+      }
+    ]
+  }
+]

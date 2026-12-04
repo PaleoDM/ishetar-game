@@ -145,7 +145,9 @@ export class SaveSelectScene extends Phaser.Scene {
       put(addText(this, left, y + 30, 'Delete to reuse it', { color: UiColor.gray }));
     } else {
       // The chapter seam: shown only when the campaign's saves carry one (save.ts chapterLabel).
-      if (v.summary.chapter) put(addText(this, right, y + 7, clip(v.summary.chapter, 16), { align: 'right', color: UiColor.blue }));
+      // A save made before chapters existed has no label: it is in the first chapter.
+      const chapter = v.summary.chapter ?? campaign().manifest.chapters?.[0]?.label;
+      if (chapter) put(addText(this, right, y + 7, clip(chapter, 16), { align: 'right', color: UiColor.blue }));
       put(addText(this, left, y + 19, clip(v.summary.mapName, INNER_CHARS)));
       put(addText(this, left, y + 30, `Lv${v.summary.level} ${formatPlayTime(v.summary.playMs)}`, { color: UiColor.gray }));
       put(addText(this, right, y + 30, formatSavedAt(v.savedAt), { align: 'right', color: UiColor.gray }));

@@ -59,7 +59,7 @@ describe('setHeroArt', () => {
     st.setItem(slotKey('ishetar', 1), JSON.stringify(file));
     const old = loadSave(st, c, 1);
     expect(old.ok && old.session.heroArt).toEqual({});
-    expect(SAVE_FORMAT).toBe(5);
+    expect(SAVE_FORMAT).toBeGreaterThanOrEqual(5);
     // an override for a hero the content no longer has is dropped with a repair note
     file.format = SAVE_FORMAT;
     file.session.heroArt = { azrael: 'azrael-winged', ghost: 'x' };

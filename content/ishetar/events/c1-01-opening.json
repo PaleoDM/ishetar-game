@@ -9,6 +9,10 @@
       {
         "do": "illustration",
         "id": "c1-opening"
+      },
+      {
+        "do": "chapterCard",
+        "chapter": 1
       }
     ]
   }

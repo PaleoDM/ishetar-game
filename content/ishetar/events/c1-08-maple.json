@@ -87,6 +87,10 @@
       {
         "do": "setFlag",
         "flag": "ch1_done"
+      },
+      {
+        "do": "chapterCard",
+        "chapter": 2
       }
     ]
   },

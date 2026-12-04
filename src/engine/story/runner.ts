@@ -20,6 +20,7 @@ export type TriggerEvent =
   | { on: 'enter'; map: string; location: string }
   | { on: 'enterMap'; map: string }
   | { on: 'newGame' }
+  | { on: 'load' }
   | { on: 'battleStart' | 'victoryScene' | 'victory' | 'defeat'; encounter: string }
   | { on: 'round'; encounter: string; round: number }
   | { on: 'unitDown'; encounter: string; tag?: string; monster?: string };
@@ -55,6 +56,8 @@ export interface StoryHost {
   /** Story state changed: re-check entity and patch conditions, republish the panel. */
   refresh(): void;
   illustration(id: string): Promise<void>;
+  /** The chapter card (D-303): "<title> / Level Cap: <levelCap>" on black, then the screen goes on. Field hosts only; absent in headless hosts. */
+  chapterCard?(card: { title: string; levelCap: number }): Promise<void>;
   /** The end of the game: roll the credits and return to the title (D-132). Absent in headless hosts. */
   ending?(): Promise<void>;
   field?: FieldHost;
@@ -74,7 +77,9 @@ export function triggerMatches(t: Trigger, e: TriggerEvent): boolean {
     case 'enterMap':
       return e.on === 'enterMap' && t.map === e.map;
     case 'newGame':
-      return true;
+      return e.on === 'newGame';
+    case 'load':
+      return e.on === 'load';
     case 'battleStart':
     case 'victoryScene':
     case 'victory':
@@ -241,6 +246,14 @@ export class StoryRunner {
       case 'illustration':
         await h.illustration(a.id);
         return 'go';
+      case 'chapterCard': {
+        const ch = c.manifest.chapters?.[a.chapter - 1];
+        if (!ch) return 'go';
+        s.chapter = Math.max(s.chapter ?? 1, a.chapter); // a chapter never goes backwards
+        changed();
+        await h.chapterCard?.({ title: ch.title, levelCap: ch.levelCap });
+        return 'go';
+      }
       case 'ending':
         await h.ending?.();
         return 'stop';

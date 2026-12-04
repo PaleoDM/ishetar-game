@@ -1,0 +1,103 @@
+{
+  "format": 5,
+  "campaign": "ishetar",
+  "savedAt": "2026-12-03T09:00:00.000Z",
+  "summary": {
+    "level": 1,
+    "map": "ishetar-town",
+    "mapName": "Ishetar",
+    "playMs": 3600000
+  },
+  "session": {
+    "campaign": "ishetar",
+    "party": [
+      {
+        "id": "azrael",
+        "level": 1,
+        "xp": 0,
+        "hp": 9,
+        "maxHp": 9,
+        "mana": 0,
+        "maxMana": 0,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      },
+      {
+        "id": "vicas",
+        "level": 1,
+        "xp": 0,
+        "hp": 10,
+        "maxHp": 10,
+        "mana": 5,
+        "maxMana": 5,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      },
+      {
+        "id": "lyra",
+        "level": 1,
+        "xp": 0,
+        "hp": 10,
+        "maxHp": 10,
+        "mana": 10,
+        "maxMana": 10,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      },
+      {
+        "id": "thump",
+        "level": 1,
+        "xp": 0,
+        "hp": 10,
+        "maxHp": 10,
+        "mana": 10,
+        "maxMana": 10,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      },
+      {
+        "id": "rooker",
+        "level": 1,
+        "xp": 0,
+        "hp": 10,
+        "maxHp": 10,
+        "mana": 10,
+        "maxMana": 10,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      }
+    ],
+    "leader": "azrael",
+    "guest": null,
+    "bag": {},
+    "gear": [],
+    "runes": [],
+    "position": {
+      "map": "ishetar-town",
+      "x": 12,
+      "y": 6,
+      "facing": "up"
+    },
+    "entities": {},
+    "heroArt": {},
+    "flags": {},
+    "vars": {},
+    "dropPity": 0,
+    "playMs": 3600000
+  }
+}

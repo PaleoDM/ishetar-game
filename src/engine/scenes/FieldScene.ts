@@ -29,7 +29,7 @@ import { openBlacksmith } from './blacksmithMenu';
 import { openItems, openParty, openPauseMenu, openSave } from './fieldMenu';
 import { openGuide } from './guideMenu';
 import { openRelearner } from './relearnerMenu';
-import { CUTSCENE_DONE, SceneKey } from './keys';
+import { CHAPTER_CARD_DONE, CUTSCENE_DONE, SceneKey } from './keys';
 
 const STEP_MS = 170;
 /** Art that draws under the hero (notes 16, 17): above the terrain layer (depth 0), below every y-sorted sprite (depth >= TILE). */
@@ -173,7 +173,11 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
         await this.fire({ on: 'newGame' });
         if (this.map.music) audio.playMusic(this.map.music);
         await this.fire({ on: 'enterMap', map: this.map.id });
-      } else await this.fire({ on: 'enterMap', map: this.map.id });
+      } else {
+        // A saved game being loaded (or a debug jump): its `load` events run first (D-381's Chapter 2 card), then the map's `enterMap`.
+        await this.fire({ on: 'load' });
+        await this.fire({ on: 'enterMap', map: this.map.id });
+      }
     })();
   }
 
@@ -696,6 +700,18 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
       });
       this.scene.pause();
       this.scene.launch(SceneKey.Cutscene, { id });
+    });
+  }
+
+  /** The chapter card (D-303): over the field, white on black, then back to it. */
+  chapterCard(card: { title: string; levelCap: number }): Promise<void> {
+    return new Promise((resolve) => {
+      this.game.events.once(CHAPTER_CARD_DONE, () => {
+        this.scene.resume();
+        resolve();
+      });
+      this.scene.pause();
+      this.scene.launch(SceneKey.ChapterCard, card);
     });
   }
 

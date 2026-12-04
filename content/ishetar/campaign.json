@@ -5,6 +5,10 @@
   "status": "playable",
   "artPack": "ishetar",
   "levelCap": 4,
+  "chapters": [
+    { "label": "Chapter 1", "title": "CHAPTER 1", "levelCap": 4 },
+    { "label": "Chapter 2", "title": "CHAPTER 2", "levelCap": 5 }
+  ],
   "partySize": 5,
   "guestSeats": 1,
   "music": {

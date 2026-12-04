@@ -106,6 +106,11 @@ const manifestCommon = {
   panelTitle: z.string().default(''),
   /** Audio the engine plays by role (D-114): the title theme and the two jingles, by track id (content/<id>/audio/music/). */
   music: z.strictObject({ title: Id.optional(), victory: Id.optional(), levelUp: Id.optional() }).optional(),
+  /**
+   * The chapters (D-303), in order. A save holds the number of the chapter the party is in (`session.chapter`, 1-based, save format 6); the save card shows
+   * its `label`, and the `chapterCard` story action plays the card "<title> / Level Cap: <levelCap>" and moves the party into that chapter. Absent: no chapters.
+   */
+  chapters: z.array(z.strictObject({ label: z.string().min(1), title: z.string().min(1), levelCap: z.number().int().min(1).max(20) })).min(1).optional(),
   /** The credits the `ending` story action rolls (D-132): blocks of an optional heading and plain lines, in order. Absent: the ending goes straight to the title. */
   credits: z.array(z.strictObject({ heading: z.string().min(1).optional(), lines: z.array(z.string().min(1)).min(1) })).optional(),
 };
@@ -464,6 +469,7 @@ export const ConditionExpr: z.ZodType<Condition> = z.lazy(() =>
     z.strictObject({ item: Id, atLeast: z.number().int().nonnegative() }),
     z.strictObject({ inParty: Id }),
     z.strictObject({ leader: Id }),
+    z.strictObject({ chapterAtLeast: z.number().int().positive() }),
     z.strictObject({ all: z.array(ConditionExpr).min(1) }),
     z.strictObject({ any: z.array(ConditionExpr).min(1) }),
     z.strictObject({ not: ConditionExpr }),
@@ -477,6 +483,7 @@ export const TriggerSchema: z.ZodType<Trigger> = z.discriminatedUnion('on', [
   z.strictObject({ on: z.literal('enter'), map: Id, location: Id }),
   z.strictObject({ on: z.literal('enterMap'), map: Id }),
   z.strictObject({ on: z.literal('newGame') }),
+  z.strictObject({ on: z.literal('load') }),
   z.strictObject({ on: z.literal('battleStart'), encounter: Id }),
   z.strictObject({ on: z.literal('round'), encounter: Id, round: z.number().int().positive() }),
   z.strictObject({ on: z.literal('unitDown'), encounter: Id, tag: Id.optional(), monster: Id.optional() }),
@@ -530,6 +537,7 @@ export const ActionSchema: z.ZodType<StoryAction> = z.lazy(() =>
     z.strictObject({ do: z.literal('service'), service: z.enum(SERVICE_KINDS) }),
     z.strictObject({ do: z.literal('startBattle'), encounter: Id }),
     z.strictObject({ do: z.literal('illustration'), id: Id }),
+    z.strictObject({ do: z.literal('chapterCard'), chapter: z.number().int().positive() }),
     z.strictObject({ do: z.literal('ending') }),
     z.strictObject({ do: z.literal('wait'), ms: z.number().int().positive().max(10000) }),
     z.strictObject({ do: z.literal('run'), event: Id }),

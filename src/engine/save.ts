@@ -14,8 +14,9 @@ const FACINGS = ['up', 'down', 'left', 'right'];
  * 3: `session.entities`, where story events left moved NPCs and objects (Q-4); see MIGRATIONS[2].
  * 4: `session.heroArt`, the art ids story events gave heroes (`setHeroArt`); see MIGRATIONS[3].
  * 5: `session.leader`, the hero the player chose at the start (D-136); see MIGRATIONS[4].
+ * 6: `session.chapter`, the chapter the party is in (D-303, Chapter 2); see MIGRATIONS[5].
  */
-export const SAVE_FORMAT = 5;
+export const SAVE_FORMAT = 6;
 export const SAVE_SLOTS = 3;
 
 export interface SaveStorage {
@@ -30,11 +31,7 @@ export interface SaveSummary {
   map: string;
   mapName: string;
   playMs: number;
-  /**
-   * The chapter label for the slot card. SEAM: the campaign format has no chapters yet, so
-   * chapterLabel() returns null and this is never written. When campaigns gain chapters, fill
-   * chapterLabel() and the save-select card shows it; nothing else changes.
-   */
+  /** The chapter label for the slot card (chapterLabel()); written only when the campaign has chapters. */
   chapter?: string;
 }
 
@@ -67,11 +64,17 @@ const MIGRATIONS: Record<number, (file: Record<string, unknown>) => Record<strin
     const first = Array.isArray(session.party) ? (session.party[0] as { id?: string } | undefined)?.id : undefined;
     return { ...file, session: { ...session, leader: typeof first === 'string' ? first : '' } };
   },
+  // 5 -> 6: the chapter (D-303). Every save made before Chapter 2 was built is a Chapter 1 save, including one made in Ishetar after the maple:
+  // that one stays in Chapter 1 here, and the load-time story event (`chapterAtLeast: 2` not yet true) plays the Chapter 2 card once and moves it forward (D-381).
+  // (Its slot card has no chapter label until it is saved again; the save select shows the first chapter's for a save without one.)
+  5: (file) => ({ ...file, session: { ...(file.session as Record<string, unknown>), chapter: 1 } }),
 };
 
-/** The campaign's chapter name for this session, or null (no campaign has chapters yet; see SaveSummary.chapter). */
-export function chapterLabel(_c: Campaign, _s: Session): string | null {
-  return null;
+/** The label of the chapter the party is in, or null for a campaign without chapters (the slice). */
+export function chapterLabel(c: Campaign, s: Session): string | null {
+  const chapters = c.manifest.chapters;
+  if (!chapters?.length) return null;
+  return chapters[Math.min(Math.max(1, Math.floor(s.chapter || 1)), chapters.length) - 1].label;
 }
 
 export const slotKey = (campaignId: string, slot: number): string => `ishetar:${campaignId}:slot${slot}`;
@@ -204,6 +207,11 @@ export function sanitizeSession(input: Session, c: Campaign): { session: Session
   const s: Session = { ...blankSession(), ...structuredClone(input) };
   delete (s as unknown as Record<string, unknown>).settings; // a legacy format-1 field; settings live in engine/settings.ts
   s.campaign = c.id;
+  // The chapter is a whole number from 1 to the campaign's last chapter (a campaign without chapters is always chapter 1).
+  const lastChapter = c.manifest.chapters?.length ?? 1;
+  const chapter = Number.isFinite(s.chapter) ? Math.min(Math.max(1, Math.floor(s.chapter)), lastChapter) : 1;
+  if (chapter !== s.chapter) repairs.push(`chapter ${String(s.chapter)} set to ${chapter}`);
+  s.chapter = chapter;
 
   const fixHero = (h: HeroProgress, where: string): HeroProgress | null => {
     if (!c.heroes[h.id]) {

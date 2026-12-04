@@ -32,6 +32,8 @@ export interface Session {
   party: HeroProgress[];
   /** The hero the player chose at the start (D-136): who you walk as, and who `{hero}` names in dialogue. Save format 5; older saves get party[0]. */
   leader: string;
+  /** The chapter the party is in (1-based, D-303): the save card's label, and which level cap holds. Moved forward by the `chapterCard` story action. Save format 6; older saves are Chapter 1. */
+  chapter: number;
   /** The guest seat (storyboard §4.6): one guest at a time. */
   guest: HeroProgress | null;
   /** Shared party bag (D-053): item id -> count. */
@@ -62,6 +64,7 @@ export function blankSession(): Session {
     campaign: '',
     party: [],
     leader: '',
+    chapter: 1,
     guest: null,
     bag: {},
     gear: [],
