@@ -115,7 +115,7 @@ CHARS = {
     "skeleton-archer": ("ch2_skeleton_archer", "mon_skeleton_archer", "the death archer (enemies/death-archer.png)"),
     "zombie": ("ch2_zombie", "mon_zombie", "the zombie (enemies/zombie.png)"),
     "restless-spirit": ("ch2_restless_spirit", "mon_restless_spirit", "the dark smoke (enemies/dark-smoke.png)"),
-    "mocking-reflection": ("ch2_mocking_reflection", "mon_mocking_reflection", "the mist demon (enemies/mist-demon.png)"),
+    "mocking-reflection": ("ch2_mocking_reflection", "mon_mocking_reflection", "the witch (enemies/witch.png)"),
     "wraith": ("ch2_wraith", "mon_wraith", "the reaper (enemies/reaper.png)"),
     "ghoul": ("ch2_ghoul", "mon_ghoul", "the zombie (enemies/zombie.png)"),
     "ghast": ("ch2_ghast", "mon_ghast", "the zombie (enemies/zombie.png)"),
