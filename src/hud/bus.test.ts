@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { PARTY_SLOTS, hudBus, type HudPartyMember } from './bus';
+import { PARTY_SLOTS, hudBus, seatCards, type HudPartyMember } from './bus';
 
 const member = (id: string): HudPartyMember => ({
   id,
@@ -76,5 +76,18 @@ describe('hudBus', () => {
   });
   it('has room for a full party plus a guest', () => {
     expect(PARTY_SLOTS).toBeGreaterThanOrEqual(6);
+  });
+  it('seats a guest in the last card whatever the roster size, and counts only the roster', () => {
+    const g = { ...member('sprigg'), guest: true };
+    for (const n of [0, 1, 3, 5]) {
+      const roster = Array.from({ length: n }, (_, i) => member(`h${i}`));
+      const { seats, roster: count } = seatCards([...roster, g]);
+      expect(seats).toHaveLength(PARTY_SLOTS);
+      expect(seats[PARTY_SLOTS - 1]?.id).toBe('sprigg');
+      expect(seats.slice(0, n).map((m) => m?.id)).toEqual(roster.map((m) => m.id));
+      expect(seats.slice(n, PARTY_SLOTS - 1).every((m) => m === null)).toBe(true);
+      expect(count).toBe(n);
+    }
+    expect(seatCards([member('a')]).seats[PARTY_SLOTS - 1]).toBeNull(); // no guest: the guest card stays open
   });
 });

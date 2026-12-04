@@ -6,7 +6,7 @@ import { onQaSettleScene } from '../platform/qa';
 import { xpToNext } from '../campaign';
 import { planXpBar, xpMaxOf, type XpState } from './xpbar';
 import { queueFit, stripQueue, twoRowStrip } from './strip';
-import { PARTY_SLOTS, hudBus, type HudCondition, type HudPartyMember, type HudState, type HudTurnEntry } from './bus';
+import { PARTY_SLOTS, hudBus, seatCards, type HudCondition, type HudPartyMember, type HudState, type HudTurnEntry } from './bus';
 
 /**
  * COMPANION PANEL: header (location, or turn order in battle) over a 3 x 2 grid of party cards.
@@ -185,12 +185,13 @@ export class HudScene extends Phaser.Scene {
     this.xpShown = new Map(d.mode === 'battle' ? d.party.map((p) => [p.id, { level: p.level, xp: p.xp ?? 0 }] as const) : []);
     this.xpPrev = before;
     const showXp = panelShowsXp(cardH, d.party, d.mode === 'battle');
+    const seats = seatCards(d.party);
     for (let i = 0; i < PARTY_SLOTS; i++) {
       const col = i % COLS;
       const row = Math.floor(i / COLS);
       const x = M + col * (CARD_W + G);
       const y = top + row * (cardH + gap);
-      const member = d.party[i];
+      const member = seats.seats[i];
       if (member) this.buildCard(x, y, cardH, member, d.mode === 'battle', showXp);
       // Slots 1-5 are the party; slot 6 is the rotating guest seat (open when no guest travels with you).
       else this.buildEmpty(x, y, cardH, i === PARTY_SLOTS - 1 ? 'GUEST' : 'EMPTY');
@@ -216,7 +217,7 @@ export class HudScene extends Phaser.Scene {
     if (!battle) {
       this.put(addText(this, M + PAD + 2, textY, d.title, { color: UiColor.gold }));
       // Five party seats plus the guest seat; the count is the party proper.
-      const filled = Math.min(d.party.length, PARTY_SLOTS - 1);
+      const filled = seatCards(d.party).roster;
       this.put(addText(this, NATIVE_WIDTH - M - PAD - 2, textY, `PARTY ${filled}/${PARTY_SLOTS - 1}`, { color: UiColor.gray, align: 'right' }));
       return;
     }

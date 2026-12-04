@@ -49,6 +49,8 @@ export interface HudPartyMember {
   ahead?: boolean;
   /** At the game's top level (D-237): the XP row reads MAX, and XP does nothing. */
   atCap?: boolean;
+  /** A guest: always drawn in the guest card (the last), whatever the size of the roster, and not counted in PARTY n/5. */
+  guest?: boolean;
 }
 
 export interface HudTurnEntry {
@@ -86,6 +88,15 @@ export interface HudState {
 }
 
 export const PARTY_SLOTS = 6;
+
+/** The cards by seat: the roster fills the first five in order, a guest is always the sixth. */
+export function seatCards(party: HudPartyMember[]): { seats: (HudPartyMember | null)[]; roster: number } {
+  const roster = party.filter((m) => !m.guest).slice(0, PARTY_SLOTS - 1);
+  const guest = party.find((m) => m.guest) ?? null;
+  const seats: (HudPartyMember | null)[] = Array.from({ length: PARTY_SLOTS - 1 }, (_, i) => roster[i] ?? null);
+  seats.push(guest);
+  return { seats, roster: roster.length };
+}
 
 type Listener<T> = (value: T) => void;
 

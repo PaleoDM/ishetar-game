@@ -496,6 +496,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
         xpMax: xpToNext(u.level),
         ahead: isAhead(st, u),
         atCap: atLevelCap(u),
+        ...(session.guest?.id === u.id ? { guest: true } : {}),
       }));
     const labels = { round: textOf('turns.round'), now: textOf('turns.now'), next: textOf('turns.next'), nextRound: textOf('turns.next-round') };
     hudBus.set({ mode: 'battle', title: campaign().encounters[this.encounterId].name, round: st.round, turnOrder, party, labels });

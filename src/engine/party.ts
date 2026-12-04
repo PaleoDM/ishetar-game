@@ -23,6 +23,7 @@ export function hudMember(h: HeroProgress): HudPartyMember {
     // At the game's top level the XP row reads MAX (D-237); earning less for being ahead of the party it reads XP- (D-249)
     ...(def && h.level >= Math.min(def.growth.length, levelCapNow()) ? { atCap: true } : {}),
     ...(isAheadInParty(h) ? { ahead: true } : {}),
+    ...(session.guest?.id === h.id ? { guest: true } : {}),
   };
 }
 
