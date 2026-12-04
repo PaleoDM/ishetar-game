@@ -8,7 +8,7 @@ import { generateIllustrations } from './illustrations';
 import { generateOverlays } from './overlays';
 import { generatePlaceholderNpcs } from './npcs';
 import { generatePlaceholderHeroes } from './placeholders';
-import { generateCaveMouth, generateHeroBattleSprites, generateMapSprites, generatePelorStatue, generateMonsterBattleSprites, generateMonsterMapSprites, generateNpcMapSprites } from './sprites';
+import { generateCaveMouth, generateHeroBattleSprites, generateMapSprites, generatePelorStatue, generateMonsterBattleSprites, generateMonsterMapSprites, generateNpcMapSprites, generateRedValeBackdrops } from './sprites';
 import { generatePortraits } from './portraits';
 import { generateRefs } from './refs';
 import { generateTiles } from './tiles';
@@ -39,6 +39,7 @@ export function generateArtPack(scene: Phaser.Scene): void {
   generateTitleArt(scene);
   generateTiles(scene);
   generateBackdrops(scene);
+  generateRedValeBackdrops(scene); // Chapter 2's five attack-scene backdrops (sprites.ts)
   generateObjects(scene);
   generatePlaceholderHeroes(scene);
   generateMapSprites(scene); // the approved map sprites (sprites.ts) replace the stand-in map sheets

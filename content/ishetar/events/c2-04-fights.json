@@ -1,0 +1,182 @@
+[
+  {
+    "id": "c2-great-pike-ambush-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "great-pike-ambush"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "ambush_won"
+      }
+    ]
+  },
+  {
+    "id": "c2-helm-faced-pool-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "helm-faced-pool"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "shroud_recovered"
+      }
+    ]
+  },
+  {
+    "id": "c2-braided-spear-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "braided-spear"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "edge_recovered"
+      }
+    ]
+  },
+  {
+    "id": "c2-breached-hollow-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "breached-hollow"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "dawncatcher_recovered"
+      }
+    ]
+  },
+  {
+    "id": "c2-great-pike-release-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "great-pike-release"
+    },
+    "actions": [
+      {
+        "do": "giveRune",
+        "rune": "damage-rune"
+      },
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "@rune.found-damage"
+          }
+        ]
+      },
+      {
+        "do": "setFlag",
+        "flag": "released"
+      }
+    ]
+  },
+  {
+    "id": "c2-great-pike-ambush-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "great-pike-ambush"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "warp",
+        "map": "vegepygmy-village",
+        "spot": "shrine-front",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c2-helm-faced-pool-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "helm-faced-pool"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "warp",
+        "map": "vegepygmy-village",
+        "spot": "shrine-front",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c2-braided-spear-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "braided-spear"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "warp",
+        "map": "vegepygmy-village",
+        "spot": "shrine-front",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c2-breached-hollow-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "breached-hollow"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "warp",
+        "map": "vegepygmy-village",
+        "spot": "shrine-front",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c2-great-pike-release-defeat",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "great-pike-release"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "warp",
+        "map": "vegepygmy-village",
+        "spot": "shrine-front",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c2-great-pike-release-appear",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "great-pike-release"
+    },
+    "actions": [
+      {
+        "do": "appear",
+        "tag": "devils"
+      }
+    ]
+  }
+]

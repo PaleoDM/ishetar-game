@@ -48,9 +48,17 @@ export const HIDES_HERO_MAPS = [...CHAPTER_1_MAPS, 'vegepygmy-village'] as const
 
 export const CHAPTER_1_BATTLES = ['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den', 'maple-tree'] as const;
 
+/** Chapter 2's five fights: the ambush at the Great Pike, the three sites, and the release (fight 5, on the same map). */
+export const CHAPTER_2_BATTLES = ['great-pike-ambush', 'helm-faced-pool', 'braided-spear', 'breached-hollow', 'great-pike-release'] as const;
+
+/** The fights the reachability and starting-gap checks cover. */
+export const CHECKED_BATTLES: readonly string[] = [...CHAPTER_1_BATTLES, ...CHAPTER_2_BATTLES];
+
 /** The fights written as ambushes, each with the decision that allows it (`ambush: true` in the encounter file). */
 export const AMBUSH_DECISIONS: Readonly<Record<string, string>> = {
   'maple-tree': 'D-203 (the maple is an ambush by design: the wisps ring the ritual)',
+  'great-pike-ambush': 'D-293, D-295, D-320 (fight 1 is an undead ambush: the map is approved with the party at the bottom and the enemies at the top, and a few may reach a hero on the first turn)',
+  'great-pike-release': "D-339 (fight 5's devils spawn in round the edges of the bottom third, as the maple fight's do, and charge)",
   'hellhound-den': 'D-236 (the den is small by design, as in the original: the pack may reach the party on its first turn; the starting gap is a design goal, not a hard rule)',
 };
 
@@ -365,7 +373,7 @@ export function monsterReach(c: Campaign, m: MonsterDef): number {
 const partyHeroes = (c: Campaign, e: EncounterDef): string[] => (e.party ?? c.manifest.start.party).map((p) => p.hero);
 
 /** Every hero start can walk, on ground movement, to a square next to every enemy start (or within 2 of one standing where no one walks: a flyer over the trees). */
-export function checkReachability(c: Campaign, ids: readonly string[] = CHAPTER_1_BATTLES): CheckResult {
+export function checkReachability(c: Campaign, ids: readonly string[] = CHECKED_BATTLES): CheckResult {
   const r = result('reachability', 'Every hero can walk to every enemy');
   for (const id of ids) {
     const e = c.encounters[id];
@@ -394,7 +402,7 @@ export function checkReachability(c: Campaign, ids: readonly string[] = CHAPTER_
  * An encounter with `ambush: true` is exempt, and the exception is allowed only with a decision named in AMBUSH_DECISIONS. The check is stricter than the AI
  * (an enemy beyond 5 + round squares holds, D-196): it asks whether the enemy could, not whether it would.
  */
-export function checkStartingGap(c: Campaign, ids: readonly string[] = CHAPTER_1_BATTLES, ambushDecisions: Readonly<Record<string, string>> = AMBUSH_DECISIONS): CheckResult {
+export function checkStartingGap(c: Campaign, ids: readonly string[] = CHECKED_BATTLES, ambushDecisions: Readonly<Record<string, string>> = AMBUSH_DECISIONS): CheckResult {
   const r = result('starting-gap', 'No enemy can hit a hero on its first turn');
   for (const id of ids) {
     const e = c.encounters[id];

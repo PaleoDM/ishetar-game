@@ -7,7 +7,7 @@
  */
 import type { Campaign, DevCheckpoint } from '../campaign';
 import { newHeroProgress } from '../rules';
-import { newGameSession, type Session } from './session';
+import { guestFlag, newGameSession, type Session } from './session';
 
 /** Dev-only: a dev build (`import.meta.env.DEV`) opened with `?debug=1`, and the campaign has checkpoints. */
 export function devSelectEnabled(c: Campaign, debugFlag: boolean, devBuild: boolean = import.meta.env.DEV): boolean {
@@ -22,6 +22,10 @@ export function checkpointSession(c: Campaign, cp: DevCheckpoint, leader?: strin
   s.party = s.party.map((h) => newHeroProgress(h.id, cp.level));
   for (const f of cp.flags) s.flags[f] = true;
   if (cp.chapter) s.chapter = cp.chapter;
+  if (cp.guest) {
+    s.guest = newHeroProgress(cp.guest, cp.level);
+    s.flags[guestFlag(cp.guest, 'joined')] = true;
+  }
   if (cp.map && cp.spot) {
     const spot = c.maps[cp.map].spots[cp.spot];
     s.position = { map: cp.map, x: spot.x, y: spot.y, facing: spot.facing };

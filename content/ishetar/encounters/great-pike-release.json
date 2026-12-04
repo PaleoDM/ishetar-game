@@ -1,0 +1,204 @@
+{
+  "id": "great-pike-release",
+  "name": "Kareth Varn's Release",
+  "music": "battle",
+  "backdrop": "great-pike",
+  "ambush": true,
+  "legend": {
+    ".": "valeGrass",
+    ",": "valeWeeds",
+    "s": "valeScrub",
+    "D": "deadTree",
+    "G": "valeRidge",
+    "R": "valeRock",
+    "=": "path",
+    "r": "rustStreak",
+    "h": "rustStreakSW",
+    "l": "rustStreakNE",
+    "o": "fieldShield",
+    "+": "fieldSword",
+    "L": "fieldLances",
+    "P": "pikeMound"
+  },
+  "rows": [
+    "GGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGG",
+    "GGGG.,GGGGGGGG,.GGGG",
+    "GGD.,,,,,,Prh,,,D.GG",
+    "G.,,,L,,,L=lrh,,+..G",
+    "G.s,,,o,,,=,lrh,s..G",
+    "..R,L,,,,,=,,lrh,...",
+    ".s...,,L,.=.,,lrh.s.",
+    "...D..L...=..L.lrh..",
+    ".RR...s...=...s.lrh.",
+    "....L..R..=..R...lrh",
+    "..s.....o.=.......lr",
+    ".D..R..L..=.L..R..Dl",
+    "....s.....=.....+...",
+    ".L....R..==..R....L.",
+    "..R.s...L=......sR..",
+    "...D....=..L..D.....",
+    ".s......=.......s...",
+    ".......==...........",
+    ".......=............"
+  ],
+  "heroStarts": [
+    {
+      "x": 10,
+      "y": 4
+    },
+    {
+      "x": 9,
+      "y": 4
+    },
+    {
+      "x": 11,
+      "y": 4
+    },
+    {
+      "x": 9,
+      "y": 3
+    },
+    {
+      "x": 11,
+      "y": 3
+    },
+    {
+      "x": 10,
+      "y": 5
+    }
+  ],
+  "difficulty": "boss",
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 4
+    },
+    {
+      "hero": "azrael",
+      "level": 4
+    },
+    {
+      "hero": "lyra",
+      "level": 4
+    },
+    {
+      "hero": "thump",
+      "level": 4
+    },
+    {
+      "hero": "rooker",
+      "level": 4
+    },
+    {
+      "hero": "sprigg",
+      "level": 4
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "erinyes",
+      "x": 9,
+      "y": 19,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-hellhound",
+      "x": 0,
+      "y": 17,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-hellhound",
+      "x": 19,
+      "y": 17,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-hellhound",
+      "x": 12,
+      "y": 19,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-imp",
+      "x": 0,
+      "y": 13,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-imp",
+      "x": 19,
+      "y": 13,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-imp",
+      "x": 5,
+      "y": 19,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-spined-devil",
+      "x": 0,
+      "y": 15,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-spined-devil",
+      "x": 19,
+      "y": 15,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-spined-devil",
+      "x": 2,
+      "y": 19,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-spined-devil",
+      "x": 16,
+      "y": 19,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-spined-devil",
+      "x": 14,
+      "y": 19,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-spined-devil",
+      "x": 19,
+      "y": 19,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    }
+  ]
+}

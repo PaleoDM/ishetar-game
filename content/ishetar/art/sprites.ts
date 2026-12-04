@@ -105,6 +105,11 @@ import quetziNpc from './sprites/quetzi-map.json';
 import vespaNpc from './sprites/vespa-map.json';
 import caveMouthObject from './sprites/cave-mouth-object.json';
 import pelorStatueObject from './sprites/pelor-statue-object.json';
+import redValeBackdrop from './sprites/red-vale-backdrop.json';
+import helmPoolBackdrop from './sprites/helm-pool-backdrop.json';
+import braidedSpearBackdrop from './sprites/braided-spear-backdrop.json';
+import hollowBackdrop from './sprites/hollow-backdrop.json';
+import greatPikeBackdrop from './sprites/great-pike-backdrop.json';
 
 /**
  * THE APPROVED MAP SPRITES (D-105, D-107, D-109, D-110): the real 24x24 walkers, drawn as palette-keyed
@@ -280,4 +285,43 @@ export function generateCaveMouth(scene: Phaser.Scene): void {
 export function generatePelorStatue(scene: Phaser.Scene): void {
   const pal: Palette = Object.fromEntries(Object.entries(pelorStatueObject.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)]));
   sheetFromFrames(scene, ObjectKey['pelor-statue'], [new Img(24, 24, [...pelorStatueObject.rows.join('')])], pal, 24, 24);
+}
+
+/**
+ * THE RED VALE'S ATTACK-SCENE BACKDROPS (D-379): one per Chapter 2 battle, 256x112 with the 48 px ground strip under it, exported by
+ * tools/art-backdrops/export.py into sprites/<id>-backdrop.json. They are registered under `bg-<id>` and `bg-<id>-ground`, and the catalog's
+ * `backdrops` names them, so an encounter's `backdrop` is the id.
+ */
+interface BackdropData {
+  id: string;
+  width: number;
+  height: number;
+  groundHeight: number;
+  palette: Record<string, string>;
+  frames: { backdrop: string[]; ground: string[] };
+}
+const RED_VALE_BACKDROPS: readonly BackdropData[] = [redValeBackdrop, helmPoolBackdrop, braidedSpearBackdrop, hollowBackdrop, greatPikeBackdrop];
+export const RED_VALE_BACKDROP_IDS: readonly string[] = RED_VALE_BACKDROPS.map((d) => d.id);
+export const redValeBackdropKeys = (id: string): { key: string; ground: string } => ({ key: `bg-${id}`, ground: `bg-${id}-ground` });
+
+/** A backdrop's two grids as index grids with the sprite's palette, for the textures and the tests. */
+export function redValeBackdropGrids(id: string): { backdrop: Img; ground: Img; palette: Palette } {
+  const d = RED_VALE_BACKDROPS.find((x) => x.id === id);
+  if (!d) throw new Error(`[art] no Red Vale backdrop "${id}"`);
+  const grid = (rows: string[], h: number): Img => {
+    if (rows.length !== h || rows.some((r) => r.length !== d.width)) throw new Error(`[art] ${id}: a backdrop grid is not ${d.width}x${h}`);
+    return new Img(d.width, h, [...rows.join('')]);
+  };
+  const palette: Palette = Object.fromEntries(Object.entries(d.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)]));
+  return { backdrop: grid(d.frames.backdrop, d.height), ground: grid(d.frames.ground, d.groundHeight), palette };
+}
+
+export function generateRedValeBackdrops(scene: Phaser.Scene): void {
+  for (const id of RED_VALE_BACKDROP_IDS) {
+    const g = redValeBackdropGrids(id);
+    const k = redValeBackdropKeys(id);
+    const d = RED_VALE_BACKDROPS.find((x) => x.id === id)!;
+    sheetFromFrames(scene, k.key, [g.backdrop], g.palette, d.width, d.height);
+    sheetFromFrames(scene, k.ground, [g.ground], g.palette, d.width, d.groundHeight);
+  }
 }

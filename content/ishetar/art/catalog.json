@@ -1971,6 +1971,26 @@
     "cliff": {
       "key": "bg-cliff",
       "ground": "bg-cliff-ground"
+    },
+    "red-vale": {
+      "key": "bg-red-vale",
+      "ground": "bg-red-vale-ground"
+    },
+    "helm-pool": {
+      "key": "bg-helm-pool",
+      "ground": "bg-helm-pool-ground"
+    },
+    "braided-spear": {
+      "key": "bg-braided-spear",
+      "ground": "bg-braided-spear-ground"
+    },
+    "hollow": {
+      "key": "bg-hollow",
+      "ground": "bg-hollow-ground"
+    },
+    "great-pike": {
+      "key": "bg-great-pike",
+      "ground": "bg-great-pike-ground"
     }
   },
   "fx": {

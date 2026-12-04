@@ -238,5 +238,122 @@
     "chapter": 2,
     "map": "vegepygmy-village",
     "spot": "from-vale"
+  },
+  {
+    "id": "c2-fight-1",
+    "name": "Battle: the ambush at the Great Pike",
+    "note": "Level 4, with Sprigg. Fight 1.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared",
+      "ch1_done",
+      "escorting_pinto",
+      "village_visited"
+    ],
+    "level": 4,
+    "chapter": 2,
+    "guest": "sprigg",
+    "encounter": "great-pike-ambush",
+    "map": "red-vale",
+    "spot": "kareth-front"
+  },
+  {
+    "id": "c2-fight-2",
+    "name": "Battle: the Helm-Faced Pool",
+    "note": "Level 4, with Sprigg. A site fight (they come in any order).",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared",
+      "ch1_done",
+      "escorting_pinto",
+      "village_visited",
+      "ambush_won"
+    ],
+    "level": 4,
+    "chapter": 2,
+    "guest": "sprigg",
+    "encounter": "helm-faced-pool",
+    "map": "red-vale",
+    "spot": "pool-front"
+  },
+  {
+    "id": "c2-fight-3",
+    "name": "Battle: the Braided Spear",
+    "note": "Level 4, with Sprigg. A site fight.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared",
+      "ch1_done",
+      "escorting_pinto",
+      "village_visited",
+      "ambush_won"
+    ],
+    "level": 4,
+    "chapter": 2,
+    "guest": "sprigg",
+    "encounter": "braided-spear",
+    "map": "red-vale",
+    "spot": "spear-front"
+  },
+  {
+    "id": "c2-fight-4",
+    "name": "Battle: the Breached Hollow",
+    "note": "Level 4, with Sprigg. A site fight.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared",
+      "ch1_done",
+      "escorting_pinto",
+      "village_visited",
+      "ambush_won"
+    ],
+    "level": 4,
+    "chapter": 2,
+    "guest": "sprigg",
+    "encounter": "breached-hollow",
+    "map": "red-vale",
+    "spot": "hollow-front"
+  },
+  {
+    "id": "c2-fight-5",
+    "name": "Battle: Kareth Varn's release",
+    "note": "Level 4, with Sprigg. Fight 5, the devils; the three relics are recovered.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared",
+      "ch1_done",
+      "escorting_pinto",
+      "village_visited",
+      "ambush_won",
+      "shroud_recovered",
+      "edge_recovered",
+      "dawncatcher_recovered"
+    ],
+    "level": 4,
+    "chapter": 2,
+    "guest": "sprigg",
+    "encounter": "great-pike-release",
+    "map": "red-vale",
+    "spot": "kareth-front"
   }
 ]

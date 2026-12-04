@@ -1,0 +1,162 @@
+{
+  "id": "braided-spear",
+  "name": "The Braided Spear",
+  "music": "battle",
+  "backdrop": "braided-spear",
+  "legend": {
+    ".": "valeGrass",
+    ",": "valeWeeds",
+    "s": "valeScrub",
+    "f": "valeForest",
+    "D": "deadTree",
+    "r": "rustStreak",
+    "h": "rustStreakSW",
+    "l": "rustStreakNE",
+    "o": "fieldShield",
+    "+": "fieldSword",
+    "T": "warBannerTop",
+    "B": "warBanner",
+    "R": "valeRock"
+  },
+  "rows": [
+    "ss...ss...lrhs.sffff",
+    "s..o....D..lrh..sfff",
+    ".....+......lrh..sff",
+    "..,....o.....lrh..sf",
+    "..ss....ss..s.lrho.s",
+    ".+s....D.s..ss.lrh.s",
+    "h.....o.........lrh.",
+    "rh..........+.,..lrh",
+    "lrh.+...........o.lr",
+    ".lrh......T........l",
+    "..lrh.....B..o.....s",
+    ".+.lrh............fs",
+    "....lrh..........sff",
+    "..o..lrh.....+....sf",
+    "s.....lrh..,.......s",
+    "fs...+.lrh......o...",
+    "ff....o.lrh.........",
+    "s...R....lrh.....,..",
+    "...RR.....lrh.....+.",
+    "...........lrh......"
+  ],
+  "heroStarts": [
+    {
+      "x": 8,
+      "y": 18
+    },
+    {
+      "x": 7,
+      "y": 18
+    },
+    {
+      "x": 9,
+      "y": 18
+    },
+    {
+      "x": 8,
+      "y": 19
+    },
+    {
+      "x": 7,
+      "y": 19
+    },
+    {
+      "x": 9,
+      "y": 19
+    }
+  ],
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 4
+    },
+    {
+      "hero": "azrael",
+      "level": 4
+    },
+    {
+      "hero": "lyra",
+      "level": 4
+    },
+    {
+      "hero": "thump",
+      "level": 4
+    },
+    {
+      "hero": "rooker",
+      "level": 4
+    },
+    {
+      "hero": "sprigg",
+      "level": 4
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "burning-lieutenant",
+      "x": 2,
+      "y": 4
+    },
+    {
+      "monster": "ghoul",
+      "x": 3,
+      "y": 4
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 8,
+      "y": 4
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 10,
+      "y": 4
+    },
+    {
+      "monster": "ghoul",
+      "x": 12,
+      "y": 4
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 18,
+      "y": 4
+    },
+    {
+      "monster": "ghoul",
+      "x": 2,
+      "y": 5
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 4,
+      "y": 5
+    },
+    {
+      "monster": "ghast",
+      "x": 6,
+      "y": 5
+    },
+    {
+      "monster": "ghast",
+      "x": 9,
+      "y": 5
+    },
+    {
+      "monster": "ghoul",
+      "x": 13,
+      "y": 5
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 16,
+      "y": 5
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 19,
+      "y": 5
+    }
+  ]
+}

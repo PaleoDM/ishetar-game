@@ -765,6 +765,8 @@ export const DevCheckpointSchema = z.strictObject({
   spot: Id.optional(),
   /** Battle checkpoints: the fight to start. `level` is the encounter file's party level (validate-content checks it); `map` and `spot` are where the party stands when it ends. */
   encounter: Id.optional(),
+  /** A guest PC in the sixth seat from the start (Chapter 2's Sprigg, who is in every fight from fight 1 on): his hero id. Sets his `guest_<id>_joined` flag, as joining does. */
+  guest: Id.optional(),
   /** Run the new-game events (the opening) on starting here. */
   newGame: z.boolean().default(false),
   /** The chapter the party is in (1-based), for a checkpoint past Chapter 1. Absent: Chapter 1. */

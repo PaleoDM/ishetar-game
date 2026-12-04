@@ -143,6 +143,9 @@
     "when": {
       "all": [
         {
+          "flag": "guest_sprigg_joined"
+        },
+        {
           "notFlag": "ambush_won"
         },
         {
@@ -152,8 +155,8 @@
     },
     "actions": [
       {
-        "do": "wait",
-        "ms": 1
+        "do": "startBattle",
+        "encounter": "great-pike-ambush"
       }
     ]
   },
@@ -227,8 +230,8 @@
     },
     "actions": [
       {
-        "do": "wait",
-        "ms": 1
+        "do": "startBattle",
+        "encounter": "helm-faced-pool"
       }
     ]
   },
@@ -295,8 +298,8 @@
     },
     "actions": [
       {
-        "do": "wait",
-        "ms": 1
+        "do": "startBattle",
+        "encounter": "braided-spear"
       }
     ]
   },
@@ -363,8 +366,8 @@
     },
     "actions": [
       {
-        "do": "wait",
-        "ms": 1
+        "do": "startBattle",
+        "encounter": "breached-hollow"
       }
     ]
   },

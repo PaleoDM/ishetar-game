@@ -1,0 +1,156 @@
+{
+  "id": "helm-faced-pool",
+  "name": "The Helm-Faced Pool",
+  "music": "battle",
+  "backdrop": "helm-pool",
+  "legend": {
+    ".": "valeGrass",
+    ",": "valeWeeds",
+    "s": "valeScrub",
+    "f": "valeForest",
+    "D": "deadTree",
+    "R": "valeRock",
+    "~": "stillPool"
+  },
+  "rows": [
+    "ffs...........ss.sff",
+    "f......,...,......sf",
+    "..............D.R...",
+    "s..RR.R..RR.R..ssR..",
+    "s.R~~~~R..~~~R...R..",
+    ".R~~~~~R.R~~~~~R..R.",
+    "..R~~~R...R~~~~~R...",
+    "...RR.....R~~~~R....",
+    ".,.......R~~RRR.....",
+    ".....R...R~R......RR",
+    ".RR.....R~~~~R.,....",
+    "..~~R.,..~~~~R......",
+    "..~~~R..R~~~R....RR.",
+    "..R~R....~~R..RR....",
+    "R..R.....RR.........",
+    "~~R...R~~R..RR......",
+    "~~~R...RR......RR...",
+    "~~~R.........,..sffs",
+    ".~R.....,........sf.",
+    "...sffs............."
+  ],
+  "heroStarts": [
+    {
+      "x": 10,
+      "y": 18
+    },
+    {
+      "x": 9,
+      "y": 18
+    },
+    {
+      "x": 11,
+      "y": 18
+    },
+    {
+      "x": 10,
+      "y": 19
+    },
+    {
+      "x": 9,
+      "y": 19
+    },
+    {
+      "x": 11,
+      "y": 19
+    }
+  ],
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 4
+    },
+    {
+      "hero": "azrael",
+      "level": 4
+    },
+    {
+      "hero": "lyra",
+      "level": 4
+    },
+    {
+      "hero": "thump",
+      "level": 4
+    },
+    {
+      "hero": "rooker",
+      "level": 4
+    },
+    {
+      "hero": "sprigg",
+      "level": 4
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "mocking-reflection",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 11,
+      "y": 3
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 15,
+      "y": 3
+    },
+    {
+      "monster": "mocking-reflection",
+      "x": 18,
+      "y": 3
+    },
+    {
+      "monster": "mocking-reflection",
+      "x": 0,
+      "y": 4
+    },
+    {
+      "monster": "mocking-reflection",
+      "x": 1,
+      "y": 4
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 8,
+      "y": 4
+    },
+    {
+      "monster": "wraith",
+      "x": 9,
+      "y": 4
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 14,
+      "y": 4
+    },
+    {
+      "monster": "wraith",
+      "x": 8,
+      "y": 5
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 17,
+      "y": 5
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 1,
+      "y": 6
+    }
+  ]
+}

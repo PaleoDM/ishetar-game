@@ -1,0 +1,164 @@
+{
+  "id": "breached-hollow",
+  "name": "The Breached Hollow",
+  "music": "battle",
+  "backdrop": "hollow",
+  "legend": {
+    ".": "valeGrass",
+    ",": "valeWeeds",
+    "s": "valeScrub",
+    "D": "deadTree",
+    "G": "valeRidge",
+    "R": "valeRock",
+    "=": "path",
+    "t": "hollowTorch",
+    "<": "farmGableNW",
+    ">": "farmGableNE",
+    "[": "farmGableSW",
+    "]": "farmGableSE",
+    "W": "farmWall",
+    "u": "farmRubble",
+    "f": "farmFence"
+  },
+  "rows": [
+    "GGGGGGGGGGGGGGGGGGGG",
+    "......t..<>uuGGGGGGG",
+    ".,.RD.R.,[]Wu.DGGGGG",
+    "...R..RWuu==....GGGG",
+    "..R..R.uWff=fs.R.GGG",
+    "..R..R..t..=..RRs.GG",
+    "..Rs.R..R..=RR.....G",
+    "..R..R..R..==...RR..",
+    "...t..R..RRR=..RR...",
+    "....s..t..===.RR..s.",
+    ".D.......==.RRR.....",
+    "..s.,.D..=.RR....D..",
+    "R......,.=........,.",
+    ".R......D==..s......",
+    "..RR......=.,...D...",
+    "...R......==........",
+    "....R..RR..=.....RR.",
+    ".D..R.RR.Rt=t.RRR...",
+    "...,.R.....=...R....",
+    "...........=....,..."
+  ],
+  "heroStarts": [
+    {
+      "x": 11,
+      "y": 18
+    },
+    {
+      "x": 10,
+      "y": 18
+    },
+    {
+      "x": 12,
+      "y": 18
+    },
+    {
+      "x": 11,
+      "y": 19
+    },
+    {
+      "x": 10,
+      "y": 19
+    },
+    {
+      "x": 12,
+      "y": 19
+    }
+  ],
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 4
+    },
+    {
+      "hero": "azrael",
+      "level": 4
+    },
+    {
+      "hero": "lyra",
+      "level": 4
+    },
+    {
+      "hero": "thump",
+      "level": 4
+    },
+    {
+      "hero": "rooker",
+      "level": 4
+    },
+    {
+      "hero": "sprigg",
+      "level": 4
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "skeleton-soldier",
+      "x": 12,
+      "y": 2
+    },
+    {
+      "monster": "torchbearer",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 8,
+      "y": 3
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 9,
+      "y": 3
+    },
+    {
+      "monster": "shieldbearer",
+      "x": 12,
+      "y": 3
+    },
+    {
+      "monster": "torchbearer",
+      "x": 4,
+      "y": 4
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "monster": "shieldbearer",
+      "x": 13,
+      "y": 4
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 14,
+      "y": 4
+    },
+    {
+      "monster": "shieldbearer",
+      "x": 13,
+      "y": 5
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 16,
+      "y": 5
+    },
+    {
+      "monster": "torchbearer",
+      "x": 3,
+      "y": 6
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 17,
+      "y": 6
+    }
+  ]
+}

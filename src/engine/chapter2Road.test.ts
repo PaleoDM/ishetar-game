@@ -295,6 +295,8 @@ describe('the five places call their hooks by the flags (scene 3)', () => {
   });
 
   it("Kareth's place: fight 1 the first time, his map after the ambush is won, nothing after the release", () => {
+    expect(which('kareth')).toBeNull(); // not before Sprigg has joined
+    session.flags.guest_sprigg_joined = true;
     expect(which('kareth')).toBe('c2-kareth-ambush');
     session.flags.ambush_won = true;
     expect(which('kareth')).toBe('c2-kareth-map');

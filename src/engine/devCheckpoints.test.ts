@@ -35,9 +35,14 @@ describe('the checkpoints', () => {
       'c2-town',
       'c2-red-vale',
       'c2-village',
+      'c2-fight-1',
+      'c2-fight-2',
+      'c2-fight-3',
+      'c2-fight-4',
+      'c2-fight-5',
     ]);
-    // the five battles, one for each of the five Chapter 1 encounters
-    expect(c.devCheckpoints!.filter((d) => d.encounter).map((d) => d.encounter)).toEqual(['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den', 'maple-tree']);
+    // the ten battles: the five Chapter 1 encounters, then Chapter 2's five fights
+    expect(c.devCheckpoints!.filter((d) => d.encounter).map((d) => d.encounter)).toEqual(['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den', 'maple-tree', 'great-pike-ambush', 'helm-faced-pool', 'braided-spear', 'breached-hollow', 'great-pike-release']);
   });
 
   it("each battle is at the party level in its encounter file, and the flags build up in story order", () => {
