@@ -168,7 +168,7 @@ describe("Ishetar's audio content", () => {
   const tracks = Object.values(c.audio.music).filter((m): m is Music => !isFileMusic(m)); // the sound files have no notes to time
 
   it('has the drafted tracks and every sound effect the game asks for', () => {
-    expect(Object.keys(c.audio.music).sort()).toEqual(['battle', 'ishetar-town', 'level-up', 'maple', 'overland', 'title-screen', 'town', 'vessan', 'victory']);
+    expect(Object.keys(c.audio.music).sort()).toEqual(['battle', 'great-pike-release', 'ishetar-town', 'level-up', 'maple', 'overland', 'red-vale', 'title-screen', 'town', 'vegepygmy-village', 'vessan', 'victory']);
     expect(c.audio.music['title-screen']).toMatchObject({ file: 'title_screen.mp3', loop: true }); // the user's original music (D-152)
     expect(c.audio.music.town).toMatchObject({ file: 'town.mp3' });
     for (const e of SFX_EVENTS) expect(c.audio.sfx[e], `sfx ${e}`).toBeDefined();
