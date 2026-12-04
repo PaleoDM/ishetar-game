@@ -312,11 +312,15 @@ _MAPS = {}
 
 def battle_map(which):
     """A Red Vale battle map's draft render at 1x, read from its own script in art-tiles (imported only):
-    "spear" is the approved Braided Spear, "pool" the Helm-Faced Pool."""
+    "spear" is the approved Braided Spear, "pool" the Helm-Faced Pool, "kareth" Kareth's map with his pike."""
     if which not in _MAPS:
         sys.path.insert(0, TILES)
         if which == "spear":
             import redvale_spear as m
+        elif which == "kareth":
+            import redvale_kareth as m
+            _MAPS[which] = m.render_map(m.kit_all()[0], m.sprite_image(m.pike_sprite(0)))
+            return _MAPS[which]
         else:
             import redvale_pools as m
         _MAPS[which] = m.render_map(m.kit_all()[0])
