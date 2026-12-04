@@ -3,7 +3,7 @@
 //   node qa/snap-ch2-road.mjs [town|vale|card]   writes .snaps/ch2-piece8/*.png
 //     pinto-town-*.png      Ishetar with Pinto and his wagon north of the well
 //     pinto-ask-*.png       his three lines, then Yes / No
-//     arrive-line-*.png     the Red Vale Pass: "A pleasant fungal aroma welcomes you..."
+//     arrive-line-*.png     the Red Vale Pass (says nothing since D-391; the aroma line moved to the village)
 //     vale-entry-*.png      the party at the entry square on the Red Vale map (razr and desktop)
 //     vale-turnback-*.png   Pinto's turn-back line
 //     save-card-red-vale.png  Miss Tibbets's save screen with a save in the Red Vale

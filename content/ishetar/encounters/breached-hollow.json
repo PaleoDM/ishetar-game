@@ -98,67 +98,80 @@
     {
       "monster": "skeleton-soldier",
       "x": 12,
-      "y": 2
+      "y": 2,
+      "dropChance": 0.115
     },
     {
       "monster": "torchbearer",
       "x": 5,
-      "y": 3
+      "y": 3,
+      "dropChance": 0.115
     },
     {
       "monster": "skeleton-archer",
       "x": 8,
-      "y": 3
+      "y": 3,
+      "dropChance": 0.115
     },
     {
       "monster": "skeleton-soldier",
       "x": 9,
-      "y": 3
+      "y": 3,
+      "dropChance": 0.115
     },
     {
       "monster": "shieldbearer",
       "x": 12,
-      "y": 3
+      "y": 3,
+      "dropChance": 0.115
     },
     {
       "monster": "torchbearer",
       "x": 4,
-      "y": 4
+      "y": 4,
+      "dropChance": 0.115
     },
     {
       "monster": "skeleton-soldier",
       "x": 7,
-      "y": 4
+      "y": 4,
+      "dropChance": 0.115
     },
     {
       "monster": "shieldbearer",
       "x": 13,
-      "y": 4
+      "y": 4,
+      "dropChance": 0.115
     },
     {
       "monster": "skeleton-soldier",
       "x": 14,
-      "y": 4
+      "y": 4,
+      "dropChance": 0.115
     },
     {
       "monster": "shieldbearer",
       "x": 13,
-      "y": 5
+      "y": 5,
+      "dropChance": 0.115
     },
     {
       "monster": "skeleton-archer",
       "x": 16,
-      "y": 5
+      "y": 5,
+      "dropChance": 0.115
     },
     {
       "monster": "torchbearer",
       "x": 3,
-      "y": 6
+      "y": 6,
+      "dropChance": 0.115
     },
     {
       "monster": "skeleton-archer",
       "x": 17,
-      "y": 6
+      "y": 6,
+      "dropChance": 0.115
     }
   ]
 }

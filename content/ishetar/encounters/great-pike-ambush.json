@@ -91,77 +91,92 @@
     {
       "monster": "skeleton-soldier",
       "x": 7,
-      "y": 0
+      "y": 0,
+      "dropChance": 0.1
     },
     {
       "monster": "skeleton-soldier",
       "x": 9,
-      "y": 0
+      "y": 0,
+      "dropChance": 0.1
     },
     {
       "monster": "skeleton-archer",
       "x": 12,
-      "y": 0
+      "y": 0,
+      "dropChance": 0.1
     },
     {
       "monster": "skeleton-archer",
       "x": 5,
-      "y": 1
+      "y": 1,
+      "dropChance": 0.1
     },
     {
       "monster": "skeleton-soldier",
       "x": 10,
-      "y": 1
+      "y": 1,
+      "dropChance": 0.1
     },
     {
       "monster": "skeleton-archer",
       "x": 17,
-      "y": 1
+      "y": 1,
+      "dropChance": 0.1
     },
     {
       "monster": "restless-spirit",
       "x": 20,
-      "y": 1
+      "y": 1,
+      "dropChance": 0.1
     },
     {
       "monster": "skeleton-soldier",
       "x": 6,
-      "y": 2
+      "y": 2,
+      "dropChance": 0.1
     },
     {
       "monster": "skeleton-soldier",
       "x": 13,
-      "y": 2
+      "y": 2,
+      "dropChance": 0.1
     },
     {
       "monster": "skeleton-archer",
       "x": 15,
-      "y": 2
+      "y": 2,
+      "dropChance": 0.1
     },
     {
       "monster": "skeleton-soldier",
       "x": 3,
-      "y": 3
+      "y": 3,
+      "dropChance": 0.1
     },
     {
       "monster": "zombie",
       "x": 8,
-      "y": 3
+      "y": 3,
+      "dropChance": 0.1
     },
     {
       "monster": "restless-spirit",
       "x": 19,
-      "y": 3
+      "y": 3,
+      "dropChance": 0.1
     },
     {
       "monster": "zombie",
       "x": 6,
-      "y": 8
+      "y": 8,
+      "dropChance": 0.1
     },
     {
       "monster": "zombie",
       "x": 15,
-      "y": 9
+      "y": 9,
+      "dropChance": 0.1
     }
   ]
 }

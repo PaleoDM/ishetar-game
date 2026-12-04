@@ -268,6 +268,18 @@ describe('Chapter 1\'s drops (D-211)', () => {
     }
   });
 
+  it("Chapter 2's fights set their own chances too, so each averages near 1.5 drops like Chapter 1's (D-393)", () => {
+    for (const enc of ['great-pike-ambush', 'helm-faced-pool', 'braided-spear', 'breached-hollow']) {
+      const e = getEncounter(enc);
+      for (const en of e.enemies) expect(en.dropChance, `${en.monster} in ${enc}`).toBeDefined();
+      const sum = e.enemies.reduce((n, en) => n + (en.dropChance ?? 0), 0);
+      expect(sum, enc).toBeGreaterThanOrEqual(1.4);
+      expect(sum, enc).toBeLessThanOrEqual(1.6);
+    }
+    // fight 5 drops nothing from its devils: its reward is the rune, given by the story (D-354)
+    expect(getEncounter('great-pike-release').enemies.every((en) => !getMonster(en.monster).drops)).toBe(true);
+  });
+
   const downed = (monsters: string[], chance?: number): BattleState => {
     const foes = monsters.map((m, i) => {
       const u = M(m, 5 + i, 3, `${m}-${i}`);

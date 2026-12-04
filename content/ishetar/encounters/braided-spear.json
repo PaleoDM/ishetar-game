@@ -96,67 +96,80 @@
     {
       "monster": "burning-lieutenant",
       "x": 2,
-      "y": 4
+      "y": 4,
+      "dropChance": 0.115
     },
     {
       "monster": "ghoul",
       "x": 3,
-      "y": 4
+      "y": 4,
+      "dropChance": 0.115
     },
     {
       "monster": "skeleton-soldier",
       "x": 8,
-      "y": 4
+      "y": 4,
+      "dropChance": 0.115
     },
     {
       "monster": "skeleton-soldier",
       "x": 10,
-      "y": 4
+      "y": 4,
+      "dropChance": 0.115
     },
     {
       "monster": "ghoul",
       "x": 12,
-      "y": 4
+      "y": 4,
+      "dropChance": 0.115
     },
     {
       "monster": "skeleton-archer",
       "x": 18,
-      "y": 4
+      "y": 4,
+      "dropChance": 0.115
     },
     {
       "monster": "ghoul",
       "x": 2,
-      "y": 5
+      "y": 5,
+      "dropChance": 0.115
     },
     {
       "monster": "skeleton-soldier",
       "x": 4,
-      "y": 5
+      "y": 5,
+      "dropChance": 0.115
     },
     {
       "monster": "ghast",
       "x": 6,
-      "y": 5
+      "y": 5,
+      "dropChance": 0.115
     },
     {
       "monster": "ghast",
       "x": 9,
-      "y": 5
+      "y": 5,
+      "dropChance": 0.115
     },
     {
       "monster": "ghoul",
       "x": 13,
-      "y": 5
+      "y": 5,
+      "dropChance": 0.115
     },
     {
       "monster": "skeleton-archer",
       "x": 16,
-      "y": 5
+      "y": 5,
+      "dropChance": 0.115
     },
     {
       "monster": "skeleton-archer",
       "x": 19,
-      "y": 5
+      "y": 5,
+      "dropChance": 0.115
     }
   ]
 }

@@ -155,13 +155,13 @@ describe('the Red Vale Pass (D-312, D-313)', () => {
     expect(warps.at(-1)).toBe(spot('world-map', 'red-vale-back'));
   });
 
-  it('with escorting Pinto it says the arrival line, every time, and lands the party on the Red Vale at column 5, row 23', async () => {
+  it('with escorting Pinto it lands the party on the Red Vale at column 5, row 23, saying nothing: overworld to overworld has no dialogue (D-391)', async () => {
     session.flags.escorting_pinto = true;
     for (let i = 0; i < 2; i++) {
       said.length = 0;
       warps.length = 0;
       await fire(COAST_PASS);
-      expect(said).toEqual(['A pleasant fungal aroma welcomes you...']);
+      expect(said).toEqual([]);
       expect(warps).toEqual(['red-vale 5,23 up']);
     }
   });
@@ -195,6 +195,14 @@ describe('Pinto keeps the party on course (D-312, D-318)', () => {
     expect(session.flags.village_visited).toBeFalsy();
     await fire(vale('village'));
     expect(session.flags.village_visited).toBe(true);
+  });
+
+  it('entering the village says the arrival line, every time, like Ishetar\'s chimneys line (D-391)', async () => {
+    for (let i = 0; i < 2; i++) {
+      said.length = 0;
+      await fire(vale('village'));
+      expect(said).toEqual(['A pleasant fungal aroma welcomes you...']);
+    }
   });
 });
 

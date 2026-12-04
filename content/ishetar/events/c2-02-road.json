@@ -63,10 +63,6 @@
     },
     "actions": [
       {
-        "do": "say",
-        "dialogue": "c2-vale-arrive"
-      },
-      {
         "do": "warp",
         "map": "red-vale",
         "spot": "from-pass",
@@ -124,6 +120,10 @@
       {
         "do": "setFlag",
         "flag": "village_visited"
+      },
+      {
+        "do": "say",
+        "dialogue": "c2-village-arrive"
       },
       {
         "do": "warp",

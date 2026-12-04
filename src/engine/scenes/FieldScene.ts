@@ -79,6 +79,8 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   private transitioning = false;
   /** A step's triggers are being looked up and run (onArrive): the hero holds still until they are done. */
   private arriving = false;
+  /** True while a battle's victory or defeat event runs on arrival back from the battle. */
+  private backFromBattle = false;
   private modal: ((a: Action) => void) | null = null;
   /** The NPC id whose interaction is running (null for anything else); a service they open speaks as them. */
   private talkingTo: string | null = null;
@@ -121,6 +123,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     this.ui = false;
     this.transitioning = false;
     this.arriving = false;
+    this.backFromBattle = false;
     this.moving = false;
     this.modal = null;
     this.turnTimer = 0;
@@ -167,8 +170,13 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
         // A practice fight left early (D-240) has no event: the party is back where it was.
         const outcome = arrival.outcome;
         if (outcome !== 'left') {
-          const ran = await this.fire({ on: outcome, encounter: arrival.encounterId });
-          if (!ran && outcome === 'defeat') await this.defaultDefeat();
+          this.backFromBattle = true;
+          try {
+            const ran = await this.fire({ on: outcome, encounter: arrival.encounterId });
+            if (!ran && outcome === 'defeat') await this.defaultDefeat();
+          } finally {
+            this.backFromBattle = false;
+          }
         }
       } else if (data.newGame) {
         await this.fire({ on: 'newGame' });
@@ -590,7 +598,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
    */
   private dialogueFocus = (line: DialogueLine): ScreenRect | null => {
     const who = line.who;
-    const named = who ? [...this.entities.values()].find((e) => e.obj?.visible && (e.def.npc === who || e.def.id === who)) : undefined;
+    const named = who ? this.speakerEntity(who) : undefined;
     const talked = this.talkingEntity ? this.entities.get(this.talkingEntity) : undefined;
     const isHero = !!who && !!campaign().heroes[who];
     const sprite = isHero ? this.hero : (named?.obj ?? talked?.obj ?? this.hero);
@@ -604,9 +612,23 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   private camFocus = { x: 0, y: 0, w: 0 };
   private camTween: Phaser.Tweens.Tween | null = null;
 
+  /**
+   * The map character a speaker names (by npc or entity id). Several can share a name (the North and East guards both speak as
+   * `guard`, playtest B1): the one being talked to wins, then the one nearest the hero.
+   */
+  private speakerEntity(who: string): EntityView | undefined {
+    const matches = [...this.entities.values()].filter((e) => e.obj?.visible && (e.def.npc === who || e.def.id === who));
+    if (matches.length <= 1) return matches[0];
+    const talked = this.talkingEntity ? this.entities.get(this.talkingEntity) : undefined;
+    if (talked && matches.includes(talked)) return talked;
+    const h = this.hero ?? this.heroSprite;
+    const dist = (e: EntityView) => (e.obj ? Math.hypot(e.obj.x - h.x, e.obj.y - h.y) : Infinity);
+    return matches.reduce((a, b) => (dist(b) < dist(a) ? b : a));
+  }
+
   /** The world point (the middle of the sprite) of a line's speaker: an NPC on the map, or the hero for a hero, a narrator and anyone not on the map. */
   private speakerPoint(who: string | undefined): Point {
-    const named = who ? [...this.entities.values()].find((e) => e.obj?.visible && (e.def.npc === who || e.def.id === who)) : undefined;
+    const named = who ? this.speakerEntity(who) : undefined;
     const sprite = !who || campaign().heroes[who] ? this.hero : (named?.obj ?? this.hero);
     const s = sprite ?? this.heroSprite;
     return { x: s.x, y: s.y - TILE / 2 };
@@ -807,11 +829,17 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     const f = facing ?? this.facing;
     const cam = this.cameras.main;
     const sameMap = mapId === this.map.id;
-    // During the arrival fade (straight back from a battle) a same-map warp is instant.
-    const instant = sameMap && cam.fadeEffect.isRunning;
+    // During the arrival fade a same-map warp is instant; straight back from a battle, so is a warp to another map, so the screen goes
+    // from the battle to where the story takes the party, never showing the map the battle started from in between (playtest B3).
+    const instant = cam.fadeEffect.isRunning && (sameMap || this.backFromBattle);
     if (instant) {
       this.resetFocus();
-      this.placeHero(x, y, f);
+      if (sameMap) this.placeHero(x, y, f);
+      else {
+        this.loadMap(mapId, x, y, f);
+        this.pendingEnter = mapId;
+        cam.fadeIn(250, 0, 0, 0);
+      }
       return;
     }
     await new Promise<void>((res) => {
