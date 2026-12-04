@@ -487,7 +487,7 @@ export function checkDevCheckpoints(c: Campaign): CheckResult {
     for (const f of d.flags) if (!known.has(f)) r.problems.push({ check: r.check, where: d.id, message: `sets the flag "${f}", which no event sets` });
     if (d.encounter) {
       const e = c.encounters[d.encounter];
-      const levels = new Set((e?.party ?? []).map((p) => p.level));
+      const levels = new Set((e?.party ?? []).filter((p) => p.hero !== d.guest).map((p) => p.level)); // the guest's seat is capped by his own table
       if (levels.size === 1 && !levels.has(d.level)) r.problems.push({ check: r.check, where: d.id, message: `starts ${d.encounter} at level ${d.level}; the encounter file's party is level ${[...levels][0]}` });
       if (levels.size > 1) r.problems.push({ check: r.check, where: d.id, message: `${d.encounter}'s party has mixed levels; a checkpoint can't match it` });
     }

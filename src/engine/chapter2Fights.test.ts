@@ -85,11 +85,12 @@ describe('the rosters (D-363, D-377) and their start counts', () => {
     for (const id of CHAPTER_2_BATTLES) expect(c.encounters[id], id).toBeDefined();
   });
 
-  it('every fight has six hero starts, and a party of the five heroes and Sprigg at level 4', () => {
+  it('every fight has six hero starts, and a party of the five heroes and Sprigg (the heroes at the level pacing predicts, 5 for fights 4 and 5; piece 13)', () => {
     for (const id of CHAPTER_2_BATTLES) {
       expect(enc(id).heroStarts, id).toHaveLength(6);
       expect(enc(id).party?.map((p) => p.hero), id).toEqual(['vicas', 'azrael', 'lyra', 'thump', 'rooker', 'sprigg']);
-      expect(new Set(enc(id).party?.map((p) => p.level))).toEqual(new Set([4]));
+      const heroes = enc(id).party!.filter((p) => p.hero !== 'sprigg');
+      expect(new Set(heroes.map((p) => p.level))).toEqual(new Set([id === 'breached-hollow' || id === 'great-pike-release' ? 5 : 4]));
     }
   });
 
@@ -285,7 +286,7 @@ describe('the dev checkpoints', () => {
     const cps = IDS.map((id) => c.devCheckpoints!.find((d) => d.id === id)!);
     expect(cps.map((d) => d.encounter)).toEqual([...CHAPTER_2_BATTLES]);
     for (const d of cps) {
-      expect(d).toMatchObject({ level: 4, chapter: 2, guest: 'sprigg', map: 'red-vale' });
+      expect(d).toMatchObject({ level: d.encounter === 'breached-hollow' || d.encounter === 'great-pike-release' ? 5 : 4, chapter: 2, guest: 'sprigg', map: 'red-vale' });
       const s = checkpointSession(c, d);
       expect(s.guest?.id).toBe('sprigg');
       expect(s.flags.guest_sprigg_joined).toBe(true);

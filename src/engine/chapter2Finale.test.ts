@@ -11,7 +11,7 @@ import { ArtCatalogSchema } from '../campaign/schema';
 import { testCampaignFiles } from '../campaign/testing';
 import { setArtCatalog } from './art';
 import { checkpointSession } from './devCheckpoints';
-import { newHeroProgress } from '../rules/units';
+import { equippedAbilities, newHeroProgress } from '../rules/units';
 import { newGameSession, replaceSession, session } from './session';
 import { evalCondition } from './story/conditions';
 import { StoryRunner, type StoryHost } from './story/runner';
@@ -473,5 +473,28 @@ describe('the music (piece 13)', () => {
     expect(c.encounters['great-pike-release'].music).toBe('great-pike-release');
     for (const e of ['great-pike-ambush', 'helm-faced-pool', 'braided-spear', 'breached-hollow']) expect(c.encounters[e].music, e).toBe('battle');
     for (const id of ['red-vale', 'vegepygmy-village', 'great-pike-release']) expect(c.audio.music[id], id).toBeDefined();
+  });
+});
+
+describe('the level-5 fights and their checkpoints (the level pacing predicts)', () => {
+  const LEVEL: Record<string, number> = { 'great-pike-ambush': 4, 'helm-faced-pool': 4, 'braided-spear': 4, 'breached-hollow': 5, 'great-pike-release': 5 };
+  it('fights 1 to 3 are tuned at level 4, fights 4 and 5 at level 5 (Sprigg stays at his cap of 4)', () => {
+    for (const [id, level] of Object.entries(LEVEL))
+      for (const p of c.encounters[id].party!) expect(p.level, `${id} ${p.hero}`).toBe(p.hero === 'sprigg' ? 4 : level);
+  });
+  it('each fight checkpoint is at its encounter\'s level; the later ones are level 5', () => {
+    for (const [id, level] of Object.entries(LEVEL)) expect(c.devCheckpoints!.find((d) => d.encounter === id)!.level, id).toBe(level);
+    for (const id of ['c2-release', 'c2-released', 'c2-village-released', 'c2-sprigg-gone']) expect(c.devCheckpoints!.find((d) => d.id === id)!.level, id).toBe(5);
+  });
+  it('the fight 5 checkpoint party is level 5 with every level-5 ability learned and slotted, and Sprigg at 4', () => {
+    const s = checkpointSession(c, c.devCheckpoints!.find((d) => d.id === 'c2-fight-5')!);
+    const LV5: Record<string, string> = { azrael: 'uncanny-dodge', lyra: 'spirit-guardians', rooker: 'fear', thump: 'thorn-whip', vicas: 'flurry-of-blows' };
+    for (const h of s.party) {
+      expect(h.level, h.id).toBe(5);
+      expect(h.equipped, h.id).toEqual([]); // the default loadout: the first four learned, as a played party that never changed it
+      expect(equippedAbilities(c.heroes[h.id], h.level), h.id).toContain(LV5[h.id]);
+    }
+    expect(s.guest?.level).toBe(4);
+    expect(s.guest?.maxHp).toBe(c.heroes.sprigg.growth[3].maxHp);
   });
 });

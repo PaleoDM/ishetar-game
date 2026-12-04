@@ -312,7 +312,7 @@
   {
     "id": "c2-fight-4",
     "name": "Battle: the Breached Hollow",
-    "note": "Level 4, with Sprigg. A site fight.",
+    "note": "Level 5, with Sprigg. A site fight.",
     "flags": [
       "alarm_sounded",
       "gate_cleared",
@@ -326,7 +326,7 @@
       "ambush_won",
       "kareth_met"
     ],
-    "level": 4,
+    "level": 5,
     "chapter": 2,
     "guest": "sprigg",
     "encounter": "breached-hollow",
@@ -336,7 +336,7 @@
   {
     "id": "c2-fight-5",
     "name": "Battle: Kareth Varn's release",
-    "note": "Level 4, with Sprigg. Fight 5, the devils; the three relics are recovered.",
+    "note": "Level 5, with Sprigg. Fight 5, the devils; the three relics are recovered.",
     "flags": [
       "alarm_sounded",
       "gate_cleared",
@@ -354,7 +354,7 @@
       "dawncatcher_recovered",
       "kareth_gone"
     ],
-    "level": 4,
+    "level": 5,
     "chapter": 2,
     "guest": "sprigg",
     "encounter": "great-pike-release",
@@ -409,7 +409,7 @@
   {
     "id": "c2-release",
     "name": "Kareth's map, before the release",
-    "note": "Level 4, with Sprigg. All three relics recovered; talk to Kareth to begin the release.",
+    "note": "Level 5, with Sprigg. All three relics recovered; talk to Kareth to begin the release.",
     "flags": [
       "alarm_sounded",
       "gate_cleared",
@@ -426,7 +426,7 @@
       "edge_recovered",
       "dawncatcher_recovered"
     ],
-    "level": 4,
+    "level": 5,
     "chapter": 2,
     "guest": "sprigg",
     "map": "great-pike",
@@ -435,7 +435,7 @@
   {
     "id": "c2-released",
     "name": "The Red Vale, after the release",
-    "note": "Level 4, with Sprigg. Fight 5 won; Kareth is released and the Vale is free.",
+    "note": "Level 5, with Sprigg. Fight 5 won; Kareth is released and the Vale is free.",
     "flags": [
       "alarm_sounded",
       "gate_cleared",
@@ -454,7 +454,7 @@
       "kareth_gone",
       "released"
     ],
-    "level": 4,
+    "level": 5,
     "chapter": 2,
     "guest": "sprigg",
     "map": "red-vale",
@@ -463,7 +463,7 @@
   {
     "id": "c2-village-released",
     "name": "The village, after the release",
-    "note": "Level 4, with Sprigg in the party. Every villager has their after line; Sprigg waits at his hut.",
+    "note": "Level 5, with Sprigg in the party. Every villager has their after line; Sprigg waits at his hut.",
     "flags": [
       "alarm_sounded",
       "gate_cleared",
@@ -482,7 +482,7 @@
       "kareth_gone",
       "released"
     ],
-    "level": 4,
+    "level": 5,
     "chapter": 2,
     "guest": "sprigg",
     "map": "vegepygmy-village",
@@ -491,7 +491,7 @@
   {
     "id": "c2-sprigg-gone",
     "name": "Ishetar, after Sprigg has gone",
-    "note": "Level 4, no guest. Sprigg has gone home; the village keeps him at his hut.",
+    "note": "Level 5, no guest. Sprigg has gone home; the village keeps him at his hut.",
     "flags": [
       "alarm_sounded",
       "gate_cleared",
@@ -510,7 +510,7 @@
       "kareth_gone",
       "released"
     ],
-    "level": 4,
+    "level": 5,
     "chapter": 2,
     "guest": "sprigg",
     "guestLeft": true,
