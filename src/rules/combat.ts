@@ -321,6 +321,7 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
   actor.mana -= paid;
   if (!continuing) spendAction(s, actor);
   let flurryLeft = 0;
+  if (outer.flurry && !continuing && s.turn?.unitId === actorId) s.turn.flurryXp = 0;
   if (outer.flurry && s.turn?.unitId === actorId) {
     flurryLeft = (continuing ? (s.turn.flurry as { left: number }).left : outer.flurry.blows) - 1;
     if (flurryLeft > 0) s.turn.flurry = { abilityId: outer.id, left: flurryLeft };
@@ -340,6 +341,7 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     failedLabel: ability.roll === 'attack' ? 'miss' : 'resisted',
     spent: paid,
     detail: outer.name,
+    ...(outer.flurry ? { flurry: true } : {}),
   };
   // Ambusher's Ring: +Attack on the first attack each battle. Healer's Pendant: +1 to the first heal.
   const ringTrait = hostile && ability.roll === 'attack' ? freshGear(actor, 'first-attack-bonus') : undefined;
@@ -585,7 +587,11 @@ function finish(
 ): ActionResult {
   let awards: XpAward[] = [];
   if (actor.side === 'hero') {
-    if (tally) awards.push(...actionXp(s, actor, tally));
+    if (tally) {
+      const earned = actionXp(s, actor, tally);
+      awards.push(...earned);
+      if (tally.flurry && s.turn) s.turn.flurryXp = (s.turn.flurryXp ?? 0) + earned.reduce((n, a) => n + a.amount, 0);
+    }
     for (const u of newlyDown) if (u.side === 'enemy') awards.push(...killXp(s, u));
     awards = settleAwards(s, awards); // scales it so the party moves together (D-249) and banks it; levels come after the battle (D-208)
   }

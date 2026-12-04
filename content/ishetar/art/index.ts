@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { generateAbilityFx } from './abilityFx';
 import { generateBackdrops } from './backdrops';
 import { generateObjects } from './objects';
 import { generatePlaceholderMonsters } from './monsters';
@@ -51,6 +52,7 @@ export function generateArtPack(scene: Phaser.Scene): void {
   generateNpcMapSprites(scene); // the approved townsfolk map sprites replace the stand-in NPC walkers
   generateIcons(scene);
   generateOverlays(scene);
+  generateAbilityFx(scene); // Chapter 2's six ability effects (abilityFx.ts)
   generateIllustrations(scene);
   generatePortraits(scene);
 }

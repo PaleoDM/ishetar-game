@@ -36,6 +36,8 @@ export interface XpTally {
   /** MP or Ki spent. */
   spent: number;
   detail: string;
+  /** A blow of a Flurry (D-300): the whole Flurry stops at the action cap, so what its earlier blows already earned (`TurnState.flurryXp`) comes off this one's room. */
+  flurry?: boolean;
 }
 
 /** A hero's progress: its level plus the way toward the next (banked XP can carry it past 1 during a battle, D-208). */
@@ -78,7 +80,7 @@ export function isAhead(s: BattleState, hero: Unit): boolean {
 export const poolLabel = (u: Unit): string => (u.kind === 'hero' && getHero(u.defId).poolName === 'Ki' ? 'Ki' : 'MP');
 
 /** The awards for one hero action (before the party's scaling). Empty when the action earns nothing. */
-export function actionXp(_s: BattleState, actor: Unit, tally: XpTally): XpAward[] {
+export function actionXp(s: BattleState, actor: Unit, tally: XpTally): XpAward[] {
   if (actor.side !== 'hero') return [];
   const x = tuning().xp.action;
   const targets = tally.targets;
@@ -88,7 +90,8 @@ export function actionXp(_s: BattleState, actor: Unit, tally: XpTally): XpAward[
   if (tally.spent > 0 && x.perPoint > 0) parts.push({ amount: tally.spent * x.perPoint, label: poolLabel(actor) });
   const extra = Math.max(0, targets.filter((t) => t.affected).length - 1);
   if (extra > 0 && x.perExtraTarget > 0) parts.push({ amount: extra * x.perExtraTarget, label: 'area' });
-  let over = parts.reduce((n, p) => n + p.amount, 0) - x.cap;
+  const room = x.cap - (tally.flurry ? (s.turn?.flurryXp ?? 0) : 0);
+  let over = parts.reduce((n, p) => n + p.amount, 0) - Math.max(0, room);
   for (let i = parts.length - 1; i >= 0 && over > 0; i--) {
     const cut = Math.min(parts[i].amount, over);
     parts[i].amount -= cut;

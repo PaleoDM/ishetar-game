@@ -337,5 +337,370 @@
       "shatter"
     ],
     "description": "A wooden practice dummy in a pointed hat. The Ogre Shaman's stats."
+  },
+  {
+    "id": "skeleton-soldier",
+    "name": "Skeleton Soldier",
+    "level": 4,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "armored",
+    "art": "skeleton-soldier",
+    "stats": {
+      "maxHp": 16,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 13,
+      "magic": 8,
+      "resilience": 1,
+      "speed": 0
+    },
+    "abilities": [
+      "sword-slash"
+    ],
+    "drops": "chapter-1-drops",
+    "description": "One of Kareth's oath-bound soldiers, still on its feet and still holding a sword."
+  },
+  {
+    "id": "skeleton-archer",
+    "name": "Skeleton Archer",
+    "level": 4,
+    "profile": "hunter",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "skeleton-archer",
+    "stats": {
+      "maxHp": 12,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 12,
+      "magic": 8,
+      "resilience": 1,
+      "speed": 0
+    },
+    "abilities": [
+      "bow-shot"
+    ],
+    "drops": "chapter-1-drops",
+    "description": "One of Kareth's bowmen: all bone, and it still draws and looses."
+  },
+  {
+    "id": "zombie",
+    "name": "Zombie",
+    "level": 4,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "armored",
+    "art": "zombie",
+    "stats": {
+      "maxHp": 26,
+      "maxMana": 0,
+      "attack": 4,
+      "defense": 10,
+      "magic": 6,
+      "resilience": 2,
+      "speed": 0
+    },
+    "abilities": [
+      "club-smash"
+    ],
+    "drops": "chapter-1-drops",
+    "description": "A shambling corpse with a club. Slow, tough and hard to put down."
+  },
+  {
+    "id": "restless-spirit",
+    "name": "Restless Spirit",
+    "level": 4,
+    "profile": "caster",
+    "tier": "cunning",
+    "moveType": "flying",
+    "art": "restless-spirit",
+    "stats": {
+      "maxHp": 12,
+      "maxMana": 8,
+      "attack": 3,
+      "defense": 11,
+      "magic": 13,
+      "resilience": 3,
+      "speed": 2
+    },
+    "abilities": [
+      "arcane-bolt",
+      "hold"
+    ],
+    "drops": "chapter-1-drops",
+    "description": "A spirit that cannot lie still. Frail, but it casts."
+  },
+  {
+    "id": "mocking-reflection",
+    "name": "Mocking Reflection",
+    "level": 4,
+    "profile": "caster",
+    "tier": "cunning",
+    "moveType": "flying",
+    "art": "mocking-reflection",
+    "stats": {
+      "maxHp": 13,
+      "maxMana": 6,
+      "attack": 3,
+      "defense": 12,
+      "magic": 13,
+      "resilience": 3,
+      "speed": 2
+    },
+    "abilities": [
+      "fear",
+      "arcane-bolt"
+    ],
+    "drops": "chapter-1-drops",
+    "description": "A reflection that has risen out of the pool to meet whoever looks in. It glides over the water."
+  },
+  {
+    "id": "wraith",
+    "name": "Wraith",
+    "level": 4,
+    "profile": "brute",
+    "tier": "cunning",
+    "moveType": "skirmisher",
+    "art": "wraith",
+    "stats": {
+      "maxHp": 28,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 13,
+      "magic": 10,
+      "resilience": 3,
+      "speed": 1
+    },
+    "abilities": [
+      "scratch",
+      "expose-weakness"
+    ],
+    "drops": "chapter-1-drops",
+    "description": "A cold shade that claws at a guard until it finds the gap. It cannot cross water."
+  },
+  {
+    "id": "ghoul",
+    "name": "Ghoul",
+    "level": 4,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "skirmisher",
+    "art": "ghoul",
+    "stats": {
+      "maxHp": 14,
+      "maxMana": 3,
+      "attack": 6,
+      "defense": 12,
+      "magic": 8,
+      "resilience": 1,
+      "speed": 4
+    },
+    "abilities": [
+      "scratch",
+      "paralyzing-tongue"
+    ],
+    "drops": "chapter-1-drops",
+    "description": "A fast, hungry corpse-eater. Its tongue leaves its prey unable to move."
+  },
+  {
+    "id": "ghast",
+    "name": "Ghast",
+    "level": 4,
+    "profile": "brute",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "ghast",
+    "stats": {
+      "maxHp": 30,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 12,
+      "magic": 9,
+      "resilience": 2,
+      "speed": 2
+    },
+    "abilities": [
+      "bite"
+    ],
+    "drops": "chapter-1-drops",
+    "description": "A hulking ghoul, foul and slow to kill."
+  },
+  {
+    "id": "burning-lieutenant",
+    "name": "Burning Lieutenant",
+    "level": 4,
+    "profile": "boss",
+    "tier": "tactical",
+    "moveType": "armored",
+    "art": "lieutenant",
+    "stats": {
+      "maxHp": 36,
+      "maxMana": 9,
+      "attack": 6,
+      "defense": 14,
+      "magic": 13,
+      "resilience": 3,
+      "speed": 2
+    },
+    "abilities": [
+      "sword-slash",
+      "flame-sphere",
+      "rekindle"
+    ],
+    "drops": "chapter-1-drops",
+    "description": "The Braided Spear's elite: burning, and closing his own wounds."
+  },
+  {
+    "id": "shieldbearer",
+    "name": "Shieldbearer",
+    "level": 4,
+    "profile": "guard",
+    "tier": "cunning",
+    "moveType": "armored",
+    "art": "shieldbearer",
+    "stats": {
+      "maxHp": 24,
+      "maxMana": 6,
+      "attack": 4,
+      "defense": 15,
+      "magic": 8,
+      "resilience": 2,
+      "speed": 0
+    },
+    "abilities": [
+      "slam",
+      "shield-ally"
+    ],
+    "drops": "chapter-1-drops",
+    "description": "One of Kareth's soldiers, still guarding the farmhouses, with a shield for himself or an ally."
+  },
+  {
+    "id": "torchbearer",
+    "name": "Torchbearer",
+    "level": 4,
+    "profile": "hunter",
+    "tier": "cunning",
+    "moveType": "foot",
+    "art": "torchbearer",
+    "stats": {
+      "maxHp": 14,
+      "maxMana": 8,
+      "attack": 5,
+      "defense": 11,
+      "magic": 12,
+      "resilience": 2,
+      "speed": 1
+    },
+    "abilities": [
+      "fire-spit",
+      "entangle"
+    ],
+    "drops": "chapter-1-drops",
+    "description": "One of the soldiers who has been lighting the torches."
+  },
+  {
+    "id": "erinyes",
+    "name": "Erinyes",
+    "level": 5,
+    "profile": "boss",
+    "tier": "tactical",
+    "moveType": "flying",
+    "art": "erinyes",
+    "stats": {
+      "maxHp": 60,
+      "maxMana": 12,
+      "attack": 7,
+      "defense": 15,
+      "magic": 14,
+      "resilience": 4,
+      "speed": 4
+    },
+    "abilities": [
+      "sword-slash",
+      "bow-shot",
+      "hold"
+    ],
+    "boss": true,
+    "traits": [
+      {
+        "kind": "extra-turn",
+        "slots": 1
+      }
+    ],
+    "drops": null,
+    "description": "A winged devil warrior with a sword and a bow."
+  },
+  {
+    "id": "ch2-spined-devil",
+    "name": "Spined Devil",
+    "level": 4,
+    "profile": "hunter",
+    "tier": "cunning",
+    "moveType": "flying",
+    "art": "spined-devil",
+    "stats": {
+      "maxHp": 24,
+      "maxMana": 0,
+      "attack": 6,
+      "defense": 14,
+      "magic": 12,
+      "resilience": 3,
+      "speed": 1
+    },
+    "abilities": [
+      "tail-swipe",
+      "spine-volley"
+    ],
+    "drops": null,
+    "description": "A bristling devil that flings its spines from a distance and lashes with its tail."
+  },
+  {
+    "id": "ch2-hellhound",
+    "name": "Hellhound",
+    "level": 4,
+    "profile": "brute",
+    "tier": "instinct",
+    "moveType": "foot",
+    "art": "hellhound",
+    "stats": {
+      "maxHp": 30,
+      "maxMana": 6,
+      "attack": 7,
+      "defense": 13,
+      "magic": 13,
+      "resilience": 3,
+      "speed": 3
+    },
+    "abilities": [
+      "bite",
+      "fire-breath"
+    ],
+    "drops": null,
+    "description": "A black hound with a furnace in its throat. Vessan's favourite."
+  },
+  {
+    "id": "ch2-imp",
+    "name": "Imp",
+    "level": 4,
+    "profile": "skirmisher",
+    "tier": "cunning",
+    "moveType": "flying",
+    "art": "imp",
+    "stats": {
+      "maxHp": 14,
+      "maxMana": 0,
+      "attack": 5,
+      "defense": 12,
+      "magic": 12,
+      "resilience": 2,
+      "speed": 3
+    },
+    "abilities": [
+      "scratch",
+      "fire-spit"
+    ],
+    "drops": null,
+    "description": "A small flying devil. Darts in, stings, and flits away."
   }
 ]

@@ -84,7 +84,7 @@
   "battle.hint.look": "Drag to look around. A or B: back",
   "battle.hint.move": "Pick a blue tile. A: go, B: back",
   "battle.hint.aim": "{ability}: A to use, B to go back",
-  "battle.hint.flurry": "{ability}: A for the next blow ({n} left), B to give up the rest",
+  "battle.hint.flurry": "Blows left: {n}. A: strike, B: give up",
   "battle.hint.item": "Pick yourself or an adjacent ally",
   "battle.no-mp": "Not enough MP",
   "battle.no-target": "No target in range",

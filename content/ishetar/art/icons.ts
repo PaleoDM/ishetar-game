@@ -2,6 +2,12 @@ import Phaser from 'phaser';
 import { C } from '../../../src/art/palette';
 import { Img, img, sheetFromFrames, type Palette } from '../../../src/art/pixel';
 import { IconKey } from './keys';
+import fearIcon from './sprites/fear-icon.json';
+import mendingIcon from './sprites/mending-icon.json';
+import shieldedIcon from './sprites/shielded-icon.json';
+import snaredIcon from './sprites/snared-icon.json';
+import sporedIcon from './sprites/spored-icon.json';
+import uncannyDodgeIcon from './sprites/uncanny-dodge-icon.json';
 
 /**
  * PLACEHOLDER CONDITION ICONS (D-092 method): copied from the slice (content/slice/art/icons.ts). The five
@@ -158,7 +164,24 @@ const BORROW: Record<string, { from: keyof typeof SLICE_ICONS; swap: Palette }> 
   winged: { from: 'blessed', swap: { g: C.ice3, G: C.ice4, y: C.steel2, Y: C.steel3 } },
 };
 
+/**
+ * CHAPTER 2'S CONDITION ICONS (first drafts, approved by default, D-379): the art conveyor's tools/art-icons exports, 8x8 keyed grids in
+ * ICON_PAL's letters. Each file carries only the colours it uses, over the ink (`o`).
+ */
+interface IconData {
+  id: string;
+  size: number;
+  palette: Record<string, string>;
+  frames: { icon: string[] };
+}
+export const CHAPTER_2_ICONS: readonly IconData[] = [sporedIcon, mendingIcon, snaredIcon, fearIcon, shieldedIcon, uncannyDodgeIcon];
+
+/** An exported icon's grid and palette. */
+export const iconImg = (d: IconData): Img => new Img(8, 8, [...d.frames.icon.join('')]);
+export const iconPalette = (d: IconData): Palette => ({ ...ICON_PAL, ...Object.fromEntries(Object.entries(d.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)])) });
+
 export function generateIcons(scene: Phaser.Scene): void {
+  for (const d of CHAPTER_2_ICONS) sheetFromFrames(scene, IconKey[d.id as keyof typeof IconKey], [iconImg(d)], iconPalette(d), 8, 8);
   for (const k of Object.keys(SLICE_ICONS) as (keyof typeof SLICE_ICONS)[]) sheetFromFrames(scene, IconKey[k], [SLICE_ICONS[k]], ICON_PAL, 8, 8);
   for (const [id, b] of Object.entries(BORROW)) sheetFromFrames(scene, IconKey[id as keyof typeof IconKey], [SLICE_ICONS[b.from]], { ...ICON_PAL, ...b.swap }, 8, 8);
 }

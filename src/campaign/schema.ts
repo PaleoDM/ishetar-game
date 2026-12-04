@@ -273,6 +273,8 @@ export const TerrainSchema = z.strictObject({
 export const ConditionSchema = z.strictObject({
   id: Id,
   name: z.string().min(1),
+  /** A label short enough for a list's Effect column (a hero page's ability table), when the name is too long. */
+  shortName: z.string().min(1).max(9).optional(),
   kind: z.enum(['buff', 'debuff']),
   strength: z.enum(['weak', 'strong']),
   icon: Id,

@@ -33,6 +33,27 @@ import gargoyleMon from './sprites/gargoyle-map.json';
 import hyenaMon from './sprites/hyena-map.json';
 import etherealScorpionMon from './sprites/ethereal-scorpion-map.json';
 import invisibleStalkerMon from './sprites/invisible-stalker-map.json';
+import skeletonSoldierMon from './sprites/skeleton-soldier-map.json';
+import skeletonArcherMon from './sprites/skeleton-archer-map.json';
+import zombieMon from './sprites/zombie-map.json';
+import restlessSpiritMon from './sprites/restless-spirit-map.json';
+import mockingReflectionMon from './sprites/mocking-reflection-map.json';
+import wraithMon from './sprites/wraith-map.json';
+import shieldbearerMon from './sprites/shieldbearer-map.json';
+import torchbearerMon from './sprites/torchbearer-map.json';
+import erinyesMon from './sprites/erinyes-map.json';
+import skeletonSoldierBattleSprite from './sprites/skeleton-soldier-battle.json';
+import skeletonArcherBattleSprite from './sprites/skeleton-archer-battle.json';
+import zombieBattleSprite from './sprites/zombie-battle.json';
+import restlessSpiritBattleSprite from './sprites/restless-spirit-battle.json';
+import mockingReflectionBattleSprite from './sprites/mocking-reflection-battle.json';
+import wraithBattleSprite from './sprites/wraith-battle.json';
+import shieldbearerBattleSprite from './sprites/shieldbearer-battle.json';
+import torchbearerBattleSprite from './sprites/torchbearer-battle.json';
+import erinyesBattleSprite from './sprites/erinyes-battle.json';
+import ghoulBattleSprite from './sprites/ghoul-battle.json';
+import ghastBattleSprite from './sprites/ghast-battle.json';
+import lieutenantBattleSprite from './sprites/lieutenant-battle.json';
 import lemureBattle from './sprites/lemure-battle.json';
 import impBattle from './sprites/imp-battle.json';
 import spinedDevilBattle from './sprites/spined-devil-battle.json';
@@ -112,7 +133,7 @@ interface MapSpriteData {
 }
 
 const DATA: readonly MapSpriteData[] = [lyraMap, rookerMap, azraelMap, azraelWingedMap, thumpMap, vicasMap];
-const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, sombraGuestMon, rowenaGuestMon, ogreCrossbowMon, ogreMageMon, divineWispDarkMon, vessanMon, dummySwordMon, dummyBowMon, dummyHatMon];
+const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, skeletonSoldierMon, skeletonArcherMon, zombieMon, restlessSpiritMon, mockingReflectionMon, wraithMon, shieldbearerMon, torchbearerMon, erinyesMon, sombraGuestMon, rowenaGuestMon, ogreCrossbowMon, ogreMageMon, divineWispDarkMon, vessanMon, dummySwordMon, dummyBowMon, dummyHatMon];
 
 /**
  * The training dummies (D-240): their turn-strip face is the head of their own map sprite (down, frame A), not the stand-in
@@ -130,7 +151,7 @@ interface BattleSpriteData {
   palette: Record<string, string>;
   frames: Record<string, string[]>;
 }
-const BATTLE_DATA: readonly BattleSpriteData[] = [lemureBattle, impBattle, spinedDevilBattle, deathDogBattle, hellhoundBattle, divineWispBattle, ogreBattle, ogreCrossbowBattle, ogreMageBattle, divineWispDarkBattle, vessanBattle, dummySwordBattle, dummyBowBattle, dummyHatBattle];
+const BATTLE_DATA: readonly BattleSpriteData[] = [lemureBattle, impBattle, spinedDevilBattle, deathDogBattle, hellhoundBattle, divineWispBattle, ogreBattle, ogreCrossbowBattle, ogreMageBattle, divineWispDarkBattle, vessanBattle, dummySwordBattle, dummyBowBattle, dummyHatBattle, skeletonSoldierBattleSprite, skeletonArcherBattleSprite, zombieBattleSprite, restlessSpiritBattleSprite, mockingReflectionBattleSprite, wraithBattleSprite, shieldbearerBattleSprite, torchbearerBattleSprite, erinyesBattleSprite, ghoulBattleSprite, ghastBattleSprite, lieutenantBattleSprite];
 
 /** The monster art ids whose attack-scene sprite is a draft from tools/art-battle (the catalog drops `placeholder` for their battle part). */
 export const MONSTER_BATTLE_IDS: readonly string[] = BATTLE_DATA.map((d) => d.id);

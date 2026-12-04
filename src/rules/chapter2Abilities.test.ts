@@ -3,14 +3,14 @@
  * and the new monsters' four (D-370, D-373, D-374). All data in abilities.json and zones.json; these tests pin the rules.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { getAbility, getZone, setChapterSource } from '../campaign';
+import { getAbility, getZone, setChapterSource, tuning } from '../campaign';
 import { useTestCampaign } from '../campaign/testing';
 import {
   applyCondition, chooseAction, createBattleFromUnits, createHeroUnit, createMonsterUnit, learnedAbilities, moveUnit, newHeroProgress, resolveAction, scriptedRng, startNextTurn,
   statShift, validateAction,
 } from './index';
 import { getHero } from '../campaign';
-import type { BattleState, Unit } from './types';
+import type { ActionResult, BattleState, Unit } from './types';
 
 beforeAll(() => void useTestCampaign('ishetar'));
 
@@ -53,8 +53,9 @@ describe('Spirit Guardians (D-288, D-289)', () => {
     expect(r.error).toBeNull();
     expect(lyra.mana).toBe(lyra.maxMana - 6);
     expect(s.zones).toHaveLength(1);
-    const around = s.zones[0].tiles.filter((t) => key(t) !== key(lyra));
-    expect(around).toHaveLength(12);
+    const around = s.zones[0].tiles;
+    expect(around).toHaveLength(12); // her own square is not one of them
+    expect(around.some((t) => key(t) === key(lyra))).toBe(false);
     expect(around.every((t) => Math.abs(t.x - 4) + Math.abs(t.y - 3) <= 2)).toBe(true);
   });
 
@@ -333,6 +334,41 @@ describe('Flurry of Blows (D-299, D-300)', () => {
     expect(s.turn?.acted).toBe(true);
   });
 
+  it('the whole Flurry earns at most the action cap (D-207): the blows add up, the 2 Ki count once, a kill is on top', () => {
+    setChapterSource(() => 2); // a hero at the level cap earns no XP, so throw it as a level 4 Vicas who has it equipped
+    try {
+      const cap = tuning().xp.action.cap;
+      const works = tuning().xp.action.works;
+      const ki = 2 * tuning().xp.action.perPoint;
+      const flurryAt = (foe: Unit) => {
+        const vicas = hero('vicas', 3, 3, 4);
+        vicas.abilities.push('flurry-of-blows');
+        vicas.mana = vicas.maxMana = 6;
+        const s = arena([vicas, hero('azrael', 0, 7, 4), foe]);
+        startNextTime(s);
+        return s;
+      };
+      const actionXp = (r: ActionResult) => r.xp.filter((a) => a.unitId === 'vicas' && a.reason === 'action').reduce((n, a) => n + a.amount, 0);
+      const a = mob('a', 4, 3);
+      const s = flurryAt(a);
+      // blow 1: a hit and 2 Ki; blow 2: a hit, with only the cap's last point of room; blow 3: nothing left
+      const r1 = first(s, a, [15, 5, 4]);
+      const r2 = first(s, a, [15, 5, 4]);
+      const r3 = first(s, a, [15, 5, 4]);
+      expect(actionXp(r1)).toBe(works + ki);
+      expect(actionXp(r1) + actionXp(r2) + actionXp(r3)).toBe(cap);
+      expect(actionXp(r3)).toBe(0);
+      // a kill's bonus is on top of the cap
+      const c = mob('c', 4, 3);
+      c.hp = 2;
+      const killing = first(flurryAt(c), c, [15, 9, 9]);
+      expect(killing.xp.some((x) => x.reason === 'kill')).toBe(true);
+      expect(actionXp(killing)).toBe(works + ki);
+    } finally {
+      setChapterSource(() => 1);
+    }
+  });
+
   it('waiting gives up the blows that are left', () => {
     const a = mob('a', 4, 3);
     a.hp = a.maxHp = 90;
@@ -418,7 +454,8 @@ describe('the new monsters\' abilities (D-370, D-373, D-374)', () => {
   });
 
   it('Flame Sphere is Fire Breath under another name', () => {
-    const strip = (a: ReturnType<typeof getAbility>) => ({ ...a, id: '', name: '', description: '' });
+    // the same rules; its own name, words and effect (the art agent drew Flame Sphere its own)
+    const strip = (a: ReturnType<typeof getAbility>) => ({ ...a, id: '', name: '', description: '', fx: '' });
     expect(strip(getAbility('flame-sphere'))).toEqual(strip(getAbility('fire-breath')));
     expect(getAbility('flame-sphere')).toMatchObject({ cost: 6, range: 2, shape: 'cross', roll: 'save', damage: { count: 4, sides: 4 } });
   });

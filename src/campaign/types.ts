@@ -167,6 +167,8 @@ export interface TerrainDef {
 export interface ConditionDef {
   id: string;
   name: string;
+  /** A label short enough for a list's Effect column (at most 9 characters), shown in place of the name there. */
+  shortName?: string;
   kind: 'buff' | 'debuff';
   /** D-043 / power-curve §7.2: a passed save halves a weak condition (min 1) and cancels a strong one. */
   strength: 'weak' | 'strong';

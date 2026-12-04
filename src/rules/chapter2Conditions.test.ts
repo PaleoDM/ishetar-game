@@ -31,7 +31,8 @@ describe('the new conditions are data', () => {
   it('Shielded is Barkskin\'s mechanics under its own name (D-374)', () => {
     const s = getCondition('shielded');
     const b = getCondition('barkskin');
-    expect({ ...s, id: '', name: '', description: '', aiValue: 0 }).toEqual({ ...b, id: '', name: '', description: '', aiValue: 0 });
+    // the same rules; its own name, words and icon (the art agent drew Shielded its own, two shields)
+    expect({ ...s, id: '', name: '', description: '', aiValue: 0, icon: '' }).toEqual({ ...b, id: '', name: '', description: '', aiValue: 0, icon: '' });
     expect(s.name).toBe('Shielded');
     expect(b.name).toBe('Barkskin');
   });

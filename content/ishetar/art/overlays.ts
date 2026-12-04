@@ -3,6 +3,7 @@ import { OverlayKey } from './keys';
 import { C } from '../../../src/art/palette';
 import { TILE_SIZE } from '../../../src/art/keys';
 import { Img, blank, resample, rng, sheetFromFrames, type Palette } from '../../../src/art/pixel';
+import spiritGuardiansOverlayData from './sprites/spirit-guardians-overlay.json';
 
 /**
  * PLACEHOLDER ZONE OVERLAYS (D-092 method): the slice's thorn tufts (content/slice/art/overlays.ts), recoloured per zone.
@@ -58,7 +59,18 @@ const ZONE_PALS: Record<string, Palette> = {
   'black-tentacles': { o: 0x180830, a: 0x402068, A: 0x683898, B: 0x9060c8, t: 0xc8a0f0 },
 };
 
+/**
+ * SPIRIT GUARDIANS' OVERLAY (D-289, first draft approved by default, D-379): two small gold spirits circling on each square of the aura,
+ * a 24x24 drawing exported by tools/art-fx. The export has two frames; the zone draws the first (one still tile, like every overlay).
+ */
+export const spiritGuardiansOverlay = (): { img: Img; pal: Palette } => ({
+  img: new Img(TILE_SIZE, TILE_SIZE, [...spiritGuardiansOverlayData.frames['0'].join('')]),
+  pal: Object.fromEntries(Object.entries(spiritGuardiansOverlayData.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)])),
+});
+
 export function generateOverlays(scene: Phaser.Scene): void {
+  const sg = spiritGuardiansOverlay();
+  sheetFromFrames(scene, OverlayKey.of('spirit-guardians'), [sg.img], sg.pal, TILE_SIZE, TILE_SIZE);
   const t = resample(thorns(), TILE_SIZE, TILE_SIZE);
   for (const [id, pal] of Object.entries(ZONE_PALS)) sheetFromFrames(scene, OverlayKey.of(id), [t], pal, TILE_SIZE, TILE_SIZE);
 }

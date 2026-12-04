@@ -212,6 +212,8 @@ export const IconKey = {
   slowed: 'icon-slowed', burning: 'icon-burning', guarded: 'icon-guarded', held: 'icon-held', rooted: 'icon-rooted', asleep: 'icon-asleep',
   exposed: 'icon-exposed', hidden: 'icon-hidden', poisoned: 'icon-poisoned', blessed: 'icon-blessed',
   frail: 'icon-frail', 'bear-form': 'icon-bear-form', purity: 'icon-purity', blinking: 'icon-blinking', winged: 'icon-winged',
+  // Chapter 2's six (sprites/<id>-icon.json, from tools/art-icons)
+  spored: 'icon-spored', mending: 'icon-mending', snared: 'icon-snared', fear: 'icon-fear', shielded: 'icon-shielded', 'uncanny-dodge': 'icon-uncanny-dodge',
 } as const;
 
 /** Zone overlays (overlays.ts, placeholder): overlay-<zone id>, one tile (24x24). */

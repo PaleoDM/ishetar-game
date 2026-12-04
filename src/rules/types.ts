@@ -134,6 +134,8 @@ export interface TurnState {
   extra?: boolean;
   /** A Flurry of Blows in progress (D-300): the blows still to land. The unit may not move, and may only strike on or end it. */
   flurry?: { abilityId: string; left: number };
+  /** Action XP the blows of the current Flurry have earned so far (D-207: one action earns at most `xp.action.cap`, kill bonuses aside). */
+  flurryXp?: number;
 }
 
 export interface Assist {

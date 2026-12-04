@@ -31,12 +31,12 @@ export function rollZoneTurns(rng: Rng, zone: { turns: number; turnsDice?: DiceS
   return { turns: Math.max(1, r.total), roll: { dice: zone.turnsDice, rolls: r.rolls, total: r.total } };
 }
 
-/** Every tile within `radius` steps of `center` (a diamond), clipped to the map: the area of a zone that follows its caster. */
+/** Every tile within `radius` steps of `center`, not counting `center` itself (a diamond), clipped to the map: the area of a zone that follows its caster. */
 export function diamondTiles(s: { width: number; height: number }, center: Point, radius: number): Point[] {
   const out: Point[] = [];
   for (let dy = -radius; dy <= radius; dy++)
     for (let dx = -radius; dx <= radius; dx++) {
-      if (Math.abs(dx) + Math.abs(dy) > radius) continue;
+      if ((dx === 0 && dy === 0) || Math.abs(dx) + Math.abs(dy) > radius) continue;
       const x = center.x + dx;
       const y = center.y + dy;
       if (x >= 0 && y >= 0 && x < s.width && y < s.height) out.push({ x, y });

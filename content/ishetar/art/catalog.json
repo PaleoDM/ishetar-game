@@ -392,7 +392,6 @@
         "top": 42
       },
       "placeholder": [
-        "battle",
         "face"
       ]
     },
@@ -406,7 +405,6 @@
         "top": 42
       },
       "placeholder": [
-        "battle",
         "face"
       ]
     },
@@ -420,7 +418,6 @@
         "top": 42
       },
       "placeholder": [
-        "battle",
         "face"
       ]
     },
@@ -1441,6 +1438,123 @@
     },
     "villager-male": {
       "map": "map-villager-male"
+    },
+    "skeleton-soldier": {
+      "map": "map-skeleton-soldier",
+      "battle": "bat-skeleton-soldier",
+      "face": "face-skeleton-soldier",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "face"
+      ]
+    },
+    "skeleton-archer": {
+      "map": "map-skeleton-archer",
+      "battle": "bat-skeleton-archer",
+      "face": "face-skeleton-archer",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "face"
+      ]
+    },
+    "zombie": {
+      "map": "map-zombie",
+      "battle": "bat-zombie",
+      "face": "face-zombie",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "face"
+      ]
+    },
+    "restless-spirit": {
+      "map": "map-restless-spirit",
+      "battle": "bat-restless-spirit",
+      "face": "face-restless-spirit",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "face"
+      ]
+    },
+    "mocking-reflection": {
+      "map": "map-mocking-reflection",
+      "battle": "bat-mocking-reflection",
+      "face": "face-mocking-reflection",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "face"
+      ]
+    },
+    "wraith": {
+      "map": "map-wraith",
+      "battle": "bat-wraith",
+      "face": "face-wraith",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "face"
+      ]
+    },
+    "shieldbearer": {
+      "map": "map-shieldbearer",
+      "battle": "bat-shieldbearer",
+      "face": "face-shieldbearer",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "face"
+      ]
+    },
+    "torchbearer": {
+      "map": "map-torchbearer",
+      "battle": "bat-torchbearer",
+      "face": "face-torchbearer",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "face"
+      ]
+    },
+    "erinyes": {
+      "map": "map-erinyes",
+      "battle": "bat-erinyes",
+      "face": "face-erinyes",
+      "body": {
+        "x": 49,
+        "y": 72,
+        "top": 42
+      },
+      "placeholder": [
+        "face"
+      ]
     }
   },
   "objects": {
@@ -1708,6 +1822,30 @@
     "burst": {
       "key": "fx-burst",
       "size": 48
+    },
+    "spirit-guardians": {
+      "key": "fx-spirit-guardians",
+      "size": 48
+    },
+    "flame-sphere": {
+      "key": "fx-flame-sphere",
+      "size": 48
+    },
+    "paralyzing-tongue": {
+      "key": "fx-paralyzing-tongue",
+      "size": 48
+    },
+    "spore-shot": {
+      "key": "fx-spore-shot",
+      "size": 32
+    },
+    "thorn-whip": {
+      "key": "fx-thorn-whip",
+      "size": 48
+    },
+    "fear": {
+      "key": "fx-fear",
+      "size": 48
     }
   },
   "icons": {
@@ -1725,14 +1863,21 @@
     "bear-form": "icon-bear-form",
     "purity": "icon-purity",
     "blinking": "icon-blinking",
-    "winged": "icon-winged"
+    "winged": "icon-winged",
+    "spored": "icon-spored",
+    "mending": "icon-mending",
+    "snared": "icon-snared",
+    "fear": "icon-fear",
+    "shielded": "icon-shielded",
+    "uncanny-dodge": "icon-uncanny-dodge"
   },
   "overlays": {
     "thorns": "overlay-thorns",
     "darkness": "overlay-darkness",
     "hunger-of-hadar": "overlay-hunger-of-hadar",
     "dawn": "overlay-dawn",
-    "black-tentacles": "overlay-black-tentacles"
+    "black-tentacles": "overlay-black-tentacles",
+    "spirit-guardians": "overlay-spirit-guardians"
   },
   "illustrations": {
     "title-logo": "title-logo",

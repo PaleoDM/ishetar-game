@@ -237,9 +237,17 @@ function shortEffect(a: AbilityDef, c: Campaign, o: CardOptions): string {
   if (dmg) return words(c, 'card.short.damage', { dice: showDice(dmg.dice) });
   const heal = healAt(a, o);
   if (heal) return words(c, 'card.short.heal', { dice: showDice(heal.dice) });
-  if (a.condition) return c.conditions[a.condition.id]?.name ?? a.condition.id;
+  if (a.condition) {
+    const cd = c.conditions[a.condition.id];
+    return cd?.shortName ?? cd?.name ?? a.condition.id;
+  }
   if (a.cleanse) return words(c, 'card.short.cleanse');
-  if (a.zone) return c.zones[a.zone.id]?.name ?? a.zone.id;
+  if (a.zone) {
+    // A zone shows what it does to whoever it catches ("2d6 dmg"), the way a damage spell shows its dice; one with no damage shows its name.
+    const z = c.zones[a.zone.id];
+    const hurt = z?.damageAtTurnStart ?? z?.damageOnEnter;
+    return hurt ? words(c, 'card.short.damage', { dice: showDice(hurt) }) : (z?.name ?? a.zone.id);
+  }
   return '';
 }
 

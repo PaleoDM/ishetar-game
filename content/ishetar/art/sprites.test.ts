@@ -116,9 +116,10 @@ describe('ishetar monster map sprites (drafts, 2026-11-28)', () => {
 });
 
 describe('ishetar monster attack-scene sprites (Q-20)', () => {
-  it('wires the Chapter 1 monsters (the user-approved ch1_* sprites, Q-33), and lists only their face (and portrait) as stand-ins', () => {
+  it('wires the Chapter 1 monsters (the user-approved ch1_* sprites, Q-33) and Chapter 2\'s twelve (the art agent\'s first drafts, D-379), and lists only their face (and portrait) as stand-ins', () => {
     // and the training dummies (D-240), all their own art
-    expect([...MONSTER_BATTLE_IDS].sort()).toEqual(['death-dog', 'divine-wisp', 'divine-wisp-dark', 'hellhound', 'imp', 'lemure', 'ogre', 'ogre-crossbow', 'ogre-mage', 'spined-devil', 'training-dummy-bow', 'training-dummy-hat', 'training-dummy-sword', 'vessan']);
+    const chapter2 = ['erinyes', 'ghast', 'ghoul', 'lieutenant', 'mocking-reflection', 'restless-spirit', 'shieldbearer', 'skeleton-archer', 'skeleton-soldier', 'torchbearer', 'wraith', 'zombie'];
+    expect([...MONSTER_BATTLE_IDS].sort()).toEqual(['death-dog', 'divine-wisp', 'divine-wisp-dark', ...chapter2, 'hellhound', 'imp', 'lemure', 'ogre', 'ogre-crossbow', 'ogre-mage', 'spined-devil', 'training-dummy-bow', 'training-dummy-hat', 'training-dummy-sword', 'vessan'].sort());
     for (const id of MONSTER_BATTLE_IDS) {
       const c = chars[id];
       expect(c.battle, id).toBe(`bat-${id}`);

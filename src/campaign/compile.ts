@@ -367,6 +367,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       id, name: c.name, kind: c.kind, strength: c.strength, icon: c.icon, magnitude: c.magnitude, shifts: c.shifts,
       aiValue: c.aiValue, description: c.description,
     };
+    if (c.shortName) def.shortName = c.shortName;
     if (c.skipsTurn) def.skipsTurn = true;
     if (c.endsOnDamage) def.endsOnDamage = true;
     if (c.endsOnAttack) def.endsOnAttack = true;
