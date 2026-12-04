@@ -64,7 +64,7 @@ describe('ishetar townsfolk map sprites (D-154 to D-161, Q-24)', () => {
     expect([...NPC_MAP_IDS].sort()).toEqual(['baker', 'gertrude', 'guard', 'hrothgar', 'kareth', 'meris', 'pinto', 'quetzi', 'rowena', 'sombra', 'thorny', 'vegepygmy-boy', 'vegepygmy-girl', 'vegepygmy-man', 'vegepygmy-woman', 'vespa', 'villager-male', 'young-boy', 'young-girl']);
     for (const id of NPC_MAP_IDS) {
       expect(chars[id].map, id).toBe(`map-${id}`);
-      expect(chars[id].placeholder, id).toEqual(['rowena', 'meris', 'sombra', 'villager-male', 'hrothgar', 'quetzi', 'vespa', 'thorny', 'vegepygmy-boy', 'vegepygmy-girl', 'vegepygmy-man', 'vegepygmy-woman'].includes(id) ? undefined : ['portrait']); // the Villager Male (Q-33) is Dalrick's Shrine prop: a map sprite only; Meris's and Sombra's hand-drawn portraits are wired (D-191), and Hrothgar's and Quetzi's hand-drawn stand-ins (2026-11-29)
+      expect(chars[id].placeholder, id).toEqual(['rowena', 'meris', 'sombra', 'villager-male', 'hrothgar', 'quetzi', 'vespa', 'kareth', 'pinto', 'thorny', 'vegepygmy-boy', 'vegepygmy-girl', 'vegepygmy-man', 'vegepygmy-woman'].includes(id) ? undefined : ['portrait']); // the Villager Male (Q-33) is Dalrick's Shrine prop: a map sprite only; Meris's and Sombra's hand-drawn portraits are wired (D-191), and Hrothgar's and Quetzi's hand-drawn stand-ins (2026-11-29)
     }
   });
 

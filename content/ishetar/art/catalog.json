@@ -432,23 +432,16 @@
         "top": 42
       },
       "placeholder": [
-        "face",
-        "portrait"
+        "face"
       ]
     },
     "pinto": {
       "map": "map-pinto",
-      "portrait": "face-pinto-lg",
-      "placeholder": [
-        "portrait"
-      ]
+      "portrait": "face-pinto-lg"
     },
     "kareth": {
       "map": "map-kareth",
-      "portrait": "face-kareth-lg",
-      "placeholder": [
-        "portrait"
-      ]
+      "portrait": "face-kareth-lg"
     },
     "sproutling": {
       "map": "map-sproutling",

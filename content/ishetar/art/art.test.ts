@@ -143,7 +143,7 @@ describe('approved portraits (Q-21, D-205)', () => {
   const all = import.meta.glob<Portrait>('./sprites/*-portrait.json', { eager: true, import: 'default' });
   const files = Object.keys(all).map((k) => k.replace('./sprites/', ''));
   const load = (f: string) => all[`./sprites/${f}`];
-  const STILLS = ['lyra', 'azrael', 'rooker', 'thump', 'vicas', 'miss-tibbets', 'rowena', 'sombra', 'meris', 'vessan', 'hrothgar', 'quetzi', 'vespa'];
+  const STILLS = ['lyra', 'azrael', 'rooker', 'thump', 'vicas', 'miss-tibbets', 'rowena', 'sombra', 'meris', 'vessan', 'hrothgar', 'quetzi', 'vespa', 'kareth', 'sprigg', 'pinto'];
 
   it('every portrait is exactly 48x64 with a neutral frame, keyed over its palette or full-colour; talking and closed are optional but come as a pair', () => {
     expect(files.map((f) => load(f).id).sort()).toEqual([...APPROVED_PORTRAIT_IDS].sort());
@@ -165,7 +165,7 @@ describe('approved portraits (Q-21, D-205)', () => {
     }
   });
 
-  it('the five heroes and the eight NPCs ship one full-colour still frame (D-205, D-242), so no portrait animates', () => {
+  it('the five heroes and the eleven NPCs ship one full-colour still frame (D-205, D-242, D-245), so no portrait animates', () => {
     for (const id of STILLS) {
       const d = load(`${id}-portrait.json`);
       expect(Object.keys(d.frames), id).toEqual(['neutral']);

@@ -15,6 +15,9 @@ import hrothgarPortrait from './sprites/hrothgar-portrait.json';
 import quetziPortrait from './sprites/quetzi-portrait.json';
 import vespaPortrait from './sprites/vespa-portrait.json';
 import tibbetsPortrait from './sprites/miss-tibbets-portrait.json';
+import karethPortrait from './sprites/kareth-portrait.json';
+import spriggPortrait from './sprites/sprigg-portrait.json';
+import pintoPortrait from './sprites/pinto-portrait.json';
 
 /**
  * PORTRAITS. MISS TIBBETS hosts save select (D-081) with a bust, not a sprite (D-085), sized for the
@@ -338,7 +341,7 @@ interface PortraitData {
   /** `talking` and `closed` are optional (D-205): the five heroes ship one still frame, and a portrait without them is simply never animated. */
   frames: { neutral: string[]; talking?: string[]; closed?: string[] };
 }
-const PORTRAITS: readonly PortraitData[] = [lyraPortrait, azraelPortrait, rookerPortrait, thumpPortrait, vicasPortrait, tibbetsPortrait, rowenaPortrait, merisPortrait, vessanPortrait, sombraPortrait, hrothgarPortrait, quetziPortrait, vespaPortrait];
+const PORTRAITS: readonly PortraitData[] = [lyraPortrait, azraelPortrait, rookerPortrait, thumpPortrait, vicasPortrait, tibbetsPortrait, rowenaPortrait, merisPortrait, vessanPortrait, sombraPortrait, hrothgarPortrait, quetziPortrait, vespaPortrait, karethPortrait, spriggPortrait, pintoPortrait];
 
 /** The art ids whose portrait is the approved one. */
 export const APPROVED_PORTRAIT_IDS: readonly string[] = PORTRAITS.map((p) => p.id);

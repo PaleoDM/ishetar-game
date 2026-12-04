@@ -391,10 +391,10 @@ describe('Pinto in the village and in Ishetar, with the solid wagon', () => {
     expect(cut).toEqual([]);
   });
 
-  it('both Pinto and the wagon wear their approved map sprites (D-245), only the portrait is a stand-in', () => {
+  it('both Pinto and the wagon wear their approved map sprites, and Pinto and Kareth their portraits (D-245)', () => {
     expect(catalog.characters.pinto.map).toBe('map-pinto');
-    expect(catalog.characters.pinto.placeholder).toEqual(['portrait']);
-    expect(catalog.characters.kareth.placeholder).toEqual(['portrait']);
+    expect(catalog.characters.pinto.placeholder).toBeUndefined();
+    expect(catalog.characters.kareth.placeholder).toBeUndefined();
     for (const id of ['vegepygmy-man', 'vegepygmy-woman', 'vegepygmy-boy', 'vegepygmy-girl', 'thorny']) expect(catalog.characters[id].placeholder, id).toBeUndefined();
   });
 });

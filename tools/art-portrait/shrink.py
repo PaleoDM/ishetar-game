@@ -1,4 +1,4 @@
-"""The thirteen portraits (the five heroes, D-205; eight NPCs, D-242; 2026-12-01): straight shrinks of the user's own paintings, every colour kept.
+"""The sixteen portraits (the five heroes, D-205; eight NPCs, D-242; 2026-12-01; Kareth, Sprigg and Pinto, D-245, 2026-12-04): straight shrinks of the user's own paintings, every colour kept.
 
     python3 -I shrink.py        # writes content/ishetar/art/sprites/<id>-portrait.json for each hero in CUTS
 
@@ -41,6 +41,11 @@ CUTS = {
     "hrothgar": ("hrothgar.jpeg", (226, 104, 786, 851), LOCAL),
     "quetzi": ("quetzi.jpeg", (178, 132, 738, 879), LOCAL),
     "vespa": ("vespa.jpeg", (259, 99, 859, 899), LOCAL),
+    # Chapter 2's three (D-245's cuts, 2026-12-01; the paintings back in Downloads 2026-12-04). Kareth's picture is twice the size D-245
+    # measured (1000x673, not 512x344), so his cut (258, 25, 438, 265) is scaled by 1000/512.
+    "kareth": ("kareth.webp", (504, 49, 855, 518), LOCAL),
+    "sprigg": ("sprigg.jpeg", (180, 0, 900, 960), LOCAL),
+    "pinto": ("pinto.png", (156, 116, 716, 863), LOCAL),
 }
 
 
