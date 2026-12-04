@@ -17,5 +17,9 @@ The Red Vale's attack-scene backdrops, first drafts (the art conveyor's item 5; 
 | `red-vale` | Fight 1, the ambush at Kareth Varn's place | The vale floor, braided channels of the rust bog, dead trees and scrub, the crater's fluted wall with the pines on its rim | 33 |
 | `helm-pool` | The Helm-Faced Pool | Still dark pools ringed by boulders in the basin, mist on the water, green brush at the corners, the crater's wall hazed farther off | 33 |
 | `hollow` | The Breached Hollow | The crater's cliff close behind, low ridges of boulders, the ruined farmhouse's standing gable with the smaller ruin's stubs and the broken fence, the trail from the breach to its door, torches | 33 |
+| `braided-spear` | The Braided Spear | Open olive ground crossed by the two dry rust streaks, the tattered red banner on its pole, a fallen shield and sword, brush at the corners | 36 |
+| `great-pike` | Kareth Varn's map, fight 5 | The crater's back wall close behind, the field of broken lances with rags of pennon, dead weeds, the rust's streak | 31 |
+
+The Great Pike backdrop leaves out the pike and Kareth. Whether he hangs there during fight 5 is the story's to say.
 
 Nothing of the story goes in beyond what the battle maps already show.

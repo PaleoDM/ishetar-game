@@ -568,6 +568,112 @@ def trail(c, pts, widths):
             c.px(round(x), y, "l")
 
 
+# The Braided Spear's tattered red banner on its pole (the map's warBanner, after the overworld icon): the crossbar,
+# the cloth lit on its left and shaded on its right, torn through and ragged at the foot, the pole on down to the earth
+BANNER = [
+    "......u.......",
+    "uuuuuuuuuttttt",
+    ".AAAAAuzzzzzy.",
+    ".AAAAAAzzzzzy.",
+    ".AAyAAAzzzzzy.",
+    ".AAAyAAzzyzzy.",
+    ".AAAAAAzzzzzy.",
+    ".AAAAAAzzzzy..",
+    ".AAA.AAzzzzzy.",
+    ".AAAAAAzz.zzy.",
+    ".AAAAAAzzzzzy.",
+    ".AA.AAAzzz.y..",
+    ".A..AAuzz..y..",
+    ".A...Aut.z....",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    "......ut......",
+    ".....uutt.....",
+    "...))))))))...",
+]
+# the battle's leavings lying in the grass: a round shield face up (its boss lit), a sword
+SHIELD_FLAT = [
+    "..-===-..",
+    ".=^^@@==.",
+    "-=^@~@==-",
+    ".-==@==-.",
+    "..)))))..",
+]
+SWORD_FLAT = [
+    ".t.......",
+    "tit~~~~^^",
+    ".t...))))",
+]
+
+
+def streak(c, far, near, wf, wn):
+    """A dry rust streak across the floor (the Spear's: a stain on the earth, not bog): a band whose centre runs from
+    `far` to `near`, placed by hand, `wf` wide far off and `wn` near; the stain mottled with rust in its middle,
+    its edges bleeding into the olive."""
+    (x0, y0), (x1, y1) = far, near
+    for y in range(y0, y1 + 1):
+        t = (y - y0) / max(1, y1 - y0)
+        cx = x0 + (x1 - x0) * t
+        w = wf + (wn - wf) * t
+        l, r = round(cx - w / 2), round(cx + w / 2)
+        for x in range(l - 2, r + 3):
+            u = (x - l) / max(1, r - l)
+            if x < l or x > r:
+                if bayer(x, y) < 0.35:
+                    c.px(x, y, '"', where=(",", "'", "/", "}"))
+                continue
+            k = '"'
+            if 0.25 < u < 0.75 and bayer(x, y) < 0.45:
+                k = "|"
+            c.px(x, y, k, where=(",", "'", "/", "}", '"', "|"))
+
+
+# The Great Pike's field of broken cavalry lances (the map's fieldLances): (foot x, foot y, lean, length, rag),
+# placed by hand; each a shaft stuck in the earth at a slant, splintered at its top, some with a rag of pennon
+LANCES = [
+    (20, 76, -5, 13, True), (34, 72, 3, 10, False), (52, 79, 6, 15, False), (64, 70, -2, 8, True),
+    (84, 82, -7, 17, False), (98, 74, 4, 11, True), (150, 78, 5, 14, False), (166, 71, -3, 9, False),
+    (180, 84, 8, 18, True), (196, 75, -4, 12, False), (214, 81, 6, 15, True), (232, 73, 2, 10, False),
+    (246, 86, -6, 19, False), (8, 92, 5, 20, False), (120, 70, -2, 7, False), (136, 76, 3, 10, True),
+    (110, 80, -4, 13, False), (44, 88, 4, 16, True), (204, 90, -5, 17, False), (74, 68, 2, 8, False),
+    (226, 68, -2, 8, True),
+]
+
+
+def lances(c, items=LANCES):
+    for fx, fy, lean, n, rag in items:
+        tx, ty = fx + lean, fy - n
+        line(c, [(fx, fy), (tx, ty)], "u")
+        line(c, [(fx + 1, fy), (tx + 1, ty)], "t")
+        c.px(tx, ty - 1, "w")
+        c.px(tx + (1 if lean > 0 else -1), ty, "w")
+        c.px(fx - 1, fy + 1, ")")
+        c.px(fx, fy + 1, ")")
+        c.px(fx + 1, fy + 1, ")")
+        if rag:
+            d = 1 if lean >= 0 else -1
+            for i, (dx, dy) in enumerate(((1, 2), (2, 2), (3, 3), (1, 3), (2, 3), (1, 4), (3, 4))):
+                c.px(tx + d * dx - (lean * (dy + 2)) // max(1, n), ty + dy, "A" if i < 3 else "z")
+
+
+# dead weeds gone to seed round the pike's foot: bleached heads on dry stalks
+WEEDS = [
+    "w.x..w",
+    "}.}.}.",
+    ".}}}..",
+]
+
+
 def place(c, items):
     for rows, x, y in items:
         stamp(c, rows, x, y)
@@ -724,10 +830,62 @@ def hollow():
     return c, ground(11, trail=(124, 138, 118, 150))
 
 
+def braided_spear():
+    """The Braided Spear: an old battlefield of open olive ground, the two dry rust streaks crossing it, the
+    tattered red banner on its pole, a fallen shield and sword in the grass, brush at the corners and a boulder; the
+    crater's wall behind with the pines on its rim."""
+    c = Canvas(W, H)
+    sky(c)
+    top = [(x, y + 4) for x, y in WALL]
+    wall(c, top=top)
+    pines(c, top=top)
+    floor(c, seed=6)
+    streak(c, (34, 62), (150, 112), 4, 26)
+    streak(c, (232, 63), (-10, 100), 3, 18)
+    place(c, [
+        (TREE_FAR, 60, 58), (flip(TREE_FAR), 200, 60),
+        (green(SCRUB_L), 222, 66), (green(SCRUB_M), 240, 72), (green(SCRUB_M), 2, 98), (SCRUB_M, 170, 98),
+        (SCRUB_S, 96, 70), (SCRUB_S, 30, 82), (SCRUB_S, 186, 78),
+        (ROCK_L, 14, 76), (ROCK_S, 206, 88),
+        (SHIELD_FLAT, 150, 86), (SWORD_FLAT, 74, 92), (SHIELD_FLAT, 44, 70), (SWORD_FLAT, 186, 70),
+        (BANNER, 116, 60),
+    ])
+    return c, ground(13, stain=((142, 168),))
+
+
+# the back wall is the Hollow's buttresses, mirrored
+PIKE_GULLIES = sorted((W - xt, W - xb) for xt, xb in HOLLOW_GULLIES)
+
+
+def great_pike():
+    """Kareth Varn's map, fight 5: the crater's back wall close behind, the field of broken lances stuck in the
+    earth with rags of pennon, the ground blighted to dead weeds, the rust's streak bleeding from the far end, dead
+    trees and boulders. The pike and Kareth are left out: whether he hangs there in the fight is the story's to say."""
+    c = Canvas(W, H)
+    sky(c, [0, 10, 20, 30, 46])
+    top = [(x, max(8, y - 6)) for x, y in WALL]
+    foot = [(x, y + 2) for x, y in FOOT]
+    wall(c, top=top, foot=foot, gullies=PIKE_GULLIES, ledges=HOLLOW_LEDGES)
+    floor(c, [60, 66, 76, 90, 112], seed=8)
+    streak(c, (128, 63), (232, 98), 4, 14)
+    lances(c)
+    place(c, [
+        (WEEDS, 90, 66), (WEEDS, 120, 64), (WEEDS, 146, 68), (WEEDS, 170, 64), (WEEDS, 104, 72), (WEEDS, 60, 86),
+        (WEEDS, 200, 92), (WEEDS, 26, 100),
+        (TREE_MID, 36, 58), (flip(TREE_NEAR), 220, 76),
+        (ROCK_M, 72, 90), (ROCK_L, 190, 100), (ROCK_S, 140, 84),
+        (SHIELD_FLAT, 106, 96), (SWORD_FLAT, 160, 92),
+        (SCRUB_S, 244, 66), (SCRUB_M, 4, 74),
+    ])
+    return c, ground(17)
+
+
 BACKDROPS = {
     "red-vale": red_vale,
     "helm-pool": helm_pool,
     "hollow": hollow,
+    "braided-spear": braided_spear,
+    "great-pike": great_pike,
 }
 NOTES = {
     "red-vale": "fight 1, the ambush at Kareth Varn's place: the vale floor, braided channels of the rust bog, dead "
@@ -737,6 +895,10 @@ NOTES = {
     "hollow": "the Breached Hollow: the crater's cliff close behind, low ridges of boulders, the ruined farmhouse's "
               "standing gable with the smaller ruin's stubs and the broken fence, the trail from the breach to its "
               "door, torches",
+    "braided-spear": "the Braided Spear: open olive ground crossed by the two dry rust streaks, the tattered red banner "
+                     "on its pole, a fallen shield and sword, brush at the corners",
+    "great-pike": "Kareth Varn's map, fight 5: the crater's back wall close behind, the field of broken lances with "
+                  "rags of pennon, dead weeds, the rust's streak; the pike and Kareth left out",
 }
 
 
