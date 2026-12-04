@@ -16,12 +16,12 @@ const act = (hero: string, ability: string) => new StoryRunner(host()).runAction
 
 beforeAll(() => {
   const files = testCampaignFiles('ishetar');
-  // A test-only learnset: the real heroes stop at level 3 in Chapter 1 (D-208), so give Azrael two later abilities from
-  // the library to exercise a full loadout. This is a fixture, not game content.
+  // A test-only learnset: Chapter 1's heroes stop at level 3 (D-208) and Chapter 2's first new ability comes at level 5 (D-279), so swap Azrael's real level-5
+  // row for two later abilities from the library to exercise a full loadout. This is a fixture, not game content.
   // The game stops at level 4 (D-237), so the fixture also gives Azrael two test-only levels to learn them at.
   const az = files['heroes/azrael.json'] as { learnset: { level: number; ability: string }[]; growth: number[][] };
   az.growth = [...az.growth, az.growth[3], az.growth[3]];
-  az.learnset = [...az.learnset, { level: 5, ability: 'eldritch-blast' }, { level: 6, ability: 'shatter' }];
+  az.learnset = [...az.learnset.filter((l) => l.level < 5), { level: 5, ability: 'eldritch-blast' }, { level: 6, ability: 'shatter' }];
   const r = compileCampaign('ishetar', files, files['art/catalog.json']);
   expect(r.errors).toEqual([]);
   c = r.campaign ?? ({ ...r.building!, manifest: { ...r.building!.manifest, start: r.building!.manifest.start!, defeatSpot: r.building!.manifest.defeatSpot! } } as Campaign);

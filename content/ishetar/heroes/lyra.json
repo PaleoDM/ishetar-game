@@ -65,6 +65,10 @@
     {
       "level": 3,
       "ability": "restoration"
+    },
+    {
+      "level": 5,
+      "ability": "spirit-guardians"
     }
   ]
 }

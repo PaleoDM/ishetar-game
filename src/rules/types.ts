@@ -132,6 +132,8 @@ export interface TurnState {
   actions: number;
   /** True on a unit's later turn in the same round (the `extra-turn` trait): conditions, burns and zones do not tick again. */
   extra?: boolean;
+  /** A Flurry of Blows in progress (D-300): the blows still to land. The unit may not move, and may only strike on or end it. */
+  flurry?: { abilityId: string; left: number };
 }
 
 export interface Assist {
@@ -297,6 +299,8 @@ export interface LevelUpInfo {
 }
 
 export interface ActionResult {
+  /** Flurry of Blows: how many blows are still to come after this one (0 or missing: none, the action is over). */
+  flurryLeft?: number;
   ok: boolean;
   error: string | null;
   actorId: string;

@@ -100,10 +100,14 @@ export function previewAreaFrom(s: BattleState, actor: Unit, origin: Point, abil
 }
 
 /** Preview an ability for a unit standing where it is now. Call this as the cursor moves. */
+/** The ability whose effects an action actually plays: a Flurry of Blows plays its blow (Punch); anything else plays itself. */
+const blowOf = (a: AbilityDef): AbilityDef => (a.flurry ? getAbility(a.flurry.ability) : a);
+
 export function previewAbility(s: BattleState, actorId: string, abilityId: string, aim?: Point): AreaPreview {
   const actor = getUnit(s, actorId);
-  const ability = getAbility(abilityId);
-  const gated = gateError(actor, ability, movedThisTurn(s, actor));
+  const outer = getAbility(abilityId);
+  const ability = blowOf(outer);
+  const gated = s.turn?.flurry?.abilityId === outer.id ? null : gateError(actor, outer, movedThisTurn(s, actor));
   if (gated) return { valid: false, error: gated, inRange: false, tiles: [], unitIds: [], enemyIds: [], allyIds: [] };
   return previewAreaFrom(s, actor, actor, ability, aim);
 }
@@ -133,9 +137,9 @@ export function legalAims(s: BattleState, actor: Unit, origin: Point, ability: A
 /** Legal aim tiles for the actor's current position. */
 export function validTargets(s: BattleState, actorId: string, abilityId: string): Point[] {
   const actor = getUnit(s, actorId);
-  const ability = getAbility(abilityId);
-  if (gateError(actor, ability, movedThisTurn(s, actor))) return [];
-  return legalAims(s, actor, actor, ability);
+  const outer = getAbility(abilityId);
+  if (s.turn?.flurry?.abilityId !== outer.id && gateError(actor, outer, movedThisTurn(s, actor))) return [];
+  return legalAims(s, actor, actor, blowOf(outer));
 }
 
 // ---- cleanse ----------------------------------------------------------------------
@@ -167,15 +171,21 @@ export function validateAction(s: BattleState, actorId: string, action: Action):
   if (s.outcome !== 'ongoing') return 'the battle is over';
   if (actor.knockedOut) return `${actor.name} is knocked out`;
   if (s.turn && s.turn.unitId !== actorId) return `it is not ${actor.name}'s turn`;
-  if (s.turn?.acted) return `${actor.name} already acted this turn`;
+  if (s.turn?.acted && !s.turn.flurry) return `${actor.name} already acted this turn`;
   if (action.type === 'wait') return null;
+  if (s.turn?.flurry) {
+    // Mid-Flurry: the only thing to do is the next blow (or give the rest up by waiting).
+    if (action.type !== 'ability' || action.abilityId !== s.turn.flurry.abilityId) return 'flurry-in-progress';
+    const p = previewAreaFrom(s, actor, actor, blowOf(getAbility(action.abilityId)), action.target);
+    return p.valid ? null : p.error;
+  }
   if (action.type === 'ability') {
     const ability = getAbility(action.abilityId);
     if (!actor.abilities.includes(ability.id)) return `${actor.name} does not know ${ability.name}`;
     const gated = gateError(actor, ability, movedThisTurn(s, actor));
     if (gated) return gated;
     if (actor.mana < ability.cost) return `not enough Mana for ${ability.name}`;
-    const p = previewAreaFrom(s, actor, actor, ability, action.target);
+    const p = previewAreaFrom(s, actor, actor, blowOf(ability), action.target);
     return p.valid ? null : p.error;
   }
   const item = getItem(action.itemId);
@@ -294,15 +304,28 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
   if (err || !actor) return failure(s, actor, actorId, action, err ?? 'unknown unit');
 
   if (action.type === 'wait') {
-    if (s.turn && s.turn.unitId === actorId) s.turn.acted = true;
+    if (s.turn && s.turn.unitId === actorId) {
+      s.turn.acted = true;
+      delete s.turn.flurry; // the rest of a Flurry is given up
+    }
     return { ...failure(s, actor, actorId, action, ''), ok: true, error: null, summary: `${actor.name} waits.` };
   }
   if (action.type === 'item') return resolveItem(s, actor, action, rng);
 
-  const ability = getAbility(action.abilityId);
+  const outer = getAbility(action.abilityId);
+  // A Flurry of Blows (D-300) plays its blow's effects. The first blow pays and uses the action; the later ones are free.
+  const continuing = !!outer.flurry && s.turn?.unitId === actorId && s.turn.flurry?.abilityId === outer.id;
+  const ability = blowOf(outer);
+  const paid = continuing ? 0 : outer.cost;
   const preview = previewAreaFrom(s, actor, actor, ability, action.target);
-  actor.mana -= ability.cost;
-  spendAction(s, actor);
+  actor.mana -= paid;
+  if (!continuing) spendAction(s, actor);
+  let flurryLeft = 0;
+  if (outer.flurry && s.turn?.unitId === actorId) {
+    flurryLeft = (continuing ? (s.turn.flurry as { left: number }).left : outer.flurry.blows) - 1;
+    if (flurryLeft > 0) s.turn.flurry = { abilityId: outer.id, left: flurryLeft };
+    else delete s.turn.flurry;
+  }
 
   const isHero = actor.side === 'hero';
   const activeId = s.turn?.unitId ?? null;
@@ -315,8 +338,8 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     targets: [],
     workedLabel: ability.verb === 'damage' ? 'hit' : ability.verb === 'debuff' ? 'debuff' : ability.verb === 'heal' ? 'heal' : 'buff',
     failedLabel: ability.roll === 'attack' ? 'miss' : 'resisted',
-    spent: ability.cost,
-    detail: ability.name,
+    spent: paid,
+    detail: outer.name,
   };
   // Ambusher's Ring: +Attack on the first attack each battle. Healer's Pendant: +1 to the first heal.
   const ringTrait = hostile && ability.roll === 'attack' ? freshGear(actor, 'first-attack-bonus') : undefined;
@@ -404,8 +427,9 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
       let cleansed = 0;
       if (ability.cleanse && !u.knockedOut) cleansed = doCleanse(s, actor, u, t, ability.cleanse);
       const took = ability.condition ? landBuff(u, ability.condition, actor.level, activeId === u.id, t, rng) : false;
-      noteSupport(s, actor, u, 'buff', took || cleansed > 0);
-      if (took || cleansed > 0) tally.targets.push({ foe: null, worked: true, affected: true });
+      const placesZone = !!ability.zone && u.id === actor.id; // a zone cast on oneself (Spirit Guardians) is the ability's whole effect
+      noteSupport(s, actor, u, 'buff', took || cleansed > 0 || placesZone);
+      if (took || cleansed > 0 || placesZone) tally.targets.push({ foe: null, worked: true, affected: true });
     }
     targets.push(t);
   }
@@ -438,7 +462,12 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     zonePlaced = { zoneId: zone.zoneId, uid: zone.uid, tiles: zone.tiles, turns: zone.turnsLeft };
   }
 
-  const result = finish(s, actor, action, ability.id, null, ability.fx, ability.roll, ability.name, preview.tiles, targets, ability.cost, tally, newlyDown, userGained, userLost, procs);
+  const result = finish(s, actor, action, outer.id, null, ability.fx, ability.roll, outer.name, preview.tiles, targets, paid, tally, newlyDown, userGained, userLost, procs);
+  if (outer.flurry) {
+    // The rest of the Flurry is lost when nothing is left to hit next to the user (it never moves between blows).
+    if (flurryLeft > 0 && !actor.knockedOut && s.outcome === 'ongoing' && legalAims(s, actor, actor, ability).length === 0 && s.turn) delete s.turn.flurry;
+    result.flurryLeft = s.turn?.flurry?.left ?? 0;
+  }
   if (zonePlaced) {
     const zoneName = getZone(zonePlaced.zoneId).name;
     result.zonePlaced = zonePlaced;

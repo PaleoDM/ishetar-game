@@ -65,6 +65,10 @@
     {
       "level": 3,
       "ability": "poison"
+    },
+    {
+      "level": 5,
+      "ability": "flurry-of-blows"
     }
   ]
 }

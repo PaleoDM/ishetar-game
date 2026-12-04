@@ -301,6 +301,8 @@ export const ZoneSchema = z.strictObject({
   damageAtTurnStart: Dice.optional(),
   save: z.boolean().default(false),
   affects: z.enum(['enemies', 'allies']),
+  /** The zone moves with its caster: it covers every tile within `radius` steps of the caster (Spirit Guardians). */
+  follows: z.strictObject({ radius: z.number().int().positive() }).optional(),
   aiAvoid: z.number().nonnegative().default(0),
   description: z.string().default(''),
 });
@@ -322,6 +324,8 @@ export const AbilitySchema = z.strictObject({
   cleanse: CleanseSchema.optional(),
   zone: z.strictObject({ id: Id, turns: DiceTurns }).optional(),
   bonusDamage: z.array(z.strictObject({ userHas: Id, damage: Dice })).optional(),
+  /** Flurry of Blows: the ability is `blows` uses of another ability, one target picked before each blow, the user not moving between them. */
+  flurry: z.strictObject({ ability: Id, blows: z.number().int().min(2) }).optional(),
   gates: z
     .strictObject({ userLacks: z.array(Id).optional() })
     .default({}),

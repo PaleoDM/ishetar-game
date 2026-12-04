@@ -65,6 +65,10 @@
     {
       "level": 3,
       "ability": "shatter"
+    },
+    {
+      "level": 5,
+      "ability": "fear"
     }
   ]
 }

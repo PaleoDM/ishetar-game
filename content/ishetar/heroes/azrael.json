@@ -65,6 +65,10 @@
     {
       "level": 3,
       "ability": "expose-weakness"
+    },
+    {
+      "level": 5,
+      "ability": "uncanny-dodge"
     }
   ],
   "traits": [

@@ -561,7 +561,11 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     if (this.mode === 'look') return textOf('battle.hint.look');
     if (this.mode === 'menu' && this.commandOpen) return textOf('battle.hint.command');
     if (this.mode === 'move') return textOf('battle.hint.move');
-    if (this.mode === 'aim' && this.pendingAbility) return textOf('battle.hint.aim', { ability: getAbility(this.pendingAbility).name });
+    if (this.mode === 'aim' && this.pendingAbility) {
+      const left = this.state.turn?.flurry?.left;
+      const name = getAbility(this.pendingAbility).name;
+      return left ? textOf('battle.hint.flurry', { ability: name, n: left }) : textOf('battle.hint.aim', { ability: name });
+    }
     if (this.mode === 'itemTarget') return textOf('battle.hint.item');
     return null;
   }
@@ -1498,7 +1502,8 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     this.aimTiles = validTargets(this.state, u.id, def.id);
     this.drawOverlays();
     this.mode = 'aim';
-    this.setHelp(textOf('battle.hint.aim', { ability: def.name }));
+    const left = this.state.turn?.flurry?.left;
+    this.setHelp(left ? textOf('battle.hint.flurry', { ability: def.name, n: left }) : textOf('battle.hint.aim', { ability: def.name }));
     // start on the legal tile that would hit the most enemies, nearest first
     let best = this.aimTiles[0];
     let bestScore = -1;
@@ -1685,7 +1690,12 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
   private cancelCursor(): void {
     if (this.mode === 'look') this.endLook();
     else if (this.mode === 'move') this.openCommand(this.cmdIndex);
-    else if (this.mode === 'aim') {
+    else if (this.mode === 'aim' && this.state.turn?.flurry) {
+      // Mid-Flurry there is no going back to the menu: B gives up the blows that are left.
+      const u = this.heroUnit as Unit;
+      this.clearOverlays();
+      this.runHeroAction(() => this.perform(u.id, { type: 'wait' }), () => undefined);
+    } else if (this.mode === 'aim') {
       this.clearOverlays();
       this.openAbilities();
     } else if (this.mode === 'itemTarget') {
@@ -1741,7 +1751,9 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
       this.syncAll();
       const outcome = checkOutcome(this.state);
       void this.showWaveReports().then(() => {
+        const hero = this.heroUnit;
         if (outcome !== 'ongoing' || this.state.outcome !== 'ongoing') this.endHeroTurn?.();
+        else if (r.flurryLeft && hero && !hero.knockedOut && r.abilityId) this.startAim(getAbility(r.abilityId)); // Flurry of Blows (D-300): pick the next blow's target
         else this.openCommand(0);
       });
     });

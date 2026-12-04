@@ -419,6 +419,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       id, name: z.name, overlay: z.overlay,
       extraMoveCost: z.extraMoveCost, groundOnly: z.groundOnly, save: z.save, affects: z.affects, aiAvoid: z.aiAvoid, description: z.description,
     };
+    if (z.follows) def.follows = { ...z.follows };
     if (z.damageOnEnter) def.damageOnEnter = parseDice(z.damageOnEnter);
     if (z.damageAtTurnStart) def.damageAtTurnStart = parseDice(z.damageAtTurnStart);
     zones[id] = def;
@@ -428,10 +429,11 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
   const abilities: Campaign['abilities'] = {};
   for (const [id, { where, value: a }] of raw.abilities as Map<string, { where: string; value: Raw<typeof AbilitySchema> }>) {
     if (a.fx !== 'none' && !(a.fx in art.fx)) artErr(`${where} fx`, `unknown fx art "${a.fx}"`);
-    if (a.verb === 'damage' && !a.damage) err(where, 'a damage ability needs damage');
+    if (a.verb === 'damage' && !a.damage && !a.flurry) err(where, 'a damage ability needs damage');
+    if (a.flurry) ref('abilities', a.flurry.ability, `${where} flurry`, 'ability');
     if (a.verb === 'heal' && !a.heal) err(where, 'a heal ability needs heal');
     if (a.verb === 'restore' && !a.cleanse) err(where, 'a restore ability needs cleanse');
-    if ((a.verb === 'buff' || a.verb === 'debuff') && !a.condition && !a.cleanse) err(where, `a ${a.verb} ability needs a condition (or a cleanse)`);
+    if ((a.verb === 'buff' || a.verb === 'debuff') && !a.condition && !a.cleanse && !a.zone) err(where, `a ${a.verb} ability needs a condition (or a cleanse, or a zone)`);
     if (a.target === 'self' && a.shape !== 'single') warn(where, `target "self" with shape "${a.shape}" ignores the shape`);
     if (a.zone) ref('zones', a.zone.id, `${where} zone`, 'zone');
     for (const c of a.cleanse?.ids ?? []) ref('conditions', c, `${where} cleanse.ids`, 'condition');
@@ -451,6 +453,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (a.condition) def.condition = rider(a.condition, `${where} condition`);
     if (a.cleanse) def.cleanse = { kinds: a.cleanse.kinds, ...(a.cleanse.ids ? { ids: a.cleanse.ids } : {}) };
     if (a.zone) def.zone = { id: a.zone.id, ...turnsOf(a.zone.turns) };
+    if (a.flurry) def.flurry = { ...a.flurry };
     if (a.bonusDamage) def.bonusDamage = a.bonusDamage.map((b) => ({ userHas: b.userHas, damage: parseDice(b.damage) }));
     abilities[id] = def;
   }

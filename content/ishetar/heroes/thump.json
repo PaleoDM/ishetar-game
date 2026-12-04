@@ -65,6 +65,10 @@
     {
       "level": 3,
       "ability": "entangle"
+    },
+    {
+      "level": 5,
+      "ability": "thorn-whip"
     }
   ]
 }

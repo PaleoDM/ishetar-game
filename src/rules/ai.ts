@@ -1,4 +1,4 @@
-import { type AbilityDef, type AiProfileDef, type AiTierDef, type Point, abilityHeal, getAbility, getCondition, rampAt, tuning } from '../campaign';
+import { type AbilityDef, type AiProfileDef, type AiTierDef, type ConditionRider, type Point, abilityHeal, getAbility, getCondition, rampAt, tuning } from '../campaign';
 import { moveUnit } from './battle';
 import { aimsWithPreview, gateError, resolveAction } from './combat';
 import { avgDice, maxDice, probAtLeast } from './dice';
@@ -7,7 +7,7 @@ import type { Rng } from './rng';
 import { attackOdds, riderTurnsOnSave, saveOdds } from './roll';
 import type { Action, ActionResult, BattleState, Unit } from './types';
 import { zoneDanger } from './zones';
-import { abilityDamage, effectiveStat, hasCondition, isRooted, statShift } from './units';
+import { abilityDamage, effectiveStat, hasCondition, isRooted, statShift, takesHalfDamage } from './units';
 
 export interface AiConsidered {
   abilityId: string | null;
@@ -179,6 +179,18 @@ interface Plan {
   detail: string;
 }
 
+/**
+ * What landing a buff on an ally is worth. Healing over time (Mending: Regrowth, Rekindle) is worth what it will heal, up to the HP the ally is
+ * missing, like a heal, so it is cast when someone is hurt and not at full HP. A defence buff (Barkskin, Shielded) is worth full price on an ally
+ * a foe can reach this turn and little on one nobody threatens. Anything else is worth its `aiValue`.
+ */
+function buffValue(ctx: Ctx, rider: ConditionRider, u: Unit): number {
+  const def = getCondition(rider.id);
+  if (def.hot) return Math.min((rider.magnitude ?? def.magnitude) * rider.turns, u.knockedOut ? 0 : u.maxHp - u.hp);
+  if ((def.shifts.defense ?? 0) > 0) return def.aiValue * (threatAt(ctx, { x: u.x, y: u.y }) > 0 ? 1.5 : 0.25);
+  return def.aiValue;
+}
+
 function evaluateAbility(ctx: Ctx, ability: AbilityDef, unitIds: string[]): { score: number; detail: string } {
   const { s, actor, prof, tier } = ctx;
   let score = 0;
@@ -189,7 +201,9 @@ function evaluateAbility(ctx: Ctx, ability: AbilityDef, unitIds: string[]): { sc
       if (ability.verb !== 'damage' && ability.verb !== 'debuff') continue;
       const per = ctx.perceived.get(u.id) as Perceived;
       const ex = expectation(ability, actor, per, (cid) => tier.seesTerrain && hasCondition(u, cid));
-      const v = (ex.ev * prof.damage + ex.pKo * tuning().ai.koPoints * prof.ko + ex.condition) * per.value;
+      // A target holding Uncanny Dodge takes half (an enemy that can read conditions counts on it).
+      const half = tier.seesTerrain && takesHalfDamage(u) ? 0.5 : 1;
+      const v = (ex.ev * half * prof.damage + ex.pKo * half * tuning().ai.koPoints * prof.ko + ex.condition) * per.value;
       score += v;
       parts.push(`${u.name} ev ${ex.ev.toFixed(1)}${per.hp !== null ? ` ko ${(ex.pKo * 100).toFixed(0)}%` : ''}${ex.condition ? ` +fx ${ex.condition.toFixed(1)}` : ''} x${per.value.toFixed(2)}`);
     } else if (ability.verb === 'damage' || ability.verb === 'debuff') {
@@ -204,7 +218,7 @@ function evaluateAbility(ctx: Ctx, ability: AbilityDef, unitIds: string[]): { sc
       score += gain * prof.support;
       parts.push(`heal ${u.name} +${gain.toFixed(1)}`);
     } else if (ability.verb === 'buff' && ability.condition && !hasCondition(u, ability.condition.id)) {
-      const gain = getCondition(ability.condition.id).aiValue;
+      const gain = buffValue(ctx, ability.condition, u);
       score += gain * prof.support;
       parts.push(`buff ${u.name} +${(gain * prof.support).toFixed(1)}`);
     }

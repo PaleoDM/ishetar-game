@@ -256,6 +256,8 @@ export interface ZoneDef {
   save: boolean;
   /** Who the zone's harmful effects hit, relative to the caster's side. Land effects help everyone inside. */
   affects: 'enemies' | 'allies';
+  /** The zone moves with its caster and covers every tile within `radius` steps of it; it ends if the caster is knocked out (Spirit Guardians, D-289). */
+  follows?: { radius: number };
   /** How hard the AI avoids ending a move inside (HP-ish points per turn). */
   aiAvoid: number;
   description: string;
@@ -321,6 +323,8 @@ export interface AbilityDef {
   zone?: { id: string; turns: number; turnsDice?: DiceSpec };
   /** Extra damage dice added while the user holds a condition (Psychic Dagger adds 1d10 while Hidden). Rolled after the ability's own dice. */
   bonusDamage?: { userHas: string; damage: DiceSpec }[];
+  /** Flurry of Blows (D-300): `blows` uses of `ability` in one action, each against a target the player picks after the last one resolves. */
+  flurry?: { ability: string; blows: number };
   gates: AbilityGates;
   friendlyFire: FriendlyFire;
   fx: FxHint;

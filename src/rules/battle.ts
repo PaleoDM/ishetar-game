@@ -5,7 +5,7 @@ import type { BattleOutcome, BattleState, HeroProgress, InitiativeEntry, LevelUp
 import { nextClearedWave, spawnRoundWaves, spawnWave, takeWaveReports } from './waves';
 import { killXp, settleAwards } from './xp';
 import { koUnit } from './outcome';
-import { tickOrphanZones, tickZones, triggerZonesAtTurnStart, triggerZonesOnMove } from './zones';
+import { pruneFollowerZones, refollowZones, tickOrphanZones, tickZones, triggerZonesAtTurnStart, triggerZonesOnMove } from './zones';
 import { createHeroUnit, createMonsterUnit, effectiveStat, endConditionsOnDamage, hasTrait, incomingDamage } from './units';
 
 const signed = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
@@ -85,6 +85,7 @@ export function createBattleFromUnits(p: BattleParts): BattleState {
  * `takeWaveReports`, which the caller drains to show them.
  */
 export function checkOutcome(s: BattleState): BattleOutcome {
+  pruneFollowerZones(s);
   if (s.outcome !== 'ongoing') return s.outcome;
   if (livingUnits(s, 'enemy').length === 0) {
     const next = nextClearedWave(s);
@@ -345,6 +346,7 @@ export function moveUnit(s: BattleState, unitId: string, to: Point, rng?: Rng): 
   if (u.knockedOut) return fail('knocked out');
   if (s.turn && s.turn.unitId !== unitId) return fail('not this unit\'s turn');
   if (s.turn?.moved) return fail('already moved this turn');
+  if (s.turn?.flurry) return fail('flurry-in-progress');
   if (s.turn && s.turn.actions >= 2) return fail('already used its extra action: cannot move');
   if (u.x === to.x && u.y === to.y) {
     if (s.turn) {
@@ -359,6 +361,7 @@ export function moveUnit(s: BattleState, unitId: string, to: Point, rng?: Rng): 
   const from = { x: u.x, y: u.y };
   u.x = to.x;
   u.y = to.y;
+  refollowZones(s, u);
   if (s.turn) {
     s.turn.moved = true;
     s.turn.acted = s.turn.actions >= allowedActions(u, true);

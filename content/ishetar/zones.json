@@ -1,3 +1,4 @@
 [
-  { "id": "entangle", "name": "Entangle", "overlay": "thorns", "extraMoveCost": 1, "groundOnly": true, "damageOnEnter": "1d6", "damageAtTurnStart": "1d6", "save": true, "affects": "enemies", "aiAvoid": 3, "description": "Grasping vines: difficult ground that hurts an enemy who enters it, and again at the start of each of its turns there. A save halves it." }
+  { "id": "entangle", "name": "Entangle", "overlay": "thorns", "extraMoveCost": 1, "groundOnly": true, "damageOnEnter": "1d6", "damageAtTurnStart": "1d6", "save": true, "affects": "enemies", "aiAvoid": 3, "description": "Grasping vines: difficult ground that hurts an enemy who enters it, and again at the start of each of its turns there. A save halves it." },
+  {"id": "spirit-guardians", "name": "Spirit Guardians", "overlay": "dawn", "damageOnEnter": "2d6", "damageAtTurnStart": "2d6", "save": true, "affects": "enemies", "follows": {"radius": 2}, "aiAvoid": 4, "description": "Spirits circling their caster: hurt an enemy that enters the ring, and again at the start of each of its turns inside it. A save halves it. The ring moves with its caster."}
 ]

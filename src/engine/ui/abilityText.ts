@@ -78,7 +78,8 @@ const poolWord = (c: Campaign, pool?: string): string => pool || words(c, 'card.
  * The damage die at a level: a free attack has the dice that level has earned (D-301). With no level it is the first step, marked as growing
  * (the card says "more at higher levels") when the rules give this ability more dice later.
  */
-function damageAt(a: AbilityDef, c: Campaign, level?: number): { dice: DiceSpec; grows: boolean } | null {
+function damageAt(outer: AbilityDef, c: Campaign, level?: number): { dice: DiceSpec; grows: boolean } | null {
+  const a = outer.flurry ? (c.abilities[outer.flurry.ability] ?? outer) : outer; // a Flurry shows the damage of one blow
   if (!a.damage) return null;
   if (level === undefined) return { dice: a.damage, grows: freeAttackMaxDice(c.tuning, a) > 0 };
   return { dice: addDice(a.damage, freeAttackDice(c.tuning, a, level)), grows: false };
@@ -185,7 +186,8 @@ function riderText(r: ConditionRider, c: Campaign, saved: boolean): string {
   let base = words(c, 'card.cond.on', { name: def?.name ?? r.id, turns });
   if (saved && !r.untilBroken) {
     let after: string;
-    if (r.savedTurns !== undefined) after = r.savedTurns === 0 ? words(c, 'card.cond.saved-none') : words(c, 'card.cond.saved-n', { n: r.savedTurns });
+    if (r.savedMagnitude !== undefined) after = words(c, 'card.cond.saved-mag', { n: r.savedMagnitude }); // Fear: the same turns, a smaller effect
+    else if (r.savedTurns !== undefined) after = r.savedTurns === 0 ? words(c, 'card.cond.saved-none') : words(c, 'card.cond.saved-n', { n: r.savedTurns });
     else after = def?.strength === 'strong' ? words(c, 'card.cond.saved-none') : words(c, 'card.cond.saved-half');
     base = words(c, 'card.cond.with-save', { base, after });
   }

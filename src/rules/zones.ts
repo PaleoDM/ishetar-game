@@ -31,9 +31,42 @@ export function rollZoneTurns(rng: Rng, zone: { turns: number; turnsDice?: DiceS
   return { turns: Math.max(1, r.total), roll: { dice: zone.turnsDice, rolls: r.rolls, total: r.total } };
 }
 
-/** Place a zone on tiles. A new zone of the same id from the same caster replaces its old one. */
+/** Every tile within `radius` steps of `center` (a diamond), clipped to the map: the area of a zone that follows its caster. */
+export function diamondTiles(s: { width: number; height: number }, center: Point, radius: number): Point[] {
+  const out: Point[] = [];
+  for (let dy = -radius; dy <= radius; dy++)
+    for (let dx = -radius; dx <= radius; dx++) {
+      if (Math.abs(dx) + Math.abs(dy) > radius) continue;
+      const x = center.x + dx;
+      const y = center.y + dy;
+      if (x >= 0 && y >= 0 && x < s.width && y < s.height) out.push({ x, y });
+    }
+  return out;
+}
+
+/** A caster moved: its following zones (Spirit Guardians) move with it. Nobody is struck by this: only a unit's own move triggers a zone. */
+export function refollowZones(s: BattleState, caster: Unit): void {
+  for (const z of s.zones) {
+    const f = getZone(z.zoneId).follows;
+    if (f && z.casterId === caster.id) z.tiles = diamondTiles(s, caster, f.radius);
+  }
+}
+
+/** A following zone ends the moment its caster is knocked out (D-289). */
+export function pruneFollowerZones(s: BattleState): void {
+  if (!s.zones.length) return;
+  s.zones = s.zones.filter((z) => {
+    if (!getZone(z.zoneId).follows) return true;
+    const caster = s.units.find((u) => u.id === z.casterId);
+    return !!caster && !caster.knockedOut;
+  });
+}
+
+/** Place a zone on tiles. A new zone of the same id from the same caster replaces its old one. A following zone ignores `tiles` and covers its diamond. */
 export function placeZone(s: BattleState, caster: Unit, zone: { id: string; turns: number }, tiles: Point[], isActiveTurn: boolean): ZoneInstance {
   s.zones = s.zones.filter((z) => !(z.zoneId === zone.id && z.casterId === caster.id));
+  const follows = getZone(zone.id).follows;
+  if (follows) tiles = diamondTiles(s, caster, follows.radius);
   s.zoneSeq += 1;
   const placed: ZoneInstance = {
     uid: `${zone.id}#${s.zoneSeq}`,
