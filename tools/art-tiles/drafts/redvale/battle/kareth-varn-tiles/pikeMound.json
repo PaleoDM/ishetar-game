@@ -1,0 +1,49 @@
+{
+ "id": "pikeMound",
+ "size": 24,
+ "source": "tools/art-tiles/redvale_kareth.py (draft, not in the kit)",
+ "note": "the pike's foot: a low mound of turned earth, two shattered lances in it (blocked); the pike sprite stands on it",
+ "palette": {
+  "#": "#000000",
+  ")": "#484028",
+  ",": "#8A7E34",
+  "/": "#686028",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "i": "#74502C",
+  "j": "#A07C48",
+  "k": "#C4A068",
+  "p": "#687078",
+  "q": "#909AA0"
+ },
+ "variants": [
+  [
+   ",,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,#,,,,",
+   ",,,#,,,,,,,,,,,,,##q#,,,",
+   ",,#N##,,,,,/,,,,#qqp#),,",
+   ",,,#NM#,,,,,,,,,,#q#)),,",
+   ",,,,#ML#,,,,,,,,,#p#),,,",
+   ",,,,#ML#),,,,,,,,#ML#,,,",
+   ",,,,#ML#),,,,,,,#ML#)),,",
+   ",,,,,#ML#,,,,,,,#ML#),,,",
+   ",,,,,#ML#########ML#),,,",
+   ",,,,,#MLkkkkkjjjjML#),,,",
+   ",,,,#kMLkkkjjjjjjjj#),,,",
+   ",,,#kkkkkkjjjjjjjjji#,,,",
+   ",,#kkkkkkjjjijjjjiiii#,,",
+   ",,#kkkkkjjjijijjiiiii#),",
+   ",#kkkkjjjjjjjjjiiiiiii#,",
+   ",,#kkjjjjjjjjjiiiiiii#))",
+   ",,#kjjjjjjjjiiiiiiiii#),",
+   "/,,##################)),",
+   ",,,,)))))))))))))))))),,"
+  ]
+ ],
+ "edges": []
+}

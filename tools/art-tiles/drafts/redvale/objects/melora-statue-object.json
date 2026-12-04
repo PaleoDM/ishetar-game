@@ -1,0 +1,52 @@
+{
+ "id": "melora-statue",
+ "size": [
+  24,
+  24
+ ],
+ "source": "tools/art-tiles/redvale_objects.py (draft, not wired)",
+ "note": "The Wildmother Melora's statue (D-316): the village's save shrine, one 24x24 cell, the same kind of object as Pelor's (pelor-statue-object.json). No relic, no text.",
+ "palette": {
+  "#": "#000000",
+  "A": "#B8442C",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "O": "#E8BC70",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "o": "#444C54",
+  "p": "#687078",
+  "q": "#909AA0",
+  "r": "#B8C0C4",
+  "x": "#ECE0C8",
+  "z": "#842818"
+ },
+ "rows": [
+  ".....##.##.....##.##....",
+  "....#ed#ed#...#de#de#...",
+  ".....#M#M#.....#M#M#....",
+  "......#MM#######MM#.....",
+  ".......#MMLLLLLMM#......",
+  "........#LMOONML#.......",
+  "........#LOLNLML#.......",
+  "........#LLONMLL#.......",
+  ".......#LLLLNLLLL#......",
+  "......#NNL#NNM#LML#.....",
+  ".....#NNM#NMdML#MLL#....",
+  ".....#NNM#NdeML#MLL#....",
+  ".....#NNM#cMMdL#MLL#....",
+  "....#NNNM#NMcML#MLLL#...",
+  "....#NLNM#NMMdL#MLML#...",
+  ".....##MNNMdMcMLLL##....",
+  ".....#MNNMNMMcdLLLL#....",
+  "....#dMLNMLNMMLcLMLd#...",
+  "...#drrLrrqLqqMqqLqcd#..",
+  "..####qLqqqpqqLqqqppo#..",
+  ".#AAAz#qqpqqqqLqqpp###..",
+  ".#zzzz#pqqqpqqqqpp#AAz#.",
+  "..#xx#popppopppppoo#x#..",
+  "...##################..."
+ ]
+}

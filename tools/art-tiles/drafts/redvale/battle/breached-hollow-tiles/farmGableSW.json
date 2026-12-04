@@ -1,0 +1,47 @@
+{
+ "id": "farmGableSW",
+ "size": 24,
+ "source": "tools/art-tiles/redvale_hollow.py (draft, not in the kit)",
+ "note": "the farmhouse's standing gable end (2x2, blocked): its wall, west: the window, the shutter hanging, a fallen beam",
+ "palette": {
+  "#": "#000000",
+  ")": "#484028",
+  ",": "#8A7E34",
+  "/": "#686028",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "u": "#786658",
+  "v": "#A89480",
+  "w": "#CCBCA4"
+ },
+ "variants": [
+  [
+   ",,#LMLLLLLLLLLLLLLLLLLLL",
+   ",,#MMLwwwwwwwwwwwwwMLwww",
+   ",#MLMLwwLLLLLLLLwwwMLwwv",
+   "#ML#MLwwwJJJJJJwwwwMLwvv",
+   "#L##MLwwwJJJJJJMwwwMLvvv",
+   ",#)#MLwwwJJJJJJwMwwMMMMM",
+   ",,)#MLwwwJJJJJJwMvvMLJJJ",
+   ",,,#MLwwwJJJJJJMMvvMLJJJ",
+   ",,,#MLwwwJJJJJJvMvvMLJJM",
+   ",,,#MLwwMMMMMMMMvMvMLJLM",
+   ",,,#MLwwwwwwvvvvvMvMLMLM",
+   ",,,#MLwwwwvvvvvvvvvMLMLM",
+   ",,,#MLwwwvvvvvvvvvvMLMLM",
+   ",,,#MLwwJLJvvvvvvvvMLMLM",
+   ",,,#MLvvLJLvvvvvvvvMLMLM",
+   ",,,#MLvvvvvvvvvvvvvMLMLM",
+   ",,,#MLvvvvvvvvvvvvvMLMLM",
+   ",,,#MLuuuuuuuuuuuuuMLMLM",
+   ",,,#MLuuuuuuuuuuuuuMLMLM",
+   "####MLuuuuuuuuuuuuuMLMLM",
+   "MMMMMMM#################",
+   "LLLLLLLMMMMMM#))))))))))",
+   "#######LLLLLL#),,,/,,,,,",
+   ",))))))######)),,,,,,,,,"
+  ]
+ ],
+ "edges": []
+}

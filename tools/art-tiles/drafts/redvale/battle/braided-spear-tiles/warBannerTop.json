@@ -1,0 +1,48 @@
+{
+ "id": "warBannerTop",
+ "size": 24,
+ "source": "tools/art-tiles/redvale_spear.py (draft, not in the kit)",
+ "note": "the tattered red banner's head: knob, crossbar, the cloth (blocked)",
+ "palette": {
+  "#": "#000000",
+  "'": "#ACA04C",
+  ",": "#8A7E34",
+  "/": "#686028",
+  "A": "#B8442C",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "y": "#481410",
+  "z": "#842818"
+ },
+ "variants": [
+  [
+   ",,,,,,,,,,#NM#,,,/,,,,,,",
+   ",,,,,,,,,,#ML#,,,,,,,,,/",
+   ",,,,,,,,,,#ML#,,,,,',,,,",
+   ",,#,,,,,,,#ML#,,,,,,,#,,",
+   ",#N########ML########M#,",
+   "#NMMMzMMMzMMMMzMMMzMMML#",
+   "#MLLLLLLLLLLLLLLLLLLLLJ#",
+   ",#J#yyyyyyyyyyyyyyyy#J#,",
+   ",,##AAAAzzyzAAzzzyyy##,,",
+   ",,,#AAAAzzyzAAzzzyyy#,,,",
+   ",,,#AAAAzzyzAAzzzyyy#,,,",
+   ",,,#AAAAzzyzAAzzzyyy#,,,",
+   ",,,#AAAAzzyzAAzzzyyy#,,,",
+   ",,,#AAAA#yyzAAzzzyyy#,,,",
+   ",,,#AAAA#yyzAAzzzyyy#,,,",
+   ",,,#AAAAz#yzAAzzzyyy#,,,",
+   ",,,#AAAAA#yzAAzzzyyy#,,,",
+   ",,,#AAAAzA#zAAzzzyyy#,,,",
+   ",,,#AAAAzzyzAAzzzyyy#,,,",
+   ",,,#AAAAzzyzAAzzzyyy#,,,",
+   ",,,#AAAAzzyzAAzzzyyy#,,,",
+   ",,,#AAAAzzyzAAzzzyyy#,,,",
+   ",,,#AAAAzzyzAAzzzyyy#,,,",
+   ",,,#AzzAzzyyzAzzzyyy#,,,"
+  ]
+ ],
+ "edges": []
+}

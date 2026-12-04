@@ -1,0 +1,53 @@
+{
+ "id": "braided-spear",
+ "status": "DRAFT, not loaded by the game: the map, the hero starts and numbered enemy squares only (no monsters, no backdrop yet). tools/art-tiles/redvale_spear.py writes it",
+ "ambush": false,
+ "size": [20, 20],
+ "legend": {".": "valeGrass", ",": "valeWeeds", "s": "valeScrub", "f": "valeForest", "D": "deadTree", "r": "rustStreak", "h": "rustStreakSW", "l": "rustStreakNE", "o": "fieldShield", "+": "fieldSword", "T": "warBannerTop", "B": "warBanner", "R": "valeRock"},
+ "newTerrain": [
+  {"id": "rustStreak", "kind": "open", "tile": "rustStreak", "cloneOf": "valeGrass"},
+  {"id": "rustStreakSW", "kind": "open", "tile": "rustStreakSW", "cloneOf": "valeGrass"},
+  {"id": "rustStreakNE", "kind": "open", "tile": "rustStreakNE", "cloneOf": "valeGrass"},
+  {"id": "fieldShield", "kind": "open", "tile": "fieldShield", "cloneOf": "valeGrass"},
+  {"id": "fieldSword", "kind": "open", "tile": "fieldSword", "cloneOf": "valeGrass"},
+  {"id": "warBannerTop", "kind": "blocked", "tile": "warBannerTop", "cloneOf": "deadTree"},
+  {"id": "warBanner", "kind": "blocked", "tile": "warBanner", "cloneOf": "deadTree"},
+  {"id": "valeRock", "kind": "blocked", "tile": "valeRock", "cloneOf": "rock"}
+ ],
+ "newTiles": "drafts/redvale/battle/braided-spear-tiles/",
+ "rows": [
+  "ss...ss...lrhs.sffff",
+  "s..o....D..lrh..sfff",
+  ".....+......lrh..sff",
+  "..,....o.....lrh..sf",
+  "..ss....ss..s.lrho.s",
+  ".+s....D.s..ss.lrh.s",
+  "h.....o.........lrh.",
+  "rh..........+.,..lrh",
+  "lrh.+...........o.lr",
+  ".lrh......T........l",
+  "..lrh.....B..o.....s",
+  ".+.lrh............fs",
+  "....lrh..........sff",
+  "..o..lrh.....+....sf",
+  "s.....lrh..,.......s",
+  "fs...+.lrh......o...",
+  "ff....o.lrh.........",
+  "s...R....lrh.....,..",
+  "...RR.....lrh.....+.",
+  "...........lrh......"
+ ],
+ "heroStarts": [{"x": 8, "y": 18}, {"x": 7, "y": 18}, {"x": 9, "y": 18}, {"x": 8, "y": 19}, {"x": 7, "y": 19}, {"x": 9, "y": 19}],
+ "enemyMarkers": [
+  {"n": 1, "x": 19, "y": 5, "where": "in scrub at the foot of the north-east woods"},
+  {"n": 2, "x": 18, "y": 4, "where": "beside the north-east woods' scrub"},
+  {"n": 3, "x": 13, "y": 5, "where": "in scrub west of the north streak"},
+  {"n": 4, "x": 12, "y": 4, "where": "in scrub west of the north streak"},
+  {"n": 5, "x": 9, "y": 5, "where": "in scrub, north of the banner"},
+  {"n": 6, "x": 8, "y": 4, "where": "in scrub, north of the banner"},
+  {"n": 7, "x": 6, "y": 5, "where": "by the dead tree, north-west of the banner"},
+  {"n": 8, "x": 3, "y": 4, "where": "in scrub, west"},
+  {"n": 9, "x": 2, "y": 5, "where": "in scrub, west"},
+  {"n": 10, "x": 2, "y": 4, "where": "in scrub, west"}
+ ]
+}

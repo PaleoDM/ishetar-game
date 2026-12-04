@@ -1,0 +1,52 @@
+{
+ "id": "melora-statue-willow",
+ "size": [
+  24,
+  24
+ ],
+ "source": "tools/art-tiles/redvale_objects.py (draft, not wired)",
+ "note": "The Wildmother Melora's statue (D-316), pass 2, the willow: her face under a crown of leaves that falls round her in long drooping fronds to a mossy stone plinth, toadstools at its foot. One 24x24 cell, as Pelor's. No relic, no text.",
+ "palette": {
+  "#": "#000000",
+  "A": "#B8442C",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "O": "#E8BC70",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "f": "#A8D860",
+  "o": "#444C54",
+  "p": "#687078",
+  "q": "#909AA0",
+  "x": "#ECE0C8",
+  "z": "#842818"
+ },
+ "rows": [
+  "........########........",
+  "......##ffeffeee##......",
+  "....##effffeedefed##....",
+  "..##fdeffeeeeeedcdce##..",
+  ".#eeeddfeeeeddddeecddd#.",
+  ".#fefdefdNOOOOMcedcede#.",
+  ".#fdfeeedOLOOLMcdddeee#.",
+  ".#fefdefdNOOOOMcedcede#.",
+  ".#eeeddfe#NOOM#deecddd#.",
+  ".#fefdefdNNMMLLcedcede#.",
+  "#fdfeeed#NNMMLL#cdddeee#",
+  "#fefdefd#NNMMLL#cedcede#",
+  "#eeeddfe#NNMMdL#deecddd#",
+  "#ed#cdec#NNMcLL#cdcc#cd#",
+  "#ee#dddc#NMdMML#cecc#dd#",
+  "#ed#cd#cNNcMMMLLc#cc#cd#",
+  ".#d#ce#dNMMMMMMLc#dc#c#.",
+  "#d#cd##NNMMMMMMLL##cc#c#",
+  "#e##dqLMqqqLqqMqLLqcd#d#",
+  ".#####qLqqqpLqLqqqpco##.",
+  ".#AAAz#qqpqqLqLqqpp###..",
+  ".#zzzz#pqqqpqqqqpp#AAz#.",
+  "..#xx#popppopppppoo#x#..",
+  "...##################..."
+ ]
+}

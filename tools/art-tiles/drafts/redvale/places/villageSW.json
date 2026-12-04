@@ -1,0 +1,51 @@
+{
+ "id": "villageSW",
+ "size": 24,
+ "source": "tools/art-tiles/redvale_places.py (draft, not in the kit)",
+ "note": "the vegepygmy village, a 2x2 piece (blocked, as the town): SW quarter",
+ "palette": {
+  "#": "#000000",
+  "'": "#ACA04C",
+  ",": "#8A7E34",
+  "/": "#686028",
+  ">": "#687840",
+  "A": "#B8442C",
+  "_": "#9CB080",
+  "h": "#4C3018",
+  "j": "#A07C48",
+  "k": "#C4A068",
+  "v": "#A89480",
+  "w": "#CCBCA4",
+  "x": "#ECE0C8",
+  "z": "#842818"
+ },
+ "variants": [
+  [
+   ",,,,,#AAxxAAAAAz##,,,,,,",
+   ",,,,#AAxxxAAAAxAzz#,,,,,",
+   ",,,#AAAxAAAAAxxxAzz#,,,,",
+   ",,#AxxAAAAAAAAxAzzz#,,,,",
+   ",,#AxxAAAAxAAAAzzzz#,,,,",
+   ",,#zAAAAAAAAAAzzzzz#,,,,",
+   ",,,#zzzzzzzzzzzzzz#,,,,,",
+   ",,,,##kjkjkjkjk###,,,,,,",
+   ",,,,,,#xwwwwwvv#,,,,,,,,",
+   ",,,,,,#xwwjjjwv#,,,,,,,,",
+   ",,,,,,#xwjhhhjv#,,,,,,,k",
+   ",,,,,,#xwjhhhjv#,,,,,,,k",
+   ",,,,,,#xwjhhhjv#,,,,,,,k",
+   ",,,,,,#xwjhhhjv#,,,,,,kk",
+   ",,,,,,,########,,,,,,,kk",
+   ",,,,,,,,,,////////,,,,kk",
+   ",x,_,,,,,,,///////,,,,kk",
+   ",_>,,,,,,,,,,,,,,,,x,_,k",
+   ",,,,,,,,,,,,,,,,,,,_>,,k",
+   ",,,,,,,,,,,,,,,,,,,,,,,k",
+   ",,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,',,,,,,,,,,,,,,,,,,,,,",
+   ",,,/,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,"
+  ]
+ ],
+ "edges": []
+}

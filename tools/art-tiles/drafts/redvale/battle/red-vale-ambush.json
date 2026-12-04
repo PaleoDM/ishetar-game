@@ -1,0 +1,35 @@
+{
+ "id": "red-vale-ambush",
+ "status": "DRAFT, not loaded by the game: the map, the hero starts and numbered enemy squares only (no monsters, no backdrop yet). tools/art-tiles/redvale_battle.py writes it",
+ "ambush": true,
+ "legend": {".": "valeGrass", ",": "valeWeeds", "s": "valeScrub", "D": "deadTree", "G": "valeRidge", "~": "rustBog", "g": "rustBogGear", "x": "bogFord", "=": "path"},
+ "rows": [
+  "GGGGG......=....s..,..",
+  "GGGGG.,..,.=......D...",
+  "GGGGG...s.==...s......",
+  "GGG.....s.=...D.D..,..",
+  "...~~~~~~.=...........",
+  "~~~~~~~~~~x~~~~.......",
+  "~~~......~x~~~~~~~x~~~",
+  "..........=....~~~x~~~",
+  ".D...,....=..,......~~",
+  "......D...=........~~~",
+  "....s.....=....D......",
+  "..,......==.........s.",
+  ".....s...=......s.....",
+  "GG.....,.=.....~~~~...",
+  "GGG..D...=....~~g~~...",
+  "GGG......=.s...~~~....",
+  "GG...,...=.......,D...",
+  "G........=...s........"
+ ],
+ "heroStarts": [{"x": 9, "y": 16}, {"x": 8, "y": 16}, {"x": 10, "y": 16}, {"x": 9, "y": 17}, {"x": 8, "y": 17}, {"x": 10, "y": 17}],
+ "enemyMarkers": [
+  {"n": 1, "x": 8, "y": 3, "where": "in scrub across the ford"},
+  {"n": 2, "x": 15, "y": 2, "where": "in scrub by a dead tree, north-east"},
+  {"n": 3, "x": 3, "y": 3, "where": "at the foot of the ridge, north-west"},
+  {"n": 4, "x": 5, "y": 1, "where": "at the foot of the ridge, by the path's north end"},
+  {"n": 5, "x": 15, "y": 9, "where": "by a dead tree on the near bank, east"},
+  {"n": 6, "x": 6, "y": 8, "where": "by a dead tree on the near bank, west"}
+ ]
+}

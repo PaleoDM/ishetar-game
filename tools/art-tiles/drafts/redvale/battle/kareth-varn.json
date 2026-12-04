@@ -1,0 +1,53 @@
+{
+ "id": "kareth-varn",
+ "status": "DRAFT, not loaded by the game: the map, the pike, the walk-up's hero starts, and fight 5's hero starts and candidate spawn squares (no monsters: fight 5's devils and undead are not designed yet). tools/art-tiles/redvale_kareth.py writes it",
+ "ambush": false,
+ "size": [20, 20],
+ "legend": {".": "valeGrass", ",": "valeWeeds", "s": "valeScrub", "D": "deadTree", "G": "valeRidge", "R": "valeRock", "=": "path", "r": "rustStreak", "h": "rustStreakSW", "l": "rustStreakNE", "o": "fieldShield", "+": "fieldSword", "L": "fieldLances", "P": "pikeMound"},
+ "newTerrain": [
+  {"id": "fieldLances", "kind": "open", "tile": "fieldLances", "cloneOf": "valeGrass"},
+  {"id": "pikeMound", "kind": "blocked", "tile": "pikeMound", "cloneOf": "deadTree"}
+ ],
+ "newTiles": "drafts/redvale/battle/kareth-varn-tiles/",
+ "reusedDrafts": {"rustStreak, rustStreakSW, rustStreakNE, fieldShield, fieldSword, valeRock": "drafts/redvale/battle/braided-spear-tiles/ (the Spear's, approved)"},
+ "pike": {"x": 10, "y": 3, "sprite": "drafts/redvale/battle/kareth-varn-pike.json", "talkFrom": {"x": 10, "y": 4}},
+ "rows": [
+  "GGGGGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGGGGG",
+  "GGGG.,GGGGGGGG,.GGGG",
+  "GGD.,,,,,,Prh,,,D.GG",
+  "G.,,,L,,,L=lrh,,+..G",
+  "G.s,,,o,,,=,lrh,s..G",
+  "..R,L,,,,,=,,lrh,...",
+  ".s...,,L,.=.,,lrh.s.",
+  "...D..L...=..L.lrh..",
+  ".RR...s...=...s.lrh.",
+  "....L..R..=..R...lrh",
+  "..s.....o.=.......lr",
+  ".D..R..L..=.L..R..Dl",
+  "....s.....=.....+...",
+  ".L....R..==..R....L.",
+  "..R.s...L=......sR..",
+  "...D....=..L..D.....",
+  ".s......=.......s...",
+  ".......==...........",
+  ".......=............"
+ ],
+ "heroStarts": [{"x": 7, "y": 19}, {"x": 8, "y": 18}, {"x": 6, "y": 19}, {"x": 8, "y": 19}, {"x": 9, "y": 18}, {"x": 6, "y": 18}],
+ "fight5": {
+  "note": "the fight at his release: the party starts round the pike; the enemies spawn in round the edges of the bottom third (offstage, then charging, as the maple fight's). Ten candidate squares, the most we'd use; the real count is set with the monsters",
+  "heroStarts": [{"x": 10, "y": 4}, {"x": 9, "y": 4}, {"x": 11, "y": 4}, {"x": 9, "y": 3}, {"x": 11, "y": 3}, {"x": 10, "y": 5}],
+  "spawnCandidates": [
+   {"n": 1, "x": 0, "y": 13, "where": "west edge"},
+   {"n": 2, "x": 0, "y": 15, "where": "west edge"},
+   {"n": 3, "x": 0, "y": 17, "where": "west edge"},
+   {"n": 4, "x": 2, "y": 19, "where": "south edge"},
+   {"n": 5, "x": 5, "y": 19, "where": "south edge"},
+   {"n": 6, "x": 12, "y": 19, "where": "south edge"},
+   {"n": 7, "x": 16, "y": 19, "where": "south edge"},
+   {"n": 8, "x": 19, "y": 17, "where": "east edge"},
+   {"n": 9, "x": 19, "y": 15, "where": "east edge"},
+   {"n": 10, "x": 19, "y": 13, "where": "east edge"}
+  ]
+ }
+}
