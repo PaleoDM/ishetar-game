@@ -2,9 +2,9 @@
 
     python3 -I export.py        # writes content/ishetar/art/sprites/<id>-icon.json
 
-One file per condition id (spored, mending, snared, fear, shielded), each holding the id, the size (8), the source,
-the palette (key -> "#rrggbb", only the keys the icon uses; the colours are ICON_PAL's and the master palette's,
-read from the game's files) and one frame, "icon": 8 keyed rows. '.' is transparent; 'o' is the ink, as in
+One file per condition id (spored, mending, snared, fear, shielded, uncanny-dodge), each holding the id, the size (8),
+the source, the palette (key -> "#rrggbb", only the keys the icon uses; the colours are ICON_PAL's and the master
+palette's, read from the game's files) and one frame, "icon": 8 keyed rows. '.' is transparent; 'o' is the ink, as in
 icons.ts. Exported, not wired: icons.ts draws its icons itself, so the build wires these in.
 """
 import json

@@ -1,0 +1,23 @@
+{
+ "id": "uncanny-dodge",
+ "size": 8,
+ "source": "tools/art-icons/conditions.py (first draft, approved by default, D-379: Uncanny Dodge (D-298): a hooked arrow swerving up and over, in ice; Blinking keeps the hood)",
+ "palette": {
+  "B": "#70B0F0",
+  "I": "#F8FFFF",
+  "b": "#3870C8",
+  "o": "#080818"
+ },
+ "frames": {
+  "icon": [
+   ".oooo...",
+   "oIIIBo..",
+   "oIoooBo.",
+   "oBo.oBo.",
+   "obo.oBo.",
+   ".o.oBBbo",
+   "....oBo.",
+   ".....o.."
+  ]
+ }
+}

@@ -1,15 +1,15 @@
 """Chapter 2's condition icons, first drafts (the art conveyor's item 4; approved by default, D-379): 8x8 icons for
-the five new conditions, drawn the way the game's current icons are (content/ishetar/art/icons.ts): a keyed grid in
+the six new conditions, drawn the way the game's current icons are (content/ishetar/art/icons.ts): a keyed grid in
 ICON_PAL's letters, an ink ring ('o') round every shape, lit up and left, shaded down and right.
 
     python3 -I conditions.py          # writes .snaps/art/icons/ch2-conditions.png, a review sheet
     python3 -I conditions.py ascii    # prints the grids
 
 The ids are the build's condition ids (chapter-2 branch, content/ishetar/conditions.json): spored (Spore Shot, D-358),
-mending (healing over time: Regrowth and Rekindle, D-358, D-373), snared (Thorn Whip, D-297), fear (D-294) and shielded
-(Shield Ally's buff under a neutral name, D-374). ICON_PAL and the master palette are read from the game's own files
-(icons.ts, src/art/palette.ts), so the colours stay the game's; the few colours ICON_PAL lacks are named from the
-master palette in EXTRA. All drawing is original.
+mending (healing over time: Regrowth and Rekindle, D-358, D-373), snared (Thorn Whip, D-297), fear (D-294), shielded
+(Shield Ally's buff under a neutral name, D-374) and uncanny-dodge (Azrael's Uncanny Dodge, D-298). ICON_PAL and the
+master palette are read from the game's own files (icons.ts, src/art/palette.ts), so the colours stay the game's; the
+few colours ICON_PAL lacks are named from the master palette in EXTRA. All drawing is original.
 """
 import os
 import re
@@ -107,9 +107,21 @@ ICONS = {
         ....ogo.
         .....o..
     """,
+    # A hooked arrow swerving up and over: the blow dodged (Azrael's Uncanny Dodge halves the damage it takes).
+    "uncanny-dodge": """
+        .oooo...
+        oIIIBo..
+        oIoooBo.
+        oBo.oBo.
+        obo.oBo.
+        .o.oBBbo
+        ....oBo.
+        .....o..
+    """,
 }
 NAMES = {
     "spored": "Spored", "mending": "Mending", "snared": "Snared", "fear": "Fear", "shielded": "Shielded",
+    "uncanny-dodge": "Uncanny Dodge",
 }
 NOTES = {
     "spored": "Spore Shot (D-358): a toadstool puffing spores; its own icon, so it reads apart from Poisoned's droplet",
@@ -117,6 +129,7 @@ NOTES = {
     "snared": "Thorn Whip (D-297): a bramble loop with pale thorns; Rooted keeps its sprout",
     "fear": "Fear (D-294): a pale face screaming",
     "shielded": "Shield Ally's buff (D-374): two shields, gold before ice-blue; Guarded and Barkskin keep theirs",
+    "uncanny-dodge": "Uncanny Dodge (D-298): a hooked arrow swerving up and over, in ice; Blinking keeps the hood",
 }
 
 
@@ -151,7 +164,7 @@ def sheet(path):
     old = slice_icons()
     new = {k: grid(k) for k in ICONS}
     rowsets = [("new", new), ("current", old)]
-    W = 1100
+    W = 1280
     im = Image.new("RGB", (W, 760), (40, 40, 48))
     d = ImageDraw.Draw(im)
 
