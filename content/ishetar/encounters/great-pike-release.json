@@ -100,104 +100,91 @@
       "x": 18,
       "y": 18,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     },
     {
       "monster": "ch2-hellhound",
       "x": 9,
       "y": 19,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     },
     {
       "monster": "ch2-hellhound",
       "x": 0,
       "y": 15,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     },
     {
       "monster": "ch2-hellhound",
       "x": 19,
       "y": 17,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     },
     {
       "monster": "ch2-imp",
       "x": 11,
       "y": 19,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     },
     {
       "monster": "ch2-imp",
       "x": 0,
       "y": 13,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     },
     {
       "monster": "ch2-imp",
       "x": 17,
       "y": 19,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     },
     {
       "monster": "ch2-spined-devil",
       "x": 8,
       "y": 18,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     },
     {
       "monster": "ch2-spined-devil",
       "x": 10,
       "y": 18,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     },
     {
       "monster": "ch2-spined-devil",
       "x": 1,
       "y": 14,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     },
     {
       "monster": "ch2-spined-devil",
       "x": 1,
       "y": 16,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     },
     {
       "monster": "ch2-spined-devil",
       "x": 18,
       "y": 19,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     },
     {
       "monster": "ch2-spined-devil",
       "x": 19,
       "y": 19,
       "tag": "devils",
-      "offstage": true,
-      "charge": true
+      "offstage": true
     }
   ]
 }

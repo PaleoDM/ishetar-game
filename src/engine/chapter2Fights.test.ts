@@ -142,7 +142,7 @@ describe('the starting squares the user locked (D-392: mixed clusters at differe
     expect(e.height).toBe(18);
     expect(e.heroStarts.every((h) => h.y >= 16)).toBe(true);
   });
-  it('fight 5: the party at the pike, the 13 devils at the edges of the bottom third, offstage and charging (D-339, D-344)', () => {
+  it('fight 5: the party at the pike, the 13 devils at the edges of the bottom third, offstage, not charging (D-339, D-344, D-395)', () => {
     const e = enc('great-pike-release');
     expect(e.width).toBe(20);
     expect(e.heroStarts[0]).toEqual({ x: 10, y: 4 }); // F1 on the talk square
@@ -152,7 +152,7 @@ describe('the starting squares the user locked (D-392: mixed clusters at differe
       expect(n.y >= 13, `${n.x},${n.y}`).toBe(true); // the bottom third of 20 rows
       expect(n.x <= 1 || n.x >= 18 || n.y >= 18, `${n.x},${n.y} is at an edge`).toBe(true);
       expect(n.offstage).toBe(true);
-      expect(n.charge).toBe(true);
+      expect(n.charge, 'D-395: the devils follow the leash').toBeFalsy();
       expect(n.tag).toBe('devils');
     }
     expect(e.difficulty).toBe('boss');
