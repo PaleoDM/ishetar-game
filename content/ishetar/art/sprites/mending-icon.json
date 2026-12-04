@@ -1,0 +1,23 @@
+{
+ "id": "mending",
+ "size": 8,
+ "source": "tools/art-icons/conditions.py (first draft, approved by default, D-379: healing over time, Regrowth and Rekindle (D-358, D-373): a green cross)",
+ "palette": {
+  "A": "#70B048",
+  "a": "#48883C",
+  "e": "#2C6430",
+  "o": "#080818"
+ },
+ "frames": {
+  "icon": [
+   "..oooo..",
+   "..oAAo..",
+   "oooAaooo",
+   "oAAAAaao",
+   "oAaaaaeo",
+   "oooaeooo",
+   "..oaeo..",
+   "..oooo.."
+  ]
+ }
+}

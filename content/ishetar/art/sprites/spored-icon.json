@@ -1,0 +1,27 @@
+{
+ "id": "spored",
+ "size": 8,
+ "source": "tools/art-icons/conditions.py (first draft, approved by default, D-379: Spore Shot (D-358): a toadstool puffing spores; its own icon, so it reads apart from Poisoned's droplet)",
+ "palette": {
+  "A": "#70B048",
+  "G": "#E8B830",
+  "S": "#C8D8E8",
+  "W": "#F8F8F8",
+  "c": "#B88048",
+  "o": "#080818",
+  "w": "#603820",
+  "x": "#8C5830"
+ },
+ "frames": {
+  "icon": [
+   "A..A...A",
+   "..oooo..",
+   ".ocGcxo.",
+   "ocxxxGwo",
+   "owwwwwwo",
+   ".ooWSoo.",
+   "..oWSo..",
+   "..oooo.."
+  ]
+ }
+}

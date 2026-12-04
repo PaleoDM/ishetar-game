@@ -1,0 +1,26 @@
+{
+ "id": "shielded",
+ "size": 8,
+ "source": "tools/art-icons/conditions.py (first draft, approved by default, D-379: Shield Ally's buff (D-374): two shields, gold before ice-blue; Guarded and Barkskin keep theirs)",
+ "palette": {
+  "B": "#70B0F0",
+  "G": "#E8B830",
+  "I": "#F8FFFF",
+  "Y": "#F8F0A0",
+  "b": "#3870C8",
+  "g": "#B87818",
+  "o": "#080818"
+ },
+ "frames": {
+  "icon": [
+   "ooooo...",
+   "oIBbo...",
+   "oBBooooo",
+   "oBboYGgo",
+   ".oboGGgo",
+   "..ooGggo",
+   "....ogo.",
+   ".....o.."
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "fear",
+ "size": 8,
+ "source": "tools/art-icons/conditions.py (first draft, approved by default, D-379: Fear (D-294): a pale face screaming)",
+ "palette": {
+  "S": "#C8D8E8",
+  "W": "#F8F8F8",
+  "h": "#505878",
+  "o": "#080818"
+ },
+ "frames": {
+  "icon": [
+   ".oooooo.",
+   "oWWWWWSo",
+   "oWoWWoSo",
+   "oWoWWoSo",
+   "oWWWWSSo",
+   "oSWooSho",
+   ".oSooho.",
+   "..oooo.."
+  ]
+ }
+}
