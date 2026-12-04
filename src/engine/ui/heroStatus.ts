@@ -9,7 +9,7 @@
  *
  * Attack, Resilience and Speed are modifiers and show a sign; Defense and Magic are target numbers (D-043).
  */
-import { type Campaign, type HeroDef, type StatRow, type TraitDef, xpToNext } from '../../campaign';
+import { type Campaign, type HeroDef, type StatRow, type TraitDef, levelCapNow, xpToNext } from '../../campaign';
 import type { HeroProgress } from '../../rules';
 import { abilityCard, abilitySummary, type AbilityCardModel, type AbilitySummary, type CardRow } from './abilityText';
 import { joinWords, signed, words } from './words';
@@ -99,7 +99,7 @@ export function heroStatus(c: Campaign, heroId: string, level = 1, now?: HeroNow
     const p = now.progress;
     left[1] = stat('hp', `${p.knockedOut ? 0 : p.hp}/${p.maxHp}`);
     if (h.poolName) left[2] = { label: h.poolName, value: `${p.mana}/${p.maxMana}` };
-    const atCap = lv >= h.growth.length;
+    const atCap = lv >= Math.min(h.growth.length, levelCapNow());
     const less = now.less && !atCap;
     xp = { text: atCap ? words(c, 'status.xp-max') : words(c, less ? 'status.xp-less' : 'status.xp', { xp: p.xp, max: xpToNext(p.level) }), less };
   }

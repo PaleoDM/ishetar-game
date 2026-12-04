@@ -273,7 +273,7 @@ describe('validation errors', () => {
       const b = compileBuilding(buildingFiles()).building!;
       const t = b.tuning;
       // D-207: the XP numbers (systems-spec 1)
-      expect(t.xp).toEqual({ firstLevel: 50, perLevel: 100, action: { works: 5, fails: 3, perPoint: 2, perExtraTarget: 3, cap: 10 }, kill: { helper: 5, boss: 20 }, together: { halfAt: 0.5, zeroAt: 1 } });
+      expect(t.xp).toEqual({ firstLevel: 50, perLevel: 100, toLevel: { '5': 250 }, action: { works: 5, fails: 3, perPoint: 2, perExtraTarget: 3, cap: 10 }, kill: { helper: 5, boss: 20 }, together: { halfAt: 0.5, zeroAt: 1 } });
       // 9 and D-046: map land effects are +1 and never more than +2
       expect(t.landEffectCap).toBe(2);
       for (const tile of Object.values(b.terrain)) expect(Math.max(tile.defense ?? 0, tile.resilience ?? 0)).toBeLessThanOrEqual(1);

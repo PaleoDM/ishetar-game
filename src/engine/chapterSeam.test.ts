@@ -181,3 +181,49 @@ describe('save format 6 and the kept saves (D-268)', () => {
     }
   });
 });
+
+describe('old saves under the new stat tables (D-280, D-281, D-268)', () => {
+  const hero = (r: ReturnType<typeof loadSave>, id: string) => {
+    if (!r.ok) throw new Error('did not load');
+    return r.session.party.find((h) => h.id === id)!;
+  };
+  const loaded = (edit: (s: Session) => void) => {
+    const file = kept('v5-2026-12-03-end-of-chapter-1.json');
+    edit(file.session as Session);
+    const st = memory();
+    st.setItem(slotKey('ishetar', 1), JSON.stringify(file));
+    return loadSave(st, c, 1);
+  };
+
+  it('a kept level-4 party is re-derived: maxima from the new tables, full heroes stay full', () => {
+    const r = loaded(() => undefined);
+    expect(r.ok && r.repairs).toEqual([]);
+    expect(['vicas', 'lyra', 'thump', 'azrael', 'rooker'].map((id) => hero(r, id).maxHp)).toEqual([34, 25, 25, 21, 19]);
+    expect(['vicas', 'lyra', 'thump', 'azrael', 'rooker'].map((id) => hero(r, id).hp)).toEqual([34, 25, 25, 21, 19]);
+    expect(['vicas', 'lyra', 'thump', 'azrael', 'rooker'].map((id) => hero(r, id).maxMana)).toEqual([8, 16, 16, 0, 16]);
+  });
+
+  it('a damaged hero is clamped to the new maximum but never healed', () => {
+    const r = loaded((s) => {
+      const by = (id: string) => s.party.find((h) => h.id === id)!;
+      by('vicas').hp = 20; // damaged: stays 20
+      by('lyra').hp = 25;
+      by('lyra').mana = 3; // pool spent: stays 3
+      by('thump').hp = 23; // one short of his old max (24): stays 23
+      by('rooker').hp = 17; // exactly his old max, so he was full: now full at 19
+      by('azrael').hp = 0;
+      by('azrael').knockedOut = true; // knocked out stays down
+    });
+    expect(hero(r, 'vicas').hp).toBe(20);
+    expect(hero(r, 'lyra').mana).toBe(3);
+    expect(hero(r, 'thump').hp).toBe(23);
+    expect(hero(r, 'rooker').hp).toBe(19);
+    expect(hero(r, 'azrael')).toMatchObject({ hp: 0, knockedOut: true });
+  });
+
+  it('XP is kept within the cost of the next level, 250 at level 4', () => {
+    const r = loaded((s) => (s.party[0].xp = 9999));
+    expect(hero(r, s0(r)).xp).toBe(249);
+  });
+});
+const s0 = (r: ReturnType<typeof loadSave>): string => (r.ok ? r.session.party[0].id : '');

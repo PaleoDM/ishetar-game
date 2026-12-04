@@ -352,7 +352,7 @@ describe('a level-up fully refills (D-208)', () => {
     expect(vicas.mana).toBe(6);
     const lyra = createHeroUnit({ ...newHeroProgress('lyra', 2), hp: 1, mana: 1 }, { x: 0, y: 0 });
     grantXp(lyra, 100);
-    expect([lyra.hp, lyra.mana]).toEqual([20, 13]);
+    expect([lyra.hp, lyra.mana]).toEqual([20, 14]); // level 3 (D-280, D-281)
   });
 
   it('does not wake a knocked-out hero', () => {

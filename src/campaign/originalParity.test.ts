@@ -7,7 +7,8 @@
  *   - Shatter's, Entangle's and Fire Breath's 2x2 areas are a cross (D-049, approved in D-208); Celestial Storm stays 3x3.
  *   - Our ids (kebab-case) and our art; the original's monster ids map to ours below.
  *   - The monsters' levels and the Chapter 1 parties' levels: the pacing in design/systems-spec.md section 1.
- *   - Levels 6 to 10 (not in the original) are not checked.
+ *   - Levels 2 to 5: the user's own stat tables replaced the original's (D-280 to D-286, design/hero-stats.md), checked in heroTables.test.ts.
+ *     Only level 1 is compared with the original here.
  *   - The user's Phase 7 balance calls, listed in DECIDED below: Celestial Storm is 3d6 and the divine wisp has 2 MP (D-230);
  *     the hellhound has 20 HP and the death dog 15 (D-234); the shadow wisp has 7 MP (D-235).
  */
@@ -81,7 +82,7 @@ const PACING: Record<string, { party: number; monsters: Record<string, number> }
   'maple-tree': { party: 3, monsters: { 'divine-wisp-dark': 3 } },
 };
 
-describe('the five heroes, levels 1 to 4, against heroes.json and SaveManager.ts', () => {
+describe('the five heroes, level 1, against heroes.json and SaveManager.ts', () => {
   it('reads the original tables it checks', () => {
     expect(Object.keys(hpTables).sort()).toEqual([...HEROES].sort());
     expect(manaTable).toHaveLength(5);
@@ -90,15 +91,17 @@ describe('the five heroes, levels 1 to 4, against heroes.json and SaveManager.ts
   });
 
   for (const id of HEROES) {
-    it(`${id}: stats, HP and pool match at every level 1 to 4, and there is no level 5 (D-237)`, () => {
+    it(`${id}: level 1 stats, HP and pool are the original's`, () => {
       const orig = heroesRef[id];
       const hero = campaign().heroes[id];
-      // The original's tables run to level 5; the game stops at 4 until the user designs what comes after (D-237).
-      expect(hero.growth).toHaveLength(4);
-      for (let level = 1; level <= 4; level++) {
+      // Levels 2 to 5 follow the user's own tables since D-280 to D-286 (heroTables.test.ts); level 1 was left as it was.
+      expect(hero.growth).toHaveLength(5);
+      for (let level = 1; level <= 1; level++) {
         const row = hero.growth[level - 1];
         const where = `${id} level ${level}`;
-        for (const stat of ['attack', 'defense', 'magic', 'resilience', 'speed']) expect(row[stat], `${where} ${stat}`).toBe(orig[stat]);
+        // D-282: Lyra and Rooker never roll to hit, so their ATK is half the others' (3 at level 1, not the original's 5).
+        const skip = (stat: string) => stat === 'attack' && (id === 'lyra' || id === 'rooker');
+        for (const stat of ['attack', 'defense', 'magic', 'resilience', 'speed']) if (!skip(stat)) expect(row[stat], `${where} ${stat}`).toBe(orig[stat]);
         expect(row.maxHp, `${where} HP`).toBe(hpTables[id][level - 1]);
         const pool = id === 'vicas' ? kiTable[level - 1] : id === 'azrael' ? 0 : manaTable[level - 1];
         expect(row.maxMana, `${where} pool`).toBe(pool);

@@ -100,7 +100,8 @@ const manifestCommon = {
   name: z.string().min(1),
   formatVersion: z.literal(1),
   artPack: Id,
-  levelCap: z.number().int().min(1).max(20),
+  /** The level cap, for a campaign without chapters. A campaign with `chapters` must not set it: its cap is the current chapter's, and the compiled manifest's `levelCap` is the highest of them. */
+  levelCap: z.number().int().min(1).max(20).optional(),
   partySize: z.number().int().min(1).max(8),
   guestSeats: z.number().int().min(0).max(2),
   panelTitle: z.string().default(''),
@@ -197,6 +198,8 @@ export const RulesSchema = z.strictObject({
     firstLevel: z.number().int().positive(),
     /** XP for every level after that (D-207: 100). */
     perLevel: z.number().int().positive(),
+    /** XP to reach a level (by number) where it is not firstLevel or perLevel: Ishetar's level 5 costs 250 (D-278). Optional. */
+    toLevel: z.record(z.string().regex(/^[2-9]\d*$/, 'a level number'), z.number().int().positive()).optional(),
     /** What one action earns (D-207). Order of the bonuses when the cap bites: the base, then the MP/Ki bonus, then the area bonus. */
     action: z.strictObject({
       /** An action that works: a hit, a heal, a buff or a debuff that lands. */

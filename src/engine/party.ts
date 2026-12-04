@@ -1,5 +1,5 @@
 /** The party as the companion panel sees it (D-063: the panel reads only the bus). */
-import { campaign, isUntilBroken, xpToNext } from '../campaign';
+import { campaign, isUntilBroken, levelCapNow, xpToNext } from '../campaign';
 import { hudBus, type HudPartyMember } from '../hud/bus';
 import { earnsLess, type HeroProgress } from '../rules';
 import { conditionIconKey, faceKey } from './art';
@@ -21,7 +21,7 @@ export function hudMember(h: HeroProgress): HudPartyMember {
     xp: h.xp,
     xpMax: xpToNext(h.level), // level 2 costs 50, every later level 100 (the card used to say /100 at level 1)
     // At the game's top level the XP row reads MAX (D-237); earning less for being ahead of the party it reads XP- (D-249)
-    ...(def && h.level >= def.growth.length ? { atCap: true } : {}),
+    ...(def && h.level >= Math.min(def.growth.length, levelCapNow()) ? { atCap: true } : {}),
     ...(isAheadInParty(h) ? { ahead: true } : {}),
   };
 }

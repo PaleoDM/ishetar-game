@@ -100,7 +100,7 @@
       "id": "experience",
       "title": "Experience and Levels",
       "watch": [],
-      "stamp": "0528c83405c1bc",
+      "stamp": "187367b5cbcc77",
       "screens": [
         [
           "- Every action earns XP, and a miss still earns some.",
@@ -133,7 +133,8 @@
           "Levels 3+: {rules.xp.perLevel} XP",
           "",
           "## Level Caps",
-          "Chapter 1: Level {manifest.levelCap}"
+          "Chapter 1: Level {manifest.chapters.0.levelCap}",
+          "Chapter 2: Level {manifest.chapters.1.levelCap}"
         ]
       ]
     },
@@ -167,5 +168,5 @@
     "thump": "Battlefield control",
     "rooker": "Ranged and area damage"
   },
-  "heroStamp": "1125c20bc026c0"
+  "heroStamp": "181b0326b4c26b"
 }

@@ -270,6 +270,16 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
 
   if (!manifest || !rules || !movementRaw || !catalog) return { campaign: null, status, errors, warnings };
   if (manifest.id !== folderId) err('campaign.json id', `"${manifest.id}" must match the folder name "${folderId}"`);
+  // One source for the level cap: a campaign with chapters takes each chapter's cap (they may not fall), and its manifest `levelCap` is the highest; one without sets `levelCap` itself.
+  let topCap = manifest.levelCap ?? 0;
+  if (manifest.chapters) {
+    if (manifest.levelCap !== undefined) err('campaign.json levelCap', 'a campaign with chapters takes its level cap from them: remove "levelCap"');
+    manifest.chapters.forEach((ch, i) => {
+      if (i > 0 && ch.levelCap < manifest.chapters![i - 1].levelCap) err(`campaign.json chapters[${i}]`, 'a chapter\'s level cap cannot be lower than the one before it');
+    });
+    topCap = Math.max(...manifest.chapters.map((ch) => ch.levelCap));
+  } else if (manifest.levelCap === undefined) err('campaign.json levelCap', 'needs "levelCap" (or "chapters")');
+  manifest.levelCap = topCap;
   const art = catalog;
 
   const has = (coll: CollectionName, id: string) => raw[coll].has(id);
@@ -467,7 +477,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       if (l.level > h.growth.length) err(`${where} learnset[${i}]`, `level ${l.level} is past the growth table (${h.growth.length} levels)`);
     });
     if (!h.learnset.some((l) => l.level === 1)) err(`${where} learnset`, 'needs at least one level-1 ability (slot 1, D-048)');
-    if (h.growth.length < manifest.levelCap && !h.guest) warn(`${where} growth`, `${h.growth.length} levels, below the campaign's level cap ${manifest.levelCap}`);
+    if (h.growth.length < topCap && !h.guest) warn(`${where} growth`, `${h.growth.length} levels, below the campaign's level cap ${topCap}`);
     const def: HeroDef = {
       id, name: h.name, className: h.className, moveType: h.moveType, art: h.art, poolName: h.poolName,
       growth: h.growth.map((r) => ({ ...r })), learnset: h.learnset.map((l) => ({ level: l.level, abilityId: l.ability })),
@@ -859,13 +869,13 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     const m = manifest as unknown as BuildingCampaign['manifest'];
     const gaps = [...new Set(artGaps)];
     if (gaps.length) warnings.push(`building campaign: ${gaps.length} art id${gaps.length === 1 ? '' : 's'} not drawn yet (${gaps.join('; ')})`);
-    const bm: BuildingCampaign['manifest'] = { id: m.id, name: m.name, formatVersion: m.formatVersion, artPack: m.artPack, levelCap: m.levelCap, partySize: m.partySize, guestSeats: m.guestSeats, panelTitle: m.panelTitle, ...(m.music ? { music: m.music } : {}), ...(m.chapters ? { chapters: m.chapters } : {}), notes: m.notes, ...(m.start ? { start: { ...m.start } } : {}), ...(m.defeatSpot ? { defeatSpot: { ...m.defeatSpot } } : {}) };
+    const bm: BuildingCampaign['manifest'] = { id: m.id, name: m.name, formatVersion: m.formatVersion, artPack: m.artPack, levelCap: topCap, partySize: m.partySize, guestSeats: m.guestSeats, panelTitle: m.panelTitle, ...(m.music ? { music: m.music } : {}), ...(m.chapters ? { chapters: m.chapters } : {}), notes: m.notes, ...(m.start ? { start: { ...m.start } } : {}), ...(m.defeatSpot ? { defeatSpot: { ...m.defeatSpot } } : {}) };
     const built: BuildingCampaign = { id: m.id, manifest: bm, tuning: rules, movement, terrain, conditions, zones, abilities, items, gear, runes, heroes, monsters, dropTables, encounters, maps, npcs, dialogue, illustrations, audio, events };
     return { campaign: null, status, building: built, errors, warnings: [...warnings, 'building campaign: validated and compiled, not playable'] };
   }
   const campaign: Campaign = {
     id: manifest.id,
-    manifest: { ...manifest, start: { ...manifest.start } },
+    manifest: { ...manifest, levelCap: topCap, start: { ...manifest.start } },
     tuning: rules,
     movement,
     terrain,

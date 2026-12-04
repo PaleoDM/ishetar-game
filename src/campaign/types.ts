@@ -89,6 +89,8 @@ export interface RulesTuning {
     firstLevel: number;
     /** XP for every level after that. */
     perLevel: number;
+    /** XP to reach a level (by number) where it is not firstLevel or perLevel. */
+    toLevel?: Record<string, number>;
     action: {
       /** An action that works (a hit, a heal, a buff or debuff that lands). */
       works: number;

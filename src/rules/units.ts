@@ -1,4 +1,4 @@
-import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type Point, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, tuning, xpToNext } from '../campaign';
+import { type AbilityDef, type ConditionDef, type ConditionRider, type DiceSpec, type HeroDef, type Point, STAT_KEYS, type StatKey, type StatRow, type TraitDef, baseMove, getCondition, getGear, getHero, getMonster, getRune, levelCapNow, tuning, xpToNext } from '../campaign';
 import type { ConditionInstance, HeroProgress, LevelUpInfo, Unit } from './types';
 
 /** Ability ids a hero knows at `level` (learnset order); the first four fill the slots. */
@@ -67,7 +67,8 @@ export function equipLearned(def: HeroDef, progress: HeroProgress, ability: stri
   return list;
 }
 
-export const maxLevelOf = (def: HeroDef): number => def.growth.length;
+/** The top level this hero can be now: the current chapter's level cap (D-275), or the end of its own growth table if that comes first. */
+export const maxLevelOf = (def: HeroDef): number => Math.min(def.growth.length, levelCapNow());
 export function statRowAt(def: HeroDef, level: number): StatRow {
   return def.growth[Math.min(Math.max(level, 1), def.growth.length) - 1];
 }

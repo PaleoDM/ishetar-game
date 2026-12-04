@@ -6,7 +6,7 @@
  * Scenes read and write `session` directly. It is one mutable object so references stay valid;
  * replaceSession() swaps its contents (new game, load).
  */
-import { campaign, type Campaign, type Facing } from '../campaign';
+import { campaign, setChapterSource, type Campaign, type Facing } from '../campaign';
 import { newHeroProgress, type HeroProgress } from '../rules';
 
 export interface Position {
@@ -80,6 +80,9 @@ export function blankSession(): Session {
 }
 
 export const session: Session = blankSession();
+
+// The rules read the level cap of the chapter the party is in (D-275); the session is where that lives.
+setChapterSource(() => session.chapter ?? 1);
 
 /** Which save slot this run belongs to (set by Continue, or New Game on an empty slot); not saved. The pause menu's Save starts on it. */
 export const activeSlot: { value: number | null } = { value: null };

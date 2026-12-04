@@ -79,11 +79,34 @@ export function moveCost(moveType: MoveType, kind: TerrainKind): number {
   return row[kind] ?? Infinity;
 }
 
-/** XP a hero at `level` needs to reach the next level (D-207: 50 for level 2, then 100 each). */
-export function xpToNext(level: number): number {
-  const x = campaign().tuning.xp;
-  return level <= 1 ? x.firstLevel : x.perLevel;
+/** XP a hero at `level` needs to reach the next level, for any rules (D-207: 50 for level 2, then 100 each; `toLevel` overrides, D-278: 250 for level 5). */
+export function xpNeeded(x: RulesTuning['xp'], level: number): number {
+  return x.toLevel?.[String(level + 1)] ?? (level <= 1 ? x.firstLevel : x.perLevel);
 }
+
+/** XP a hero at `level` needs to reach the next level. */
+export function xpToNext(level: number): number {
+  return xpNeeded(campaign().tuning.xp, level);
+}
+
+/**
+ * THE LEVEL CAP (D-275): one source, the current chapter's `levelCap` in the manifest's `chapters` (a campaign without chapters has one cap,
+ * the manifest's `levelCap`). `chapter` is 1-based and clamped to the chapters that exist.
+ */
+export function chapterLevelCap(c: Campaign, chapter: number): number {
+  const chapters = c.manifest.chapters;
+  if (!chapters?.length) return c.manifest.levelCap;
+  return chapters[Math.min(Math.max(1, Math.floor(chapter) || 1), chapters.length) - 1].levelCap;
+}
+
+/** Where the rules read which chapter the party is in. The engine registers the session's (engine/session.ts); until it does, and in rules tests, it is Chapter 1. */
+let chapterSource: () => number = () => 1;
+export function setChapterSource(fn: () => number): void {
+  chapterSource = fn;
+}
+
+/** The level cap in force now: the current chapter's. A hero's own growth table may end sooner. */
+export const levelCapNow = (): number => chapterLevelCap(campaign(), chapterSource());
 
 
 /** The value of a ramp (D-212) in a round: linear from `from` in round 1 to `to` in the commit round, then flat. */

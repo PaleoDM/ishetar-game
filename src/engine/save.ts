@@ -3,7 +3,7 @@
  * and sanitized against the current content on load so a content change never crashes a save.
  * Pure: storage is passed in (localStorage in the browser, a Map in tests).
  */
-import type { Campaign } from '../campaign';
+import { xpNeeded, type Campaign } from '../campaign';
 import { learnedAbilities, statRowAt, type HeroProgress } from '../rules';
 import { blankSession, type Session } from './session';
 
@@ -242,11 +242,13 @@ export function sanitizeSession(input: Session, c: Campaign): { session: Session
     return {
       ...h,
       level,
-      xp: Math.max(0, Math.min(h.xp || 0, (level <= 1 ? c.tuning.xp.firstLevel : c.tuning.xp.perLevel) - 1)), // toward the next level: 50 for level 2, then 100 (D-207)
+      xp: Math.max(0, Math.min(h.xp || 0, xpNeeded(c.tuning.xp, level) - 1)), // toward the next level: 50 for level 2, then 100, 250 for level 5 (D-207, D-278)
       maxHp,
       maxMana,
-      hp: Math.max(0, Math.min(h.hp ?? maxHp, maxHp)),
-      mana: Math.max(0, Math.min(h.mana ?? maxMana, maxMana)),
+      // The stat tables changed under old saves (D-280, D-281): current HP and pool are clamped to the new maxima, a damaged hero is not healed,
+      // and one who was full stays full.
+      hp: !h.knockedOut && (h.hp ?? Infinity) >= (h.maxHp || 0) ? maxHp : Math.max(0, Math.min(h.hp ?? maxHp, maxHp)),
+      mana: (h.mana ?? Infinity) >= (h.maxMana || 0) ? maxMana : Math.max(0, Math.min(h.mana ?? maxMana, maxMana)),
       conditions,
       knockedOut: !!h.knockedOut,
       equipped,
