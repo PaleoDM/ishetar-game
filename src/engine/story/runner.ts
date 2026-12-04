@@ -9,7 +9,7 @@
  */
 import { campaign, getHero, type Facing, type ServiceKind, type StageMove, type StoryAction, type StoryEvent, type Trigger } from '../../campaign';
 import { equipLearned, newHeroProgress } from '../../rules';
-import { partyLevel, rememberEntity, restParty, session as liveSession, type EntityPlace, type Session } from '../session';
+import { guestFlag, partyLevel, rememberEntity, restParty, sendGuestHome, session as liveSession, type EntityPlace, type Session } from '../session';
 import { evalCondition } from './conditions';
 import { resolveLines, resolveLine, type UiLine } from './lines';
 
@@ -213,7 +213,11 @@ export class StoryRunner {
         changed();
         return 'go';
       case 'guestJoin':
+        // a guest still in the seat goes home first, with the gear it was given
+        if (s.guest) sendGuestHome(s);
         s.guest = newHeroProgress(a.hero, clampLevel(a.hero, a.level ?? partyLevel(s)));
+        s.flags[guestFlag(a.hero, 'joined')] = true;
+        s.flags[guestFlag(a.hero, 'left')] = false;
         changed();
         return 'go';
       case 'setHeroArt':
@@ -229,7 +233,7 @@ export class StoryRunner {
         return 'go';
       }
       case 'guestLeave':
-        s.guest = null;
+        sendGuestHome(s);
         changed();
         return 'go';
       case 'setStage':

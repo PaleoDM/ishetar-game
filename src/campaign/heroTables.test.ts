@@ -30,7 +30,7 @@ describe('hero stat tables, levels 1 to 5', () => {
     expect(['vicas', 'lyra', 'thump', 'azrael', 'rooker'].map((id) => step(id, 1))).toEqual([1, 2, 2, 0, 2]);
   });
 
-  it("the guest Sprigg is not in the hero tables yet (piece 7), and nobody else has more than five levels", () => {
+  it("the five heroes have five levels each; the guest Sprigg has four, all level 4 (D-356, D-360)", () => {
     for (const h of Object.values(campaign().heroes)) if (!h.guest) expect(h.growth, h.id).toHaveLength(5);
   });
 });

@@ -431,7 +431,10 @@
         "y": 72,
         "top": 42
       },
-      "placeholder": true
+      "placeholder": [
+        "face",
+        "portrait"
+      ]
     },
     "pinto": {
       "map": "map-pinto",

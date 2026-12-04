@@ -54,6 +54,8 @@ export interface CutawayRequest {
     condition?: { name: string; turns: number; iconKey: string };
     /** Names of the conditions a cleanse removed (shown as "is no longer Poisoned"). */
     conditionsRemoved?: string[];
+    /** The zone a buff placed, as one line ("Spirit Guardians covers the ground for 3 turns."), when that is all it did. */
+    zoneText?: string;
     /**
      * Closing XP line, e.g. "Wren gains 10 XP." (Shining Force style, D-061). Only on the last
      * cutaway of an action (an area attack plays one cutaway per target).

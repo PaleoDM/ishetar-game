@@ -3,12 +3,13 @@
  * texture from content through the art catalog, and plays it per the contract.
  */
 import type Phaser from 'phaser';
-import { campaign, getAbility, getCondition, getItem } from '../../campaign';
+import { campaign, getAbility, getCondition, getItem, getZone } from '../../campaign';
 import type { ActionResult, BattleState, TargetResult, Unit } from '../../rules';
 import { backdropArt, battleKey, characterArt, conditionIconKey, fxArt, unitArt } from '../art';
 import { CUTAWAY_DONE, type CutawayCombatant, type CutawayRequest } from '../scenes/cutawayContract';
 import { SceneKey } from '../scenes/keys';
 import { textOf } from '../text';
+import { turnsText } from './messages';
 
 export function combatantFor(u: Pick<Unit, 'name' | 'kind' | 'defId' | 'side' | 'maxHp'>, hpBefore: number, hpAfter: number): CutawayCombatant {
   const art = unitArt(u.kind, u.defId);
@@ -46,7 +47,8 @@ function supportCutaway(s: BattleState, r: ActionResult, t: TargetResult): Cutaw
   let headline = '';
   if (t.outcome === 'heal') headline = t.revived ? `REVIVED +${t.healed} HP` : `+${t.healed} HP`;
   else if (t.outcome === 'restore') headline = t.manaRestored ? `+${t.manaRestored} MP` : t.conditionsRemoved.length ? 'CURED' : 'NO EFFECT';
-  else headline = cond ? cond.name.toUpperCase() : 'NO EFFECT';
+  // a buff that only places a zone (Spirit Guardians) is headed by the zone's name
+  else headline = cond ? cond.name.toUpperCase() : r.zonePlaced ? getZone(r.zonePlaced.zoneId).name.toUpperCase() : 'NO EFFECT';
   const c = combatantFor(target, t.hpBefore, t.hpAfter);
   // The caster casts; an ally it helps stands opposite and takes the effect (playtest note 63). On itself, it stands alone.
   const actor = s.units.find((u) => u.id === r.actorId);
@@ -56,8 +58,9 @@ function supportCutaway(s: BattleState, r: ActionResult, t: TargetResult): Cutaw
     left: other ? (casterLeft ? other : c) : c,
     right: other ? (casterLeft ? c : other) : { ...c },
     attackerSide: casterLeft ? 'left' : 'right',
-    ability: { name, kind: 'support', fx: null },
-    outcome: { rollText: '', resultText: headline, damage: 0, crit: false, missed: false, manaRestored: t.manaRestored || undefined, condition: cond, conditionsRemoved: t.conditionsRemoved.length ? t.conditionsRemoved.map((id) => getCondition(id).name) : undefined },
+    // the ability's own effect when it has one; a buff with none (fx "none") is as it always was
+    ability: { name, kind: 'support', fx: r.fx ? fxArt(r.fx) : null },
+    outcome: { rollText: '', resultText: headline, damage: 0, crit: false, missed: false, manaRestored: t.manaRestored || undefined, condition: cond, conditionsRemoved: t.conditionsRemoved.length ? t.conditionsRemoved.map((id) => getCondition(id).name) : undefined, zoneText: r.zonePlaced ? textOf('battle.zone-covers', { zone: getZone(r.zonePlaced.zoneId).name, turns: turnsText(r.zonePlaced.turns) }) : undefined },
     backdrop: backdropArt(s.backdrop),
   };
 }

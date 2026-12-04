@@ -42,8 +42,8 @@ export function generateArtPack(scene: Phaser.Scene): void {
   generateObjects(scene);
   generatePlaceholderHeroes(scene);
   generateMapSprites(scene); // the approved map sprites (sprites.ts) replace the stand-in map sheets
-  generateHeroBattleSprites(scene); // the heroes' attack-scene sprites (sprites.ts) replace the stand-in battle sheets
   generatePlaceholderMonsters(scene);
+  generateHeroBattleSprites(scene); // the heroes' attack-scene sprites (sprites.ts) replace the stand-in battle sheets (after the stand-in monsters: Sprigg is both)
   generateMonsterMapSprites(scene); // the drafted monster map sprites replace the stand-in map sheets
   generateMonsterBattleSprites(scene); // the drafted monster attack-scene sprites replace the stand-in battle sheets
   generateCaveMouth(scene);

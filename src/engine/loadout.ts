@@ -3,11 +3,11 @@
  *
  * Each hero holds one piece of gear and one rune. The party's unequipped ones are in `session.gear` and
  * `session.runes` (the pool). Gear is unique: it is in the pool or on one hero, never two places, so equipping a
- * piece another hero holds moves it. Runes are only ever taken from the pool. Only the roster is fitted here (the
- * guest seat keeps what the story gave it).
+ * piece another hero holds moves it. Runes are only ever taken from the pool. The roster and the guest are fitted alike: a guest
+ * wears what the party gives him, and it goes back to the pool when he leaves (`sendGuestHome`, D-351).
  */
 import type { HeroProgress } from '../rules';
-import type { Session } from './session';
+import { partyMembers, type Session } from './session';
 
 export type LoadoutSlot = 'gear' | 'rune';
 
@@ -23,10 +23,10 @@ const setHeld = (h: HeroProgress, slot: LoadoutSlot, id: string | null): void =>
   if (slot === 'gear') h.gear = id;
   else h.rune = id;
 };
-const find = (s: Session, heroId: string): HeroProgress | undefined => s.party.find((h) => h.id === heroId);
+const find = (s: Session, heroId: string): HeroProgress | undefined => partyMembers(s).find((h) => h.id === heroId);
 
 /** The roster hero holding this gear, or null. */
-export const gearHolder = (s: Session, gearId: string): HeroProgress | null => s.party.find((h) => h.gear === gearId) ?? null;
+export const gearHolder = (s: Session, gearId: string): HeroProgress | null => partyMembers(s).find((h) => h.gear === gearId) ?? null;
 
 /**
  * What can be put in `hero`'s slot: the pool's pieces first (copies of one rune are one choice; `poolCount` says how
@@ -43,7 +43,7 @@ export function offers(s: Session, heroId: string, slot: LoadoutSlot): Offer[] {
     seen.add(id);
     out.push({ id, heldBy: null });
   }
-  if (slot === 'gear') for (const h of s.party) if (h.id !== heroId && h.gear) out.push({ id: h.gear, heldBy: h.id });
+  if (slot === 'gear') for (const h of partyMembers(s)) if (h.id !== heroId && h.gear) out.push({ id: h.gear, heldBy: h.id });
   return out.filter((o) => o.id !== now);
 }
 

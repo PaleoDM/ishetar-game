@@ -180,6 +180,14 @@ describe('save format 6 and the kept saves (D-268)', () => {
       expect(r.file.format, name).toBe(SAVE_FORMAT);
     }
   });
+
+  it('the kept save with Sprigg in the party loads with him in the guest seat, in his gear (piece 7)', () => {
+    const st = memory();
+    st.setItem(slotKey('ishetar', 1), JSON.stringify(kept('v6-2026-12-04-sprigg-in-party.json')));
+    const r = loadSave(st, c, 1);
+    expect(r.ok && r.session.guest).toMatchObject({ id: 'sprigg', level: 4, hp: 25, gear: 'wardstone' });
+    expect(r.ok && r.session.flags.guest_sprigg_joined).toBe(true);
+  });
 });
 
 describe('old saves under the new stat tables (D-280, D-281, D-268)', () => {

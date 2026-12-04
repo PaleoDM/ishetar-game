@@ -53,7 +53,7 @@ import { devWinEnabled, forceVictory } from '../battle/devWin';
 import { cutawayFor, playCutaway } from '../battle/cutawayBridge';
 import { BattleLog } from '../battle/log';
 import { fit, levelUpLines as levelUpText, messagesFor, targetLines, wrapLines, xpLines } from '../battle/messages';
-import { addPlayTime, applyHeroProgress, battleParty, session } from '../session';
+import { addPlayTime, applyHeroProgress, battleParty, partyMembers, session } from '../session';
 import { CHARS_PER_TICK, settings } from '../settings';
 import { textOf } from '../text';
 import type { UiLine } from '../story/lines';
@@ -1770,7 +1770,7 @@ export class BattleScene extends Phaser.Scene implements StoryHost {
     const s = this.state;
     const outcome = this.leaving ? 'left' : s.outcome === 'victory' ? 'victory' : 'defeat';
     // The levels the XP bought are paid out now, with the full refill (D-208); a piece of gear the party owns is off the drop table (D-211).
-    const c = concludeBattle(s, this.rng, session.dropPity, [...session.gear, ...session.party.flatMap((h) => (h.gear ? [h.gear] : []))]);
+    const c = concludeBattle(s, this.rng, session.dropPity, [...session.gear, ...partyMembers().flatMap((h) => (h.gear ? [h.gear] : []))]);
     session.dropPity = c.nextBattleBonus;
     session.gear.push(...c.gear);
     this.log.levelUps.push(...c.levelUps);

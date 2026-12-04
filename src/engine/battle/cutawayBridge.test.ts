@@ -16,3 +16,28 @@ it('Restoration on a poisoned hero names the cured condition (the hellhound den 
   const req = cutawayFor(s, r, r.targets[0]!);
   expect(req?.outcome.conditionsRemoved).toEqual(['Poisoned']);
 });
+
+it('a buff that only places a zone (Spirit Guardians) is headed by the zone and plays its own effect', () => {
+  const lyra = createHeroUnit(newHeroProgress('lyra', 5), { x: 3, y: 3 });
+  const s = createBattleFromUnits({ width: 8, height: 8, units: [lyra] });
+  const r = resolveAction(s, lyra.id, { type: 'ability', abilityId: 'spirit-guardians' }, createRng(1));
+  expect(r.zonePlaced).toBeDefined();
+  const req = cutawayFor(s, r, r.targets[0]!);
+  expect(req?.ability.kind).toBe('support');
+  expect(req?.outcome.resultText).toBe('SPIRIT GUARDIANS');
+  expect(req?.outcome.zoneText).toMatch(/^Spirit Guardians covers the ground for \d+ turns?\.$/); // the box does not say "no effect"
+  expect(req?.ability.fx).toEqual({ key: 'fx-spirit-guardians', size: 48 });
+});
+
+it('every other buff and heal is as it was: no effect, and the condition names the headline', () => {
+  const pair = () => createBattleFromUnits({ width: 8, height: 8, units: [createHeroUnit(newHeroProgress('lyra', 3), { x: 1, y: 1 }), createHeroUnit(newHeroProgress('thump', 3), { x: 2, y: 1 })] });
+  const a = pair();
+  a.units[1].hp = 3;
+  const heal = resolveAction(a, 'lyra', { type: 'ability', abilityId: 'cure-light-wounds', target: { x: 2, y: 1 } }, createRng(1));
+  expect(cutawayFor(a, heal, heal.targets[0]!)?.ability.fx).toBeNull();
+  const b = pair();
+  const bark = resolveAction(b, 'thump', { type: 'ability', abilityId: 'barkskin', target: { x: 1, y: 1 } }, createRng(1));
+  const req = cutawayFor(b, bark, bark.targets[0]!);
+  expect(req?.ability.fx).toBeNull();
+  expect(req?.outcome.resultText).toBe('BARKSKIN');
+});

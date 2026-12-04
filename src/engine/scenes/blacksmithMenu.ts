@@ -9,7 +9,7 @@ import type { HeroProgress } from '../../rules';
 import { UiColor, type InfoLine, type MenuItem } from '../../ui';
 import { equip, offers, poolCount, unequip, type LoadoutSlot } from '../loadout';
 import { gearEffects, runeEffect } from '../loadoutText';
-import { session } from '../session';
+import { partyMembers, session } from '../session';
 import { SMITH } from './serviceText';
 import { ask, choose, clip, eachHero, heroName, infoPanelFor, say, type ServiceHost } from './serviceKit';
 
@@ -30,7 +30,7 @@ function pieceLines(slot: LoadoutSlot, id: string): InfoLine[] {
 }
 
 export async function openBlacksmith(host: ServiceHost): Promise<void> {
-  if (session.party.length === 0) return say(host, SMITH.nobody);
+  if (partyMembers().length === 0) return say(host, SMITH.nobody);
   await say(host, SMITH.greet);
   await eachHero(host, (hero) => fitHero(host, hero));
 }
@@ -89,7 +89,7 @@ async function pickPiece(host: ServiceHost, hero: HeroProgress, slot: LoadoutSlo
     if (now) items.push({ label: 'Take off', detail: clip(pieceName(slot, now), 24) });
     for (const o of list) {
       const copies = slot === 'rune' ? poolCount(session, 'rune', o.id) : 0;
-      const detail = o.heldBy ? clip(heroName(session.party.find((h) => h.id === o.heldBy) as HeroProgress), 10) : copies > 1 ? `x${copies}` : '';
+      const detail = o.heldBy ? clip(heroName(partyMembers().find((h) => h.id === o.heldBy) as HeroProgress), 10) : copies > 1 ? `x${copies}` : '';
       items.push({ label: clip(pieceName(slot, o.id), 26), detail });
     }
     if (!items.length) items.push({ label: `(no ${SLOT_LABEL[slot].toLowerCase()} to fit)`, disabled: true });
@@ -99,7 +99,7 @@ async function pickPiece(host: ServiceHost, hero: HeroProgress, slot: LoadoutSlo
       const o = list[i - offset];
       if (!o) return panel.show([{ text: `Nothing in the pack fits ${name}'s ${SLOT_LABEL[slot].toLowerCase()} slot.`, color: UiColor.gray }]);
       const lines = pieceLines(slot, o.id);
-      if (o.heldBy) lines.push({ text: `${heroName(session.party.find((h) => h.id === o.heldBy) as HeroProgress)} has it now. Taking it leaves them without.`, color: UiColor.orange, gap: 3 });
+      if (o.heldBy) lines.push({ text: `${heroName(partyMembers().find((h) => h.id === o.heldBy) as HeroProgress)} has it now. Taking it leaves them without.`, color: UiColor.orange, gap: 3 });
       panel.show(lines);
     };
     const r = await choose(host, items, { rows: Math.min(rows, 5), start: Math.min(cursor, items.length - 1), onHighlight: info });
@@ -115,7 +115,7 @@ async function pickPiece(host: ServiceHost, hero: HeroProgress, slot: LoadoutSlo
       note = SMITH.removed(pieceName(slot, id));
     } else if (list[r.index - offset]) {
       const o = list[r.index - offset];
-      const from = o.heldBy ? session.party.find((h) => h.id === o.heldBy) : undefined;
+      const from = o.heldBy ? partyMembers().find((h) => h.id === o.heldBy) : undefined;
       if (from) {
         panel.setVisible(false); // the question's choices open over the read-out's corner
         if ((await ask(host, SMITH.take(pieceName(slot, o.id), heroName(from)))) !== 0) {

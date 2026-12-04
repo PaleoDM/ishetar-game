@@ -68,6 +68,8 @@ import dummySwordBattle from './sprites/training-dummy-sword-battle.json';
 import dummyBowBattle from './sprites/training-dummy-bow-battle.json';
 import dummyHatBattle from './sprites/training-dummy-hat-battle.json';
 import divineWispDarkBattle from './sprites/divine-wisp-dark-battle.json';
+import spriggMon from './sprites/sprigg-map.json';
+import spriggBattle from './sprites/sprigg-battle.json';
 import lyraBattle from './sprites/lyra-battle.json';
 import rookerBattle from './sprites/rooker-battle.json';
 import azraelBattle from './sprites/azrael-battle.json';
@@ -133,7 +135,7 @@ interface MapSpriteData {
 }
 
 const DATA: readonly MapSpriteData[] = [lyraMap, rookerMap, azraelMap, azraelWingedMap, thumpMap, vicasMap];
-const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, skeletonSoldierMon, skeletonArcherMon, zombieMon, restlessSpiritMon, mockingReflectionMon, wraithMon, shieldbearerMon, torchbearerMon, erinyesMon, sombraGuestMon, rowenaGuestMon, ogreCrossbowMon, ogreMageMon, divineWispDarkMon, vessanMon, dummySwordMon, dummyBowMon, dummyHatMon];
+const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, spriggMon, skeletonSoldierMon, skeletonArcherMon, zombieMon, restlessSpiritMon, mockingReflectionMon, wraithMon, shieldbearerMon, torchbearerMon, erinyesMon, sombraGuestMon, rowenaGuestMon, ogreCrossbowMon, ogreMageMon, divineWispDarkMon, vessanMon, dummySwordMon, dummyBowMon, dummyHatMon];
 
 /**
  * The training dummies (D-240): their turn-strip face is the head of their own map sprite (down, frame A), not the stand-in
@@ -224,7 +226,7 @@ export const monsterBattlePalette = (id: string): Palette => {
  * until they draw a model for him. Exported by tools/art-battle/export.py, mirrored to the engine's hero facing, RIGHT.
  * Winged Azrael shares Azrael's battle key (`bat-azrael`) in the catalog.
  */
-const HERO_BATTLE_DATA: readonly BattleSpriteData[] = [lyraBattle, rookerBattle, azraelBattle, thumpBattle, vicasBattle];
+const HERO_BATTLE_DATA: readonly BattleSpriteData[] = [lyraBattle, rookerBattle, azraelBattle, thumpBattle, vicasBattle, spriggBattle]; // Sprigg, the Chapter 2 guest (D-103 pass 1, mirrored to face right), is a hero here too
 export const HERO_BATTLE_IDS: readonly string[] = HERO_BATTLE_DATA.map((d) => d.id);
 
 const heroBattleData = (id: string): BattleSpriteData => {

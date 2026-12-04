@@ -1,0 +1,62 @@
+{
+  "id": "sprigg",
+  "name": "Sprigg",
+  "className": "Elder",
+  "moveType": "foot",
+  "art": "sprigg",
+  "poolName": "Mana",
+  "description": "The vegepygmy village's head elder, a guest for Chapter 2. He fights at level 4 and never levels.",
+  "growth": [
+    [
+      25,
+      16,
+      6,
+      15,
+      14,
+      5,
+      1
+    ],
+    [
+      25,
+      16,
+      6,
+      15,
+      14,
+      5,
+      1
+    ],
+    [
+      25,
+      16,
+      6,
+      15,
+      14,
+      5,
+      1
+    ],
+    [
+      25,
+      16,
+      6,
+      15,
+      14,
+      5,
+      1
+    ]
+  ],
+  "learnset": [
+    {
+      "level": 1,
+      "ability": "spore-shot"
+    },
+    {
+      "level": 1,
+      "ability": "stun-spore"
+    },
+    {
+      "level": 3,
+      "ability": "regrowth"
+    }
+  ],
+  "guest": true
+}

@@ -136,6 +136,26 @@ export function battleParty(s: Session = session, c: Campaign = campaign()): Her
   return s.guest ? [...roster, s.guest] : roster;
 }
 
+/**
+ * The story flag a guest's coming and going leave behind: `guest_<id>_joined` (set when he takes the seat, and kept) and
+ * `guest_<id>_left` (set when he leaves, cleared if he joins again). A map's NPC placement reads them to put a guest back where he
+ * lives once he has gone, with a `{ flag: ... }` condition (Sprigg returns to his hut after Chapter 2, D-351).
+ */
+export const guestFlag = (heroId: string, which: 'joined' | 'left'): string => `guest_${heroId}_${which}`;
+
+/**
+ * The guest leaves the party (`guestLeave`): whatever gear and rune the party gave him go back to the party's pack to be given out again
+ * (D-351), and the seat empties. Does nothing when the seat is empty.
+ */
+export function sendGuestHome(s: Session = session): void {
+  const g = s.guest;
+  if (!g) return;
+  if (g.gear) s.gear.push(g.gear);
+  if (g.rune) s.runes.push(g.rune);
+  s.flags[guestFlag(g.id, 'left')] = true;
+  s.guest = null;
+}
+
 /** Shrine rest (D-047): full HP and pool, conditions and knock-outs cleared, for everyone. */
 export function restParty(s: Session = session): void {
   for (const h of partyMembers(s)) {

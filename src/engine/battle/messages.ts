@@ -36,7 +36,7 @@ export function fit(text: string, max: number): string {
 }
 
 const condName = (id: string) => getCondition(id).name;
-const turnsText = (n: number) => textOf(n === 1 ? 'battle.turns-one' : 'battle.turns-many', { n });
+export const turnsText = (n: number) => textOf(n === 1 ? 'battle.turns-one' : 'battle.turns-many', { n });
 /** A condition landing: "for 3 turns", or, for one that lasts until something breaks it (Hidden, Exposed), no count at all. */
 const condKey = (turns: number) => (isUntilBroken(turns) ? 'battle.cond-applied-until' : 'battle.cond-applied');
 

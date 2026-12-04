@@ -333,6 +333,7 @@ export class CutawayScene extends Phaser.Scene {
       if (o.manaRestored) return { segs: [{ text: `${name} recovers ${o.manaRestored} MP.`, color: UiColor.blue }] };
       if (cond) return { segs: [{ text: `${name} is ${cond.text}.` }], icon: cond.icon };
       if (o.conditionsRemoved?.length) return { segs: [{ text: o.conditionsRemoved.map((condition) => textOf('battle.cond-removed', { name, condition })).join(' ') }] };
+      if (o.zoneText) return { segs: [{ text: o.zoneText }] };
       return { segs: [{ text: 'It has no effect.' }] };
     }
     if (o.missed) {
@@ -443,8 +444,13 @@ export class CutawayScene extends Phaser.Scene {
     });
     this.at(600, () => this.frame(a, 'cast1'));
     if (support) {
-      this.fx(FX_AURA_KEY, d, 660, 90, 32);
-      this.fx(FX_AURA_KEY, d, 1020, 90, 32);
+      if (r.ability.fx) {
+        // the ability's own effect in place of the plain aura (Spirit Guardians' circling spirits)
+        this.fx(r.ability.fx.key, d, 660, 90, r.ability.fx.size);
+      } else {
+        this.fx(FX_AURA_KEY, d, 660, 90, 32);
+        this.fx(FX_AURA_KEY, d, 1020, 90, 32);
+      }
       const gain = d.c.hpAfter - d.c.hpBefore;
       this.at(IMPACT, () => {
         if (gain > 0) {

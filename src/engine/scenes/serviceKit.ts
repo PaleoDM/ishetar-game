@@ -7,7 +7,7 @@ import type Phaser from 'phaser';
 import { campaign } from '../../campaign';
 import type { HeroProgress } from '../../rules';
 import { InfoPanel, Menu, UI_DEPTH, askDialogue, showDialogue, type MenuItem } from '../../ui';
-import { session } from '../session';
+import { partyMembers } from '../session';
 import { resolveLine, type UiLine } from '../story/lines';
 
 export interface ServiceHost {
@@ -89,7 +89,7 @@ export function infoPanelFor(host: ServiceHost, rows: number, tag = ''): InfoPan
  * list leaves the service.
  */
 export async function eachHero(host: ServiceHost, screen: (hero: HeroProgress) => Promise<void>): Promise<void> {
-  const roster = session.party;
+  const roster = partyMembers();
   if (roster.length === 0) return;
   if (roster.length === 1) return screen(roster[0]);
   let cursor = 0;

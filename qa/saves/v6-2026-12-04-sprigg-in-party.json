@@ -1,0 +1,128 @@
+{
+  "format": 6,
+  "campaign": "ishetar",
+  "savedAt": "2026-12-04T09:00:00.000Z",
+  "summary": {
+    "level": 4,
+    "map": "ishetar-town",
+    "mapName": "Ishetar",
+    "playMs": 3600000,
+    "chapter": "Chapter 1"
+  },
+  "session": {
+    "campaign": "ishetar",
+    "party": [
+      {
+        "id": "azrael",
+        "level": 4,
+        "xp": 0,
+        "hp": 21,
+        "maxHp": 21,
+        "mana": 0,
+        "maxMana": 0,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      },
+      {
+        "id": "vicas",
+        "level": 4,
+        "xp": 0,
+        "hp": 34,
+        "maxHp": 34,
+        "mana": 8,
+        "maxMana": 8,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      },
+      {
+        "id": "lyra",
+        "level": 4,
+        "xp": 0,
+        "hp": 25,
+        "maxHp": 25,
+        "mana": 16,
+        "maxMana": 16,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      },
+      {
+        "id": "thump",
+        "level": 4,
+        "xp": 0,
+        "hp": 25,
+        "maxHp": 25,
+        "mana": 16,
+        "maxMana": 16,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      },
+      {
+        "id": "rooker",
+        "level": 4,
+        "xp": 0,
+        "hp": 19,
+        "maxHp": 19,
+        "mana": 16,
+        "maxMana": 16,
+        "conditions": [],
+        "knockedOut": false,
+        "equipped": [],
+        "gear": null,
+        "rune": null
+      }
+    ],
+    "leader": "azrael",
+    "chapter": 1,
+    "guest": {
+      "id": "sprigg",
+      "level": 4,
+      "xp": 0,
+      "hp": 25,
+      "maxHp": 25,
+      "mana": 16,
+      "maxMana": 16,
+      "conditions": [],
+      "knockedOut": false,
+      "equipped": [],
+      "gear": "wardstone",
+      "rune": null
+    },
+    "bag": {},
+    "gear": [],
+    "runes": [],
+    "position": {
+      "map": "ishetar-town",
+      "x": 14,
+      "y": 4,
+      "facing": "down"
+    },
+    "entities": {},
+    "heroArt": {},
+    "flags": {
+      "alarm_sounded": true,
+      "gate_cleared": true,
+      "o1_cleared": true,
+      "oracle_cleared": true,
+      "den_open": true,
+      "den_cleared": true,
+      "ch1_done": true,
+      "guest_sprigg_joined": true,
+      "guest_sprigg_left": false
+    },
+    "vars": {},
+    "dropPity": 0,
+    "playMs": 3600000
+  }
+}
