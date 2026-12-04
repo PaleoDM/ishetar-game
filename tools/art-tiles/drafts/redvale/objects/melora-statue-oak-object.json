@@ -1,0 +1,52 @@
+{
+ "id": "melora-statue-oak",
+ "size": [
+  24,
+  24
+ ],
+ "source": "tools/art-tiles/redvale_objects.py (draft, not wired)",
+ "note": "The Wildmother Melora's statue (D-316), pass 2, the oak: her face carved in a sturdy trunk under a broad rounded crown held up on her raised arms, roots over a mossy stone plinth, toadstools at its foot. One 24x24 cell, as Pelor's. No relic, no text.",
+ "palette": {
+  "#": "#000000",
+  "A": "#B8442C",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "O": "#E8BC70",
+  "b": "#2C5C1C",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "o": "#444C54",
+  "p": "#687078",
+  "q": "#909AA0",
+  "x": "#ECE0C8",
+  "z": "#842818"
+ },
+ "rows": [
+  ".......####..####.......",
+  "....###eeed##dddd###....",
+  "..##eedeeeeddcdedddc##..",
+  ".#deeeeeecddddddbcdccc#.",
+  ".#eeededddddcdcccccbcd#.",
+  "#deeededcdddcccbccccbbb#",
+  ".#edcddddecbcccccccbbb#.",
+  ".#dedddcccccdcbbbbbbbc#.",
+  "..#cdddcccbccbbcbbbbb#..",
+  "...##cbccNOOOOMbbbc##...",
+  ".....#M##OLOOLM##L#.....",
+  "......#M#NOOOOM#L#......",
+  ".......#MNNOOMLL#.......",
+  "........#NNMMLe#........",
+  "........#NNLMcL#........",
+  ".......#NcMLdLLL#.......",
+  "......#NNMdcMLMLL#......",
+  "....##NNMMMLMLMMLL###...",
+  "...#dLMLLqqLqqMLqLLcd#..",
+  "..####qLqqqpLqLqqqppo#..",
+  ".#AAAz#qqpqqLqLqqpp###..",
+  ".#zzzz#pqqqpqqqqpp#AAz#.",
+  "..#xx#popppopppppoo#x#..",
+  "...##################..."
+ ]
+}

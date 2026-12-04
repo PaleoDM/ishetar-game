@@ -1,0 +1,46 @@
+{
+ "id": "farmGableNW",
+ "size": 24,
+ "source": "tools/art-tiles/redvale_hollow.py (approved, D-331)",
+ "note": "the farmhouse's standing gable end (2x2, blocked): its peak, west: the gable, the rafters crossed",
+ "palette": {
+  "#": "#000000",
+  "'": "#ACA04C",
+  ",": "#8A7E34",
+  "/": "#686028",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "v": "#A89480",
+  "w": "#CCBCA4"
+ },
+ "variants": [
+  [
+   ",,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,#,,,",
+   ",,,,,,,,,,,,,,,,,,,#M#,,",
+   "/,,,,,,,,,,,,,,/,,,#LM#,",
+   ",,,,,,,,,,,,,,,,,,,,#LM#",
+   ",,,,,,,,/,,,,,,,,,,,'#LM",
+   ",,,,,,,,,,,,,,,,,,,,/,#M",
+   ",,,,,,,,,,,,,,,,,,,,,#ML",
+   ",,,,,,,,,,,,,,,,,,,##MLv",
+   ",,,,,,,,,,,,,,,,,,#MMLvv",
+   ",,,,,,,,,,,,,,,,,#MLLvvv",
+   ",,,,,,,,,,,,,,,,,#Mvvvvv",
+   ",,,,,,,,,,,,,,,,#MLvJJvv",
+   ",,,,,,,,,,,,,,##MLwvJJvv",
+   ",,,,,,,,,,,,,#wMLwwvvvvv",
+   ",,,,,,,,,,,,#LMLwwwvvvvv",
+   ",,,,,,,,,,,#LJLwwwwvvvvv",
+   ",,,,,,,,/,#MLwwwwwwwvvvv",
+   ",,,,,,,,,#MLwwwwwwwwvvvv",
+   ",,,,,,,,#MLwwwwwwwwwvvvv",
+   ",,,,,,,#wMwwwwwwwwwwwvvv",
+   ",,,,,,#MMLwwwwwwwwwwwvvv",
+   ",,,###MLLwwwwwwwwwwwwvvv",
+   ",,#MMLMMMMMMMMMMMMMMMMMM"
+  ]
+ ],
+ "edges": []
+}

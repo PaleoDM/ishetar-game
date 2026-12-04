@@ -42,7 +42,8 @@ MONSTERS = [
 # The five heroes' attack-scene sprites (D-126, D-137): Lyra, Rooker, Azrael and Thump approved; Vicas's pass 2 kept as is by
 # the user ("pretty bad but leave it for now") until the user draws a model. They are drawn the SF2 way, facing LEFT; the
 # engine's heroes face RIGHT (they stand on the left), so they are mirrored like the monsters.
-HEROES = [("lyra", "lyra"), ("rooker", "rooker"), ("azrael", "azrael"), ("thump", "thump"), ("vicas", "vicas")]
+HEROES = [("lyra", "lyra"), ("rooker", "rooker"), ("azrael", "azrael"), ("thump", "thump"), ("vicas", "vicas"),
+          ("sprigg", "sprigg")]  # Elder Sprigg, Chapter 2's first guest hero: approved as drawn (D-245); not yet wired
 DEST = os.path.normpath(os.path.join(HERE, "..", "..", "content", "ishetar", "art", "sprites"))
 ENGINE_ORDER = ["idle0", "idle1", "attack0", "attack1", "attack2", "cast0", "cast1", "hurt"]
 

@@ -1,0 +1,30 @@
+{
+ "status": "DRAFT, not loaded by the game: the Red Vale overworld's terrain only (no entities, locations or spots yet). The legend maps each character to a terrain id (the vale's ids are the proposals in redvale.json). Render with: python3 -I redvale.py map",
+ "legend": {".": "valeGrass", ",": "valeWeeds", "s": "valeScrub", "f": "valeForest", "D": "deadTree", "G": "valeRidge", "~": "rustBog", "g": "rustBogGear", "x": "bogFord", "P": "pines", "=": "path"},
+ "rows": [
+  "GGGG.~~.GG.s.ffPPPPPPPPP",
+  "GGGG.~~.sGG.ffPPPPPPPPPP",
+  "GGGG..g~.,GGGffPPPPPPPPP",
+  "GGG.s.~~D...GGfPPPPPPPPP",
+  "GGG..~~...s..GGffPPPPPPP",
+  "GGG..xx......GGfPPPPPPPP",
+  "GGG.,~~..,.D..GGfPPPPPPP",
+  "GG.=..~~.....s.GGGfPPPPP",
+  "GG.=.D.~~~,...D..GGffPPP",
+  "GGs=....~~~.....s.GGfPPP",
+  "GG.=..D..~~~x~~,..GGffPP",
+  "GG.=.,..~~~..D~~.D.GGfPP",
+  "GGs=..~g~~....~~....GGGf",
+  "GG.=.~~~~s....~~~,.s..GG",
+  "GG,=...xx..,...~~......G",
+  "GG.=.D.~~~~....~~~,.....",
+  "G..=...~~s~~x~~~,~~.s...",
+  "Gs.==..~~....~...xx...,.",
+  "G.,.=..xx..s.~,s.~~..D..",
+  "G...=..~~~D..~...D~~....",
+  "....==.~~~~.~~~....~~.s.",
+  ".....=..~~~~~~~~..~~~~..",
+  ".....=,.~~~~D~~~~~~g~~~~",
+  ".....=.~~~~~~~~~~~~~~~~~"
+ ]
+}

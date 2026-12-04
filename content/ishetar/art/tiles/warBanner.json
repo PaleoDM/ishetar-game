@@ -1,0 +1,49 @@
+{
+ "id": "warBanner",
+ "size": 24,
+ "source": "tools/art-tiles/redvale_spear.py (approved, D-322)",
+ "note": "the tattered red banner's foot: the cloth's torn tails over its pole, planted in a mound of earth (blocked); warBannerTop stands north of it",
+ "palette": {
+  "#": "#000000",
+  "'": "#ACA04C",
+  ")": "#484028",
+  ",": "#8A7E34",
+  "/": "#686028",
+  "A": "#B8442C",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "i": "#74502C",
+  "j": "#A07C48",
+  "y": "#481410",
+  "z": "#842818"
+ },
+ "variants": [
+  [
+   ",,,#zzAzzzyyzzzzzyyy#,,,",
+   ",,,#zAzzzzyMyzzzzyyy#,,,",
+   ",,,#AzzAzzyMLzzzzyy#/',,",
+   ",,,#yzAzzz#MLyzyzyy#/,,,",
+   ",,,#yAzzzy#ML#zyzy#,,,,,",
+   ",,,/#zyAzy#ML#z#zy#/,,,,",
+   ",,,,#zzzz##ML#y#zy#,,,,,",
+   ",,,,#A#zy##ML#y#z#,,,,,,",
+   ",,,,#y#Ay##ML###y#,,,,,,",
+   ",',,#y#z#,#ML#'#y#,,,,,,",
+   ",/',,##y#,#ML#,,#,,,,,,,",
+   ",,/,,,#z#,#ML#,,,,,,,,,,",
+   ",,,,,,,#,,#ML#,,,,,,,,,,",
+   ",,,,,,,,,,#ML#,,,,,,,,,,",
+   ",,,,,,,,,,#ML#,,,,,,,,,,",
+   ",,,,,,,,,,#ML#,,,,,,,,,,",
+   ",,,,,,,,,,#ML#,,,,,,,,,,",
+   ",,,,,,,,,,#ML#,,,,,,,,,,",
+   ",,,,,,,,,,#ML#,,,,,,,,,,",
+   ",,,,,,/,,,#ML##,,,,,,,,,",
+   ",,,,,,,,,#jMLij#,,,/,,,,",
+   ",,,,,,,,#jiiiii#,,))),,,",
+   ",,,,,,,,,######))))),,,,",
+   ",,,,,,,,,,,,,,,))),,,,,,"
+  ]
+ ],
+ "edges": []
+}

@@ -1,0 +1,52 @@
+{
+ "id": "melora-shrine-willow",
+ "size": [
+  24,
+  24
+ ],
+ "source": "tools/art-tiles/redvale_objects.py (draft, not wired)",
+ "note": "The Wildmother Melora's shrine (D-316), pass 3: a willow, a stone basin on a pedestal before it. A shrine that is a tree, with an offering basin; one 24x24 cell, the same kind of object as Pelor's. No face, no figure, no relic, no text.",
+ "palette": {
+  "#": "#000000",
+  "1": "#2C8080",
+  "3": "#A8DCCC",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "f": "#A8D860",
+  "o": "#444C54",
+  "p": "#687078",
+  "q": "#909AA0",
+  "r": "#B8C0C4",
+  "x": "#ECE0C8"
+ },
+ "rows": [
+  "........########........",
+  "......##ffeffeee##......",
+  "....##effffeedefdd##....",
+  "..##fdeffdeeeeddcdce##..",
+  ".#eeeddfeeNMLLddeecddd#.",
+  ".#fefdefdeNMLLdcedcede#.",
+  ".#fdfeeedeNLLLccdddeee#.",
+  ".#fefdefddNLLLccedcede#.",
+  ".#eeeddfe#NMLL#deecxdd#.",
+  ".#fexdefd#NMLL#cedcxde#.",
+  "#fdfxeed##NMLL##cddxeee#",
+  "#edecdec##NMLL##cdccdcd#",
+  "#dd#ceex##NMLL##cddc#ce#",
+  "#ed#cde#.######.#dcc#cd#",
+  ".#e#ddd##rrrrrr##ecc#d#.",
+  ".#d#cd##rq3311qp##cc#c#.",
+  ".#d##e##rq1111pp##d##c#.",
+  "..##d##L#qqqqpp##.#c##..",
+  "....#..#L#######L#.#....",
+  "........#.#qp#..#.......",
+  "........##p##p##........",
+  ".......#qqqqqqpp#.......",
+  ".......#pppppppo#.......",
+  "........########........"
+ ]
+}

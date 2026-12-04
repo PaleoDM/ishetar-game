@@ -1,0 +1,47 @@
+{
+ "id": "helm-faced-pool",
+ "status": "DRAFT, not loaded by the game: the map, the hero starts and numbered enemy squares only (no monsters, no backdrop yet). tools/art-tiles/redvale_pools.py writes it",
+ "ambush": false,
+ "size": [20, 20],
+ "legend": {".": "valeGrass", ",": "valeWeeds", "s": "valeScrub", "f": "valeForest", "D": "deadTree", "R": "valeRock", "~": "stillPool"},
+ "newTerrain": [
+  {"id": "stillPool", "kind": "water", "tile": "stillPool0", "animate": ["stillPool0", "stillPool0", "stillPool1", "stillPool1"], "cloneOf": "rustBog"}
+ ],
+ "newTiles": "drafts/redvale/battle/helm-faced-pool-tiles/",
+ "reusedDrafts": {"valeRock": "drafts/redvale/battle/braided-spear-tiles/valeRock.json (the Spear's draft)"},
+ "rows": [
+  "ffs...........ss.sff",
+  "f......,...,......sf",
+  "..............D.R...",
+  "s..RR.R..RR.R..ssR..",
+  "s.R~~~~R..~~~R...R..",
+  ".R~~~~~R.R~~~~~R..R.",
+  "..R~~~R...R~~~~~R...",
+  "...RR.....R~~~~R....",
+  ".,.......R~~RRR.....",
+  ".....R...R~R......RR",
+  ".RR.....R~~~~R.,....",
+  "..~~R.,..~~~~R......",
+  "..~~~R..R~~~R....RR.",
+  "..R~R....~~R..RR....",
+  "R..R.....RR.........",
+  "~~R...R~~R..RR......",
+  "~~~R...RR......RR...",
+  "~~~R.........,..sffs",
+  ".~R.....,........sf.",
+  "...sffs............."
+ ],
+ "heroStarts": [{"x": 10, "y": 18}, {"x": 9, "y": 18}, {"x": 11, "y": 18}, {"x": 10, "y": 19}, {"x": 9, "y": 19}, {"x": 11, "y": 19}],
+ "enemyMarkers": [
+  {"n": 1, "x": 17, "y": 5, "where": "beside the boulders north-east"},
+  {"n": 2, "x": 15, "y": 3, "where": "in scrub north-east"},
+  {"n": 3, "x": 14, "y": 4, "where": "beside the boulders at the east pool's head"},
+  {"n": 4, "x": 11, "y": 3, "where": "between the boulders above the east pool"},
+  {"n": 5, "x": 8, "y": 4, "where": "on the neck of ground between the pools, by a boulder"},
+  {"n": 6, "x": 8, "y": 5, "where": "on the neck of ground between the pools, between boulders"},
+  {"n": 7, "x": 5, "y": 3, "where": "between the boulders above the west pool"},
+  {"n": 8, "x": 1, "y": 4, "where": "beside the boulders at the west pool's head"},
+  {"n": 9, "x": 1, "y": 6, "where": "beside the boulders west of the west pool"},
+  {"n": 10, "x": 0, "y": 4, "where": "in scrub, west"}
+ ]
+}

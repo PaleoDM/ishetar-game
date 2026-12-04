@@ -1,0 +1,52 @@
+{
+ "id": "melora-shrine-cradle",
+ "size": [
+  24,
+  24
+ ],
+ "source": "tools/art-tiles/redvale_objects.py (draft, not wired)",
+ "note": "The Wildmother Melora's shrine (D-316), pass 3: an old gnarled oak, a stone basin cradled in its roots. A shrine that is a tree, with an offering basin; one 24x24 cell, the same kind of object as Pelor's. No face, no figure, no relic, no text.",
+ "palette": {
+  "#": "#000000",
+  "1": "#2C8080",
+  "3": "#A8DCCC",
+  "A": "#B8442C",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "b": "#2C5C1C",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "p": "#687078",
+  "q": "#909AA0",
+  "r": "#B8C0C4",
+  "x": "#ECE0C8"
+ },
+ "rows": [
+  "......#.###..###.#......",
+  "....##e#eed##ddd#c##....",
+  "...#eedeeeeddcdedddc#...",
+  "..#eeeeeecddddddccdcc#..",
+  ".#eeedeeddddcddccccbcd#.",
+  "#deeeeedcddddccbccccbbb#",
+  "#eeecddddedbcccccccbbbb#",
+  ".#dedddcdcccdcbcbbbbbc#.",
+  "..#cddecccbcccccbbbbb#..",
+  "...#dcbMcdcccbbbLbcb#...",
+  "....##ccMNMMMLLLbb##....",
+  ".....#x##NMMMxL###x#....",
+  ".....#x#.#NMMxL#.#x#....",
+  "......#..#NMMLL#.#x#....",
+  "........#NMLMLL#..#.....",
+  "........#NMLMMLL#.......",
+  "......##N######LL#......",
+  "....###M#rrrrrr#L###....",
+  ".###N#L#rq3311qp#L#L#...",
+  "#AAA##LL#q1111p#LL##L#..",
+  "#xAx###LL#qqqp#LL##.#L#.",
+  ".#x#...###pppp###....#..",
+  "..........####..........",
+  "........................"
+ ]
+}

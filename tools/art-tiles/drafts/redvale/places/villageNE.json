@@ -1,0 +1,49 @@
+{
+ "id": "villageNE",
+ "size": 24,
+ "source": "tools/art-tiles/redvale_places.py (draft, not in the kit)",
+ "note": "the vegepygmy village, a 2x2 piece (blocked, as the town): NE quarter",
+ "palette": {
+  "#": "#000000",
+  "'": "#ACA04C",
+  ",": "#8A7E34",
+  "/": "#686028",
+  "A": "#B8442C",
+  "h": "#4C3018",
+  "j": "#A07C48",
+  "k": "#C4A068",
+  "v": "#A89480",
+  "w": "#CCBCA4",
+  "x": "#ECE0C8",
+  "z": "#842818"
+ },
+ "variants": [
+  [
+   ",,,,,,,########,,,,,,,,,",
+   ",,,,,##AAAAAAAA###,,,,,,",
+   ",,,##AAxxAAAAAAAAz##,,,,",
+   ",,#AAAxxxxAAAAAxAAzz#,,,",
+   ",#AAAAxxAAAAAAxxxAAzz#,,",
+   "#AAAAAAAAAAAAAAxxAAzzz#,",
+   "AAxxAAAAAAxxAAAAAAzzzz#,",
+   "AxxxxAAAAxxxxAAAAzzzzz#,",
+   "AAxxAAAAAAxxAAAAAzzzzz#,",
+   "zAAAAAAAAAAAAAAzzzzzzz#,",
+   "#zzzzzzzzzzzzzzzzzzzz#,,",
+   ",##kjkjkjkjkjkjkjkj##,,,",
+   ",,,###xxwwwwwwvv###,,,,,",
+   ",,,,,#xwwwwwwwwv#,,,,',,",
+   ",,,,,#xwjjwwwwvv#,,,,,/,",
+   ",,,,,#xwjhwwwwvv#,,,,,,,",
+   ",,,,,#xwwwwjjjvv#,,,,,,,",
+   ",,,,,#xwwwjhhhjv#,,,,,,,",
+   ",,,,,#xwwwjhhhjv#,,,,,,,",
+   ",,,,,#xwwwjhhhjv#,,,,,,,",
+   ",,,,,#xwwwjhhhjv#,,,,,,,",
+   ",,,,,#xwwwjhhhjv#/,,,,,,",
+   ",,,,,,##########///,,,,,",
+   ",,,,,,,,,kkjkk,,,,,,,,,,"
+  ]
+ ],
+ "edges": []
+}
