@@ -242,6 +242,17 @@ if (ONLY === 'fight5') {
   await ctx.close();
 }
 
+if (ONLY === 'vale') {
+  const { ctx, s } = await open('/?debug=1&at=c2-released&seed=7&campaign=ishetar');
+  await settled(s);
+  await shot(s, 'vale-after-release');
+  await stand(s, 11, 14, 'up');
+  await s.key('ArrowUp', { hold: 300, after: 300 });
+  await s.advance(1500);
+  await shot(s, 'vale-after-release-stepped-on');
+  await ctx.close();
+}
+
 if (ONLY === 'village') {
   const { ctx, s } = await open('/?debug=1&at=c2-released&seed=7&campaign=ishetar');
   await settled(s);

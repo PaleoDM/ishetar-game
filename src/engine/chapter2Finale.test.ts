@@ -286,6 +286,13 @@ describe('scene 9: after fight 5', () => {
     const e = c.maps['great-pike'].entities.find((x) => x.id === 'kareth');
     expect(evalCondition(e.when, session)).toBe(false);
   });
+  it('the Kareth-on-pike marker on the Red Vale is hidden once he is gone (D-345, D-348)', () => {
+    const e = c.maps['red-vale'].entities.find((x) => x.id === 'kareth-pike')!;
+    delete session.flags.kareth_gone;
+    expect(evalCondition(e.when, session)).toBe(true);
+    session.flags.kareth_gone = true;
+    expect(evalCondition(e.when, session)).toBe(false);
+  });
   it('afterward Kareth\'s place on the Red Vale does nothing', async () => {
     session.flags.released = true;
     expect(await fire(vale('kareth'))).toBe(false);

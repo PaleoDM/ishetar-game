@@ -64,6 +64,9 @@
       "at": {
         "x": 11,
         "y": 13
+      },
+      "when": {
+        "notFlag": "kareth_gone"
       }
     }
   ],
