@@ -32,6 +32,8 @@ describe('the checkpoints', () => {
       'world-after-hounds',
       'battle-maple',
       'town-end',
+      'c2-town',
+      'c2-red-vale',
     ]);
     // the five battles, one for each of the five Chapter 1 encounters
     expect(c.devCheckpoints!.filter((d) => d.encounter).map((d) => d.encounter)).toEqual(['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den', 'maple-tree']);

@@ -27,7 +27,14 @@
       "location": "red-vale"
     },
     "when": {
-      "notFlag": "red_vale_seen"
+      "all": [
+        {
+          "notFlag": "red_vale_seen"
+        },
+        {
+          "notFlag": "escorting_pinto"
+        }
+      ]
     },
     "actions": [
       {
@@ -54,7 +61,14 @@
       "location": "red-vale"
     },
     "when": {
-      "flag": "red_vale_seen"
+      "all": [
+        {
+          "flag": "red_vale_seen"
+        },
+        {
+          "notFlag": "escorting_pinto"
+        }
+      ]
     },
     "actions": [
       {

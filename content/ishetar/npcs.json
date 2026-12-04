@@ -125,5 +125,11 @@
     "name": "Rooker",
     "art": "rooker",
     "description": "Rooker, a hero of Ishetar, standing at the well until the player's own hero joins them in the fight."
+  },
+  {
+    "id": "pinto",
+    "name": "Pinto Gambino",
+    "art": "pinto",
+    "description": "A traveling merchant with a wagon of the last supplies before winter, bound for Vegepygmy Village."
   }
 ]

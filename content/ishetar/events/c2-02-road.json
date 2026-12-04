@@ -1,0 +1,382 @@
+[
+  {
+    "id": "c2-pinto-talk",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "pinto"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 2
+        },
+        {
+          "notFlag": "escorting_pinto"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-pinto-talk"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "pinto",
+          "text": "Are you ready to head out?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "setFlag",
+                "flag": "escorting_pinto"
+              },
+              {
+                "do": "warp",
+                "map": "world-map",
+                "spot": "from-town",
+                "facing": "up"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2-pass-through",
+    "trigger": {
+      "on": "enter",
+      "map": "world-map",
+      "location": "red-vale"
+    },
+    "when": {
+      "flag": "escorting_pinto"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-vale-arrive"
+      },
+      {
+        "do": "warp",
+        "map": "red-vale",
+        "spot": "from-pass",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c2-pass-back",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "pass"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "world-map",
+        "spot": "red-vale-back",
+        "facing": "down"
+      }
+    ]
+  },
+  {
+    "id": "c2-vale-turnback",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "turnback"
+    },
+    "when": {
+      "notFlag": "guest_sprigg_joined"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c2-pinto-turnback"
+      },
+      {
+        "do": "warp",
+        "map": "red-vale",
+        "spot": "road-back",
+        "facing": "down"
+      }
+    ]
+  },
+  {
+    "id": "c2-village-enter",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "village"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "village_visited"
+      }
+    ]
+  },
+  {
+    "id": "c2-kareth-ambush",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "kareth"
+    },
+    "when": {
+      "all": [
+        {
+          "notFlag": "ambush_won"
+        },
+        {
+          "notFlag": "released"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "wait",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "id": "c2-kareth-map",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "kareth"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "ambush_won"
+        },
+        {
+          "notFlag": "released"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "wait",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "id": "c2-pool-warning",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "pool"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "guest_sprigg_joined"
+        },
+        {
+          "notFlag": "kareth_met"
+        },
+        {
+          "notFlag": "shroud_recovered"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "wait",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "id": "c2-pool-fight",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "pool"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "kareth_met"
+        },
+        {
+          "notFlag": "shroud_recovered"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "wait",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "id": "c2-pool-closing",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "pool"
+    },
+    "when": {
+      "flag": "shroud_recovered"
+    },
+    "actions": [
+      {
+        "do": "wait",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "id": "c2-spear-warning",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "spear"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "guest_sprigg_joined"
+        },
+        {
+          "notFlag": "kareth_met"
+        },
+        {
+          "notFlag": "edge_recovered"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "wait",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "id": "c2-spear-fight",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "spear"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "kareth_met"
+        },
+        {
+          "notFlag": "edge_recovered"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "wait",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "id": "c2-spear-closing",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "spear"
+    },
+    "when": {
+      "flag": "edge_recovered"
+    },
+    "actions": [
+      {
+        "do": "wait",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "id": "c2-hollow-warning",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "hollow"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "guest_sprigg_joined"
+        },
+        {
+          "notFlag": "kareth_met"
+        },
+        {
+          "notFlag": "dawncatcher_recovered"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "wait",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "id": "c2-hollow-fight",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "hollow"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "kareth_met"
+        },
+        {
+          "notFlag": "dawncatcher_recovered"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "wait",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "id": "c2-hollow-closing",
+    "trigger": {
+      "on": "enter",
+      "map": "red-vale",
+      "location": "hollow"
+    },
+    "when": {
+      "flag": "dawncatcher_recovered"
+    },
+    "actions": [
+      {
+        "do": "wait",
+        "ms": 1
+      }
+    ]
+  }
+]

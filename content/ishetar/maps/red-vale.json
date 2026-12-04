@@ -4,184 +4,159 @@
   "music": "overland",
   "kind": "overland",
   "rows": [
-    "TTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "T~~~~~~~~~~~bb~~~~~~~~~~~T",
-    "T~~~~~~~~~~~bb~~~~~~~~~~~T",
-    "T~~~~~~~~~~~bb~~~~~~~~~~~T",
-    "TTTTTTTTTTTT=TTTTTTTTTTTTT",
-    "T...........==...........T",
-    "T...........==...........T",
-    "T...........==...,.......T",
-    "T.......,...==...........T",
-    "T...........==...........T",
-    "T...........==...........T",
-    "TTTTTTTTTTTT=TTTTTTTTTTTTT",
-    "T...~~~~~...==...........T",
-    "T...~~~~~...==...........T",
-    "T...~~~~~...==...........T",
-    "T...~~~~~...==.......,...T",
-    "T...........==...........T",
-    "T...........==...........T",
-    "TTTTTTTTTTTT=TTTTTTTTTTTTT",
-    "T...........==...........T",
-    "T....,......==...........T",
-    "T...rrrrrrr.==...........T",
-    "T...rrrrrrr.==....,......T",
-    "T...rrrrrrr.==...........T",
-    "T...rrrrrrr.==============",
-    "T...rrrrrrr.==============",
-    "T...rrrrrrr.==...........T",
-    "T...rrrrrrr.==...........T",
-    "T...........==......f....T",
-    "TTTTTTTTTTTT=TTTTTTTTTTTTT",
-    "T...........==...........T",
-    "T...f....,..==...........T",
-    "T...........==...........T",
-    "T..,........==......,....T",
-    "T...........==...........T",
-    "T....,......==..,........T",
-    "T.......f...==.......f...T",
-    "T..f........==...f.......T",
-    "T...........==...........T",
-    "T...........==...........T"
+    "nnnnazzannakallSSSSSSSSS",
+    "nnnnazzaknnallSSSSSSSSSS",
+    "nnnnaaZzainnnllSSSSSSSSS",
+    "nnnakazzmaaannlSSSSSSSSS",
+    "nnnaazzaaakaannllSSSSSSS",
+    "nnnaaxxaaaaaannlSSSSSSSS",
+    "nnnaizzaaiamaannlSSSSSSS",
+    "nna=aazzaaaaakannnlSSSSS",
+    "nna=amazzziaaamaannllSSS",
+    "nnk=aaaazzzaaaaakannlSSS",
+    "nna=aamaazzzxzziaannllSS",
+    "nna=aiaazzzaamzzamannlSS",
+    "nnk=aazZzzaaaazzaaaannnl",
+    "nna=azzzzkaaaazzziakaann",
+    "nni=aaaxxaaiaaazzaaaaaan",
+    "nna=amazzzzaaaazzziaaaaa",
+    "naa=aaazzkzzxzzzizzakaaa",
+    "nka==aazzaaaazaaaxxaaaia",
+    "naia=aaxxaakazikazzaamaa",
+    "naaa=aazzzmaazaaamzzaaaa",
+    "aaBC==azzzzazzzaaaazzaka",
+    "aaUVa=aazzzzzzzzaazzzzaa",
+    "aaaaa=iazzzzmzzzzzzZzzzz",
+    "aaaaa=azzzzzzzzzzzzzzzzz"
   ],
   "entities": [
     {
-      "id": "offering-vale",
+      "id": "helm-faced-pool",
       "kind": "object",
-      "art": "offering",
+      "art": "helm-faced-pool",
       "at": {
-        "x": 10,
-        "y": 36
+        "x": 13,
+        "y": 6
       }
     },
     {
-      "id": "sign-village",
+      "id": "breached-hollow",
       "kind": "object",
-      "art": "sign",
+      "art": "breached-hollow",
       "at": {
-        "x": 16,
+        "x": 5,
+        "y": 9
+      }
+    },
+    {
+      "id": "braided-spear",
+      "kind": "object",
+      "art": "braided-spear",
+      "at": {
+        "x": 20,
+        "y": 15
+      }
+    },
+    {
+      "id": "kareth-pike",
+      "kind": "object",
+      "art": "kareth-pike",
+      "at": {
+        "x": 11,
+        "y": 13
+      }
+    }
+  ],
+  "locations": [
+    {
+      "id": "village",
+      "at": {
+        "x": 2,
+        "y": 20
+      },
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "kareth",
+      "at": {
+        "x": 11,
+        "y": 13
+      }
+    },
+    {
+      "id": "pool",
+      "at": {
+        "x": 13,
+        "y": 6
+      }
+    },
+    {
+      "id": "hollow",
+      "at": {
+        "x": 5,
+        "y": 9
+      }
+    },
+    {
+      "id": "spear",
+      "at": {
+        "x": 20,
+        "y": 15
+      }
+    },
+    {
+      "id": "pass",
+      "at": {
+        "x": 5,
         "y": 23
       }
     },
     {
-      "id": "crater-glint",
-      "kind": "object",
-      "art": "offering",
+      "id": "turnback",
       "at": {
-        "x": 7,
-        "y": 24
-      }
-    },
-    {
-      "id": "obelisk",
-      "kind": "object",
-      "art": "sign",
-      "at": {
-        "x": 15,
-        "y": 14
-      }
-    },
-    {
-      "id": "banner-dead",
-      "kind": "marker",
-      "art": "ghoul",
-      "at": {
-        "x": 12,
-        "y": 29
+        "x": 1,
+        "y": 19
       },
-      "facing": "down",
-      "when": {
-        "notFlag": "banner_done"
-      }
-    },
-    {
-      "id": "devil-pack",
-      "kind": "marker",
-      "art": "imp",
-      "at": {
-        "x": 12,
-        "y": 18
-      },
-      "facing": "down",
-      "when": {
-        "notFlag": "pike_done"
-      }
-    },
-    {
-      "id": "pool-spirits",
-      "kind": "marker",
-      "art": "divine-wisp",
-      "at": {
-        "x": 12,
-        "y": 11
-      },
-      "facing": "down",
-      "when": {
-        "notFlag": "b4_done"
-      }
-    },
-    {
-      "id": "stream-marker",
-      "kind": "marker",
-      "art": "lieutenant",
-      "at": {
-        "x": 12,
-        "y": 4
-      },
-      "facing": "down",
-      "when": {
-        "all": [
-          {
-            "flag": "b4_done"
-          },
-          {
-            "notFlag": "b5_done"
-          }
-        ]
-      }
+      "w": 6,
+      "h": 1
     }
   ],
   "spots": {
-    "from-town": {
-      "x": 12,
-      "y": 38,
+    "from-pass": {
+      "x": 5,
+      "y": 23,
       "facing": "up"
     },
-    "vale-gate": {
-      "x": 24,
-      "y": 24,
-      "facing": "left"
-    },
-    "offering-front": {
-      "x": 10,
-      "y": 35,
+    "road-back": {
+      "x": 4,
+      "y": 20,
       "facing": "down"
     },
-    "beyond-banner": {
-      "x": 12,
-      "y": 28,
+    "village-gate": {
+      "x": 4,
+      "y": 21,
+      "facing": "left"
+    },
+    "kareth-front": {
+      "x": 11,
+      "y": 14,
       "facing": "up"
     },
-    "beyond-devils": {
-      "x": 12,
-      "y": 17,
+    "pool-front": {
+      "x": 13,
+      "y": 7,
       "facing": "up"
     },
-    "beyond-pool": {
-      "x": 12,
+    "hollow-front": {
+      "x": 5,
       "y": 10,
       "facing": "up"
     },
-    "stream-bank": {
-      "x": 12,
-      "y": 5,
+    "spear-front": {
+      "x": 20,
+      "y": 16,
       "facing": "up"
-    },
-    "camp": {
-      "x": 14,
-      "y": 9,
-      "facing": "down"
     }
   }
 }

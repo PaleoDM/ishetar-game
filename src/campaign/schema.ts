@@ -765,6 +765,8 @@ export const DevCheckpointSchema = z.strictObject({
   encounter: Id.optional(),
   /** Run the new-game events (the opening) on starting here. */
   newGame: z.boolean().default(false),
+  /** The chapter the party is in (1-based), for a checkpoint past Chapter 1. Absent: Chapter 1. */
+  chapter: z.number().int().positive().optional(),
 });
 export const DevCheckpointsSchema = z.array(DevCheckpointSchema).min(1);
 export type DevCheckpoint = z.infer<typeof DevCheckpointSchema>;

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c2-pinto-talk",
+    "lines": [
+      {
+        "speaker": "pinto",
+        "text": "You must be the heroes Lady Rowena told me about!"
+      },
+      {
+        "speaker": "pinto",
+        "text": "My wagon's the last round of supplies before winter, and if I don't make it, Vegepygmy Village won't get anything until Spring."
+      }
+    ]
+  },
+  {
+    "id": "c2-vale-arrive",
+    "lines": [
+      {
+        "text": "A pleasant fungal aroma welcomes you..."
+      }
+    ]
+  },
+  {
+    "id": "c2-pinto-turnback",
+    "lines": [
+      {
+        "speaker": "pinto",
+        "text": "You gotta death wish or something? The village is right here; no need to push our luck."
+      }
+    ]
+  }
+]

@@ -21,6 +21,7 @@ export function checkpointSession(c: Campaign, cp: DevCheckpoint, leader?: strin
   const s = newGameSession(c, leader);
   s.party = s.party.map((h) => newHeroProgress(h.id, cp.level));
   for (const f of cp.flags) s.flags[f] = true;
+  if (cp.chapter) s.chapter = cp.chapter;
   if (cp.map && cp.spot) {
     const spot = c.maps[cp.map].spots[cp.spot];
     s.position = { map: cp.map, x: spot.x, y: spot.y, facing: spot.facing };

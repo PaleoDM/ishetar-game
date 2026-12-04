@@ -81,6 +81,8 @@ def main():
         j = tile_json(tid, d)
         if wire and tid == "path":  # the vale's olive lip on the path, after its own edges (redvale.py, the Hollow)
             j["edges"] = j["edges"] + ch2_path_edges()
+            # the lip's own colours (redvale.json palette: olive '/', ',', "'"), under the keys its rows use
+            j["palette"] = {**j["palette"], **{k: v for k, v in VALE_LIP_PALETTE.items() if any(k in r for e in j["edges"] for r in e["rows"])}}
         allk |= set(j["palette"])
         with open(os.path.join(DEST, tid + ".json"), "w") as f:
             json.dump(j, f, indent=1)
@@ -175,6 +177,9 @@ def ch2_tiles():
         out[tid] = {"id": tid, "size": N, "source": approved_source(j["source"], d), "note": j.get("note", ""),
                     "palette": j["palette"], "variants": j["variants"], "edges": j["edges"]}
     return out
+
+
+VALE_LIP_PALETTE = {"/": "#686028", ",": "#8A7E34", "'": "#ACA04C"}  # redvale.json -> palette, the three the path's lip rows use
 
 
 def ch2_path_edges():

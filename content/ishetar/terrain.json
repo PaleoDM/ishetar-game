@@ -65,7 +65,7 @@
   {"id": "wallWalk", "kind": "blocked", "tile": "wallWalk"},
   {"id": "towerTop", "kind": "blocked", "tile": "towerTop"},
   {"id": "thicket", "kind": "rough", "cover": "plants", "tile": "forest"},
-  {"id": "pines", "kind": "blocked", "tile": "pines"},
+  {"id": "pines", "kind": "blocked", "tile": "pines", "char": "S"},
   {"id": "undergrowth", "kind": "rough", "cover": "plants", "tile": "undergrowth"},
   {"id": "logW", "kind": "rough", "cover": "plants", "tile": "logW"},
   {"id": "logE", "kind": "rough", "cover": "plants", "tile": "logE"},
@@ -140,5 +140,18 @@
   {"id": "dirt", "kind": "open", "tile": "path"},
   {"id": "hayBale", "kind": "rough", "cover": "plants", "tile": "hayBale"},
   {"id": "fenceRingA", "kind": "blocked", "tile": "fenceRingA"},
-  {"id": "fenceRingB", "kind": "blocked", "tile": "fenceRingB"}
+  {"id": "fenceRingB", "kind": "blocked", "tile": "fenceRingB"},
+  {"id": "valeGrass", "kind": "open", "tile": "valeGrass", "char": "a"},
+  {"id": "valeWeeds", "kind": "open", "tile": "valeWeeds", "char": "i"},
+  {"id": "valeScrub", "kind": "rough", "cover": "plants", "tile": "valeScrub", "char": "k"},
+  {"id": "valeForest", "kind": "rough", "cover": "plants", "tile": "valeForest", "char": "l"},
+  {"id": "deadTree", "kind": "blocked", "tile": "deadTree", "char": "m"},
+  {"id": "valeRidge", "kind": "blocked", "tile": "valeRidge", "char": "n"},
+  {"id": "rustBog", "kind": "water", "tile": "rustBog0", "animate": ["rustBog0", "rustBog0", "rustBog1", "rustBog1"], "char": "z"},
+  {"id": "rustBogGear", "kind": "water", "tile": "rustBogGear0", "animate": ["rustBogGear0", "rustBogGear0", "rustBogGear1", "rustBogGear1"], "char": "Z"},
+  {"id": "bogFord", "kind": "open", "tile": "bogFord", "char": "x"},
+  {"id": "villageNW", "kind": "blocked", "tile": "villageNW", "char": "B"},
+  {"id": "villageNE", "kind": "blocked", "tile": "villageNE", "char": "C"},
+  {"id": "villageSW", "kind": "blocked", "tile": "villageSW", "char": "U"},
+  {"id": "villageSE", "kind": "blocked", "tile": "villageSE", "char": "V"}
 ]

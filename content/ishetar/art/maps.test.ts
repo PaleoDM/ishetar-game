@@ -75,7 +75,7 @@ describe('ishetar maps and battle layouts', () => {
 
   it('every named spot is walkable and reachable from the start of each field map', () => {
     for (const m of maps) {
-      const start = m.id === 'ishetar-town' ? m.spots!.start : m.spots!['from-town'];
+      const start = m.id === 'ishetar-town' ? m.spots!.start : m.id === 'red-vale' ? m.spots!['from-pass'] : m.spots!['from-town'];
       // story gates (a marker with a `when`) are open once their beat is done; the Red Vale's own test holds them shut
       const gated = m.id === 'world-map' || m.id === 'red-vale' || m.id === 'myreshade' || m.id === 'goldwarren'; // the Myreshade's gates hold in their own test below; the mine's signs open one by one in Chapter 5's flow test
       const solid = new Set((m.entities ?? []).filter((e) => e.kind !== 'npc' && !(gated && e.when)).map((e) => `${e.at.x},${e.at.y}`));
@@ -119,28 +119,16 @@ describe('ishetar maps and battle layouts', () => {
     }
   });
 
-  it('the Red Vale gates hold: nothing past a gate can be reached around it, and each opens in story order', () => {
+  it('the Red Vale (Chapter 2, D-292, D-381): the bog blocks, the fords cross it, and every named spot is reached from the entry square', () => {
     const m = maps.find((x) => x.id === 'red-vale')!;
-    const ent = (id: string) => m.entities!.find((e) => e.id === id)!.at;
-    const gates = ['banner-dead', 'devil-pack', 'pool-spirits', 'stream-marker'];
-    const held = new Set(gates.map((g) => `${ent(g).x},${ent(g).y}`));
-    const at = (id: string) => `${m.spots![id].x},${m.spots![id].y}`;
-    const shut = reach(m, m.spots!['from-town'], held);
-    expect(shut.has(at('beyond-banner'))).toBe(false);
-    expect(shut.has(at('beyond-devils'))).toBe(false);
-    expect(shut.has(at('stream-bank'))).toBe(false);
-    // open them in order
-    let open = new Set(held);
-    for (const [g, next] of [['banner-dead', 'beyond-banner'], ['devil-pack', 'beyond-devils'], ['pool-spirits', 'beyond-pool'], ['stream-marker', 'stream-bank']]) {
-      open.delete(`${ent(g).x},${ent(g).y}`);
-      expect(reach(m, m.spots!['from-town'], open).has(at(next)), next).toBe(true);
-    }
-    // the village road is reachable only past the banner
-    const village = { x: 24, y: 24 };
-    expect(shut.has(`${village.x},${village.y}`)).toBe(false);
-    open = new Set(held);
-    open.delete(`${ent('banner-dead').x},${ent('banner-dead').y}`);
-    expect(reach(m, m.spots!['from-town'], open).has(`${village.x},${village.y}`)).toBe(true);
+    expect(m.rows).toHaveLength(24);
+    const solid = new Set((m.entities ?? []).map((e) => `${e.at.x},${e.at.y}`));
+    const r = reach(m, m.spots!['from-pass'], solid);
+    for (const [id, p] of Object.entries(m.spots!)) expect(r.has(`${p.x},${p.y}`), `spot ${id}`).toBe(true);
+    // without the fords the north is out of reach (the party needs them)
+    const noFords = new Set(m.rows.flatMap((row, y) => [...row].flatMap((ch, x) => (kindAt(m, ch) === 'open' && ch === 'x' ? [`${x},${y}`] : []))));
+    const cut = reach(m, m.spots!['from-pass'], new Set([...solid, ...noFords]));
+    expect(cut.has(`${m.spots!['pool-front'].x},${m.spots!['pool-front'].y}`)).toBe(false);
   });
 
   it('the Myreshade: the river needs Water Walk, and the satyrs hold the switchbacks until both camps are dealt with', () => {

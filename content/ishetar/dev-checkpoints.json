@@ -181,5 +181,42 @@
     "level": 4,
     "map": "ishetar-town",
     "spot": "north-gate"
+  },
+  {
+    "id": "c2-town",
+    "name": "Chapter 2 begun in Ishetar",
+    "note": "The Chapter 2 card has played: Pinto and his wagon stand north of the well, waiting for his Yes (the rest of the opening's lines are still Chapter 1's).",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared",
+      "ch1_done"
+    ],
+    "level": 4,
+    "chapter": 2,
+    "map": "ishetar-town",
+    "spot": "north-gate"
+  },
+  {
+    "id": "c2-red-vale",
+    "name": "Arrived in the Red Vale",
+    "note": "After Pinto's Yes and the Red Vale Pass: at the entry square, two squares from the village. Pinto turns the party back until Sprigg joins.",
+    "flags": [
+      "alarm_sounded",
+      "gate_cleared",
+      "o1_cleared",
+      "oracle_cleared",
+      "den_open",
+      "den_cleared",
+      "ch1_done",
+      "escorting_pinto"
+    ],
+    "level": 4,
+    "chapter": 2,
+    "map": "red-vale",
+    "spot": "from-pass"
   }
 ]

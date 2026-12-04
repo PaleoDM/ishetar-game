@@ -154,7 +154,43 @@
   "mapleFlowers",
   "hayBale",
   "fenceRingA",
-  "fenceRingB"
+  "fenceRingB",
+  "valeGrass",
+  "valeWeeds",
+  "valeScrub",
+  "valeForest",
+  "valeRidge",
+  "deadTree",
+  "rustBog0",
+  "rustBog1",
+  "rustBogGear0",
+  "rustBogGear1",
+  "bogFord",
+  "villageNW",
+  "villageNE",
+  "villageSW",
+  "villageSE",
+  "stillPool0",
+  "stillPool1",
+  "rustStreak",
+  "rustStreakNE",
+  "rustStreakSW",
+  "fieldShield",
+  "fieldSword",
+  "warBannerTop",
+  "warBanner",
+  "valeRock",
+  "hollowTorch0",
+  "hollowTorch1",
+  "farmGableNW",
+  "farmGableNE",
+  "farmGableSW",
+  "farmGableSE",
+  "farmWall",
+  "farmRubble",
+  "farmFence",
+  "pikeMound",
+  "fieldLances"
  ],
  "animate": {
   "water0": [
@@ -180,82 +216,39 @@
   "sea1": [
    "sea1",
    "sea0"
+  ],
+  "rustBog0": [
+   "rustBog0",
+   "rustBog1"
+  ],
+  "rustBog1": [
+   "rustBog1",
+   "rustBog0"
+  ],
+  "rustBogGear0": [
+   "rustBogGear0",
+   "rustBogGear1"
+  ],
+  "rustBogGear1": [
+   "rustBogGear1",
+   "rustBogGear0"
+  ],
+  "stillPool0": [
+   "stillPool0",
+   "stillPool1"
+  ],
+  "stillPool1": [
+   "stillPool1",
+   "stillPool0"
+  ],
+  "hollowTorch0": [
+   "hollowTorch0",
+   "hollowTorch1"
+  ],
+  "hollowTorch1": [
+   "hollowTorch1",
+   "hollowTorch0"
   ]
  },
- "chapter2": {
-  "about": "Chapter 2's Red Vale tiles (approved: D-292, D-322, D-331, D-339), exported beside Chapter 1's but not in `tiles` yet, so the kit is unchanged until they are wired. Wiring: tools/art-tiles/export.py --wire-ch2 moves them into `tiles` and `animate` and appends the vale's olive lip to path.json's edges; then their ids go into keys.ts TILE_INDEX and catalog.json tiles, and their terrain into terrain.json (proposed in tools/art-tiles/drafts/redvale/redvale.json and each map's newTerrain).",
-  "tiles": [
-   "valeGrass",
-   "valeWeeds",
-   "valeScrub",
-   "valeForest",
-   "valeRidge",
-   "deadTree",
-   "rustBog0",
-   "rustBog1",
-   "rustBogGear0",
-   "rustBogGear1",
-   "bogFord",
-   "villageNW",
-   "villageNE",
-   "villageSW",
-   "villageSE",
-   "stillPool0",
-   "stillPool1",
-   "rustStreak",
-   "rustStreakNE",
-   "rustStreakSW",
-   "fieldShield",
-   "fieldSword",
-   "warBannerTop",
-   "warBanner",
-   "valeRock",
-   "hollowTorch0",
-   "hollowTorch1",
-   "farmGableNW",
-   "farmGableNE",
-   "farmGableSW",
-   "farmGableSE",
-   "farmWall",
-   "farmRubble",
-   "farmFence",
-   "pikeMound",
-   "fieldLances"
-  ],
-  "animate": {
-   "rustBog0": [
-    "rustBog0",
-    "rustBog1"
-   ],
-   "rustBog1": [
-    "rustBog1",
-    "rustBog0"
-   ],
-   "rustBogGear0": [
-    "rustBogGear0",
-    "rustBogGear1"
-   ],
-   "rustBogGear1": [
-    "rustBogGear1",
-    "rustBogGear0"
-   ],
-   "stillPool0": [
-    "stillPool0",
-    "stillPool1"
-   ],
-   "stillPool1": [
-    "stillPool1",
-    "stillPool0"
-   ],
-   "hollowTorch0": [
-    "hollowTorch0",
-    "hollowTorch1"
-   ],
-   "hollowTorch1": [
-    "hollowTorch1",
-    "hollowTorch0"
-   ]
-  }
- },
- "paletteKeys": 84
+ "paletteKeys": 92
 }

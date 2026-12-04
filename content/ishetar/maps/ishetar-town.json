@@ -513,6 +513,46 @@
       }
     },
     {
+      "id": "pinto",
+      "kind": "npc",
+      "npc": "pinto",
+      "at": {
+        "x": 18,
+        "y": 10
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "chapterAtLeast": 2
+          },
+          {
+            "notFlag": "escorting_pinto"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pinto-wagon",
+      "kind": "object",
+      "art": "pinto-wagon",
+      "at": {
+        "x": 19,
+        "y": 10
+      },
+      "when": {
+        "all": [
+          {
+            "chapterAtLeast": 2
+          },
+          {
+            "notFlag": "escorting_pinto"
+          }
+        ]
+      },
+      "solid": false
+    },
+    {
       "id": "well",
       "kind": "object",
       "art": "well",

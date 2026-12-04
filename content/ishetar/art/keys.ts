@@ -181,6 +181,43 @@ export const TILE_INDEX = {
   hayBale: 137,
   fenceRingA: 138,
   fenceRingB: 139,
+  // Chapter 2's Red Vale (tools/art-tiles/redvale*.py; D-292, D-322, D-331, D-339), wired with export.py --wire-ch2
+  valeGrass: 140,
+  valeWeeds: 141,
+  valeScrub: 142,
+  valeForest: 143,
+  valeRidge: 144,
+  deadTree: 145,
+  rustBog0: 146,
+  rustBog1: 147,
+  rustBogGear0: 148,
+  rustBogGear1: 149,
+  bogFord: 150,
+  villageNW: 151,
+  villageNE: 152,
+  villageSW: 153,
+  villageSE: 154,
+  stillPool0: 155,
+  stillPool1: 156,
+  rustStreak: 157,
+  rustStreakNE: 158,
+  rustStreakSW: 159,
+  fieldShield: 160,
+  fieldSword: 161,
+  warBannerTop: 162,
+  warBanner: 163,
+  valeRock: 164,
+  hollowTorch0: 165,
+  hollowTorch1: 166,
+  farmGableNW: 167,
+  farmGableNE: 168,
+  farmGableSW: 169,
+  farmGableSE: 170,
+  farmWall: 171,
+  farmRubble: 172,
+  farmFence: 173,
+  pikeMound: 174,
+  fieldLances: 175,
 } as const;
 export type TileName = keyof typeof TILE_INDEX;
 
@@ -198,6 +235,8 @@ export const ObjectKey = {
   signpost: 'obj-signpost',
   // Quetzi's shrine on the world map (Q-36): tools/art-tiles/coast.py, exported with the town's
   'quetzi-ruins': 'obj-quetzi-ruins',
+  // Chapter 2's Red Vale overworld (D-292, D-344): the three sites, Kareth on his pike (the tall version) and Pinto's wagon
+  'helm-faced-pool': 'obj-helm-faced-pool', 'braided-spear': 'obj-braided-spear', 'breached-hollow': 'obj-breached-hollow', 'kareth-pike': 'obj-kareth-pike', 'pinto-wagon': 'obj-pinto-wagon',
 } as const;
 
 /** Placeholder monster art (monsters.ts): map-<id>, bat-<id>, face-<id> per monster art id. */
