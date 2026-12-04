@@ -100,7 +100,7 @@
       "id": "experience",
       "title": "Experience and Levels",
       "watch": [],
-      "stamp": "187367b5cbcc77",
+      "stamp": "050eb2a03e035a",
       "screens": [
         [
           "- Every action earns XP, and a miss still earns some.",
@@ -130,7 +130,8 @@
         [
           "## Experience required to Level Up:",
           "Level 2: {rules.xp.firstLevel} XP",
-          "Levels 3+: {rules.xp.perLevel} XP",
+          "Levels 3 and 4: {rules.xp.perLevel} XP",
+          "Level 5: {rules.xp.toLevel.5} XP",
           "",
           "## Level Caps",
           "Chapter 1: Level {manifest.chapters.0.levelCap}",
