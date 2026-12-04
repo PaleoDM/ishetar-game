@@ -3,7 +3,6 @@
   "name": "The Ambush at the Great Pike",
   "music": "battle",
   "backdrop": "red-vale",
-  "ambush": true,
   "legend": {
     ".": "valeGrass",
     ",": "valeWeeds",
@@ -90,92 +89,92 @@
   "enemies": [
     {
       "monster": "skeleton-soldier",
-      "x": 7,
-      "y": 0,
+      "x": 2,
+      "y": 11,
       "dropChance": 0.1
     },
     {
       "monster": "skeleton-soldier",
-      "x": 9,
-      "y": 0,
+      "x": 18,
+      "y": 12,
       "dropChance": 0.1
     },
     {
       "monster": "skeleton-archer",
-      "x": 12,
-      "y": 0,
+      "x": 19,
+      "y": 11,
       "dropChance": 0.1
     },
     {
       "monster": "skeleton-archer",
       "x": 5,
-      "y": 1,
+      "y": 6,
       "dropChance": 0.1
     },
     {
       "monster": "skeleton-soldier",
-      "x": 10,
-      "y": 1,
+      "x": 7,
+      "y": 7,
       "dropChance": 0.1
     },
     {
       "monster": "skeleton-archer",
-      "x": 17,
-      "y": 1,
-      "dropChance": 0.1
-    },
-    {
-      "monster": "restless-spirit",
-      "x": 20,
-      "y": 1,
-      "dropChance": 0.1
-    },
-    {
-      "monster": "skeleton-soldier",
-      "x": 6,
-      "y": 2,
-      "dropChance": 0.1
-    },
-    {
-      "monster": "skeleton-soldier",
-      "x": 13,
-      "y": 2,
-      "dropChance": 0.1
-    },
-    {
-      "monster": "skeleton-archer",
-      "x": 15,
-      "y": 2,
-      "dropChance": 0.1
-    },
-    {
-      "monster": "skeleton-soldier",
-      "x": 3,
-      "y": 3,
-      "dropChance": 0.1
-    },
-    {
-      "monster": "zombie",
       "x": 8,
       "y": 3,
       "dropChance": 0.1
     },
     {
       "monster": "restless-spirit",
-      "x": 19,
-      "y": 3,
+      "x": 14,
+      "y": 6,
+      "dropChance": 0.1
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 12,
+      "y": 7,
+      "dropChance": 0.1
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 11,
+      "y": 4,
+      "dropChance": 0.1
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 15,
+      "y": 2,
+      "dropChance": 0.1
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 18,
+      "y": 5,
       "dropChance": 0.1
     },
     {
       "monster": "zombie",
-      "x": 6,
+      "x": 3,
+      "y": 12,
+      "dropChance": 0.1
+    },
+    {
+      "monster": "restless-spirit",
+      "x": 13,
+      "y": 1,
+      "dropChance": 0.1
+    },
+    {
+      "monster": "zombie",
+      "x": 13,
       "y": 8,
       "dropChance": 0.1
     },
     {
       "monster": "zombie",
-      "x": 15,
-      "y": 9,
+      "x": 9,
+      "y": 4,
       "dropChance": 0.1
     }
   ]

@@ -1,6 +1,6 @@
 /**
- * CHAPTER 2, PIECE 10 (D-293, D-295, D-319, D-322, D-324, D-331, D-337, D-339, D-344, D-354, D-363, D-377): the five battle maps and the five fights.
- * Rosters and start counts against the log, the starting areas, the win flags, fight 5's rune, a defeat waking at Melora's shrine with Sprigg still
+ * CHAPTER 2, PIECE 10 (D-293, D-295, D-322, D-324, D-337, D-339, D-344, D-354, D-363, D-377, D-392): the five battle maps and the five fights.
+ * Rosters and start counts against the log, the starting squares the user locked, the win flags, fight 5's rune, a defeat waking at Melora's shrine with Sprigg still
  * seated, the Red Vale's places starting the fights, the backdrops, and a smoke run that takes each fight to an outcome with the engine's own AI.
  */
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -100,52 +100,68 @@ describe('the rosters (D-363, D-377) and their start counts', () => {
   });
 });
 
-describe('the starting areas the log approves', () => {
-  it('fight 1: the party at the bottom, the enemies at the top (D-295), the six drawn squares kept', () => {
+describe('the starting squares the user locked (D-392: mixed clusters at different depths, so the party fights through natural waves)', () => {
+  // Each fight's starts as locked on its review sheet (ishetar/.snaps/positions/<id>-positions.png), wave by wave, nearest first.
+  const LOCKED: Record<string, [string, number, number][]> = {
+    'great-pike-ambush': [
+      ['skeleton-soldier', 2, 11], ['zombie', 3, 12], ['skeleton-soldier', 18, 12], ['skeleton-archer', 19, 11], // wave 1, the flanks
+      ['skeleton-soldier', 7, 7], ['skeleton-archer', 5, 6], ['skeleton-soldier', 12, 7], ['zombie', 13, 8], ['restless-spirit', 14, 6], // wave 2, the near bank
+      ['zombie', 9, 4], ['skeleton-soldier', 11, 4], ['skeleton-archer', 8, 3], ['skeleton-archer', 15, 2], ['skeleton-soldier', 18, 5], ['restless-spirit', 13, 1], // wave 3, both fords
+    ],
+    'helm-faced-pool': [
+      ['skeleton-soldier', 6, 11], ['mocking-reflection', 3, 12], ['skeleton-soldier', 15, 11], ['skeleton-archer', 16, 12], // wave 1, the lanes' mouths
+      ['wraith', 6, 8], ['skeleton-archer', 7, 6], ['wraith', 16, 8], ['mocking-reflection', 13, 7], // wave 2, mid-lanes
+      ['mocking-reflection', 5, 4], ['skeleton-soldier', 8, 4], ['mocking-reflection', 11, 4], ['skeleton-soldier', 16, 4], ['skeleton-archer', 18, 2], // wave 3, the north pools
+    ],
+    'braided-spear': [
+      ['skeleton-soldier', 3, 14], ['ghoul', 2, 13], ['ghoul', 15, 15], ['skeleton-archer', 16, 14], // wave 1, both flanks
+      ['burning-lieutenant', 10, 7], ['ghast', 9, 8], ['skeleton-soldier', 11, 8], ['ghoul', 6, 8], ['skeleton-archer', 13, 6], // wave 2, behind the banner
+      ['skeleton-soldier', 5, 3], ['ghast', 6, 4], ['ghoul', 3, 4], ['skeleton-archer', 12, 4], // wave 3, the rear guard
+    ],
+    'breached-hollow': [
+      ['skeleton-soldier', 6, 13], ['torchbearer', 5, 12], ['skeleton-soldier', 15, 13], ['skeleton-archer', 17, 12], // wave 1, the near fields
+      ['shieldbearer', 12, 8], ['skeleton-soldier', 11, 7], ['shieldbearer', 8, 9], ['torchbearer', 7, 10], ['skeleton-archer', 14, 6], // wave 2, the gap in the ridge
+      ['shieldbearer', 11, 4], ['skeleton-archer', 10, 3], ['skeleton-soldier', 12, 5], ['torchbearer', 13, 3], // wave 3, the farmyard gate
+    ],
+    'great-pike-release': [
+      ['ch2-hellhound', 9, 19], ['ch2-spined-devil', 8, 18], ['ch2-spined-devil', 10, 18], ['ch2-imp', 11, 19], // wave 1, the foot of the path
+      ['ch2-imp', 0, 13], ['ch2-spined-devil', 1, 14], ['ch2-hellhound', 0, 15], ['ch2-spined-devil', 1, 16], // wave 2, the west edge
+      ['erinyes', 18, 18], ['ch2-hellhound', 19, 17], ['ch2-imp', 17, 19], ['ch2-spined-devil', 18, 19], ['ch2-spined-devil', 19, 19], // wave 3, the south-east corner
+    ],
+  };
+  const key = (m: string, x: number, y: number) => `${m} ${x},${y}`;
+  for (const id of CHAPTER_2_BATTLES)
+    it(`${id}: every enemy on its locked square, and no fight is marked an ambush`, () => {
+      expect(enc(id).enemies.map((n) => key(n.monster, n.x, n.y)).sort()).toEqual(LOCKED[id].map(([m, x, y]) => key(m, x, y)).sort());
+      expect(enc(id).ambush, id).toBeFalsy();
+    });
+
+  it('fight 1: the party at the bottom (D-295)', () => {
     const e = enc('great-pike-ambush');
     expect(e.width).toBe(22);
     expect(e.height).toBe(18);
     expect(e.heroStarts.every((h) => h.y >= 16)).toBe(true);
-    const drawn = [[8, 3], [15, 2], [3, 3], [5, 1], [15, 9], [6, 8]];
-    for (const [x, y] of drawn) expect(e.enemies.some((n) => n.x === x && n.y === y), `${x},${y}`).toBe(true);
-    expect(e.enemies.filter((n) => n.y <= 3)).toHaveLength(13); // the rest at the top: 15 less the two on the near bank
-    expect(e.ambush).toBe(true);
   });
-  it('the Pool: enemy starts on rows 3 to 6 (D-322)', () => {
-    for (const n of enc('helm-faced-pool').enemies) expect(n.y, `${n.monster} ${n.x},${n.y}`).toBeGreaterThanOrEqual(3), expect(n.y).toBeLessThanOrEqual(6);
-  });
-  it('the Spear: enemy starts on rows 4 and 5 (D-319, D-322)', () => {
-    for (const n of enc('braided-spear').enemies) expect([4, 5], `${n.monster} ${n.x},${n.y}`).toContain(n.y);
-  });
-  it('the Hollow: the ten drawn squares are kept, with three more beside them (D-324, D-331)', () => {
-    const drawn = [[12, 2], [12, 3], [9, 3], [8, 3], [7, 4], [13, 4], [14, 4], [16, 5], [3, 6], [4, 4]];
-    const e = enc('breached-hollow');
-    for (const [x, y] of drawn) expect(e.enemies.some((n) => n.x === x && n.y === y), `${x},${y}`).toBe(true);
-    expect(e.enemies.every((n) => n.y <= 6)).toBe(true);
-  });
-  it('fight 5: the party at the pike, the 13 devils round the edges of the bottom third, offstage and charging (D-339, D-344)', () => {
+  it('fight 5: the party at the pike, the 13 devils at the edges of the bottom third, offstage and charging (D-339, D-344)', () => {
     const e = enc('great-pike-release');
     expect(e.width).toBe(20);
     expect(e.heroStarts[0]).toEqual({ x: 10, y: 4 }); // F1 on the talk square
     const pike = { x: 10, y: 3 };
     expect(e.heroStarts.every((h) => Math.abs(h.x - pike.x) + Math.abs(h.y - pike.y) <= 2)).toBe(true);
     for (const n of e.enemies) {
-      expect(n.y >= 13 || false, `${n.x},${n.y}`).toBe(true); // the bottom third of 20 rows
-      expect(n.x === 0 || n.x === 19 || n.y === 19, `${n.x},${n.y} is on an edge`).toBe(true);
+      expect(n.y >= 13, `${n.x},${n.y}`).toBe(true); // the bottom third of 20 rows
+      expect(n.x <= 1 || n.x >= 18 || n.y >= 18, `${n.x},${n.y} is at an edge`).toBe(true);
       expect(n.offstage).toBe(true);
       expect(n.charge).toBe(true);
       expect(n.tag).toBe('devils');
     }
-    const approved = [[0, 13], [0, 15], [0, 17], [2, 19], [5, 19], [12, 19], [16, 19], [19, 17], [19, 15], [19, 13]]; // pass 3's ten (D-344)
-    for (const [x, y] of approved) expect(e.enemies.some((n) => n.x === x && n.y === y), `${x},${y}`).toBe(true);
-    expect(e.ambush).toBe(true);
     expect(e.difficulty).toBe('boss');
   });
-  it('the approach checks pass for all five (reachability, and the starting gap with the two ambushes allowed by their decisions)', () => {
+  it('the approach checks pass for all five: reachability, and no enemy can hit a hero before the party has moved (D-392)', () => {
     expect(checkReachability(c, CHAPTER_2_BATTLES).problems).toEqual([]);
     const gap = checkStartingGap(c, CHAPTER_2_BATTLES);
     expect(gap.problems).toEqual([]);
-    for (const a of gap.allowed) expect(a.decision).toMatch(/^D-/);
+    expect(gap.allowed).toEqual([]);
   });
 });
 

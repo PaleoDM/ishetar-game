@@ -3,7 +3,6 @@
   "name": "Kareth Varn's Release",
   "music": "great-pike-release",
   "backdrop": "great-pike",
-  "ambush": true,
   "legend": {
     ".": "valeGrass",
     ",": "valeWeeds",
@@ -98,6 +97,14 @@
   "enemies": [
     {
       "monster": "erinyes",
+      "x": 18,
+      "y": 18,
+      "tag": "devils",
+      "offstage": true,
+      "charge": true
+    },
+    {
+      "monster": "ch2-hellhound",
       "x": 9,
       "y": 19,
       "tag": "devils",
@@ -107,7 +114,7 @@
     {
       "monster": "ch2-hellhound",
       "x": 0,
-      "y": 17,
+      "y": 15,
       "tag": "devils",
       "offstage": true,
       "charge": true
@@ -121,8 +128,8 @@
       "charge": true
     },
     {
-      "monster": "ch2-hellhound",
-      "x": 12,
+      "monster": "ch2-imp",
+      "x": 11,
       "y": 19,
       "tag": "devils",
       "offstage": true,
@@ -138,15 +145,7 @@
     },
     {
       "monster": "ch2-imp",
-      "x": 19,
-      "y": 13,
-      "tag": "devils",
-      "offstage": true,
-      "charge": true
-    },
-    {
-      "monster": "ch2-imp",
-      "x": 5,
+      "x": 17,
       "y": 19,
       "tag": "devils",
       "offstage": true,
@@ -154,39 +153,39 @@
     },
     {
       "monster": "ch2-spined-devil",
-      "x": 0,
-      "y": 15,
+      "x": 8,
+      "y": 18,
       "tag": "devils",
       "offstage": true,
       "charge": true
     },
     {
       "monster": "ch2-spined-devil",
-      "x": 19,
-      "y": 15,
+      "x": 10,
+      "y": 18,
       "tag": "devils",
       "offstage": true,
       "charge": true
     },
     {
       "monster": "ch2-spined-devil",
-      "x": 2,
-      "y": 19,
+      "x": 1,
+      "y": 14,
       "tag": "devils",
       "offstage": true,
       "charge": true
     },
     {
       "monster": "ch2-spined-devil",
-      "x": 16,
-      "y": 19,
+      "x": 1,
+      "y": 16,
       "tag": "devils",
       "offstage": true,
       "charge": true
     },
     {
       "monster": "ch2-spined-devil",
-      "x": 14,
+      "x": 18,
       "y": 19,
       "tag": "devils",
       "offstage": true,

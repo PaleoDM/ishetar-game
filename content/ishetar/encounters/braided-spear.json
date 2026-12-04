@@ -95,7 +95,61 @@
   "enemies": [
     {
       "monster": "burning-lieutenant",
+      "x": 10,
+      "y": 7,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "ghoul",
       "x": 2,
+      "y": 13,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 3,
+      "y": 14,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 11,
+      "y": 8,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "ghoul",
+      "x": 15,
+      "y": 15,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 16,
+      "y": 14,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "ghoul",
+      "x": 6,
+      "y": 8,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "skeleton-soldier",
+      "x": 5,
+      "y": 3,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "ghast",
+      "x": 9,
+      "y": 8,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "ghast",
+      "x": 6,
       "y": 4,
       "dropChance": 0.115
     },
@@ -106,69 +160,15 @@
       "dropChance": 0.115
     },
     {
-      "monster": "skeleton-soldier",
-      "x": 8,
-      "y": 4,
+      "monster": "skeleton-archer",
+      "x": 13,
+      "y": 6,
       "dropChance": 0.115
     },
     {
-      "monster": "skeleton-soldier",
-      "x": 10,
-      "y": 4,
-      "dropChance": 0.115
-    },
-    {
-      "monster": "ghoul",
+      "monster": "skeleton-archer",
       "x": 12,
       "y": 4,
-      "dropChance": 0.115
-    },
-    {
-      "monster": "skeleton-archer",
-      "x": 18,
-      "y": 4,
-      "dropChance": 0.115
-    },
-    {
-      "monster": "ghoul",
-      "x": 2,
-      "y": 5,
-      "dropChance": 0.115
-    },
-    {
-      "monster": "skeleton-soldier",
-      "x": 4,
-      "y": 5,
-      "dropChance": 0.115
-    },
-    {
-      "monster": "ghast",
-      "x": 6,
-      "y": 5,
-      "dropChance": 0.115
-    },
-    {
-      "monster": "ghast",
-      "x": 9,
-      "y": 5,
-      "dropChance": 0.115
-    },
-    {
-      "monster": "ghoul",
-      "x": 13,
-      "y": 5,
-      "dropChance": 0.115
-    },
-    {
-      "monster": "skeleton-archer",
-      "x": 16,
-      "y": 5,
-      "dropChance": 0.115
-    },
-    {
-      "monster": "skeleton-archer",
-      "x": 19,
-      "y": 5,
       "dropChance": 0.115
     }
   ]

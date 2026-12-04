@@ -57,8 +57,6 @@ export const CHECKED_BATTLES: readonly string[] = [...CHAPTER_1_BATTLES, ...CHAP
 /** The fights written as ambushes, each with the decision that allows it (`ambush: true` in the encounter file). */
 export const AMBUSH_DECISIONS: Readonly<Record<string, string>> = {
   'maple-tree': 'D-203 (the maple is an ambush by design: the wisps ring the ritual)',
-  'great-pike-ambush': 'D-293, D-295, D-320 (fight 1 is an undead ambush: the map is approved with the party at the bottom and the enemies at the top, and a few may reach a hero on the first turn)',
-  'great-pike-release': "D-339 (fight 5's devils spawn in round the edges of the bottom third, as the maple fight's do, and charge)",
   'hellhound-den': 'D-236 (the den is small by design, as in the original: the pack may reach the party on its first turn; the starting gap is a design goal, not a hard rule)',
 };
 

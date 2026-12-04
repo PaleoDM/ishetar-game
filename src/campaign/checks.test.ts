@@ -10,6 +10,7 @@ import { compileTestCampaign, testCampaignFiles } from './testing';
 import {
   AMBUSH_DECISIONS,
   CHAPTER_1_BATTLES,
+  CHAPTER_2_BATTLES,
   PHASE5_PENDING,
   TERRAIN_PORTS,
   checkDevCheckpoints,
@@ -216,11 +217,12 @@ describe('reachability (note 37)', () => {
 });
 
 describe('starting gap (note 23)', () => {
-  it('passes every Chapter 1 fight but the maple and the den, and Chapter 2\'s two ambushes, each allowed by the decision behind it (D-203, D-236, D-293, D-339)', () => {
+  it('passes every fight but the maple and the den, each allowed by the decision behind it (D-203, D-236); Chapter 2 has no first-turn hits (D-392)', () => {
     const r = checkStartingGap(c);
     expect(r.problems).toEqual([]);
     expect(r.allowed.length).toBeGreaterThan(0);
-    const why: Record<string, RegExp> = { 'maple-tree': /D-203/, 'hellhound-den': /D-236/, 'great-pike-ambush': /D-293/, 'great-pike-release': /D-339/ };
+    const why: Record<string, RegExp> = { 'maple-tree': /D-203/, 'hellhound-den': /D-236/ };
+    for (const id of CHAPTER_2_BATTLES) expect(c.encounters[id].ambush).toBeFalsy();
     for (const a of r.allowed) {
       expect(Object.keys(why)).toContain(a.where);
       expect(a.decision).toMatch(why[a.where]);

@@ -89,43 +89,43 @@
   "enemies": [
     {
       "monster": "mocking-reflection",
-      "x": 2,
-      "y": 3,
+      "x": 3,
+      "y": 12,
       "dropChance": 0.115
     },
     {
       "monster": "skeleton-soldier",
-      "x": 5,
-      "y": 3,
+      "x": 6,
+      "y": 11,
       "dropChance": 0.115
     },
     {
       "monster": "skeleton-soldier",
-      "x": 11,
-      "y": 3,
-      "dropChance": 0.115
-    },
-    {
-      "monster": "skeleton-archer",
       "x": 15,
-      "y": 3,
+      "y": 11,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 16,
+      "y": 12,
       "dropChance": 0.115
     },
     {
       "monster": "mocking-reflection",
-      "x": 18,
-      "y": 3,
+      "x": 13,
+      "y": 7,
       "dropChance": 0.115
     },
     {
       "monster": "mocking-reflection",
-      "x": 0,
+      "x": 5,
       "y": 4,
       "dropChance": 0.115
     },
     {
       "monster": "mocking-reflection",
-      "x": 1,
+      "x": 11,
       "y": 4,
       "dropChance": 0.115
     },
@@ -137,32 +137,32 @@
     },
     {
       "monster": "wraith",
-      "x": 9,
-      "y": 4,
+      "x": 6,
+      "y": 8,
       "dropChance": 0.115
     },
     {
       "monster": "skeleton-soldier",
-      "x": 14,
+      "x": 16,
       "y": 4,
       "dropChance": 0.115
     },
     {
       "monster": "wraith",
-      "x": 8,
-      "y": 5,
+      "x": 16,
+      "y": 8,
       "dropChance": 0.115
     },
     {
       "monster": "skeleton-archer",
-      "x": 17,
-      "y": 5,
-      "dropChance": 0.115
-    },
-    {
-      "monster": "skeleton-archer",
-      "x": 1,
+      "x": 7,
       "y": 6,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "skeleton-archer",
+      "x": 18,
+      "y": 2,
       "dropChance": 0.115
     }
   ]
