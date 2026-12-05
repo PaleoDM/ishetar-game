@@ -88,7 +88,7 @@
         [
           "- A condition lasts a number of turns, or until something breaks it.",
           "- A buff helps. A debuff hurts.",
-          "- A passed save shortens a debuff.",
+          "- A passed save shortens a debuff or weakens it.",
           "- Each ability's card says what a save leaves of it."
         ],
         [
