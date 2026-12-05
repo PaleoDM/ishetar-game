@@ -25,13 +25,17 @@ GAME = K2.GAME
 SHEETS = os.path.join(GAME, ".snaps", "art", "ch3")
 ENEMIES = K2.ENEMIES
 
-# art id -> (battle module, map module, the SF2 base's name, pass)
+# art id -> (battle module, map module, the SF2 base's name, pass[, the user's painting]); with a painting, it leads
+# (D-172) and the map sprite shows the body the painting doesn't
+PAINTINGS = os.path.join(HERE, "..", "art-portrait", "paintings")
 CHARS = {
     "redcap": ("ch3_redcap", "mon_redcap", "the dark dwarf (enemies/dark-dwarf.png)", 1),
     "sprite": ("ch3_sprite", "mon_sprite", "the harpy (enemies/harpy.png)", 1),
     "dryad": ("ch3_dryad", "mon_dryad", "the witch (enemies/witch.png)", 2),
     "faerie-dragon": ("ch3_faerie_dragon", "mon_faerie_dragon", "the wyvern (enemies/wyvern.png)", 1),
     "quickling": ("ch3_quickling", "mon_quickling", "the goblin (enemies/goblin.png)", 1),
+    "sylvarie": ("ch3_sylvarie", "npc_sylvarie", "the dark madam (enemies/dark-madam.png)", 3, "sylvarie.png"),
+    "solara": ("ch3_solara", "npc_solara", "the high priest (enemies/high-priest.png)", 1, "solara.png"),
 }
 
 
@@ -48,7 +52,8 @@ def sheet(cid):
     import ch1_present as P
     import measure as Mz
     import sheets as S
-    modname, mapname, base_name, pss = CHARS[cid]
+    modname, mapname, base_name, pss = CHARS[cid][:4]
+    painting = CHARS[cid][4] if len(CHARS[cid]) > 4 else None
     mod = importlib.import_module(modname)
     fr = mod.frames()
     ours = {k: B.to_image(g, mod.PAL) for k, g in fr.items()}
@@ -57,11 +62,12 @@ def sheet(cid):
     im = Image.new("RGBA", (W, 2600), P.BG)
     d = ImageDraw.Draw(im)
     y = 14
-    d.text((16, y), "Chapter 3: the %s's attack-scene sprite, pass %d (DRAFT, not wired; 96x96, facing right as SF2's "
-                    "enemies, the export mirrors it)." % (mod.NAME, pss), font=F, fill=P.INK)
+    d.text((16, y), "Chapter 3: %s%s's attack-scene sprite, pass %d (DRAFT, not wired; 96x96, facing right as SF2's "
+                    "enemies, the export mirrors it)." % ("" if painting else "the ", mod.NAME, pss), font=F, fill=P.INK)
     y += 24
-    d.text((16, y), "Design: its approved map sprite. Base: SF2 %s (scale and stance only)" % base_name, font=F,
-           fill=P.INK)
+    d.text((16, y), "Design: %s. Base: SF2 %s (scale and stance only)" % (
+        "the user's painting (D-172), the body from her approved map sprite" if painting else
+        "its approved map sprite", base_name), font=F, fill=P.INK)
     y += 26
     for line in getattr(mod, "NOTE", []):
         d.text((16, y), line, font=FS, fill=P.DIM)
@@ -80,14 +86,26 @@ def sheet(cid):
         im.alpha_composite(P.on(o.transpose(Image.FLIP_LEFT_RIGHT), 1), (x, y + 104))
         x += 104
     y += 300
-    d.text((16, y), "The design source: the approved map sprite (tools/art-map/%s.py, D-446): down, right, up at 6x"
-           % mapname, font=FS, fill=P.INK)
+    if painting:
+        d.text((16, y), "The design source: the user's painting (tools/art-portrait/paintings/%s; it leads, D-172), and "
+               "the approved map sprite (tools/art-map/%s.py) for the body the painting doesn't show: down, right, up "
+               "at 6x" % (painting, mapname), font=FS, fill=P.INK)
+    else:
+        d.text((16, y), "The design source: the approved map sprite (tools/art-map/%s.py, D-446): down, right, up at 6x"
+               % mapname, font=FS, fill=P.INK)
     y += 18
     x = 16
+    ph = 0
+    if painting:
+        pim = Image.open(os.path.join(PAINTINGS, painting)).convert("RGBA")
+        pim = pim.resize((round(pim.width * 240 / pim.height), 240), Image.LANCZOS)
+        im.alpha_composite(pim, (x, y))
+        x += pim.width + 24
+        ph = 240
     for v in map_views(mapname):
         im.alpha_composite(P.on(v, 6), (x, y))
         x += 24 * 6 + 16
-    y += 24 * 6 + 20
+    y += max(24 * 6, ph) + 20
     d.text((16, y), "Base: SF2 %s, battle frames %s (SEGA, reference only, never shipped; scale and stance only): 2x" % (
         base_name, ", ".join("%s %d" % (k, v[1]) for k, v in mod.BASE_FRAMES.items())), font=FS, fill=P.INK)
     y += 18
