@@ -36,6 +36,7 @@ CHARS = {
     "quickling": ("ch3_quickling", "mon_quickling", "the goblin (enemies/goblin.png)", 1),
     "sylvarie": ("ch3_sylvarie", "npc_sylvarie", "the dark madam (enemies/dark-madam.png)", 3, "sylvarie.png"),
     "solara": ("ch3_solara", "npc_solara", "the high priest (enemies/high-priest.png)", 2, "solara.png"),
+    "greensong": ("ch3_greensong", "npc_greensong", "the dark cleric (enemies/dark-cleric.png)", 2, "greensong.png"),
 }
 
 
