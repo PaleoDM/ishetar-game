@@ -300,6 +300,12 @@
      "png": "tools/art-map/out/npc-sylvarie-map.png",
      "status": "approved",
      "note": "pass 1, D-441; not exported yet"
+    },
+    {
+     "name": "Solara",
+     "png": "tools/art-map/out/npc-solara-map.png",
+     "status": "approved",
+     "note": "pass 1, D-442; not exported yet"
     }
    ]
   },
