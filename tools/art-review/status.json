@@ -270,6 +270,18 @@
      "png": "tools/art-map/out/npc-azirssa-map.png",
      "status": "approved",
      "note": "pass 1, D-408; not exported yet"
+    },
+    {
+     "name": "Morgana",
+     "png": "tools/art-map/out/npc-morgana-map.png",
+     "status": "approved",
+     "note": "pass 1, D-415; not exported yet"
+    },
+    {
+     "name": "Morty",
+     "png": "tools/art-map/out/npc-morty-map.png",
+     "status": "approved",
+     "note": "pass 1, D-424; not exported yet"
     }
    ]
   },
