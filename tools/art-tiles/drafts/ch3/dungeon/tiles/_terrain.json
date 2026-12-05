@@ -1,0 +1,974 @@
+{
+ "status": "DRAFT, proposed terrain for the dungeon's tiles (not in terrain.json): every entry a copy of the Chapter 1 terrain in cloneOf (its kind and cover). tools/art-tiles/ch3_dungeon.py writes it",
+ "palette": {
+  "α": "#0E1016",
+  "β": "#1C2029",
+  "γ": "#2C313D",
+  "δ": "#3E4553",
+  "ε": "#566074",
+  "ζ": "#6E7A90",
+  "η": "#8C98B0",
+  "θ": "#B8C6DC",
+  "ι": "#E6EEF8",
+  "Γ": "#160E08",
+  "Δ": "#281C12",
+  "Θ": "#3C2C1E",
+  "Λ": "#54402C",
+  "Ξ": "#725A3E",
+  "Π": "#907452",
+  "Σ": "#AE9264",
+  "Φ": "#D8BA7C",
+  "Ψ": "#F8E6B0",
+  "κ": "#4A6684",
+  "λ": "#7E9EBC",
+  "μ": "#BCD4E8",
+  "Ω": "#6E5A40",
+  "б": "#A8906A",
+  "в": "#DCC8A0",
+  "г": "#3C4C98",
+  "д": "#7090D8",
+  "ж": "#B4CCF4",
+  "з": "#2E4A44",
+  "и": "#4E7466",
+  "ш": "#7C8698",
+  "щ": "#B0BAC8",
+  "ы": "#E0E6EE",
+  "й": "#5A4214"
+ },
+ "room1": [
+  {
+   "id": "dgFloor",
+   "tile": "dgFloor",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgWall",
+   "tile": "dgWall",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgFaceHi",
+   "tile": "dgFaceHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgFaceLo",
+   "tile": "dgFaceLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgMirrorHi",
+   "tile": "dgMirrorHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgMirrorLo",
+   "tile": "dgMirrorLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgMirrorCrackedHi",
+   "tile": "dgMirrorCrackedHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgMirrorCrackedLo",
+   "tile": "dgMirrorCrackedLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgMirrorBrokenHi",
+   "tile": "dgMirrorBrokenHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgMirrorBrokenLo",
+   "tile": "dgMirrorBrokenLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgSunHi",
+   "tile": "dgSunHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgSunLo",
+   "tile": "dgSunLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGreatSun0",
+   "tile": "dgGreatSun0",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGreatSun1",
+   "tile": "dgGreatSun1",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGreatSun2",
+   "tile": "dgGreatSun2",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGreatSun3",
+   "tile": "dgGreatSun3",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgMoonHi",
+   "tile": "dgMoonHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgMoonLo",
+   "tile": "dgMoonLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGreatMoon0",
+   "tile": "dgGreatMoon0",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGreatMoon1",
+   "tile": "dgGreatMoon1",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGreatMoon2",
+   "tile": "dgGreatMoon2",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGreatMoon3",
+   "tile": "dgGreatMoon3",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgDoor0",
+   "tile": "dgDoor0",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgDoor1",
+   "tile": "dgDoor1",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgDoor2",
+   "tile": "dgDoor2",
+   "cloneOf": "door",
+   "kind": "open"
+  },
+  {
+   "id": "dgDoor3",
+   "tile": "dgDoor3",
+   "cloneOf": "door",
+   "kind": "open"
+  },
+  {
+   "id": "dgStairs0",
+   "tile": "dgStairs0",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgStairs1",
+   "tile": "dgStairs1",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgStairs2",
+   "tile": "dgStairs2",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgStairs3",
+   "tile": "dgStairs3",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgPillarHi",
+   "tile": "dgPillarHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgPillarLo",
+   "tile": "dgPillarLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgPillarStump",
+   "tile": "dgPillarStump",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgRubble",
+   "tile": "dgRubble",
+   "cloneOf": "rubble",
+   "kind": "rough",
+   "cover": "stone"
+  },
+  {
+   "id": "dgTombW",
+   "tile": "dgTombW",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgTombE",
+   "tile": "dgTombE",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgTombOpenW",
+   "tile": "dgTombOpenW",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgTombOpenE",
+   "tile": "dgTombOpenE",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgBrazier",
+   "tile": "dgBrazier0",
+   "cloneOf": "denFire",
+   "animate": [
+    "dgBrazier0",
+    "dgBrazier1"
+   ],
+   "kind": "blocked"
+  },
+  {
+   "id": "dgMoon00",
+   "tile": "dgMoon00",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon01",
+   "tile": "dgMoon01",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon02",
+   "tile": "dgMoon02",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon03",
+   "tile": "dgMoon03",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon04",
+   "tile": "dgMoon04",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon05",
+   "tile": "dgMoon05",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon06",
+   "tile": "dgMoon06",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon07",
+   "tile": "dgMoon07",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon08",
+   "tile": "dgMoon08",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon09",
+   "tile": "dgMoon09",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon10",
+   "tile": "dgMoon10",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon11",
+   "tile": "dgMoon11",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon12",
+   "tile": "dgMoon12",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon13",
+   "tile": "dgMoon13",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon14",
+   "tile": "dgMoon14",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgMoon15",
+   "tile": "dgMoon15",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun00",
+   "tile": "dgSun00",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun01",
+   "tile": "dgSun01",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun02",
+   "tile": "dgSun02",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun03",
+   "tile": "dgSun03",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun04",
+   "tile": "dgSun04",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun05",
+   "tile": "dgSun05",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun06",
+   "tile": "dgSun06",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun07",
+   "tile": "dgSun07",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun08",
+   "tile": "dgSun08",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun09",
+   "tile": "dgSun09",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun10",
+   "tile": "dgSun10",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun11",
+   "tile": "dgSun11",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun12",
+   "tile": "dgSun12",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun13",
+   "tile": "dgSun13",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun14",
+   "tile": "dgSun14",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgSun15",
+   "tile": "dgSun15",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgDais",
+   "tile": "dgDais",
+   "cloneOf": "dais",
+   "kind": "open"
+  },
+  {
+   "id": "dgDaisSteps",
+   "tile": "dgDaisSteps",
+   "cloneOf": "stepsH",
+   "kind": "rough",
+   "cover": "stone"
+  },
+  {
+   "id": "dgDaisBrazier",
+   "tile": "dgDaisBrazier0",
+   "cloneOf": "denFire",
+   "animate": [
+    "dgDaisBrazier0",
+    "dgDaisBrazier1"
+   ],
+   "kind": "blocked"
+  },
+  {
+   "id": "dgAltarW",
+   "tile": "dgAltarW",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgAltarE",
+   "tile": "dgAltarE",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  }
+ ],
+ "room2": [
+  {
+   "id": "dgGFloor",
+   "tile": "dgGFloor",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGWall",
+   "tile": "dgGWall",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGFaceHi",
+   "tile": "dgGFaceHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGFaceLo",
+   "tile": "dgGFaceLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGMirrorHi",
+   "tile": "dgGMirrorHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGMirrorLo",
+   "tile": "dgGMirrorLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGMirrorCrackedHi",
+   "tile": "dgGMirrorCrackedHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGMirrorCrackedLo",
+   "tile": "dgGMirrorCrackedLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGMirrorBrokenHi",
+   "tile": "dgGMirrorBrokenHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGMirrorBrokenLo",
+   "tile": "dgGMirrorBrokenLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGSunHi",
+   "tile": "dgGSunHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGSunLo",
+   "tile": "dgGSunLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGGreatSun0",
+   "tile": "dgGGreatSun0",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGGreatSun1",
+   "tile": "dgGGreatSun1",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGGreatSun2",
+   "tile": "dgGGreatSun2",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGGreatSun3",
+   "tile": "dgGGreatSun3",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGMoonHi",
+   "tile": "dgGMoonHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGMoonLo",
+   "tile": "dgGMoonLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGGreatMoon0",
+   "tile": "dgGGreatMoon0",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGGreatMoon1",
+   "tile": "dgGGreatMoon1",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGGreatMoon2",
+   "tile": "dgGGreatMoon2",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGGreatMoon3",
+   "tile": "dgGGreatMoon3",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGDoor0",
+   "tile": "dgGDoor0",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGDoor1",
+   "tile": "dgGDoor1",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGDoor2",
+   "tile": "dgGDoor2",
+   "cloneOf": "door",
+   "kind": "open"
+  },
+  {
+   "id": "dgGDoor3",
+   "tile": "dgGDoor3",
+   "cloneOf": "door",
+   "kind": "open"
+  },
+  {
+   "id": "dgGStairs0",
+   "tile": "dgGStairs0",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGStairs1",
+   "tile": "dgGStairs1",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGStairs2",
+   "tile": "dgGStairs2",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGStairs3",
+   "tile": "dgGStairs3",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGPillarHi",
+   "tile": "dgGPillarHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGPillarLo",
+   "tile": "dgGPillarLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGPillarStump",
+   "tile": "dgGPillarStump",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGRubble",
+   "tile": "dgGRubble",
+   "cloneOf": "rubble",
+   "kind": "rough",
+   "cover": "stone"
+  },
+  {
+   "id": "dgGTombW",
+   "tile": "dgGTombW",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGTombE",
+   "tile": "dgGTombE",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGTombOpenW",
+   "tile": "dgGTombOpenW",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGTombOpenE",
+   "tile": "dgGTombOpenE",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGBrazier",
+   "tile": "dgGBrazier0",
+   "cloneOf": "denFire",
+   "animate": [
+    "dgGBrazier0",
+    "dgGBrazier1"
+   ],
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGMoon00",
+   "tile": "dgGMoon00",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon01",
+   "tile": "dgGMoon01",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon02",
+   "tile": "dgGMoon02",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon03",
+   "tile": "dgGMoon03",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon04",
+   "tile": "dgGMoon04",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon05",
+   "tile": "dgGMoon05",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon06",
+   "tile": "dgGMoon06",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon07",
+   "tile": "dgGMoon07",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon08",
+   "tile": "dgGMoon08",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon09",
+   "tile": "dgGMoon09",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon10",
+   "tile": "dgGMoon10",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon11",
+   "tile": "dgGMoon11",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon12",
+   "tile": "dgGMoon12",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon13",
+   "tile": "dgGMoon13",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon14",
+   "tile": "dgGMoon14",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGMoon15",
+   "tile": "dgGMoon15",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun00",
+   "tile": "dgGSun00",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun01",
+   "tile": "dgGSun01",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun02",
+   "tile": "dgGSun02",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun03",
+   "tile": "dgGSun03",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun04",
+   "tile": "dgGSun04",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun05",
+   "tile": "dgGSun05",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun06",
+   "tile": "dgGSun06",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun07",
+   "tile": "dgGSun07",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun08",
+   "tile": "dgGSun08",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun09",
+   "tile": "dgGSun09",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun10",
+   "tile": "dgGSun10",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun11",
+   "tile": "dgGSun11",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun12",
+   "tile": "dgGSun12",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun13",
+   "tile": "dgGSun13",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun14",
+   "tile": "dgGSun14",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGSun15",
+   "tile": "dgGSun15",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "dgGDais",
+   "tile": "dgGDais",
+   "cloneOf": "dais",
+   "kind": "open"
+  },
+  {
+   "id": "dgGDaisSteps",
+   "tile": "dgGDaisSteps",
+   "cloneOf": "stepsH",
+   "kind": "rough",
+   "cover": "stone"
+  },
+  {
+   "id": "dgGDaisBrazier",
+   "tile": "dgGDaisBrazier0",
+   "cloneOf": "denFire",
+   "animate": [
+    "dgGDaisBrazier0",
+    "dgGDaisBrazier1"
+   ],
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGAltarW",
+   "tile": "dgGAltarW",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  },
+  {
+   "id": "dgGAltarE",
+   "tile": "dgGAltarE",
+   "cloneOf": "ruinWall",
+   "kind": "blocked"
+  }
+ ]
+}

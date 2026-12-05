@@ -1,0 +1,48 @@
+{
+ "id": "crGiantBSW",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_coast.py (Chapter 3 draft, pass 2; D-416, D-417)",
+ "note": "a giant tree B (2 wide, 3 tall), its SW square (blocked)",
+ "palette": {
+  "#": "#000000",
+  "a": "#1C3C14",
+  "b": "#2C5C1C",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "\u042e": "#8A9478",
+  "\u044d": "#161616",
+  "\u044e": "#2C2A2C",
+  "\u044f": "#464244",
+  "\u0451": "#666064"
+ },
+ "variants": [
+  [
+   "dddddddd\u042ed\u042eddd\u042edd\u042ed#\u0451\u044f\u044f\u044f",
+   "dddddddd\u0451d\u0451ddd\u042edd\u042e#\u0451\u0451\u0451\u044d\u044d",
+   "ddeddddd\u044fd\u042eddd\u044fdd\u0451\u0451\u0451\u044f\u044e\u044e\u044f",
+   "ddcddddddd\u042eddddd#\u042e\u0451\u044f\u044e\u044d\u044d\u044e",
+   "dddddddddd\u042edddd#\u0451\u044f\u0451\u044d\u044d\u044d\u044d\u044d",
+   "dddddddddd\u044fdddd#\u0451\u0451\u044d\u044f\u044f\u0451\u0451\u044d",
+   "ddddddddddddddd#\u0451\u0451\u044d\u044f\u044f\u044f\u044f\u044d",
+   "dddddddddddddddd#\u0451\u044d\u0451\u044f\u044f\u044f\u044d",
+   "dddddddddddddddd#\u0451\u0451\u0451\u044f\u044f\u044f\u044d",
+   "ddddddddddddbbbb#\u0451\u044d\u044f\u044f\u044f\u044f\u044d",
+   "ddddddddbbbbbbb#\u0451\u0451\u044d\u044f\u044f\u044f\u044d\u044d",
+   "dddddbbbbbbbb##\u0451\u0451\u0451\u0451\u044f\u044f\u044f\u044d\u044f",
+   "dddbbbbb##ba#\u0451\u0451\u0451\u0451\u044d\u044f\u0451\u044f\u044d\u044d\u044f",
+   "ddbbb###\u0451\u0451##\u044f\u044f\u0451\u044e\u044e\u044f\u0451\u044f\u044f\u044d\u044f\u044f",
+   "d####\u0451\u0451\u0451\u044e\u044e\u0451\u0451\u0451\u044e\u044e##\u044f\u044f\u044e###\u044f",
+   "#\u044f\u044f\u044f\u044f\u044e\u044e\u044e##\u044e\u044e\u044e##a#\u0451\u044e#aaa#",
+   "d#######aa###aa#\u0451\u044e#aaaa#",
+   "ddbbbbbbbaaaaaa#\u0451#aaaaa#",
+   "dddbbbbbbbbaaaa#\u044e\u044f#aaaaa",
+   "dddddbbbbbbbbbba#\u044f#aaaaa",
+   "dddddeddbbbbbbbbb#bbbbbb",
+   "dddddcddddddbbbbbbbbbbbb",
+   "dddddddddddddddddddddddd",
+   "dddddddddddddddddddddddd"
+  ]
+ ],
+ "edges": []
+}

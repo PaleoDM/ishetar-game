@@ -1,0 +1,47 @@
+{
+ "id": "dgGSun09",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_dungeon.py (draft, not in the kit)",
+ "note": "the great sun inlaid in the floor, 4 x 4, cell 9 (row by row) (room 2's warm light)",
+ "palette": {
+  "P": "#F8E070",
+  "Q": "#D0A030",
+  "R": "#8C6418",
+  "\u0393": "#160E08",
+  "\u0394": "#281C12",
+  "\u0398": "#3C2C1E",
+  "\u039b": "#54402C",
+  "\u03a3": "#AE9264",
+  "\u03a6": "#D8BA7C",
+  "\u0439": "#5A4214"
+ },
+ "variants": [
+  [
+   "QQQQQQQQ\u0439PPQQ\u0394\u03a3QQQQQQQQQ",
+   "QQQQQQQQ\u0439PQQQQ\u0394\u03a3\u03a6QQQQQQQ",
+   "QQQ\u0393QQQQ\u0439QQQQQQ\u0394\u03a3QQQQQQQ",
+   "\u039b\u039b\u039b\u039b\u039b\u039b\u039b\u0394\u0439QQQQQQQ\u0394\u03a3QQQQQR",
+   "\u039b\u039b\u039b\u039b\u039b\u039bQQQ\u0439QQQQQQQ\u0394\u03a3\u03a6QQRR",
+   "\u039b\u039b\u039b\u039b\u039bQQQQ\u0439QQQQQQQQ\u0394\u03a3QRRR",
+   "\u0398\u0398\u0398QQQQQQ\u0439QQQQQQQQQ\u0394\u03a3RRR",
+   "\u0398\u0398QQQQQQQQ\u0439QQQQQQQQR\u03a3\u03a6RR",
+   "\u0398QQQQQQQQQ\u0439\u0439QQQQQQRR\u0394\u03a3RR",
+   "QQQQQQQQ\u039b\u039bQ\u0439QQQQQRRRR\u0394\u03a3R",
+   "QQ\u039b\u039b\u039b\u039b\u039b\u039b\u039bQQQ\u0439QQQRRRRRR\u0394\u03a3",
+   "\u039b\u039b\u039b\u039b\u039b\u039b\u039b\u039bQQQQR\u0439QRRRRRRRR\u0394",
+   "\u039b\u039b\u039b\u039b\u039b\u039b\u039bQQQQRRR\u0439\u0439RRRRRRRR",
+   "\u039b\u039b\u039b\u039b\u039b\u039b\u039bQQQRRRRR\u0439\u0439RRRRRRR",
+   "\u039b\u039b\u039b\u039b\u039b\u039bQQQRRRRR\u039bRR\u0439\u0439\u0439RRRR",
+   "\u039b\u039b\u039b\u039b\u039bQQQRRRRR\u039b\u039bRRRRR\u0439\u0439\u0439\u0439",
+   "\u039b\u039b\u039b\u039bQQQRRRRR\u039b\u039bRRRRRR\u0394RRR",
+   "\u039b\u039b\u039bQQQRRRR\u039b\u039b\u039b\u039bRRRRRR\u039bRRR",
+   "\u039b\u039bQQQRRRR\u039b\u039b\u039b\u039b\u039bRRRRR\u039b\u039bRRR",
+   "\u039b\u039bQQRRRR\u039b\u039b\u039b\u039b\u039b\u039bRRRR\u039b\u039b\u039bRRR",
+   "\u039bQQRRRR\u039b\u039b\u039b\u039b\u039b\u039b\u039bRRRR\u039b\u039b\u039bRRR",
+   "QQRRRR\u039b\u039b\u039b\u039b\u039b\u039b\u039b\u039bRRR\u039b\u039b\u039b\u039bRRR",
+   "QRRR\u0398\u0398\u039b\u039b\u039b\u039b\u039b\u039b\u039bRRR\u039b\u039b\u039b\u039b\u039bRRR",
+   "RRR\u0398\u0398\u0398\u039b\u039b\u039b\u039b\u039b\u039b\u039bRR\u039b\u039b\u039b\u039b\u039b\u039bRRR"
+  ]
+ ],
+ "edges": []
+}
