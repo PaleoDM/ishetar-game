@@ -35,12 +35,69 @@ CHARS = {
     "faerie-dragon": ("ch3_faerie_dragon", "mon_faerie_dragon", "the wyvern (enemies/wyvern.png)", 1),
     "quickling": ("ch3_quickling", "mon_quickling", "the goblin (enemies/goblin.png)", 1),
     "sylvarie": ("ch3_sylvarie", "npc_sylvarie", "the dark madam (enemies/dark-madam.png)", 3, "sylvarie.png"),
-    "solara": ("ch3_solara", "npc_solara", "the high priest (enemies/high-priest.png)", 1, "solara.png"),
+    "solara": ("ch3_solara", "npc_solara", "the high priest (enemies/high-priest.png)", 2, "solara.png"),
 }
 
 
 def mv(pts, o):
     return [(x + o[0], y + o[1]) for x, y in pts]
+
+
+def x_at(line, y):
+    """Where a hand-drawn fold line crosses row y (None above or below it)."""
+    for (ax, ay), (bx, by) in zip(line, line[1:]):
+        if min(ay, by) <= y <= max(ay, by):
+            return ax if ay == by else ax + (y - ay) * (bx - ax) / (by - ay)
+    return None
+
+
+def drape(pts, folds, top, bottom, ramp=("W", "R", "r", "t"), ink_from=(), deep_right=0.12, hem=None, grad=0.38,
+          lift=0.12, shadow=(), grain=True):
+    """Cloth lit from the upper left, shaded by hand-placed folds (Sylvarie's pass 2 method, for any cloth). `ramp` is
+    its four tones, light to deep. Each fold is a valley: right of it the cloth turns to the light (lit, then its
+    ridge), then away from it (shade, deepest just before the next valley). The cloth darkens toward its foot and on
+    its far (right) side; a checker grains it where one shade turns into the next. A fold's line is the deep tone, or
+    ink below `ink_from[i]`; `hem` notches the bottom row where each fold ends; `shadow` is where something laid over
+    it casts its shade (one step darker)."""
+    hi, mid, lo, deep = ramp
+    darker = {hi: mid, mid: lo, lo: deep, deep: deep}
+    g = B.new()
+    body = B.poly_pts(pts)
+    rows = {}
+    for x, y in body:
+        rows.setdefault(y, []).append(x)
+    for y, xs in rows.items():
+        xl, xr = min(xs), max(xs)
+        cuts = sorted(c for c in (x_at(f, y) for f in folds) if c is not None and xl < c < xr)
+        bounds = [xl - 0.5] + cuts + [xr + 0.5]
+        down = lift - grad * (y - top) / max(1, bottom - top)
+        for x in xs:
+            i = max(j for j in range(len(bounds) - 1) if bounds[j] <= x + 0.01)
+            a, b = bounds[i], bounds[i + 1]
+            u = (x - a) / max(1.0, b - a)
+            v = (0.82 if u < 0.18 else 1.0 if u < 0.5 else 0.66 if u < 0.76 else 0.42) + down
+            if i == 0:
+                v += 0.06
+            if i == len(bounds) - 2:
+                v -= deep_right
+            if grain:
+                v += 0.05 if (x + y) % 2 else -0.05
+            g[y][x] = hi if v >= 0.95 else mid if v >= 0.6 else lo if v >= 0.36 else deep
+    for n, f in enumerate(folds):
+        lim = ink_from[n] if n < len(ink_from) else 999
+        for (ax, ay), (bx, by) in zip(f, f[1:]):
+            for x, y in B.line_pts(ax, ay, bx, by):
+                if (x, y) in body:
+                    g[y][x] = "#" if y >= lim else deep
+    for sh in shadow:
+        for x, y in B.poly_pts(sh) & body:
+            g[y][x] = darker.get(g[y][x], g[y][x])
+    if hem is not None:
+        for f in folds:
+            x = x_at(f, hem)
+            if x is not None and (round(x), hem) in body:
+                g[hem][round(x)] = "."
+    return g
 
 
 def run(name, frames, pal):
