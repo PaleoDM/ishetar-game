@@ -257,6 +257,23 @@
    ]
   },
   {
+   "name": "Chapter 3, from the user's paintings (D-399)",
+   "items": [
+    {
+     "name": "Greensong",
+     "png": "tools/art-map/out/npc-greensong-map.png",
+     "status": "approved",
+     "note": "pass 1, D-401; not exported yet"
+    },
+    {
+     "name": "Azirssa",
+     "png": "tools/art-map/out/npc-azirssa-map.png",
+     "status": "approved",
+     "note": "pass 1, D-408; not exported yet"
+    }
+   ]
+  },
+  {
    "name": "Everything else in the game (drafts, not reviewed)",
    "glob": "json:*-map.json",
    "status": "in-game-draft"

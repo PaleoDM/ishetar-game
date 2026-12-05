@@ -17,7 +17,7 @@ Map sprites drawn as palette-keyed text grids, measured against Shining Force II
 | `present.py` | The review sheet, written to `.snaps/art/map/lyra-map-reskin-pass1.png` (outside git). |
 | `present_hero.py` | The review sheet for each later hero (`python3 -I present_hero.py rooker` writes `.snaps/art/map/rooker-map-pass1.png`; `azrael-winged` writes the winged sheet; `thump-b` writes Thump B's sheet on Kiwi). |
 | `npc_<id>.py` | The characters' 8 frames as keyed grids, one file each (`npc_meris.py`, ...; Chapters 2 and 3 from `npc_sprigg.py` on; the starting town's people from the townsfolk run: `npc_guard.py`, `npc_baker.py`, `npc_young_boy.py`, `npc_young_girl.py`, and pass 2 of `npc_hrothgar.py`, `npc_sombra.py`, `npc_rowena.py`, `npc_gertrude.py`). Each writes `out/npc-<id>-map.png`; add a frame name to print it. |
-| `present_npc.py` | Their review sheets (`python3 -I present_npc.py meris` writes `.snaps/art/map/npc-meris-pass1.png`; `--all` writes every one; an entry can name another module, palette or `mon` prefix for a variant): sprite and base at 8x, 4x and 1x, grass, the old portrait where one exists, the canon and dialogue lines it was designed from, and the measure table. |
+| `present_npc.py` | Their review sheets (`python3 -I present_npc.py meris` writes `.snaps/art/map/npc-meris-pass1.png`; `--all` writes every one; an entry can name another module, palette or `mon` prefix for a variant): sprite and base at 8x, 4x and 1x, grass, the old portrait where one exists, the canon and dialogue lines it was designed from, and the measure table. Chapter 3's characters drawn from the user's paintings add `painting` (shown in place of the old portrait) and `hero` (the sprite beside an approved hero on the game's own grass tile, at 1x and 3x); their sheets never overwrite, each run writing the next free `-passN`. |
 | `present_townsfolk.py` | The townsfolk run's review sheets (D-149): `python3 -I present_townsfolk.py guard` writes `.snaps/art/map/townsfolk-guard.png` (`--all` writes every one): the 8 frames at 4x, 2x and 1x, the SF2 base at 4x, the character beside an approved hero on the game's grass and cobble at 1x and 3x, the user's own art of the character from the original game, the measure table and the base overlap. Bases on the NPC sheet (`npcs/npcs.png`) are cut out by bounding box; the town folk rip's side pairs are swapped (it faces left in f2-f3). An entry can add a before/after strip of the head at 8x. |
 | `ch1_<id>.py`, `present_ch1.py` | Q-27: Chapter 1's characters redrawn to the user's own sprites (`ch1_pelor.py`, ...), one file each, writing `out/ch1-<id>-map.png`; `python3 -I present_ch1.py pelor` writes the review sheet `.snaps/art/map/ch1-pelor.png` (base, the 8 frames at 4x, 2x and 1x, beside an approved hero, the user's four views, the measure table and the base overlap); `--ab quetzi quetzi-B` writes two passes side by side. Not wired into the game until the user approves. |
 | `mon_<id>.py` | The monsters' 8 frames as keyed grids, one file each. Chapter 1's are original designs; the cursed founders (`mon_cursed_sylvari.py`, `mon_cursed_solara.py`) are reskins on Taya, presented by `present_npc.py` with the base check. Chapter 6's minions (`mon_brimstone_lemure.py`, `mon_pit_imp.py`) stand on the Chapter 1 lemure's and imp's frames; Assam's boss form is `npc_assam.build_devil()`. The Seven Eyes cultists (`mon_seven_eyes.py`, three art ids from one body) are reskins on Slade, presented by `present_npc.py` with the base check. Each writes `out/mon-<id>-map.png`. |
@@ -1300,3 +1300,67 @@ Drawn from scratch to the locked stat blocks, on `mon_kit.py`'s way (raw layers 
 **Walks:** the soldiers plod (each B frame sinks 1 px with the legs bent or striding); the zombie lurches; the ghoul scuttles (B rises 1 px); the spirit, the reflection and the wraith hover over a small detached shadow (B rides 1 px higher, the wisps, ripples or hem changed).
 
 **Measured** (each sheet's `measure.py` table; the ranges are SF2's heroes'): mostly inside p10–p90, with these honest outliers: the soldier's, shieldbearer's and torchbearer's ink share (36–43%) and the zombie's and wraith's (37%) under p10 (broad areas of mail, flesh or cloak); the spirit's edge ink (67%) and ink share (30%), by design (its tail's outline is softened to fake translucency); the reflection's 5 colours and 3.1 px clusters (water is broad and few-toned); the lieutenant's edge ink (97%, the flames on row 0); the torchbearer's 14 colours, over SF2's 13 (bone, iron, rust, fire and the torch's wood); the Erinyes's 16 colours and 95% edge ink (skin, feathers, iron, gold and steel, and her wings touch row 0, as a boss's should).
+
+## Chapter 3 from the user's paintings, pass 1 (D-103)
+
+Chapter 3's people drawn from the user's own paintings of them (`../art-portrait/paintings/`, one each), one at a time, each sent to the PM before the next is started. Same rule as every approved sprite: an SF2 base gives pose, proportions and walk only, and everything that makes the character is drawn by hand from the painting. New `npc_<id>.py` files; the monster-form drafts from the earlier plan (`mon_greensong.py`, `mon_azirsa_hag.py`, `mon_morgana_hag.py`, `mon_morty.py`, `mon_cursed_sylvari.py`, `mon_cursed_solara.py`) are untouched. Sheets: `.snaps/art/map/npc-<id>-passN.png` (`present_npc.py`), showing the painting, the base, and the sprite beside Lyra on the game's grass. Nothing here is exported or wired until the user approves.
+
+| Character | File | Base | Why this base | Silhouette / ink IoU | Colours |
+|---|---|---|---|---|---|
+| Greensong (elf guise) | `npc_greensong.py` | Sarah row 1 (the robed priestess with long hair) | A slim woman in a floor-length robe with long hair down her back, her ears out at the sides; row 1 was unused (Xona stands on row 0) | 0.78-0.85 / 0.24-0.28 | 12 |
+| Azirssa (elf guise) | `npc_azirssa.py` | Taya row 0 (the slim woman with long hair down both sides and a long dress) | A slim woman in a floor-length dress whose hair falls down both sides of her body, the closest build to a mass of hair past the shoulders; no elf-guise sprite stands on her (the cursed founders' monster drafts do) | 0.78-0.86 / 0.27-0.35 | 11 |
+
+### Greensong (`npc_greensong.py`)
+
+**Base:** Sarah, row 1. Frame by frame:
+
+| Greensong frame | Base frame |
+|---|---|
+| up A, up B | Sarah r1 f0 (low), f1 (high). The left foot steps in A, the right in B. |
+| right A, right B | Sarah r1 f2 (the stride, low), f3 (the pass, high) |
+| left A, left B | Greensong's right frames mirrored |
+| down A, down B | Sarah r1 f6 (low), f7 (high). The right foot steps in A, the left in B. |
+
+**Design source:** the user's painting, `../art-portrait/paintings/greensong.png`: long straight green hair parted in the middle and falling over her shoulders, a long elf ear out through it, a twisted gold circlet dipping at the brow, a sheer white veil over her eyes to the nose, pale skin, a high brown leather collar stitched in gold, an ochre-gold mantle lined with white fur at its front edges, a sage dress with a gold cord, her right hand laid on her chest. The brief: one of three hags posing as the elf sisters who run the Restful Lily; this is her elf guise.
+
+**Kept from the base:** the slim robed build and its proportions (a 10-row head, feet on row 22), the walk timing (each pair low then high, the feet swapping under the hem; the side pair a stride and a pass), the long hair down the back and the ears out at the sides.
+
+**Drawn by hand, from the painting:**
+- **Palette:** 12 colours of her own. The white is the veil and the fur; the brown is the collar, the mantle's shade and her shoes; the lit gold is the circlet, the mantle's light and the stitches. The only colour shared with the base is the pure-black outline.
+- **Head:** a teal-green crown parted in the middle, long straight locks past her face and down over both shoulders to the chest, long elf ears out through the hair. From behind, the hair falls to her waist in three locks split by ink. In profile the ear points back out of the hair.
+- **Face:** the gold circlet across the brow (a lit centre for its dip); the veil over the eye rows, her eyes two grey pixels behind it; a pale chin. In profile the veil covers the eye (one grey pixel), the nose tip just under its edge.
+- **Costume:** the high leather collar under the jaw with its gold stitch line; the ochre-gold mantle on the shoulders, white fur down its front edges below the hair; the sage dress with its gold cord and ink folds, to the floor.
+- **Hands:** her right hand on her chest (in profile, at the front of her chest); her left hand at her side below the mantle. Sarah's staff is gone.
+- **Centre:** drawn on column 12, the grammar's centre and most of our townsfolk's; Sarah stands on 11.
+
+**Guesses** (the painting stops at her chest), for the user to confirm: the dress runs to the floor with brown shoes under the hem; her left hand hangs at her side; the mantle is a short cape and no fur shows from behind; her hair falls to her waist behind; the circlet runs right round her head; her eyes show through the veil.
+
+**Measured** (`python3 -I measure.py out/npc-greensong-map.png --base sarah:1`): silhouette IoU 0.78-0.85 and ink IoU 0.24-0.28 against Sarah r1, inside the range for two different SF2 characters (the up and down frames in its upper part: a slim robed woman with long hair is the base's shape). 10-12 colours a frame (12 in all), cluster 2.8 px, ink share 36%, under SF2's p10 and just under the approved Rowena (37%) and Baker (38%) (the hair and dress are broad areas); the PM found her softer than the approved heroes beside Lyra at 3x. Opaque area 294 px, width 16-19.
+
+### Azirssa (`npc_azirssa.py`)
+
+**Base:** Taya, row 0. Frame by frame:
+
+| Azirssa frame | Base frame |
+|---|---|
+| up A, up B | Taya r0 f0 (high), f1 (low). Her right foot steps in A, her left in B. |
+| right A, right B | Taya r0 f2 (the stride, low), f3 (the pass, high) |
+| left A, left B | Azirssa's right frames mirrored |
+| down A, down B | Taya r0 f6 (low), f7 (high). Her left foot steps in A, her right in B. |
+
+**Design source:** the user's painting, `../art-portrait/paintings/azirssa.png`: voluminous wavy copper-orange hair parted on her right and falling past her shoulders, a long elf ear out through it pointing sideways and a little up, warm tan skin, dark-lined eyes, a fluffy coral-red feather stole round her shoulders, gold at her shoulder below the stole. The brief: the second of the three hags posing as the elf sisters who run the Restful Lily; this is her elf guise, and she leads the spa's morning sun salutation.
+
+**Kept from the base:** the slim build and its proportions (a 10-row head, feet on row 22), the walk timing (down and side pairs low then high, the up pair high then low; the feet swapping under the hem; the side pair a stride and a pass), which foot steps in each frame, and the hair falling down both sides of the body.
+
+**Drawn by hand, from the painting:**
+- **Palette:** 11 colours of her own: three hair tones, two skin tones, three for the stole (coral, dark red, the feathers' light tips), two golds. The hair's dark is also the gold's deepest shadow and her shoes. The only colour shared with the base is the pure-black outline.
+- **Head:** a big copper-orange crown parted on her right, strand lines in ink, the hair falling in locks either side of the face to below the stole; long elf ears out through the hair at eye level. From behind, wavy locks split by ink to her waist. In profile the ear points back and up out of the hair, and the hair falls down her back with strand lines.
+- **Face:** Lyra A's construction on tan skin (the brow row, two eye rows, the 3 px chin, the ink line under the jaw). In profile, Lyra's side face: a two-pixel eye, the brow and nose at the front.
+- **Costume:** the coral feather stole across her shoulders and chest, light tips on top and a dark scalloped lower edge, its ends showing past the hair at both shoulders (from behind too, and wrapping the shoulder in profile); a floor-length gold gown with a lit front panel between two ink folds, brown shoes under the hem.
+- **Hands:** at her sides below the stole; in profile, one hand hangs at her side. Taya's staff and her forward-held arm are gone (no prop).
+- **Ink:** inner lines placed so the ink share sits with the approved heroes (about 40%) and she stays crisp beside Lyra.
+- **Centre:** drawn on column 12, the grammar's centre and most of our townsfolk's; Taya stands on 11.5-12.
+
+**Guesses** (the painting stops at her chest), for the user to confirm: the gold below the stole is a floor-length gold gown with brown shoes under it; both ears show and point back and up in profile; her hands hang at her sides; her hair falls to her waist behind, over the stole; the stole wraps both shoulders and its ends show from behind.
+
+**Measured** (`python3 -I measure.py out/npc-azirssa-map.png --base taya:0`): silhouette IoU 0.78-0.86 and ink IoU 0.27-0.35 against Taya r0, inside the range for two different SF2 characters. The front and back frames sit at its top (0.84-0.86, the p90 is 0.86): a slim woman in a long dress with long hair is the base's shape, and the drawing inside differs (ink IoU mid-range). 11 colours, ink share 40% (38.6-41.9 by frame), cluster 3.2 px, 30 orphans a frame. Opaque area 318 px, width 18-19.

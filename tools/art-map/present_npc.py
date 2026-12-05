@@ -8,6 +8,11 @@ dialogue lines it was designed from), and the measure.py table with the base-ove
 Each character is one entry in NPCS. Optional keys: "module", "build" and "pal" (a variant drawn in another
 file or palette, such as Sombra's guest look) and "prefix" ("mon" for the cursed founders, who are monsters). The base frames and the portraits are read at run time and only shown
 for comparison; the sheet lives in .snaps/ (outside git).
+
+Chapter 3's characters drawn from the user's paintings add two keys: "painting" (the user's painting in
+tools/art-portrait/paintings/, shown in place of the old portrait) and "hero" (an approved hero the sprite
+stands beside on the game's own grass tile, at 1x and 3x). Their sheets never overwrite: each run writes the
+next free pass number (-pass1, -pass2, ...).
 """
 import contextlib
 import importlib
@@ -28,6 +33,8 @@ from present import BG, DIM, F, FM, FS, INK, LABELS, mono, patch, strip_of  # no
 GAME = os.path.abspath(os.path.join(HERE, "..", ".."))
 ROOT = os.path.abspath(os.path.join(GAME, ".."))
 PORTRAITS = os.path.join(ROOT, "Archive", "Ishetar Web Game", "Art Assets", "Monster Portraits")
+PAINTINGS = os.path.join(GAME, "tools", "art-portrait", "paintings")
+SHEETS = os.path.join(GAME, ".snaps", "art", "map")
 
 NPCS = {
     "meris": {
@@ -460,7 +467,72 @@ NPCS = {
             "  The goggles say sky-ship; blue, brown and gold follow the placeholder.",
         ],
     },
+    # Chapter 3, drawn from the user's own paintings (tools/art-portrait/paintings/)
+    "greensong": {
+        "name": "Greensong", "base": ("sarah", 1), "base_name": "Sarah (the robed priestess with long hair)",
+        "painting": os.path.join(PAINTINGS, "greensong.png"), "hero": "lyra",
+        "note": "Greensong in her elf guise, from the user's painting: long straight green hair, long elf ears, a gold circlet, a sheer white veil over her eyes, a high leather collar, an ochre-gold mantle trimmed with white fur, a sage dress, her hand on her chest.",
+        "sources": [
+            "The user's painting: long straight green hair parted in the middle and falling",
+            "  over her shoulders, a long elf ear out through it, a twisted gold circlet",
+            "  dipping at the brow, a sheer white veil over her eyes to the nose, pale skin,",
+            "  a high brown leather collar stitched in gold, an ochre-gold mantle lined with",
+            "  white fur at its front edges, a sage dress with a gold cord, her right hand",
+            "  laid on her chest.",
+            "The brief: one of three hags posing as the elf sisters who run the Restful Lily;",
+            "  this is her elf guise, the person the party meets and talks to.",
+            "Guesses (the painting stops at her chest), for the user to confirm:",
+            "  - the dress runs to the floor, brown shoes under the hem;",
+            "  - her left hand hangs at her side below the mantle;",
+            "  - the mantle is a short cape; no fur shows from behind;",
+            "  - her hair falls to her waist behind;",
+            "  - the circlet runs right round her head (a gold band from behind);",
+            "  - her eyes show through the veil as two grey pixels.",
+        ],
+    },
+    "azirssa": {
+        "name": "Azirssa", "base": ("taya", 0),
+        "base_name": "Taya (the slim woman with long hair down both sides and a long dress)",
+        "painting": os.path.join(PAINTINGS, "azirssa.png"), "hero": "lyra",
+        "note": "Azirssa in her elf guise, from the user's painting: a mass of wavy copper-orange hair parted on her right, long elf ears out through it, warm tan skin, a coral-red feather stole round her shoulders, gold below it.",
+        "sources": [
+            "The user's painting: voluminous wavy copper-orange hair parted on her right",
+            "  and falling past her shoulders, a long elf ear out through it pointing",
+            "  sideways and a little up, warm tan skin, dark-lined eyes, a fluffy coral-red",
+            "  feather stole round her shoulders, gold at her shoulder below the stole.",
+            "The brief: the second of the three hags posing as the elf sisters who run the",
+            "  Restful Lily; this is her elf guise. She leads the spa's morning sun salutation.",
+            "Guesses (the painting stops at her chest), for the user to confirm:",
+            "  - the gold below the stole is a floor-length gold gown, brown shoes under it;",
+            "  - both ears show (the painting shows one); they point back and up in profile;",
+            "  - her hands hang at her sides below the stole;",
+            "  - her hair falls to her waist behind, over the stole;",
+            "  - the stole wraps both shoulders, its ends showing from behind.",
+        ],
+    },
 }
+
+
+def grass_scene(me, hero_id):
+    """The game's own grass tile, 8 x 3 tiles, with the character beside an approved hero on the middle row."""
+    from present_townsfolk import hero, tile
+    hr = hero(hero_id)
+    im = Image.new("RGBA", (24 * 8, 24 * 3))
+    for j in range(3):
+        for i in range(8):
+            im.alpha_composite(tile("grass", (i + j) % 2), (i * 24, j * 24))
+    for i, spr in enumerate([hr["down_a"], me["down_a"], me["right_a"], me["up_a"], me["left_a"], hr["left_a"],
+                             me["down_b"], hr["right_a"]]):
+        im.alpha_composite(spr, (i * 24, 24))
+    return im
+
+
+def sheet_path(pre, npc, h):
+    """Painting-run sheets never overwrite: the next free pass number. The older entries keep pass 1."""
+    n = 1
+    while h.get("painting") and os.path.exists(os.path.join(SHEETS, "%s-%s-pass%d.png" % (pre, npc, n))):
+        n += 1
+    return os.path.join(SHEETS, "%s-%s-pass%d.png" % (pre, npc, n)), n
 
 
 def main(npc):
@@ -481,16 +553,17 @@ def main(npc):
         M.report([tmp])
         M.base_overlap(tmp, name, row)
     table = buf.getvalue().rstrip().split("\n")
+    out, n = sheet_path(pre, npc, h)
 
     W, H = 1660, 1700
     sheet = Image.new("RGBA", (W, H), BG)
     d = ImageDraw.Draw(sheet)
     x0 = 32
-    d.text((x0, 14), "%s map sprite, pass 1 (24x24, SF2 order). Base body: Shining Force II %s, row %d (pose, proportions, walk timing only)"
-           % (h["name"], h["base_name"], row), fill=INK, font=F)
+    d.text((x0, 14), "%s map sprite, pass %d (24x24, SF2 order). Base body: Shining Force II %s, row %d (pose, proportions, walk timing only)"
+           % (h["name"], n, h["base_name"], row), fill=INK, font=F)
     d.text((x0, 38), h["note"], fill=DIM, font=FS)
     y = 66
-    for title, im in (("%s, pass 1: 8x" % h["name"], hs),
+    for title, im in (("%s, pass %d: 8x" % (h["name"], n), hs),
                       ("Base: %s r%d (SEGA, reference only, not shipped): 8x" % (name, row), bs)):
         d.text((x0, y), title, fill=INK, font=FS)
         y += 18
@@ -508,17 +581,34 @@ def main(npc):
     d.text((x0, y), "1x: %s, base" % h["name"], fill=INK, font=FS)
     sheet.alpha_composite(G.preview(hs, 1, grid=False), (x0, y + 22))
     sheet.alpha_composite(G.preview(bs, 1, grid=False), (x0 + 200, y + 22))
-    d.text((x0, y + 60), "On 3x3 grass (an original stand-in tile): 1x and 4x", fill=INK, font=FS)
-    p = patch(frames[6])
-    sheet.alpha_composite(p, (x0, y + 82))
-    sheet.alpha_composite(p.resize((288, 288), Image.NEAREST), (x0 + 90, y + 82))
-    sheet.alpha_composite(patch(frames[3]), (x0, y + 162))
-    d.text((x0, y + 238), "right B, 1x", fill=DIM, font=FM)
-
-    dx = x0 + 420
+    if h.get("hero"):
+        sc = grass_scene(dict(zip(mod.ORDER, frames)), h["hero"])
+        d.text((x0, y + 60), "Beside %s (approved) on the game's grass tile: 1x, and 3x (about the phone's 2.6x)"
+               % h["hero"].capitalize(), fill=INK, font=FS)
+        sheet.alpha_composite(sc, (x0, y + 82))
+        d.text((x0 + sc.width + 12, y + 90), "hero, then: down A, right A, up A,", fill=DIM, font=FM)
+        d.text((x0 + sc.width + 12, y + 106), "left A, hero, down B, hero", fill=DIM, font=FM)
+        sheet.alpha_composite(sc.resize((sc.width * 3, sc.height * 3), Image.NEAREST), (x0, y + 82 + sc.height + 10))
+        dx = x0 + 620
+    else:
+        d.text((x0, y + 60), "On 3x3 grass (an original stand-in tile): 1x and 4x", fill=INK, font=FS)
+        p = patch(frames[6])
+        sheet.alpha_composite(p, (x0, y + 82))
+        sheet.alpha_composite(p.resize((288, 288), Image.NEAREST), (x0 + 90, y + 82))
+        sheet.alpha_composite(patch(frames[3]), (x0, y + 162))
+        d.text((x0, y + 238), "right B, 1x", fill=DIM, font=FM)
+        dx = x0 + 420
     d.text((dx, y), "Design sources", fill=INK, font=FS)
     sy = y + 22
-    if h.get("portrait"):
+    if h.get("painting"):
+        por = Image.open(h["painting"]).convert("RGBA")
+        if max(por.size) > 300:
+            k = 300 / max(por.size)
+            por = por.resize((round(por.width * k), round(por.height * k)), Image.LANCZOS)
+        sheet.alpha_composite(por, (dx, sy))
+        d.text((dx, sy + por.height + 4), "the user's painting (art-portrait/paintings/)", fill=DIM, font=FM)
+        tx = dx + 320
+    elif h.get("portrait"):
         por = Image.open(h["portrait"]).convert("RGBA").resize((300, 300), Image.LANCZOS)
         sheet.alpha_composite(por, (dx, sy))
         d.text((dx, sy + 304), "the old game's portrait (Archive, read-only)", fill=DIM, font=FM)
@@ -540,7 +630,6 @@ def main(npc):
         d.text((x0, ty + 20 + i * 15), line, fill=INK, font=mf)
     bottom = max(ty + 20 + len(lines) * 15 + 20, sy + 330, sy + 126 + len(h["sources"]) * 15 + 20)
     sheet = sheet.crop((0, 0, W, min(H, bottom)))
-    out = os.path.join(GAME, ".snaps", "art", "map", "%s-%s-pass1.png" % (pre, npc))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     sheet.save(out)
     print("wrote", out, sheet.size)
