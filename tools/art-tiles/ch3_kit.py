@@ -63,6 +63,11 @@ NEW = {
     "И": 0x16484C, "Й": 0x2A7476, "Ц": 0x5AAAA4,
     # the low brick wall: mortar shade, brick, lit brick
     "Ч": 0x4E241C, "Щ": 0x7E3C2C, "Ъ": 0xA8604A,
+    # the lawn mown in stripes, light and dark (D-418: too perfect)
+    "τ": 0x78B83E, "σ": 0x6CAC38,
+    # the temple's old pale stone in daylight, step for step with the dungeon's (abyss .. the brightest lip)
+    "Д": 0x1E1C1E, "Л": 0x3A3634, "П": 0x58524C, "Ф": 0x7A7268, "Ш": 0x9C9486, "Э": 0xBAB2A2, "Ы": 0xD2CBBA,
+    "Ь": 0xE6E0D0, "Я": 0xF6F2E6,
 }
 assert not set(NEW) & set(PAL) and not set(NEW) & set(rv.NEW), (set(NEW) & set(PAL), set(NEW) & set(rv.NEW))
 assert all(len(k) == 1 and ord(k) < 0x10000 for k in NEW)

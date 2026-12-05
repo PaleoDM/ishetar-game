@@ -1,0 +1,108 @@
+{
+ "id": "lyGateE",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily.py (Chapter 3 draft, pass 2; D-405, D-418)",
+ "note": "the gate in the hedge between the yards, on Left Outside's east side: iron posts, both leaves swung open toward the yard (open)",
+ "palette": {
+  "n": "#24282C",
+  "o": "#444C54",
+  "u": "#786658",
+  "v": "#A89480",
+  "w": "#CCBCA4",
+  "x": "#ECE0C8"
+ },
+ "variants": [
+  [
+   "wwwwwwwwwowowowowowowoww",
+   "wwwwwwwwwnnnnnnnnnnnonow",
+   "wwwwwxwwwnwnwnwnwnwnwnww",
+   "wwwwwwwwwnonwnonwnonnnnw",
+   "wwwwwwwwwnwnwnwnwnwnnonw",
+   "wwwwwwwwwnwnvnwnwnwnnonw",
+   "wwwwwwwwwnwnwnwnwnwnnonw",
+   "wwwwwwwwwnnnnnnnnnnnnonw",
+   "wwwwwwwwwuuuuuuuuuuunnnw",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwuwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwowowowowowowoww",
+   "wwwwwwwwwnnnnnnnnnnnonow",
+   "wwwwwwwwwnwnwnwnwnwnwnww",
+   "wwwwwwwwwnonwnonwnonnnnw",
+   "wwwwwwwwwnwnwnwnwnwnnonw",
+   "wwwwwwwwwnwnwnwnwnwnnonw",
+   "wwwwwwwwvnwnwnwnwnwnnonw",
+   "wwwwwwwwwnnnnnnnnnnnnonw",
+   "wwwwwwwwwuuuuuuuuuuunnnw",
+   "wwwwwwwwwwwwwwwwwwwwwwww"
+  ]
+ ],
+ "edges": [
+  {
+   "side": "w",
+   "when": [
+    "lyLawn"
+   ],
+   "rows": [
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................",
+    "uv......................"
+   ]
+  },
+  {
+   "side": "e",
+   "when": [
+    "lyLawn"
+   ],
+   "rows": [
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v",
+    ".......................v"
+   ]
+  }
+ ]
+}

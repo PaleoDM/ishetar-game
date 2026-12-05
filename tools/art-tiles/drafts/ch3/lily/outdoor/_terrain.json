@@ -1,0 +1,788 @@
+{
+ "status": "DRAFT, proposed terrain for the Lily's outdoor tiles (not in terrain.json): every entry a copy of the Chapter 1 terrain in cloneOf (its kind and cover). tools/art-tiles/ch3_lily.py writes it",
+ "palette": {
+  "α": "#0E1016",
+  "β": "#1C2029",
+  "γ": "#2C313D",
+  "δ": "#3E4553",
+  "ε": "#566074",
+  "ζ": "#6E7A90",
+  "η": "#8C98B0",
+  "κ": "#4A6684",
+  "λ": "#7E9EBC",
+  "μ": "#BCD4E8",
+  "ш": "#7C8698",
+  "щ": "#B0BAC8",
+  "ы": "#E0E6EE",
+  "й": "#5A4214",
+  "Ч": "#4E241C",
+  "Щ": "#7E3C2C",
+  "Ъ": "#A8604A",
+  "τ": "#78B83E",
+  "σ": "#6CAC38",
+  "Д": "#1E1C1E",
+  "Л": "#3A3634",
+  "П": "#58524C",
+  "Ф": "#7A7268",
+  "Ш": "#9C9486",
+  "Э": "#BAB2A2",
+  "Ы": "#D2CBBA",
+  "Ь": "#E6E0D0",
+  "Я": "#F6F2E6"
+ },
+ "terrain": [
+  {
+   "id": "lyLawn",
+   "tile": "lyLawn",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "lyPath",
+   "tile": "lyPath",
+   "cloneOf": "path",
+   "kind": "open"
+  },
+  {
+   "id": "lyBed",
+   "tile": "lyBed",
+   "cloneOf": "grassFlowers",
+   "kind": "open"
+  },
+  {
+   "id": "lyBedGold",
+   "tile": "lyBedGold",
+   "cloneOf": "grassFlowers",
+   "kind": "open"
+  },
+  {
+   "id": "lyLowHedge",
+   "tile": "lyLowHedge",
+   "cloneOf": "undergrowth",
+   "kind": "rough",
+   "cover": "plants"
+  },
+  {
+   "id": "lyHedge",
+   "tile": "lyHedge",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "lyGateE",
+   "tile": "lyGateE",
+   "cloneOf": "gateArch",
+   "kind": "open"
+  },
+  {
+   "id": "lyGateW",
+   "tile": "lyGateW",
+   "cloneOf": "gateArch",
+   "kind": "open"
+  },
+  {
+   "id": "lyWallN",
+   "tile": "lyWallN",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "lyWallW",
+   "tile": "lyWallW",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "lyWallE",
+   "tile": "lyWallE",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "lyWallNW",
+   "tile": "lyWallNW",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "lyWallNE",
+   "tile": "lyWallNE",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "lyTopiaryBall",
+   "tile": "lyTopiaryBall",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "lyTopiaryCone",
+   "tile": "lyTopiaryCone",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "lyRubble",
+   "tile": "lyRubble",
+   "cloneOf": "rubble",
+   "kind": "rough",
+   "cover": "stone"
+  },
+  {
+   "id": "tmTop",
+   "tile": "tmTop",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmTopBroken",
+   "tile": "tmTopBroken",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmFaceHi",
+   "tile": "tmFaceHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmFaceLo",
+   "tile": "tmFaceLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmFaceCrumbledHi",
+   "tile": "tmFaceCrumbledHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmFaceCrumbledLo",
+   "tile": "tmFaceCrumbledLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmWindowHi",
+   "tile": "tmWindowHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmWindowLo",
+   "tile": "tmWindowLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmMirrorCrackedHi",
+   "tile": "tmMirrorCrackedHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmMirrorCrackedLo",
+   "tile": "tmMirrorCrackedLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmMirrorBrokenHi",
+   "tile": "tmMirrorBrokenHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmMirrorBrokenLo",
+   "tile": "tmMirrorBrokenLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmPortrait0",
+   "tile": "tmPortrait0",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmPortrait1",
+   "tile": "tmPortrait1",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmPortrait2",
+   "tile": "tmPortrait2",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmPortrait3",
+   "tile": "tmPortrait3",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmDoor0",
+   "tile": "tmDoor0",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmDoor1",
+   "tile": "tmDoor1",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmDoor2",
+   "tile": "tmDoor2",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmDoor3",
+   "tile": "tmDoor3",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "tmDoorOpen0",
+   "tile": "tmDoorOpen0",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmDoorOpen1",
+   "tile": "tmDoorOpen1",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmDoorOpen2",
+   "tile": "tmDoorOpen2",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmDoorOpen3",
+   "tile": "tmDoorOpen3",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmFloor",
+   "tile": "tmFloor",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmShards",
+   "tile": "tmShards",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmRubble",
+   "tile": "tmRubble",
+   "cloneOf": "rubble",
+   "kind": "rough",
+   "cover": "stone"
+  },
+  {
+   "id": "tmStar0",
+   "tile": "tmStar0",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmStar1",
+   "tile": "tmStar1",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmStar2",
+   "tile": "tmStar2",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmStar3",
+   "tile": "tmStar3",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmStairs0",
+   "tile": "tmStairs0",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmStairs1",
+   "tile": "tmStairs1",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmStairs2",
+   "tile": "tmStairs2",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "tmStairs3",
+   "tile": "tmStairs3",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twFloor",
+   "tile": "twFloor",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower20",
+   "tile": "twTower20",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower30",
+   "tile": "twTower30",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower40",
+   "tile": "twTower40",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower50",
+   "tile": "twTower50",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower60",
+   "tile": "twTower60",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower70",
+   "tile": "twTower70",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower11",
+   "tile": "twTower11",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower21",
+   "tile": "twTower21",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower31",
+   "tile": "twTower31",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower41",
+   "tile": "twTower41",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower51",
+   "tile": "twTower51",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower61",
+   "tile": "twTower61",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower71",
+   "tile": "twTower71",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower81",
+   "tile": "twTower81",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower02",
+   "tile": "twTower02",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower12",
+   "tile": "twTower12",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower22",
+   "tile": "twTower22",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower32",
+   "tile": "twTower32",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower42",
+   "tile": "twTower42",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower52",
+   "tile": "twTower52",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower62",
+   "tile": "twTower62",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower72",
+   "tile": "twTower72",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower82",
+   "tile": "twTower82",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower92",
+   "tile": "twTower92",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower03",
+   "tile": "twTower03",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower13",
+   "tile": "twTower13",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower23",
+   "tile": "twTower23",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower43",
+   "tile": "twTower43",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower53",
+   "tile": "twTower53",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower73",
+   "tile": "twTower73",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower83",
+   "tile": "twTower83",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower93",
+   "tile": "twTower93",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower04",
+   "tile": "twTower04",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower14",
+   "tile": "twTower14",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower44",
+   "tile": "twTower44",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower54",
+   "tile": "twTower54",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower84",
+   "tile": "twTower84",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower94",
+   "tile": "twTower94",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower05",
+   "tile": "twTower05",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower15",
+   "tile": "twTower15",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower45",
+   "tile": "twTower45",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower55",
+   "tile": "twTower55",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower85",
+   "tile": "twTower85",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower95",
+   "tile": "twTower95",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower06",
+   "tile": "twTower06",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower16",
+   "tile": "twTower16",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower26",
+   "tile": "twTower26",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower46",
+   "tile": "twTower46",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower56",
+   "tile": "twTower56",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower76",
+   "tile": "twTower76",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower86",
+   "tile": "twTower86",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower96",
+   "tile": "twTower96",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower07",
+   "tile": "twTower07",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower17",
+   "tile": "twTower17",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower27",
+   "tile": "twTower27",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower37",
+   "tile": "twTower37",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower67",
+   "tile": "twTower67",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower77",
+   "tile": "twTower77",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower87",
+   "tile": "twTower87",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower97",
+   "tile": "twTower97",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower18",
+   "tile": "twTower18",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower28",
+   "tile": "twTower28",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower38",
+   "tile": "twTower38",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower68",
+   "tile": "twTower68",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower78",
+   "tile": "twTower78",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower88",
+   "tile": "twTower88",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower29",
+   "tile": "twTower29",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower39",
+   "tile": "twTower39",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower49",
+   "tile": "twTower49",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower59",
+   "tile": "twTower59",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "twTower69",
+   "tile": "twTower69",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "twTower79",
+   "tile": "twTower79",
+   "cloneOf": "grass",
+   "kind": "open"
+  },
+  {
+   "id": "twTower89",
+   "tile": "twTower89",
+   "cloneOf": "grass",
+   "kind": "open"
+  }
+ ]
+}
