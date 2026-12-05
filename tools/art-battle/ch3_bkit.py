@@ -37,6 +37,7 @@ CHARS = {
     "sylvarie": ("ch3_sylvarie", "npc_sylvarie", "the dark madam (enemies/dark-madam.png)", 3, "sylvarie.png"),
     "solara": ("ch3_solara", "npc_solara", "the high priest (enemies/high-priest.png)", 2, "solara.png"),
     "greensong": ("ch3_greensong", "npc_greensong", "the dark cleric (enemies/dark-cleric.png)", 2, "greensong.png"),
+    "azirssa": ("ch3_azirssa", "npc_azirssa", "the evil bishop (enemies/evil-bishop.png)", 2, "azirssa.png"),
 }
 
 
