@@ -1309,6 +1309,9 @@ Chapter 3's people drawn from the user's own paintings of them (`../art-portrait
 |---|---|---|---|---|---|
 | Greensong (elf guise) | `npc_greensong.py` | Sarah row 1 (the robed priestess with long hair) | A slim woman in a floor-length robe with long hair down her back, her ears out at the sides; row 1 was unused (Xona stands on row 0) | 0.78-0.85 / 0.24-0.28 | 12 |
 | Azirssa (elf guise) | `npc_azirssa.py` | Taya row 0 (the slim woman with long hair down both sides and a long dress) | A slim woman in a floor-length dress whose hair falls down both sides of her body, the closest build to a mass of hair past the shoulders; no elf-guise sprite stands on her (the cursed founders' monster drafts do) | 0.78-0.86 / 0.27-0.35 | 11 |
+| Morgana (elf guise) | `npc_morgana.py` | Sarah row 0 (the slim robed priestess with long hair) | A slim woman in a floor-length robe with long straight hair down her back and beside her face, the closest build to the painting's sleek black hair; Xona also stands on row 0 and Greensong on row 1 (the same body) | 0.76-0.86 / 0.25-0.28 | 11 |
+| Morty (Greensong's dog) | `npc_morty.py` | the cerberus (`enemies/cerberus.png`, map-size frames) | SF2's one dog, on all fours: the four-legged stance and a dog's walk. Its three heads, its size and its drawing are not used; SF2's town cat (NPC sheet) was the size check for a town pet. The death dog and hell hound also stand on it | 0.71-0.79 / 0.21-0.32 | 7 |
+| Cyrena (the water nymph) | `npc_cyrena.py` | Taya row 0 (the slim woman with long hair down both sides and a long dress) | A slim woman with the most hair of SF2's women, down both sides of her body to the waist, the closest build to hair that flows like water; a floor-length figure for the water below her waist. Azirssa also stands on row 0 (the same body) | 0.76-0.85 / 0.24-0.32 | 10 |
 
 ### Greensong (`npc_greensong.py`)
 
@@ -1364,3 +1367,88 @@ Chapter 3's people drawn from the user's own paintings of them (`../art-portrait
 **Guesses** (the painting stops at her chest), for the user to confirm: the gold below the stole is a floor-length gold gown with brown shoes under it; both ears show and point back and up in profile; her hands hang at her sides; her hair falls to her waist behind, over the stole; the stole wraps both shoulders and its ends show from behind.
 
 **Measured** (`python3 -I measure.py out/npc-azirssa-map.png --base taya:0`): silhouette IoU 0.78-0.86 and ink IoU 0.27-0.35 against Taya r0, inside the range for two different SF2 characters. The front and back frames sit at its top (0.84-0.86, the p90 is 0.86): a slim woman in a long dress with long hair is the base's shape, and the drawing inside differs (ink IoU mid-range). 11 colours, ink share 40% (38.6-41.9 by frame), cluster 3.2 px, 30 orphans a frame. Opaque area 318 px, width 18-19.
+
+### Morgana (`npc_morgana.py`)
+
+**Base:** Sarah, row 0. Frame by frame:
+
+| Morgana frame | Base frame |
+|---|---|
+| up A, up B | Sarah r0 f0 (high), f1 (low). Her right foot steps in A, her left in B. |
+| right A, right B | Sarah r0 f2 (the stride, low), f3 (the pass, high) |
+| left A, left B | Morgana's right frames mirrored |
+| down A, down B | Sarah r0 f6 (high), f7 (low). Her right foot steps in A, her left in B. |
+
+**Design source:** the user's painting, `../art-portrait/paintings/morgana.png`: pale blue skin, long straight black hair parted in the middle with a blue sheen, one lock falling in front of her right shoulder and down her chest while the other side goes behind her shoulder, a long elf ear out through the hair, a thin silver circlet across her brow, dark-lined eyes, red lips, a blue gown with silver shoulder pieces and silver at the neckline. The brief: the third of the three hags posing as the elf sisters who run the Restful Lily; this is her elf guise, and she paints portraits.
+
+**Kept from the base:** the slim robed build and its proportions (a 10-row head, feet on row 22), the walk timing (every pair high then low; the feet swapping under the hem; the side pair a stride and a pass), which foot steps in each frame, and the long hair down the back.
+
+**Drawn by hand, from the painting:**
+- **Palette:** 11 colours of her own: three for the hair (blue-black, its dark, a blue sheen), two pale blue skin tones, a red for the lips, two silvers, two gown blues. The hair's dark is also her shoes. The only colour shared with the base is the pure-black outline.
+- **Head:** straight black hair parted in the middle, the sheen set inside the outer edge and strand lines in ink; the silver circlet across her brow, its centre dipping between the brows; long elf ears out through the hair. From the front, a lock falls in front of her right shoulder down her chest and the other side goes behind her shoulder, as in the painting. From behind, straight locks split by ink to her waist. In profile the ear points back and up out of the hair, and the hair falls straight down her back.
+- **Face:** Lyra A's construction on pale blue skin, the chin's centre pixel her red lips. In profile, Lyra's side face with the lips at the front of the mouth.
+- **Costume:** silver shoulder pieces; a blue gown with a silver V at the neckline over a little skin, fitted to the hips, then falling to the floor in shaded ink folds; blue sleeves; dark shoes under the hem.
+- **Hands:** at her sides; in profile, one hand hangs at her side. Sarah's staff is gone (no prop).
+- **Ink:** inner lines placed so the ink share sits with the approved heroes (about 40%) and she stays crisp beside Lyra.
+- **Centre:** drawn on column 12, the grammar's centre and most of our townsfolk's; Sarah stands on 11.
+
+**Guesses** (the painting stops at her chest), for the user to confirm: the gown runs to the floor, fitted to the hips, with dark shoes under it; both ears show and point back and up in profile; blue sleeves with her hands at her sides; her hair falls straight to her waist behind; the circlet runs right round her head (a silver band from behind).
+
+**Measured** (`python3 -I measure.py out/npc-morgana-map.png --base sarah:0`): silhouette IoU 0.76-0.86 and ink IoU 0.25-0.28 against Sarah r0, inside the range for two different SF2 characters; up B sits at the top (0.86, the p90), the others 0.76-0.84. 10-11 colours a frame (11 in all; the back has no lips), ink share 40% (38.6-42.8 by frame), cluster 3.8 px, 23 orphans a frame. Opaque area 312 px, width 18-19.
+
+### Morty (`npc_morty.py`)
+
+**Base:** the cerberus (`enemies/cerberus.png`), its map-size frames, on the death dog's frame map (`present_ch1`'s `[2, 3, "4m", "5m", 4, 5, 0, 1]`). Frame by frame:
+
+| Morty frame | Base frame |
+|---|---|
+| up A, up B | cerberus f2, f3 (from behind). No bob; the left hind paw is lifted a row in A, the right in B. |
+| right A, right B | cerberus f4, f5 mirrored (it faces left): A the pass (legs together under him, body a row higher), B the stride (legs spread, body low) |
+| left A, left B | Morty's right frames mirrored |
+| down A, down B | cerberus f0, f1. No bob; the forepaw on the viewer's left is lifted a row in A, the right in B. |
+
+**Why the cerberus:** it is SF2's one dog (the hell hound is the same sprite in another palette); the other four-legged sprites are a beast, rats and the town cat. It gives a dog's stance and walk. Morty is a town pet, not a monster, so he is drawn smaller than the cerberus (which fills the frame) and a little bigger than SF2's town cat on the NPC sheet (`present_townsfolk.npc_sheet_frames(486, 529, 205, 290)`: head top on row 6, 19 px long): his head top on row 5 from the front, his back on row 10-11 in profile, 21 px nose to tail.
+
+**Design source:** the user's painting, `../art-portrait/paintings/morty.png` (head and chest): a fawn mastiff, a broad fawn skull with a wrinkled brow, dark deep-set eyes, a black mask over the muzzle, a big black nose, heavy black jowls hanging below the jaw, darker tan ears hanging beside the face, a cream throat and chest. The brief: Greensong's dog; draw him as a dog (four legs, a dog's walk).
+
+**Kept from the base:** the four-legged stance (the forelegs under a deep chest, the body behind them), the head forward at the front of the body in profile, and the walk's timing: front and back without a bob, one paw lifted a row; in profile a pass a row high and a stride. Which paw lifts in each frame follows the cerberus.
+
+**Drawn by hand, from the painting:**
+- **Palette:** 7 colours of his own, from the painting's own hues pushed a step in contrast for 1x: three fawns (lit, mid, shade; the shade is also the ears), a cream (the chest, the toes, the coat's light), two mask colours (near-black and its lit edge, kept a step off the ink so the ink still draws the nose and mouth). The only colour shared with the base is the pure-black outline.
+- **Head, from the front:** a broad fawn skull lit on the viewer's left, a dark furrow over each eye; the eyes ink pixels set deep under the brow; the black mask from below the eyes over the whole muzzle, a lit bridge between the eyes; the big nose in ink with a lit centre; the mouth's line running down from the nose and out to the corners; the jowls hanging past the jaw onto the chest, edged in ink against the cream. The ears hang beside the face in the darker tan, parted from the cheeks by ink.
+- **Head, in profile:** the skull lit on top, the eye one ink pixel behind the stop; the short, deep black muzzle with the nose at its tip, the mouth's corner and the jowl hanging under the jaw; the near ear hanging behind the eye, parted from the cheek by ink.
+- **From behind:** the back of the head with the ears hanging either side, a shadow under the head, the shoulders lit on the left and a lit spine running to the tail, the tail hanging between the thighs (edged in ink, tapering), the hind legs and paws.
+- **Body** (the painting stops at his chest): a heavy mastiff body in the same fawn, lit along the back and shaded under the belly; the cream of the painting's chest running down between the forelegs; thick legs, the far legs a tone darker in profile; the toes picked out in cream with an ink split; a long tail hanging low.
+- **Ink:** inner lines (the jowls, the ear edges, the legs, the tail, the toes) placed so the ink share sits with the approved sprites (about 40%) and he stays crisp beside Lyra.
+- **Centre:** front and back drawn on column 12; in profile the shadow runs his length.
+
+**Guesses** (the painting stops at his chest), for the user to confirm: a heavy mastiff body in the same fawn with the cream down his chest; thick legs, the paws fawn with the toes lit in cream; a long tail hanging low, plain fawn; no collar (the painting shows none); from behind, the ears hang either side of a plain fawn head; his size (a little bigger than SF2's town cat).
+
+**Measured** (`python3 -I present_npc.py morty`; measure.py's `--base` reads class rows only, so the overlap against the cerberus is `present_townsfolk.overlap_lines`, and `present_npc.py` now takes an enemy base for it): silhouette IoU 0.71-0.79 and ink IoU 0.21-0.32 against the cerberus, inside the range for two different SF2 characters (the profile's ink IoU 0.21-0.23 sits just under its p10). 5-7 colours a frame (7 in all; the back has no mask), ink share 39% (38.4-40.3 by frame), cluster 4.4 px, 21 orphans a frame. Opaque area 286 px; height 18-20 (SF2's people are 22-24; he is a dog), width 15-23.
+
+### Cyrena (`npc_cyrena.py`)
+
+**Base:** Taya, row 0. Frame by frame:
+
+| Cyrena frame | Base frame |
+|---|---|
+| up A, up B | Taya r0 f0 (high), f1 (low) |
+| right A, right B | Taya r0 f2 (the stride, low), f3 (the pass, high) |
+| left A, left B | Cyrena's right frames mirrored |
+| down A, down B | Taya r0 f6 (low), f7 (high) |
+
+**Design source:** the user's painting, `../art-portrait/paintings/cyrena.png` (head and shoulders, turned to her right): a figure all of water in teal and violet, flecked with white stars; her hair swept back from the brow and streaming behind her in teal, violet and magenta with white crests; a violet face with teal light on the nose; her eyes glowing pink; bare shoulders, teal in the light, violet and indigo in the shade. The brief: a water nymph whose body is translucent water in teal, violet and blue, flecked with stars, her hair flowing like water; the spirit of the spa's springs.
+
+**Kept from the base:** the slim build and its proportions (a 10-row head), the long hair down both sides of the body, the arms at her sides, and the walk timing (the down and side pairs low then high, the up pair high then low; the side pair a stride and a pass). No feet show, so each pair's step is the hem swaying the other way.
+
+**Drawn by hand, from the painting:**
+- **Palette:** 10 colours of her own, from the painting's hues: two teals, a foam white (the hair's crests and the stars), a magenta (the streams in her hair), two violets and an indigo (her face, body and shade), a blue (the water below her waist), a pink (her eyes' glow). The only colour shared with the base is the pure-black outline. The colours are split into three regions so she reads at 1x in one family: teal hair, violet face and body, blue water.
+- **Head:** the hair swept back from the brow, no fringe: a teal crown with white crests and ink grooves running back from the hairline; from the front it falls beside her face and in front of her shoulders to the waist, in locks split by ink with a magenta stream in each. From behind, the hair falls to her waist in teal streams split by wavy ink lines. In profile it sweeps back from the brow and streams down her back, its ends flowing out behind her.
+- **Face:** Lyra A's construction in violet, the eyes a pink glow (the painting's glowing eyes), the cheeks shaded under them. In profile, the forehead under the swept-back hair, the eye's glow, the nose tipped with teal light as in the painting.
+- **Body:** bare violet shoulders and arms at her sides, a white star on her lit shoulder (the painting has one on her shoulder); below her waist the water runs down slim in blue with teal light and pools at the ground, stars in it, ink flow lines down it.
+- **Ink:** inner lines (the hair's grooves and locks, the arms, the water's flow) placed so the ink share sits with the approved sprites (about 40%) and she stays crisp beside Lyra.
+- **Centre:** drawn on column 12, the grammar's centre and most of our townsfolk's; Taya stands on 11.5-12.
+
+**Guesses** (the painting stops at her shoulders), for the user to confirm: from the front her hair falls beside her face and in front of her shoulders to her waist (the painting shows it streaming behind her); her body is violet water, her arms bare at her sides; below her waist the water is blue, runs down slim and pools at the ground, and no feet show; from behind, her hair falls to her waist in the same teal streams; the stars, one on her shoulder or body and a couple in the water in each view.
+
+**Measured** (`python3 -I measure.py out/npc-cyrena-map.png --base taya:0`): silhouette IoU 0.76-0.85 and ink IoU 0.24-0.32 against Taya r0, inside the range for two different SF2 characters. The first draft's front and back sat at 0.87-0.89, over the p90, so the water below her hands was drawn slim, clear of where Taya's dress and arms stand. 9-10 colours a frame (10 in all; the back has no eyes), ink share 40% (39.0-41.2 by frame), cluster 2.4 px, 47 orphans a frame. Opaque area 307 px, width 17-19. Against Azirssa (the same base), silhouette 0.88-0.90 and ink 0.33-0.49: the two share the body, and the colours tell them apart.

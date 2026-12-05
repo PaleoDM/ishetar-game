@@ -12,7 +12,8 @@ for comparison; the sheet lives in .snaps/ (outside git).
 Chapter 3's characters drawn from the user's paintings add two keys: "painting" (the user's painting in
 tools/art-portrait/paintings/, shown in place of the old portrait) and "hero" (an approved hero the sprite
 stands beside on the game's own grass tile, at 1x and 3x). Their sheets never overwrite: each run writes the
-next free pass number (-pass1, -pass2, ...).
+next free pass number (-pass1, -pass2, ...). A "base" of ("enemy", name, frame map) stands the sprite on an SF2
+enemy's map-size frames instead of a class row (present_ch1's spec; Morty on the cerberus).
 """
 import contextlib
 import importlib
@@ -510,6 +511,70 @@ NPCS = {
             "  - the stole wraps both shoulders, its ends showing from behind.",
         ],
     },
+    "morgana": {
+        "name": "Morgana", "base": ("sarah", 0), "base_name": "Sarah (the slim robed priestess with long hair)",
+        "painting": os.path.join(PAINTINGS, "morgana.png"), "hero": "lyra",
+        "note": "Morgana in her elf guise, from the user's painting: pale blue skin, long straight black hair, long elf ears, a silver circlet, red lips, a blue gown with silver at the shoulders and neckline.",
+        "sources": [
+            "The user's painting: pale blue skin, long straight black hair parted in the",
+            "  middle with a blue sheen, one lock falling in front of her right shoulder and",
+            "  down her chest, the other side behind her shoulder; a long elf ear out",
+            "  through it; a thin silver circlet across her brow; dark-lined eyes, red lips;",
+            "  a blue gown with silver shoulder pieces and silver at the neckline.",
+            "The brief: the third of the three hags posing as the elf sisters who run the",
+            "  Restful Lily; this is her elf guise. She paints portraits.",
+            "Guesses (the painting stops at her chest), for the user to confirm:",
+            "  - the gown runs to the floor, fitted to the hips, dark shoes under it;",
+            "  - both ears show (the painting shows one); they point back and up in profile;",
+            "  - blue sleeves, her hands at her sides;",
+            "  - her hair falls straight to her waist behind;",
+            "  - the circlet runs right round her head (a silver band from behind).",
+        ],
+    },
+    "morty": {
+        "name": "Morty", "base": ("enemy", "cerberus", [2, 3, "4m", "5m", 4, 5, 0, 1]),
+        "base_name": "cerberus (enemies/cerberus.png, map-size frames: the hound on all fours)",
+        "painting": os.path.join(PAINTINGS, "morty.png"), "hero": "lyra",
+        "note": "Morty, Greensong's dog, from the user's painting: a fawn mastiff with a wrinkled brow, a black mask over the muzzle, dark deep-set eyes, heavy black jowls, darker hanging ears and a cream chest. Four legs and a dog's walk.",
+        "sources": [
+            "The user's painting (head and chest): a fawn mastiff. A broad fawn skull",
+            "  with a wrinkled brow, dark deep-set eyes, a black mask over the muzzle,",
+            "  a big black nose, heavy black jowls hanging below the jaw, darker tan",
+            "  ears hanging beside the face, a cream throat and chest.",
+            "The brief: Greensong's dog. Draw him as a dog (four legs, a dog's walk).",
+            "Size: a town pet, bigger than SF2's town cat (NPC sheet): head top on",
+            "  row 5 from the front, his back on row 10-11 in profile, 21 px long.",
+            "Guesses (the painting stops at his chest), for the user to confirm:",
+            "  - a heavy mastiff body in the same fawn, the cream down his chest;",
+            "  - thick legs, the paws fawn with the toes lit in cream;",
+            "  - a long tail hanging low, plain fawn;",
+            "  - no collar (the painting shows none);",
+            "  - from behind, the ears hang either side of a plain fawn head.",
+        ],
+    },
+    "cyrena": {
+        "name": "Cyrena", "base": ("taya", 0), "base_name": "Taya (the slim woman with long hair down both sides and a long dress)",
+        "painting": os.path.join(PAINTINGS, "cyrena.png"), "hero": "lyra",
+        "note": "Cyrena, the water nymph, from the user's painting: all of water in teal and violet, flecked with stars, her hair swept back and flowing like water in teal, violet and magenta, a violet face, her eyes glowing pink.",
+        "sources": [
+            "The user's painting (head and shoulders, turned to her right): a figure all",
+            "  of water in teal and violet, flecked with white stars; her hair swept back",
+            "  from the brow and streaming behind her in teal, violet and magenta with",
+            "  white crests; a violet face with teal light on the nose; her eyes glowing",
+            "  pink; bare shoulders, teal in the light, violet and indigo in the shade.",
+            "The brief: a water nymph whose body is translucent water in teal, violet",
+            "  and blue, flecked with stars, her hair flowing like water; the spirit of",
+            "  the spa's springs.",
+            "Guesses (the painting stops at her shoulders), for the user to confirm:",
+            "  - from the front, her hair falls beside her face and in front of her",
+            "    shoulders to her waist (the painting shows it streaming behind her);",
+            "  - her body is violet water, her arms bare at her sides;",
+            "  - below her waist the water is blue, runs down slim and pools at the",
+            "    ground; no feet show;",
+            "  - from behind, her hair falls to her waist in the same teal streams;",
+            "  - the stars: one on her shoulder or body, a couple in the water.",
+        ],
+    },
 }
 
 
@@ -542,8 +607,17 @@ def main(npc):
     pal = getattr(mod, h.get("pal", "PAL"))
     frames = [G.to_image(fr[k], pal) for k in mod.ORDER]
     pre = h.get("prefix", "npc")
-    name, row = h["base"]
-    base = [B.base_image(name, row, f) for f in range(8)]
+    if h["base"][0] == "enemy":
+        # An SF2 enemy's map-size frames as the base (present_ch1's spec: name and frame map), e.g. Morty on the
+        # cerberus: no class row, and the overlap check runs on the images (present_townsfolk.overlap_lines).
+        import present_ch1 as PC
+        base = PC.base_images(h["base"])
+        name, row = h["base"][1], None
+        where = h["base_name"]
+    else:
+        name, row = h["base"]
+        base = [B.base_image(name, row, f) for f in range(8)]
+        where = "%s, row %d" % (h["base_name"], row)
     hs, bs = strip_of(frames), strip_of(base)
     tmp = os.path.join(HERE, "out", "%s-%s-map.png" % (pre, npc))
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
@@ -551,7 +625,12 @@ def main(npc):
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         M.report([tmp])
-        M.base_overlap(tmp, name, row)
+        if row is None:
+            from present_townsfolk import overlap_lines
+            print("Base overlap: %s against the %s's map frames (enemies/%s.png)" % (os.path.basename(tmp), name, name))
+            print("\n".join(overlap_lines(frames, base)))
+        else:
+            M.base_overlap(tmp, name, row)
     table = buf.getvalue().rstrip().split("\n")
     out, n = sheet_path(pre, npc, h)
 
@@ -559,12 +638,12 @@ def main(npc):
     sheet = Image.new("RGBA", (W, H), BG)
     d = ImageDraw.Draw(sheet)
     x0 = 32
-    d.text((x0, 14), "%s map sprite, pass %d (24x24, SF2 order). Base body: Shining Force II %s, row %d (pose, proportions, walk timing only)"
-           % (h["name"], n, h["base_name"], row), fill=INK, font=F)
+    d.text((x0, 14), "%s map sprite, pass %d (24x24, SF2 order). Base body: Shining Force II %s (pose, proportions, walk timing only)"
+           % (h["name"], n, where), fill=INK, font=F)
     d.text((x0, 38), h["note"], fill=DIM, font=FS)
     y = 66
     for title, im in (("%s, pass %d: 8x" % (h["name"], n), hs),
-                      ("Base: %s r%d (SEGA, reference only, not shipped): 8x" % (name, row), bs)):
+                      ("Base: %s (SEGA, reference only, not shipped): 8x" % (name if row is None else "%s r%d" % (name, row)), bs)):
         d.text((x0, y), title, fill=INK, font=FS)
         y += 18
         sheet.alpha_composite(G.preview(im, 8), (x0, y))
