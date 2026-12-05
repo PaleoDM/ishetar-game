@@ -1,0 +1,102 @@
+{
+ "status": "DRAFT, proposed terrain for the Courtyard's tiles (not in terrain.json): every entry a copy of the Chapter 1 terrain in cloneOf (its kind and cover). tools/art-tiles/ch3_lily.py writes it",
+ "palette": {
+  "Б": "#F4ECD4",
+  "Ж": "#DCCCA8",
+  "З": "#B0A07E",
+  "И": "#16484C",
+  "Й": "#2A7476",
+  "Ц": "#5AAAA4",
+  "м": "#0E6470",
+  "н": "#1A929A",
+  "т": "#40BEBA",
+  "к": "#9CE6DA",
+  "л": "#5E9A34",
+  "п": "#55902F"
+ },
+ "terrain": [
+  {
+   "id": "mnTop",
+   "tile": "mnTop",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnDoorN",
+   "tile": "mnDoorN",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "mnDoorS",
+   "tile": "mnDoorS",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "cyColHi",
+   "tile": "cyColHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "cySpanHi",
+   "tile": "cySpanHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "cyColLo",
+   "tile": "cyColLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "cySpanLo",
+   "tile": "cySpanLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "cyMarble",
+   "tile": "cyMarble",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "cyColumnHi",
+   "tile": "cyColumnHi",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "cyColumnLo",
+   "tile": "cyColumnLo",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "cyPool",
+   "tile": "cyPool0",
+   "cloneOf": "spring",
+   "kind": "water",
+   "animate": [
+    "cyPool0",
+    "cyPool1"
+   ]
+  },
+  {
+   "id": "cySteps",
+   "tile": "cySteps",
+   "cloneOf": "stepsV",
+   "kind": "rough",
+   "cover": "stone"
+  },
+  {
+   "id": "cyShade",
+   "tile": "cyShade",
+   "cloneOf": "grass",
+   "kind": "open"
+  }
+ ]
+}

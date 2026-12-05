@@ -68,6 +68,11 @@ NEW = {
     # the temple's old pale stone in daylight, step for step with the dungeon's (abyss .. the brightest lip)
     "Д": 0x1E1C1E, "Л": 0x3A3634, "П": 0x58524C, "Ф": 0x7A7268, "Ш": 0x9C9486, "Э": 0xBAB2A2, "Ы": 0xD2CBBA,
     "Ь": 0xE6E0D0, "Я": 0xF6F2E6,
+    # ---- the Lily's Courtyard (ch3_lily.py), D-420 ------------------------------------------------------------
+    # Cyrena's spring: turquoise hot-spring water, deep to the foam (the prettiest water in the Lily)
+    "м": 0x0E6470, "н": 0x1A929A, "т": 0x40BEBA, "к": 0x9CE6DA,
+    # the lawn in Ambrosia's shade: the two mown stripes, a step darker
+    "л": 0x5E9A34, "п": 0x55902F,
 }
 assert not set(NEW) & set(PAL) and not set(NEW) & set(rv.NEW), (set(NEW) & set(PAL), set(NEW) & set(rv.NEW))
 assert all(len(k) == 1 and ord(k) < 0x10000 for k in NEW)

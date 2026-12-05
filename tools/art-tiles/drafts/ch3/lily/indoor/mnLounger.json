@@ -1,0 +1,51 @@
+{
+ "id": "mnLounger",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_manor.py (Chapter 3 draft, pass 1; D-405, D-406, D-419)",
+ "note": "a teak lounger in the spa, a cream towel rolled on it (blocked)",
+ "palette": {
+  "#": "#000000",
+  "I": "#F0F8F8",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "N": "#C89048",
+  "S": "#FCF8E8",
+  "r": "#B8C0C4",
+  "s": "#E0E4E4",
+  "\u0411": "#F4ECD4",
+  "\u0416": "#DCCCA8",
+  "\u0417": "#B0A07E",
+  "\u0418": "#16484C",
+  "\u0419": "#2A7476",
+  "\u0426": "#5AAAA4"
+ },
+ "variants": [
+  [
+   "\u0426\u0419\u0418IIIIIIIIIIIIIIIIII\u0418\u0419\u0426",
+   "\u0419\u0418ssss############ssss\u0418\u0419",
+   "\u0418ssss#NNNNNNNNNNNN#rsss\u0418",
+   "Issss#N\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0416L#rrssr",
+   "Issss#N\u0411SSSSSS\u0411\u0411\u0416L#rrssr",
+   "Issss#N\u0419\u0411\u0411\u0411\u0411\u0411\u0416\u0416\u0417\u0418L#rrssr",
+   "Issss#N\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0418L#rrssr",
+   "Isssr#N\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0416L#rrssr",
+   "Issss#N\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0416L#rrssr",
+   "Issss#N\u0417\u0417\u0417\u0417\u0417\u0417\u0417\u0417\u0417\u0417L#rrssr",
+   "Issss#N\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0416L#rrssr",
+   "Issss#N\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0416L#rrssr",
+   "Issss#N\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0418L#rrssr",
+   "Issss#N\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0418L#rrssr",
+   "Issss#N\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0416L#rrssr",
+   "Issss#N\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0416L#rrssr",
+   "Issss#N\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0418L#rrssr",
+   "Issss#N\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0418L#rrssr",
+   "Issss#N\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0416L#rrssr",
+   "Issss#N\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0411\u0416L#rrssr",
+   "Issss#NLLLLLLLLLLL#rrssr",
+   "\u0418sssss#J########J#rrrss\u0418",
+   "\u0419\u0418sssss#rrrrrrrr#rrrss\u0418\u0419",
+   "\u0426\u0419\u0418rrrrrrrrrrrrrrrrrr\u0418\u0419\u0426"
+  ]
+ ],
+ "edges": []
+}

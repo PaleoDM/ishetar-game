@@ -1,0 +1,45 @@
+{
+ "id": "cyColumnHi",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily.py (Chapter 3 draft, pass 2; D-405, D-420)",
+ "note": "a white marble column round the spring, upper (blocked)",
+ "palette": {
+  "#": "#000000",
+  "I": "#F0F8F8",
+  "q": "#909AA0",
+  "r": "#B8C0C4",
+  "s": "#E0E4E4",
+  "\u0418": "#16484C",
+  "\u0419": "#2A7476",
+  "\u0426": "#5AAAA4"
+ },
+ "variants": [
+  [
+   "\u0426\u0419\u0418IIIIIIIIIIIIIIIIII\u0418\u0419\u0426",
+   "\u0419\u0418ssssssssssssssssssss\u0418\u0419",
+   "\u0418ssssssssssssssssssssss\u0418",
+   "Isss################sssr",
+   "Isss#IIIIIIIIIIIIIr#sssr",
+   "Isss#ssssssssssssrq#sssr",
+   "Isss################sssr",
+   "Isssss#IIsssssssr#sssssr",
+   "Issssss#Isssssrq#ssssssr",
+   "Issssss#IsIsssrq#ssssssr",
+   "Issssss#IsIsssrq#rrssssr",
+   "Isssssr#IsIsssrq#rrssssr",
+   "Issssss#IsIsssrq#rrssssr",
+   "Issssss#IsIsssrq#rrssssr",
+   "Issssss#IsIsssrq#rrssssr",
+   "Issssss#IsIsssrq#rrssssr",
+   "Issssss#IsIsssrq#rrssssr",
+   "Issssss#IsIsssrq#rrssssr",
+   "Issssss#IsIsssrq#rrssssr",
+   "Issssss#IsIsssrq#rrssssr",
+   "Issssss#IsIsssrq#rrssssr",
+   "\u0418ssssss#IsIsssrq#rrssss\u0418",
+   "\u0419\u0418sssss#IsIsssrq#rrsss\u0418\u0419",
+   "\u0426\u0419\u0418rrrr#IsIsssrq#rrrr\u0418\u0419\u0426"
+  ]
+ ],
+ "edges": []
+}

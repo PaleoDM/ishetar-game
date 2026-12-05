@@ -1,0 +1,50 @@
+{
+ "id": "mnDeskE",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_manor.py (Chapter 3 draft, pass 1; D-405, D-406, D-419)",
+ "note": "the desk's east half: a teal vase of lilies (blocked)",
+ "palette": {
+  "#": "#000000",
+  "I": "#F0F8F8",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "O": "#E8BC70",
+  "S": "#FCF8E8",
+  "d": "#58A030",
+  "r": "#B8C0C4",
+  "s": "#E0E4E4",
+  "\u0418": "#16484C",
+  "\u0419": "#2A7476",
+  "\u0426": "#5AAAA4"
+ },
+ "variants": [
+  [
+   "\u0426\u0419\u0418IIIIIIIII#IIIIIIII\u0418\u0419\u0426",
+   "\u0419\u0418sssssss#s#S#rsssssss\u0418\u0419",
+   "\u0418sssssss#S#SIS#rsssssss\u0418",
+   "Issssss#SIS#d#rrrssssssr",
+   "Isssssss#d#d#rrrsssssssr",
+   "##########\u0426\u0419#########ssr",
+   "OOOOOOOOOO\u0419\u0418OOOOOOOOO#rr",
+   "NNNNNNNNNN\u0419\u0418NNNNNNNNNN#r",
+   "NNNNNNNNNNNNNNNNNNNNNN#r",
+   "NNNNNNNNNNNNNNNNNNNNNN#r",
+   "LLLLLLLLLLLLLLLLLLLLLL#r",
+   "LMMMMMMMMMMLMMMMMMMMMM#r",
+   "\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419#r",
+   "LMMMMMMMMMMLMMMMMMMMMM#r",
+   "LMMMMMMMMMMLMMMMMMMMMM#r",
+   "LMMMMMMMMMMLMMMMMMMMMM#r",
+   "LMMMMMMMMMMLMMMMMMMMMM#r",
+   "LMMMMMMMMMMLMMMMMMMMMM#r",
+   "\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419\u0419#r",
+   "LMMMMMMMMMMLMMMMMMMMMM#r",
+   "LLLLLLLLLLLLLLLLLLLLLL#r",
+   "######################rr",
+   "rrrrrrrrrrrrrrrrrrrrrrrr",
+   "\u0426\u0419\u0418rrrrrrrrrrrrrrrrrr\u0418\u0419\u0426"
+  ]
+ ],
+ "edges": []
+}

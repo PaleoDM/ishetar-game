@@ -3,6 +3,8 @@
     python3 -I ch3_lily.py tiles    # drafts/ch3/lily/outdoor/*.json, .snaps/art/ch3/lily-outdoor-tiles-pass2.png
     python3 -I ch3_lily.py left     # drafts/ch3/lily/left-outside.json, .snaps/art/ch3/lily-left-outside-pass2.png
     python3 -I ch3_lily.py right    # drafts/ch3/lily/right-outside.json, .snaps/art/ch3/lily-right-outside-pass2.png
+    python3 -I ch3_lily.py courtyard-tiles   # drafts/ch3/lily/courtyard/*.json, .snaps/art/ch3/lily-courtyard-tiles-pass2.png
+    python3 -I ch3_lily.py courtyard         # drafts/ch3/lily/courtyard.json, .snaps/art/ch3/lily-courtyard-pass1.png
 
 The Lily is a square of four maps, 24 x 20 each (D-405): Left Outside (the temple) | Right Outside (the tower) over
 Courtyard | Inside Manor. This file holds the two yards first (D-418): the grounds too perfect (striped lawns, trimmed
@@ -851,7 +853,8 @@ def tower_cells():
 HEDGES = ["lyHedge", "lyGateE", "lyGateW"]
 LOWHEDGE = ["lyLowHedge"]
 BEDS = ["lyBed", "lyBedGold"]
-PATHS = ["lyPath", "lyGateE", "lyGateW"]
+PATHS = ["lyPath", "lyGateE", "lyGateW",
+         "lyArchW", "lyArchE", "lyArchTopW", "lyArchTopE"]   # the arch in the front wall (ch3_manor.py)
 TM_WALLS = ["tmTop", "tmTopBroken", "tmFaceHi", "tmFaceLo", "tmFaceCrumbledHi", "tmFaceCrumbledLo", "tmWindowHi",
             "tmWindowLo", "tmMirrorBrokenHi", "tmMirrorBrokenLo", "tmMirrorCrackedHi", "tmMirrorCrackedLo"] + \
            ["tmPortrait%d" % i for i in range(4)] + ["tmDoor%d" % i for i in range(4)]
@@ -1444,6 +1447,708 @@ def do_right():
     print("wrote", yard_sheet("right-outside", title, kit, g, RIGHT, lines, people, (5, 0, 14, 13), notes,
                               guesses))
 
+# ================================================================ the Courtyard (D-420): Cyrena's spring, Ambrosia's garden
+# Closed in by the manor's walls (west, south and east, the east wall's door into Inside Manor) and a white colonnade
+# along the north, its opening the path from Left Outside's hedge gap. The spring in the north half and the garden in
+# the south, as the user's sketch has them: a turquoise pool sunk in white marble, steps down into it, columns round
+# it; then lawn, beds and low hedges, Ambrosia at the garden's heart (his own object, D-444) and the open lawn before
+# him. The courtyard's lawn, beds and low hedges are the yards' own tiles.
+CY_PASS = 1
+CY_TILES_PASS = 2           # the courtyard's tiles: pass 2 redraws the spring's steam as wisps (the map stays pass 1)
+CY_OUT = os.path.join(OUT, "courtyard")
+VEINS = [[(4, 6, 9), (12, 15, 8)], [(13, 5, 7), (5, 16, 9)], [(6, 11, 11)], [(14, 4, 6), (4, 7, 6), (11, 17, 8)]]
+
+
+def marble(v=0):
+    """Polished white marble, one slab a square (so the floor shows the battle grid), a small teal diamond inlaid
+    where four slabs meet, a few grey veins."""
+    t = T("s")
+    for y in range(N):
+        for x in range(N):
+            if x == N - 1 or y == N - 1:
+                t.set(x, y, "r")
+            elif x == 0 or y == 0:
+                t.set(x, y, "I")
+    for k, (sx, sy, n) in enumerate(VEINS[v]):
+        x, y = sx, sy
+        for i in range(n):
+            if not (2 < x < N - 3 and 2 < y < N - 3):
+                break
+            t.set(x, y, "q" if K.hsh(x, y, v, 51) % 4 == 0 else "r")
+            x += 1
+            y += K.hsh(i, k, v, 53) % 3 - 1
+    for (cx, cy) in ((0, 0), (N, 0), (0, N), (N, N)):                 # the inlays, a quarter in each corner
+        for y in range(N):
+            for x in range(N):
+                d = abs(x + 0.5 - cx) + abs(y + 0.5 - cy)
+                if d <= 3.5:
+                    t.set(x, y, "Ц" if d <= 1.5 else "Й" if d <= 2.5 else "И")
+    return t
+
+
+def marble_edge(side):
+    """Where the marble meets the lawn: a low kerb, its little face on the south."""
+    return tl.side_rows(side, lambda i: {"s": ["q", "r", "r", "I"], "n": ["q", "I"], "w": ["q", "I"], "e": ["q"]}[side])
+
+
+def contact_shadow():
+    """Inside Manor: the marble's contact shadow under a wall's face (or a wall's end)."""
+    return tl.side_rows("n", lambda i: ["q", "r"] + (["r"] if i % 2 else []))
+
+
+def colonnade_shadow():
+    """The colonnade's shade along the promenade south of it."""
+    return tl.side_rows("n", lambda i: ["q", "r", "r"] + (["r"] if i % 12 in range(3, 9) else []))
+
+
+# ---------------------------------------------------------------- the manor's walls: cream tops, teal-trimmed
+def mn_top(v=0):
+    """The manor wall's top: cream coping blocks (12 px), each lit on its upper left edge."""
+    t = T("Ж")
+    for y in range(N):
+        for x in range(N):
+            kx, ky = (x + 6 * v) % 12, y % 12
+            if kx == 11 or ky == 11:
+                t.set(x, y, "З")
+            elif kx == 0 or ky == 0:
+                t.set(x, y, "Б")
+    return t
+
+
+def mn_lip(side):
+    """The wall top's teal-trimmed coping where it meets the courtyard; on the south, the wall's end face."""
+    if side != "s":
+        return tl.side_rows(side, lambda i: {"n": ["#", "Ц", "Й", "Й", "И"], "w": ["#", "Ц", "Й", "И"],
+                                             "e": ["#", "И", "Й", "И"]}[side])
+    t = T(".")
+    for x in range(N):
+        t.set(x, 12, "#")
+        t.set(x, 13, "Ц")
+        for y in range(14, 21):
+            t.set(x, y, "З" if x > 19 else "Б" if x < 3 else "Ж")
+        t.set(x, 18, "Й")
+        t.set(x, 21, "И")
+        t.set(x, 22, "И")
+        t.set(x, 23, "#")
+    return t
+
+
+def mn_door(half):
+    """The door through the east wall into Inside Manor: the marble running through, a teal runner on it (2 squares
+    tall, its fringed ends north and south)."""
+    t = marble(0 if half == "n" else 1)
+    y0, y1 = (6, 23) if half == "n" else (0, 17)
+    for y in range(y0, y1 + 1):
+        for x in range(2, 22):
+            edge = x in (2, 21) or y in ((y0,) if half == "n" else (y1,))
+            c = "И" if edge else "Й"
+            if not edge and (x in (4, 19) or ((x + y) % 6 == 0 and 6 < x < 17)):
+                c = "Ц"
+            t.set(x, y, c)
+    for x in range(2, 22, 2):                                        # the fringe
+        t.set(x, y0 - 1 if half == "n" else y1 + 1, "Ц")
+    return t
+
+
+# ---------------------------------------------------------------- the white colonnade (north), and the free columns
+CAP = ["################",
+       "#IIIIIIIIIIIIIr#",
+       "#ssssssssssssrq#",
+       "################",
+       "..#IIsssssssr#..",
+       "...#Isssssrq#..."]
+SHAFT = "#IsIsssrq#"                                                 # ten wide, cols 7-16: fluted, lit on the left
+BASE = ["...#Isssssrq#...",
+        "..#IIsssssssr#..",
+        ".##############.",
+        ".#IIIIIIIIIIIr#.",
+        ".#ssssssssssrq#.",
+        ".##############."]
+
+
+def backdrop(t, y0, y1, shade_rows=()):
+    """The hedge beyond the colonnade (Left Outside's), seen between the columns: dark leaves."""
+    for y in range(y0, y1):
+        for x in range(N):
+            h = K.hsh(x, y, 59)
+            c = "a" if y in shade_rows else "c" if h % 6 == 0 else "a" if h % 5 == 0 else "b"
+            t.set(x, y, c)
+
+
+def beam(t):
+    """The entablature along the colonnade's top: its upper face (seen from above), its frieze with a teal band."""
+    for x in range(N):
+        t.set(x, 0, "r")
+        t.set(x, 1, "I")
+        t.set(x, 2, "r" if x % 12 == 11 else "s")
+        t.set(x, 3, "#")
+        t.set(x, 4, "s")
+        t.set(x, 5, "И")
+        t.set(x, 6, "Ц" if x % 3 == 1 else "Й")
+        t.set(x, 7, "И")
+        t.set(x, 8, "r")
+        t.set(x, 9, "#")
+
+
+def put_rows(t, rows, x0, y0):
+    for dy, r in enumerate(rows):
+        for dx, c in enumerate(r):
+            if c != "." and 0 <= y0 + dy < N:
+                t.set(x0 + dx, y0 + dy, c)
+
+
+def shaft(t, y0, y1):
+    for y in range(y0, y1):
+        put_rows(t, [SHAFT], 7, y)
+
+
+def colonnade(part):
+    t = T()
+    if part in ("colHi", "spanHi"):
+        backdrop(t, 10, N, shade_rows=(10, 11))
+        beam(t)
+        if part == "colHi":
+            put_rows(t, CAP, 4, 10)
+            shaft(t, 16, N)
+    else:
+        backdrop(t, 0, 19, shade_rows=(16, 17, 18))
+        if part == "colLo":
+            shaft(t, 0, 13)
+            put_rows(t, BASE, 4, 13)
+        for x in range(N):
+            t.set(x, 19, "I")
+            t.set(x, 20, "s")
+            t.set(x, 21, "q")
+            t.set(x, 22, "q" if x % 12 == 11 else "r")
+            t.set(x, 23, "q")
+    return t
+
+
+def colonnade_end(part, side):
+    """Where the colonnade stops at the opening: its end, inked."""
+    t = T(".")
+    x = N - 1 if side == "e" else 0
+    for y in range(N):
+        if part in ("colHi", "spanHi") and y <= 9 or part in ("colLo", "spanLo") and y >= 19:
+            t.set(x, y, "#")
+    return t
+
+
+def column(part):
+    """A free-standing white marble column round the spring, two squares tall: its capital and upper shaft over its
+    base and lower shaft; its shadow on the marble to the lower right."""
+    t = marble(2 if part == "hi" else 3)
+    if part == "hi":
+        for y in range(10, N):
+            for x in (17, 18):
+                t.set(x, y, "r")
+        put_rows(t, CAP, 4, 3)
+        shaft(t, 9, N)
+    else:
+        for y in range(0, 21):
+            for x in (17, 18):
+                t.set(x, y, "r")
+        for y in (20, 21):
+            for x in range(8, 20):
+                t.set(x, y, "r")
+        shaft(t, 0, 14)
+        put_rows(t, BASE, 4, 14)
+    return t
+
+
+# ---------------------------------------------------------------- the spring: turquoise water, steam, the steps
+DASHES = [[(3, 3, 4, "т"), (14, 6, 3, "т"), (7, 11, 5, "т"), (18, 15, 4, "т"), (2, 19, 3, "т"), (12, 21, 4, "т"),
+           (10, 1, 3, "м"), (20, 9, 3, "м"), (5, 15, 2, "м")],
+          [(6, 2, 3, "т"), (17, 4, 5, "т"), (2, 9, 4, "т"), (12, 13, 3, "т"), (19, 19, 4, "т"), (8, 20, 3, "т"),
+           (14, 9, 2, "м"), (3, 16, 3, "м"), (21, 1, 2, "м")],
+          [(9, 4, 4, "т"), (1, 7, 3, "т"), (16, 10, 4, "т"), (5, 14, 5, "т"), (14, 18, 3, "т"), (20, 22, 3, "т"),
+           (12, 7, 3, "м"), (2, 21, 2, "м"), (19, 14, 2, "м")]]
+WISPS = [[(7, 21, 0.0)], [(14, 20, 2.4)], [], [], []]   # pass 2: a wisp (its base, its phase) in two squares of five
+
+
+def pool(frame, v=0):
+    """Cyrena's spring: clear turquoise, calm, the house's short ripples drifting east; curls of steam rising and
+    swaying (two frames)."""
+    t = T("н")
+    for (x, y, n, c) in DASHES[v % 3]:
+        dx = 0 if c == "м" else frame
+        for i in range(n):
+            t.set(x + dx + i, y, ("к" if i == n - 1 else c) if c == "т" else c, wrap=True)
+    for (wx, wy, ph) in WISPS[v]:
+        wisp(t, wx, wy, ph, frame)
+    return t
+
+
+def wisp(t, x0, y0, ph, frame):
+    """Pass 2: a soft pale wisp of steam lifting off the water: a smear where it leaves the surface, then a thin
+    curling line rising and leaning east, fading at the top; in frame 1 it has lifted and drifted on."""
+    for dx in (-1, 0, 1, 2):
+        t.set(x0 + dx, y0, "к", wrap=True)
+    for i in range(1, 15):
+        y = y0 - i - 2 * frame
+        x = x0 + round(1.7 * math.sin(i * 0.42 + ph + frame * 0.9) + i * 0.18 + frame)
+        if i >= 11 and i % 2:
+            continue
+        t.set(x, y, "I" if 2 <= i < 5 else "к", wrap=True)
+        if i < 9:
+            t.set(x + 1, y, "к", wrap=True)
+
+
+def pool_edge(side):
+    """The pool's rim: on the north its inner face (white marble in shade, a teal mosaic band) above the waterline
+    and its shadow on the water; west a lip and the lip's shade on the water; east and south the lip."""
+    if side == "n":
+        return tl.side_rows("n", lambda i: ["I", "r", "#", "r", "И", "Й" if i % 3 else "Ц", "И", "r", "q", "м", "м"])
+    return tl.side_rows(side, lambda i: {"w": ["I", "r", "#", "м", "м"], "e": ["r", "q", "#"],
+                                         "s": ["r", "I", "#"]}[side])
+
+
+def steps():
+    """White marble steps down into the spring from the south: three treads, each a step darker going down, each with
+    a dark drop and a lit nosing; the lowest under the water."""
+    t = T("s")
+    for y in range(N):
+        for x in range(N):
+            if y < 5:
+                c = "к" if (x + 3 * y) % 11 == 0 else "т"               # the lowest tread, under the water
+            elif y == 5:
+                c = "м"
+            elif y == 6:
+                c = "к"                                                # the waterline on the next
+            elif y < 11:
+                c = "r" if (x * 3 + y) % 7 == 0 else "q"               # wet marble
+            elif y == 11:
+                c = "p"
+            elif y == 12:
+                c = "I"
+            elif y < 17:
+                c = "s" if (x + 2 * y) % 9 == 0 else "r"
+            elif y == 17:
+                c = "q"
+            elif y == 18:
+                c = "I"
+            else:
+                c = "s" if y < N - 1 else "r"                          # the top tread, at the floor's level
+            t.set(x, y, c)
+    return t
+
+
+def steps_side(side):
+    return tl.side_rows(side, lambda i: ["#", "q"] if i >= 7 else ["м", "м"])
+
+
+# ---------------------------------------------------------------- Ambrosia's shade on the lawn
+SHADE = K.tr({"τ": "л", "σ": "п", "f": "d"})
+LEAVES = [[(4, 6, "P"), (17, 13, "Q"), (9, 20, "P")], [(13, 3, "Q"), (6, 15, "P"), (20, 19, "P")],
+          [(2, 11, "P"), (15, 8, "P"), (11, 22, "Q")]]
+
+
+def shade(v=0):
+    """The lawn in Ambrosia's shade: the stripes a step darker, a few of his golden leaves fallen on it."""
+    t = K.recolour(lawn(v), SHADE)
+    for (x, y, c) in LEAVES[v]:
+        t.set(x, y, c)
+        t.set(x + 1, y, "Q" if c == "P" else "R")
+    return t
+
+
+def shade_edge(side):
+    """The shade's soft edge: dithered into the sunlit lawn."""
+    t = T(".")
+    for i in range(N):
+        for d, keep in ((0, i % 2 == 0), (1, i % 2 == 1), (2, i % 4 == 0)):
+            if not keep:
+                continue
+            x, y = {"n": (i, d), "s": (i, N - 1 - d), "w": (d, i), "e": (N - 1 - d, i)}[side]
+            t.set(x, y, stripe(x))
+    return t
+
+
+CY_ANIM = {"cyPool0": "cyPool1"}
+COLONNADE = ["cyColHi", "cySpanHi", "cyColLo", "cySpanLo"]
+MN_WALLS = ["mnTop"] + COLONNADE
+GREEN = ["lyLawn", "cyShade", "lyLowHedge"]
+# Inside Manor's wall faces (ch3_manor.py draws them): a wall top with a face south of it draws no end face; the
+# marble under a face gets its contact shadow
+MN_FACES = ["mnFace", "mnWindow", "mnPortrait0", "mnPortrait1", "mnPortrait2", "mnFaceOut", "mnWindowOut"]
+POOL = ["cyPool0", "cySteps"]
+
+
+def build_courtyard():
+    S_ = {}
+    S_["mnTop"] = {"variants": [mn_top(0), mn_top(1)],
+                   "edges": [{"side": s, "whenNot": MN_WALLS + (MN_FACES if s == "s" else []), "rows": mn_lip(s).rows()}
+                             for s in "wens"],
+                   "note": "the top of the manor's wall, cream, its coping trimmed in teal where it meets the "
+                           "courtyard; where a doorway lies south of it, the wall's end face (blocked)"}
+    S_["mnDoorN"] = {"variants": [mn_door("n")], "note": "the door through the manor's wall into Inside Manor, its "
+                                                           "north square: the marble, a teal runner (open)"}
+    S_["mnDoorS"] = {"variants": [mn_door("s")], "note": "the door, its south square (open)"}
+    for part, tid, what in (("colHi", "cyColHi", "a column, upper: the beam and its frieze, the capital"),
+                            ("spanHi", "cySpanHi", "between columns, upper: the beam, the hedge beyond"),
+                            ("colLo", "cyColLo", "a column, lower: the shaft and base on the step"),
+                            ("spanLo", "cySpanLo", "between columns, lower: the hedge beyond, the step")):
+        S_[tid] = {"variants": [colonnade(part)],
+                   "edges": [{"side": s, "whenNot": COLONNADE + ["mnTop"], "rows": colonnade_end(part, s).rows()}
+                             for s in "we"],
+                   "note": "the white colonnade along the courtyard's north side, %s (blocked)" % what}
+    S_["cyMarble"] = {"variants": [marble(v) for v in range(4)],
+                      "edges": [{"side": "n", "when": ["cyColLo", "cySpanLo"], "rows": colonnade_shadow().rows()}] +
+                               [{"side": s, "when": GREEN, "rows": marble_edge(s).rows()} for s in "wens"] +
+                               [{"side": "n", "when": MN_FACES + ["mnTop"], "rows": contact_shadow().rows()}],
+                      "note": "polished white marble in big slabs, the spring's floor and the walks (open)"}
+    S_["cyColumnHi"] = {"variants": [column("hi")], "note": "a white marble column round the spring, upper (blocked)"}
+    S_["cyColumnLo"] = {"variants": [column("lo")], "note": "the column, lower: its base, its shadow (blocked)"}
+    pe = [{"side": s, "whenNot": POOL, "rows": pool_edge(s).rows()} for s in "wens"]
+    S_["cyPool0"] = {"variants": [pool(0, v) for v in range(5)], "edges": pe,
+                     "note": "Cyrena's spring: turquoise water over white marble, steam rising, frame 0 (water)"}
+    S_["cyPool1"] = {"variants": [pool(1, v) for v in range(5)], "edges": pe, "note": "the spring, frame 1"}
+    S_["cySteps"] = {"variants": [steps()],
+                     "edges": [{"side": s, "when": ["cyPool0"], "rows": steps_side(s).rows()} for s in "we"],
+                     "note": "white marble steps down into the spring (rough, stone, as steps)"}
+    S_["cyShade"] = {"variants": [shade(v) for v in range(3)],
+                     "edges": [{"side": s, "whenNot": ["cyShade"], "rows": shade_edge(s).rows()} for s in "nwes"],
+                     "note": "the lawn in Ambrosia's shade, his golden leaves fallen on it (open, as grass)"}
+    return S_
+
+
+CY_CLONE = {"mnTop": "wall", "mnDoorN": "floor", "mnDoorS": "floor", "cyColHi": "wall", "cySpanHi": "wall",
+            "cyColLo": "wall", "cySpanLo": "wall", "cyMarble": "floor", "cyColumnHi": "wall", "cyColumnLo": "wall",
+            "cyPool0": "spring", "cySteps": "stepsV", "cyShade": "grass"}
+
+
+def cy_terrain_id(tid):
+    return "cyPool" if tid in ("cyPool0", "cyPool1") else tid
+
+
+def cy_terrain_entries(S_c):
+    terr, _ = K.terrain_defs()
+    out = []
+    for tid in S_c:
+        if tid in CY_ANIM.values():
+            continue
+        c = CY_CLONE[tid]
+        e = {"id": cy_terrain_id(tid), "tile": tid, "cloneOf": c, "kind": terr[c]["kind"]}
+        if "cover" in terr[c]:
+            e["cover"] = terr[c]["cover"]
+        if tid in CY_ANIM:
+            e["animate"] = [tid, CY_ANIM[tid]]
+        out.append(e)
+    return out
+
+
+def cy_write_terrain(S_c):
+    ents = cy_terrain_entries(S_c)
+    used = "".join(r for d in S_c.values() for v in d["variants"] for r in v.rows())
+    out = {"status": "DRAFT, proposed terrain for the Courtyard's tiles (not in terrain.json): every entry a copy of "
+                     "the Chapter 1 terrain in cloneOf (its kind and cover). tools/art-tiles/ch3_lily.py writes it",
+           "palette": {k: "#%06X" % v for k, v in K.NEW.items() if k in used}, "terrain": ents}
+    path_ = os.path.join(CY_OUT, "_terrain.json")
+    os.makedirs(CY_OUT, exist_ok=True)
+    with open(path_, "w") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    K.clone_check(ents)
+    return path_
+
+
+def cy_kit():
+    kit, S_, cells = kit_all()
+    S_c = build_courtyard()
+    K.add(kit, S_c)
+    return kit, S_, cells, S_c
+
+
+CY_LEGEND = {"W": "mnTop", "Q": "mnDoorN", "q": "mnDoorS", "K": "cyColHi", "N": "cySpanHi", "k": "cyColLo",
+             "n": "cySpanLo", "_": "cyMarble", "I": "cyColumnHi", "i": "cyColumnLo", "~": "cyPool0", "-": "cySteps",
+             ".": "lyLawn", "b": "lyBed", "B": "lyBedGold", "h": "lyLowHedge", "z": "cyShade", "#": "lyLawn",
+             "%": "cyShade", "$": "cyMarble"}
+AMBROSIA_AT = (11, 15)
+AMBROSIA_FOOT = [(dx, dy) for dy in range(-4, 0) for dx in range(-2, 3)] + [(-1, 0), (1, 0)]
+SHRINE_AT = (1, 9)
+COURTYARD = {
+    "rows": [
+        "WKNKNKNKNK__KNKNKNKNKNKW",
+        "Wknknknknk__knknknknknkW",
+        "W______________________W",
+        "W___I_~~~~~~~~~~~_I____W",
+        "Wbb_i_~~~~~~~~~~~_i_bb_W",
+        "Wbb___~~~~~~~~~~~___bb_W",
+        "Wbb_I_~~~~~~~~~~~_I_bb_W",
+        "W___i_~~~-----~~~_i____W",
+        "W______________________W",
+        "W$_____________________Q",
+        "W______________________q",
+        "W.hhhhhh.#####.hhhhhh..W",
+        "W.h.BB.h.#####.h.BB.h..W",
+        "W.h.BB.h.%%%%%zh.BB.h..W",
+        "W.h....hz%%%%%zh....h..W",
+        "W.hh..hhzz%%%zzhh..hh..W",
+        "W.......zzzzzzzz.......W",
+        "W.bbb.....zzzzz...bbb..W",
+        "W.bbb.............bbb..W",
+        "WWWWWWWWWWWWWWWWWWWWWWWW",
+    ],
+    "joins": [
+        {"to": "lily-left-outside", "kind": "the opening in the colonnade, north through the hedge gap (Left "
+                                            "Outside's 10-11,19)",
+         "at": {"x": 10, "y": 0, "w": 2, "h": 1}, "arrive": {"x": 10, "y": 1, "facing": "down"}},
+        {"to": "lily-inside-manor", "kind": "the door in the manor's wall (Inside Manor's west wall, 0,9-10)",
+         "at": {"x": 23, "y": 9, "w": 1, "h": 2}, "arrive": {"x": 22, "y": 9, "facing": "left"}},
+    ],
+    "entities": [
+        {"id": "ambrosia", "kind": "object", "art": "ambrosia", "at": {"x": AMBROSIA_AT[0], "y": AMBROSIA_AT[1]},
+         "footprint": [{"dx": dx, "dy": dy} for (dx, dy) in AMBROSIA_FOOT],
+         "source": "tools/art-map/obj_ambrosia.py, pass 2, 4 x 5 squares (D-444, D-446)"},
+        {"id": "sehanine-shrine", "kind": "object", "art": "sehanine-shrine", "at": {"x": SHRINE_AT[0],
+                                                                                    "y": SHRINE_AT[1]},
+         "source": "tools/art-map/obj_sehanine_shrine.py, version A, the moon altar (D-445); the Lily's save shrine "
+                   "(D-411)"},
+    ],
+}
+
+
+def cy_grid():
+    rows = COURTYARD["rows"]
+    assert len(rows) == 20 and all(len(r) == 24 for r in rows), [len(r) for r in rows]
+    g = [[CY_LEGEND[ch] for ch in r] for r in rows]
+    solid = {(AMBROSIA_AT[0] + dx, AMBROSIA_AT[1] + dy) for (dx, dy) in AMBROSIA_FOOT} | {AMBROSIA_AT, SHRINE_AT}
+    marked = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch in "#$%"}
+    assert marked == solid, (sorted(marked - solid), sorted(solid - marked))
+    return g, solid
+
+
+def cy_render(kit, g, frame=0):
+    im = K.render(kit, g, CY_ANIM, frame)
+    K.place_object(im, K.sehanine_shrine(), *SHRINE_AT)
+    K.place_object(im, K.ambrosia(), *AMBROSIA_AT)
+    return im
+
+
+def cy_checks(g, solid, S_c, S_, cells):
+    ents = {e["id"]: e for e in terrain_entries(S_, cells)}
+    ents.update({e["id"]: e for e in cy_terrain_entries(S_c)})
+    used = []
+    for row in g:
+        for t in row:
+            if cy_terrain_id(t) not in used:
+                used.append(cy_terrain_id(t))
+    extra = [ents[u] for u in used] + [{"id": "_object", "kind": "blocked"}]
+    tg = [[("_object" if (x, y) in solid else cy_terrain_id(t)) for x, t in enumerate(row)] for y, row in enumerate(g)]
+    a = COURTYARD["joins"][0]["arrive"]
+    lines, seen = K.walk_check(tg, extra, "Courtyard", start=(a["x"], a["y"]))
+    lines[0] += " (with Ambrosia and the shrine standing: %d squares solid)" % len(solid)
+    for move in ("armored", "flying"):
+        more, _ = K.walk_check(tg, extra, "", move=move, start=(a["x"], a["y"]))
+        lines.append("  " + more[1].strip().replace("on foot", "for %s units" % move))
+    terr, _ = K.terrain_defs(extra)
+    for cover in ("stone", "plants"):
+        rough = [(x, y) for y in range(20) for x in range(24) if terr[tg[y][x]]["kind"] == "rough" and
+                 terr[tg[y][x]].get("cover") == cover]
+        if rough:
+            lines.append("  rough, %s cover: %d squares: %s" % (cover, len(rough), " ".join("%d,%d" % p for p in rough)))
+    water = [(x, y) for y in range(20) for x in range(24) if terr[tg[y][x]]["kind"] == "water"]
+    lines.append("  water (the spring): %d squares; a flyer crosses it, no one on foot stands in it" % len(water))
+    b = COURTYARD["joins"][1]["arrive"]
+    n = K.steps_between(tg, extra, (a["x"], a["y"]), (b["x"], b["y"]))
+    lines.append("  from Left Outside's arrival (%d,%d) to Inside Manor's (%d,%d): %d squares on foot" %
+                 (a["x"], a["y"], b["x"], b["y"], n))
+    for j in COURTYARD["joins"]:
+        r = j["at"]
+        cs = [(r["x"] + i, r["y"] + k) for i in range(r["w"]) for k in range(r["h"])]
+        lines.append("  the join to %s (%s): %s" % (j["to"], " ".join("%d,%d" % c for c in cs),
+                                                    "walkable, joined to the courtyard" if all(c in seen for c in cs)
+                                                    else "! not joined"))
+    # hides-hero, as campaign/checks.ts has it: no art taller than its square over a square the party can stand on
+    for (nm, at, im) in (("Ambrosia", AMBROSIA_AT, K.ambrosia()), ("the shrine", SHRINE_AT, K.sehanine_shrine())):
+        left = (at[0] * N + N // 2 - im.width // 2) // N
+        right = -(-(at[0] * N + N // 2 + im.width // 2) // N) - 1
+        top = ((at[1] + 1) * N - im.height) // N
+        bad = [(x, y) for y in range(top, at[1]) for x in range(left, right + 1) if (x, y) not in solid]
+        lines.append("  %s's art (%dx%d) stands over squares %d-%d, %d-%d: %s" %
+                     (nm, im.width, im.height, left, right, top, at[1],
+                      "every square it draws over is blocked (it can't hide the hero)" if not bad else
+                      "! it draws over walkable squares: " + " ".join("%d,%d" % c for c in bad)))
+    clones = K.clone_check(extra[:-1])
+    lines.append("  every new piece is a copy of a Chapter 1 terrain (its kind and cover): %d entries" % len(clones))
+    return lines, extra, tg
+
+
+def cy_write_map(g, extra):
+    rows, legend = cy_encode(g)
+    d = {"id": "lily-courtyard",
+         "status": "DRAFT, not loaded by the game: the map, its joins and arrival squares, and the two standing "
+                   "objects (Ambrosia, Sehanine's shrine) with the squares they block; no NPCs, no fight starts. "
+                   "tools/art-tiles/ch3_lily.py writes it",
+         "size": [24, 20], "legend": legend, "newTerrain": [e for e in extra if e["id"] != "_object"],
+         "newTiles": ["drafts/ch3/lily/courtyard/", "drafts/ch3/lily/outdoor/"],
+         "animate": {cy_terrain_id(k): [k, v] for k, v in CY_ANIM.items()}, "rows": rows,
+         "joins": COURTYARD["joins"], "entities": COURTYARD["entities"]}
+    out = os.path.join(OUT, "courtyard.json")
+    with open(out, "w") as f:
+        f.write("{\n")
+        keys = list(d)
+        for i, k in enumerate(keys):
+            v = d[k]
+            sep = "," if i < len(keys) - 1 else ""
+            if k in ("rows", "newTerrain", "joins", "entities"):
+                f.write(' %s: [\n%s\n ]%s\n' % (json.dumps(k), ",\n".join("  " + json.dumps(x, ensure_ascii=False)
+                                                                          for x in v), sep))
+            else:
+                f.write(' %s: %s%s\n' % (json.dumps(k), json.dumps(v, ensure_ascii=False), sep))
+        f.write("}\n")
+    json.load(open(out))
+    return out
+
+
+def cy_encode(g):
+    """Rows and a legend (char -> terrain id), from the hand rows' own characters."""
+    tg = [[cy_terrain_id(t) for t in row] for row in g]
+    pref = {}
+    for ch, tid in CY_LEGEND.items():
+        if ch not in "#$%":
+            pref.setdefault(cy_terrain_id(tid), ch)
+    inv = pref
+    return ["".join(inv[t] for t in row) for row in tg], {v: k for k, v in inv.items() if any(k in r for r in tg)}
+
+
+def cy_tiles_sheet(kit, S_c, g):
+    lyra, syl, sol = K.cast("lyra"), K.cast("sylvarie"), K.cast("solara")
+    groups = [
+        ("The manor's walls round the courtyard: the wall top, cream, its coping trimmed in teal where it meets the "
+         "courtyard; the door through to Inside Manor (two squares, a teal runner)",
+         [(t, t) for t in ("mnTop", "mnDoorN", "mnDoorS")]),
+        ("The white colonnade along the north side: a column and the span between columns, upper over lower (the "
+         "hedge beyond shows between them)", [(t, t) for t in ("cyColHi", "cySpanHi", "cyColLo", "cySpanLo")]),
+        ("Cyrena's spring: white marble, a free-standing column (upper, lower), the turquoise pool (frames 0 and 1, "
+         "the steam rising), the steps down into it",
+         [(t, t) for t in ("cyMarble", "cyColumnHi", "cyColumnLo", "cyPool0", "cyPool1", "cySteps")]),
+        ("Ambrosia's garden: the lawn in his shade, his golden leaves fallen on it (the beds, low hedges and lawn "
+         "are the yards' own tiles)", [("cyShade", "cyShade")]),
+    ]
+    spring = [row[0:24] for row in g[0:11]]
+    garden = [row[0:24] for row in g[9:20]]
+    assemblies = [
+        ("The spring (the courtyard's north half): the colonnade with its opening to Left Outside, the marble "
+         "promenade, the pool with its steps and four columns, rose beds either side; frames 0 and 1. Lyra at the "
+         "steps, Sylvarie on the promenade.", spring,
+         [(lyra["up_a"], 11, 8), (syl["down_a"], 7, 2)], CY_ANIM),
+        ("Ambrosia's garden (the south half): the cross walk from the manor's door (east) to Sehanine's shrine "
+         "(west), the hedged parterres with their gold beds, Ambrosia at the heart with his shade, the open lawn "
+         "before him, rose beds in the corners. Lyra on the lawn before him, Solara on the walk.", garden,
+         [(K.sehanine_shrine(), SHRINE_AT[0], SHRINE_AT[1] - 9), (K.ambrosia(), AMBROSIA_AT[0], AMBROSIA_AT[1] - 9),
+          (lyra["up_a"], 11, 8), (sol["down_a"], 16, 1)], None),
+    ]
+    cols = max(K.stats(v)[0] for d in S_c.values() for v in d["variants"])
+    notes = [
+        "Drafts in tools/art-tiles/drafts/ch3/lily/courtyard/ (%d tiles); the terrain each would take is in its "
+        "_terrain.json, every one a copy of a Chapter 1 terrain: the manor's wall, the colonnade and the columns as "
+        "wall, marble and the door as floor, the pool as the spring (water, animated, two frames), its steps as "
+        "steps (rough, stone cover), the shade as grass." % len(S_c),
+        "Colours per tile: at most %d (the limit is 15). New keys in ch3_kit.py: the spring's four turquoises and "
+        "the two shaded lawn stripes." % cols,
+        "The manor's wall top is drawn for Inside Manor too (its indoor tiles come next and add the walls' faces). "
+        "The courtyard's walls run north to south, or have the courtyard to their north, so only their tops show "
+        "(3/4 view); the east wall's end face shows north of the door.",
+        "Ambrosia and the shrine are their own objects (tools/art-map), placed on the map, never redrawn here.",
+    ]
+    guesses = [
+        "The pool sunk in white marble with a teal mosaic band on its inner face; its water calm in the house's own "
+        "style (short ripples). Pass 2 (sent back: the steam read as dots): the steam as soft pale wisps, each "
+        "leaving the surface in a smear and curling up thin, leaning east and fading; in frame 1 each has lifted "
+        "and drifted on.",
+        "The marble cool white, one slab a square with a small teal diamond where four meet (a bathhouse floor), so "
+        "the manor's teal and cream read against it; the temple's stone is warm, the manor's cool.",
+        "The colonnade's columns plain and fluted with a simple capital, its beam carrying a teal band; the yards' "
+        "hedge shows between the columns.",
+        "The door into Inside Manor two squares wide, a teal runner on its marble (D-419's teal rugs).",
+    ]
+    path_ = os.path.join(K.SNAPS, "lily-courtyard-tiles-pass%d.png" % CY_TILES_PASS)
+    return K.tiles_sheet(path_, "Chapter 3, the Restful Lily: the Courtyard's tiles, pass %d (DRAFT, not wired)" %
+                         CY_TILES_PASS,
+                         ["D-420: an open-air courtyard closed in by the manor's walls and a white colonnade. Cyrena's "
+                          "spring: turquoise water, rising steam, white marble steps down into it, columns around it. "
+                          "Ambrosia's garden: lush lawn, flower beds, trimmed hedges, an open patch of lawn for the "
+                          "sun salutation, Ambrosia at its heart (4 x 5, D-444), his canopy shading the lawn. Every "
+                          "tile at 3x with its 1x beside it; then the pieces together, with the cast."],
+                         kit, groups, assemblies, notes, guesses, width=1900)
+
+
+def do_courtyard():
+    kit, S_, cells, S_c = cy_kit()
+    g, solid = cy_grid()
+    lines, extra, tg = cy_checks(g, solid, S_c, S_, cells)
+    print("\n".join(lines))
+    print("wrote", cy_write_map(g, extra))
+    lyra, syl, sol = K.cast("lyra"), K.cast("sylvarie"), K.cast("solara")
+    base = cy_render(kit, g)
+    people = [(lyra["down_a"], 5, 8), (syl["up_a"], 6, 13), (sol["down_a"], 9, 5)]
+    marks = []
+    for j in COURTYARD["joins"]:
+        r = j["at"]
+        marks.append((r["x"], r["y"], r["w"], r["h"], "", (120, 220, 255)))
+        a = j["arrive"]
+        marks.append((a["x"], a["y"], 1, 1, "A", (250, 226, 130)))
+    for (x, y) in sorted(solid):
+        marks.append((x, y, 1, 1, "x", (255, 150, 120)))
+    crop = K.lineup_on(base, 3, 6, 14, 12, people)
+    rows, legend = cy_encode(g)
+    key = ["Blue outline: a join to the next map (its squares are walkable; walking onto them takes the party on).",
+           "A (gold): the arrival square when the party comes in by that join.",
+           "x (red): a square blocked by a standing object: Ambrosia (at 11,15, his art 4 x 5) and Sehanine's shrine "
+           "(1,9). Their terrain underneath is the lawn's shade and marble.",
+           "Legend (the draft's own characters; terrain ids are the tile ids): " +
+           ", ".join("%s %s" % (k, v) for k, v in legend.items())]
+    notes = [
+        "The Courtyard (D-405, D-420): the square's south-west map. The manor's walls close it in on the west, south "
+        "and east (the east wall's door at 23,9-10 is the way into Inside Manor); the white colonnade runs along the "
+        "north, its opening at 10-11 the path from Left Outside's hedge gap.",
+        "Cyrena's spring fills the north half, as the user's sketch has it: a turquoise pool (11 x 5) sunk in white "
+        "marble, its steps down from the south, four columns round it, rose beds in marble at either side, the "
+        "promenade along the colonnade.",
+        "Ambrosia's garden fills the south half: the cross walk from the manor's door, two hedged parterres with gold "
+        "beds, Ambrosia at the heart (11,15) with his shade, the open lawn before him for the sun salutation, rose "
+        "beds in the corners.",
+        "For a fight: the walks and the lawn are open; the pool is water (a flyer crosses it); its steps and the low "
+        "hedges are rough with cover; Ambrosia, the columns and the colonnade block.",
+        "Ambrosia is 4 squares wide and the game anchors an object at its square's middle, so he overhangs half a "
+        "square either side: his art covers x 9.5-13.5. He's placed at 11,15 and blocks every square his art "
+        "draws over (x 9-13 above his bottom row, the trunk's three squares on it), as the hides-hero check needs.",
+    ]
+    guesses = [
+        "Sehanine's shrine (D-440: in the Courtyard; where it stands is the plan's blank): at the west end of the "
+        "cross walk, facing the manor's door down the walk, so it's the first thing seen coming in from the manor.",
+        "The spring north and the garden south, as the user's sketch has them; Ambrosia centred in the garden with "
+        "the sun-salutation lawn before him (south).",
+        "The garden's dressing uses only what D-420 names (lawn, flower beds, trimmed hedges): no topiary, "
+        "fountains, statues or benches.",
+        "The pool as water, as the Chapter 1 spring is (no one wades in it); its steps rough.",
+        "The colonnade two squares deep and blocked; its opening is the only way north.",
+    ]
+    title = "Chapter 3, the Restful Lily, the Courtyard, pass %d (DRAFT, not wired): 24 x 20" % CY_PASS
+    path_ = os.path.join(K.SNAPS, "lily-courtyard-pass%d.png" % CY_PASS)
+    sub = ["Left: the map at 2x. Right: the same with its columns and rows from 0, its joins, arrival squares and the "
+           "squares the objects block. Below: 1x; the cast standing on it for scale (not where anyone stands: NPC "
+           "places and fight starts are not drawn); frame 1 at 1x (the spring's steam)."]
+    print("wrote", K.map_sheet(path_, title, sub, base, 24, 20, marks, key,
+                               (crop, "The cast on the map, 3x, for scale only"), notes, guesses, lines,
+                               extra=[(cy_render(kit, g, 1), "1x, frame 1 (the spring's second frame)")]))
+
+
+def do_courtyard_tiles():
+    kit, S_, cells, S_c = cy_kit()
+    for tid, d in S_c.items():
+        K.tile_json(tid, d, SOURCE.replace("pass %d" % PASS, "pass %d" % CY_TILES_PASS).replace("D-418", "D-420"))
+    print("wrote", K.write_tiles(S_c, os.path.join("lily", "courtyard"),
+                                 SOURCE.replace("pass %d" % PASS, "pass %d" % CY_TILES_PASS).replace("D-418", "D-420")),
+          "(%d tiles)" % len(S_c))
+    print("wrote", cy_write_terrain(S_c))
+    worst = max((K.stats(v)[0], tid) for tid, d in S_c.items() for v in d["variants"])
+    print("most colours in a tile:", worst)
+    g, _ = cy_grid()
+    print("wrote", cy_tiles_sheet(kit, S_c, g))
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if sys.argv[1:] else "tiles"
     kit, S_, cells = kit_all()
@@ -1459,3 +2164,7 @@ if __name__ == "__main__":
         do_left()
     elif what == "right":
         do_right()
+    elif what == "courtyard-tiles":
+        do_courtyard_tiles()
+    elif what == "courtyard":
+        do_courtyard()

@@ -1,0 +1,48 @@
+{
+ "id": "mnDoorW",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_manor.py (Chapter 3 draft, pass 1; D-405, D-406, D-419)",
+ "note": "a doorway in an east-west wall (the back door, the front door), its west half: the marble threshold, the teal frame, the wooden leaf swung back (open)",
+ "palette": {
+  "I": "#F0F8F8",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "P": "#F8E070",
+  "q": "#909AA0",
+  "r": "#B8C0C4",
+  "s": "#E0E4E4",
+  "\u0418": "#16484C",
+  "\u0419": "#2A7476",
+  "\u0426": "#5AAAA4"
+ },
+ "variants": [
+  [
+   "\u0418\u0426\u0419IIIIIIIIIIIIIIIIII\u0418\u0419\u0426",
+   "\u0418\u0426\u0419sssssssssssssssssss\u0418\u0419",
+   "\u0418\u0426\u0419LMssssssssssssssssss\u0418",
+   "\u0418\u0426\u0419LMMMssssssssssssssssr",
+   "\u0418\u0426\u0419LMMMNrssssssssssssssr",
+   "\u0418\u0426\u0419LMMMNrssssssssssssssr",
+   "\u0418\u0426\u0419LLMLNrssrrssssssssssr",
+   "\u0418\u0426\u0419LLMLNrqrssssssssssssr",
+   "\u0418\u0426\u0419LMMMNrssssssssssssssr",
+   "\u0418\u0426\u0419LMMMNrssssssssssssssr",
+   "\u0418\u0426\u0419LMMMNrssssssssssssssr",
+   "\u0418\u0426\u0419LMMPNrssssssssssssssr",
+   "\u0418\u0426\u0419LMMMNrssssssssssssssr",
+   "\u0418\u0426\u0419LMMMNrssssssssssssssr",
+   "\u0418\u0426\u0419LLMLNrssssssssssssssr",
+   "\u0418\u0426\u0419LLMLNrsssrqsssssssssr",
+   "\u0418\u0426\u0419LMMMNrsssssrssssssssr",
+   "\u0418\u0426\u0419LMMMNrssssssqsssssssr",
+   "\u0418\u0426\u0419LMMMNrsssssssrssrsssr",
+   "\u0418\u0426\u0419LMMMNrssssssssqrssssr",
+   "\u0418\u0426\u0419LMMMsrssssssssssssssr",
+   "\u0418\u0426\u0419LMsssrssssssssssssss\u0418",
+   "\u0418\u0426\u0419sssssssssssssssssss\u0418\u0419",
+   "\u0418\u0426\u0419rrrrrrrrrrrrrrrrrr\u0418\u0419\u0426"
+  ]
+ ],
+ "edges": []
+}
