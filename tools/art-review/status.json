@@ -288,6 +288,12 @@
      "png": "tools/art-map/out/npc-cyrena-map.png",
      "status": "approved",
      "note": "pass 1, D-428; not exported yet"
+    },
+    {
+     "name": "Th0l",
+     "png": "tools/art-map/out/npc-th0l-map.png",
+     "status": "approved",
+     "note": "pass 1, D-435; not exported yet"
     }
    ]
   },
