@@ -282,6 +282,12 @@
      "png": "tools/art-map/out/npc-morty-map.png",
      "status": "approved",
      "note": "pass 1, D-424; not exported yet"
+    },
+    {
+     "name": "Cyrena",
+     "png": "tools/art-map/out/npc-cyrena-map.png",
+     "status": "approved",
+     "note": "pass 1, D-428; not exported yet"
     }
    ]
   },
