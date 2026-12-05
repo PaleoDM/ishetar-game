@@ -1312,6 +1312,10 @@ Chapter 3's people drawn from the user's own paintings of them (`../art-portrait
 | Morgana (elf guise) | `npc_morgana.py` | Sarah row 0 (the slim robed priestess with long hair) | A slim woman in a floor-length robe with long straight hair down her back and beside her face, the closest build to the painting's sleek black hair; Xona also stands on row 0 and Greensong on row 1 (the same body) | 0.76-0.86 / 0.25-0.28 | 11 |
 | Morty (Greensong's dog) | `npc_morty.py` | the cerberus (`enemies/cerberus.png`, map-size frames) | SF2's one dog, on all fours: the four-legged stance and a dog's walk. Its three heads, its size and its drawing are not used; SF2's town cat (NPC sheet) was the size check for a town pet. The death dog and hell hound also stand on it | 0.71-0.79 / 0.21-0.32 | 7 |
 | Cyrena (the water nymph) | `npc_cyrena.py` | Taya row 0 (the slim woman with long hair down both sides and a long dress) | A slim woman with the most hair of SF2's women, down both sides of her body to the waist, the closest build to hair that flows like water; a floor-length figure for the water below her waist. Azirssa also stands on row 0 (the same body) | 0.76-0.85 / 0.24-0.32 | 10 |
+| Th0l (the drow) | `npc_th0l.py` | Bowie row 1 (the cloaked swordsman) | A man in a long cloak over his shoulders with a sword, the closest SF2 build to the painting's cloaked swordsman; row 1 was unused (Azrael stands on row 0) | 0.65-0.75 / 0.24-0.28 | 12 |
+| Sylvarie (the elf) | `npc_sylvarie.py` | Karna row 0 (the woman in a long pale robe with long hair) | A slim woman in a long pale robe with wide sleeves and long hair, the closest SF2 build to the painting's pale robe and long hair; row 0 was unused (Duchess Lyla stands on row 1) | 0.69-0.84 / 0.23-0.30 | 11 |
+| Solara (the sun elf) | `npc_solara.py` | Kazin row 1 (the slim robed mage with a high collar) | A slim mage in a floor-length robe with a tall collar standing at the neck, the closest SF2 build to the painting's high collar and robes; Vero also stands on row 1 (the same body) | 0.67-0.75 / 0.19-0.23 | 12 |
+| Gorba (the dragon-like smith) | `npc_gorba.py` | Gerhalt row 1 (the armoured beastman) | A burly armoured warrior with a beast's head, its snout out in profile, the closest SF2 build to a dragon-headed man in armour; Dagas also stands on row 1 (the same body) | 0.64-0.72 / 0.22-0.26 | 10 |
 
 ### Greensong (`npc_greensong.py`)
 
@@ -1452,3 +1456,357 @@ Chapter 3's people drawn from the user's own paintings of them (`../art-portrait
 **Guesses** (the painting stops at her shoulders), for the user to confirm: from the front her hair falls beside her face and in front of her shoulders to her waist (the painting shows it streaming behind her); her body is violet water, her arms bare at her sides; below her waist the water is blue, runs down slim and pools at the ground, and no feet show; from behind, her hair falls to her waist in the same teal streams; the stars, one on her shoulder or body and a couple in the water in each view.
 
 **Measured** (`python3 -I measure.py out/npc-cyrena-map.png --base taya:0`): silhouette IoU 0.76-0.85 and ink IoU 0.24-0.32 against Taya r0, inside the range for two different SF2 characters. The first draft's front and back sat at 0.87-0.89, over the p90, so the water below her hands was drawn slim, clear of where Taya's dress and arms stand. 9-10 colours a frame (10 in all; the back has no eyes), ink share 40% (39.0-41.2 by frame), cluster 2.4 px, 47 orphans a frame. Opaque area 307 px, width 17-19. Against Azirssa (the same base), silhouette 0.88-0.90 and ink 0.33-0.49: the two share the body, and the colours tell them apart.
+
+### Th0l (`npc_th0l.py`)
+
+**Base:** Bowie, row 1. Frame by frame:
+
+| Th0l frame | Base frame |
+|---|---|
+| up A, up B | Bowie r1 f0 (low), f1 (high) |
+| right A, right B | Bowie r1 f2 (the stride, low), f3 (the pass, high) |
+| left A, left B | Th0l's right frames mirrored |
+| down A, down B | Bowie r1 f6 (high), f7 (low) |
+
+**Design source:** the user's painting, `../art-portrait/paintings/th0l.png` (head and chest, facing us): grey skin; long straight white hair parted in the middle, falling past his shoulders on both sides; long pointed ears out through the hair; a heavy brow, dark eyes, a stern mouth; a violet-grey cloak over his shoulders, held at the throat by a red gem in a silver setting; a sword blade upright on his right (our left). The brief: a drow man, grey skin, white hair, dark armour with a red gem at the collar, a sword.
+
+**Kept from the base:** the build and its proportions (a 9-row head on a cloaked body), the cloak's fall to the calves, the legs below it, and the walk timing (the down and side pairs high then low, the up pair low then high; the side pair a pass and a stride). Each pair's other frame moves the figure a row down to the cloak's hem and redraws only the legs.
+
+**Drawn by hand, from the painting:**
+- **Palette:** 12 colours of his own, from the painting: two whites for the hair, two greys for his skin, two violet-greys for the cloak, a red for the gem, a silver and a white for the setting and the blade, and two dark steel greys for the armour (the brief's). The only colour shared with the base is the pure-black outline. The skin is lighter than the cloak and cooler than the hair, so the face reads at 1x.
+- **Head:** the white hair parted in the middle and falling straight down beside his face and in front of his shoulders to the chest, its ends in points; the ears long and pointed, out through the hair to the sides. From behind, the hair falls over the cloak to the middle of his back, split by two ink strands, the ear tips out at the sides. In profile, the ear runs up and back through the hair, ink on both sides of it, its tip past the back of his head.
+- **Face:** Lyra A's construction in grey: the brow row in ink for the heavy brow, the eyes under it (ink, then shade), the nose between, a 3 px chin with the mouth in shade, the jaw in ink. In profile, the brow in ink over the eye, the nose and the mouth in shade.
+- **Body:** the violet-grey cloak over both shoulders, lit on his left and shaded on his right with a fold down each side; the red gem in its silver setting at his throat; below it the cloak opens on dark armour down to the hem; dark armoured legs and boots. The sword stands upright in his right hand at his side (our left from the front, our right from behind, before him in profile), a silver guard and grip under his grey hand.
+- **Ink:** inner lines (the brow and eyes, the cloak's opening, the hair's strands, the ear, the legs) placed so the ink share sits with the approved sprites (about 40%).
+- **Centre:** drawn on column 12, the grammar's centre and most of our townsfolk's; Bowie stands on 11.5.
+
+**Guesses** (the painting stops at his chest), for the user to confirm: under the cloak, plain dark armour (the brief's; its form is mine), showing where the cloak opens below the gem; the cloak falls to his calves, with dark armoured legs and boots below; he carries the sword upright in his right hand as he walks, with a plain silver guard and grip (the painting shows only the blade); from behind, his hair falls over the cloak to the middle of his back.
+
+**Measured** (`python3 -I measure.py out/npc-th0l-map.png --base bowie:1`): silhouette IoU 0.65-0.75 and ink IoU 0.24-0.28 against Bowie r1, inside the range for two different SF2 characters (the upright sword and the ears take him off Bowie's outline). 11-12 colours a frame (12 in all; the back has no gem), ink share 39% (35.4-41.7 by frame; the back's hair is the lightest), cluster 4.6 px, 23 orphans a frame. Opaque area 351 px, width 19-20.
+
+### Sylvarie (`npc_sylvarie.py`)
+
+**Base:** Karna, row 0. Frame by frame:
+
+| Sylvarie frame | Base frame |
+|---|---|
+| up A, up B | Karna r0 f0 (low), f1 (high) |
+| right A, right B | Karna r0 f2 (the stride, low), f3 (the pass, high) |
+| left A, left B | Sylvarie's right frames mirrored |
+| down A, down B | Karna r0 f6 (high), f7 (low) |
+
+**Design source:** the user's painting, `../art-portrait/paintings/sylvarie.png` (head and shoulders, looking up to her left): long silver hair with lavender in its shade, swept back from the brow and falling past her shoulders; pointed ears out through it, pink at the tips; warm skin, dark eyes, pink lips; a pale robe, cream with teal shade, folded high around her throat; on her left shoulder a sleek grey-blue head with a small eye, its neck curving behind her shoulder. The brief: an elf woman with long silver hair and a pale robe.
+
+**Kept from the base:** the slim build and its proportions, the long robe with wide sleeves to the hands, and the walk timing (the down and side pairs high then low, the up pair low then high; the side pair a pass and a stride). No feet show, so each pair's step is the hem swinging the other way. Karna's staff, cap and stole are not used.
+
+**Drawn by hand, from the painting:**
+- **Palette:** 11 colours of her own, from the painting: three lavender greys for the silver hair, two warm skin tones, a pink (her ears' tips and her lips), a cream and two teals for the robe, a teal-grey for the head on her shoulder. The only colour shared with the base is the pure-black outline.
+- **Head:** the hair swept back from the brow, no fringe, the forehead showing; it falls beside her face and over her shoulders to the chest from the front, to her waist from behind (split by three ink locks), and streams back from the brow in profile with one ink strand following it. The ears out to the sides as on Azirssa, pink at the tips; in profile the ear points out behind her hair.
+- **Face:** Lyra A's construction: the lash row, the eyes in ink over two rows, the cheeks shaded under them, a 3 px chin with her pink lips, the jaw in ink. In profile, the lash and eye, the nose, the pink lips, the chin.
+- **Body:** the robe folded high around her throat; wide sleeves to her hands, a fold in each; the body to the floor in cream, shaded teal on her left, two folds flaring to the hem. The grey-blue head sits on her left shoulder as a small teal-grey shape with an ink eye (our right from the front, our left from behind; hidden in profile).
+- **Ink:** inner lines (the face, the hair's locks and strand, the sleeves, the robe's folds) placed so the ink share sits with the approved sprites (about 40%).
+- **Centre:** drawn on column 12, the grammar's centre and most of our townsfolk's; Karna stands on 11.5.
+
+**Guesses** (the painting stops at her shoulders), for the user to confirm: the grey-blue head on her shoulder, drawn as a small teal-grey shape with an eye, on the same shoulder from behind and hidden in profile (what it is, a snake or a clasp, the painting doesn't settle); the robe runs to the floor with wide sleeves to her hands, and no feet show under it; from behind, her hair falls to her waist.
+
+**Measured** (`python3 -I measure.py out/npc-sylvarie-map.png --base karna:0`): silhouette IoU 0.69-0.84 and ink IoU 0.23-0.30 against Karna r0, inside the range for two different SF2 characters. 10-11 colours a frame (11 in all; the side has no head on her shoulder), ink share 39% (37.5-40.0 by frame), cluster 4.5 px (the robe's broad cream), 24 orphans a frame. Opaque area 334 px, width 18-19.
+
+### Solara (`npc_solara.py`)
+
+**Base:** Kazin, row 1. Frame by frame:
+
+| Solara frame | Base frame |
+|---|---|
+| up A, up B | Kazin r1 f0 (high), f1 (low) |
+| right A, right B | Kazin r1 f2 (the stride, high), f3 (the pass, low) |
+| left A, left B | Solara's right frames mirrored |
+| down A, down B | Kazin r1 f6 (low), f7 (high) |
+
+**Design source:** the user's painting, `../art-portrait/paintings/solara.png` (head and chest, facing us): an old elf woman; a crown of light; white hair to her shoulders with a pale-blue streak on her left; long ears out through it; bronze skin, blue lids, blue lips; a tall pale-blue collar and mantle at her shoulders; red stoles edged in gold over a gold tunic with a round sun medallion; purple below it; her left hand raised in a black fingerless glove, an orb of light above it.
+
+**Kept from the base:** the slim build and its proportions, the floor-length robe and the collar standing at the neck, and the walk timing (the down pair low then high, the up pair high then low, the side pair a high stride and a low pass). No feet show, so each pair's step is the hem swinging the other way. The one change to the base's pose is her raised left hand with the orb, as in the painting.
+
+**Drawn by hand, from the painting:**
+- **Palette:** 12 colours of her own, from the painting: a pale gold light and two golds (the crown, the tunic, the stoles' edges, the orb), a white for her hair, two pale blues (the mantle, the collar, the streak in her hair), two bronzes for her skin, a blue (her lids and lips), a red (the stoles), a purple (below the tunic). The only colour shared with the base is the pure-black outline.
+- **Head:** the crown of light as three bright points over a gold band; the white hair falling beside her face to her shoulders, the pale-blue streak on her left; the ears out to the sides. From behind, her hair falls to below her shoulders, split by three ink locks; in profile it falls back from the crown, the ear out behind it.
+- **Face:** Lyra A's construction in bronze: the lash row in blue (her painted lids), the eyes in ink, the cheeks shaded, a 3 px chin with her blue lips, the jaw in ink. In profile, the blue lid over the eye, the nose, the blue lips.
+- **Body:** the gold high neck under her chin, the pale-blue collar standing at the sides of it and the mantle on her shoulders; the red stoles down both sides of the front, edged in gold; the gold tunic with the round medallion (a light ring on gold, ringed in ink); purple below with a fold, to the floor. Her right hand at her side; her left raised in a black glove, the orb of light above it in gold and pale gold (our right from the front, our left from behind, held out before her in profile).
+- **Ink:** inner lines (the face, the seams between mantle and stoles, the medallion's ring, the hair's locks, the mantle's folds) placed so the ink share sits near the approved sprites (about 40%).
+- **Centre:** drawn on column 12, the grammar's centre and most of our townsfolk's; Kazin stands on 11.5.
+
+**Guesses** (the painting stops at her chest), for the user to confirm: below the medallion the robe is purple to the floor, with the stoles running down to the hem, and no feet show; she walks with the orb raised in her left hand (in profile, held out before her), her right hand at her side; from behind, the pale-blue mantle falls down her back to her calves with purple below it, and her hair to below her shoulders.
+
+**Measured** (`python3 -I measure.py out/npc-solara-map.png --base kazin:1`): silhouette IoU 0.67-0.75 and ink IoU 0.19-0.23 against Kazin r1, inside the range for two different SF2 characters (the raised orb takes her off Kazin's outline). 9-12 colours a frame (12 in all), ink share 38% (35.5-39.9 by frame; the back, with its broad mantle and hair, is the lightest), cluster 4.7 px, 28 orphans a frame. Opaque area 362 px, width 21 (the orb).
+
+### Gorba (`npc_gorba.py`)
+
+**Base:** Gerhalt, row 1. Frame by frame:
+
+| Gorba frame | Base frame |
+|---|---|
+| up A, up B | Gerhalt r1 f0 (low), f1 (high) |
+| right A, right B | Gerhalt r1 f2 (the stride, low), f3 (the pass, high) |
+| left A, left B | Gorba's right frames mirrored |
+| down A, down B | Gerhalt r1 f6 (low), f7 (high) |
+
+**Design source:** the user's painting, `../art-portrait/paintings/gorba.png` (head and shoulder, in profile facing right): a dragon's head in gold scales, the snout long; a pale eye under a heavy brow; dark horns sweeping back; spikes along the back of the head and under the jaw; a great steel pauldron trimmed in gold on his right shoulder. The brief: a dragon-like guest who works as the Restful Lily's smith (D-411).
+
+**Kept from the base:** the burly armoured build and its proportions, the arms out from the body, the legs, and the walk timing (the down and up pairs low then high, the side pair a high pass and a low stride). Each pair's other frame moves the figure a row and redraws only the boots.
+
+**Drawn by hand, from the painting:**
+- **Palette:** 10 colours of his own, from the painting: three golds for the scales (the darkest also his belt and boots), two horn greys, a pale grey for his eye, two steels and a shine for the armour. The only colour shared with the base is the pure-black outline.
+- **Head:** in profile, as the painting shows him: the long gold snout to the right, the eye under an ink brow, the nostril at the tip, the mouth in ink, the lower jaw under it; two horns sweeping back from the top of his head; spikes out behind his head and under his jaw. From the front, the horns rise at the top corners, pale eyes under ink brows at the sides of the skull, the snout down the middle to its nostrils, the mouth in ink and spikes under the chin and at the cheeks. From behind, the horns, the spikes at the sides and a crest of darker scales down the back of his skull.
+- **Body:** the great steel pauldron trimmed in gold on his right shoulder (our left from the front, our right from behind, the near shoulder in profile), a shine on it; a steel breastplate and backplate; gold scales on his left shoulder and his arms; a dark belt; steel greaves; dark boots.
+- **Ink:** inner lines (the brow, nostrils and mouth, the plates' edges, the legs) placed so the ink share sits near the approved sprites (about 40%).
+- **Centre:** drawn on column 12, the grammar's centre and most of our townsfolk's; Gerhalt stands on 11.5.
+
+**Guesses** (the painting stops at his shoulder), for the user to confirm: he stands the heroes' height, built like an armoured warrior; under the pauldron, steel armour trimmed in gold, a dark belt, steel greaves and dark boots, with his left shoulder bare gold scales; his arms and hands are gold scales; no tail, and no smith's tools (a hammer or an apron would be my invention).
+
+**Measured** (`python3 -I measure.py out/npc-gorba-map.png --base gerhalt:1`): silhouette IoU 0.64-0.72 and ink IoU 0.22-0.26 against Gerhalt r1, inside the range for two different SF2 characters. 9-10 colours a frame (10 in all), ink share 38% (35.6-39.7 by frame), cluster 3.0 px, 38 orphans a frame. Opaque area 315 px, width 16-20.
+
+## Chapter 3's map objects, pass 1 (D-400, D-411, D-420, D-444)
+
+Objects, not sprites: no SF2 base, nothing walks. Each is drawn by hand as keyed rows with the 1 px ink outline objects take (Pelor's statue, Melora's shrine). Nothing is exported to `content/` or wired.
+
+### Ambrosia's size pitch (`pitch_ambrosia_size.py`)
+
+Three flat block silhouettes (no drawing: a gold canopy and an olive trunk in two flat tones each) on the game's grass beside Lyra, at 3x with faint tile lines and at 1x: A 2 x 3 tiles, B 3 x 4, C 4 x 5. Sheet: `.snaps/art/map/ambrosia-size-pitch.png`. The user picked C (D-444).
+
+### Sehanine's shrine (`obj_sehanine_shrine.py`)
+
+The Restful Lily's save shrine to Sehanine the Moonweaver (D-400, D-411): a 24 x 24 object of the same kind as Pelor's statue and Melora's shrine. There is no art of it from the user, so the sheet pitches three versions for the user to pick, as Melora's pass 3 did (D-331, D-333): **A** the moon altar (a horns-up crescent on a fluted silver column, a star in its bowl, a stepped plinth); **B** the moon basin (a wide shallow silver basin, the full moon reflected in its water, star glints over it); **C** the moongate (two silver pillars under a lintel, a crescent hung glowing in the opening, a step). One shared palette of 8 colours, ink included: moon white, three silver-stone tones, a night blue and two pale blues. Like Melora's, no face, no figure and no text. Sheet: `.snaps/art/map/sehanine-shrine-pass1.png`, each version at 8x and in a lineup beside Lyra, Pelor's statue and Melora's shrine on grass and on the shrine floor, at 3x and 1x (Pelor's and Melora's are read for the sheet only).
+
+**Guesses:** all of it beyond "moon motifs, silver and pale blue" (the brief): the three forms, the star glints, the fluting and the steps. **Doubt:** A can read as a trophy and B as a birdbath at 1x; C reads most surely as the moon.
+
+### Ambrosia, pass 2 (`obj_ambrosia.py`; pass 1 is `obj_ambrosia_pass1.py`, kept as a record)
+
+**Size:** 4 x 5 tiles, 96 x 120 (D-444), anchored like the other objects at its bottom; one still front view. `obj_ambrosia.py` writes `out/obj-ambrosia.png` and `.json` (id, size, palette, rows, as the other object files) and the sheet `.snaps/art/map/ambrosia-pass2.png`: the painting, pass 1 and pass 2 at 3x side by side, pass 2's face at 6x, both at 1x beside Lyra, and pass 2 on the game's grass at 3x. Pass 1's sheet is `ambrosia-pass1.png`; `obj_ambrosia_pass1.py` now writes only `out/obj-ambrosia-pass1.png`.
+
+**Pass 2, to the PM's notes on pass 1** (a round crown on two arms, a smooth face, a trunk like a plank; the user wants him to read as the painting, not cartoony):
+- **Crown:** wider than tall (94 x 52) and layered: six masses of the same hand-drawn clumps, three upper ones painted behind the boughs and three lower ones in front, spreading past the trunk on both sides, with gaps between them where the boughs show and motes of light drift.
+- **Boughs:** five from the top of the trunk, two out wide and nearly level (moss on their backs and hanging under them), two steep ones up between the masses, one straight up behind the middle mass; each row drawn by hand, lit on its upper side.
+- **Face:** aged and gnarled: a heavy brow ridge arched over each eye with deep shadow under it, two broken furrows across the brow and frown lines between the brows, deep-set glowing eyes in dark sockets, crow's feet and bags, cheekbones over hollows, deep furrows down the cheeks, a long nose with a knot on its bridge and a broad tip, deep folds from the nose past a quiet smile, and the bark falling from the chin in strands to a point, like a beard. A fourteenth colour, a bark highlight, catches the brow ridge, the nose and the cheekbones.
+- **Trunk:** broader at the base, flaring from 34 px at the face to the full width in five roots (two far out to the sides, three to the front), a mossy bulge on the west and a burl on the east.
+
+**Pass 1** (below, as drawn):
+
+**Design source:** the user's painting, `../art-portrait/paintings/ambrosia.jpeg`: an old tree whose trunk is a face, the eyes half closed and glowing, a long nose, a quiet closed-mouth smile, the bark running down from the chin like a beard; gnarled boughs with moss on them and hanging from them; a crown of golden leaves that glow, sparkles of light in it; golden leaves drifting. The brief (D-420): a giant tree with glowing golden leaves and a face in his trunk.
+
+**Drawn by hand:**
+- **Palette:** 13 colours, ink included, read off the painting: a sparkle white and a glow gold; four leaf tones (lit gold, amber, shaded orange, a deep red-brown); four bark tones (the face's lit gold-olive down to the furrows' near-black); two mosses.
+- **Crown:** four leaf clumps drawn by hand (22, 16, 12 and 9 px wide, each lit from the top left with leaf notches in it), placed one by one by hand in five tiers from the top down, each tier over the lower half of the one above, as SF2's trees are built; some clumps and the crown's underside in the next tones down (the same drawings, darker keys) so the masses read. Five big four-ray sparkles and ten small ones placed by hand.
+- **Face:** on the trunk, 32 px wide (D-444): a heavy lit brow, the eyes as glowing slits between ink lids, a long nose lit on its west side with its nostrils and the shadow under it, the folds from the nose to the mouth, an ink smile turned up at the corners over a lit lower lip, and the bark running down from the chin in furrows like a beard. A glow in the brow.
+- **Boughs, moss, roots:** two boughs from his shoulders up into the crown, lit along the top, moss on their backs and ten strands hanging under them; a mossy bulge on his west side and a burl on the east; six roots gripping the lawn.
+- **Drifting leaves:** six single gold pixels on the lawn below the crown, outside the outline.
+
+**Guesses** (the painting doesn't show these), for the user: his roots; the crown's whole shape (the painting crops it); two boughs where the painting has more, spreading wider; the light from the top left as on the sprites (the painting lights his face from the glow above); one glowing knot on his west side where the painting has several; the drifting leaves as fixed pixels; no shade on the lawn (the crown's shade, D-420, is the map's to draw). **At 1x** the glowing eyes read, and the nose and smile read only as shading.
+
+**Measured (pass 1):** 13 colours; opaque area 7,124 px of 11,520; ink 561 px (the outline, the eyes' lids and the smile).
+
+**Measured (pass 2):** 14 colours; opaque area 7,108 px of 11,520; ink 661 px.
+
+## Chapter 3's fae creatures, pass 1 (D-431, D-436, D-437, D-438, D-439)
+
+The five new creatures of Chapter 3's five fights (two in the dungeon, three with the hags at the Lily), made the way the Chapter 2 enemies were, with an SF2 enemy as the base for pose, proportions and walk only. There's no painting, so each is drawn from its name and role and the PM's one-line brief, and the whole look is a guess for the user, listed on its sheet. Every pixel is drawn by hand as raw layers (inner ink by hand) and stacked with `mon_kit.stack()`, which outlines each layer; `mon_kit`'s generated shading (`light`, `mottle`, `streaks`) is not used. The sheets come from `present_fae.py` (`python3 -I mon_<id>.py --sheet`, never overwriting): 8x, 4x and 1x, the base's map frames in our order, the sprite beside Lyra and the fae drawn before it on the game's grass, the brief, the guesses, the measure.py table and the overlap with the base frame by frame. Strips: `out/mon-<id>-map.png`. Nothing is exported or wired.
+
+| Creature | File | Base | Why this base | Silhouette / ink IoU | Colours |
+|---|---|---|---|---|---|
+| Redcap (pass 2) | `mon_redcap.py` | SF2's dark dwarf | Squat and broad, a big blade raised at one side, a heavy plod | 0.63-0.69 / 0.14-0.22 | 13 |
+| Sprite | `mon_sprite.py` | SF2's harpy | A small flyer, wings in a V from its shoulders, a wingbeat for a walk | 0.35-0.57 / 0.14-0.18 | 12 |
+| Dryad | `mon_dryad.py` | SF2's witch | A slim woman, a long robe flaring at the hem, a weapon in one hand | 0.62-0.77 / 0.19-0.23 | 11 |
+| Faerie Dragon (pass 2) | `mon_faerie_dragon.py` | SF2's wyvern | A small flying dragon, wings spread either side of a raised head, a hanging tail, a wingbeat for a walk | 0.14-0.66 / 0.05-0.20 | 10 |
+| Quickling (pass 2) | `mon_quickling.py` | SF2's goblin | A small humanoid in a low crouch, knees bent, a weapon ready; a bouncing walk | 0.49-0.58 / 0.22-0.26 | 10 |
+
+### Redcap, pass 2 (`mon_redcap.py`; pass 1 is `mon_redcap_pass1.py`, kept as a record)
+
+**Brief:** melee, heavy, Sword Slash (D-431); four in each witch's fight (D-436, D-437, D-438). The PM: "a squat, wiry old fae in a blood-red cap and iron boots, with a scythe."
+
+**Pass 2, to the PM's notes on pass 1** (the haft at his side and the blade over his head framed him like a doorway, and he read as a garden gnome, not a heavy). Kept: the tall blood-red cap, the ashen skin, the red eyes and the iron boots. Changed:
+- **The scythe:** slanted across him in his left fist, which is at his chest. In front, the snath runs from between his boots, across his belly and over his left shoulder, and the blade stands up behind that shoulder, out to one side. In profile it lies on his far shoulder, the blade hanging behind his back, his far fist at his chest and the snath's butt poking out in front. From behind, only the blade shows, behind his left shoulder. Nothing frames him.
+- **Heavier:** a new base, SF2's dark dwarf, for a squat, broad build. Broad hunched shoulders rise beside a head sunk between them. He has thick arms with big fists, a barrel chest, short thick legs, and big iron boots with a shine and dark soles. He fills the tile's width (21-24 px) at the heroes' height.
+- **Meaner:** glowing red eyes under grey brows that slant down to his nose in ink, and a wide black maw with four white fangs. Pass 1's wisp of beard is gone, so the fangs read at 1x. The sheet's guesses now say red eyes (pass 1's said "ink dots", a slip).
+
+**Kept from the base:** the dark dwarf's squat, broad proportions, a big blade raised at one side, and its frame pairs. The walk is a plod: each B frame sinks 1 px onto spread boots (front, back) or a stride (profile).
+
+**Drawn by hand:**
+- The cap's tip flops back in profile, and the band is in shade.
+- Grey hair and brows, and pointed ears.
+- A ragged leather jerkin with a back seam and a fold over the belly, and a belt with an iron buckle.
+- The scythe: a curved iron blade with a bright edge and a light wooden snath.
+- The snath and fists that cross his body are laid on last with their own hand-drawn ink, so they don't get a second ring.
+
+He has 13 colours of his own.
+
+**Guesses** (all of the look):
+- his ashen grey-green skin;
+- the cap's shape;
+- "old" shown only as grey hair and bushy brows;
+- the pointed ears, the glowing red eyes, the slanting brows and the four-fanged maw;
+- the leather jerkin, and his bare fists;
+- the scythe in his left fist, slanted across him, with the blade behind his shoulder;
+- his size: the heroes' height with the cap, broader than any of them.
+
+**Measured:**
+- Silhouette IoU 0.63-0.69 and ink IoU 0.14-0.22 against the dark dwarf.
+- 12-13 colours a frame.
+- Ink share 37.8% (34.5-39.5). That is under the heroes' p10, and the back view is the lowest: a broad plain jerkin.
+- Cluster 4.4 px; opaque 334-407 px.
+- Sheet: `.snaps/art/map/mon-redcap-pass2.png`.
+
+**Pass 1 (`mon_redcap_pass1.py`; sheet `mon-redcap-pass1.png`):**
+- Its base was SF2's goblin.
+- He was wiry and big-headed, with thin legs in iron boots, a wisp of beard and a two-fanged grin.
+- He held the scythe upright at his side, its long blade sweeping over his head.
+- Measured: silhouette IoU 0.63-0.72 and ink IoU 0.22-0.26 against the goblin; 11-12 colours; ink share 44%.
+
+### Sprite (`mon_sprite.py`)
+
+**Brief:** ranged, a glass cannon, flying, Bow Shot (D-431); five in each of the five fights (D-431, D-432, D-436, D-437, D-438). The PM: "a tiny winged fae archer with a bow."
+
+**Kept from the base:** the harpy's wings in a V rising from its shoulders, and its frame pairs. Its walk is a wingbeat: in A the wings are up, and in B they sweep down and the body rides 1 px higher. It hovers over a small shadow of its own, as Chapter 2's flyers do.
+
+**Drawn by hand:**
+- It is smaller than the harpy and the heroes: about two thirds of their height, a big head on a small body.
+- Gold hair with a fringe, pointed ears, pale skin and big dark eyes.
+- A violet tunic cut like petals, with bare arms and dangling legs.
+- Two pairs of clear, pale-blue wings with a lit leading edge and darker veins: in front and behind, the upper pair long and the lower pair short; in profile, both rise up and back.
+- A short wooden bow held out in its left hand: the stave bowed out, the string straight.
+- From behind, a quiver of arrows across its back, its fletchings over its right shoulder.
+
+12 colours of its own.
+
+**Guesses** (all of the look):
+- its size;
+- the dragonfly wings, two pairs, clear and pale blue;
+- the gold hair, pale skin, pointed ears and big dark eyes; a child-like fae face, not a fierce one;
+- the violet petal tunic;
+- the bow in its left hand, and the quiver;
+- that it never touches the ground.
+
+**Measured:**
+- Silhouette IoU 0.35-0.57 and ink IoU 0.14-0.18 against the harpy. It is smaller, so far under 0.86.
+- 11-12 colours a frame.
+- Ink share 44.5% (42.3-46.1).
+- Opaque 223-293 px.
+- Sheet: `.snaps/art/map/mon-sprite-pass1.png`.
+
+### Dryad (`mon_dryad.py`)
+
+**Brief:** Shillelagh (Thump's free attack, melee) and Poison Spit (the Death Dog's); three in Greensong's fight (D-436). The PM: "a tree spirit, bark skin and leafy hair, with a wooden cudgel."
+
+**Kept from the base:** the witch's slim build, her long robe flaring at the hem, a weapon held in one hand at her side, and the frame pairs. The walk is the witch's 1 px bob, with the hem changing. Here B sinks rather than rises, so her leaf tips never touch the frame's top, and the roots at the hem draw in.
+
+**Drawn by hand:**
+- **Face:** bark in a lighter grain than her body, with glowing sap-green eyes, furrowed cheeks, a grain line down the brow and a small dark mouth.
+- **Hair:** clumps of bright leaves, inked between them, with leaf tips at the edge and a few pink blossoms. It falls round her face to below her shoulders, and from behind as a long lock down her back.
+- **Body:** bark shoulders and arms. A gown of bark flares from a narrow waist, its grain running down, and ends in mossy roots at the hem.
+- **Cudgel:** a knobbed blackthorn club, raised out at her side in her right hand. In profile it is held up in front of her.
+- From behind, the leaves and the gown make her a small tree.
+
+11 colours of her own.
+
+**Guesses** (all of the look):
+- a woman, slim, the heroes' height;
+- the bark face, the glowing eyes and no nose from the front;
+- the leaf clumps and the blossoms;
+- the bark gown with no legs, flaring into roots;
+- the cudgel's shape and how she holds it;
+- nothing shows the Poison Spit.
+
+**Measured:**
+- Silhouette IoU 0.62-0.77 and ink IoU 0.19-0.23 against the witch.
+- 10-11 colours a frame.
+- Ink share 43.9% (40.3-46.4).
+- Edge ink 100%: the hair starts at row 1, so its tips get their ring.
+- Opaque 265-350 px.
+- Sheet: `.snaps/art/map/mon-dryad-pass1.png`.
+
+### Faerie Dragon, pass 2 (`mon_faerie_dragon.py`; pass 1 is `mon_faerie_dragon_pass1.py`, kept as a record)
+
+**Pass 2, to the PM's notes on pass 1:** the side frames read as a dragon, but the down frames read as a moth, with big side eyes over a grin on a round teal head between four wings, and the down frame is the one seen most on the battle map. Only the front and back changed:
+- **Front:** a dragon's head held high on a thick neck, clear of the wings. It has little horns swept back at the skull's corners, small gold eyes set high on the sides of its head, and a short muzzle pointing at the viewer, with nostrils and a fanged mouth on it.
+- **Body:** a plump body with a cream throat and belly, and four short legs with white claws out at its sides.
+- **Wings:** the forewings now root lower, behind its shoulders, so their inner edges stay off the head.
+- **Back:** the up frames match: the horns, the back of the head, the thick neck, and a plump back with the sheen down its spine.
+- **Unchanged:** the colours, the wings' shapes and eye-spots, the size, the tail and the side frames.
+- Pass 2 measured: silhouette IoU 0.14-0.66 and ink IoU 0.05-0.20; ink share 41.1% (35.8-44.4); edge ink 100%; opaque 189-344 px.
+- Sheet: `.snaps/art/map/mon-faerie-dragon-pass2.png`.
+
+Pass 1, as first written (its front and back are superseded above):
+
+
+**Brief:** flying, with Bite and Fire Breath (the Hellhound's); three in Azirssa's fight (D-437). The PM: "a small dragon with butterfly wings, iridescent."
+
+**Kept from the base:** the wyvern's flying layout and its frame pairs:
+- **Front:** a raised head between wings spread wide on either side, the body and a hanging tail below.
+- **Profile:** the head and neck forward, the wings up off the back, the tail trailing.
+- **The walk:** a wingbeat. In A the wings are up; in B they sweep down and the body rides 1 px higher. It hovers over a small shadow of its own.
+
+**Drawn by hand:**
+- It is smaller than the wyvern, and mostly wing.
+- **Scales:** teal, with violet for shade and a pale-green sheen.
+- **Head:** big gold eyes at the sides of its head, little white horns, nostrils and a fanged grin.
+- **Body:** a cream belly; white claws, tucked; a tail that curls to one side and ends in a spade.
+- **Wings:** butterfly wings in two pairs, running pink at the tips through violet to blue at the roots. Each forewing has a gold eye-spot with a white heart, and each hindwing has a small eye-spot and a tail-point.
+- "Iridescent" is drawn as hue, not as a light pass.
+
+10 colours of its own.
+
+**Guesses** (all of the look):
+- its size;
+- what "iridescent" looks like here (the teal-violet-green scales and the pink-violet-blue wings);
+- the eye-spots;
+- the head (eyes, horns, grin), the cream belly and the spade tail;
+- nothing shows the Fire Breath.
+
+**Measured:**
+- Silhouette IoU 0.14-0.67 and ink IoU 0.05-0.22 against the wyvern. Profile B is the lowest, because the wyvern's B is a low glide.
+- 9-10 colours a frame.
+- Ink share 41.7% (36.1-44.4).
+- Edge ink 100%: every wing tip is kept a pixel inside the frame.
+- Opaque 189-299 px.
+- Sheet: `.snaps/art/map/mon-faerie-dragon-pass1.png`.
+
+### Quickling, pass 2 (`mon_quickling.py`; pass 1 is `mon_quickling_pass1.py`, kept as a record)
+
+**Pass 2, to the PM's notes on pass 1:** the side frames worked, but from the front and back the splayed legs and the two blades angled down and out made six thin legs under a round white dome, which read as a spider or a tick. Only the front and back changed:
+- **Legs:** under its body in a runner's crouch, knees bent, the feet no wider than its hips. B drops 1 px with the knees bending deeper.
+- **Blades:** held close at its sides, points down. They are laid on with their own ink so they don't get a second ring, and they no longer reach out like legs.
+- **Hair:** three white spikes over a blue-grey head, so the face, the long ears out to the sides and the wide grin read first. From behind, the three spikes over the back of its head, with the ears out to the sides.
+- **Dust:** pass 1's dust puffs in front and back B are gone, because they added to the legs.
+- **Unchanged:** the colours, the size, the dashing profile and its unringed streaks.
+- Pass 2 measured: silhouette IoU 0.49-0.58 and ink IoU 0.22-0.26; ink share 47.4% (43.8-49.4); edge ink 100% in the front and back, 90% in the profile (the streaks); height 18-20 px.
+- Sheet: `.snaps/art/map/mon-quickling-pass2.png`.
+
+Pass 1, as first written (its front and back are superseded above):
+
+
+**Brief:** fast melee with the skirmisher move type: Scratch (D-438), plus Azrael's Expose Weakness and Steady Hands (D-439). Three in Morgana's fight. The PM: "a tiny, blur-fast fae with little blades."
+
+**Kept from the base:** the goblin's small crouching build (a big head, thin limbs, knees bent) and its frame pairs. The walk is a bounce: each B frame drops 1 px onto knees spread wider (front, back) or onto legs passing under it (profile).
+
+**Drawn by hand:**
+- It is smaller than the goblin: about three quarters of the heroes' height, 18-19 px tall.
+- **Head:** dusky blue-grey skin, wild white hair in spikes, long pointed ears (laid back when it dashes), yellow eyes and a toothy grin.
+- **Clothes:** a ragged red-orange scarf and loincloth.
+- **Blades:** a little blade in each hand, held point down and out. In profile, one is thrust out in front.
+- **Profile:** a dash, leaning in, mid-stride, the scarf's ends flying out behind.
+- **"Blur-fast":** pale speed streaks trailing it in profile, and puffs of dust at its feet in front and back B. Both are laid on raw, with no ring, so the measured edge ink is 90-94% in those frames and 100% elsewhere.
+
+10 colours of its own.
+
+**Guesses** (all of the look):
+- its size;
+- the skin, hair, ears, eyes and grin;
+- the scarf and loincloth;
+- the two blades and how it holds them;
+- the speed streaks and dust as its "blur";
+- nothing shows Expose Weakness or Steady Hands.
+
+**Measured:**
+- Silhouette IoU 0.43-0.51 and ink IoU 0.21-0.25 against the goblin.
+- 8-10 colours a frame.
+- Ink share 47.7% (46.5-48.8).
+- Height 18-19 px, under the heroes' range by design (tiny).
+- Opaque 204-226 px.
+- Sheet: `.snaps/art/map/mon-quickling-pass1.png`.
