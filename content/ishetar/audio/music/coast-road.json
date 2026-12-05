@@ -1,0 +1,130 @@
+{
+  "id": "coast-road",
+  "name": "The Coast Road",
+  "tempo": 92,
+  "rowsPerBeat": 2,
+  "patternRows": 16,
+  "channels": [
+    {
+      "id": "lead",
+      "voice": "pulse",
+      "duty": 0.25,
+      "volume": 0.32,
+      "gate": 0.92,
+      "envelope": {
+        "a": 0.03,
+        "d": 0.2,
+        "s": 0.7,
+        "r": 0.3
+      },
+      "vibrato": {
+        "rate": 5,
+        "depth": 16,
+        "delay": 0.3
+      }
+    },
+    {
+      "id": "arp",
+      "voice": "pulse",
+      "duty": 0.125,
+      "volume": 0.13,
+      "gate": 0.5,
+      "envelope": {
+        "a": 0.004,
+        "d": 0.15,
+        "s": 0.3,
+        "r": 0.1
+      }
+    },
+    {
+      "id": "bass",
+      "voice": "triangle",
+      "volume": 0.42,
+      "gate": 0.9
+    },
+    {
+      "id": "pad",
+      "voice": "fm",
+      "ratio": 1,
+      "index": 1.0,
+      "volume": 0.12,
+      "gate": 1,
+      "envelope": {
+        "a": 0.6,
+        "d": 0.3,
+        "s": 0.8,
+        "r": 0.7
+      }
+    },
+    {
+      "id": "drums",
+      "voice": "noise",
+      "volume": 0.3
+    },
+    {
+      "id": "surf",
+      "voice": "noise",
+      "volume": 0.09
+    }
+  ],
+  "patterns": {
+    "A": {
+      "lead": "E5 . . A5 . . G5 E5 | D5 . . E5 . . C5 .",
+      "arp": "A3 C4 E4 C4 A3 C4 E4 C4 | F3 A3 C4 A3 F3 A3 C4 A3",
+      "bass": "A2 . . . E3 . . . | F2 . . . C3 . . .",
+      "pad": "A3 . . . . . . . | F3 . . . . . . .",
+      "drums": "k . . . . . . . | k . . . . . t .",
+      "surf": ". . . . o . . . | . . . . . . . ."
+    },
+    "B": {
+      "lead": "C5 . . D5 E5 . . G5 | A5 . G5 . E5 . . .",
+      "arp": "C4 E4 G4 E4 C4 E4 G4 E4 | D4 F4 A4 F4 D4 F4 A4 F4",
+      "bass": "C3 . . . G2 . . . | D3 . . . A2 . . .",
+      "pad": "G3 . . . . . . . | A3 . . . . . . .",
+      "drums": "k . . . . . . . | k . . . . . t .",
+      "surf": ". . . . . . . . | o . . . . . . ."
+    },
+    "A2": {
+      "lead": "A5 . . G5 E5 . D5 E5 | G5 . . E5 . . C5 .",
+      "arp": "A3 C4 E4 A4 E4 C4 A3 C4 | F3 A3 C4 F4 C4 A3 F3 A3",
+      "bass": "A2 . . . E3 . . . | F2 . . . C3 . . .",
+      "pad": "A3 . . . . . . . | F3 . . . . . . .",
+      "drums": "k . . . h . . . | k . . . h . t .",
+      "surf": ". . . . o . . . | . . . . . . . ."
+    },
+    "C": {
+      "lead": "F5 . . E5 . . D5 . | C5 . . . B4 . . .",
+      "arp": "F3 A3 C4 A3 F3 A3 C4 A3 | E3 G#3 B3 G#3 E3 G#3 B3 G#3",
+      "bass": "F2 . . . E2 . . . | D2 . . . E2 . . .",
+      "pad": "F3 . . . . . . . | E3 . . . . . . .",
+      "drums": "t . . . . . . . | t . . . . . t .",
+      "surf": ". . o . . . . . | . . . . . . . ."
+    },
+    "D": {
+      "lead": "E5 . . . F5 . . . | E5 . . D#5 . . . .",
+      "arp": "A3 Bb3 E4 Bb3 A3 Bb3 E4 Bb3 | A3 G#3 E4 G#3 A3 G#3 E4 G#3",
+      "bass": "A2 . . . Bb2 . . . | A2 . . . G#2 . . .",
+      "pad": "A3 . . . Bb3 . . . | A3 . . . G#3 . . .",
+      "drums": "t . . . . . t . | . . . . t . . .",
+      "surf": "o . . . . . . . | o . . . . . . ."
+    },
+    "E": {
+      "lead": "A5 . . G5 E5 . D5 . | E5 . . . . . -- .",
+      "arp": "A3 C4 E4 C4 A3 C4 E4 C4 | E3 G#3 B3 G#3 E3 G#3 B3 G#3",
+      "bass": "A2 . . . D3 . . . | E2 . . . . . . .",
+      "pad": "A3 . . . . . . . | E3 . . . . . . .",
+      "drums": "k . . . h . . . | k . . . . . t t",
+      "surf": ". . . . o . . . | . . . . . . . ."
+    }
+  },
+  "order": [
+    "A",
+    "B",
+    "A2",
+    "C",
+    "D",
+    "E"
+  ],
+  "loopStart": 0,
+  "loop": true
+}

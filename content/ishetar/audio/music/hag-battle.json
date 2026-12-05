@@ -1,0 +1,159 @@
+{
+  "id": "hag-battle",
+  "name": "The Hags",
+  "tempo": 176,
+  "rowsPerBeat": 2,
+  "patternRows": 16,
+  "channels": [
+    {
+      "id": "lead",
+      "voice": "pulse",
+      "duty": 0.125,
+      "volume": 0.34,
+      "gate": 0.8,
+      "envelope": {
+        "a": 0.003,
+        "d": 0.08,
+        "s": 0.75,
+        "r": 0.05
+      },
+      "vibrato": {
+        "rate": 6.5,
+        "depth": 14,
+        "delay": 0.1
+      }
+    },
+    {
+      "id": "harm",
+      "voice": "pulse",
+      "duty": 0.25,
+      "volume": 0.15,
+      "gate": 0.85,
+      "envelope": {
+        "a": 0.01,
+        "d": 0.15,
+        "s": 0.7,
+        "r": 0.1
+      }
+    },
+    {
+      "id": "bass",
+      "voice": "saw",
+      "volume": 0.36,
+      "gate": 0.7
+    },
+    {
+      "id": "brass",
+      "voice": "fm",
+      "ratio": 1,
+      "index": 5,
+      "volume": 0.22,
+      "gate": 0.5,
+      "envelope": {
+        "a": 0.004,
+        "d": 0.12,
+        "s": 0.45,
+        "r": 0.08
+      }
+    },
+    {
+      "id": "arp",
+      "voice": "pulse",
+      "duty": 0.5,
+      "volume": 0.12,
+      "gate": 0.5
+    },
+    {
+      "id": "drums",
+      "voice": "noise",
+      "volume": 0.55
+    },
+    {
+      "id": "hats",
+      "voice": "noise",
+      "volume": 0.18
+    }
+  ],
+  "patterns": {
+    "I": {
+      "bass": "E2 . . . . . E2 . | F2 . . . E2 . E2 E2",
+      "lead": "-- . . . . . . . | B5 . . . . . . .",
+      "brass": "E3 . . . . . E3 . | F3 . . . E3 . E3 E3",
+      "drums": "k . . . . . k . | k . s . t t s s",
+      "hats": "o . . . . . o . | o . . . . . . ."
+    },
+    "A": {
+      "bass": "E2 E2 E3 E2 E2 F2 E2 B2 | C3 C3 C4 C3 C3 B2 C3 G2",
+      "lead": "E5 . . B5 . . A5 . | G5 . F#5 . E5 . D#5 .",
+      "harm": "B4 . . G5 . . . . | E5 . . . . . B4 .",
+      "brass": "E3 . . E3 . . E3 . | C3 . . C3 . . C3 .",
+      "drums": "k . s k k . s . | k . s k k . s .",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    },
+    "A2": {
+      "bass": "A2 A2 A3 A2 A2 G#2 A2 E2 | B2 B2 B3 B2 B2 A2 B2 F#2",
+      "lead": "E6 . . . B5 . G5 . | A5 . . . F#5 . D#5 .",
+      "harm": "B5 . . . G5 . E5 . | F#5 . . . D#5 . B4 .",
+      "brass": "A3 . . A3 . . A3 . | B3 . . B3 . . B3 .",
+      "drums": "k . s k k . s . | k . s k k . s .",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    },
+    "A3": {
+      "bass": "E2 E2 E3 E2 E2 F2 E2 B2 | C3 C3 C4 C3 C3 B2 C3 B2",
+      "lead": "E6 . . B5 . . G6 . | F#6 . E6 . D#6 . B5 .",
+      "harm": "G5 . . E5 . . B5 . | A5 . G5 . F#5 . D#5 .",
+      "brass": "E3 . . E3 . . E3 . | C3 . . C3 . B2 B2 B2",
+      "drums": "k . s k k . s . | k . s k k s s s",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    },
+    "B": {
+      "bass": "E2 . E2 . E2 . F2 . | E2 . E2 . D#2 . E2 .",
+      "lead": "E4 . . . F4 . . . | E4 . D#4 . E4 . . .",
+      "harm": "B3 . . . C4 . . . | B3 . A#3 . B3 . . .",
+      "brass": "E3 . E3 . E3 . F3 . | E3 . E3 . D#3 . E3 .",
+      "drums": "k . k . s . k . | k . k . s . t t",
+      "hats": "h . h . h . h . | h . h . h . h ."
+    },
+    "F": {
+      "bass": "E2 E3 E2 E3 E2 E3 E2 E3 | C2 C3 C2 C3 C2 C3 C2 C3",
+      "lead": "B5 . C6 . B5 . G5 . | A5 . B5 . C6 . D#6 .",
+      "harm": "G5 . A5 . G5 . E5 . | E5 . G5 . A5 . B5 .",
+      "arp": "E4 G4 B4 E5 B4 G4 E4 G4 | C4 E4 G4 C5 G4 E4 C4 E4",
+      "drums": "k . s . k . s . | k . s . k s k s",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    },
+    "G": {
+      "bass": "E2 . . . . . . . | C2 . . . . . . .",
+      "lead": "E6 . D#6 . B5 . G#5 . | B5 . E6 . D#6 . . .",
+      "harm": "G#5 . . . E5 . . . | G5 . . . B5 . . .",
+      "arp": "E4 B4 E5 B4 G#4 B4 E5 B4 | C4 G4 C5 G4 E4 G4 C5 G4",
+      "drums": "k . . . s . . . | k . . . s . s s",
+      "hats": "h h h h h h h h | h h h h h h h h"
+    },
+    "T": {
+      "bass": "B2 B2 B3 B2 B2 B3 B2 B2 | B2 B2 B3 B2 F#2 G#2 A2 B2",
+      "lead": "F#5 . . . B5 . . . | D#6 . . . . . . .",
+      "harm": "B4 . . . D#5 . . . | F#5 . . . . . . .",
+      "brass": "B3 . . B3 . . B3 . | B3 . B3 . B3 B3 B3 B3",
+      "arp": "B3 D#4 F#4 D#4 B3 D#4 F#4 D#4 | B3 D#4 F#4 A4 B4 D#5 F#5 A5",
+      "drums": "k . s . k k s . | s s t t s s s s",
+      "hats": "h h h h h h h h | h h h h o . o ."
+    }
+  },
+  "order": [
+    "I",
+    "A",
+    "A2",
+    "A",
+    "A3",
+    "B",
+    "F",
+    "G",
+    "B",
+    "A",
+    "A2",
+    "T"
+  ],
+  "loopStart": 1,
+  "loop": true
+}

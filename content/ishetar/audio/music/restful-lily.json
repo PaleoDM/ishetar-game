@@ -1,0 +1,126 @@
+{
+  "id": "restful-lily",
+  "name": "The Restful Lily",
+  "tempo": 84,
+  "rowsPerBeat": 2,
+  "patternRows": 16,
+  "channels": [
+    {
+      "id": "bell",
+      "voice": "fm",
+      "ratio": 3.5,
+      "index": 1.6,
+      "volume": 0.2,
+      "gate": 0.6,
+      "envelope": {
+        "a": 0.003,
+        "d": 0.4,
+        "s": 0.2,
+        "r": 0.5
+      }
+    },
+    {
+      "id": "harp",
+      "voice": "pulse",
+      "duty": 0.25,
+      "volume": 0.14,
+      "gate": 0.5,
+      "envelope": {
+        "a": 0.004,
+        "d": 0.2,
+        "s": 0.3,
+        "r": 0.15
+      }
+    },
+    {
+      "id": "bass",
+      "voice": "triangle",
+      "volume": 0.38,
+      "gate": 0.9
+    },
+    {
+      "id": "pad",
+      "voice": "fm",
+      "ratio": 1,
+      "index": 0.8,
+      "volume": 0.11,
+      "gate": 1,
+      "envelope": {
+        "a": 0.7,
+        "d": 0.3,
+        "s": 0.8,
+        "r": 0.8
+      }
+    },
+    {
+      "id": "glamour",
+      "voice": "pulse",
+      "duty": 0.5,
+      "volume": 0.13,
+      "gate": 1,
+      "envelope": {
+        "a": 0.3,
+        "d": 0.3,
+        "s": 0.7,
+        "r": 0.6
+      },
+      "vibrato": {
+        "rate": 6.5,
+        "depth": 45,
+        "delay": 0.1
+      }
+    },
+    {
+      "id": "hats",
+      "voice": "noise",
+      "volume": 0.08
+    }
+  ],
+  "patterns": {
+    "A": {
+      "bell": "A5 . C6 . A5 . F5 . | G5 . B5 . G5 . D5 .",
+      "harp": "F3 A3 C4 A3 F3 A3 C4 A3 | G3 B3 D4 B3 G3 B3 D4 B3",
+      "bass": "F2 . . . C3 . . . | G2 . . . D3 . . .",
+      "pad": "A3 . . . . . . . | B3 . . . . . . .",
+      "hats": ". . . . h . . . | . . . . h . . ."
+    },
+    "B": {
+      "bell": "C6 . A5 . F5 . A5 . | G5 . E5 . C5 . . .",
+      "harp": "F3 A3 C4 A3 F3 A3 C4 A3 | C3 E3 G3 E3 C3 E3 G3 E3",
+      "bass": "F2 . . . A2 . . . | C3 . . . G2 . . .",
+      "pad": "C4 . . . . . . . | E4 . . . . . . .",
+      "hats": ". . . . h . . . | . . . . h . h ."
+    },
+    "A2": {
+      "bell": "C6 . D6 . C6 . A5 . | B5 . D6 . B5 . G5 .",
+      "harp": "F3 A3 C4 F4 C4 A3 F3 A3 | G3 B3 D4 G4 D4 B3 G3 B3",
+      "bass": "F2 . . . C3 . . . | G2 . . . D3 . . .",
+      "pad": "A3 . . . . . . . | B3 . . . . . . .",
+      "hats": ". . . . h . . . | . . . . h . . ."
+    },
+    "W": {
+      "bell": "A5 . C6 . A5 . F5 . | E5 . Bb5 . . . . .",
+      "harp": "F3 A3 C4 A3 F3 A3 C4 A3 | B3 D#4 F#4 D#4 B3 D#4 F#4 D#4",
+      "bass": "F2 . . . . . . . | B2 . . . . . . .",
+      "pad": "A3 . . . . . . . | D#4 . . . . . . .",
+      "glamour": "-- . . . . . . . | F#5 . . . . . . ."
+    },
+    "W2": {
+      "bell": "Gb5 . Bb5 . Gb5 . Eb5 . | F5 . . . . . -- .",
+      "harp": "Gb3 Bb3 Db4 Bb3 Gb3 Bb3 Db4 Bb3 | F3 A3 C4 A3 F3 . . .",
+      "bass": "Gb2 . . . Db3 . . . | F2 . . . . . . .",
+      "pad": "Bb3 . . . . . . . | A3 . . . . . . .",
+      "glamour": "Db5 . . . . . . . | C5 . . . . . -- ."
+    }
+  },
+  "order": [
+    "A",
+    "B",
+    "A2",
+    "W",
+    "W2",
+    "B"
+  ],
+  "loopStart": 0,
+  "loop": true
+}

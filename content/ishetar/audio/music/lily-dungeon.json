@@ -1,0 +1,122 @@
+{
+  "id": "lily-dungeon",
+  "name": "Below the Temple",
+  "tempo": 72,
+  "rowsPerBeat": 2,
+  "patternRows": 16,
+  "channels": [
+    {
+      "id": "lead",
+      "voice": "pulse",
+      "duty": 0.5,
+      "volume": 0.26,
+      "gate": 1,
+      "envelope": {
+        "a": 0.08,
+        "d": 0.3,
+        "s": 0.7,
+        "r": 0.6
+      },
+      "vibrato": {
+        "rate": 4.5,
+        "depth": 22,
+        "delay": 0.35
+      }
+    },
+    {
+      "id": "bell",
+      "voice": "fm",
+      "ratio": 2.76,
+      "index": 2.6,
+      "volume": 0.16,
+      "gate": 0.6,
+      "envelope": {
+        "a": 0.003,
+        "d": 0.5,
+        "s": 0.15,
+        "r": 0.8
+      }
+    },
+    {
+      "id": "bass",
+      "voice": "triangle",
+      "volume": 0.46,
+      "gate": 1
+    },
+    {
+      "id": "pad",
+      "voice": "fm",
+      "ratio": 1,
+      "index": 1.6,
+      "volume": 0.13,
+      "gate": 1,
+      "envelope": {
+        "a": 0.8,
+        "d": 0.4,
+        "s": 0.8,
+        "r": 1.0
+      }
+    },
+    {
+      "id": "drums",
+      "voice": "noise",
+      "volume": 0.34
+    },
+    {
+      "id": "drip",
+      "voice": "noise",
+      "volume": 0.1
+    }
+  ],
+  "patterns": {
+    "A": {
+      "lead": "-- . . . A4 . . Bb4 | A4 . . . . . -- .",
+      "bell": "-- . . . . . . . | . . . . . . D6 .",
+      "bass": "D2 . . . . . . . | . . . . . . . .",
+      "pad": "D3 . . . . . . . | Eb3 . . . . . . .",
+      "drums": "t . . . . . . . | . . . . t . . .",
+      "drip": ". . . . . . h . | . . . . . . . ."
+    },
+    "B": {
+      "lead": "-- . . . . . . . | . . . . . . . .",
+      "bell": "A5 . . . Eb6 . . . | D6 . . . G#5 . . .",
+      "bass": "D2 . . . . . . . | A2 . . . . . . .",
+      "pad": "A3 . . . Eb4 . . . | D4 . . . G#3 . . .",
+      "drums": "t . . . . . . . | . . . . . . . .",
+      "drip": "h . . . . . . . | . . . h . . . ."
+    },
+    "C": {
+      "lead": "C5 . . . D5 . F5 . | E5 . . . D5 . . .",
+      "bell": "-- . . . . . . . | A5 . . . . . . .",
+      "bass": "F2 . . . . . C3 . | Bb2 . . . . . F2 .",
+      "pad": "F3 . . . . . . . | D4 . . . . . . .",
+      "drums": "t . . . . . t . | . . . . t . . .",
+      "drip": ". . . h . . . . | . . . . . . . ."
+    },
+    "C2": {
+      "lead": "A4 . . . Bb4 . . A4 | G4 . . . F4 . . .",
+      "bell": "-- . . . . . . . | . . . . C6 . . .",
+      "bass": "Bb2 . . . A2 . . . | Gb2 . . . A2 . . .",
+      "pad": "D4 . . . . . . . | Db4 . . . A3 . . .",
+      "drums": "t . . . . . t . | . . . . t . . .",
+      "drip": ". . . . . . . . | h . . . . . . ."
+    },
+    "D": {
+      "lead": "Ab4 . . . A4 . . . | Eb5 . . . D5 . . .",
+      "bell": "-- . . . . . . . | . . . . . . . .",
+      "bass": "D2 . . D2 . . Eb2 . | D2 . . . . . . .",
+      "pad": "D3 . . . Ab3 . . . | Eb3 . . . D3 . . .",
+      "drums": "k . . . . . . . | . . . . t . t .",
+      "drip": ". . . . . . . . | . . . . . . h ."
+    }
+  },
+  "order": [
+    "A",
+    "B",
+    "C",
+    "C2",
+    "D"
+  ],
+  "loopStart": 0,
+  "loop": true
+}
