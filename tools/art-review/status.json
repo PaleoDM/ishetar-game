@@ -294,6 +294,12 @@
      "png": "tools/art-map/out/npc-th0l-map.png",
      "status": "approved",
      "note": "pass 1, D-435; not exported yet"
+    },
+    {
+     "name": "Sylvarie",
+     "png": "tools/art-map/out/npc-sylvarie-map.png",
+     "status": "approved",
+     "note": "pass 1, D-441; not exported yet"
     }
    ]
   },
