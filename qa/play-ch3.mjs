@@ -211,7 +211,7 @@ async function fight(s, name, enc, done) {
   await settled(s);
   await shot(s, '19-courtyard-reset');
   // the epilogue: Ambrosia sends the party home (Yes); Sombra leaves in Ishetar
-  await talk(s, '20-ambrosia', [11, 11], 'up', { ask: 'Shall I send you home?' });
+  await talk(s, '20-ambrosia', [11, 14], 'down', { ask: 'Shall I send you home?' });
   await s.key('Enter', { after: 600 });
   await s.advance(3500);
   await lines(s, '21-ambrosia-yes');
