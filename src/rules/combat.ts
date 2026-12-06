@@ -354,6 +354,17 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     const foe = u.side !== actor.side;
     const wasKo = u.knockedOut;
 
+    // Aegis (D-461): the next enemy ability aimed at its holder has no effect (no roll, no damage, no condition), and it is spent.
+    const aegis = foe && (ability.verb === 'damage' || ability.verb === 'debuff') ? u.conditions.find((c) => getCondition(c.id).blocksAbility) : undefined;
+    if (aegis) {
+      u.conditions = u.conditions.filter((c) => c !== aegis);
+      t.conditionsEnded.push(aegis.id);
+      t.lines.push(`${condName(aegis.id)} turns the ${outer.name} aside`, `${condName(aegis.id)} ends`);
+      if (isHero && foe) tally.targets.push({ foe: u, worked: false, affected: false });
+      targets.push(t);
+      continue;
+    }
+
     if (ability.verb === 'damage' || ability.verb === 'debuff') {
       // Wardstone: +Resilience on the target's first save of the battle (only a save the ability actually rolls).
       const wardTrait = ability.roll === 'save' ? freshGear(u, 'first-save-bonus') : undefined;

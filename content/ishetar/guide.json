@@ -83,7 +83,7 @@
       "id": "conditions",
       "title": "Conditions",
       "watch": [],
-      "stamp": "14889018acf457",
+      "stamp": "11e5bdb4fcc3a5",
       "screens": [
         [
           "- A condition lasts a number of turns, or until something breaks it.",
@@ -171,5 +171,5 @@
     "thump": "Battlefield control",
     "rooker": "Ranged and area damage"
   },
-  "heroStamp": "1e99e1a5171954"
+  "heroStamp": "1964b97f5a4821"
 }

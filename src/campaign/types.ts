@@ -189,6 +189,8 @@ export interface ConditionDef {
   endsOnAttack?: boolean;
   /** Ends the moment an ATTACK (an attack roll that hits) lands on the holder: Exposed is spent by the next attack against it. Spells do not use it up. */
   endsOnHit?: boolean;
+  /** Cancels the next enemy ability aimed at its holder, then ends (Aegis, D-461). */
+  blocksAbility?: boolean;
   /** Damage over time: `magnitude` damage at the start of the holder's turn (Poisoned). */
   dot?: boolean;
   /** Healing over time: heals `magnitude` HP at the start of the holder's turn, up to its maximum (D-358). */

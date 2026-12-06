@@ -9,5 +9,7 @@
   { "id": "snared", "name": "Snared", "kind": "debuff", "strength": "weak", "icon": "snared", "dot": true, "rooted": true, "magnitude": 2, "aiValue": 3.5, "description": "Cannot move, and takes damage at the start of each of its turns." },
   { "id": "fear", "name": "Fear", "kind": "debuff", "strength": "weak", "icon": "fear", "shifts": {"attack": -1, "defense": -1}, "magnitude": 2, "aiValue": 3, "description": "-2 Attack and -2 Defense (-1 and -1 after a passed save)." },
   { "id": "shielded", "name": "Shielded", "kind": "buff", "strength": "weak", "icon": "shielded", "shifts": {"defense": 1}, "magnitude": 2, "aiValue": 2.2, "description": "+2 Defense." },
-  { "id": "uncanny-dodge", "name": "Uncanny Dodge", "shortName": "Half dmg", "kind": "buff", "strength": "weak", "icon": "uncanny-dodge", "halvesDamage": true, "endsAtTurnStart": true, "aiValue": 3, "description": "Takes half damage until its next turn." }
+  { "id": "uncanny-dodge", "name": "Uncanny Dodge", "shortName": "Half dmg", "kind": "buff", "strength": "weak", "icon": "uncanny-dodge", "halvesDamage": true, "endsAtTurnStart": true, "aiValue": 3, "description": "Takes half damage until its next turn." },
+  {"id": "warded", "name": "Warded", "kind": "buff", "strength": "weak", "icon": "shielded", "shifts": {"resilience": 1}, "magnitude": 2, "aiValue": 2.2, "description": "+2 Resilience."},
+  {"id": "aegis", "name": "Aegis", "kind": "buff", "strength": "strong", "icon": "guarded", "blocksAbility": true, "aiValue": 4, "description": "The next enemy ability used against it has no effect."}
 ]

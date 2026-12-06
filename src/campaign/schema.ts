@@ -284,6 +284,8 @@ export const ConditionSchema = z.strictObject({
   endsOnDamage: z.boolean().optional(),
   endsOnAttack: z.boolean().optional(),
   endsOnHit: z.boolean().optional(),
+  /** Cancels the next enemy ability aimed at its holder, then ends (Aegis, D-461). A zone's tick does not use it. */
+  blocksAbility: z.boolean().optional(),
   dot: z.boolean().optional(),
   hot: z.boolean().optional(),
   rooted: z.boolean().optional(),

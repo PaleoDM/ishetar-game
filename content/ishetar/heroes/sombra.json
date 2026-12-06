@@ -1,0 +1,75 @@
+{
+  "id": "sombra",
+  "name": "Sombra",
+  "className": "Arcanist",
+  "moveType": "foot",
+  "art": "sombra-guest",
+  "poolName": "Mana",
+  "description": "The mage academy's tabaxi librarian, a guest for Chapter 3. She fights at level 5 and never levels.",
+  "growth": [
+    [
+      25,
+      18,
+      4,
+      13,
+      15,
+      6,
+      2
+    ],
+    [
+      25,
+      18,
+      4,
+      13,
+      15,
+      6,
+      2
+    ],
+    [
+      25,
+      18,
+      4,
+      13,
+      15,
+      6,
+      2
+    ],
+    [
+      25,
+      18,
+      4,
+      13,
+      15,
+      6,
+      2
+    ],
+    [
+      25,
+      18,
+      4,
+      13,
+      15,
+      6,
+      2
+    ]
+  ],
+  "learnset": [
+    {
+      "level": 1,
+      "ability": "magic-missile"
+    },
+    {
+      "level": 1,
+      "ability": "protective-ward"
+    },
+    {
+      "level": 3,
+      "ability": "lightning-storm"
+    },
+    {
+      "level": 5,
+      "ability": "aegis"
+    }
+  ],
+  "guest": true
+}

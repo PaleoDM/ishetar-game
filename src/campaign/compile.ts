@@ -372,6 +372,7 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
     if (c.endsOnDamage) def.endsOnDamage = true;
     if (c.endsOnAttack) def.endsOnAttack = true;
     if (c.endsOnHit) def.endsOnHit = true;
+    if (c.blocksAbility) def.blocksAbility = true;
     if (c.dot) def.dot = true;
     if (c.hot) {
       if (!(c.magnitude > 0)) err(`${where} magnitude`, 'a healing-over-time condition needs a magnitude above 0');
