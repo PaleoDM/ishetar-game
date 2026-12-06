@@ -13,11 +13,12 @@ const inChapter = (n: number) => setChapterSource(() => n);
 describe('one source for the level cap: the current chapter (D-275)', () => {
   it('Chapter 1 caps at 4 and Chapter 2 at 5; the manifest value is derived, never a second number', () => {
     const c = campaign();
-    expect(c.manifest.chapters!.map((ch) => ch.levelCap)).toEqual([4, 5]);
+    expect(c.manifest.chapters!.map((ch) => ch.levelCap)).toEqual([4, 5, 6]);
     expect(chapterLevelCap(c, 1)).toBe(4);
     expect(chapterLevelCap(c, 2)).toBe(5);
-    expect(chapterLevelCap(c, 9)).toBe(5); // clamped to the chapters there are
-    expect(c.manifest.levelCap).toBe(5); // the highest chapter's
+    expect(chapterLevelCap(c, 3)).toBe(6);
+    expect(chapterLevelCap(c, 9)).toBe(6); // clamped to the chapters there are
+    expect(c.manifest.levelCap).toBe(6); // the highest chapter's
     expect(levelCapNow()).toBe(4); // Chapter 1 until the card plays
     inChapter(2);
     expect(levelCapNow()).toBe(5);

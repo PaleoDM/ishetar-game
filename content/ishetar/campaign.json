@@ -6,7 +6,8 @@
   "artPack": "ishetar",
   "chapters": [
     { "label": "Chapter 1", "title": "CHAPTER 1", "levelCap": 4 },
-    { "label": "Chapter 2", "title": "CHAPTER 2", "levelCap": 5 }
+    { "label": "Chapter 2", "title": "CHAPTER 2", "levelCap": 5 },
+    { "label": "Chapter 3", "title": "CHAPTER 3", "levelCap": 6 }
   ],
   "partySize": 5,
   "guestSeats": 1,

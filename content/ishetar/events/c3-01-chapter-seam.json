@@ -1,0 +1,83 @@
+[
+  {
+    "id": "c3-card-on-load",
+    "trigger": {
+      "on": "load"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "guest_sprigg_left"
+        },
+        {
+          "chapterAtLeast": 2
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "chapterCard",
+        "chapter": 3
+      }
+    ]
+  },
+  {
+    "id": "c3-village-save-on-load",
+    "trigger": {
+      "on": "load"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "released"
+        },
+        {
+          "flag": "guest_sprigg_joined"
+        },
+        {
+          "notFlag": "guest_sprigg_left"
+        },
+        {
+          "chapterAtLeast": 2
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "if",
+        "cond": {
+          "guestHasGear": true
+        },
+        "then": [
+          {
+            "do": "say",
+            "dialogue": "c2-farewell-gear"
+          }
+        ]
+      },
+      {
+        "do": "guestLeave"
+      },
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "north-gate",
+        "facing": "down"
+      },
+      {
+        "do": "chapterCard",
+        "chapter": 3
+      }
+    ]
+  }
+]

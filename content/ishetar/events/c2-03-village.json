@@ -825,6 +825,10 @@
                 "map": "ishetar-town",
                 "spot": "north-gate",
                 "facing": "down"
+              },
+              {
+                "do": "chapterCard",
+                "chapter": 3
               }
             ]
           },
@@ -903,6 +907,10 @@
                 "map": "ishetar-town",
                 "spot": "north-gate",
                 "facing": "down"
+              },
+              {
+                "do": "chapterCard",
+                "chapter": 3
               }
             ]
           },

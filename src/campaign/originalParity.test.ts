@@ -95,7 +95,7 @@ describe('the five heroes, level 1, against heroes.json and SaveManager.ts', () 
       const orig = heroesRef[id];
       const hero = campaign().heroes[id];
       // Levels 2 to 5 follow the user's own tables since D-280 to D-286 (heroTables.test.ts); level 1 was left as it was.
-      expect(hero.growth).toHaveLength(5);
+      expect(hero.growth).toHaveLength(6); // Chapter 3 adds level 6 (D-410)
       for (let level = 1; level <= 1; level++) {
         const row = hero.growth[level - 1];
         const where = `${id} level ${level}`;

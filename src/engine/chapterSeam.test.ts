@@ -50,10 +50,11 @@ const keptFiles = [...keptByName.keys()].sort();
 const kept = (name: string): Record<string, unknown> => structuredClone(keptByName.get(name)!);
 
 describe('the chapters in the content', () => {
-  it('Ishetar has two chapters with the locked level caps (D-275, D-303)', () => {
+  it('Ishetar has three chapters with the locked level caps (D-275, D-303)', () => {
     expect(c.manifest.chapters).toEqual([
       { label: 'Chapter 1', title: 'CHAPTER 1', levelCap: 4 },
       { label: 'Chapter 2', title: 'CHAPTER 2', levelCap: 5 },
+      { label: 'Chapter 3', title: 'CHAPTER 3', levelCap: 6 },
     ]);
   });
 
@@ -61,7 +62,8 @@ describe('the chapters in the content', () => {
     const s = newGameSession(c);
     expect(chapterLabel(c, s)).toBe('Chapter 1');
     expect(chapterLabel(c, { ...s, chapter: 2 })).toBe('Chapter 2');
-    expect(chapterLabel(c, { ...s, chapter: 9 })).toBe('Chapter 2'); // clamped
+    expect(chapterLabel(c, { ...s, chapter: 3 })).toBe('Chapter 3');
+    expect(chapterLabel(c, { ...s, chapter: 9 })).toBe('Chapter 3'); // clamped
     expect(chapterLabel(compileTestCampaign('slice'), s)).toBeNull();
   });
 
@@ -73,8 +75,8 @@ describe('the chapters in the content', () => {
   it('a chapter card or condition for a chapter the manifest lacks fails to compile', () => {
     const files = testCampaignFiles('ishetar');
     const bad = (extra: unknown) => compileCampaign('ishetar', { ...files, 'events/zz-test.json': [extra] }, files['art/catalog.json']).errors.join('\n');
-    expect(bad({ id: 'zz-test', trigger: { on: 'newGame' }, actions: [{ do: 'chapterCard', chapter: 3 }] })).toContain('chapter 3 is not in the manifest');
-    expect(bad({ id: 'zz-test', trigger: { on: 'newGame' }, when: { chapterAtLeast: 3 }, actions: [{ do: 'wait', ms: 10 }] })).toContain('chapterAtLeast 3');
+    expect(bad({ id: 'zz-test', trigger: { on: 'newGame' }, actions: [{ do: 'chapterCard', chapter: 4 }] })).toContain('chapter 4 is not in the manifest');
+    expect(bad({ id: 'zz-test', trigger: { on: 'newGame' }, when: { chapterAtLeast: 4 }, actions: [{ do: 'wait', ms: 10 }] })).toContain('chapterAtLeast 4');
     expect(bad({ id: 'zz-test', trigger: { on: 'load' }, when: { chapterAtLeast: 2 }, actions: [{ do: 'chapterCard', chapter: 2 }] })).toBe('');
   });
 });
@@ -139,6 +141,63 @@ describe('the Chapter 2 card (D-303, D-381)', () => {
   });
 });
 
+describe('the Chapter 3 card (D-409)', () => {
+  const loaded = (name: string) => {
+    const st = memory();
+    st.setItem(slotKey('ishetar', 1), JSON.stringify(kept(name)));
+    const r = loadSave(st, c, 1);
+    expect(r.ok, name).toBe(true);
+    if (!r.ok) throw new Error('did not load');
+    expect(r.repairs, name).toEqual([]);
+    replaceSession(r.session);
+    return st;
+  };
+
+  it('an end-of-Chapter-2 save plays the card once when it loads, then carries on in Ishetar without Sprigg', async () => {
+    const st = loaded('v6-2026-12-06-end-of-chapter-2.json');
+    expect(session.chapter).toBe(2);
+    expect(session.guest).toBeNull();
+    log.length = 0;
+    expect(await new StoryRunner(host()).fire({ on: 'load' })).toBe(true);
+    expect(log).toEqual(['card CHAPTER 3 / Level Cap: 6']);
+    expect(session.chapter).toBe(3);
+    expect(session.position.map).toBe('ishetar-town');
+    expect(session.party.map((h) => h.level)).toEqual([5, 5, 5, 5, 5]);
+    writeSave(st, session, c, 2);
+    const again = loadSave(st, c, 2);
+    expect(again.ok && chapterLabel(c, again.session)).toBe('Chapter 3');
+    expect(findEvent({ on: 'load' }, again.ok ? again.session : undefined)).toBeNull(); // played once
+  });
+
+  it('a save made in the village before Sprigg\'s fast travel lands in Ishetar, Sprigg gone, with the card', async () => {
+    loaded('v6-2026-12-06-village-before-fast-travel.json');
+    expect(session.position.map).toBe('vegepygmy-village');
+    expect(session.guest?.id).toBe('sprigg');
+    log.length = 0;
+    expect(await new StoryRunner(host()).fire({ on: 'load' })).toBe(true);
+    expect(log).toEqual(['warp ishetar-town', 'card CHAPTER 3 / Level Cap: 6']);
+    expect(session.guest).toBeNull();
+    expect(session.flags.guest_sprigg_left).toBe(true);
+    expect(session.chapter).toBe(3);
+  });
+
+  it('a Chapter 2 save before the release plays no card on load', () => {
+    for (const name of ['v6-2026-12-04-sprigg-in-party.json']) {
+      loaded(name);
+      expect(findEvent({ on: 'load' })?.id ?? 'none', name).not.toMatch(/^c3-/);
+    }
+  });
+
+  it('Sprigg\'s farewell, on Yes, ends with the Chapter 3 card in Ishetar', async () => {
+    loaded('v6-2026-12-06-village-before-fast-travel.json');
+    log.length = 0;
+    const ran = await new StoryRunner(host()).fire({ on: 'interact', map: 'vegepygmy-village', entity: 'sprigg' });
+    expect(ran).toBe(true);
+    expect(log.slice(-2)).toEqual(['warp ishetar-town', 'card CHAPTER 3 / Level Cap: 6']);
+    expect(session.chapter).toBe(3);
+  });
+});
+
 describe('save format 6 and the kept saves (D-268)', () => {
   it('migrates a format-5 save: it is a Chapter 1 save', () => {
     const f5 = kept('v5-2026-12-03-new-game.json');
@@ -155,7 +214,7 @@ describe('save format 6 and the kept saves (D-268)', () => {
   it('clamps a chapter the campaign does not have, with a repair note', () => {
     for (const bad of [0, 7, -1, Number.NaN, 1.7]) {
       const { session: s } = sanitizeSession({ ...newGameSession(c), chapter: bad } as Session, c);
-      expect(Number.isInteger(s.chapter) && s.chapter >= 1 && s.chapter <= 2).toBe(true);
+      expect(Number.isInteger(s.chapter) && s.chapter >= 1 && s.chapter <= 3).toBe(true);
     }
     expect(sanitizeSession({ ...newGameSession(c), chapter: 2 }, c).repairs).toEqual([]);
     const missing = { ...newGameSession(c) } as Partial<Session>;
