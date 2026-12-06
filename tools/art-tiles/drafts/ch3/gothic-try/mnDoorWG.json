@@ -1,0 +1,49 @@
+{
+ "id": "mnDoorWG",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily_gothic.py (Chapter 3, a Gothic try, pass 1: an alternate, not approved)",
+ "note": "a Gothic try of the manor's front doorway under a pointed arch, its west half; an alternate to mnDoorW at the front door only, not approved (open)",
+ "palette": {
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "q": "#909AA0",
+  "r": "#B8C0C4",
+  "s": "#E0E4E4",
+  "Б": "#F4ECD4",
+  "Ж": "#DCCCA8",
+  "З": "#B0A07E",
+  "И": "#16484C",
+  "Й": "#2A7476",
+  "Ц": "#5AAAA4"
+ },
+ "variants": [
+  [
+   "ЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦ",
+   "ЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙ",
+   "ИИИИИИИИИИИИИИИИИИИИИИИИ",
+   "ЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗ",
+   "ББББББББББББББББББББББИИ",
+   "ЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖИИИЦЦ",
+   "БЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖЖИИЦЦЦЙЙ",
+   "ЖЖЖЖЖЖЖЖЖЖЖЖЖЖИИИЦЦЙЙЙsr",
+   "ЖЖЖЖЖЖЖЖЖЖЖЖИИЦЦЦЙЙssssr",
+   "ЖЖЖЖЖЖЖЖЖЖИИЦЦЙЙЙssssssr",
+   "ЖЖЖЖЖЖЖЖИИЦЦЙЙsssssssssr",
+   "ЖЖЖЖЖЖИИЦЦЙЙsssssssssssr",
+   "ЖЖЖЖИИЦЦЙЙsssssssssssssr",
+   "ЖЖЖИЦЦЙЙrssssssssssssssr",
+   "ЖИИЦЙЙLNrssssssssssssssr",
+   "ИЦЦЙLMLNrsssrqsssssssssr",
+   "ЦЙЙLMMMNrsssssrssssssssr",
+   "ЙЦЙLMMMNrssssssqsssssssr",
+   "ИЦЙLMMMNrsssssssrssrsssr",
+   "ИЦЙLMMMNrssssssssqrssssr",
+   "ИЦЙLMMMsrssssssssssssssr",
+   "ИЦЙLMsssrssssssssssssssИ",
+   "ИЦЙsssssssssssssssssssИЙ",
+   "ИЦЙrrrrrrrrrrrrrrrrrrИЙЦ"
+  ]
+ ],
+ "edges": []
+}
