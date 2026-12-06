@@ -61,10 +61,10 @@ describe('ishetar approved map sprites (D-105, D-107, D-109, D-110, D-121, D-122
 
 describe('ishetar townsfolk map sprites (D-154 to D-161, Q-24)', () => {
   it('covers the approved townsfolk and the Chapter 1 NPCs (Meris and Quetzi, Q-29), and the catalog lists only their portraits as stand-ins (Rowena\'s is final too)', () => {
-    expect([...NPC_MAP_IDS].sort()).toEqual(['baker', 'gertrude', 'guard', 'hrothgar', 'kareth', 'meris', 'pinto', 'quetzi', 'rowena', 'sombra', 'thorny', 'vegepygmy-boy', 'vegepygmy-girl', 'vegepygmy-man', 'vegepygmy-woman', 'vespa', 'villager-male', 'young-boy', 'young-girl']);
+    expect([...NPC_MAP_IDS].sort()).toEqual(['baker', 'cheeks', 'cyrena', 'gertrude', 'gorba', 'guard', 'hrothgar', 'kareth', 'meris', 'pinto', 'quetzi', 'rowena', 'sombra', 'th0l', 'thorny', 'vegepygmy-boy', 'vegepygmy-girl', 'vegepygmy-man', 'vegepygmy-woman', 'vespa', 'villager-male', 'young-boy', 'young-girl']);
     for (const id of NPC_MAP_IDS) {
       expect(chars[id].map, id).toBe(`map-${id}`);
-      expect(chars[id].placeholder, id).toEqual(['rowena', 'meris', 'sombra', 'villager-male', 'hrothgar', 'quetzi', 'vespa', 'kareth', 'pinto', 'thorny', 'vegepygmy-boy', 'vegepygmy-girl', 'vegepygmy-man', 'vegepygmy-woman'].includes(id) ? undefined : ['portrait']); // the Villager Male (Q-33) is Dalrick's Shrine prop: a map sprite only; Meris's and Sombra's hand-drawn portraits are wired (D-191), and Hrothgar's and Quetzi's hand-drawn stand-ins (2026-11-29)
+      expect(chars[id].placeholder, id).toEqual(['rowena', 'meris', 'sombra', 'villager-male', 'gorba', 'hrothgar', 'quetzi', 'vespa', 'kareth', 'pinto', 'thorny', 'vegepygmy-boy', 'vegepygmy-girl', 'vegepygmy-man', 'vegepygmy-woman'].includes(id) ? undefined : ['portrait']); // the Villager Male (Q-33) is Dalrick's Shrine prop: a map sprite only; Meris's and Sombra's hand-drawn portraits are wired (D-191), and Hrothgar's and Quetzi's hand-drawn stand-ins (2026-11-29)
     }
   });
 
@@ -119,7 +119,8 @@ describe('ishetar monster attack-scene sprites (Q-20)', () => {
   it('wires the Chapter 1 monsters (the user-approved ch1_* sprites, Q-33) and Chapter 2\'s twelve (the art agent\'s first drafts, D-379), and lists only their face (and portrait) as stand-ins', () => {
     // and the training dummies (D-240), all their own art
     const chapter2 = ['erinyes', 'ghast', 'ghoul', 'lieutenant', 'mocking-reflection', 'restless-spirit', 'shieldbearer', 'skeleton-archer', 'skeleton-soldier', 'torchbearer', 'wraith', 'zombie'];
-    expect([...MONSTER_BATTLE_IDS].sort()).toEqual(['death-dog', 'divine-wisp', 'divine-wisp-dark', ...chapter2, 'hellhound', 'imp', 'lemure', 'ogre', 'ogre-crossbow', 'ogre-mage', 'spined-devil', 'training-dummy-bow', 'training-dummy-hat', 'training-dummy-sword', 'vessan'].sort());
+    const chapter3 = ['azirssa', 'dryad', 'faerie-dragon', 'greensong', 'morgana', 'quickling', 'redcap', 'solara', 'sprite', 'sylvarie']; // the approved attack-scene sprites (D-448)
+    expect([...MONSTER_BATTLE_IDS].sort()).toEqual([...chapter3, 'death-dog', 'divine-wisp', 'divine-wisp-dark', ...chapter2, 'hellhound', 'imp', 'lemure', 'ogre', 'ogre-crossbow', 'ogre-mage', 'spined-devil', 'training-dummy-bow', 'training-dummy-hat', 'training-dummy-sword', 'vessan'].sort());
     for (const id of MONSTER_BATTLE_IDS) {
       const c = chars[id];
       expect(c.battle, id).toBe(`bat-${id}`);

@@ -1,0 +1,52 @@
+{
+ "id": "twCabinet",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily_objects.py (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "the treatment cabinet against the tower's wall: shelves of small labelled vials (blocked)",
+ "palette": {
+  "#": "#000000",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "α": "#0E1016",
+  "β": "#1C2029",
+  "γ": "#2C313D",
+  "δ": "#3E4553",
+  "ε": "#566074",
+  "ζ": "#6E7A90",
+  "Б": "#F4ECD4",
+  "З": "#B0A07E",
+  "к": "#9CE6DA",
+  "т": "#40BEBA"
+ },
+ "variants": [
+  [
+   "δδ#NNNNNNNNNNNNNNNNNN#δδ",
+   "δγ#MMMMMMMMMMMMMMMMMM#ββ",
+   "δγ#NJLJJLJJLJJLJJLJJL#ββ",
+   "δγ#NJктJктJктJктJктJкт#α",
+   "εδ#NJБтJБтJБтJБтJБтJБт#α",
+   "εδ#NJJJJJJJJJJJJJJJJL#δα",
+   "εδ#NNNNNNNNNNNNNNNNNL#δα",
+   "εδ#NJLJJLJJLJJLJJLJJL#εβ",
+   "εδ#NJβJJктJктJктJктJкт#β",
+   "εδ#NJЗJJБтJБтJБтJБтJБт#β",
+   "εδ#NJJJJJJJJJJJJJJJJL#εβ",
+   "ββ#NNNNNNNNNNNNNNNNNL#ββ",
+   "ζζ#NJLJJLJJLJJLJJLJJL#ζζ",
+   "εε#NJктJктJβJJктJктJкт#ε",
+   "εε#NJБтJБтJЗJJБтJБтJБт#ε",
+   "εε#NNNNNNNNNNNNNNNNNL#εε",
+   "εε#NMMMMMMMLLJJJJJJJL#εε",
+   "εε#NMMMMMMMLLNNNNNNNL#εε",
+   "εε#NLLLLLLLLLLLLLLLLL#εε",
+   "εε#NMMMNMMMLLMMMNMMML#εε",
+   "εε#NMMMMMMMLLMMMMMMML#εε",
+   "εε#NLLLLLLLLLLLLLLLLL#εε",
+   "εεε##################εεε",
+   "ββββββββββββββββββββββββ"
+  ]
+ ],
+ "edges": []
+}

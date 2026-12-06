@@ -189,7 +189,8 @@
     "mnPortrait1",
     "mnPortrait2",
     "mnFaceOut",
-    "mnWindowOut"
+    "mnWindowOut",
+    "mnWindowOutG"
    ],
    "rows": [
     "........................",

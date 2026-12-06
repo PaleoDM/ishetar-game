@@ -1,0 +1,45 @@
+{
+ "id": "dgGSun05",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_dungeon.py (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "the great sun inlaid in the floor, 4 x 4, cell 5 (row by row) (room 2's warm light)",
+ "palette": {
+  "P": "#F8E070",
+  "Q": "#D0A030",
+  "Γ": "#160E08",
+  "Δ": "#281C12",
+  "Λ": "#54402C",
+  "Σ": "#AE9264",
+  "Φ": "#D8BA7C",
+  "й": "#5A4214"
+ },
+ "variants": [
+  [
+   "QQQΛΛΛΛΛΛΛΛΛΛQQΛΛΛΛΛΛQQQ",
+   "QQQQΛΛΛΛΛΛΛΛΛQQQΛΛΛΛΛQQQ",
+   "QQQQQQΛΛΛΛΛΛΛΛQQQΛΛΛΛQQQ",
+   "ΛQQQQQQΛΛΛΛΛΛΛQQQQΛΛΛQQQ",
+   "ΛΛQQQQQQΛΛΛΛΛΛQQQQΛΛΛQQQ",
+   "ΛΛQQQQQQQΛΛΛΛΛQQQQQΛΛQQQ",
+   "ΛΛΛQQQQQQQΛΛΛΛQQQQQQΛQQQ",
+   "ΦΛΛΛQQQQQQQQΛΛQQQQQQΔQQQ",
+   "ΣΛΛΛΛQQQQQQQQΛΛQQQQQйййй",
+   "ΔΣΛΛΛΛQQQQQQQQΛQQйййPPPP",
+   "ΛΔΣΦΛΛΛQQQQQQQQййPPPPPPP",
+   "ΛΛΣΛΛΛΛQQQQQQQййPPPPPPPP",
+   "ΛΛΔΣΛΛΛΛQQQQQйPPPPPPPPPQ",
+   "QQΛΔΣΦΛΛΛQQQйPPPPPPPPPQQ",
+   "QQQQΔΣQQΛΛQйPPPPPPPPPQQQ",
+   "ΛQQQQΔΣQQQййPPPPPPPPQQQQ",
+   "ΛΛQQQQΔΣΦQйPPPPPPPPQQQQQ",
+   "ΛΛΛQQQQΔΣйPPPPPPPPQQQQQQ",
+   "ΛΛΛΛΛQQQΔΣPPPPPPPQQQQQQQ",
+   "ΛΛΛΛΛΛQQQΔΣΦPPPPQQQQQQQQ",
+   "ΛΛΛΛΛΛΛΔйPΔΣPPPQΓΓQQQQQQ",
+   "QQQQQQQQйPPΔΣPQQΓQQQQQQQ",
+   "QQQQQQQQйPPPΣΦQQQQQQQQQQ",
+   "QQQQQQQQйPPPΔΣQQQQQQQQQQ"
+  ]
+ ],
+ "edges": []
+}

@@ -45,11 +45,13 @@ export const FxKey = {
   slash: 'fx-slash', // 32x32 frames: melee hit
   bolt: 'fx-bolt', // 32x32 frames: single-target spell impact
   burst: 'fx-burst', // 48x48 frames: area spell impact
+  lightningStorm: 'fx-lightning-storm', // 48x48 frames: Sombra's Lightning Storm (D-461), the burst recoloured
 } as const;
 export const FX_SIZE: Record<(typeof FxKey)[keyof typeof FxKey], number> = {
   'fx-slash': 32,
   'fx-bolt': 32,
   'fx-burst': 48,
+  'fx-lightning-storm': 48,
 };
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,51 @@
+{
+ "id": "lyShed",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily_objects.py (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "the gardener's shed: slate roof, teal door, a soil sack with a faint glimmer (blocked)",
+ "palette": {
+  "#": "#000000",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "P": "#F8E070",
+  "U": "#241C18",
+  "V": "#3C4C7C",
+  "Y": "#5A70A8",
+  "d": "#58A030",
+  "k": "#C4A068",
+  "σ": "#6CAC38",
+  "τ": "#78B83E",
+  "И": "#16484C",
+  "Й": "#2A7476"
+ },
+ "variants": [
+  [
+   "ττττττττττττσσσσσσσσσσσσ",
+   "τ######################σ",
+   "#YYYYYYYYYYYYYYYYYYYYYY#",
+   "#VVYVVVVYVVVVYVVVVYVVVV#",
+   "#VVVVVVVVVVVVVVVVVVVVVV#",
+   "#VVYVVVVYVVVVYVVVVYVVVV#",
+   "#YVVVVYVVVVYVVVVYVVVVYV#",
+   "#VVVVVVVVVVVVVVVVVVVVVV#",
+   "#YVVVVYVVVVYVVVVYVVVVYV#",
+   "#VVVYVVVVYVVVVYVVVVYVVV#",
+   "#LLLLLLLLLLLLLLLLLLLLLL#",
+   "τ######################d",
+   "τ#NMMLNMMLNMMLNMMLNMML#d",
+   "τ#NMЙЙЙЙЙИNMMLNMMLNMML#d",
+   "τ#NMЙЙЙЙЙИNMMLNMMLNMML#d",
+   "τ#NMЙЙЙЙЙИNMML#####MML#d",
+   "τ#NMЙЙЙЙЙИNMM#kkkkk#ML#d",
+   "τ#NMЙЙЙЙPИNM#kUUPUUk#L#d",
+   "τ#NMЙЙЙЙЙИNM#kkUUUkL#L#d",
+   "τ#NMЙЙЙЙЙИNM#kkkkkLL#L#d",
+   "τ#NMЙЙЙЙЙИNM#kkkkkLL#L#d",
+   "τ#NMЙЙЙЙЙИNMM#kkkLL#ML#d",
+   "ττ####################dd",
+   "τττddddddddddddddddddddd"
+  ]
+ ],
+ "edges": []
+}

@@ -4,6 +4,7 @@ import { C } from '../../../src/art/palette';
 import { TILE_SIZE } from '../../../src/art/keys';
 import { Img, blank, resample, rng, sheetFromFrames, type Palette } from '../../../src/art/pixel';
 import spiritGuardiansOverlayData from './sprites/spirit-guardians-overlay.json';
+import sleetOverlayData from './sprites/sleet-overlay.json';
 
 /**
  * PLACEHOLDER ZONE OVERLAYS (D-092 method): the slice's thorn tufts (content/slice/art/overlays.ts), recoloured per zone.
@@ -68,7 +69,15 @@ export const spiritGuardiansOverlay = (): { img: Img; pal: Palette } => ({
   pal: Object.fromEntries(Object.entries(spiritGuardiansOverlayData.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)])),
 });
 
+/** SLEET'S OVERLAY (D-460, approved D-448): shards of ice from a patch of rime on each square of the cross, drawn by tools/art-fx/ch3_fx.py (first frame, one still tile). */
+export const sleetOverlay = (): { img: Img; pal: Palette } => ({
+  img: new Img(TILE_SIZE, TILE_SIZE, [...sleetOverlayData.frames['0'].join('')]),
+  pal: Object.fromEntries(Object.entries(sleetOverlayData.palette).map(([k, v]) => [k, parseInt(v.slice(1), 16)])),
+});
+
 export function generateOverlays(scene: Phaser.Scene): void {
+  const sl = sleetOverlay();
+  sheetFromFrames(scene, OverlayKey.of('sleet'), [sl.img], sl.pal, TILE_SIZE, TILE_SIZE);
   const sg = spiritGuardiansOverlay();
   sheetFromFrames(scene, OverlayKey.of('spirit-guardians'), [sg.img], sg.pal, TILE_SIZE, TILE_SIZE);
   const t = resample(thorns(), TILE_SIZE, TILE_SIZE);

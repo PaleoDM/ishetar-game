@@ -1,0 +1,46 @@
+{
+ "id": "lyWallN",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily.py (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "the low brick wall round the grounds (north edge): its cap, its face, the wild grass outside, the lawn inside (blocked)",
+ "palette": {
+  "#": "#000000",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "σ": "#6CAC38",
+  "τ": "#78B83E",
+  "Ч": "#4E241C",
+  "Щ": "#7E3C2C",
+  "Ъ": "#A8604A"
+ },
+ "variants": [
+  [
+   "ddcddddddddddcddedcddddd",
+   "dcdcddcdddddceddddcddddc",
+   "dddcddddedddddddccccdddd",
+   "dcdcceddddcddddddcdddddd",
+   "dddddeeddedddddddddddddd",
+   "########################",
+   "ЪЪЪЪЪЪЪЪЪЪЪЪЪЪЪЪЪЪЪЪЪЪЪЪ",
+   "ЧЩЩЩЩЩЧЩЩЩЩЩЧЩЩЩЩЩЧЩЩЩЩЩ",
+   "ЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧ",
+   "ЧЪЪЪЪЪЧЪЪЪЪЪЧЪЪЪЪЪЧЪЪЪЪЪ",
+   "ЧЩЩЩЩЩЧЩЩЩЩЩЧЩЩЩЩЩЧЩЩЩЩЩ",
+   "ЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧ",
+   "ЪЪЪЧЪЪЪЪЪЧЪЪЪЪЪЧЪЪЪЪЪЧЪЪ",
+   "ЩЩЩЧЩЩЩЩЩЧЩЩЩЩЩЧЩЩЩЩЩЧЩЩ",
+   "ЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧ",
+   "ЧЪЪЪЪЪЧЪЪЪЪЪЧЪЪЪЪЪЧЪЪЪЪЪ",
+   "ЧЩЩЩЩЩЧЩЩЩЩЩЧЩЩЩЩЩЧЩЩЩЩЩ",
+   "ЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧЧ",
+   "########################",
+   "dddddddddddddddddddddddd",
+   "dddddddddddddddddddddddd",
+   "ττττττττττττσσσσσσσσσσσσ",
+   "ττττττττττττσσσσσσσσσσσσ",
+   "ττττττττττττσσσσσσσσσσσσ"
+  ]
+ ],
+ "edges": []
+}

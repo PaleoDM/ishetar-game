@@ -113,6 +113,30 @@ import helmPoolBackdrop from './sprites/helm-pool-backdrop.json';
 import braidedSpearBackdrop from './sprites/braided-spear-backdrop.json';
 import hollowBackdrop from './sprites/hollow-backdrop.json';
 import greatPikeBackdrop from './sprites/great-pike-backdrop.json';
+// Chapter 3 (tools/art-map/export_ch3.py, tools/art-battle/export_ch3.py)
+import cyrenaNpc from './sprites/cyrena-map.json';
+import th0lNpc from './sprites/th0l-map.json';
+import gorbaNpc from './sprites/gorba-map.json';
+import cheeksNpc from './sprites/cheeks-map.json';
+import azirssaMon from './sprites/azirssa-map.json';
+import morganaMon from './sprites/morgana-map.json';
+import sylvarieMon from './sprites/sylvarie-map.json';
+import solaraMon from './sprites/solara-map.json';
+import redcapMon from './sprites/redcap-map.json';
+import spriteMon from './sprites/sprite-map.json';
+import dryadMon from './sprites/dryad-map.json';
+import faerieDragonMon from './sprites/faerie-dragon-map.json';
+import quicklingMon from './sprites/quickling-map.json';
+import redcapBattleSprite from './sprites/redcap-battle.json';
+import spriteBattleSprite from './sprites/sprite-battle.json';
+import dryadBattleSprite from './sprites/dryad-battle.json';
+import faerieDragonBattleSprite from './sprites/faerie-dragon-battle.json';
+import quicklingBattleSprite from './sprites/quickling-battle.json';
+import sylvarieBattleSprite from './sprites/sylvarie-battle.json';
+import solaraBattleSprite from './sprites/solara-battle.json';
+import greensongBattleSprite from './sprites/greensong-battle.json';
+import azirssaBattleSprite from './sprites/azirssa-battle.json';
+import morganaBattleSprite from './sprites/morgana-battle.json';
 
 /**
  * THE APPROVED MAP SPRITES (D-105, D-107, D-109, D-110): the real 24x24 walkers, drawn as palette-keyed
@@ -150,7 +174,7 @@ interface MapSpriteData {
 }
 
 const DATA: readonly MapSpriteData[] = [lyraMap, rookerMap, azraelMap, azraelWingedMap, thumpMap, vicasMap];
-const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, spriggMon, skeletonSoldierMon, skeletonArcherMon, zombieMon, restlessSpiritMon, mockingReflectionMon, wraithMon, shieldbearerMon, torchbearerMon, erinyesMon, sombraGuestMon, rowenaGuestMon, ogreCrossbowMon, ogreMageMon, divineWispDarkMon, vessanMon, dummySwordMon, dummyBowMon, dummyHatMon];
+const MONSTER_DATA: readonly MapSpriteData[] = [hellhoundMon, deathDogMon, divineWispMon, impMon, lemureMon, spinedDevilMon, ogreMon, grueMon, manglerMon, starSeerMon, ghoulMon, ghastMon, lieutenantMon, giantCrocodileMon, giantSnakeMon, cursedSylvariMon, cursedSolaraMon, greensongMon, azirsaHagMon, morganaHagMon, mortyMon, gargoyleMon, hyenaMon, etherealScorpionMon, invisibleStalkerMon, spriggMon, skeletonSoldierMon, skeletonArcherMon, zombieMon, restlessSpiritMon, mockingReflectionMon, wraithMon, shieldbearerMon, torchbearerMon, erinyesMon, sombraGuestMon, rowenaGuestMon, ogreCrossbowMon, ogreMageMon, divineWispDarkMon, vessanMon, dummySwordMon, dummyBowMon, dummyHatMon, azirssaMon, morganaMon, sylvarieMon, solaraMon, redcapMon, spriteMon, dryadMon, faerieDragonMon, quicklingMon];
 
 /**
  * The training dummies (D-240): their turn-strip face is the head of their own map sprite (down, frame A), not the stand-in
@@ -160,7 +184,7 @@ export const FACE_FROM_MAP: readonly string[] = ['training-dummy-sword', 'traini
 const FACE_WINDOW = { x: 4, y: 0 } as const;
 
 /** The starting town's townsfolk (D-154 to D-161, Q-24): approved NPC map sprites, drawn under the NPC art ids (`map-<id>`). */
-const NPC_DATA: readonly MapSpriteData[] = [hrothgarNpc, sombraNpc, rowenaNpc, guardNpc, bakerNpc, gertrudeNpc, youngBoyNpc, youngGirlNpc, merisNpc, quetziNpc, vespaNpc, villagerMaleNpc, pintoNpc, vegepygmyManNpc, vegepygmyWomanNpc, vegepygmyBoyNpc, vegepygmyGirlNpc, thornyNpc, karethNpc];
+const NPC_DATA: readonly MapSpriteData[] = [hrothgarNpc, sombraNpc, rowenaNpc, guardNpc, bakerNpc, gertrudeNpc, youngBoyNpc, youngGirlNpc, merisNpc, quetziNpc, vespaNpc, villagerMaleNpc, pintoNpc, vegepygmyManNpc, vegepygmyWomanNpc, vegepygmyBoyNpc, vegepygmyGirlNpc, thornyNpc, karethNpc, cyrenaNpc, th0lNpc, gorbaNpc, cheeksNpc];
 
 interface BattleSpriteData {
   id: string;
@@ -168,7 +192,7 @@ interface BattleSpriteData {
   palette: Record<string, string>;
   frames: Record<string, string[]>;
 }
-const BATTLE_DATA: readonly BattleSpriteData[] = [lemureBattle, impBattle, spinedDevilBattle, deathDogBattle, hellhoundBattle, divineWispBattle, ogreBattle, ogreCrossbowBattle, ogreMageBattle, divineWispDarkBattle, vessanBattle, dummySwordBattle, dummyBowBattle, dummyHatBattle, skeletonSoldierBattleSprite, skeletonArcherBattleSprite, zombieBattleSprite, restlessSpiritBattleSprite, mockingReflectionBattleSprite, wraithBattleSprite, shieldbearerBattleSprite, torchbearerBattleSprite, erinyesBattleSprite, ghoulBattleSprite, ghastBattleSprite, lieutenantBattleSprite];
+const BATTLE_DATA: readonly BattleSpriteData[] = [lemureBattle, impBattle, spinedDevilBattle, deathDogBattle, hellhoundBattle, divineWispBattle, ogreBattle, ogreCrossbowBattle, ogreMageBattle, divineWispDarkBattle, vessanBattle, dummySwordBattle, dummyBowBattle, dummyHatBattle, skeletonSoldierBattleSprite, skeletonArcherBattleSprite, zombieBattleSprite, restlessSpiritBattleSprite, mockingReflectionBattleSprite, wraithBattleSprite, shieldbearerBattleSprite, torchbearerBattleSprite, erinyesBattleSprite, ghoulBattleSprite, ghastBattleSprite, lieutenantBattleSprite, redcapBattleSprite, spriteBattleSprite, dryadBattleSprite, faerieDragonBattleSprite, quicklingBattleSprite, sylvarieBattleSprite, solaraBattleSprite, greensongBattleSprite, azirssaBattleSprite, morganaBattleSprite];
 
 /** The monster art ids whose attack-scene sprite is a draft from tools/art-battle (the catalog drops `placeholder` for their battle part). */
 export const MONSTER_BATTLE_IDS: readonly string[] = BATTLE_DATA.map((d) => d.id);

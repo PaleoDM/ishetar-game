@@ -1,0 +1,47 @@
+{
+ "id": "lyArchE",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_manor.py (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "the wrought iron arch in the front wall, the way out to the coast road: the gap, east (open)",
+ "palette": {
+  "#": "#000000",
+  "n": "#24282C",
+  "o": "#444C54",
+  "u": "#786658",
+  "v": "#A89480",
+  "w": "#CCBCA4",
+  "x": "#ECE0C8",
+  "Ч": "#4E241C",
+  "Щ": "#7E3C2C",
+  "Ъ": "#A8604A"
+ },
+ "variants": [
+  [
+   "wwwwwwwwwwwwwwwwwonwwwww",
+   "wwwwwwwwwwwwwwwwwonwwwww",
+   "wwwwwxwwwwwwwwwwwon#####",
+   "wwwwwwwwwwwwwwwwwon#ЪЪЪ#",
+   "wwwwwwwwwwwwwwwwwon#ЩЩЩ#",
+   "wwwwwwwwwwwwvwwwwon#ЧЧЧ#",
+   "wwwwwwwwwwwwwwwwwon#ЪЪЪ#",
+   "wwwwwwwwwwwwwwwwwon#ЩЩЩ#",
+   "wwwwwwwwwwwwwwwwwon#ЧЧЧ#",
+   "wwwwwwwwwwwwwwwwwon#ЪЧЪ#",
+   "wwwwwwwwwwwwwwwwwon#ЩЧЩ#",
+   "wwwwwwwwwwwwwwwwwon#ЧЧЧ#",
+   "wwuwwwwwwwwwwwwwwon#ЪЪЪ#",
+   "wwwwwwwwwwwwwwwwwon#ЩЩЩ#",
+   "wwwwwwwwwwwwwwwvwon#ЧЧЧ#",
+   "wwwwwwwwwwwwwwwwwon#ЪЧЪ#",
+   "wwwwwwwwwwwwwwwwwon#ЩЧЩ#",
+   "wwwwwwwwwwwwwwwwwon#ЧЧЧ#",
+   "wwwwwwwwwwwwwwwwwon#####",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwvwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwxwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww"
+  ]
+ ],
+ "edges": []
+}

@@ -1,0 +1,48 @@
+{
+ "id": "crGorgeFallLo1",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_coast.py (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "a waterfall down the gorge's wall, lower square, frame 1 of 2",
+ "palette": {
+  "#": "#000000",
+  "E": "#18408C",
+  "G": "#4C90E0",
+  "H": "#94C8F4",
+  "I": "#F0F8F8",
+  "b": "#2C5C1C",
+  "c": "#3C7C24",
+  "ξ": "#211B18",
+  "π": "#3D342D",
+  "φ": "#5A4D43",
+  "ψ": "#7A6A5C"
+ },
+ "variants": [
+  [
+   "φφψψξψξξξGHHGGGGξφπξψφφφ",
+   "φφφφξψπψξEGHHHGEξξππξψφφ",
+   "ππξξππξψξGGIGHHGξπππξφππ",
+   "πππξπξφπξGGGGIGGξππππξφπ",
+   "πππππξψπξGHHGGGGξππππξφπ",
+   "ππππξξξπξGGHHHGGξππξππξπ",
+   "ξξξξφφφξξGGIGHHGξξξφξξξξ",
+   "φφφφφφφφξEGGGIGEξφφφφφφφ",
+   "φφφφπππφξGHHGGGGξφφπφφφφ",
+   "πππππξππξGGHHHGGξπππππππ",
+   "ξξπππξξξξGGIGHHGξξξππξξξ",
+   "φφξξξccbξGGGGIGGξφcξξcbφ",
+   "φφcbcφφφξGHHGGGGξφφccφφφ",
+   "φππξbπππξEGHHHGEξππbφπππ",
+   "πππξξξξπξGGIGHHGξφππππππ",
+   "ξξξξξφξξξGGGGIGGξππξξξππ",
+   "ξξξξξξφφξGHHGGGGξξξξξξξξ",
+   "φφφφφφφφξGGHHHGGξφπφφφφφ",
+   "φφφφφφππξGGIGHHGξπξψφφφφ",
+   "ππππππππξHGIGIIEHπξφππππ",
+   "πbξψφππIHIIGHIIHIGξφξξbφ",
+   "ππcπππIHIIIHIIHIIIHφφcππ",
+   "ξξξξξHIIHIIGIIHIIIHIξξξξ",
+   "#####HIHHIHHIHHIHHIH####"
+  ]
+ ],
+ "edges": []
+}

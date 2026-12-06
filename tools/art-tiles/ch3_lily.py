@@ -1770,7 +1770,7 @@ MN_WALLS = ["mnTop"] + COLONNADE
 GREEN = ["lyLawn", "cyShade", "lyLowHedge"]
 # Inside Manor's wall faces (ch3_manor.py draws them): a wall top with a face south of it draws no end face; the
 # marble under a face gets its contact shadow
-MN_FACES = ["mnFace", "mnWindow", "mnPortrait0", "mnPortrait1", "mnPortrait2", "mnFaceOut", "mnWindowOut"]
+MN_FACES = ["mnFace", "mnWindow", "mnPortrait0", "mnPortrait1", "mnPortrait2", "mnFaceOut", "mnWindowOut", "mnWindowOutG"]
 POOL = ["cyPool0", "cySteps"]
 
 

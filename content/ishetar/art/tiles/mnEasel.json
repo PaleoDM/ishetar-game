@@ -1,0 +1,50 @@
+{
+ "id": "mnEasel",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily_objects.py (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "a painting in progress on an easel, a guest's portrait half painted; on the wood under the dining room's window, the wall's shadow baked in (blocked)",
+ "palette": {
+  "#": "#000000",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "O": "#E8BC70",
+  "S": "#FCF8E8",
+  "W": "#E8506C",
+  "Б": "#F4ECD4",
+  "З": "#B0A07E",
+  "И": "#16484C",
+  "Й": "#2A7476",
+  "Ц": "#5AAAA4"
+ },
+ "variants": [
+  [
+   "JJJJJJJJJ##ON##JJJJJJJJJ",
+   "LLLLLLLLL##ON##LLLLLLLLL",
+   "MLMLML####O##N####MLMLML",
+   "MMMMM##############LMMMM",
+   "MMMM##ИИИИИИИSSSSS##LMMM",
+   "LLLL##ИЙЙЙЙЙSSSSSS##LLLL",
+   "MMMM##ИЙЙJJJJЙSSSS##LLMM",
+   "MMMM##ИЙJJББЗSSSSS##LLMM",
+   "MMMM##ИЙJБББЗЗSSSS##LLMM",
+   "MMMM##ИЙJБJБЗЗSSSS##LLMM",
+   "MMMM##ИЙJБББЗЗSSSS##LLMM",
+   "LLLL##ИЙЙЙБWЙЗSSSS##LLLL",
+   "MMMM##ИЙЦЦЦЦЦSЗSSS##LLMM",
+   "MMMM##ИЦЦЦЦЦЦSSЗSS##LLMM",
+   "MMMM##ЦЦЦЦЦЦЦSSSЗS##LLMM",
+   "MMM###ЦЦЦЦЦЦЦSSJNNЦ##LMM",
+   "MM#OOOOOOOOOOOOOOOOOO#LM",
+   "LL#JJJJJJJJJJJJJJJJJJ#LL",
+   "MMM##O######J#####N##LLL",
+   "MM##O##LLL##J##LL##N##LM",
+   "LM##O##LLM##J##LL##N##LL",
+   "MM##O##LLM##J##LL##N##LL",
+   "M##O##LLLM##J##LLM##N##L",
+   "L##O##LLLLL###LLLL##N##L"
+  ]
+ ],
+ "edges": []
+}

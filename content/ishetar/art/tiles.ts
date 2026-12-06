@@ -4,6 +4,9 @@ import { Canvas, Img, addSheet } from '../../../src/art/pixel';
 import { registerTileKit, tilePalette, type TileArt, type TileEdgeRule, type TileKit } from '../../../src/art/tileKit';
 import { TILESET_KEY, TILE_INDEX, type TileName } from './keys';
 
+/** How many tiles a row of the plain strip holds (see generateTiles). */
+const TILESET_COLUMNS = 64;
+
 /**
  * THE ISHETAR TILESET (Shining Force II's 24x24, D-097): original drawing by tools/art-tiles (the artist's
  * Python), exported to tiles/<tile>.json and tiles/index.json. This file reads that data and
@@ -48,7 +51,11 @@ export function tileImg(name: TileName): Img {
 export function generateTiles(scene: Phaser.Scene): void {
   registerTileKit(TILE_KIT);
   const names = Object.keys(TILE_INDEX) as TileName[];
-  const c = new Canvas(TILE_SIZE * names.length, TILE_SIZE);
-  for (const n of names) c.put(tileImg(n), tilePalette(TILE_KIT.tiles[n]), TILE_INDEX[n] * TILE_SIZE, 0, `tile:${n}`);
+  // The strip wraps into rows of TILESET_COLUMNS (Chapter 3 passed 500 tiles: one row would be over 12,000 px wide, past some
+  // phones' texture limit). Frame i is still tile index i, read row by row.
+  const cols = Math.min(names.length, TILESET_COLUMNS);
+  const rows = Math.ceil(names.length / cols);
+  const c = new Canvas(TILE_SIZE * cols, TILE_SIZE * rows);
+  for (const n of names) c.put(tileImg(n), tilePalette(TILE_KIT.tiles[n]), (TILE_INDEX[n] % cols) * TILE_SIZE, Math.floor(TILE_INDEX[n] / cols) * TILE_SIZE, `tile:${n}`);
   addSheet(scene, TILESET_KEY, c, TILE_SIZE, TILE_SIZE, names.length);
 }

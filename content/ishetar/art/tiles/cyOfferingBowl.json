@@ -1,0 +1,51 @@
+{
+ "id": "cyOfferingBowl",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily_objects.py (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "the stone offering bowl beside the spring: a few coppers, nut shells (blocked)",
+ "palette": {
+  "#": "#000000",
+  "A": "#B8442C",
+  "B": "#E0703C",
+  "I": "#F0F8F8",
+  "i": "#74502C",
+  "k": "#C4A068",
+  "o": "#444C54",
+  "p": "#687078",
+  "q": "#909AA0",
+  "r": "#B8C0C4",
+  "s": "#E0E4E4",
+  "И": "#16484C",
+  "Й": "#2A7476",
+  "Ц": "#5AAAA4"
+ },
+ "variants": [
+  [
+   "ЦЙИIIIIIIIIIIIIIIIIIIИЙЦ",
+   "ЙИssssssssssssssssssssИЙ",
+   "ИssssssssssssssssssssssИ",
+   "Issssssssssssssssssssssr",
+   "Issssss##########ssssssr",
+   "Isss###ssssssssrr###sssr",
+   "Iss#sssssoooooorrqqq#rsr",
+   "Is#sssooooooooooooqqq#rr",
+   "Is#ssooooookoookoooqq#rr",
+   "Is#sspppBAppipppBipqq#rr",
+   "Is#qrrppppippBApppqqo#rr",
+   "Is#qqqrrrrrrrrrrrqooo#rr",
+   "Iss#qqqqppppppppoooo#rrr",
+   "Isss#qqqppppppppooo#rrrr",
+   "Issss####pppppp####rrrsr",
+   "Isssssrr#qpppoo#rrrrrssr",
+   "Isssssss#qpppoo#rrsssssr",
+   "Issssss##qpppoo##rsssssr",
+   "Isssss#qqqqqqqqoo#rssssr",
+   "Isssss#ppppppppoo#rrsssr",
+   "Isssss#oooooooooo#rkissr",
+   "Иssssss##########rrrirrИ",
+   "ЙИssssssrrrrrrrrrrrssrrЙ",
+   "ЦЙИrrrrrrrrrrrrrrrrrrИЙЦ"
+  ]
+ ],
+ "edges": []
+}

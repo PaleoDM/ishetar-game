@@ -1,0 +1,43 @@
+{
+ "id": "sehanine-shrine",
+ "key": "obj-sehanine-shrine",
+ "width": 24,
+ "height": 24,
+ "source": "tools/art-map/obj_sehanine_shrine.py, version A, the moon altar (approved, D-445)",
+ "note": "Sehanine's shrine, the Restful Lily's save shrine (D-411)",
+ "palette": {
+  "#": "#000000",
+  "B": "#5C9CD0",
+  "V": "#586078",
+  "W": "#F4F8FF",
+  "b": "#A8DCF8",
+  "v": "#8890A8",
+  "w": "#C8D0E0"
+ },
+ "rows": [
+  "............#...........",
+  "...........#b#..........",
+  ".......#..#bWb#..#......",
+  "......#W#..#b#..#W#.....",
+  "......#Ww#..#..#wW#.....",
+  "......#WWw#...#wWW#.....",
+  ".......#WWw###wWWv#.....",
+  ".......#vWWWwwWWv#......",
+  "........#vWWWWWv#.......",
+  ".........#vvvvv#........",
+  "........#wwWWWww#.......",
+  ".........#vwWwv#........",
+  ".........#vwWwv#........",
+  ".........#vwbwv#........",
+  ".........#vbBbv#........",
+  ".........#vwbwv#........",
+  ".........#vwWwv#........",
+  "........##vwWwv##.......",
+  "......##wwwWWWwwv##.....",
+  ".....#wwWWWWWWWWwvv#....",
+  ".....#vwwwwwwwwwvvV#....",
+  "....#wwWWWWWWWWWWwvv#...",
+  "....#VvvvvvvvvvvvvVV#...",
+  ".....###############...."
+ ]
+}

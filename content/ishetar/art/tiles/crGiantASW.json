@@ -1,0 +1,48 @@
+{
+ "id": "crGiantASW",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_coast.py (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "a giant tree A (2 wide, 3 tall), its SW square (blocked)",
+ "palette": {
+  "#": "#000000",
+  "a": "#1C3C14",
+  "b": "#2C5C1C",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "Ю": "#8A9478",
+  "э": "#161616",
+  "ю": "#2C2A2C",
+  "я": "#464244",
+  "ё": "#666064"
+ },
+ "variants": [
+  [
+   "dddddЮdddЮdёddddёddd##ээ",
+   "dddddЮdddёdяddddЮdddd#ёё",
+   "ddeddяdddЮddddddЮdddd#ёё",
+   "ddcddddddЮddddddЮdddd#ёё",
+   "dddddddddяddddddяddd#ёёё",
+   "ddddddddddddddddddd#ёёээ",
+   "dddddddddddddddddd##ёэяя",
+   "ddddddddddddddddd#ёёэяяя",
+   "dddddddddddddddd##ёэёяяя",
+   "ddddddddddddbbb#ёёэяяяээ",
+   "ddddddddbbbbbbb#ёёёяяяэя",
+   "dddddbbbbbbbbb#ёёёёяяяэя",
+   "dddbbbbbbbba##ёёёэяяёээя",
+   "ddbbb###ba##ёёёюююяёяэяё",
+   "dbbb#яёё##ёёююю###яёю#яя",
+   "bb##я#ююёёюю###aa#яюя##ё",
+   "d#яя#b##юю##aaaa#ёёю##ёю",
+   "dd##bbbb##aa####ёюю#a#ё#",
+   "dddbbbbbbbb#яяяёю##aa#ю#",
+   "dddddbbbbbbb###ю#aaaaa#a",
+   "dddddeddbbbbbbb#bbbbbbbb",
+   "dddddcddddddbbbbbbbbbbbb",
+   "dddddddddddddddddddddddd",
+   "dddddddddddddddddddddddd"
+  ]
+ ],
+ "edges": []
+}

@@ -1,0 +1,52 @@
+{
+ "id": "mnWindowOutG",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily_gothic.py (Chapter 3, a Gothic try, pass 1: an alternate, not approved) (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "a Gothic try of the manor's front window: a lancet (a tall pointed window, two lights, the glass glinting), slim buttresses either side, the window box of roses kept; an alternate to mnWindowOut, not approved (blocked)",
+ "palette": {
+  "A": "#B8442C",
+  "F": "#2464C0",
+  "G": "#4C90E0",
+  "H": "#94C8F4",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "S": "#FCF8E8",
+  "W": "#E8506C",
+  "c": "#3C7C24",
+  "Б": "#F4ECD4",
+  "Ж": "#DCCCA8",
+  "З": "#B0A07E",
+  "И": "#16484C",
+  "Й": "#2A7476",
+  "Ц": "#5AAAA4"
+ },
+ "variants": [
+  [
+   "ЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦЦ",
+   "ЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙ",
+   "ИИИИИИИИИИИИИИИИИИИИИИИИ",
+   "ЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗ",
+   "ББББББББББББББББББББББББ",
+   "ЖЖЖЖБЗЖЖЖЖЖИИЖЖЖЖЖЖБЗЖЖЖ",
+   "БЖЖЖБЗЖЖЖЖИHHИЖЖЖЖЖБЗЖЖЖ",
+   "ЖЖЖЖБЗЖЖЖИHHHFИЖЖЖЖБЗЖЖЖ",
+   "ЖЖЖЖБЗЖЖИHHHFGGИЖЖЖБЗЖЖЖ",
+   "ЖЖЖЖБЗЖЖИSHЙЙSGИЖЖЖБЗБЖЖ",
+   "ЖЖЖЖБЗЖЖИHFЙЙGFИЖЖЖБЗЖЖЖ",
+   "ЖЖЖЖБЗЖБИFGЙЙFGИЖЖЖБЗЖЖЖ",
+   "ЖЖЖБЗЗЖЖИGGЙЙGGИЖЖБЗЗЖЖЖ",
+   "ЖЖЖБЖЗЖЖИGGЙЙGGИЖЖБЖЗЖЖЖ",
+   "ЖЖЖБЖЗЖЖИGFЙЙGFИЖЖБЖЗЖЖЖ",
+   "ЖЖЖБЖЗЖЖИFGЙЙFGИЖЖБЖЗЖЖЖ",
+   "ЖЖЖБЖWЖЖИWИИИWИИЖWБЖЗЖЖЖ",
+   "ЖЖЖБЖAWcAWcAWcAWcAWЖЗЖЖЖ",
+   "ЖЖЖБЖLMMMMMMMMMMMMMЖЗЖЖЖ",
+   "ЖЖЖБЖLLLLLLLLLLLLLLЖЗЖЖЖ",
+   "ЙЙЙБЖЗЙЙЙЙЙЙЙЙЙЙЙЙБЖЗЙЙЙ",
+   "ЗЗЗБЖЗЗЗЗЗЗЗЗЗЗЗЗЗБЖЗЗЗЗ",
+   "ЗЗЗБЖЗЗЗЗЗЗЗЗЗЗЗЗЗБЖЗЗЗЗ",
+   "ИИИИИИИИИИИИИИИИИИИИИИИИ"
+  ]
+ ],
+ "edges": []
+}

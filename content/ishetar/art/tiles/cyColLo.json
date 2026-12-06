@@ -1,0 +1,118 @@
+{
+ "id": "cyColLo",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily.py (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "the white colonnade along the courtyard's north side, a column, lower: the shaft and base on the step (blocked)",
+ "palette": {
+  "#": "#000000",
+  "I": "#F0F8F8",
+  "a": "#1C3C14",
+  "b": "#2C5C1C",
+  "c": "#3C7C24",
+  "q": "#909AA0",
+  "r": "#B8C0C4",
+  "s": "#E0E4E4"
+ },
+ "variants": [
+  [
+   "cbcbabb#IsIsssrq#bbbcbbb",
+   "bcbcbcb#IsIsssrq#abbbbbb",
+   "bbbaabc#IsIsssrq#bbbbbba",
+   "bbaabbb#IsIsssrq#cabbcbb",
+   "cbbbcbc#IsIsssrq#acbbaba",
+   "bcbcbbb#IsIsssrq#abbbabb",
+   "bbcbbbb#IsIsssrq#bbbcbbb",
+   "bbabbbb#IsIsssrq#cbcbcab",
+   "ababaac#IsIsssrq#bcbcbbb",
+   "bbaaaaa#IsIsssrq#cbcbcbb",
+   "cacbcbb#IsIsssrq#aabbbcb",
+   "bcbcbbb#IsIsssrq#bbbbbbc",
+   "cbbbbbc#IsIsssrq#baacbbb",
+   "bbbbacb#Isssssrq#bacabbb",
+   "bacbbb#IIsssssssr#bbbbcb",
+   "abbbb##############bbbbc",
+   "aaaaa#IIIIIIIIIIIr#aaaaa",
+   "aaaaa#ssssssssssrq#aaaaa",
+   "aaaaa##############aaaaa",
+   "IIIIIIIIIIIIIIIIIIIIIIII",
+   "ssssssssssssssssssssssss",
+   "qqqqqqqqqqqqqqqqqqqqqqqq",
+   "rrrrrrrrrrrqrrrrrrrrrrrq",
+   "qqqqqqqqqqqqqqqqqqqqqqqq"
+  ]
+ ],
+ "edges": [
+  {
+   "side": "w",
+   "whenNot": [
+    "cyColHi",
+    "cySpanHi",
+    "cyColLo",
+    "cySpanLo",
+    "mnTop"
+   ],
+   "rows": [
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "#.......................",
+    "#.......................",
+    "#.......................",
+    "#.......................",
+    "#......................."
+   ]
+  },
+  {
+   "side": "e",
+   "whenNot": [
+    "cyColHi",
+    "cySpanHi",
+    "cyColLo",
+    "cySpanLo",
+    "mnTop"
+   ],
+   "rows": [
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    ".......................#",
+    ".......................#",
+    ".......................#",
+    ".......................#",
+    ".......................#"
+   ]
+  }
+ ]
+}

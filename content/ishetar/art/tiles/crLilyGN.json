@@ -1,0 +1,50 @@
+{
+ "id": "crLilyGN",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily_gothic.py (Chapter 3, a Gothic try, pass 1: an alternate, not approved) (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "a Gothic try of the Restful Lily as the road sees it (3 x 2), its N square: steep gables with finials, a slim spire, tall pointed windows with a glint, a pointed door; an alternate to crLilyN, not approved (blocked: walking into it enters)",
+ "palette": {
+  "#": "#000000",
+  "S": "#FCF8E8",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "δ": "#3E4553",
+  "ε": "#566074",
+  "ζ": "#6E7A90",
+  "η": "#8C98B0",
+  "Б": "#F4ECD4",
+  "З": "#B0A07E",
+  "И": "#16484C",
+  "Й": "#2A7476",
+  "Ц": "#5AAAA4"
+ },
+ "variants": [
+  [
+   "ddddeeeedd#ηε#eeddddeeee",
+   "ddddeeeedd#ηε#eeddddeeee",
+   "ddddeeeedd#ηε#eeddddeeee",
+   "ddddeeeed#ηζεδ#eddddeeee",
+   "ddddeeeed#ηζεδ#eddddeeee",
+   "ddddeeeed#ηζεδ#eddddeeee",
+   "ddddeeeedd#ηε#eeddddeeee",
+   "ddddeeeed#ηББε#eddddeeee",
+   "##########ηББε##########",
+   "ηηηηηηηηηηББББεηηηηηηηηη",
+   "ζζζζζζζζζηББББεζζζζζζζζζ",
+   "εεεεεεεεηББЙЙББεεεεεεεεη",
+   "εεεεεεεεηБЙИИЙБεεεεεεεεη",
+   "ζζζζζζζηББЙSИЙББεζζζζζζη",
+   "εεεεεεεηББЙИИЙББεεεεεεηБ",
+   "εεεεεεηБББЙЙЙЙБББεεεεεηБ",
+   "БεζζζζηББББББББББεζζζηББ",
+   "ЗεεεεηЗЗЗЗЗЗЗЗЗЗЗЗεεεηЗЗ",
+   "ЦЦЦЦЦЦЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙЙ",
+   "ИИИИИИИИИИИИИИИИИИИИИИИИ",
+   "ЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗЗ",
+   "ЙББББББББББЗЗББББББББЙББ",
+   "ИЙББББББББЗЙЙЗББББББЙИЙБ",
+   "ИИЙББББББЗЙИИЙЗББББЙИИИЙ"
+  ]
+ ],
+ "edges": []
+}

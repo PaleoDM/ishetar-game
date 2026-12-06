@@ -118,10 +118,9 @@ const layer = (...fs: Px[]): Px => (x, y) => {
 
 // ---------------------------------------------------------------- burst: an expanding fireball with smoke
 
-function fireball(cx: number, cy: number, radius: number, hollow: number, seed: number, smoke: boolean): Px {
+function fireball(cx: number, cy: number, radius: number, hollow: number, seed: number, smoke: boolean, ramp: readonly number[] = [C.fire0, C.fire1, C.fire2, C.fire3, C.fire4]): Px {
   const r = rng(seed);
   const bumps = Array.from({ length: 16 }, () => r());
-  const ramp = [C.fire0, C.fire1, C.fire2, C.fire3, C.fire4];
   return (x, y) => {
     const dx = x + 0.5 - cx;
     const dy = y + 0.5 - cy;
@@ -205,5 +204,14 @@ export function generateFx(scene: Phaser.Scene): void {
     fireball(24, 25, 15, 0, 2, false),
     layer(fireball(24, 24, 21, 6, 3, true), puffs(24, 18, 4, 3, 8)),
     withSparks(layer(puffs(24, 16, 6, 6, 14), fireball(24, 26, 9, 5, 5, false)), 7, 10, 20, 24, 22, [C.fire2, C.fire3]),
+  ]);
+
+  // Sombra's Lightning Storm (D-461): the storm's own burst, recoloured from fire to the Ice FX ramp's blue and white
+  const lightning = [C.ice0, C.ice1, C.ice2, C.ice3, C.ice4];
+  sheet(scene, FxKey.lightningStorm, [
+    fireball(24, 26, 7, 0, 1, false, lightning),
+    fireball(24, 25, 15, 0, 2, false, lightning),
+    layer(fireball(24, 24, 21, 6, 3, true, lightning), puffs(24, 18, 4, 3, 8)),
+    withSparks(layer(puffs(24, 16, 6, 6, 14), fireball(24, 26, 9, 5, 5, false, lightning)), 7, 10, 20, 24, 22, [C.ice3, C.ice4]),
   ]);
 }

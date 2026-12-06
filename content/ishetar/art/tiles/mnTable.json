@@ -1,0 +1,91 @@
+{
+ "id": "mnTable",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_manor.py (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "a round breakfast table, a cream cloth, a lily in a teal vase, a chair each side (blocked)",
+ "palette": {
+  "#": "#000000",
+  "I": "#F0F8F8",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "S": "#FCF8E8",
+  "d": "#58A030",
+  "Б": "#F4ECD4",
+  "Ж": "#DCCCA8",
+  "З": "#B0A07E",
+  "И": "#16484C",
+  "Й": "#2A7476",
+  "Ц": "#5AAAA4"
+ },
+ "variants": [
+  [
+   "MMMMMMMMMMMMMMMLNMMMMMMM",
+   "MMMMMMMMMMMMMMMLMMMMMMMN",
+   "MMMMMMMMMMMMMMMLMMMMMMMM",
+   "MMMMMMMMMMMMMMMLMMMMMMMM",
+   "M##MMMMMMMMMMMMLMMMMM##M",
+   "#NL#LLL##########LLL#NL#",
+   "#NL#LL#SSSSБSББББ#LM#NL#",
+   "#NL#L#SSSSБSISББББ#L#NL#",
+   "#NL##SSSББdБdББББББ##NL#",
+   "#NL##SSББББЦЙББББББ##NL#",
+   "#NL#SББББББЙИБББББББ#NL#",
+   "#NL##ББББББББББББББ##NL#",
+   "#ЦЦЦЦББББББББББББББЦЦЦЦ#",
+   "#ЙЙЙЙЙЖЖЖЖЖЖЖЖЖЖЖЖЙЙЙЙЙ#",
+   "#L###ЖЗЖЖЗЖЖЗЖЖЗЗЗЗ###L#",
+   "#L#L#ЖЗЖЖЗЖЖЗЖЖЗЗЗЗ#L#L#",
+   "#L#L#ЖЗЖЖЗЖЖЗЖЖЗЗЗЗ#L#L#",
+   "#L#L#ЖЗЖЖЗЖЖЗЖЖЗЗЗЗ#L#L#",
+   "#L#L#ЖЗЖЖЗЖЖЗЖЖЗЗЗЗ#L#L#",
+   "M#LL#ЙЙЙЙЙЙЙЙЙЙЙЙЙЙ#LL#L",
+   "LMLLM##############LLLML",
+   "MMMMMMLLLLLLLLLLLLLLLMMM",
+   "MMMMMMMMMMMMMMMMMMLMMMMM",
+   "LLLLLLLLLLLLLLLLLLLLLLLL"
+  ]
+ ],
+ "edges": [
+  {
+   "side": "n",
+   "when": [
+    "mnFace",
+    "mnWindow",
+    "mnPortrait0",
+    "mnPortrait1",
+    "mnPortrait2",
+    "mnFaceOut",
+    "mnWindowOut",
+    "mnTop"
+   ],
+   "rows": [
+    "JJJJJJJJJJJJJJJJJJJJJJJJ",
+    "LLLLLLLLLLLLLLLLLLLLLLLL",
+    ".L.L.L.L.L.L.L.L.L.L.L.L",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................"
+   ]
+  }
+ ]
+}

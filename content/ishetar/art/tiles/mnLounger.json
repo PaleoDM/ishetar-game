@@ -1,0 +1,51 @@
+{
+ "id": "mnLounger",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_manor.py (approved, Chapter 3: D-448, D-486, D-488, D-491, D-499)",
+ "note": "a teak lounger in the spa, a cream towel rolled on it (blocked)",
+ "palette": {
+  "#": "#000000",
+  "I": "#F0F8F8",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "N": "#C89048",
+  "S": "#FCF8E8",
+  "r": "#B8C0C4",
+  "s": "#E0E4E4",
+  "Б": "#F4ECD4",
+  "Ж": "#DCCCA8",
+  "З": "#B0A07E",
+  "И": "#16484C",
+  "Й": "#2A7476",
+  "Ц": "#5AAAA4"
+ },
+ "variants": [
+  [
+   "ЦЙИIIIIIIIIIIIIIIIIIIИЙЦ",
+   "ЙИssss############ssssИЙ",
+   "Иssss#NNNNNNNNNNNN#rsssИ",
+   "Issss#NБББББББББЖL#rrssr",
+   "Issss#NБSSSSSSББЖL#rrssr",
+   "Issss#NЙБББББЖЖЗИL#rrssr",
+   "Issss#NЙЙЙЙЙЙЙЙЙИL#rrssr",
+   "Isssr#NБББББББББЖL#rrssr",
+   "Issss#NБББББББББЖL#rrssr",
+   "Issss#NЗЗЗЗЗЗЗЗЗЗL#rrssr",
+   "Issss#NБББББББББЖL#rrssr",
+   "Issss#NБББББББББЖL#rrssr",
+   "Issss#NЙЙЙЙЙЙЙЙЙИL#rrssr",
+   "Issss#NЙЙЙЙЙЙЙЙЙИL#rrssr",
+   "Issss#NБББББББББЖL#rrssr",
+   "Issss#NБББББББББЖL#rrssr",
+   "Issss#NЙЙЙЙЙЙЙЙЙИL#rrssr",
+   "Issss#NЙЙЙЙЙЙЙЙЙИL#rrssr",
+   "Issss#NБББББББББЖL#rrssr",
+   "Issss#NБББББББББЖL#rrssr",
+   "Issss#NLLLLLLLLLLL#rrssr",
+   "Иsssss#J########J#rrrssИ",
+   "ЙИsssss#rrrrrrrr#rrrssИЙ",
+   "ЦЙИrrrrrrrrrrrrrrrrrrИЙЦ"
+  ]
+ ],
+ "edges": []
+}

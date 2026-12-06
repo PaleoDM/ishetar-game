@@ -25,7 +25,7 @@ describe('the Ishetar tile kit (the artist\'s data in art/tiles/*.json)', () => 
     const char = new Map((terrain as { char?: string; tile: string; animate?: string[] }[]).filter((t) => t.char).map((t) => [t.char as string, t]));
     const cells = townMap.rows.map((r) => [...r].map((c) => ({ id: char.get(c)!.tile, frames: char.get(c)!.animate ?? [char.get(c)!.tile] })));
     const plan = new TerrainPlan(TILE_KIT, cells);
-    expect(plan.count).toBeGreaterThan(Object.keys(TILE_KIT.tiles).length);
+    expect(plan.count).toBeGreaterThan(176); // the kit's size before Chapter 3 (the town draws only from those)
     const water = cells.flatMap((r, y) => r.map((c, x) => ({ c, x, y }))).find((v) => v.c.frames.length === 2);
     if (water) expect(plan.indexAt(water.x, water.y, 0)).not.toBe(plan.indexAt(water.x, water.y, 1));
   });
