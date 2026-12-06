@@ -1,0 +1,209 @@
+{
+  "id": "lily-inside-manor",
+  "name": "The Restful Lily: Manor",
+  "kind": "hub",
+  "music": "restful-lily",
+  "legend": {
+    "W": "mnTop",
+    "F": "mnFace",
+    "V": "mnWindow",
+    "P": "mnPortrait0",
+    "Q": "mnPortrait1",
+    "R": "mnPortrait2",
+    "O": "mnFaceOut",
+    "[": "mnDoorW",
+    "]": "mnDoorE",
+    "{": "mnDoorN",
+    "}": "mnDoorS",
+    "_": "cyMarble",
+    ",": "mnWood",
+    "r": "mnRug",
+    "t": "mnTable",
+    "a": "mnArmchairE",
+    "A": "mnArmchairW",
+    "s": "mnSofaW",
+    "m": "mnSofaM",
+    "S": "mnSofaE",
+    "T": "mnTeaTable",
+    "f": "mnFern",
+    "g": "mnFernM",
+    "i": "mnLilyTable",
+    "l": "mnLounger",
+    "~": "cyPool",
+    "-": "cySteps",
+    ".": "lyLawn",
+    "=": "lyPath",
+    "h": "lyLowHedge",
+    "b": "lyBed",
+    "o": "lyTopiaryBall",
+    "w": "lyWallW",
+    "e": "lyWallE",
+    "n": "lyWallS",
+    "(": "lyWallSW",
+    ")": "lyWallSE",
+    "x": "lyArchW",
+    "X": "lyArchE",
+    "y": "lyArchTopW",
+    "Y": "lyArchTopE",
+    "!": "mnLuggage",
+    "$": "mnDeskLedger",
+    "%": "mnEasel",
+    "Γ": "mnWindowOutG",
+    "Δ": "mnDoorWG",
+    "Θ": "mnDoorEG"
+  },
+  "rows": [
+    "WWWWWWWWWWW__WWWWWWWWWWW",
+    "WFPFQFRFWFV[]VFVFFVFFVFW",
+    "Wf,,,,,fWf,rr,,,,,,,,%fW",
+    "W,,rrr,,W,,rr,t,,t,,t,,W",
+    "W,arTrA,,,,rr,,,,,,,,,,W",
+    "W,,rrr,,,,,rr,t,,t,,t,,W",
+    "Wf!smS,,Wf,rr,,,,,,,,,fW",
+    "WWWWWW__WWW__WWWWW__WWWW",
+    "WFFFFF__FFF__FFWFF__FFFW",
+    "{rrrrrrrrrrrr__Wg_____gW",
+    "}rrrrrrrrrrrr__W_______W",
+    "W__________rr____~~~~~_W",
+    "W___i___$__rr____~~-~~_W",
+    "W__________rr__W_______W",
+    "Wg_________rr_gWgl___lgW",
+    "WWWWWWWWWWW__WWWWWWWWWWW",
+    "OOΓOOΓOOΓOOΔΘOOΓOOΓOOΓOO",
+    "w.bbb..o..h==h..o..bbb.e",
+    "w.bbb.....hyYh.....bbb.e",
+    "(nnnnnnnnnnxXnnnnnnnnnn)"
+  ],
+  "entities": [
+    {
+      "id": "lily-ledger",
+      "kind": "spot",
+      "at": {
+        "x": 8,
+        "y": 12
+      }
+    },
+    {
+      "id": "lily-luggage",
+      "kind": "spot",
+      "at": {
+        "x": 2,
+        "y": 6
+      }
+    },
+    {
+      "id": "lily-easel",
+      "kind": "spot",
+      "at": {
+        "x": 21,
+        "y": 2
+      }
+    },
+    {
+      "id": "morgana",
+      "kind": "npc",
+      "npc": "morgana",
+      "at": {
+        "x": 10,
+        "y": 11
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "chapterAtLeast": 3
+          },
+          {
+            "notFlag": "morgana_defeated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gorba",
+      "kind": "npc",
+      "npc": "gorba",
+      "at": {
+        "x": 19,
+        "y": 14
+      },
+      "facing": "left",
+      "when": {
+        "not": {
+          "flag": "all_hags_defeated"
+        }
+      }
+    },
+    {
+      "id": "spa-attendant",
+      "kind": "npc",
+      "npc": "spa-attendant",
+      "at": {
+        "x": 8,
+        "y": 11
+      },
+      "facing": "down",
+      "when": {
+        "not": {
+          "flag": "all_hags_defeated"
+        }
+      }
+    }
+  ],
+  "locations": [
+    {
+      "id": "to-lily-right-outside",
+      "at": {
+        "x": 11,
+        "y": 0
+      },
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "to-lily-courtyard",
+      "at": {
+        "x": 0,
+        "y": 9
+      },
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "to-coast-road",
+      "at": {
+        "x": 11,
+        "y": 19
+      },
+      "w": 2,
+      "h": 1
+    }
+  ],
+  "spots": {
+    "from-lily-right-outside": {
+      "x": 11,
+      "y": 1,
+      "facing": "down"
+    },
+    "from-lily-courtyard": {
+      "x": 1,
+      "y": 9,
+      "facing": "right"
+    },
+    "from-coast-road": {
+      "x": 11,
+      "y": 18,
+      "facing": "up"
+    },
+    "easel-front": {
+      "x": 21,
+      "y": 3,
+      "facing": "up"
+    },
+    "start": {
+      "x": 11,
+      "y": 1,
+      "facing": "down"
+    }
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "id": "greensong-yard",
+  "name": "Greensong's Garden",
+  "music": "hag-battle",
+  "backdrop": "field",
+  "legend": {
+    "1": "lyWallNW",
+    "n": "lyWallN",
+    "H": "lyHedge",
+    "w": "lyWallW",
+    ".": "lyLawn",
+    "T": "tmTop",
+    "t": "tmTopBroken",
+    "o": "lyTopiaryBall",
+    "B": "lyBedGold",
+    "M": "tmMirrorBrokenHi",
+    "F": "tmFaceHi",
+    "K": "tmMirrorCrackedHi",
+    "!": "tmPortrait0",
+    "$": "tmPortrait1",
+    "E": "tmFaceCrumbledHi",
+    "m": "tmMirrorBrokenLo",
+    "f": "tmFaceLo",
+    "k": "tmMirrorCrackedLo",
+    "%": "tmPortrait2",
+    "&": "tmPortrait3",
+    "C": "tmFaceCrumbledLo",
+    "b": "lyBed",
+    "*": "tmStairs0",
+    "+": "tmStairs1",
+    "_": "tmFloor",
+    "r": "tmRubble",
+    "x": "tmShards",
+    "-": "tmStairs2",
+    ":": "tmStairs3",
+    ";": "tmStar0",
+    "<": "tmStar1",
+    ">": "tmStar2",
+    "?": "tmStar3",
+    "h": "lyLowHedge",
+    "=": "lyPath",
+    "G": "lyGateE",
+    "V": "tmWindowHi",
+    "@": "tmDoor0",
+    "^": "tmDoor1",
+    "v": "tmWindowLo",
+    "`": "tmDoor2",
+    "|": "tmDoor3",
+    "R": "lyRubble",
+    "~": "lyStatue",
+    "0": "lyShed",
+    "①": "tmDoorAjar0",
+    "②": "tmDoorHalf0",
+    "③": "tmDoorOpen0",
+    "④": "tmDoorAjar1",
+    "⑤": "tmDoorHalf1",
+    "⑥": "tmDoorOpen1",
+    "⑦": "tmDoorAjar2",
+    "⑧": "tmDoorHalf2",
+    "⑨": "tmDoorOpen2",
+    "⑩": "tmDoorAjar3",
+    "⑪": "tmDoorHalf3",
+    "⑫": "tmDoorOpen3"
+  },
+  "rows": [
+    "1nnnnnnnnnnnnnnnnnnnnnnH",
+    "w.....................0H",
+    "w..TTtTTTTtTT..o.BB.o..H",
+    "w..TMFK!$MEMT..........H",
+    "w..Tmfk%&mCmT..bbbbbb..H",
+    "w..T*+_r_x__T..bbbbbb..H",
+    "w..T-:_;<_x_T..........H",
+    "w..T_x_>?__rT..o.BB.o..H",
+    "w..T__r____xT..........H",
+    "w..T_x______T.....hhhhhH",
+    "w..TtTT__TtTT.....=====G",
+    "w..EVFM③⑥MFVE....h==hhhH",
+    "w..Cvfm⑨⑫mfvCR...h==h..H",
+    "wR.....==hhhhhhhhh==h..H",
+    "w....~.=============...H",
+    "w......=============...H",
+    "w......hhh==hhhhhhhh...H",
+    "w.BBB..o.h==h.o..BBB...H",
+    "w.BBB....h==h....BBB...H",
+    "wHHHHHHHHH==HHHHHHHHHHHH"
+  ],
+  "heroStarts": [
+    {
+      "x": 21,
+      "y": 4
+    },
+    {
+      "x": 22,
+      "y": 4
+    },
+    {
+      "x": 21,
+      "y": 3
+    },
+    {
+      "x": 22,
+      "y": 3
+    },
+    {
+      "x": 21,
+      "y": 2
+    },
+    {
+      "x": 22,
+      "y": 2
+    }
+  ],
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 6
+    },
+    {
+      "hero": "azrael",
+      "level": 6
+    },
+    {
+      "hero": "lyra",
+      "level": 6
+    },
+    {
+      "hero": "thump",
+      "level": 6
+    },
+    {
+      "hero": "rooker",
+      "level": 6
+    },
+    {
+      "hero": "sombra",
+      "level": 5
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "redcap",
+      "x": 13,
+      "y": 4,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "redcap",
+      "x": 16,
+      "y": 8,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 12,
+      "y": 1,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 13,
+      "y": 8,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "greensong",
+      "x": 14,
+      "y": 10,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "redcap",
+      "x": 15,
+      "y": 11,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "dryad",
+      "x": 17,
+      "y": 9,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "dryad",
+      "x": 17,
+      "y": 11,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "dryad",
+      "x": 13,
+      "y": 12,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 16,
+      "y": 13,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "redcap",
+      "x": 19,
+      "y": 15,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 10,
+      "y": 14,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 15,
+      "y": 15,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    }
+  ]
+}

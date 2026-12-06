@@ -7,7 +7,16 @@
       "entity": "rowena-start"
     },
     "when": {
-      "chapterAtLeast": 2
+      "all": [
+        {
+          "chapterAtLeast": 2
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -24,7 +33,16 @@
       "entity": "guard-east"
     },
     "when": {
-      "chapterAtLeast": 2
+      "all": [
+        {
+          "chapterAtLeast": 2
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -41,7 +59,16 @@
       "entity": "young-boy"
     },
     "when": {
-      "chapterAtLeast": 2
+      "all": [
+        {
+          "chapterAtLeast": 2
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -58,7 +85,16 @@
       "entity": "baker"
     },
     "when": {
-      "chapterAtLeast": 2
+      "all": [
+        {
+          "chapterAtLeast": 2
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -75,7 +111,16 @@
       "entity": "gertrude-start"
     },
     "when": {
-      "chapterAtLeast": 2
+      "all": [
+        {
+          "chapterAtLeast": 2
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -114,7 +159,16 @@
       "entity": "hrothgar"
     },
     "when": {
-      "chapterAtLeast": 2
+      "all": [
+        {
+          "chapterAtLeast": 2
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {

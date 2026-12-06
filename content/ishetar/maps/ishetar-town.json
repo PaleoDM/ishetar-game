@@ -104,7 +104,17 @@
         "y": 6
       },
       "facing": "down",
-      "npc": "sombra"
+      "npc": "sombra",
+      "when": {
+        "any": [
+          {
+            "notFlag": "guest_sombra_joined"
+          },
+          {
+            "flag": "sombra_gone"
+          }
+        ]
+      }
     },
     {
       "id": "vespa",
@@ -541,10 +551,22 @@
         "y": 10
       },
       "footprint": [
-        { "dx": 1, "dy": 0 },
-        { "dx": -1, "dy": -1 },
-        { "dx": 0, "dy": -1 },
-        { "dx": 1, "dy": -1 }
+        {
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "dx": -1,
+          "dy": -1
+        },
+        {
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "dx": 1,
+          "dy": -1
+        }
       ],
       "when": {
         "all": [
@@ -772,5 +794,16 @@
       "y": 12,
       "facing": "left"
     }
-  }
+  },
+  "locations": [
+    {
+      "id": "to-coast",
+      "at": {
+        "x": 19,
+        "y": 23
+      },
+      "w": 6,
+      "h": 1
+    }
+  ]
 }

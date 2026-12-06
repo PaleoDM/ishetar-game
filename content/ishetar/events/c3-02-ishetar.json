@@ -1,0 +1,605 @@
+[
+  {
+    "id": "c3-talk-hero-vicas",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "hero-vicas-0"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-hero-vicas"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-hero-azrael",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-azrael-0"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-azrael-1"
+      }
+    ],
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-hero-azrael"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-hero-lyra",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-lyra-1"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-lyra-2"
+      }
+    ],
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-hero-lyra"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-hero-thump",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-thump-2"
+      },
+      {
+        "on": "interact",
+        "map": "ishetar-town",
+        "entity": "hero-thump-3"
+      }
+    ],
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-hero-thump"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-hero-rooker",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "hero-rooker-3"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-hero-rooker"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-gertrude-start",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "gertrude-start"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-gertrude"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "gertrude",
+          "text": "@town.gertrude.arena"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "startBattle",
+                "encounter": "training-arena"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-hrothgar",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "hrothgar"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-hrothgar"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "hrothgar",
+          "text": "@town.hrothgar.2"
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-general"
+              }
+            ]
+          },
+          {
+            "label": "Manage Equipment",
+            "then": [
+              {
+                "do": "service",
+                "service": "blacksmith"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c1-start-hrothgar-bye"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-rowena-start",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "rowena-start"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-rowena"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-young-girl",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "young-girl"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-girl"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-baker",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "baker"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-baker"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-guard-north-2",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "guard-north-2"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-guard-north"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-guard-east",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "guard-east"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-guard-east"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-young-boy",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "young-boy"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-boy"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-vespa",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "vespa"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-vespa"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-quetzi-bakery-healed",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "quetzi-bakery-healed"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-quetzi"
+      }
+    ]
+  },
+  {
+    "id": "c3-sombra-ask",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sombra-library"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "guest_sombra_joined"
+        },
+        {
+          "notFlag": "sombra_gone"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-sombra-ask"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "sombra",
+          "text": "Maybe we could see if it's still there, and if we can learn anything that might help us. Will you go with me?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "guestJoin",
+                "hero": "sombra",
+                "level": 5
+              },
+              {
+                "do": "say",
+                "dialogue": "c3-sombra-joins"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      },
+      {
+        "do": "if",
+        "cond": {
+          "notFlag": "guest_sombra_joined"
+        },
+        "then": [
+          {
+            "do": "ask",
+            "line": {
+              "speaker": "sombra",
+              "text": "@town.sombra.2"
+            },
+            "loop": true,
+            "choices": [
+              {
+                "label": "Party",
+                "then": [
+                  {
+                    "do": "service",
+                    "service": "party"
+                  }
+                ]
+              },
+              {
+                "label": "Inventory",
+                "then": [
+                  {
+                    "do": "service",
+                    "service": "inventory"
+                  }
+                ]
+              },
+              {
+                "label": "Guide",
+                "then": [
+                  {
+                    "do": "service",
+                    "service": "guide-heroes"
+                  }
+                ]
+              },
+              {
+                "label": "Relearn",
+                "then": [
+                  {
+                    "do": "service",
+                    "service": "relearner"
+                  }
+                ]
+              },
+              {
+                "label": "Close",
+                "leave": true,
+                "then": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-sombra-back",
+    "trigger": {
+      "on": "interact",
+      "map": "ishetar-town",
+      "entity": "sombra-library"
+    },
+    "when": {
+      "flag": "sombra_gone"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-sombra-exit-line"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "sombra",
+          "text": "@town.sombra.2"
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Party",
+            "then": [
+              {
+                "do": "service",
+                "service": "party"
+              }
+            ]
+          },
+          {
+            "label": "Inventory",
+            "then": [
+              {
+                "do": "service",
+                "service": "inventory"
+              }
+            ]
+          },
+          {
+            "label": "Guide",
+            "then": [
+              {
+                "do": "service",
+                "service": "guide-heroes"
+              }
+            ]
+          },
+          {
+            "label": "Relearn",
+            "then": [
+              {
+                "do": "service",
+                "service": "relearner"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-sombra-exit",
+    "trigger": {
+      "on": "enterMap",
+      "map": "ishetar-town"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "all_hags_defeated"
+        },
+        {
+          "flag": "guest_sombra_joined"
+        },
+        {
+          "notFlag": "sombra_gone"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-sombra-exit-line"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-sombra-leaves"
+      },
+      {
+        "do": "if",
+        "cond": {
+          "guestHasGear": true
+        },
+        "then": [
+          {
+            "do": "say",
+            "dialogue": "c3-sombra-gear"
+          }
+        ]
+      },
+      {
+        "do": "guestLeave"
+      },
+      {
+        "do": "setFlag",
+        "flag": "sombra_gone"
+      }
+    ]
+  },
+  {
+    "id": "c3-leave-south",
+    "trigger": {
+      "on": "enter",
+      "map": "ishetar-town",
+      "location": "to-coast"
+    },
+    "when": {
+      "flag": "guest_sombra_joined"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "coast-road",
+        "spot": "from-ishetar-town",
+        "facing": "down"
+      }
+    ]
+  }
+]

@@ -1,0 +1,351 @@
+[
+  {
+    "id": "c3-lily-arrive",
+    "lines": [
+      {
+        "text": "Pointed arches, tall spires and glittering windows. A Gothic manor stands proudly at the edge of the wood."
+      }
+    ]
+  },
+  {
+    "id": "c3-morgana-s1",
+    "lines": [
+      {
+        "speaker": "morgana",
+        "text": "Welcome to the Restful Lily, darlings. Stay as long as you like. Everyone does. And you simply must sit for a portrait when you get the chance."
+      }
+    ]
+  },
+  {
+    "id": "c3-morgana-s2",
+    "lines": [
+      {
+        "speaker": "morgana",
+        "text": "I've already started your portraits, darlings. All I need now is for you to hold very, very still."
+      }
+    ]
+  },
+  {
+    "id": "c3-spa-attendant-s1",
+    "lines": [
+      {
+        "speaker": "spa-attendant",
+        "text": "Welcome, welcome! Stay as long as you like. No one ever wants to leave the Lily. Oh, and mind your jewelry. There's a squirrel about who adores everything shiny."
+      }
+    ]
+  },
+  {
+    "id": "c3-spa-attendant-s2",
+    "lines": [
+      {
+        "speaker": "spa-attendant",
+        "text": "Oh, you're still here! Wonderful! Rooms open up all the time. Guests just... stop needing them."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-ledger-all",
+    "lines": [
+      {
+        "text": "Names fill page after page, going back years. Almost none are marked as checked out."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-luggage-all",
+    "lines": [
+      {
+        "text": "Trunks and bags, piled beside the settee. Still packed, and still tagged with their owners' names. I wonder when they're checking out."
+      }
+    ]
+  },
+  {
+    "id": "c3-cyrena-s1",
+    "lines": [
+      {
+        "speaker": "cyrena",
+        "text": "Oh my waters have seen so much. I remember a pair of sisters who first blessed the spring here! But no one has prayed at my waters in a very long time."
+      }
+    ]
+  },
+  {
+    "id": "c3-cyrena-s2",
+    "lines": [
+      {
+        "speaker": "cyrena",
+        "text": "Oh, my waters have felt their magic. Morgana's is winter: she freezes you where you stand. And Azirssa burns you, then mends her own wounds."
+      }
+    ]
+  },
+  {
+    "id": "c3-cyrena-ep",
+    "lines": [
+      {
+        "speaker": "cyrena",
+        "text": "Oh, my waters feel so light again! The sisters are home, and someone prayed at my spring this morning. Thank you, heroes."
+      }
+    ]
+  },
+  {
+    "id": "c3-ambrosia-s1",
+    "lines": [
+      {
+        "label": "Ambrosia",
+        "text": "Mmm... I'm as old as this land, young ones. I remember when the twins watched over the temple. My roots run so deep that sometimes, far below, I can still feel them stirring."
+      }
+    ]
+  },
+  {
+    "id": "c3-ambrosia-s2",
+    "lines": [
+      {
+        "label": "Ambrosia",
+        "text": "Mmm... Greensong's magic is rot and thorns, young ones. Her spores will sicken you, and her vines will hold you fast. Even my roots shrink from her."
+      }
+    ]
+  },
+  {
+    "id": "c3-ambrosia-ep",
+    "lines": [
+      {
+        "label": "Ambrosia",
+        "text": "Mmm... the land breathes easy again, young ones. I can feel the sisters' magic in my roots, warm and whole."
+      }
+    ]
+  },
+  {
+    "id": "c3-ambrosia-yes",
+    "lines": [
+      {
+        "label": "Ambrosia",
+        "text": "Then close your eyes, young ones. The roots will carry you."
+      }
+    ]
+  },
+  {
+    "id": "c3-ambrosia-no",
+    "lines": [
+      {
+        "label": "Ambrosia",
+        "text": "Take your time. The garden will wait."
+      }
+    ]
+  },
+  {
+    "id": "c3-cheeks-first",
+    "lines": [
+      {
+        "speaker": "cheeks",
+        "text": "Shiny? You have shiny? Cheeks likes shiny. Best stash in whole garden. Not telling where!"
+      }
+    ]
+  },
+  {
+    "id": "c3-cheeks-key",
+    "lines": [
+      {
+        "speaker": "cheeks",
+        "text": "Big shiny key? Sun and moon on it? ...Fine. Cheeks found it. Tried to crack it. Not a nut. Take it."
+      },
+      {
+        "text": "*Cheeks hands over the Temple Key*"
+      }
+    ]
+  },
+  {
+    "id": "c3-cheeks-s2",
+    "lines": [
+      {
+        "speaker": "cheeks",
+        "text": "Cheeks sees everything. Gardener lady buries things in her shed. Not nuts. Cheeks checked."
+      }
+    ]
+  },
+  {
+    "id": "c3-cheeks-ep",
+    "lines": [
+      {
+        "speaker": "cheeks",
+        "text": "Bad ladies gone. Cheeks gets whole garden now. All the shiny too."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-plaque-all",
+    "lines": [
+      {
+        "text": "A dedication carved into the colonnade: 'The Temple of the Restful Lily.' Someone has painted over the word 'Temple'."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-offering-bowl-all",
+    "lines": [
+      {
+        "text": "A stone offering bowl beside the spring. Coins and trinkets once filled it. Now it holds a few coppers... and a scattering of nut shells."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-dial-all",
+    "lines": [
+      {
+        "text": "A sundial carved with a sun and a crescent moon. Odd... its shadow points the same way, no matter where the sun is."
+      }
+    ]
+  },
+  {
+    "id": "c3-greensong-s1",
+    "lines": [
+      {
+        "speaker": "greensong",
+        "text": "Mind the lawns, dears, they're freshly trimmed. And do stay clear of that old ruin. It's crumbling, and simply not safe for guests."
+      }
+    ]
+  },
+  {
+    "id": "c3-greensong-s2",
+    "lines": [
+      {
+        "speaker": "greensong",
+        "text": "Such healthy guests, dears. You'd do wonders for my garden."
+      }
+    ]
+  },
+  {
+    "id": "c3-th0l-s1",
+    "lines": [
+      {
+        "speaker": "th0l",
+        "text": "I came here for a reason. I was investigating something. But I just can't remember... I try not to take the treatments, though. Something about them feels off."
+      }
+    ]
+  },
+  {
+    "id": "c3-th0l-s2",
+    "lines": [
+      {
+        "speaker": "th0l",
+        "text": "It's coming back to me. I was sent by the Peregrine Society. Because something evil is happening here."
+      }
+    ]
+  },
+  {
+    "id": "c3-saeth-s1",
+    "lines": [
+      {
+        "speaker": "saeth",
+        "text": "I came all this way to pray at the twins' temple, and the doors are sealed shut. Greensong says it isn't safe."
+      }
+    ]
+  },
+  {
+    "id": "c3-saeth-s2",
+    "lines": [
+      {
+        "speaker": "saeth",
+        "text": "Greensong won't let anyone near her potting shed. She says the soil is... special."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-statue-all",
+    "lines": [
+      {
+        "text": "A weathered statue of two women, one crowned with the sun, the other with the moon. Their faces have been smashed away."
+      }
+    ]
+  },
+  {
+    "id": "c3-doors-sealed",
+    "lines": [
+      {
+        "text": "Heavy wooden doors, sealed with a lock shaped like a sun and moon. The keyhole is empty. Tiny claw marks scratch the wood all around it, and an acorn lies on the step."
+      }
+    ]
+  },
+  {
+    "id": "c3-doors-open",
+    "lines": [
+      {
+        "text": "*The Temple Key fits the sun-and-moon lock. With a deep groan, the doors swing open.*"
+      }
+    ]
+  },
+  {
+    "id": "c3-azirssa-s1",
+    "lines": [
+      {
+        "speaker": "azirssa",
+        "text": "You look weary from the road, darlings. Come up to the tower for one of my restorative treatments. You'll feel... lighter."
+      }
+    ]
+  },
+  {
+    "id": "c3-azirssa-s2",
+    "lines": [
+      {
+        "speaker": "azirssa",
+        "text": "Still haven't tried a treatment, darlings? Pity. I've already labelled your vials."
+      }
+    ]
+  },
+  {
+    "id": "c3-morty-s1",
+    "lines": [
+      {
+        "speaker": "morty",
+        "text": "Grrr... The mistress says guests are to relax. So relax."
+      },
+      {
+        "text": "*For a moment, his eyes flash like embers.*"
+      }
+    ]
+  },
+  {
+    "id": "c3-morty-s2",
+    "lines": [
+      {
+        "speaker": "morty",
+        "text": "Grrr... The mistress says not to bite the guests. Yet."
+      },
+      {
+        "text": "*Smoke curls from between his teeth.*"
+      }
+    ]
+  },
+  {
+    "id": "c3-manservant-s1",
+    "lines": [
+      {
+        "speaker": "manservant",
+        "text": "Forgive me, I'm a bit slow today. I've served the mistresses for... years? Some mornings I can't recall my own name."
+      }
+    ]
+  },
+  {
+    "id": "c3-manservant-s2",
+    "lines": [
+      {
+        "speaker": "manservant",
+        "text": "The mistress gave me another treatment today. She says my vial is nearly full. I'm so... tired."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-brazier-all",
+    "lines": [
+      {
+        "text": "A brass brazier, burning bright. Strange... hold your hands to it, and you feel no warmth at all."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-crates-all",
+    "lines": [
+      {
+        "text": "Crates stacked against the tower wall, packed with fresh canvas and pots of paint. Enough for a hundred portraits."
+      }
+    ]
+  }
+]

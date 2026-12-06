@@ -637,6 +637,9 @@ export function compileCampaign(folderId: string, files: CampaignFiles, catalogI
       } else if (en.kind === 'object') {
         if (!en.art) err(w2, 'an object entity needs "art"');
         else if (!(en.art in art.objects)) artErr(`${w2} art`, `unknown object art "${en.art}"`);
+      } else if (en.kind === 'spot') {
+        // An invisible examine spot (Chapter 3's one-square scenery, drawn into the map's tiles): no art, only an interact trigger.
+        artId = '';
       } else {
         if (!en.art) err(w2, 'a marker entity needs "art"');
         else charArt(en.art, `${w2} art`, ['map']);

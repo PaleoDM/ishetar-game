@@ -1,0 +1,233 @@
+{
+  "id": "morgana-manor",
+  "name": "Morgana's Manor",
+  "music": "hag-battle",
+  "backdrop": "hollow",
+  "legend": {
+    "W": "mnTop",
+    "F": "mnFace",
+    "V": "mnWindow",
+    "P": "mnPortrait0",
+    "Q": "mnPortrait1",
+    "R": "mnPortrait2",
+    "O": "mnFaceOut",
+    "[": "mnDoorW",
+    "]": "mnDoorE",
+    "{": "mnDoorN",
+    "}": "mnDoorS",
+    "_": "cyMarble",
+    ",": "mnWood",
+    "r": "mnRug",
+    "t": "mnTable",
+    "a": "mnArmchairE",
+    "A": "mnArmchairW",
+    "s": "mnSofaW",
+    "m": "mnSofaM",
+    "S": "mnSofaE",
+    "T": "mnTeaTable",
+    "f": "mnFern",
+    "g": "mnFernM",
+    "i": "mnLilyTable",
+    "l": "mnLounger",
+    "~": "cyPool",
+    "-": "cySteps",
+    ".": "lyLawn",
+    "=": "lyPath",
+    "h": "lyLowHedge",
+    "b": "lyBed",
+    "o": "lyTopiaryBall",
+    "w": "lyWallW",
+    "e": "lyWallE",
+    "n": "lyWallS",
+    "(": "lyWallSW",
+    ")": "lyWallSE",
+    "x": "lyArchW",
+    "X": "lyArchE",
+    "y": "lyArchTopW",
+    "Y": "lyArchTopE",
+    "!": "mnLuggage",
+    "$": "mnDeskLedger",
+    "%": "mnEasel",
+    "Γ": "mnWindowOutG",
+    "Δ": "mnDoorWG",
+    "Θ": "mnDoorEG"
+  },
+  "rows": [
+    "WWWWWWWWWWW__WWWWWWWWWWW",
+    "WFPFQFRFWFV[]VFVFFVFFVFW",
+    "Wf,,,,,fWf,rr,,,,,,,,%fW",
+    "W,,rrr,,W,,rr,t,,t,,t,,W",
+    "W,arTrA,,,,rr,,,,,,,,,,W",
+    "W,,rrr,,,,,rr,t,,t,,t,,W",
+    "Wf!smS,,Wf,rr,,,,,,,,,fW",
+    "WWWWWW__WWW__WWWWW__WWWW",
+    "WFFFFF__FFF__FFWFF__FFFW",
+    "{rrrrrrrrrrrr__Wg_____gW",
+    "}rrrrrrrrrrrr__W_______W",
+    "W__________rr____~~~~~_W",
+    "W___i___$__rr____~~-~~_W",
+    "W__________rr__W_______W",
+    "Wg_________rr_gWgl___lgW",
+    "WWWWWWWWWWW__WWWWWWWWWWW",
+    "OOΓOOΓOOΓOOΔΘOOΓOOΓOOΓOO",
+    "w.bbb..o..h==h..o..bbb.e",
+    "w.bbb.....hyYh.....bbb.e",
+    "(nnnnnnnnnnxXnnnnnnnnnn)"
+  ],
+  "heroStarts": [
+    {
+      "x": 21,
+      "y": 5
+    },
+    {
+      "x": 22,
+      "y": 5
+    },
+    {
+      "x": 21,
+      "y": 4
+    },
+    {
+      "x": 22,
+      "y": 4
+    },
+    {
+      "x": 21,
+      "y": 3
+    },
+    {
+      "x": 22,
+      "y": 3
+    }
+  ],
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 6
+    },
+    {
+      "hero": "azrael",
+      "level": 6
+    },
+    {
+      "hero": "lyra",
+      "level": 6
+    },
+    {
+      "hero": "thump",
+      "level": 6
+    },
+    {
+      "hero": "rooker",
+      "level": 6
+    },
+    {
+      "hero": "sombra",
+      "level": 5
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "redcap",
+      "x": 13,
+      "y": 4,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "redcap",
+      "x": 14,
+      "y": 2,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 10,
+      "y": 2,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "morgana",
+      "x": 10,
+      "y": 11,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "quickling",
+      "x": 7,
+      "y": 10,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "quickling",
+      "x": 13,
+      "y": 12,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "quickling",
+      "x": 16,
+      "y": 10,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 18,
+      "y": 13,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 20,
+      "y": 13,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "redcap",
+      "x": 5,
+      "y": 4,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 3,
+      "y": 3,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "redcap",
+      "x": 11,
+      "y": 14,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 2,
+      "y": 13,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    }
+  ]
+}

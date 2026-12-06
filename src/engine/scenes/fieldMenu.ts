@@ -24,6 +24,8 @@ export interface FieldMenuHost {
   setModal(fn: ((a: string) => void) | null): void;
   /** Called before saving so the session holds the player's position. */
   syncPosition(): void;
+  /** The arcanist's Relearn screen, offered in the pause menu while Sombra is in the party (D-411: she "grants" her menu item). */
+  openRelearner?: () => Promise<void>;
 }
 
 const heroName = (h: HeroProgress) => campaign().heroes[h.id]?.name ?? h.id;
@@ -48,17 +50,22 @@ export function openPauseMenu(host: FieldMenuHost, statusOf?: string): Promise<v
       menu?.setEnabled(true);
       host.setModal(hotkey);
     };
-    const items = listOf('menu.field');
+    const base = listOf('menu.field');
+    // Sombra grants her arcanist menu item while she is in the party (D-411): Relearn, before Settings.
+    const relearn = session.guest?.id === 'sombra' && !!host.openRelearner;
+    const items = relearn ? [...base.slice(0, 3), 'Relearn', ...base.slice(3)] : base;
     menu = new Menu(scene, 164, 8, items.map((label) => ({ label })), {
       width: 84,
       onCancel: close,
       onSelect: (i) => {
         menu?.setEnabled(false);
         host.setModal(null);
-        if (i === 0) openParty(host, back);
-        else if (i === 1) openItems(host, back);
-        else if (i === 2) openGuide(host, 'both', back);
-        else if (i === 3) openSettings(host, back);
+        const at = relearn && i > 3 ? i - 1 : i; // Relearn is slot 3 when granted; the rest keep their meaning
+        if (relearn && i === 3) void host.openRelearner!().then(() => { menu?.setEnabled(true); host.setModal(hotkey); });
+        else if (at === 0) openParty(host, back);
+        else if (at === 1) openItems(host, back);
+        else if (at === 2) openGuide(host, 'both', back);
+        else if (at === 3) openSettings(host, back);
         else close();
       },
     });

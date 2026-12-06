@@ -1,0 +1,130 @@
+{
+  "id": "dungeon-room-2",
+  "name": "Solara's Sanctum",
+  "kind": "hub",
+  "music": "lily-dungeon",
+  "legend": {
+    "W": "dgGWall",
+    "c": "dgGMirrorCrackedHi",
+    "H": "dgGFaceHi",
+    "0": "dgGGreatSun0",
+    "1": "dgGGreatSun1",
+    "m": "dgGMirrorHi",
+    "s": "dgGSunHi",
+    "o": "dgGMoonHi",
+    "b": "dgGMirrorBrokenHi",
+    "2": "dgGGreatMoon0",
+    "3": "dgGGreatMoon1",
+    "C": "dgGMirrorCrackedLo",
+    "L": "dgGFaceLo",
+    "4": "dgGGreatSun2",
+    "5": "dgGGreatSun3",
+    "M": "dgGMirrorLo",
+    "S": "dgGSunLo",
+    "O": "dgGMoonLo",
+    "B": "dgGMirrorBrokenLo",
+    "6": "dgGGreatMoon2",
+    "7": "dgGGreatMoon3",
+    ".": "dgGFloor",
+    "F": "dgGDaisBrazier",
+    "D": "dgGDais",
+    "(": "dgGAltarW",
+    ")": "dgGAltarE",
+    "f": "dgGBrazier",
+    "r": "dgGRubble",
+    "^": "dgGDaisSteps",
+    "p": "dgGPillarHi",
+    "P": "dgGPillarLo",
+    "8": "dgGSun00",
+    "9": "dgGSun01",
+    "a": "dgGSun02",
+    "d": "dgGSun03",
+    "e": "dgGSun04",
+    "g": "dgGSun05",
+    "h": "dgGSun06",
+    "i": "dgGSun07",
+    "j": "dgGSun08",
+    "k": "dgGSun09",
+    "l": "dgGSun10",
+    "n": "dgGSun11",
+    "q": "dgGSun12",
+    "t": "dgGSun13",
+    "u": "dgGSun14",
+    "v": "dgGSun15",
+    "x": "dgGPillarStump",
+    "w": "dgGStairs0",
+    "y": "dgGStairs1",
+    "z": "dgGStairs2",
+    "A": "dgGStairs3"
+  },
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWW",
+    "WcHH01HmHsoHbH23HHcW",
+    "WCLL45LMLSOLBL67LLCW",
+    "W.....FDD()DDF.....W",
+    "W.....DDDDDDDD.....W",
+    "W..f..DDDDDDDD..f..W",
+    "W.r......^^........W",
+    "W..................W",
+    "W..p..p......p..p..W",
+    "W..P..P.89ad.P..P..W",
+    "W.......eghi...r...W",
+    "W.......jkln.......W",
+    "W.....p.qtuv.p..r..W",
+    "W..p..P......P..x..W",
+    "W..P.........r.....W",
+    "W..................W",
+    "W..p.r..........p..W",
+    "W..P...f....f...P..W",
+    "WWWWWWWWWwyWWWWWWWWW",
+    "WWWWWWWWWzAWWWWWWWWW"
+  ],
+  "entities": [
+    {
+      "id": "solara",
+      "kind": "npc",
+      "npc": "solara",
+      "at": {
+        "x": 9,
+        "y": 4
+      },
+      "facing": "down"
+    },
+    {
+      "id": "sylvarie-room-2",
+      "kind": "npc",
+      "npc": "sylvarie",
+      "at": {
+        "x": 10,
+        "y": 18
+      },
+      "facing": "up",
+      "when": {
+        "flag": "sylvarie_in_room_2"
+      }
+    }
+  ],
+  "locations": [
+    {
+      "id": "to-dungeon-room-1",
+      "at": {
+        "x": 9,
+        "y": 18
+      },
+      "w": 2,
+      "h": 2
+    }
+  ],
+  "spots": {
+    "from-dungeon-room-1": {
+      "x": 9,
+      "y": 17,
+      "facing": "up"
+    },
+    "start": {
+      "x": 9,
+      "y": 17,
+      "facing": "up"
+    }
+  }
+}

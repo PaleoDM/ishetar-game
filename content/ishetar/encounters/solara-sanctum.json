@@ -1,0 +1,214 @@
+{
+  "id": "solara-sanctum",
+  "name": "Solara's Sanctum",
+  "music": "lily-dungeon",
+  "backdrop": "hollow",
+  "legend": {
+    "W": "dgGWall",
+    "c": "dgGMirrorCrackedHi",
+    "H": "dgGFaceHi",
+    "0": "dgGGreatSun0",
+    "1": "dgGGreatSun1",
+    "m": "dgGMirrorHi",
+    "s": "dgGSunHi",
+    "o": "dgGMoonHi",
+    "b": "dgGMirrorBrokenHi",
+    "2": "dgGGreatMoon0",
+    "3": "dgGGreatMoon1",
+    "C": "dgGMirrorCrackedLo",
+    "L": "dgGFaceLo",
+    "4": "dgGGreatSun2",
+    "5": "dgGGreatSun3",
+    "M": "dgGMirrorLo",
+    "S": "dgGSunLo",
+    "O": "dgGMoonLo",
+    "B": "dgGMirrorBrokenLo",
+    "6": "dgGGreatMoon2",
+    "7": "dgGGreatMoon3",
+    ".": "dgGFloor",
+    "F": "dgGDaisBrazier",
+    "D": "dgGDais",
+    "(": "dgGAltarW",
+    ")": "dgGAltarE",
+    "f": "dgGBrazier",
+    "r": "dgGRubble",
+    "^": "dgGDaisSteps",
+    "p": "dgGPillarHi",
+    "P": "dgGPillarLo",
+    "8": "dgGSun00",
+    "9": "dgGSun01",
+    "a": "dgGSun02",
+    "d": "dgGSun03",
+    "e": "dgGSun04",
+    "g": "dgGSun05",
+    "h": "dgGSun06",
+    "i": "dgGSun07",
+    "j": "dgGSun08",
+    "k": "dgGSun09",
+    "l": "dgGSun10",
+    "n": "dgGSun11",
+    "q": "dgGSun12",
+    "t": "dgGSun13",
+    "u": "dgGSun14",
+    "v": "dgGSun15",
+    "x": "dgGPillarStump",
+    "w": "dgGStairs0",
+    "y": "dgGStairs1",
+    "z": "dgGStairs2",
+    "A": "dgGStairs3"
+  },
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWW",
+    "WcHH01HmHsoHbH23HHcW",
+    "WCLL45LMLSOLBL67LLCW",
+    "W.....FDD()DDF.....W",
+    "W.....DDDDDDDD.....W",
+    "W..f..DDDDDDDD..f..W",
+    "W.r......^^........W",
+    "W..................W",
+    "W..p..p......p..p..W",
+    "W..P..P.89ad.P..P..W",
+    "W.......eghi...r...W",
+    "W.......jkln.......W",
+    "W.....p.qtuv.p..r..W",
+    "W..p..P......P..x..W",
+    "W..P.........r.....W",
+    "W..................W",
+    "W..p.r..........p..W",
+    "W..P...f....f...P..W",
+    "WWWWWWWWWwyWWWWWWWWW",
+    "WWWWWWWWWzAWWWWWWWWW"
+  ],
+  "heroStarts": [
+    {
+      "x": 9,
+      "y": 16
+    },
+    {
+      "x": 8,
+      "y": 16
+    },
+    {
+      "x": 10,
+      "y": 16
+    },
+    {
+      "x": 9,
+      "y": 17
+    },
+    {
+      "x": 8,
+      "y": 17
+    },
+    {
+      "x": 10,
+      "y": 17
+    }
+  ],
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 5
+    },
+    {
+      "hero": "azrael",
+      "level": 5
+    },
+    {
+      "hero": "lyra",
+      "level": 5
+    },
+    {
+      "hero": "thump",
+      "level": 5
+    },
+    {
+      "hero": "rooker",
+      "level": 5
+    },
+    {
+      "hero": "sombra",
+      "level": 5
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "redcap",
+      "x": 2,
+      "y": 14,
+      "dropChance": 0.125
+    },
+    {
+      "monster": "sprite",
+      "x": 2,
+      "y": 12,
+      "dropChance": 0.125
+    },
+    {
+      "monster": "redcap",
+      "x": 16,
+      "y": 14,
+      "dropChance": 0.125
+    },
+    {
+      "monster": "sprite",
+      "x": 17,
+      "y": 12,
+      "dropChance": 0.125
+    },
+    {
+      "monster": "redcap",
+      "x": 5,
+      "y": 10,
+      "dropChance": 0.125
+    },
+    {
+      "monster": "redcap",
+      "x": 14,
+      "y": 10,
+      "dropChance": 0.125
+    },
+    {
+      "monster": "ch3-divine-wisp",
+      "x": 9,
+      "y": 7,
+      "dropChance": 0.125
+    },
+    {
+      "monster": "solara",
+      "x": 9,
+      "y": 4,
+      "dropChance": 0
+    },
+    {
+      "monster": "ch3-divine-wisp",
+      "x": 7,
+      "y": 4,
+      "dropChance": 0.125
+    },
+    {
+      "monster": "ch3-divine-wisp",
+      "x": 12,
+      "y": 4,
+      "dropChance": 0.125
+    },
+    {
+      "monster": "sprite",
+      "x": 10,
+      "y": 6,
+      "dropChance": 0.125
+    },
+    {
+      "monster": "sprite",
+      "x": 4,
+      "y": 6,
+      "dropChance": 0.125
+    },
+    {
+      "monster": "sprite",
+      "x": 15,
+      "y": 6,
+      "dropChance": 0.125
+    }
+  ]
+}

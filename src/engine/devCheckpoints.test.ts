@@ -46,9 +46,20 @@ describe('the checkpoints', () => {
       'c2-released',
       'c2-village-released',
       'c2-sprigg-gone',
+      'c3-ishetar',
+      'c3-coast-road',
+      'c3-lily-arrival',
+      'c3-temple-key',
+      'c3-fight-1',
+      'c3-fight-2',
+      'c3-sandbox-2',
+      'c3-fight-greensong',
+      'c3-fight-azirssa',
+      'c3-fight-morgana',
+      'c3-epilogue',
     ]);
     // the ten battles: the five Chapter 1 encounters, then Chapter 2's five fights
-    expect(c.devCheckpoints!.filter((d) => d.encounter).map((d) => d.encounter)).toEqual(['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den', 'maple-tree', 'great-pike-ambush', 'helm-faced-pool', 'braided-spear', 'breached-hollow', 'great-pike-release']);
+    expect(c.devCheckpoints!.filter((d) => d.encounter).map((d) => d.encounter)).toEqual(['south-gate', 'ogre-toll', 'oracles-shrine', 'hellhound-den', 'maple-tree', 'great-pike-ambush', 'helm-faced-pool', 'braided-spear', 'breached-hollow', 'great-pike-release', 'sylvarie-hall', 'solara-sanctum', 'greensong-yard', 'azirssa-tower', 'morgana-manor']);
   });
 
   it("each battle is at the party level in its encounter file, and the flags build up in story order", () => {

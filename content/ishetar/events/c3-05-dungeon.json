@@ -1,0 +1,309 @@
+[
+  {
+    "id": "c3-fight1-enter",
+    "trigger": {
+      "on": "enterMap",
+      "map": "dungeon-room-1"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight1_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "if",
+        "cond": {
+          "flag": "fight1_scene_seen"
+        },
+        "then": [
+          {
+            "do": "say",
+            "dialogue": "c3-fight1-retry"
+          }
+        ],
+        "else": [
+          {
+            "do": "say",
+            "dialogue": "c3-fight1-scene"
+          },
+          {
+            "do": "setFlag",
+            "flag": "fight1_scene_seen"
+          }
+        ]
+      },
+      {
+        "do": "startBattle",
+        "encounter": "sylvarie-hall"
+      }
+    ]
+  },
+  {
+    "id": "c3-fight1-scene-win",
+    "trigger": {
+      "on": "victoryScene",
+      "encounter": "sylvarie-hall"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-fight1-win"
+      }
+    ]
+  },
+  {
+    "id": "c3-fight1-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "sylvarie-hall"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "fight1_won"
+      },
+      {
+        "do": "warp",
+        "map": "dungeon-room-1",
+        "spot": "from-lily-left-outside",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c3-fight2-enter",
+    "trigger": {
+      "on": "enterMap",
+      "map": "dungeon-room-2"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "if",
+        "cond": {
+          "flag": "fight2_scene_seen"
+        },
+        "then": [
+          {
+            "do": "say",
+            "dialogue": "c3-fight1-retry"
+          }
+        ],
+        "else": [
+          {
+            "do": "say",
+            "dialogue": "c3-fight2-scene"
+          },
+          {
+            "do": "setFlag",
+            "flag": "fight2_scene_seen"
+          }
+        ]
+      },
+      {
+        "do": "startBattle",
+        "encounter": "solara-sanctum"
+      }
+    ]
+  },
+  {
+    "id": "c3-fight2-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "solara-sanctum"
+    },
+    "actions": [
+      {
+        "do": "giveRune",
+        "rune": "damage-rune"
+      },
+      {
+        "do": "say",
+        "lines": [
+          {
+            "text": "@rune.found-damage"
+          }
+        ]
+      },
+      {
+        "do": "warp",
+        "map": "dungeon-room-2",
+        "spot": "from-dungeon-room-1",
+        "facing": "up"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-sisters-1"
+      },
+      {
+        "do": "setFlag",
+        "flag": "sylvarie_in_room_2"
+      },
+      {
+        "do": "moveEntity",
+        "entity": "sylvarie-room-2",
+        "path": [
+          {
+            "x": 10,
+            "y": 17
+          },
+          {
+            "x": 10,
+            "y": 16
+          },
+          {
+            "x": 10,
+            "y": 15
+          }
+        ]
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-sisters-2"
+      },
+      {
+        "do": "setFlag",
+        "flag": "fight2_won"
+      }
+    ]
+  },
+  {
+    "id": "c3-sylvarie-again",
+    "trigger": {
+      "on": "interact",
+      "map": "dungeon-room-2",
+      "entity": "sylvarie-room-2"
+    },
+    "when": {
+      "flag": "fight2_won"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-sylvarie-again"
+      }
+    ]
+  },
+  {
+    "id": "c3-solara-again",
+    "trigger": {
+      "on": "interact",
+      "map": "dungeon-room-2",
+      "entity": "solara"
+    },
+    "when": {
+      "flag": "fight2_won"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-solara-again"
+      }
+    ]
+  },
+  {
+    "id": "c3-defeat-sylvarie-hall",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "sylvarie-hall"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "warp",
+        "map": "lily-courtyard",
+        "spot": "shrine-front",
+        "facing": "left"
+      }
+    ]
+  },
+  {
+    "id": "c3-defeat-solara-sanctum",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "solara-sanctum"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "warp",
+        "map": "lily-courtyard",
+        "spot": "shrine-front",
+        "facing": "left"
+      }
+    ]
+  },
+  {
+    "id": "c3-defeat-greensong-yard",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "greensong-yard"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "warp",
+        "map": "lily-courtyard",
+        "spot": "shrine-front",
+        "facing": "left"
+      }
+    ]
+  },
+  {
+    "id": "c3-defeat-azirssa-tower",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "azirssa-tower"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "warp",
+        "map": "lily-courtyard",
+        "spot": "shrine-front",
+        "facing": "left"
+      }
+    ]
+  },
+  {
+    "id": "c3-defeat-morgana-manor",
+    "trigger": {
+      "on": "defeat",
+      "encounter": "morgana-manor"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "warp",
+        "map": "lily-courtyard",
+        "spot": "shrine-front",
+        "facing": "left"
+      }
+    ]
+  }
+]

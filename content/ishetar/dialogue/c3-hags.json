@@ -1,0 +1,190 @@
+[
+  {
+    "id": "c3-all-hags",
+    "lines": [
+      {
+        "text": "*With all three hags defeated, everyone reconvenes in the courtyard.*"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-shed-s1",
+    "lines": [
+      {
+        "text": "A tidy potting shed. The soil in its sacks is impossibly rich and dark, and something in it glimmers faintly."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-shed-s2",
+    "lines": [
+      {
+        "text": "The soil is full of bone meal and ash. Buried in it is a human heart, still faintly beating, with pale roots grown all through it. This must be Greensong's talisman."
+      }
+    ]
+  },
+  {
+    "id": "c3-greensong-fight",
+    "lines": [
+      {
+        "text": "The soil is full of bone meal and ash. Buried in it is a human heart, still faintly beating, with pale roots grown all through it. This must be Greensong's talisman."
+      },
+      {
+        "speaker": "greensong",
+        "text": "So you've been digging in my garden, dears. Good. It needs fresh compost."
+      },
+      {
+        "text": "Roll for Initiative!"
+      }
+    ]
+  },
+  {
+    "id": "c3-greensong-defeat",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "That's for every guest she put in the ground."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Fresh compost, she said. Gatekeeper take her."
+      },
+      {
+        "speaker": "lyra",
+        "text": "We'll give them proper graves. Every last one."
+      },
+      {
+        "speaker": "thump",
+        "text": "The ground is quiet now. The spirits beneath it can finally rest."
+      },
+      {
+        "speaker": "rooker",
+        "text": "I'm never trusting a well-kept lawn again."
+      },
+      {
+        "speaker": "sombra",
+        "text": "Fueling a glamour with a stolen heart. Fascinating, and utterly vile."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-cabinet-s1",
+    "lines": [
+      {
+        "text": "A cabinet of small glass vials, each labelled with a guest's name. Most glow faintly. A few have gone dark. One drawer sits slightly ajar."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-cabinet-s2",
+    "lines": [
+      {
+        "text": "In the drawer sits one large vial, swirling with a sickly glow. Tiny faces press against the glass from inside, their mouths open in silent screams. This must be Azirssa's talisman."
+      }
+    ]
+  },
+  {
+    "id": "c3-azirssa-fight",
+    "lines": [
+      {
+        "text": "In the drawer sits one large vial, swirling with a sickly glow. Tiny faces press against the glass from inside, their mouths open in silent screams. This must be Azirssa's talisman."
+      },
+      {
+        "speaker": "azirssa",
+        "text": "Clever darlings. No matter. I'll bottle what's left of you myself."
+      },
+      {
+        "text": "Roll for Initiative!"
+      }
+    ]
+  },
+  {
+    "id": "c3-azirssa-defeat",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "No more treatments. Not for anyone."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Restorative treatment, huh? I feel great."
+      },
+      {
+        "speaker": "lyra",
+        "text": "She called that healing. That's the part I can't forgive."
+      },
+      {
+        "speaker": "thump",
+        "text": "The voices in the vial have gone quiet. They're free."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Fire and healing in one witch. The Red Mantle will never believe this."
+      },
+      {
+        "speaker": "sombra",
+        "text": "A brazier with no warmth, and a healer who only took. It all fits now."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-easel-s1",
+    "lines": [
+      {
+        "text": "An unfinished portrait on an easel. The face is still blank, but the paint is fresh. Odd... the canvas is faintly warm to the touch."
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-easel-s2",
+    "lines": [
+      {
+        "text": "Up close, the canvas isn't canvas at all. It's human skin, stretched tight and stitched at the edges. This must be Morgana's talisman."
+      }
+    ]
+  },
+  {
+    "id": "c3-morgana-fight",
+    "lines": [
+      {
+        "text": "Up close, the canvas isn't canvas at all. It's human skin, stretched tight and stitched at the edges. This must be Morgana's talisman."
+      },
+      {
+        "speaker": "morgana",
+        "text": "You found my canvas? Then hold still, darlings. I'll finish your portraits in ice."
+      },
+      {
+        "text": "Roll for Initiative!"
+      }
+    ]
+  },
+  {
+    "id": "c3-morgana-defeat",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "Nobody else sits for her. Ever."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Hold still, she said. Look who's not moving now."
+      },
+      {
+        "speaker": "lyra",
+        "text": "So many faces. By the Sunrise, we'll learn every one of their names."
+      },
+      {
+        "speaker": "thump",
+        "text": "The portraits... the spirits trapped in them are slipping free."
+      },
+      {
+        "speaker": "rooker",
+        "text": "For the record, I was never sitting for that portrait."
+      },
+      {
+        "speaker": "sombra",
+        "text": "Each hag fed on the guests in her own way. Morgana just made it look beautiful."
+      }
+    ]
+  }
+]

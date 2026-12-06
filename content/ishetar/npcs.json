@@ -191,5 +191,73 @@
     "name": "Kareth Varn",
     "art": "kareth",
     "description": "Once the Vale's Oathwarden, staked on a pike by Zariel."
+  },
+  {
+    "id": "cyrena",
+    "name": "Cyrena",
+    "art": "cyrena"
+  },
+  {
+    "id": "th0l",
+    "name": "Th0l",
+    "art": "th0l"
+  },
+  {
+    "id": "gorba",
+    "name": "Gorba",
+    "art": "gorba",
+    "services": [
+      "blacksmith"
+    ]
+  },
+  {
+    "id": "cheeks",
+    "name": "Cheeks",
+    "art": "cheeks"
+  },
+  {
+    "id": "saeth",
+    "name": "Saeth",
+    "art": "villager-male"
+  },
+  {
+    "id": "spa-attendant",
+    "name": "Spa Attendant",
+    "art": "baker"
+  },
+  {
+    "id": "manservant",
+    "name": "Manservant",
+    "art": "villager-male"
+  },
+  {
+    "id": "morty",
+    "name": "Morty",
+    "art": "morty"
+  },
+  {
+    "id": "greensong",
+    "name": "Greensong",
+    "art": "greensong"
+  },
+  {
+    "id": "azirssa",
+    "name": "Azirssa",
+    "art": "azirssa"
+  },
+  {
+    "id": "morgana",
+    "name": "Morgana",
+    "art": "morgana"
+  },
+  {
+    "id": "sylvarie",
+    "name": "Sylvarie",
+    "art": "sylvarie"
+  },
+  {
+    "id": "solara",
+    "name": "Solara",
+    "art": "solara"
   }
 ]

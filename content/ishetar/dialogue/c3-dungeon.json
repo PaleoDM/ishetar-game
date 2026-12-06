@@ -1,0 +1,214 @@
+[
+  {
+    "id": "c3-fight1-scene",
+    "lines": [
+      {
+        "speaker": "sylvarie",
+        "text": "Guests? Down here? Oh no, no, no. You should be upstairs, resting. Everyone rests at the Lily."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Those are the Moonweaver's vestments. She's one of the sisters from the statue!"
+      },
+      {
+        "speaker": "sylvarie",
+        "text": "There is no temple. There is only the Lily. Go back up and rest, darlings."
+      },
+      {
+        "speaker": "sombra",
+        "text": "Look at her eyes. Someone has put a powerful enchantment on her. This is the strange magic I was reading about."
+      },
+      {
+        "speaker": "sylvarie",
+        "text": "Please... I am Sylvarie, priestess of the Moonweaver. They took our temple. My sister... help her... help me..."
+      },
+      {
+        "speaker": "thump",
+        "text": "She's still in there, fighting it. Whatever holds her is wrapped around her spirit, not part of it."
+      },
+      {
+        "speaker": "sylvarie",
+        "text": "Shh. Hush now. Lie down, close your eyes, and stay. Stay forever."
+      },
+      {
+        "speaker": "rooker",
+        "text": "Whoever's pulling her strings is good. Really good. I hate that I'm impressed."
+      },
+      {
+        "speaker": "sylvarie",
+        "text": "You won't rest? Then the Lily will put you to rest."
+      },
+      {
+        "speaker": "vicas",
+        "text": "Listen up. Nobody kills her. We knock her down and break whatever's got hold of her."
+      },
+      {
+        "speaker": "sylvarie",
+        "text": "Yes... break it. Hurry, before it pulls me under again."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Go easy on the priestess, got it. Her friends, though? Fair game."
+      },
+      {
+        "text": "Roll for Initiative!"
+      }
+    ]
+  },
+  {
+    "id": "c3-fight1-retry",
+    "lines": [
+      {
+        "text": "Roll for Initiative!"
+      }
+    ]
+  },
+  {
+    "id": "c3-fight1-win",
+    "lines": [
+      {
+        "speaker": "sylvarie",
+        "text": "Oh...I'm myself again. Oh what a terrible ordeal. And Solara. Oh please heroes, you MUST help Solara"
+      },
+      {
+        "text": "*Sylvarie collapses to the floor, unconscious.*"
+      }
+    ]
+  },
+  {
+    "id": "c3-fight2-scene",
+    "lines": [
+      {
+        "speaker": "solara",
+        "text": "Turn back. The mistresses don't allow guests down here."
+      },
+      {
+        "speaker": "rooker",
+        "text": "The mistresses? You mean our hostesses upstairs?"
+      },
+      {
+        "speaker": "solara",
+        "text": "Hags! The lot of them. And they stole our temple."
+      },
+      {
+        "speaker": "sombra",
+        "text": "Hags. That would explain a great deal."
+      },
+      {
+        "speaker": "solara",
+        "text": "No... no. The mistresses are kind. They let everyone rest. Rest forever."
+      },
+      {
+        "speaker": "thump",
+        "text": "The portraits. The vials. The fire with no warmth. It all comes back to them."
+      },
+      {
+        "speaker": "solara",
+        "text": "They feed on this place. On us. On every guest who stays."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Then every guest upstairs is in danger."
+      },
+      {
+        "speaker": "solara",
+        "text": "Why fight it? Stay and rest. It doesn't hurt for long."
+      },
+      {
+        "speaker": "vicas",
+        "text": "We're not staying, and neither are you."
+      },
+      {
+        "speaker": "solara",
+        "text": "Then free me. Help us. We can still make this right."
+      },
+      {
+        "speaker": "azrael",
+        "text": "You heard the lady. Weapons out."
+      },
+      {
+        "text": "Roll for Initiative!"
+      }
+    ]
+  },
+  {
+    "id": "c3-sisters-1",
+    "lines": [
+      {
+        "speaker": "solara",
+        "text": "It's gone... I'm myself again. Sylvarie? Where's my sister?"
+      }
+    ]
+  },
+  {
+    "id": "c3-sisters-2",
+    "lines": [
+      {
+        "speaker": "sylvarie",
+        "text": "Here, Solara. They freed me too."
+      },
+      {
+        "speaker": "lyra",
+        "text": "Dawnfather be praised. You're both safe."
+      },
+      {
+        "speaker": "solara",
+        "text": "Thanks to you. But the hags still hold the Lily."
+      },
+      {
+        "speaker": "azrael",
+        "text": "Not for long. Let's go up there and finish them."
+      },
+      {
+        "speaker": "sylvarie",
+        "text": "You can't. Each hag keeps a talisman that fuels her glamour. While she has it, no blade or spell can touch her."
+      },
+      {
+        "speaker": "sombra",
+        "text": "So the talismans are the real source of their power."
+      },
+      {
+        "speaker": "rooker",
+        "text": "So where are these talismans?"
+      },
+      {
+        "speaker": "solara",
+        "text": "Each keeps hers close, hidden in her own corner of the Lily."
+      },
+      {
+        "speaker": "thump",
+        "text": "Then we hunt them down, one by one."
+      },
+      {
+        "speaker": "sylvarie",
+        "text": "Find it and confront her with it. Her glamour will break, and she can be beaten."
+      },
+      {
+        "speaker": "solara",
+        "text": "We'll wait for you here. Go, and end this."
+      },
+      {
+        "speaker": "vicas",
+        "text": "You have our word."
+      }
+    ]
+  },
+  {
+    "id": "c3-sylvarie-again",
+    "lines": [
+      {
+        "speaker": "sylvarie",
+        "text": "Find it and confront her with it. Her glamour will break, and she can be beaten."
+      }
+    ]
+  },
+  {
+    "id": "c3-solara-again",
+    "lines": [
+      {
+        "speaker": "solara",
+        "text": "We'll wait for you here. Go, and end this."
+      }
+    ]
+  }
+]

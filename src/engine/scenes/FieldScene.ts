@@ -313,6 +313,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   private makeEntityObject(v: EntityView): Phaser.GameObjects.Sprite | Phaser.GameObjects.Image {
     const px = v.x * TILE + TILE / 2;
     const py = v.y * TILE + TILE;
+    if (v.def.kind === 'spot') return this.add.image(px, py, '__WHITE').setVisible(false); // an invisible examine spot
     if (v.def.kind === 'object') {
       const key = objectArt(v.def.art).key;
       // an object sheet with several frames (Kareth's pike with its crows) is a sprite the idle beat steps through
@@ -600,7 +601,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
     const who = line.who;
     const named = who ? this.speakerEntity(who) : undefined;
     const talked = this.talkingEntity ? this.entities.get(this.talkingEntity) : undefined;
-    const isHero = !!who && !!campaign().heroes[who];
+    const isHero = !!who && !!campaign().heroes[who] && !named;
     const sprite = isHero ? this.hero : (named?.obj ?? talked?.obj ?? this.hero);
     if (!sprite) return null;
     const b = sprite.getBounds();
@@ -629,7 +630,8 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
   /** The world point (the middle of the sprite) of a line's speaker: an NPC on the map, or the hero for a hero, a narrator and anyone not on the map. */
   private speakerPoint(who: string | undefined): Point {
     const named = who ? this.speakerEntity(who) : undefined;
-    const sprite = !who || campaign().heroes[who] ? this.hero : (named?.obj ?? this.hero);
+    // an NPC standing on the map wins over a hero of the same id (Sombra is both: her library entity, and the guest hero)
+    const sprite = !who ? this.hero : (named?.obj ?? this.hero);
     const s = sprite ?? this.heroSprite;
     return { x: s.x, y: s.y - TILE / 2 };
   }
@@ -932,6 +934,7 @@ export class FieldScene extends Phaser.Scene implements StoryHost {
         this.modal = fn as ((a: Action) => void) | null;
       },
       syncPosition: () => this.syncPosition(),
+      openRelearner: () => openRelearner({ scene: this as Phaser.Scene, npc: null }),
     };
   }
 }

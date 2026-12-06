@@ -557,7 +557,7 @@ export interface EncounterDef {
  */
 export interface MapEntity {
   id: string;
-  kind: 'npc' | 'object' | 'marker';
+  kind: 'npc' | 'object' | 'marker' | 'spot';
   /** NPC definition id (npcs.json) for kind 'npc': name, art and portrait come from there. */
   npc?: string;
   /** Art id: a character (map sprite) for npcs and markers, an object for objects. */

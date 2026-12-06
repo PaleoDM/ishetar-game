@@ -1,0 +1,187 @@
+[
+  {
+    "id": "c3-hero-vicas",
+    "lines": [
+      {
+        "speaker": "vicas",
+        "text": "I gave my word. I guess now I've got to stick around for a while."
+      }
+    ]
+  },
+  {
+    "id": "c3-hero-azrael",
+    "lines": [
+      {
+        "speaker": "azrael",
+        "text": "What's a couple of devils or monsters for us? I'm starting to think we're invincible!"
+      }
+    ]
+  },
+  {
+    "id": "c3-hero-lyra",
+    "lines": [
+      {
+        "speaker": "lyra",
+        "text": "Such senseless tragedy; all zeal and no faith. I hope they all find peace."
+      }
+    ]
+  },
+  {
+    "id": "c3-hero-thump",
+    "lines": [
+      {
+        "speaker": "thump",
+        "text": "Spirits at rest are spirits we need not fear. We did good work up North, and both communities will be stronger for it."
+      }
+    ]
+  },
+  {
+    "id": "c3-hero-rooker",
+    "lines": [
+      {
+        "speaker": "rooker",
+        "text": "Sombra mentioned something about a lead on magical research. She better not beat me to it!"
+      }
+    ]
+  },
+  {
+    "id": "c3-gertrude",
+    "lines": [
+      {
+        "speaker": "gertrude",
+        "text": "It'll be a difficult winter this year I imagine. I feel a good bit better knowing our neighbors are in better shape."
+      }
+    ]
+  },
+  {
+    "id": "c3-hrothgar",
+    "lines": [
+      {
+        "speaker": "hrothgar",
+        "text": "The South road is generally safer than the North, at least until you hit the Myreshade."
+      }
+    ]
+  },
+  {
+    "id": "c3-rowena",
+    "lines": [
+      {
+        "speaker": "rowena",
+        "text": "I'm so grateful for all you've done. Rest now, you've earned it. When you're ready, I think Sombra had something she wanted to speak about."
+      }
+    ]
+  },
+  {
+    "id": "c3-girl",
+    "lines": [
+      {
+        "speaker": "young-girl",
+        "text": "Is it true the people in Vegepygmy Village has children? Can we have a sleep over?"
+      }
+    ]
+  },
+  {
+    "id": "c3-baker",
+    "lines": [
+      {
+        "speaker": "baker",
+        "text": "Back from the Vale in one piece! Sit, eat. The bread's fresh, and it's still free for heroes."
+      }
+    ]
+  },
+  {
+    "id": "c3-guard-north",
+    "lines": [
+      {
+        "speaker": "guard",
+        "text": "Not one skeleton story out of the Red Vale since you got back. First quiet watch I've had all year."
+      }
+    ]
+  },
+  {
+    "id": "c3-guard-east",
+    "lines": [
+      {
+        "speaker": "guard",
+        "text": "Word from the Vale says you're its protectors now. Has a nice ring to it."
+      }
+    ]
+  },
+  {
+    "id": "c3-boy",
+    "lines": [
+      {
+        "speaker": "young-boy",
+        "text": "Did you bring me a skeleton bone? ...You FORGOT?! Next time. Promise!"
+      }
+    ]
+  },
+  {
+    "id": "c3-vespa",
+    "lines": [
+      {
+        "speaker": "vespa",
+        "text": "So many trapped souls, finally given rest. The lantern hasn't shone this bright in years. Thank you, heroes."
+      }
+    ]
+  },
+  {
+    "id": "c3-quetzi",
+    "lines": [
+      {
+        "speaker": "quetzi",
+        "text": "Azzana's oven has done wonders. I'm nearly myself again, and I haven't forgotten the boon I owe you."
+      }
+    ]
+  },
+  {
+    "id": "c3-sombra-ask",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "I kept reading, as promised. Devils at the gate, Vessan, and corrupted celestial entities. It points to strange magics altering the land here."
+      },
+      {
+        "speaker": "sombra",
+        "text": "Local history says there used to be a joint temple, to the Dawnfather and the Moonweaver, run by two sister priestesses. Down near the Myreshade."
+      },
+      {
+        "speaker": "sombra",
+        "text": "What's odd though is that the merchants that work the coastal road have never mentioned it. Nor has anyone from the Turquoise Timber Trust."
+      }
+    ]
+  },
+  {
+    "id": "c3-sombra-joins",
+    "lines": [
+      {
+        "text": "*Sombra the Arcanist joins the Party*"
+      }
+    ]
+  },
+  {
+    "id": "c3-sombra-exit-line",
+    "lines": [
+      {
+        "speaker": "sombra",
+        "text": "Home again. I have a great deal of reading to do before spring. You know where to find me."
+      }
+    ]
+  },
+  {
+    "id": "c3-sombra-leaves",
+    "lines": [
+      {
+        "text": "*Sombra the Arcanist leaves the Party*"
+      }
+    ]
+  },
+  {
+    "id": "c3-sombra-gear",
+    "lines": [
+      {
+        "text": "*Sombra's gear returns to your inventory.*"
+      }
+    ]
+  }
+]

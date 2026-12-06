@@ -1,0 +1,467 @@
+[
+  {
+    "id": "c3-lily-shed-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-left-outside",
+      "entity": "lily-shed"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-shed-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-greensong-fight",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-left-outside",
+      "entity": "lily-shed"
+    },
+    "when": {
+      "all": [
+        {
+          "all": [
+            {
+              "flag": "fight2_won"
+            },
+            {
+              "notFlag": "all_hags_defeated"
+            }
+          ]
+        },
+        {
+          "notFlag": "greensong_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-greensong-fight"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "greensong-yard"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-shed-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-left-outside",
+      "entity": "lily-shed"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-shed-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-greensong-appear",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "greensong-yard"
+    },
+    "actions": [
+      {
+        "do": "appear",
+        "tag": "creatures",
+        "frame": true
+      }
+    ]
+  },
+  {
+    "id": "c3-greensong-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "greensong-yard"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "greensong_defeated"
+      },
+      {
+        "do": "warp",
+        "map": "lily-left-outside",
+        "spot": "shed-front",
+        "facing": "up"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-greensong-defeat"
+      },
+      {
+        "do": "if",
+        "cond": {
+          "all": [
+            {
+              "flag": "greensong_defeated"
+            },
+            {
+              "flag": "azirssa_defeated"
+            },
+            {
+              "flag": "morgana_defeated"
+            }
+          ]
+        },
+        "then": [
+          {
+            "do": "say",
+            "dialogue": "c3-all-hags"
+          },
+          {
+            "do": "setFlag",
+            "flag": "all_hags_defeated"
+          },
+          {
+            "do": "warp",
+            "map": "lily-courtyard",
+            "at": {
+              "x": 11,
+              "y": 10
+            },
+            "facing": "up"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-cabinet-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-right-outside",
+      "entity": "lily-cabinet"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-cabinet-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-azirssa-fight",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-right-outside",
+      "entity": "lily-cabinet"
+    },
+    "when": {
+      "all": [
+        {
+          "all": [
+            {
+              "flag": "fight2_won"
+            },
+            {
+              "notFlag": "all_hags_defeated"
+            }
+          ]
+        },
+        {
+          "notFlag": "azirssa_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-azirssa-fight"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "azirssa-tower"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-cabinet-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-right-outside",
+      "entity": "lily-cabinet"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-cabinet-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-azirssa-appear",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "azirssa-tower"
+    },
+    "actions": [
+      {
+        "do": "appear",
+        "tag": "creatures",
+        "frame": true
+      }
+    ]
+  },
+  {
+    "id": "c3-azirssa-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "azirssa-tower"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "azirssa_defeated"
+      },
+      {
+        "do": "warp",
+        "map": "lily-right-outside",
+        "spot": "cabinet-front",
+        "facing": "up"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-azirssa-defeat"
+      },
+      {
+        "do": "if",
+        "cond": {
+          "all": [
+            {
+              "flag": "greensong_defeated"
+            },
+            {
+              "flag": "azirssa_defeated"
+            },
+            {
+              "flag": "morgana_defeated"
+            }
+          ]
+        },
+        "then": [
+          {
+            "do": "say",
+            "dialogue": "c3-all-hags"
+          },
+          {
+            "do": "setFlag",
+            "flag": "all_hags_defeated"
+          },
+          {
+            "do": "warp",
+            "map": "lily-courtyard",
+            "at": {
+              "x": 11,
+              "y": 10
+            },
+            "facing": "up"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-easel-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-inside-manor",
+      "entity": "lily-easel"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-easel-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-morgana-fight",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-inside-manor",
+      "entity": "lily-easel"
+    },
+    "when": {
+      "all": [
+        {
+          "all": [
+            {
+              "flag": "fight2_won"
+            },
+            {
+              "notFlag": "all_hags_defeated"
+            }
+          ]
+        },
+        {
+          "notFlag": "morgana_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-morgana-fight"
+      },
+      {
+        "do": "startBattle",
+        "encounter": "morgana-manor"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-easel-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-inside-manor",
+      "entity": "lily-easel"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-easel-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-morgana-appear",
+    "trigger": {
+      "on": "battleStart",
+      "encounter": "morgana-manor"
+    },
+    "actions": [
+      {
+        "do": "appear",
+        "tag": "creatures",
+        "frame": true
+      }
+    ]
+  },
+  {
+    "id": "c3-morgana-victory",
+    "trigger": {
+      "on": "victory",
+      "encounter": "morgana-manor"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "morgana_defeated"
+      },
+      {
+        "do": "warp",
+        "map": "lily-inside-manor",
+        "spot": "easel-front",
+        "facing": "up"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-morgana-defeat"
+      },
+      {
+        "do": "if",
+        "cond": {
+          "all": [
+            {
+              "flag": "greensong_defeated"
+            },
+            {
+              "flag": "azirssa_defeated"
+            },
+            {
+              "flag": "morgana_defeated"
+            }
+          ]
+        },
+        "then": [
+          {
+            "do": "say",
+            "dialogue": "c3-all-hags"
+          },
+          {
+            "do": "setFlag",
+            "flag": "all_hags_defeated"
+          },
+          {
+            "do": "warp",
+            "map": "lily-courtyard",
+            "at": {
+              "x": 11,
+              "y": 10
+            },
+            "facing": "up"
+          }
+        ]
+      }
+    ]
+  }
+]

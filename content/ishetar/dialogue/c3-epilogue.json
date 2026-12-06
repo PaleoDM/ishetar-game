@@ -1,0 +1,51 @@
+[
+  {
+    "id": "c3-sylvarie-ep",
+    "lines": [
+      {
+        "speaker": "sylvarie",
+        "text": "Thank you, heroes. And you're right about strange, devilish magic. A powerful force has awoken in the east, and it grows stronger by the day."
+      }
+    ]
+  },
+  {
+    "id": "c3-solara-ep",
+    "lines": [
+      {
+        "speaker": "solara",
+        "text": "We've felt something terrible on the horizon. Ishetar will need to be ready to face a new threat in the Spring. You'll need as many allies as you can get. And you can count us among them."
+      }
+    ]
+  },
+  {
+    "id": "c3-th0l-ep",
+    "lines": [
+      {
+        "speaker": "th0l",
+        "text": "My memory's back, all of it. The Peregrine Society will hear what you did here, and they won't forget Ishetar's help."
+      },
+      {
+        "speaker": "th0l",
+        "text": "Also...Azrael. Are you single?"
+      }
+    ]
+  },
+  {
+    "id": "c3-saeth-ep",
+    "lines": [
+      {
+        "speaker": "saeth",
+        "text": "The temple's open, and the sisters are back. I finally got to pray here. It was worth the wait."
+      }
+    ]
+  },
+  {
+    "id": "c3-attendant-ep",
+    "lines": [
+      {
+        "speaker": "spa-attendant",
+        "text": "I've worked here for years, and I just realized I've never been paid. Not once. I'm going home."
+      }
+    ]
+  }
+]

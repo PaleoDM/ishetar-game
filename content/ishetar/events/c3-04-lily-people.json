@@ -1,0 +1,1151 @@
+[
+  {
+    "id": "c3-talk-morgana-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-inside-manor",
+      "entity": "morgana"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-morgana-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-morgana-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-inside-manor",
+      "entity": "morgana"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fight2_won"
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-morgana-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-gorba-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-inside-manor",
+      "entity": "gorba"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "gorba",
+          "text": "Oh I've been here a month. Or is it two? Funny, I've never been so rested and so tired at once."
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Manage Equipment",
+            "then": [
+              {
+                "do": "service",
+                "service": "blacksmith"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-gorba-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-inside-manor",
+      "entity": "gorba"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fight2_won"
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "gorba",
+          "text": "Morgana's painting me tomorrow. She says once it's finished, I'll never have to leave."
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Manage Equipment",
+            "then": [
+              {
+                "do": "service",
+                "service": "blacksmith"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-spa-attendant-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-inside-manor",
+      "entity": "spa-attendant"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-spa-attendant-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-spa-attendant-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-inside-manor",
+      "entity": "spa-attendant"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fight2_won"
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-spa-attendant-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-lily-ledger-all",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-inside-manor",
+      "entity": "lily-ledger"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-ledger-all"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-lily-luggage-all",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-inside-manor",
+      "entity": "lily-luggage"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-luggage-all"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-cyrena-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "cyrena"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-cyrena-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-cyrena-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "cyrena"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fight2_won"
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-cyrena-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-cyrena-ep",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "cyrena"
+    },
+    "when": {
+      "flag": "all_hags_defeated"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-cyrena-ep"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-ambrosia-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "ambrosia"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-ambrosia-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-ambrosia-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "ambrosia"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fight2_won"
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-ambrosia-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-ambrosia-ep",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "ambrosia"
+    },
+    "when": {
+      "flag": "all_hags_defeated"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-ambrosia-ep"
+      },
+      {
+        "do": "ask",
+        "line": {
+          "label": "Ambrosia",
+          "text": "Ishetar is far, but my roots reach farther. Shall I send you home?"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c3-ambrosia-yes"
+              },
+              {
+                "do": "warp",
+                "map": "ishetar-town",
+                "spot": "gate-inside",
+                "facing": "up"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": [
+              {
+                "do": "say",
+                "dialogue": "c3-ambrosia-no"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-cheeks-key",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "cheeks"
+    },
+    "when": {
+      "all": [
+        {
+          "all": [
+            {
+              "chapterAtLeast": 3
+            },
+            {
+              "notFlag": "fight2_won"
+            }
+          ]
+        },
+        {
+          "flag": "temple_doors_seen"
+        },
+        {
+          "notFlag": "temple_key"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-cheeks-key"
+      },
+      {
+        "do": "setFlag",
+        "flag": "temple_key"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-cheeks-first",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "cheeks"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-cheeks-first"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-cheeks-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "cheeks"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fight2_won"
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-cheeks-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-cheeks-ep",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "cheeks"
+    },
+    "when": {
+      "flag": "all_hags_defeated"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-cheeks-ep"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-lily-plaque-all",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "lily-plaque"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-plaque-all"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-lily-offering-bowl-all",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "lily-offering-bowl"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-offering-bowl-all"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-lily-dial-all",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "lily-dial"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-dial-all"
+      }
+    ]
+  },
+  {
+    "id": "c3-sehanine-shrine",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "sehanine-shrine"
+    },
+    "actions": [
+      {
+        "do": "rest"
+      },
+      {
+        "do": "say",
+        "lines": [
+          {
+            "label": "Shrine",
+            "text": "@town.shrine.rest"
+          }
+        ]
+      },
+      {
+        "do": "ask",
+        "line": {
+          "label": "Shrine",
+          "text": "@town.shrine.ask"
+        },
+        "choices": [
+          {
+            "label": "Yes",
+            "then": [
+              {
+                "do": "service",
+                "service": "save"
+              }
+            ]
+          },
+          {
+            "label": "No",
+            "then": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-greensong-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-left-outside",
+      "entity": "greensong"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-greensong-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-greensong-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-left-outside",
+      "entity": "greensong"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fight2_won"
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-greensong-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-th0l-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-left-outside",
+      "entity": "th0l"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-th0l-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-th0l-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-left-outside",
+      "entity": "th0l"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fight2_won"
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-th0l-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-saeth-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-left-outside",
+      "entity": "saeth"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-saeth-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-saeth-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-left-outside",
+      "entity": "saeth"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fight2_won"
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-saeth-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-lily-statue-all",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-left-outside",
+      "entity": "lily-statue"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-statue-all"
+      }
+    ]
+  },
+  {
+    "id": "c3-doors-sealed",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "lily-left-outside",
+        "entity": "lily-temple-doors-1"
+      },
+      {
+        "on": "interact",
+        "map": "lily-left-outside",
+        "entity": "lily-temple-doors-2"
+      },
+      {
+        "on": "interact",
+        "map": "lily-left-outside",
+        "entity": "lily-temple-doors-3"
+      },
+      {
+        "on": "interact",
+        "map": "lily-left-outside",
+        "entity": "lily-temple-doors-4"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "temple_key"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-doors-sealed"
+      },
+      {
+        "do": "setFlag",
+        "flag": "temple_doors_seen"
+      }
+    ]
+  },
+  {
+    "id": "c3-doors-open",
+    "triggers": [
+      {
+        "on": "interact",
+        "map": "lily-left-outside",
+        "entity": "lily-temple-doors-1"
+      },
+      {
+        "on": "interact",
+        "map": "lily-left-outside",
+        "entity": "lily-temple-doors-2"
+      },
+      {
+        "on": "interact",
+        "map": "lily-left-outside",
+        "entity": "lily-temple-doors-3"
+      },
+      {
+        "on": "interact",
+        "map": "lily-left-outside",
+        "entity": "lily-temple-doors-4"
+      }
+    ],
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "flag": "temple_key"
+        },
+        {
+          "notFlag": "temple_open"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-doors-open"
+      },
+      {
+        "do": "setFlag",
+        "flag": "temple_door_ajar"
+      },
+      {
+        "do": "wait",
+        "ms": 500
+      },
+      {
+        "do": "setFlag",
+        "flag": "temple_door_half"
+      },
+      {
+        "do": "wait",
+        "ms": 500
+      },
+      {
+        "do": "setFlag",
+        "flag": "temple_open"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-azirssa-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-right-outside",
+      "entity": "azirssa"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-azirssa-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-azirssa-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-right-outside",
+      "entity": "azirssa"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fight2_won"
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-azirssa-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-morty-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-right-outside",
+      "entity": "morty"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-morty-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-morty-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-right-outside",
+      "entity": "morty"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fight2_won"
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-morty-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-manservant-s1",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-right-outside",
+      "entity": "manservant"
+    },
+    "when": {
+      "all": [
+        {
+          "chapterAtLeast": 3
+        },
+        {
+          "notFlag": "fight2_won"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-manservant-s1"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-manservant-s2",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-right-outside",
+      "entity": "manservant"
+    },
+    "when": {
+      "all": [
+        {
+          "flag": "fight2_won"
+        },
+        {
+          "notFlag": "all_hags_defeated"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-manservant-s2"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-lily-brazier-all",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-right-outside",
+      "entity": "lily-brazier"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-brazier-all"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-lily-crates-all",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-right-outside",
+      "entity": "lily-crates"
+    },
+    "when": {
+      "chapterAtLeast": 3
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-lily-crates-all"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-sylvarie-epilogue",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "sylvarie-epilogue"
+    },
+    "when": {
+      "flag": "all_hags_defeated"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-sylvarie-ep"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-solara-epilogue",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "solara-epilogue"
+    },
+    "when": {
+      "flag": "all_hags_defeated"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-solara-ep"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-th0l-epilogue",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "th0l-epilogue"
+    },
+    "when": {
+      "flag": "all_hags_defeated"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-th0l-ep"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-saeth-epilogue",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "saeth-epilogue"
+    },
+    "when": {
+      "flag": "all_hags_defeated"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-saeth-ep"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-spa-attendant-epilogue",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "spa-attendant-epilogue"
+    },
+    "when": {
+      "flag": "all_hags_defeated"
+    },
+    "actions": [
+      {
+        "do": "say",
+        "dialogue": "c3-attendant-ep"
+      }
+    ]
+  },
+  {
+    "id": "c3-talk-gorba-ep",
+    "trigger": {
+      "on": "interact",
+      "map": "lily-courtyard",
+      "entity": "gorba-epilogue"
+    },
+    "when": {
+      "flag": "all_hags_defeated"
+    },
+    "actions": [
+      {
+        "do": "ask",
+        "line": {
+          "speaker": "gorba",
+          "text": "Two months, and I'd have sworn it was a week. Thank you, friends. I'll stay a while to recover properly, and keep the sisters safe. Now, what can I forge for you?"
+        },
+        "loop": true,
+        "choices": [
+          {
+            "label": "Manage Equipment",
+            "then": [
+              {
+                "do": "service",
+                "service": "blacksmith"
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "leave": true,
+            "then": []
+          }
+        ]
+      }
+    ]
+  }
+]

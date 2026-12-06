@@ -85,7 +85,12 @@
       "ogre-toll": {
         "n": 200,
         "note": "Q-17: gated at n=200 for a tighter interval. The band is the encounter's own difficulty tier (power-curve 11.2); the party is its own `party`."
-      }
+      },
+      "sylvarie-hall": { "n": 200, "note": "Chapter 3 fight 1 (D-431): measure-only until the balance pass (D-396, D-497); no `difficulty` yet." },
+      "solara-sanctum": { "n": 200, "note": "Chapter 3 fight 2 (D-432): measure-only until the balance pass (D-396, D-497); no `difficulty` yet." },
+      "greensong-yard": { "n": 200, "note": "Chapter 3's Greensong (D-436): measure-only until the balance pass (D-396, D-497); no `difficulty` yet." },
+      "azirssa-tower": { "n": 200, "note": "Chapter 3's Azirssa (D-437): measure-only until the balance pass (D-396, D-497); no `difficulty` yet." },
+      "morgana-manor": { "n": 200, "note": "Chapter 3's Morgana (D-438): measure-only until the balance pass (D-396, D-497); no `difficulty` yet." }
     }
   }
 }

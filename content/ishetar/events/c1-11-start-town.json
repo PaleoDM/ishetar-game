@@ -9,7 +9,16 @@
       }
     ],
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -47,7 +56,16 @@
       }
     ],
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -66,7 +84,16 @@
       }
     ],
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -85,7 +112,16 @@
       }
     ],
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -104,7 +140,16 @@
       }
     ],
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -123,7 +168,16 @@
       }
     ],
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -142,7 +196,16 @@
       }
     ],
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -166,7 +229,16 @@
       }
     ],
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -190,7 +262,16 @@
       }
     ],
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -214,7 +295,16 @@
       }
     ],
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -233,7 +323,16 @@
       }
     ],
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -254,10 +353,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -280,10 +388,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -306,10 +423,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -332,10 +458,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -358,10 +493,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -406,10 +550,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -432,10 +585,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -484,10 +646,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -515,10 +686,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -546,10 +726,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -577,10 +766,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -603,10 +801,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },

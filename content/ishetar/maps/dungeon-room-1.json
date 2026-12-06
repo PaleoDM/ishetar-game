@@ -1,0 +1,150 @@
+{
+  "id": "dungeon-room-1",
+  "name": "Sylvarie's Hall",
+  "kind": "hub",
+  "music": "lily-dungeon",
+  "legend": {
+    "W": "dgWall",
+    "m": "dgMirrorHi",
+    "H": "dgFaceHi",
+    "o": "dgMoonHi",
+    "c": "dgMirrorCrackedHi",
+    "s": "dgSunHi",
+    "0": "dgDoor0",
+    "1": "dgDoor1",
+    "b": "dgMirrorBrokenHi",
+    "M": "dgMirrorLo",
+    "L": "dgFaceLo",
+    "O": "dgMoonLo",
+    "C": "dgMirrorCrackedLo",
+    "S": "dgSunLo",
+    "2": "dgDoor2",
+    "3": "dgDoor3",
+    "B": "dgMirrorBrokenLo",
+    ".": "dgFloor",
+    "f": "dgBrazier",
+    "r": "dgRubble",
+    "[": "dgTombW",
+    "]": "dgTombE",
+    "p": "dgPillarHi",
+    "P": "dgPillarLo",
+    "{": "dgTombOpenW",
+    "}": "dgTombOpenE",
+    "4": "dgMoon00",
+    "5": "dgMoon01",
+    "6": "dgMoon02",
+    "7": "dgMoon03",
+    "8": "dgMoon04",
+    "9": "dgMoon05",
+    "a": "dgMoon06",
+    "d": "dgMoon07",
+    "e": "dgMoon08",
+    "g": "dgMoon09",
+    "h": "dgMoon10",
+    "i": "dgMoon11",
+    "j": "dgMoon12",
+    "k": "dgMoon13",
+    "l": "dgMoon14",
+    "n": "dgMoon15",
+    "x": "dgPillarStump",
+    "q": "dgStairs0",
+    "t": "dgStairs1",
+    "u": "dgStairs2",
+    "v": "dgStairs3"
+  },
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWW",
+    "WmHoHcHsH01HsHbHoHmW",
+    "WMLOLCLSL23LSLBLOLMW",
+    "W......f....f.r....W",
+    "W[].p..........p.[]W",
+    "W...P.r........P...W",
+    "W..................W",
+    "W{}.p..........p.[]W",
+    "W...P..........P...W",
+    "WWWW....4567....WWWW",
+    "WmoH....89ad....HsbW",
+    "WMOL....eghi....LSBW",
+    "W...p...jkln...r...W",
+    "W[].P..........x.{}W",
+    "W.....r.......r....W",
+    "W...p..........p...W",
+    "W[].P..........P.[]W",
+    "W......f....f......W",
+    "WWWWWWWWWqtWWWWWWWWW",
+    "WWWWWWWWWuvWWWWWWWWW"
+  ],
+  "entities": [
+    {
+      "id": "sylvarie",
+      "kind": "npc",
+      "npc": "sylvarie",
+      "at": {
+        "x": 9,
+        "y": 4
+      },
+      "facing": "down",
+      "when": {
+        "notFlag": "fight1_won"
+      }
+    },
+    {
+      "id": "sylvarie-lying",
+      "kind": "npc",
+      "npc": "sylvarie",
+      "at": {
+        "x": 9,
+        "y": 4
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "flag": "fight1_won"
+          },
+          {
+            "notFlag": "fight2_won"
+          }
+        ]
+      },
+      "pose": "lying"
+    }
+  ],
+  "locations": [
+    {
+      "id": "to-lily-left-outside",
+      "at": {
+        "x": 9,
+        "y": 18
+      },
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "to-dungeon-room-2",
+      "at": {
+        "x": 9,
+        "y": 2
+      },
+      "w": 2,
+      "h": 1
+    }
+  ],
+  "spots": {
+    "from-lily-left-outside": {
+      "x": 9,
+      "y": 17,
+      "facing": "up"
+    },
+    "from-dungeon-room-2": {
+      "x": 9,
+      "y": 3,
+      "facing": "down"
+    },
+    "start": {
+      "x": 9,
+      "y": 17,
+      "facing": "up"
+    }
+  }
+}

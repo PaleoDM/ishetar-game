@@ -1,0 +1,209 @@
+{
+  "id": "sylvarie-hall",
+  "name": "Sylvarie's Hall",
+  "music": "lily-dungeon",
+  "backdrop": "hollow",
+  "legend": {
+    "W": "dgWall",
+    "m": "dgMirrorHi",
+    "H": "dgFaceHi",
+    "o": "dgMoonHi",
+    "c": "dgMirrorCrackedHi",
+    "s": "dgSunHi",
+    "0": "dgDoor0",
+    "1": "dgDoor1",
+    "b": "dgMirrorBrokenHi",
+    "M": "dgMirrorLo",
+    "L": "dgFaceLo",
+    "O": "dgMoonLo",
+    "C": "dgMirrorCrackedLo",
+    "S": "dgSunLo",
+    "2": "dgDoor2",
+    "3": "dgDoor3",
+    "B": "dgMirrorBrokenLo",
+    ".": "dgFloor",
+    "f": "dgBrazier",
+    "r": "dgRubble",
+    "[": "dgTombW",
+    "]": "dgTombE",
+    "p": "dgPillarHi",
+    "P": "dgPillarLo",
+    "{": "dgTombOpenW",
+    "}": "dgTombOpenE",
+    "4": "dgMoon00",
+    "5": "dgMoon01",
+    "6": "dgMoon02",
+    "7": "dgMoon03",
+    "8": "dgMoon04",
+    "9": "dgMoon05",
+    "a": "dgMoon06",
+    "d": "dgMoon07",
+    "e": "dgMoon08",
+    "g": "dgMoon09",
+    "h": "dgMoon10",
+    "i": "dgMoon11",
+    "j": "dgMoon12",
+    "k": "dgMoon13",
+    "l": "dgMoon14",
+    "n": "dgMoon15",
+    "x": "dgPillarStump",
+    "q": "dgStairs0",
+    "t": "dgStairs1",
+    "u": "dgStairs2",
+    "v": "dgStairs3"
+  },
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWW",
+    "WmHoHcHsH01HsHbHoHmW",
+    "WMLOLCLSL23LSLBLOLMW",
+    "W......f....f.r....W",
+    "W[].p..........p.[]W",
+    "W...P.r........P...W",
+    "W..................W",
+    "W{}.p..........p.[]W",
+    "W...P..........P...W",
+    "WWWW....4567....WWWW",
+    "WmoH....89ad....HsbW",
+    "WMOL....eghi....LSBW",
+    "W...p...jkln...r...W",
+    "W[].P..........x.{}W",
+    "W.....r.......r....W",
+    "W...p..........p...W",
+    "W[].P..........P.[]W",
+    "W......f....f......W",
+    "WWWWWWWWWqtWWWWWWWWW",
+    "WWWWWWWWWuvWWWWWWWWW"
+  ],
+  "heroStarts": [
+    {
+      "x": 9,
+      "y": 16
+    },
+    {
+      "x": 8,
+      "y": 16
+    },
+    {
+      "x": 10,
+      "y": 16
+    },
+    {
+      "x": 9,
+      "y": 17
+    },
+    {
+      "x": 8,
+      "y": 17
+    },
+    {
+      "x": 10,
+      "y": 17
+    }
+  ],
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 5
+    },
+    {
+      "hero": "azrael",
+      "level": 5
+    },
+    {
+      "hero": "lyra",
+      "level": 5
+    },
+    {
+      "hero": "thump",
+      "level": 5
+    },
+    {
+      "hero": "rooker",
+      "level": 5
+    },
+    {
+      "hero": "sombra",
+      "level": 5
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "redcap",
+      "x": 2,
+      "y": 14,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 2,
+      "y": 12,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "redcap",
+      "x": 16,
+      "y": 14,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 17,
+      "y": 12,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "redcap",
+      "x": 6,
+      "y": 10,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "ch3-mocking-reflection",
+      "x": 5,
+      "y": 9,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "redcap",
+      "x": 13,
+      "y": 10,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "ch3-mocking-reflection",
+      "x": 14,
+      "y": 9,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sylvarie",
+      "x": 9,
+      "y": 4,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "ch3-mocking-reflection",
+      "x": 11,
+      "y": 4,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 9,
+      "y": 6,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 2,
+      "y": 5,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 17,
+      "y": 5,
+      "dropChance": 0.115
+    }
+  ]
+}

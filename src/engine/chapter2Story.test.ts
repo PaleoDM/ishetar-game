@@ -135,6 +135,14 @@ describe('the lines are the log\'s, word for word', () => {
   });
 });
 
+/** Chapter 3 gives every Chapter 1 and 2 line it replaces a `not chapterAtLeast 3` guard (the first matching event runs); strip it to compare what the line was. */
+const withoutChapter3 = (w: unknown): unknown => {
+  const g = JSON.stringify({ not: { chapterAtLeast: 3 } });
+  const all = (w as { all?: unknown[] } | undefined)?.all;
+  if (!all || JSON.stringify(all[all.length - 1]) !== g) return w;
+  return all.length === 2 ? all[0] : { all: all.slice(0, -1) };
+};
+
 describe('scene 1: Ishetar\'s Chapter 2 opening', () => {
   const OPENING: [string, string][] = [['rowena-start', 'c2-ishetar-rowena'], ['guard-east', 'c2-ishetar-guard-east'], ['young-boy', 'c2-ishetar-boy'], ['baker', 'c2-ishetar-baker']];
   for (const [entity, d] of OPENING)
@@ -165,11 +173,11 @@ describe('scene 1: Ishetar\'s Chapter 2 opening', () => {
     await fire(town('rowena-start'));
     expect(said).toEqual(shown(["rowena|You've done it. Quetzi is safe, the beasts are slain, and Ishetar breathes easier.", 'rowena|Meris and her family are recovering well. They speak highly of you.', "rowena|Rest now, heroes. You've earned it. But I sense this is only the beginning..."]));
     for (const id of ['c2-ishetar-rowena', 'c2-ishetar-guard-east', 'c2-ishetar-boy', 'c2-ishetar-baker', 'c2-ishetar-gertrude', 'c2-ishetar-hrothgar'])
-      expect(c.events.find((e) => e.id === id)!.when).toEqual({ chapterAtLeast: 2 });
+      expect(withoutChapter3(c.events.find((e) => e.id === id)!.when)).toEqual({ chapterAtLeast: 2 });
   });
   it('everyone else is unchanged (D-311): the North guard, the Young Girl, Sombra, Vespa and the five heroes keep their end-of-Chapter-1 events', () => {
     for (const id of ['c1-end-talk-guard-north', 'c1-end-talk-girl', 'c1-end-sombra', 'c1-vespa-set-4', 'c1-end-talk-hero-vicas', 'c1-end-talk-hero-azrael', 'c1-end-talk-hero-lyra', 'c1-end-talk-hero-thump', 'c1-end-talk-hero-rooker'])
-      expect(c.events.find((e) => e.id === id)!.when, id).toEqual(id === 'c1-vespa-set-4' || id === 'c1-end-sombra' ? { flag: 'ch1_done' } : { flag: 'ch1_done' });
+      expect(withoutChapter3(c.events.find((e) => e.id === id)!.when), id).toEqual({ flag: 'ch1_done' });
   });
   it('Pelor\'s shrine is the same in Chapter 2: the rest, the offering line, the save question, with no flame line (D-309)', async () => {
     session.party[0].hp = 1;

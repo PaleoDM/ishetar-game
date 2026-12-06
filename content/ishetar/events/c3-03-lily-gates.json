@@ -1,0 +1,250 @@
+[
+  {
+    "id": "c3-coast-to-ishetar",
+    "trigger": {
+      "on": "enter",
+      "map": "coast-road",
+      "location": "to-ishetar-town"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "ishetar-town",
+        "spot": "south-road",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c3-coast-to-lily",
+    "trigger": {
+      "on": "enter",
+      "map": "coast-road",
+      "location": "to-lily-inside-manor"
+    },
+    "actions": [
+      {
+        "do": "setFlag",
+        "flag": "lily_reached"
+      },
+      {
+        "do": "say",
+        "dialogue": "c3-lily-arrive"
+      },
+      {
+        "do": "warp",
+        "map": "lily-inside-manor",
+        "spot": "from-coast-road",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c3-dungeon-room-1-to-lily-left-outside",
+    "trigger": {
+      "on": "enter",
+      "map": "dungeon-room-1",
+      "location": "to-lily-left-outside"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "lily-left-outside",
+        "spot": "from-dungeon-room-1",
+        "facing": "down"
+      }
+    ]
+  },
+  {
+    "id": "c3-dungeon-room-1-to-dungeon-room-2",
+    "trigger": {
+      "on": "enter",
+      "map": "dungeon-room-1",
+      "location": "to-dungeon-room-2"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "dungeon-room-2",
+        "spot": "from-dungeon-room-1",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c3-dungeon-room-2-to-dungeon-room-1",
+    "trigger": {
+      "on": "enter",
+      "map": "dungeon-room-2",
+      "location": "to-dungeon-room-1"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "dungeon-room-1",
+        "spot": "from-dungeon-room-2",
+        "facing": "down"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-courtyard-to-lily-left-outside",
+    "trigger": {
+      "on": "enter",
+      "map": "lily-courtyard",
+      "location": "to-lily-left-outside"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "lily-left-outside",
+        "spot": "from-lily-courtyard",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-courtyard-to-lily-inside-manor",
+    "trigger": {
+      "on": "enter",
+      "map": "lily-courtyard",
+      "location": "to-lily-inside-manor"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "lily-inside-manor",
+        "spot": "from-lily-courtyard",
+        "facing": "right"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-inside-manor-to-lily-right-outside",
+    "trigger": {
+      "on": "enter",
+      "map": "lily-inside-manor",
+      "location": "to-lily-right-outside"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "lily-right-outside",
+        "spot": "from-lily-inside-manor",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-inside-manor-to-lily-courtyard",
+    "trigger": {
+      "on": "enter",
+      "map": "lily-inside-manor",
+      "location": "to-lily-courtyard"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "lily-courtyard",
+        "spot": "from-lily-inside-manor",
+        "facing": "left"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-inside-manor-to-coast-road",
+    "trigger": {
+      "on": "enter",
+      "map": "lily-inside-manor",
+      "location": "to-coast-road"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "coast-road",
+        "spot": "from-lily-inside-manor",
+        "facing": "down"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-left-outside-to-lily-courtyard",
+    "trigger": {
+      "on": "enter",
+      "map": "lily-left-outside",
+      "location": "to-lily-courtyard"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "lily-courtyard",
+        "spot": "from-lily-left-outside",
+        "facing": "down"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-left-outside-to-lily-right-outside",
+    "trigger": {
+      "on": "enter",
+      "map": "lily-left-outside",
+      "location": "to-lily-right-outside"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "lily-right-outside",
+        "spot": "from-lily-left-outside",
+        "facing": "right"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-left-outside-to-dungeon-room-1",
+    "trigger": {
+      "on": "enter",
+      "map": "lily-left-outside",
+      "location": "to-dungeon-room-1"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "dungeon-room-1",
+        "spot": "from-lily-left-outside",
+        "facing": "up"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-right-outside-to-lily-left-outside",
+    "trigger": {
+      "on": "enter",
+      "map": "lily-right-outside",
+      "location": "to-lily-left-outside"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "lily-left-outside",
+        "spot": "from-lily-right-outside",
+        "facing": "left"
+      }
+    ]
+  },
+  {
+    "id": "c3-lily-right-outside-to-lily-inside-manor",
+    "trigger": {
+      "on": "enter",
+      "map": "lily-right-outside",
+      "location": "to-lily-inside-manor"
+    },
+    "actions": [
+      {
+        "do": "warp",
+        "map": "lily-inside-manor",
+        "spot": "from-lily-right-outside",
+        "facing": "down"
+      }
+    ]
+  }
+]

@@ -359,7 +359,7 @@ export function resolveAction(s: BattleState, actorId: string, action: Action, r
     if (aegis) {
       u.conditions = u.conditions.filter((c) => c !== aegis);
       t.conditionsEnded.push(aegis.id);
-      t.lines.push(`${condName(aegis.id)} turns the ${outer.name} aside`, `${condName(aegis.id)} ends`);
+      t.lines.push(`${condName(aegis.id)} ends`);
       if (isHero && foe) tally.targets.push({ foe: u, worked: false, affected: false });
       targets.push(t);
       continue;

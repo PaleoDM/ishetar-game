@@ -1,0 +1,328 @@
+{
+  "id": "lily-courtyard",
+  "name": "The Restful Lily: Courtyard",
+  "kind": "hub",
+  "music": "restful-lily",
+  "legend": {
+    "W": "mnTop",
+    "Q": "mnDoorN",
+    "q": "mnDoorS",
+    "K": "cyColHi",
+    "N": "cySpanHi",
+    "k": "cyColLo",
+    "n": "cySpanLo",
+    "_": "cyMarble",
+    "I": "cyColumnHi",
+    "i": "cyColumnLo",
+    "~": "cyPool",
+    "-": "cySteps",
+    ".": "lyLawn",
+    "b": "lyBed",
+    "B": "lyBedGold",
+    "h": "lyLowHedge",
+    "z": "cyShade",
+    "!": "cyOfferingBowl",
+    "$": "cyDial"
+  },
+  "rows": [
+    "WKNKNKNKNK__KNKNKNKNKNKW",
+    "Wknknknknk__knknknknknkW",
+    "W______________________W",
+    "W___I_~~~~~~~~~~~_I____W",
+    "Wbb_i_~~~~~~~~~~~_i_bb_W",
+    "Wbb___~~~~~~~~~~~___bb_W",
+    "Wbb_I_~~~~~~~~~~~_I_bb_W",
+    "W___i_~~~-----~~~_i____W",
+    "W_______!______________W",
+    "W______________________Q",
+    "W______________________q",
+    "W.hhhhhh.......hhhhhh..W",
+    "W.h.BB.h.......h.BB.h..W",
+    "W.h.BB.h.zzzzzzh.BB.h..W",
+    "W.h....hzzzzzzzh....h..W",
+    "W.hh..hhzzzzzzzhh..hh..W",
+    "W.......zzzzzzzz.......W",
+    "W.bbb.....zzzzz...bbb..W",
+    "W.bbb......$......bbb..W",
+    "WWWWWWWWWWWWWWWWWWWWWWWW"
+  ],
+  "entities": [
+    {
+      "id": "ambrosia",
+      "kind": "object",
+      "art": "ambrosia",
+      "at": {
+        "x": 11,
+        "y": 15
+      },
+      "footprint": [
+        {
+          "dx": -2,
+          "dy": -4
+        },
+        {
+          "dx": -1,
+          "dy": -4
+        },
+        {
+          "dx": 0,
+          "dy": -4
+        },
+        {
+          "dx": 1,
+          "dy": -4
+        },
+        {
+          "dx": 2,
+          "dy": -4
+        },
+        {
+          "dx": -2,
+          "dy": -3
+        },
+        {
+          "dx": -1,
+          "dy": -3
+        },
+        {
+          "dx": 0,
+          "dy": -3
+        },
+        {
+          "dx": 1,
+          "dy": -3
+        },
+        {
+          "dx": 2,
+          "dy": -3
+        },
+        {
+          "dx": -2,
+          "dy": -2
+        },
+        {
+          "dx": -1,
+          "dy": -2
+        },
+        {
+          "dx": 0,
+          "dy": -2
+        },
+        {
+          "dx": 1,
+          "dy": -2
+        },
+        {
+          "dx": 2,
+          "dy": -2
+        },
+        {
+          "dx": -2,
+          "dy": -1
+        },
+        {
+          "dx": -1,
+          "dy": -1
+        },
+        {
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "dx": 1,
+          "dy": -1
+        },
+        {
+          "dx": 2,
+          "dy": -1
+        },
+        {
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "dx": 1,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "id": "sehanine-shrine",
+      "kind": "object",
+      "art": "sehanine-shrine",
+      "at": {
+        "x": 1,
+        "y": 9
+      }
+    },
+    {
+      "id": "lily-plaque",
+      "kind": "spot",
+      "at": {
+        "x": 13,
+        "y": 1
+      }
+    },
+    {
+      "id": "lily-offering-bowl",
+      "kind": "spot",
+      "at": {
+        "x": 8,
+        "y": 8
+      }
+    },
+    {
+      "id": "lily-dial",
+      "kind": "spot",
+      "at": {
+        "x": 11,
+        "y": 18
+      }
+    },
+    {
+      "id": "cyrena",
+      "kind": "npc",
+      "npc": "cyrena",
+      "at": {
+        "x": 11,
+        "y": 6
+      },
+      "facing": "down"
+    },
+    {
+      "id": "cheeks",
+      "kind": "npc",
+      "npc": "cheeks",
+      "at": {
+        "x": 14,
+        "y": 14
+      },
+      "facing": "left"
+    },
+    {
+      "id": "sylvarie-epilogue",
+      "kind": "npc",
+      "npc": "sylvarie",
+      "at": {
+        "x": 9,
+        "y": 8
+      },
+      "facing": "right",
+      "when": {
+        "flag": "all_hags_defeated"
+      }
+    },
+    {
+      "id": "solara-epilogue",
+      "kind": "npc",
+      "npc": "solara",
+      "at": {
+        "x": 13,
+        "y": 8
+      },
+      "facing": "left",
+      "when": {
+        "flag": "all_hags_defeated"
+      }
+    },
+    {
+      "id": "gorba-epilogue",
+      "kind": "npc",
+      "npc": "gorba",
+      "at": {
+        "x": 4,
+        "y": 9
+      },
+      "facing": "right",
+      "when": {
+        "flag": "all_hags_defeated"
+      }
+    },
+    {
+      "id": "th0l-epilogue",
+      "kind": "npc",
+      "npc": "th0l",
+      "at": {
+        "x": 6,
+        "y": 9
+      },
+      "facing": "right",
+      "when": {
+        "flag": "all_hags_defeated"
+      }
+    },
+    {
+      "id": "saeth-epilogue",
+      "kind": "npc",
+      "npc": "saeth",
+      "at": {
+        "x": 16,
+        "y": 9
+      },
+      "facing": "left",
+      "when": {
+        "flag": "all_hags_defeated"
+      }
+    },
+    {
+      "id": "spa-attendant-epilogue",
+      "kind": "npc",
+      "npc": "spa-attendant",
+      "at": {
+        "x": 18,
+        "y": 9
+      },
+      "facing": "left",
+      "when": {
+        "flag": "all_hags_defeated"
+      }
+    }
+  ],
+  "locations": [
+    {
+      "id": "to-lily-left-outside",
+      "at": {
+        "x": 10,
+        "y": 0
+      },
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "to-lily-inside-manor",
+      "at": {
+        "x": 23,
+        "y": 9
+      },
+      "w": 1,
+      "h": 2
+    }
+  ],
+  "spots": {
+    "from-lily-left-outside": {
+      "x": 10,
+      "y": 1,
+      "facing": "down"
+    },
+    "from-lily-inside-manor": {
+      "x": 22,
+      "y": 9,
+      "facing": "left"
+    },
+    "shrine-front": {
+      "x": 2,
+      "y": 9,
+      "facing": "left"
+    },
+    "epilogue": {
+      "x": 11,
+      "y": 10,
+      "facing": "up"
+    },
+    "start": {
+      "x": 10,
+      "y": 1,
+      "facing": "down"
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "id": "azirssa-tower",
+  "name": "Azirssa's Tower",
+  "music": "hag-battle",
+  "backdrop": "field",
+  "legend": {
+    "H": "lyHedge",
+    "n": "lyWallN",
+    "2": "lyWallNE",
+    ".": "lyLawn",
+    "!": "twTower20",
+    "$": "twTower30",
+    "%": "twTower40",
+    "&": "twTower50",
+    "*": "twTower60",
+    "+": "twTower70",
+    "e": "lyWallE",
+    "o": "lyTopiaryBall",
+    "-": "twTower11",
+    ":": "twTower21",
+    ";": "twTower31",
+    "<": "twTower41",
+    ">": "twTower51",
+    "?": "twTower61",
+    "@": "twTower71",
+    "^": "twTower81",
+    "`": "twTower02",
+    "|": "twTower12",
+    "~": "twTower22",
+    "0": "twTower32",
+    "3": "twTower42",
+    "5": "twTower62",
+    "6": "twTower72",
+    "7": "twTower82",
+    "8": "twTower92",
+    "b": "lyBed",
+    "9": "twTower03",
+    "A": "twTower13",
+    "D": "twTower23",
+    "I": "twFloor",
+    "J": "twTower43",
+    "L": "twTower53",
+    "N": "twTower73",
+    "O": "twTower83",
+    "P": "twTower93",
+    "Q": "twTower04",
+    "S": "twTower14",
+    "U": "twTower44",
+    "W": "twTower54",
+    "X": "twTower84",
+    "Y": "twTower94",
+    "Z": "twTower05",
+    "a": "twTower15",
+    "d": "twTower45",
+    "i": "twTower55",
+    "j": "twTower85",
+    "l": "twTower95",
+    "p": "twTower06",
+    "q": "twTower16",
+    "s": "twTower26",
+    "u": "twTower46",
+    "y": "twTower56",
+    "z": "twTower76",
+    "α": "twTower86",
+    "β": "twTower96",
+    "γ": "twTower07",
+    "δ": "twTower17",
+    "ε": "twTower27",
+    "ζ": "twTower37",
+    "η": "twTower67",
+    "θ": "twTower77",
+    "ι": "twTower87",
+    "κ": "twTower97",
+    "h": "lyLowHedge",
+    "λ": "twTower18",
+    "μ": "twTower28",
+    "ν": "twTower38",
+    "ξ": "twTower68",
+    "ο": "twTower78",
+    "π": "twTower88",
+    "g": "lyGateW",
+    "=": "lyPath",
+    "ρ": "twTower29",
+    "σ": "twTower39",
+    "τ": "twTower49",
+    "υ": "twTower59",
+    "φ": "twTower69",
+    "χ": "twTower79",
+    "ψ": "twTower89",
+    "B": "lyBedGold",
+    "c": "lyTopiaryCone",
+    "1": "twBrazier",
+    "k": "twCrates",
+    "ω": "twCabinet"
+  },
+  "rows": [
+    "Hnnnnnnnnnnnnnnnnnnnnnn2",
+    "H........!$%&*+........e",
+    "H.o.....-:;<>?@^.....o.e",
+    "H......`|~03ω5678......e",
+    "H.bb...9ADIJLINOP...bb.e",
+    "H.bb...QSIIUWIIXY...bb.e",
+    "H......Za1IdiIkjl......e",
+    "H.o....pqsIuyIzαβ....o.e",
+    "H......γδεζIIηθικ......e",
+    "Hhhhh...λμνIIξοπ...hhhhe",
+    "g====....ρστυφχψ.......e",
+    "Hhh==h....h==h....h..hhe",
+    "H..==hhhhhh==hhhhhh....e",
+    "H..==========..........e",
+    "H..==========..........e",
+    "H..hhhhhhhh==hhhhhhhh..e",
+    "H.BBB..o..h==h..o..BBB.e",
+    "H.BBB.....h==h.....BBB.e",
+    "H.c.......h==h.......c.e",
+    "HHHHHHHHHHH==HHHHHHHHHHe"
+  ],
+  "heroStarts": [
+    {
+      "x": 10,
+      "y": 5
+    },
+    {
+      "x": 13,
+      "y": 5
+    },
+    {
+      "x": 11,
+      "y": 4
+    },
+    {
+      "x": 12,
+      "y": 4
+    },
+    {
+      "x": 11,
+      "y": 3
+    },
+    {
+      "x": 13,
+      "y": 3
+    }
+  ],
+  "party": [
+    {
+      "hero": "vicas",
+      "level": 6
+    },
+    {
+      "hero": "azrael",
+      "level": 6
+    },
+    {
+      "hero": "lyra",
+      "level": 6
+    },
+    {
+      "hero": "thump",
+      "level": 6
+    },
+    {
+      "hero": "rooker",
+      "level": 6
+    },
+    {
+      "hero": "sombra",
+      "level": 5
+    }
+  ],
+  "enemies": [
+    {
+      "monster": "redcap",
+      "x": 9,
+      "y": 11,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "redcap",
+      "x": 14,
+      "y": 11,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 8,
+      "y": 13,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 15,
+      "y": 13,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "azirssa",
+      "x": 13,
+      "y": 14,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "redcap",
+      "x": 11,
+      "y": 13,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "faerie-dragon",
+      "x": 9,
+      "y": 14,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "faerie-dragon",
+      "x": 16,
+      "y": 13,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "faerie-dragon",
+      "x": 12,
+      "y": 16,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 2,
+      "y": 5,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 21,
+      "y": 5,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "sprite",
+      "x": 2,
+      "y": 13,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    },
+    {
+      "monster": "redcap",
+      "x": 21,
+      "y": 13,
+      "tag": "creatures",
+      "offstage": true,
+      "dropChance": 0.115
+    }
+  ]
+}

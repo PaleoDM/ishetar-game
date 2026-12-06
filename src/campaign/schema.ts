@@ -599,7 +599,7 @@ export const EventSchema = z.strictObject({
 
 const EntitySchema = z.strictObject({
   id: Id,
-  kind: z.enum(['npc', 'object', 'marker']),
+  kind: z.enum(['npc', 'object', 'marker', 'spot']),
   npc: Id.optional(),
   art: Id.optional(),
   at: PointSchema,

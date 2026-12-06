@@ -1,0 +1,296 @@
+{
+  "id": "lily-left-outside",
+  "name": "The Restful Lily: Temple Yard",
+  "kind": "hub",
+  "music": "restful-lily",
+  "legend": {
+    "1": "lyWallNW",
+    "n": "lyWallN",
+    "H": "lyHedge",
+    "w": "lyWallW",
+    ".": "lyLawn",
+    "T": "tmTop",
+    "t": "tmTopBroken",
+    "o": "lyTopiaryBall",
+    "B": "lyBedGold",
+    "M": "tmMirrorBrokenHi",
+    "F": "tmFaceHi",
+    "K": "tmMirrorCrackedHi",
+    "!": "tmPortrait0",
+    "$": "tmPortrait1",
+    "E": "tmFaceCrumbledHi",
+    "m": "tmMirrorBrokenLo",
+    "f": "tmFaceLo",
+    "k": "tmMirrorCrackedLo",
+    "%": "tmPortrait2",
+    "&": "tmPortrait3",
+    "C": "tmFaceCrumbledLo",
+    "b": "lyBed",
+    "*": "tmStairs0",
+    "+": "tmStairs1",
+    "_": "tmFloor",
+    "r": "tmRubble",
+    "x": "tmShards",
+    "-": "tmStairs2",
+    ":": "tmStairs3",
+    ";": "tmStar0",
+    "<": "tmStar1",
+    ">": "tmStar2",
+    "?": "tmStar3",
+    "h": "lyLowHedge",
+    "=": "lyPath",
+    "G": "lyGateE",
+    "V": "tmWindowHi",
+    "@": "tmDoor0",
+    "^": "tmDoor1",
+    "v": "tmWindowLo",
+    "`": "tmDoor2",
+    "|": "tmDoor3",
+    "R": "lyRubble",
+    "~": "lyStatue",
+    "0": "lyShed",
+    "①": "tmDoorAjar0",
+    "②": "tmDoorHalf0",
+    "③": "tmDoorOpen0",
+    "④": "tmDoorAjar1",
+    "⑤": "tmDoorHalf1",
+    "⑥": "tmDoorOpen1",
+    "⑦": "tmDoorAjar2",
+    "⑧": "tmDoorHalf2",
+    "⑨": "tmDoorOpen2",
+    "⑩": "tmDoorAjar3",
+    "⑪": "tmDoorHalf3",
+    "⑫": "tmDoorOpen3"
+  },
+  "rows": [
+    "1nnnnnnnnnnnnnnnnnnnnnnH",
+    "w.....................0H",
+    "w..TTtTTTTtTT..o.BB.o..H",
+    "w..TMFK!$MEMT..........H",
+    "w..Tmfk%&mCmT..bbbbbb..H",
+    "w..T*+_r_x__T..bbbbbb..H",
+    "w..T-:_;<_x_T..........H",
+    "w..T_x_>?__rT..o.BB.o..H",
+    "w..T__r____xT..........H",
+    "w..T_x______T.....hhhhhH",
+    "w..TtTT__TtTT.....=====G",
+    "w..EVFM@^MFVE....h==hhhH",
+    "w..Cvfm`|mfvCR...h==h..H",
+    "wR.....==hhhhhhhhh==h..H",
+    "w....~.=============...H",
+    "w......=============...H",
+    "w......hhh==hhhhhhhh...H",
+    "w.BBB..o.h==h.o..BBB...H",
+    "w.BBB....h==h....BBB...H",
+    "wHHHHHHHHH==HHHHHHHHHHHH"
+  ],
+  "patches": [
+    {
+      "when": {
+        "flag": "temple_door_ajar"
+      },
+      "at": {
+        "x": 7,
+        "y": 11
+      },
+      "rows": [
+        "①④",
+        "⑦⑩"
+      ]
+    },
+    {
+      "when": {
+        "flag": "temple_door_half"
+      },
+      "at": {
+        "x": 7,
+        "y": 11
+      },
+      "rows": [
+        "②⑤",
+        "⑧⑪"
+      ]
+    },
+    {
+      "when": {
+        "flag": "temple_open"
+      },
+      "at": {
+        "x": 7,
+        "y": 11
+      },
+      "rows": [
+        "③⑥",
+        "⑨⑫"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "lily-statue",
+      "kind": "spot",
+      "at": {
+        "x": 5,
+        "y": 14
+      }
+    },
+    {
+      "id": "lily-temple-doors-1",
+      "kind": "spot",
+      "at": {
+        "x": 7,
+        "y": 11
+      },
+      "when": {
+        "notFlag": "temple_open"
+      }
+    },
+    {
+      "id": "lily-temple-doors-2",
+      "kind": "spot",
+      "at": {
+        "x": 8,
+        "y": 11
+      },
+      "when": {
+        "notFlag": "temple_open"
+      }
+    },
+    {
+      "id": "lily-temple-doors-3",
+      "kind": "spot",
+      "at": {
+        "x": 7,
+        "y": 12
+      },
+      "when": {
+        "notFlag": "temple_open"
+      }
+    },
+    {
+      "id": "lily-temple-doors-4",
+      "kind": "spot",
+      "at": {
+        "x": 8,
+        "y": 12
+      },
+      "when": {
+        "notFlag": "temple_open"
+      }
+    },
+    {
+      "id": "lily-shed",
+      "kind": "spot",
+      "at": {
+        "x": 22,
+        "y": 1
+      }
+    },
+    {
+      "id": "greensong",
+      "kind": "npc",
+      "npc": "greensong",
+      "at": {
+        "x": 14,
+        "y": 10
+      },
+      "facing": "down",
+      "when": {
+        "all": [
+          {
+            "chapterAtLeast": 3
+          },
+          {
+            "notFlag": "greensong_defeated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "th0l",
+      "kind": "npc",
+      "npc": "th0l",
+      "at": {
+        "x": 3,
+        "y": 16
+      },
+      "facing": "up",
+      "when": {
+        "not": {
+          "flag": "all_hags_defeated"
+        }
+      }
+    },
+    {
+      "id": "saeth",
+      "kind": "npc",
+      "npc": "saeth",
+      "at": {
+        "x": 6,
+        "y": 13
+      },
+      "facing": "left",
+      "when": {
+        "not": {
+          "flag": "all_hags_defeated"
+        }
+      }
+    }
+  ],
+  "locations": [
+    {
+      "id": "to-lily-courtyard",
+      "at": {
+        "x": 10,
+        "y": 19
+      },
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "to-lily-right-outside",
+      "at": {
+        "x": 23,
+        "y": 10
+      },
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "to-dungeon-room-1",
+      "at": {
+        "x": 4,
+        "y": 5
+      },
+      "w": 2,
+      "h": 1
+    }
+  ],
+  "spots": {
+    "from-lily-courtyard": {
+      "x": 10,
+      "y": 18,
+      "facing": "up"
+    },
+    "from-lily-right-outside": {
+      "x": 22,
+      "y": 10,
+      "facing": "left"
+    },
+    "from-dungeon-room-1": {
+      "x": 4,
+      "y": 6,
+      "facing": "down"
+    },
+    "shed-front": {
+      "x": 22,
+      "y": 2,
+      "facing": "up"
+    },
+    "start": {
+      "x": 10,
+      "y": 18,
+      "facing": "up"
+    }
+  }
+}

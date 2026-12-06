@@ -121,7 +121,16 @@
       "entity": "hrothgar"
     },
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -196,10 +205,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -276,10 +294,19 @@
     "when": {
       "all": [
         {
-          "flag": "oracle_cleared"
+          "all": [
+            {
+              "flag": "oracle_cleared"
+            },
+            {
+              "notFlag": "ch1_done"
+            }
+          ]
         },
         {
-          "notFlag": "ch1_done"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -356,11 +383,20 @@
     "when": {
       "all": [
         {
-          "flag": "ch1_done"
+          "all": [
+            {
+              "flag": "ch1_done"
+            },
+            {
+              "not": {
+                "chapterAtLeast": 2
+              }
+            }
+          ]
         },
         {
           "not": {
-            "chapterAtLeast": 2
+            "chapterAtLeast": 3
           }
         }
       ]
@@ -436,7 +472,16 @@
       "entity": "sombra-library"
     },
     "when": {
-      "notFlag": "gate_cleared"
+      "all": [
+        {
+          "notFlag": "gate_cleared"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
@@ -506,10 +551,19 @@
     "when": {
       "all": [
         {
-          "flag": "gate_cleared"
+          "all": [
+            {
+              "flag": "gate_cleared"
+            },
+            {
+              "notFlag": "oracle_cleared"
+            }
+          ]
         },
         {
-          "notFlag": "oracle_cleared"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -581,10 +635,19 @@
     "when": {
       "all": [
         {
-          "flag": "oracle_cleared"
+          "all": [
+            {
+              "flag": "oracle_cleared"
+            },
+            {
+              "notFlag": "ch1_done"
+            }
+          ]
         },
         {
-          "notFlag": "ch1_done"
+          "not": {
+            "chapterAtLeast": 3
+          }
         }
       ]
     },
@@ -658,7 +721,16 @@
       "entity": "sombra-library"
     },
     "when": {
-      "flag": "ch1_done"
+      "all": [
+        {
+          "flag": "ch1_done"
+        },
+        {
+          "not": {
+            "chapterAtLeast": 3
+          }
+        }
+      ]
     },
     "actions": [
       {
