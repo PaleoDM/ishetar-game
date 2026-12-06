@@ -1,0 +1,57 @@
+{
+ "id": "lily-courtyard",
+ "status": "DRAFT, not loaded by the game: the map, its joins and arrival squares, and the two standing objects (Ambrosia, Sehanine's shrine) with the squares they block; no NPCs, no fight starts. tools/art-tiles/ch3_lily.py writes it",
+ "size": [24, 20],
+ "legend": {"W": "mnTop", "Q": "mnDoorN", "q": "mnDoorS", "K": "cyColHi", "N": "cySpanHi", "k": "cyColLo", "n": "cySpanLo", "_": "cyMarble", "I": "cyColumnHi", "i": "cyColumnLo", "~": "cyPool", "-": "cySteps", ".": "lyLawn", "b": "lyBed", "B": "lyBedGold", "h": "lyLowHedge", "z": "cyShade"},
+ "newTerrain": [
+  {"id": "mnTop", "tile": "mnTop", "cloneOf": "wall", "kind": "blocked"},
+  {"id": "cyColHi", "tile": "cyColHi", "cloneOf": "wall", "kind": "blocked"},
+  {"id": "cySpanHi", "tile": "cySpanHi", "cloneOf": "wall", "kind": "blocked"},
+  {"id": "cyMarble", "tile": "cyMarble", "cloneOf": "floor", "kind": "open"},
+  {"id": "cyColLo", "tile": "cyColLo", "cloneOf": "wall", "kind": "blocked"},
+  {"id": "cySpanLo", "tile": "cySpanLo", "cloneOf": "wall", "kind": "blocked"},
+  {"id": "cyColumnHi", "tile": "cyColumnHi", "cloneOf": "wall", "kind": "blocked"},
+  {"id": "cyPool", "tile": "cyPool0", "cloneOf": "spring", "kind": "water", "animate": ["cyPool0", "cyPool1"]},
+  {"id": "lyBed", "tile": "lyBed", "cloneOf": "grassFlowers", "kind": "open"},
+  {"id": "cyColumnLo", "tile": "cyColumnLo", "cloneOf": "wall", "kind": "blocked"},
+  {"id": "cySteps", "tile": "cySteps", "cloneOf": "stepsV", "kind": "rough", "cover": "stone"},
+  {"id": "mnDoorN", "tile": "mnDoorN", "cloneOf": "floor", "kind": "open"},
+  {"id": "mnDoorS", "tile": "mnDoorS", "cloneOf": "floor", "kind": "open"},
+  {"id": "lyLawn", "tile": "lyLawn", "cloneOf": "grass", "kind": "open"},
+  {"id": "lyLowHedge", "tile": "lyLowHedge", "cloneOf": "undergrowth", "kind": "rough", "cover": "plants"},
+  {"id": "lyBedGold", "tile": "lyBedGold", "cloneOf": "grassFlowers", "kind": "open"},
+  {"id": "cyShade", "tile": "cyShade", "cloneOf": "grass", "kind": "open"}
+ ],
+ "newTiles": ["drafts/ch3/lily/courtyard/", "drafts/ch3/lily/outdoor/"],
+ "animate": {"cyPool": ["cyPool0", "cyPool1"]},
+ "rows": [
+  "WKNKNKNKNK__KNKNKNKNKNKW",
+  "Wknknknknk__knknknknknkW",
+  "W______________________W",
+  "W___I_~~~~~~~~~~~_I____W",
+  "Wbb_i_~~~~~~~~~~~_i_bb_W",
+  "Wbb___~~~~~~~~~~~___bb_W",
+  "Wbb_I_~~~~~~~~~~~_I_bb_W",
+  "W___i_~~~-----~~~_i____W",
+  "W______________________W",
+  "W______________________Q",
+  "W______________________q",
+  "W.hhhhhh.......hhhhhh..W",
+  "W.h.BB.h.......h.BB.h..W",
+  "W.h.BB.h.zzzzzzh.BB.h..W",
+  "W.h....hzzzzzzzh....h..W",
+  "W.hh..hhzzzzzzzhh..hh..W",
+  "W.......zzzzzzzz.......W",
+  "W.bbb.....zzzzz...bbb..W",
+  "W.bbb.............bbb..W",
+  "WWWWWWWWWWWWWWWWWWWWWWWW"
+ ],
+ "joins": [
+  {"to": "lily-left-outside", "kind": "the opening in the colonnade, north through the hedge gap (Left Outside's 10-11,19)", "at": {"x": 10, "y": 0, "w": 2, "h": 1}, "arrive": {"x": 10, "y": 1, "facing": "down"}},
+  {"to": "lily-inside-manor", "kind": "the door in the manor's wall (Inside Manor's west wall, 0,9-10)", "at": {"x": 23, "y": 9, "w": 1, "h": 2}, "arrive": {"x": 22, "y": 9, "facing": "left"}}
+ ],
+ "entities": [
+  {"id": "ambrosia", "kind": "object", "art": "ambrosia", "at": {"x": 11, "y": 15}, "footprint": [{"dx": -2, "dy": -4}, {"dx": -1, "dy": -4}, {"dx": 0, "dy": -4}, {"dx": 1, "dy": -4}, {"dx": 2, "dy": -4}, {"dx": -2, "dy": -3}, {"dx": -1, "dy": -3}, {"dx": 0, "dy": -3}, {"dx": 1, "dy": -3}, {"dx": 2, "dy": -3}, {"dx": -2, "dy": -2}, {"dx": -1, "dy": -2}, {"dx": 0, "dy": -2}, {"dx": 1, "dy": -2}, {"dx": 2, "dy": -2}, {"dx": -2, "dy": -1}, {"dx": -1, "dy": -1}, {"dx": 0, "dy": -1}, {"dx": 1, "dy": -1}, {"dx": 2, "dy": -1}, {"dx": -1, "dy": 0}, {"dx": 1, "dy": 0}], "source": "tools/art-map/obj_ambrosia.py, pass 2, 4 x 5 squares (D-444, D-446)"},
+  {"id": "sehanine-shrine", "kind": "object", "art": "sehanine-shrine", "at": {"x": 1, "y": 9}, "source": "tools/art-map/obj_sehanine_shrine.py, version A, the moon altar (D-445); the Lily's save shrine (D-411)"}
+ ]
+}

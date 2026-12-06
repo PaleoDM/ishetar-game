@@ -1,0 +1,44 @@
+{
+ "id": "tmDoor2",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily.py (Chapter 3 draft, pass 1; D-405, D-418)",
+ "note": "the temple's doorway shut: its doors barred and locked (2 x 2), cell 2 (blocked until the story opens it)",
+ "palette": {
+  "#": "#000000",
+  "n": "#24282C",
+  "o": "#444C54",
+  "p": "#687078",
+  "t": "#483830",
+  "u": "#786658",
+  "v": "#A89480"
+ },
+ "variants": [
+  [
+   "#vuunnnnnnnnnnnnnnnnnnnn",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuupttvuutttvuutttpuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#ooooooooooooooooooooooo",
+   "#nnnnnnnnnnnnnnnnnnnnnnn",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#vuutttvuutttvuutttvuutt",
+   "#ttttttttttttttttttttttt",
+   "#ttttttttttttttttttttttt"
+  ]
+ ],
+ "edges": []
+}

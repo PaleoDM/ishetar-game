@@ -294,6 +294,65 @@
      "png": "tools/art-map/out/npc-th0l-map.png",
      "status": "approved",
      "note": "pass 1, D-435; not exported yet"
+    },
+    {
+     "name": "Sylvarie",
+     "png": "tools/art-map/out/npc-sylvarie-map.png",
+     "status": "approved",
+     "note": "pass 1, D-441; not exported yet"
+    },
+    {
+     "name": "Solara",
+     "png": "tools/art-map/out/npc-solara-map.png",
+     "status": "approved",
+     "note": "pass 1, D-442; not exported yet"
+    },
+    {
+     "name": "Gorba",
+     "png": "tools/art-map/out/npc-gorba-map.png",
+     "status": "approved",
+     "note": "pass 1, D-443; not exported yet"
+    }
+   ]
+  },
+  {
+   "name": "Chapter 3, the fae and the Lily's tree (D-446)",
+   "items": [
+    {
+     "name": "Ambrosia",
+     "png": "tools/art-map/out/obj-ambrosia.png",
+     "status": "approved",
+     "note": "pass 2, D-444, D-446; not exported yet"
+    },
+    {
+     "name": "Redcap",
+     "png": "tools/art-map/out/mon-redcap-map.png",
+     "status": "approved",
+     "note": "pass 2, D-446; not exported yet"
+    },
+    {
+     "name": "Sprite",
+     "png": "tools/art-map/out/mon-sprite-map.png",
+     "status": "approved",
+     "note": "pass 1, D-446; not exported yet"
+    },
+    {
+     "name": "Dryad",
+     "png": "tools/art-map/out/mon-dryad-map.png",
+     "status": "approved",
+     "note": "pass 1, D-446; not exported yet"
+    },
+    {
+     "name": "Faerie Dragon",
+     "png": "tools/art-map/out/mon-faerie-dragon-map.png",
+     "status": "approved",
+     "note": "pass 2, D-446; not exported yet"
+    },
+    {
+     "name": "Quickling",
+     "png": "tools/art-map/out/mon-quickling-map.png",
+     "status": "approved",
+     "note": "pass 2, D-446; not exported yet"
     }
    ]
   },

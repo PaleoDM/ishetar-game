@@ -1,0 +1,206 @@
+{
+ "status": "DRAFT, proposed terrain for Inside Manor's tiles (not in terrain.json): every entry a copy of the Chapter 1 terrain in cloneOf (its kind and cover). tools/art-tiles/ch3_manor.py writes it",
+ "palette": {
+  "Б": "#F4ECD4",
+  "Ж": "#DCCCA8",
+  "З": "#B0A07E",
+  "И": "#16484C",
+  "Й": "#2A7476",
+  "Ц": "#5AAAA4",
+  "Ч": "#4E241C",
+  "Щ": "#7E3C2C",
+  "Ъ": "#A8604A",
+  "τ": "#78B83E",
+  "σ": "#6CAC38"
+ },
+ "terrain": [
+  {
+   "id": "mnFace",
+   "tile": "mnFace",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnWindow",
+   "tile": "mnWindow",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnPortrait0",
+   "tile": "mnPortrait0",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnPortrait1",
+   "tile": "mnPortrait1",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnPortrait2",
+   "tile": "mnPortrait2",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnFaceOut",
+   "tile": "mnFaceOut",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnWindowOut",
+   "tile": "mnWindowOut",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnDoorW",
+   "tile": "mnDoorW",
+   "cloneOf": "door",
+   "kind": "open"
+  },
+  {
+   "id": "mnDoorE",
+   "tile": "mnDoorE",
+   "cloneOf": "door",
+   "kind": "open"
+  },
+  {
+   "id": "mnWood",
+   "tile": "mnWood",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "mnRug",
+   "tile": "mnRug",
+   "cloneOf": "floor",
+   "kind": "open"
+  },
+  {
+   "id": "mnTable",
+   "tile": "mnTable",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnArmchairE",
+   "tile": "mnArmchairE",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnArmchairW",
+   "tile": "mnArmchairW",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnSofaW",
+   "tile": "mnSofaW",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnSofaM",
+   "tile": "mnSofaM",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnSofaE",
+   "tile": "mnSofaE",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnTeaTable",
+   "tile": "mnTeaTable",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnFern",
+   "tile": "mnFern",
+   "cloneOf": "undergrowth",
+   "kind": "rough",
+   "cover": "plants"
+  },
+  {
+   "id": "mnFernM",
+   "tile": "mnFernM",
+   "cloneOf": "undergrowth",
+   "kind": "rough",
+   "cover": "plants"
+  },
+  {
+   "id": "mnDeskW",
+   "tile": "mnDeskW",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnDeskE",
+   "tile": "mnDeskE",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnLilyTable",
+   "tile": "mnLilyTable",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "mnLounger",
+   "tile": "mnLounger",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "lyWallS",
+   "tile": "lyWallS",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "lyWallSW",
+   "tile": "lyWallSW",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "lyWallSE",
+   "tile": "lyWallSE",
+   "cloneOf": "wall",
+   "kind": "blocked"
+  },
+  {
+   "id": "lyArchTopW",
+   "tile": "lyArchTopW",
+   "cloneOf": "gateArch",
+   "kind": "open"
+  },
+  {
+   "id": "lyArchTopE",
+   "tile": "lyArchTopE",
+   "cloneOf": "gateArch",
+   "kind": "open"
+  },
+  {
+   "id": "lyArchW",
+   "tile": "lyArchW",
+   "cloneOf": "gateArch",
+   "kind": "open"
+  },
+  {
+   "id": "lyArchE",
+   "tile": "lyArchE",
+   "cloneOf": "gateArch",
+   "kind": "open"
+  }
+ ]
+}

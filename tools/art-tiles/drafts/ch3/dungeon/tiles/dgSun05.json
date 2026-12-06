@@ -1,0 +1,45 @@
+{
+ "id": "dgSun05",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_dungeon.py (draft, not in the kit)",
+ "note": "the great sun inlaid in the floor, 4 x 4, cell 5 (row by row)",
+ "palette": {
+  "P": "#F8E070",
+  "Q": "#D0A030",
+  "\u03b1": "#0E1016",
+  "\u03b2": "#1C2029",
+  "\u03b4": "#3E4553",
+  "\u03b7": "#8C98B0",
+  "\u03b8": "#B8C6DC",
+  "\u0439": "#5A4214"
+ },
+ "variants": [
+  [
+   "QQQ\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4QQ\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4QQQ",
+   "QQQQ\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4QQQ\u03b4\u03b4\u03b4\u03b4\u03b4QQQ",
+   "QQQQQQ\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4QQQ\u03b4\u03b4\u03b4\u03b4QQQ",
+   "\u03b4QQQQQQ\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4QQQQ\u03b4\u03b4\u03b4QQQ",
+   "\u03b4\u03b4QQQQQQ\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4QQQQ\u03b4\u03b4\u03b4QQQ",
+   "\u03b4\u03b4QQQQQQQ\u03b4\u03b4\u03b4\u03b4\u03b4QQQQQ\u03b4\u03b4QQQ",
+   "\u03b4\u03b4\u03b4QQQQQQQ\u03b4\u03b4\u03b4\u03b4QQQQQQ\u03b4QQQ",
+   "\u03b8\u03b4\u03b4\u03b4QQQQQQQQ\u03b4\u03b4QQQQQQ\u03b2QQQ",
+   "\u03b7\u03b4\u03b4\u03b4\u03b4QQQQQQQQ\u03b4\u03b4QQQQQ\u0439\u0439\u0439\u0439",
+   "\u03b2\u03b7\u03b4\u03b4\u03b4\u03b4QQQQQQQQ\u03b4QQ\u0439\u0439\u0439PPPP",
+   "\u03b4\u03b2\u03b7\u03b8\u03b4\u03b4\u03b4QQQQQQQQ\u0439\u0439PPPPPPP",
+   "\u03b4\u03b4\u03b7\u03b4\u03b4\u03b4\u03b4QQQQQQQ\u0439\u0439PPPPPPPP",
+   "\u03b4\u03b4\u03b2\u03b7\u03b4\u03b4\u03b4\u03b4QQQQQ\u0439PPPPPPPPPQ",
+   "QQ\u03b4\u03b2\u03b7\u03b8\u03b4\u03b4\u03b4QQQ\u0439PPPPPPPPPQQ",
+   "QQQQ\u03b2\u03b7QQ\u03b4\u03b4Q\u0439PPPPPPPPPQQQ",
+   "\u03b4QQQQ\u03b2\u03b7QQQ\u0439\u0439PPPPPPPPQQQQ",
+   "\u03b4\u03b4QQQQ\u03b2\u03b7\u03b8Q\u0439PPPPPPPPQQQQQ",
+   "\u03b4\u03b4\u03b4QQQQ\u03b2\u03b7\u0439PPPPPPPPQQQQQQ",
+   "\u03b4\u03b4\u03b4\u03b4\u03b4QQQ\u03b2\u03b7PPPPPPPQQQQQQQ",
+   "\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4QQQ\u03b2\u03b7\u03b8PPPPQQQQQQQQ",
+   "\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4\u03b4\u03b2\u0439P\u03b2\u03b7PPPQ\u03b1\u03b1QQQQQQ",
+   "QQQQQQQQ\u0439PP\u03b2\u03b7PQQ\u03b1QQQQQQQ",
+   "QQQQQQQQ\u0439PPP\u03b7\u03b8QQQQQQQQQQ",
+   "QQQQQQQQ\u0439PPP\u03b2\u03b7QQQQQQQQQQ"
+  ]
+ ],
+ "edges": []
+}

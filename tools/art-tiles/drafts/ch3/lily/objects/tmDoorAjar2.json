@@ -1,0 +1,47 @@
+{
+ "id": "tmDoorAjar2",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily_objects.py (Chapter 3 draft, pass 1; D-473 to D-477)",
+ "note": "the temple doors opening, 28 degrees (an in-between frame of the shut-to-open swap), square 2 (NW NE SW SE)",
+ "palette": {
+  "#": "#000000",
+  "n": "#24282C",
+  "o": "#444C54",
+  "p": "#687078",
+  "t": "#483830",
+  "u": "#786658",
+  "v": "#A89480",
+  "Л": "#3A3634",
+  "Ш": "#9C9486",
+  "Э": "#BAB2A2"
+ },
+ "variants": [
+  [
+   "tvuutttuutttvutttvuuuu#Л",
+   "tvuutttuutttvutttvuuuu#Л",
+   "tvuutttuutttvutttvuuuu#Л",
+   "tvuutttuutttvutttvuuuu#Л",
+   "tvuutttuutttvutttvuuuu#Л",
+   "tvuutttuutttvutttpuuuu#Л",
+   "tvuutttuutttvutttvuuuu#Л",
+   "tvuptttuutttvutttvuuuu#Л",
+   "tvuutttuutttvutttvuuuu#Л",
+   "tvuutttuutttvutttvuuuu#Л",
+   "tvuutttuutttvutooooouu#Л",
+   "tvuuttooooooooonnnnnuu#Л",
+   "oooooonnnnnnnnnttvuuuu#Э",
+   "nnnnnntuutttvutttvuuuu#Ш",
+   "tvuutttuutttvutttvuuuu#Ш",
+   "tvuutttuutttvutttvuuuu#Ш",
+   "tvuutttuutttvutttvuuuu#Ш",
+   "tvuutttuutttvutttvuuuu#Ш",
+   "tvuutttuutttvutttvuuuu#Ш",
+   "tvuutttuutttvutttvuuuu#Ш",
+   "tvuutttuutttvutttvuuuu#Ш",
+   "tvuutttuutttvutttvuuuu#Ш",
+   "tvuutttuutttvut#######ШШ",
+   "tvuutt#########ЛЛЛЛЛЛЛЛЛ"
+  ]
+ ],
+ "edges": []
+}

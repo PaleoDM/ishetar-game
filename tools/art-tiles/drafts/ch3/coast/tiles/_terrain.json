@@ -1,0 +1,296 @@
+{
+ "status": "DRAFT, proposed terrain for the coast road's new tiles (not in terrain.json): every entry a copy of the Chapter 1 terrain in cloneOf (its kind and cover). tools/art-tiles/ch3_coast.py writes it",
+ "palette": {
+  "α": "#0E1016",
+  "β": "#1C2029",
+  "γ": "#2C313D",
+  "δ": "#3E4553",
+  "ε": "#566074",
+  "ζ": "#6E7A90",
+  "η": "#8C98B0",
+  "Ξ": "#725A3E",
+  "Σ": "#AE9264",
+  "Φ": "#D8BA7C",
+  "Ψ": "#F8E6B0",
+  "з": "#2E4A44",
+  "и": "#4E7466",
+  "ф": "#0A1414",
+  "х": "#11221F",
+  "ц": "#1A332F",
+  "ч": "#26463F",
+  "ъ": "#375C52",
+  "ь": "#4F7466",
+  "э": "#161616",
+  "ю": "#2C2A2C",
+  "я": "#464244",
+  "ё": "#666064",
+  "Ю": "#8A9478",
+  "ξ": "#211B18",
+  "π": "#3D342D",
+  "φ": "#5A4D43",
+  "ψ": "#7A6A5C",
+  "ω": "#9C8C7A",
+  "ϑ": "#BFB09A",
+  "Б": "#F4ECD4",
+  "Ж": "#DCCCA8",
+  "З": "#B0A07E",
+  "И": "#16484C",
+  "Й": "#2A7476",
+  "Ц": "#5AAAA4",
+  "Ч": "#4E241C",
+  "Щ": "#7E3C2C",
+  "Ъ": "#A8604A"
+ },
+ "terrain": [
+  {
+   "id": "crCliffTop",
+   "tile": "crCliffTop",
+   "cloneOf": "ridge",
+   "kind": "blocked"
+  },
+  {
+   "id": "crFaceHi",
+   "tile": "crFaceHi",
+   "cloneOf": "ridge",
+   "kind": "blocked"
+  },
+  {
+   "id": "crFaceLo",
+   "tile": "crFaceLo",
+   "cloneOf": "ridge",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGorgeHi",
+   "tile": "crGorgeHi",
+   "cloneOf": "ridge",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGorgeLo",
+   "tile": "crGorgeLo",
+   "cloneOf": "ridge",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGorgeFallHi",
+   "tile": "crGorgeFallHi0",
+   "cloneOf": "ridge",
+   "kind": "blocked",
+   "animate": [
+    "crGorgeFallHi0",
+    "crGorgeFallHi1"
+   ]
+  },
+  {
+   "id": "crGorgeFallLo",
+   "tile": "crGorgeFallLo0",
+   "cloneOf": "ridge",
+   "kind": "blocked",
+   "animate": [
+    "crGorgeFallLo0",
+    "crGorgeFallLo1"
+   ]
+  },
+  {
+   "id": "crRiver",
+   "tile": "crRiver0",
+   "cloneOf": "water0",
+   "kind": "water",
+   "animate": [
+    "crRiver0",
+    "crRiver1"
+   ]
+  },
+  {
+   "id": "crFalls",
+   "tile": "crFalls0",
+   "cloneOf": "water0",
+   "kind": "water",
+   "animate": [
+    "crFalls0",
+    "crFalls1"
+   ]
+  },
+  {
+   "id": "crBridgeNW",
+   "tile": "crBridgeNW",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "crBridgeN",
+   "tile": "crBridgeN",
+   "cloneOf": "bridge",
+   "kind": "open"
+  },
+  {
+   "id": "crBridgeNE",
+   "tile": "crBridgeNE",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "crBridgeW",
+   "tile": "crBridgeW",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "crBridgeM",
+   "tile": "crBridgeM",
+   "cloneOf": "bridge",
+   "kind": "open"
+  },
+  {
+   "id": "crBridgeE",
+   "tile": "crBridgeE",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "crBridgeGapW",
+   "tile": "crBridgeGapW",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "crBridgeGapE",
+   "tile": "crBridgeGapE",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "crBridgeSW",
+   "tile": "crBridgeSW",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "crBridgeS",
+   "tile": "crBridgeS",
+   "cloneOf": "bridge",
+   "kind": "open"
+  },
+  {
+   "id": "crBridgeSE",
+   "tile": "crBridgeSE",
+   "cloneOf": "fence",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGiantANW",
+   "tile": "crGiantANW",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGiantANE",
+   "tile": "crGiantANE",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGiantAW",
+   "tile": "crGiantAW",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGiantAE",
+   "tile": "crGiantAE",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGiantASW",
+   "tile": "crGiantASW",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGiantASE",
+   "tile": "crGiantASE",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGiantBNW",
+   "tile": "crGiantBNW",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGiantBNE",
+   "tile": "crGiantBNE",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGiantBW",
+   "tile": "crGiantBW",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGiantBE",
+   "tile": "crGiantBE",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGiantBSW",
+   "tile": "crGiantBSW",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crGiantBSE",
+   "tile": "crGiantBSE",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crCanopy",
+   "tile": "crCanopy",
+   "cloneOf": "tree",
+   "kind": "blocked"
+  },
+  {
+   "id": "crLilyNW",
+   "tile": "crLilyNW",
+   "cloneOf": "townNW",
+   "kind": "blocked"
+  },
+  {
+   "id": "crLilyN",
+   "tile": "crLilyN",
+   "cloneOf": "townNW",
+   "kind": "blocked"
+  },
+  {
+   "id": "crLilyNE",
+   "tile": "crLilyNE",
+   "cloneOf": "townNW",
+   "kind": "blocked"
+  },
+  {
+   "id": "crLilySW",
+   "tile": "crLilySW",
+   "cloneOf": "townNW",
+   "kind": "blocked"
+  },
+  {
+   "id": "crLilyS",
+   "tile": "crLilyS",
+   "cloneOf": "townNW",
+   "kind": "blocked"
+  },
+  {
+   "id": "crLilySE",
+   "tile": "crLilySE",
+   "cloneOf": "townNW",
+   "kind": "blocked"
+  }
+ ]
+}

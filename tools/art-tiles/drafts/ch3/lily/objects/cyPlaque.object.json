@@ -1,0 +1,46 @@
+{
+ "id": "cyPlaque",
+ "size": [
+  24,
+  24
+ ],
+ "anchor": "bottom-centre on its square, as FieldScene draws objects",
+ "source": "tools/art-tiles/ch3_lily_objects.py (Chapter 3 draft, pass 1; D-473 to D-477)",
+ "note": "the dedication plaque on the colonnade's step between two columns (D-476), one square (24 x 24), the word 'Temple' painted over in the Lily's cream",
+ "palette": {
+  "#": "#000000",
+  "I": "#F0F8F8",
+  "p": "#687078",
+  "q": "#909AA0",
+  "r": "#B8C0C4",
+  "s": "#E0E4E4",
+  "Ж": "#DCCCA8",
+  "З": "#B0A07E"
+ },
+ "rows": [
+  "........................",
+  "........................",
+  "...##################...",
+  "..#IIIIIIIIIIIIIIIIII#..",
+  "..#Irrrrrrrrrrrrrrrrq#..",
+  "..#Irsssssssssssssssq#..",
+  "..#Irsssssssssssssssq#..",
+  "..#IrsssssЖЖЖЗЖЖssssq#..",
+  "..#IrspppЖЖЖЗЖЖЖЖppsq#..",
+  "..#IrspqqЖЖЗЖЖЖЖЗpqsq#..",
+  "..#IrsIIIsIЖЖЖЖIsIIsq#..",
+  "..#IrsssssssЖsssssssq#..",
+  "..#IrsssssssЗsssssssq#..",
+  "..#Irsppppspppppppssq#..",
+  "..#Irspqqpspqqpqqpssq#..",
+  "..#IrsIIIIsIIIIIIIssq#..",
+  "..#Irssssssqsqssssssq#..",
+  "..#Irssssssspsssssssq#..",
+  "..#Iqqqqqqqqqqqqqqqqq#..",
+  "..#IIIIIIIIIIIIIIIIII#..",
+  "..#sssssssssssssssrrr#..",
+  "..#sssssssssssssssrrr#..",
+  "..#qqqqqqqqqqqqqqqqqq#..",
+  "...##################..."
+ ]
+}

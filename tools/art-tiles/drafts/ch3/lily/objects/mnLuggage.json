@@ -1,0 +1,52 @@
+{
+ "id": "mnLuggage",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_lily_objects.py (Chapter 3 draft, pass 1; D-473 to D-477)",
+ "note": "the luggage pile at the settee's west end: trunks and bags, still packed and tagged (blocked)",
+ "palette": {
+  "#": "#000000",
+  "A": "#B8442C",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "P": "#F8E070",
+  "Q": "#D0A030",
+  "S": "#FCF8E8",
+  "z": "#842818",
+  "Б": "#F4ECD4",
+  "Ж": "#DCCCA8",
+  "И": "#16484C",
+  "Й": "#2A7476",
+  "Ц": "#5AAAA4"
+ },
+ "variants": [
+  [
+   "MMMMMMMMMMMMMMMMMMMLNMMM",
+   "MMMMMMMMMMMMMMMMMNNLMMMM",
+   "MMLLMMMMMLLMM###JLMLMMMM",
+   "MMMMMMMMMMMM#JJJ#JLLMMMM",
+   "MMMMMMMMM###J###S###MMMM",
+   "LLLLLLLL#БББББББSSББ#LLL",
+   "MMMMMMMM#БББББББББББ#LLM",
+   "MMMMMMMM#ЖPЖЖЖЖЖЖЖPЖ#LLM",
+   "MMMM##MM#ИИИИИИИИИИИ#LLM",
+   "MMM#JJ#L#ЖЖЖЖЖЖЖЖЖЖЖ#LLM",
+   "MJ#J##J##ЖЖЖЖЖЖЖЖЖЖЖ###M",
+   "LSS######ЖЖЖЖЖЖЖЖЖЖЖ#AP#",
+   "MSSЙЙЙЙИ############AAA#",
+   "M#JJPPJJJ#JAAAAAAAJAAAA#",
+   "#ЦЙЙЙЙЙЦИ#JJJJJJJJJJJJJ#",
+   "#ЦЦЙЙЦЙИИ#JzzzzzzzJzzzP#",
+   "#ЦЦЦЙЙЙИЦ#JzzzQzzzJzzzz#",
+   "#ЙЦЙЙЙЦИИ#JzzzPzzzJzzzz#",
+   "#ЦЦЙЦЙЙИИ#JzzzzzzzJzzzz#",
+   "#ЦЙЙЙЙЙЦИ#JzzzzzzzJzzzz#",
+   "#ЦЦЙЙЦЙИИ#JzzzzzzzJzzzz#",
+   "#ЦЦЦЙЙЙИЦ#JzzzzzzzJzzzP#",
+   "M######################L",
+   "LLLLLLLLLLLLLLLLLLLLLLLL"
+  ]
+ ],
+ "edges": []
+}

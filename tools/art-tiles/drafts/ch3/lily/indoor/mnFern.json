@@ -1,0 +1,90 @@
+{
+ "id": "mnFern",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_manor.py (Chapter 3 draft, pass 1; D-405, D-406, D-419)",
+ "note": "a big fern in a cream pot banded in teal, on the wood (rough, plant cover)",
+ "palette": {
+  "#": "#000000",
+  "J": "#3C2010",
+  "L": "#6C3C1C",
+  "M": "#9C6430",
+  "N": "#C89048",
+  "b": "#2C5C1C",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "\u0411": "#F4ECD4",
+  "\u0416": "#DCCCA8",
+  "\u0417": "#B0A07E",
+  "\u0419": "#2A7476"
+ },
+ "variants": [
+  [
+   "MMMMMMMMMMMMMMMLNMMMMMMM",
+   "MMMMMMMMMMMMMMMLMMMMMMMN",
+   "MMMMMMMMMMMMMMMLMMMMMMMM",
+   "MMMMMMMMMMMM#MMLMMMMMMMM",
+   "MMMMMMMMMMM#c#MLMMMMMMMM",
+   "LLLLLLLLLLL#c#LLLLLLLLLL",
+   "MMMMMMMMMM#bcb#MMMMMMMMM",
+   "MMMMMMMM###ecd###NNMMMMM",
+   "MMMMMMM#ccbbcbbcc#MMMMMM",
+   "MMMMMMM#bcdecbdcb#MMMMMM",
+   "MMMMMMM#ebcbcdcbd#MMMMMM",
+   "LLLLLLLL#ebedcbd#LLLLLLL",
+   "MMMMMLN#bdebbdbdb#MMMMMM",
+   "MMMMML#bdcbdddbcdb#NMMMM",
+   "MMMMM#cb#bbc#cbb#bc#MMMM",
+   "MMMMM#c\u0411cece\u0416dcdc#c#MMMM",
+   "MMMM#c##ddb\u0416\u0416\u0416bdd##c#MMM",
+   "LLLLL##b\u0419c\u0419\u0419\u0419\u0419\u0419c#b##LLLL",
+   "MMMMM#cebe\u0416\u0416\u0416\u0416\u0417dbdc#MMMM",
+   "MMMMM#d#c\u0411\u0416\u0416\u0416\u0416\u0417\u0417c#d#MMMM",
+   "LMMM#c##b\u0411\u0416\u0416\u0416\u0416\u0417#b##c#MML",
+   "MMMM#e#d#\u0411\u0416\u0416\u0416\u0416\u0417##d#d#MMM",
+   "MMM#cb#c#######M#c#bc#MM",
+   "LLL#b##e#LLLLLLL#d##b#LL"
+  ]
+ ],
+ "edges": [
+  {
+   "side": "n",
+   "when": [
+    "mnFace",
+    "mnWindow",
+    "mnPortrait0",
+    "mnPortrait1",
+    "mnPortrait2",
+    "mnFaceOut",
+    "mnWindowOut",
+    "mnTop"
+   ],
+   "rows": [
+    "JJJJJJJJJJJJJJJJJJJJJJJJ",
+    "LLLLLLLLLLLLLLLLLLLLLLLL",
+    ".L.L.L.L.L.L.L.L.L.L.L.L",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................"
+   ]
+  }
+ ]
+}

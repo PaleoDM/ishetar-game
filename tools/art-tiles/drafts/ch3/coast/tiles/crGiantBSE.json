@@ -1,0 +1,48 @@
+{
+ "id": "crGiantBSE",
+ "size": 24,
+ "source": "tools/art-tiles/ch3_coast.py (Chapter 3 draft, pass 2; D-416, D-417)",
+ "note": "a giant tree B (2 wide, 3 tall), its SE square (blocked)",
+ "palette": {
+  "#": "#000000",
+  "a": "#1C3C14",
+  "b": "#2C5C1C",
+  "c": "#3C7C24",
+  "d": "#58A030",
+  "e": "#7CBC40",
+  "\u042e": "#8A9478",
+  "\u044d": "#161616",
+  "\u044e": "#2C2A2C",
+  "\u044f": "#464244",
+  "\u0451": "#666064"
+ },
+ "variants": [
+  [
+   "\u044d\u044f\u044f\u044e\u044e#ddddd\u042edd\u042edd\u0451dddddd",
+   "\u044f\u044f\u044e\u044e#dddddd\u042edd\u042edd\u042edddddd",
+   "\u044f\u044f\u044e#ddddddd\u0451dd\u042edd\u044fdddddd",
+   "\u044f\u044e\u044e#ddddddd\u042edd\u044fddddddddd",
+   "\u044d\u044e\u044e#ddddddd\u042edddddddddedd",
+   "\u044f\u044e\u044e#ddddddd\u042edddddddddcdd",
+   "\u044f\u044f\u044e\u044e#dddddd\u044fdddddddddddd",
+   "\u044f\u044f\u044f\u044e\u044e#dddddddddddddddddd",
+   "\u044f\u044f\u044f\u044f\u044e\u044e#ddddddddddddddddd",
+   "\u044f\u044f\u044f\u044f\u044d\u044e\u044e#bbbbbddddddddddd",
+   "\u044f\u044f\u044f\u044d\u044d\u044f\u044e\u044e##bbbbbbbddddddd",
+   "\u044f\u044f\u044f\u044d\u044f\u044f\u044f\u0451\u0451\u0451#bbbbbbbbbdddd",
+   "\u044f\u044f\u044d\u044d\u044f\u044f\u044f\u044d\u044e\u044e\u0451##abbbbbbbbdd",
+   "\u0451\u044f\u044d\u044f\u0451\u044f\u044f\u044e\u044e\u044e\u044e\u0451\u0451#aab###bbbd",
+   "\u044f\u044f#\u044f\u044f\u0451####\u044e\u044e\u044e\u0451###\u0451\u0451\u044f##bb",
+   "\u0451#a#\u044e\u044f\u044f#aa###\u044e\u0451\u0451\u0451\u044e\u044e#\u044f\u044f#b",
+   "\u0451#aa#\u044e\u0451#aaaaa#\u044e\u044e\u044e##b##\u044f#",
+   "\u044e\u0451#aa#\u044e\u0451###aaa###bbbbb#d",
+   "#\u044e#aaa#\u044e\u0451\u0451\u0451##abbbbbbbbdd",
+   "a#aaaaa#\u044e\u044e\u044e\u044f\u044f#bbbbbbdddd",
+   "bbbbbbbb#####bbbbddddddd",
+   "bbbbbbbbbbbbbdddddeddddd",
+   "bdddddddddddddddddcddddd",
+   "dddddddddddddddddddddddd"
+  ]
+ ],
+ "edges": []
+}
