@@ -233,7 +233,9 @@ Further from Luke than most pairs of different characters, as expected, since on
 - **The attack's own pose (the D-103 overlap fix, built in from the start):** the front foot 4 px forward, the back foot 5 px back, the body leaning 8 px toward the enemy, and a new shadow. Before it, the attack sat at 0.59 and 0.22.
 - **Cluster:** 3.0–3.8 px, over SF2's p90 (3.0): the fronds, the dome and the cream legs are broad.
 
-## Provenance: Sombra, guest look, pass 1 (D-103)
+## Provenance: Sombra, guest look, pass 1 (D-103; sent back, D-501)
+
+*Sent back by the user (D-501): "Why does she have a dagger? She's a spell caster." Kept as a record in `sombra_pass1.py` (`python3 -I sombra_pass1.py` writes `out/sombra-battle-pass1.png`). Pass 2 is below.*
 
 **Base:** Shining Force II, Slade, the thief row (`art-reference/sf2/full/slade.png`). These are the bare-handed frames; SF2 lays its knives over the thief as separate sprites.
 
@@ -269,6 +271,61 @@ Further from Luke than most pairs of different characters, as expected, since on
 - **All three:** inside the range for an SF2 character's closest other character in a similar pose.
 - **The attack's own pose (the D-103 overlap fix):** the body leaning 7 px further into the thrust, the front foot 3 px forward, the arms and feet re-lined, and a shallow new shadow. It was 0.66 and 0.27; most of the shared ink was the base's deep shadow under the stride.
 - **Cluster:** 3.6–4.4 px, over SF2's p90 (3.0): the robe, the skull and the fur arms are broad.
+
+## Provenance: Sombra, guest look, pass 2: a spell caster (D-103, D-461, D-501)
+
+`sombra.py`. Its sheet: `python3 -I sombra.py sheet` writes `.snaps/art/battle/sombra-battle-pass2.png` (the three poses at 4x, labelled; her approved guest map sprite and portrait and the user's own art beside them; 2x and 1x on three grounds; the base small; measure.py's table; pass 1 small in the corner, marked as sent back).
+
+**Base:** Shining Force II, Tyrin, the sorcerer row (`art-reference/sf2/full/tyrin.png`, sprites 4–7: a hooded robe to the floor under a mantle), for the scale and the stance only (D-172).
+
+| Sombra frame | Base sprite | Why |
+|---|---|---|
+| idle | Tyrin 4 (standing square in the robe, the arms under the mantle) | A caster standing still. Her near arm is drawn new, holding the staff. |
+| attack (key): Magic Missile | Tyrin 7 (leaning in, both arms thrust forward, the cloak swept back) | The two-handed forward thrust carries the staff pointed at the enemy, the darts loosed from its orb. No lunge, no blade. |
+| cast: Protective Ward, Lightning Storm, Aegis | Tyrin 6 (both arms raised) | A spell raised: the near arm lifts the staff high, the far arm is up with the paw open. |
+
+**Why Tyrin's sorcerer row:** she's a traditional evocation and abjuration caster (D-461), so she needs a robed spellcaster's body, not the thief's. Kazin's mage row is Rooker's base, and Tyrin's mage row is the same body under another palette, so neither is used. The sorcerer row is a different body (hooded, a mantle on the shoulders, the robe to the floor) that no hero stands on. Kazin's sheet carries the same row, also unused. Its mantle becomes her gold-trimmed mantle and its long robe her robe, which is her silhouette in the user's art. The other choice, Taya, is a slender priestess in long sleeves and a sash, with four frames and no forward cast for Magic Missile.
+
+**Kept from the base:** the stance (standing square, the lean into the forward thrust, the arms raised), the robe's length, the mantle on the shoulders, and the proportions.
+
+**Drawn from the user's art** (the painting and the four map views in `Archive/.../Art Assets/`) **and her approved map sprites** (`../art-map/npc_sombra.py`, D-155):
+- **Palette:** 14 colours on the Mega Drive's 8 levels. The fur is a cool slate-black in three tones plus a pale crest: the grey highlights and the pale muzzle. The robe is a neutral charcoal lit warm, in three tones. Gold in two tones is her eyes, every trim and the orb. White is the orb's light, the whiskers and the darts' heads. Leather in two tones is the satchel, its strap and the staff's wood. The red is the book and her ears' insides. Only the ink is shared with the base.
+- **Head:** a black cat's head from behind, a hand-drawn patch. Two upright ears, the near one with a sliver of its red inside, an ink line where they meet the skull. The crown and the front of the skull catch the grey light, and the fur deepens toward the nape. At the front, the cheek's sliver: the gold corner of her eye, the pale muzzle and white whiskers. It replaces Tyrin's hood.
+- **Cowl:** her hood down, a hand-drawn patch. A roll of charcoal on her upper back, its gold rim dipping behind the nape (her map sprite's gold collar).
+- **Mantle:** the base's cloth is flat-filled and its trim and inner lines are removed. It's lit along its top, with creases fanning from the neck. My own edge has a gold trim and an ink line under it: a V dipping at the centre of her back at idle and in the cast, and sweeping back in the attack.
+- **Robe:** charcoal, flat-filled with the base's lines removed. It's lit on the left, with the gold front trim down its leading edge (the robe's opening seen at the turn, as on her map sprite) and the far side in shadow, dithered over a narrow band. It has my own folds and a gold hem. Her black paws peek out where Tyrin's shoes were.
+- **Satchel and strap (idle):** the satchel at her far hip, with the red book's top showing and a gold buckle. The leather strap runs across her back from under the mantle.
+- **Tail:** black fur lit on its upper edge, curling up from under the hem behind her (laid behind the robe).
+- **Staff:** the wooden shaft (the leather tones, 2 px, lit on one side), a gold ferrule and band, and the gold orb glowing in its gold socket (white light in its upper left). It's as tall as she is, the orb at her head's height when planted, as in the painting.
+- **Idle:** the staff planted upright in her near paw, the sleeve with its gold cuff. The game mirrors the frame, so this is her right hand, as in the user's art.
+- **Attack (Magic Missile):** she leans into the thrust, the staff held forward in both paws with the orb leading. The near arm is a hand-drawn patch: the sleeve lit along its top, an elbow crease, the gold cuff with its cloth hanging below the wrist. Three darts of force fly from the orb at the enemy, each with a white-hot head, a gold body and a fading tail.
+- **Cast (Ward, Lightning Storm, Aegis):** the near arm lifts the staff high, the sleeve slipped back to the cuff and her black-furred forearm bare. The orb blazes with short rays and sparks. The far arm is raised straight up, the paw open, with motes of light.
+- **Shadow:** new.
+
+**Where it departs from the user's art:**
+- The fur is a dark slate-black, not pure black. That's her guest look's lift (`GUEST_PAL`), so her head parts from the ink outline at 1x.
+- The robe is the approved map sprite's lighter charcoal (a neutral grey lit warm), not the painting's near-black, so the cat and the robe part.
+- The darts are gold and white, the orb's own light. The user's art doesn't show the spell.
+- From behind, only a sliver of her face shows (grammar §7).
+- The scroll in the painting isn't drawn. The approved map sprite has none either.
+
+**Measured** (`python3 -I measure.py sombra`):
+
+| Frame | Silhouette IoU vs base | Ink IoU vs base |
+|---|---|---|
+| idle (Tyrin 4) | 0.63 | 0.14 |
+| attack (Tyrin 7) | 0.64 | 0.12 |
+| cast (Tyrin 6) | 0.64 | 0.13 |
+
+- **All three** are inside the range for an SF2 character's closest other character in a similar pose (attack frames: silhouette 0.46–0.64, max 0.67; ink 0.11–0.16, max 0.18). `study.py` lists Kazin's sorcerer row but not Tyrin's (the same body), so measure.py reads the idle against the attack range too. It's also inside the idle range (0.59–0.84, 0.15–0.27).
+- **Her own robe (the D-103 overlap fix, built in):**
+  - **Idle:** an A-line, the back flaring 3 px and the front 2 px toward the hem, with my own mantle edge where the base's trim was. It was 0.65 and 0.27.
+  - **Cast:** the robe 3 columns slimmer below the mantle, its back flare cut so it falls straight, the front flaring 3 px, and the body leaning 4 px toward the enemy. It was 0.67 and 0.27.
+  - **Attack:** the cloak's sweep is cut (hers is a mantle, not a cape), and her back slopes from the nape to the hip.
+- **Edge ink:** 94.7–98.3%, under SF2's 99.4%. The whiskers, the darts' tails and the cast's sparks are unringed light on the edge.
+- **Ink share:** 25.5–30%, near SF2's p10: broad cloth.
+- **Cluster:** 4.8–5.2 px, over SF2's p90 (3.0) and inside its maximum (5.8): the robe and the fur are broad.
+- **Height:** 64–87; the cast's is with the orb overhead.
 
 ## Provenance: Lady Rowena, guest look, pass 1 (D-103)
 

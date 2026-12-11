@@ -410,7 +410,8 @@
     {
      "name": "Sombra",
      "png": "tools/art-battle/out/sombra-battle.png",
-     "status": "review"
+     "status": "review",
+     "note": "pass 2, a spell caster on Tyrin's sorcerer row (D-501); pass 1 sent back"
     },
     {
      "name": "Lady Rowena",
