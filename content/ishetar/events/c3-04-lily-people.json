@@ -349,6 +349,7 @@
         "do": "ask",
         "line": {
           "label": "Ambrosia",
+          "portrait": "ambrosia",
           "text": "Ishetar is far, but my roots reach farther. Shall I send you home?"
         },
         "choices": [

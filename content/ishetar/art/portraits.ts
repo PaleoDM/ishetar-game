@@ -18,6 +18,16 @@ import tibbetsPortrait from './sprites/miss-tibbets-portrait.json';
 import karethPortrait from './sprites/kareth-portrait.json';
 import spriggPortrait from './sprites/sprigg-portrait.json';
 import pintoPortrait from './sprites/pinto-portrait.json';
+import greensongPortrait from './sprites/greensong-portrait.json';
+import azirssaPortrait from './sprites/azirssa-portrait.json';
+import morganaPortrait from './sprites/morgana-portrait.json';
+import mortyPortrait from './sprites/morty-portrait.json';
+import cyrenaPortrait from './sprites/cyrena-portrait.json';
+import th0lPortrait from './sprites/th0l-portrait.json';
+import sylvariePortrait from './sprites/sylvarie-portrait.json';
+import solaraPortrait from './sprites/solara-portrait.json';
+import gorbaPortrait from './sprites/gorba-portrait.json';
+import ambrosiaPortrait from './sprites/ambrosia-portrait.json';
 
 /**
  * PORTRAITS. MISS TIBBETS hosts save select (D-081) with a bust, not a sprite (D-085), sized for the
@@ -341,7 +351,7 @@ interface PortraitData {
   /** `talking` and `closed` are optional (D-205): the five heroes ship one still frame, and a portrait without them is simply never animated. */
   frames: { neutral: string[]; talking?: string[]; closed?: string[] };
 }
-const PORTRAITS: readonly PortraitData[] = [lyraPortrait, azraelPortrait, rookerPortrait, thumpPortrait, vicasPortrait, tibbetsPortrait, rowenaPortrait, merisPortrait, vessanPortrait, sombraPortrait, hrothgarPortrait, quetziPortrait, vespaPortrait, karethPortrait, spriggPortrait, pintoPortrait];
+const PORTRAITS: readonly PortraitData[] = [lyraPortrait, azraelPortrait, rookerPortrait, thumpPortrait, vicasPortrait, tibbetsPortrait, rowenaPortrait, merisPortrait, vessanPortrait, sombraPortrait, hrothgarPortrait, quetziPortrait, vespaPortrait, karethPortrait, spriggPortrait, pintoPortrait, greensongPortrait, azirssaPortrait, morganaPortrait, mortyPortrait, cyrenaPortrait, th0lPortrait, sylvariePortrait, solaraPortrait, gorbaPortrait, ambrosiaPortrait]; // Chapter 3's ten from the user's paintings (D-399, D-423)
 
 /** The art ids whose portrait is the approved one. */
 export const APPROVED_PORTRAIT_IDS: readonly string[] = PORTRAITS.map((p) => p.id);

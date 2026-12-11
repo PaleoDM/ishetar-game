@@ -551,21 +551,17 @@
     "ambrosia": {
       "map": "map-ambrosia",
       "portrait": "face-ambrosia-lg",
-      "placeholder": true
+      "placeholder": [
+        "map"
+      ]
     },
     "th0l": {
       "map": "map-th0l",
-      "portrait": "face-th0l-lg",
-      "placeholder": [
-        "portrait"
-      ]
+      "portrait": "face-th0l-lg"
     },
     "cyrena": {
       "map": "map-cyrena",
-      "portrait": "face-cyrena-lg",
-      "placeholder": [
-        "portrait"
-      ]
+      "portrait": "face-cyrena-lg"
     },
     "greensong": {
       "map": "map-greensong",
@@ -578,7 +574,8 @@
       },
       "placeholder": [
         "face"
-      ]
+      ],
+      "portrait": "face-greensong-lg"
     },
     "azirsa-hag": {
       "map": "map-azirsa-hag",
@@ -651,8 +648,7 @@
         "top": 42
       },
       "placeholder": [
-        "face",
-        "portrait"
+        "face"
       ],
       "portrait": "face-solara-lg"
     },
@@ -905,7 +901,8 @@
       "placeholder": [
         "battle",
         "face"
-      ]
+      ],
+      "portrait": "face-morty-lg"
     },
     "dagas": {
       "map": "map-dagas",
@@ -1587,7 +1584,8 @@
       "map": "map-thorny"
     },
     "gorba": {
-      "map": "map-gorba"
+      "map": "map-gorba",
+      "portrait": "face-gorba-lg"
     },
     "azirssa": {
       "map": "map-azirssa",
@@ -1600,7 +1598,8 @@
       },
       "placeholder": [
         "face"
-      ]
+      ],
+      "portrait": "face-azirssa-lg"
     },
     "morgana": {
       "map": "map-morgana",
@@ -1613,7 +1612,8 @@
       },
       "placeholder": [
         "face"
-      ]
+      ],
+      "portrait": "face-morgana-lg"
     },
     "sylvarie": {
       "map": "map-sylvarie",
@@ -1626,7 +1626,8 @@
       },
       "placeholder": [
         "face"
-      ]
+      ],
+      "portrait": "face-sylvarie-lg"
     },
     "redcap": {
       "map": "map-redcap",

@@ -7,7 +7,7 @@ import { BackdropKey, HeroKey, IconKey, IllustrationKey, MonsterKey, OverlayKey,
 import { NPC_IDS, NPC_WALKERS, npcFrames, npcPalette } from './npcs';
 import { tileImg } from './tiles';
 import { MONSTER_IDS, MONSTER_PALETTES, monsterFrames } from './monsters';
-import { APPROVED_PORTRAIT_IDS, ANIMATED_PORTRAIT_IDS, BUST_H, BUST_W, TIBBETS_BUSTS, TIBBETS_PAL } from './portraits';
+import { APPROVED_PORTRAIT_IDS, ANIMATED_PORTRAIT_IDS, approvedPortraitKey, BUST_H, BUST_W, TIBBETS_BUSTS, TIBBETS_PAL } from './portraits';
 import { APPROVED_MAP_IDS, FACE_FROM_MAP, HERO_BATTLE_IDS, MONSTER_BATTLE_IDS, MONSTER_MAP_IDS, NPC_MAP_IDS } from './sprites';
 import { heroPlaceholderKeys, placeholderFrames, placeholderPalettes } from './placeholders';
 import { HEROES } from './refs';
@@ -120,6 +120,7 @@ describe('ishetar title art and portraits', () => {
       ...Object.values(BackdropKey),
       ...Object.values(ObjectKey),
       ...NPC_IDS.map((id) => HeroKey.portrait(id)),
+      ...APPROVED_PORTRAIT_IDS.map((id) => approvedPortraitKey(id)), // generatePortraits draws every approved portrait, monsters' too (Chapter 3's witches, D-423)
       ...NPC_WALKERS.map((id) => MonsterKey.map(id)),
       ...NPC_MAP_IDS.map((id) => MonsterKey.map(id)), // the approved townsfolk, and the Villager Male (Q-33), which has no stand-in
       ...MONSTER_IDS.flatMap((id) => [MonsterKey.map(id), MonsterKey.battle(id), MonsterKey.face(id)]),
@@ -143,7 +144,7 @@ describe('approved portraits (Q-21, D-205)', () => {
   const all = import.meta.glob<Portrait>('./sprites/*-portrait.json', { eager: true, import: 'default' });
   const files = Object.keys(all).map((k) => k.replace('./sprites/', ''));
   const load = (f: string) => all[`./sprites/${f}`];
-  const STILLS = ['lyra', 'azrael', 'rooker', 'thump', 'vicas', 'miss-tibbets', 'rowena', 'sombra', 'meris', 'vessan', 'hrothgar', 'quetzi', 'vespa', 'kareth', 'sprigg', 'pinto'];
+  const STILLS = ['lyra', 'azrael', 'rooker', 'thump', 'vicas', 'miss-tibbets', 'rowena', 'sombra', 'meris', 'vessan', 'hrothgar', 'quetzi', 'vespa', 'kareth', 'sprigg', 'pinto', 'greensong', 'azirssa', 'morgana', 'morty', 'cyrena', 'th0l', 'sylvarie', 'solara', 'gorba', 'ambrosia'];
 
   it('every portrait is exactly 48x64 with a neutral frame, keyed over its palette or full-colour; talking and closed are optional but come as a pair', () => {
     expect(files.map((f) => load(f).id).sort()).toEqual([...APPROVED_PORTRAIT_IDS].sort());
@@ -165,7 +166,7 @@ describe('approved portraits (Q-21, D-205)', () => {
     }
   });
 
-  it('the five heroes and the eleven NPCs ship one full-colour still frame (D-205, D-242, D-245), so no portrait animates', () => {
+  it('the five heroes and the twenty-one NPCs ship one full-colour still frame (D-205, D-242, D-245, D-423), so no portrait animates', () => {
     for (const id of STILLS) {
       const d = load(`${id}-portrait.json`);
       expect(Object.keys(d.frames), id).toEqual(['neutral']);

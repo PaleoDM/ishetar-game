@@ -298,8 +298,8 @@ describe('portraits (notes 9, 25)', () => {
     expect(messages(checkPortraits(e, catalog)).join('\n')).toMatch(/has no portrait in the art pack/);
   });
 
-  it('lists the sixteen approved portraits (Kareth, Sprigg and Pinto from D-245)', () => {
-    expect([...c.approvedPortraits!].sort()).toEqual(['azrael', 'hrothgar', 'kareth', 'lyra', 'meris', 'miss-tibbets', 'pinto', 'quetzi', 'rooker', 'rowena', 'sombra', 'sprigg', 'thump', 'vespa', 'vessan', 'vicas']);
+  it('lists the twenty-six approved portraits (Kareth, Sprigg and Pinto from D-245; the ten of Chapter 3 from D-423)', () => {
+    expect([...c.approvedPortraits!].sort()).toEqual(['ambrosia', 'azirssa', 'azrael', 'cyrena', 'gorba', 'greensong', 'hrothgar', 'kareth', 'lyra', 'meris', 'miss-tibbets', 'morgana', 'morty', 'pinto', 'quetzi', 'rooker', 'rowena', 'solara', 'sombra', 'sprigg', 'sylvarie', 'th0l', 'thump', 'vespa', 'vessan', 'vicas']);
   });
 });
 

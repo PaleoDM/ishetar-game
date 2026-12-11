@@ -1,6 +1,6 @@
 """The twenty-six portraits (the five heroes, D-205; eight NPCs, D-242; 2026-12-01; Kareth, Sprigg and Pinto, D-245, 2026-12-04; Chapter 3's ten, D-423): straight shrinks of the user's own paintings, every colour kept.
 
-    python3 -I shrink.py        # writes content/ishetar/art/sprites/<id>-portrait.json for each in CUTS, and drafts/<id>-portrait.json for CH3
+    python3 -I shrink.py        # writes content/ishetar/art/sprites/<id>-portrait.json for each in CUTS and CH3
 
 Each painting (Archive/Ishetar Web Game/Art Assets/Character Portraits or Monster Portraits, or paintings/ beside this tool) is cropped to the user's chosen cut
 (x0, y0, x1, y1, all 3:4) and resized to 48x64 with Lanczos. No palette, no pixelating, no hand edits. One frame only: no talking
@@ -49,10 +49,7 @@ CUTS = {
 }
 
 # Chapter 3's ten (D-399's paintings; D-423, 2026-12-04, "All Cs please": the widest cut of three, inside the painted ring).
-# Nothing of Chapter 3 goes live yet (D-422), so these are written to drafts/ beside this tool, outside content/, where the game and
-# its tests never see them. Wiring them at Chapter 3's build: move the entries into CUTS, add the ids to approved-portraits.json
-# and import them in portraits.ts.
-DRAFTS = os.path.join(HERE, "drafts")
+# Wired with Chapter 3 (2026-12-10): written to content/ like the rest, listed in approved-portraits.json and imported in portraits.ts.
 CH3 = {
     "greensong": ("greensong.png", (72, 50, 204, 226), LOCAL),
     "azirssa": ("azirssa.png", (73, 49, 205, 225), LOCAL),
@@ -79,8 +76,7 @@ def archive_root():
 def main():
     root = archive_root()
     os.makedirs(DEST, exist_ok=True)
-    jobs = [(art_id, cut, DEST) for art_id, cut in CUTS.items()] + [(art_id, cut, DRAFTS) for art_id, cut in CH3.items()]
-    os.makedirs(DRAFTS, exist_ok=True)
+    jobs = [(art_id, cut, DEST) for art_id, cut in {**CUTS, **CH3}.items()]
     for art_id, (name, box, *folder), dest in jobs:
         assert abs((box[2] - box[0]) * 4 - (box[3] - box[1]) * 3) <= 4, (art_id, "the cut is not 3:4")  # a pixel of rounding is the user's cut
         path = os.path.join(folder[0], name) if folder and folder[0] == LOCAL else os.path.join(root, folder[0] if folder else SUB, name)

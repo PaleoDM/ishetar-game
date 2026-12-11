@@ -91,6 +91,7 @@
     "lines": [
       {
         "label": "Ambrosia",
+        "portrait": "ambrosia",
         "text": "Mmm... I'm as old as this land, young ones. I remember when the twins watched over the temple. My roots run so deep that sometimes, far below, I can still feel them stirring."
       }
     ]
@@ -100,6 +101,7 @@
     "lines": [
       {
         "label": "Ambrosia",
+        "portrait": "ambrosia",
         "text": "Mmm... Greensong's magic is rot and thorns, young ones. Her spores will sicken you, and her vines will hold you fast. Even my roots shrink from her."
       }
     ]
@@ -109,6 +111,7 @@
     "lines": [
       {
         "label": "Ambrosia",
+        "portrait": "ambrosia",
         "text": "Mmm... the land breathes easy again, young ones. I can feel the sisters' magic in my roots, warm and whole."
       }
     ]
@@ -118,6 +121,7 @@
     "lines": [
       {
         "label": "Ambrosia",
+        "portrait": "ambrosia",
         "text": "Then close your eyes, young ones. The roots will carry you."
       }
     ]
@@ -127,6 +131,7 @@
     "lines": [
       {
         "label": "Ambrosia",
+        "portrait": "ambrosia",
         "text": "Take your time. The garden will wait."
       }
     ]
