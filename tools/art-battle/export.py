@@ -59,7 +59,8 @@ CH2_MONSTERS = [
 # the user ("pretty bad but leave it for now") until the user draws a model. They are drawn the SF2 way, facing LEFT; the
 # engine's heroes face RIGHT (they stand on the left), so they are mirrored like the monsters.
 HEROES = [("lyra", "lyra"), ("rooker", "rooker"), ("azrael", "azrael"), ("thump", "thump"), ("vicas", "vicas"),
-          ("sprigg", "sprigg")]  # Elder Sprigg, Chapter 2's first guest hero: approved as drawn (D-245); not yet wired
+          ("sprigg", "sprigg"),  # Elder Sprigg, Chapter 2's first guest hero: approved as drawn (D-245)
+          ("sombra", "sombra-guest")]  # Sombra, Chapter 3's guest, pass 2, a spell caster (D-501, D-502)
 DEST = os.path.normpath(os.path.join(HERE, "..", "..", "content", "ishetar", "art", "sprites"))
 ENGINE_ORDER = ["idle0", "idle1", "attack0", "attack1", "attack2", "cast0", "cast1", "hurt"]
 

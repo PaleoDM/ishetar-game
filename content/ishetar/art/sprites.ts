@@ -70,6 +70,7 @@ import dummyHatBattle from './sprites/training-dummy-hat-battle.json';
 import divineWispDarkBattle from './sprites/divine-wisp-dark-battle.json';
 import spriggMon from './sprites/sprigg-map.json';
 import spriggBattle from './sprites/sprigg-battle.json';
+import sombraGuestBattle from './sprites/sombra-guest-battle.json';
 import lyraBattle from './sprites/lyra-battle.json';
 import rookerBattle from './sprites/rooker-battle.json';
 import azraelBattle from './sprites/azrael-battle.json';
@@ -265,7 +266,7 @@ export const monsterBattlePalette = (id: string): Palette => {
  * until they draw a model for him. Exported by tools/art-battle/export.py, mirrored to the engine's hero facing, RIGHT.
  * Winged Azrael shares Azrael's battle key (`bat-azrael`) in the catalog.
  */
-const HERO_BATTLE_DATA: readonly BattleSpriteData[] = [lyraBattle, rookerBattle, azraelBattle, thumpBattle, vicasBattle, spriggBattle]; // Sprigg, the Chapter 2 guest (D-103 pass 1, mirrored to face right), is a hero here too
+const HERO_BATTLE_DATA: readonly BattleSpriteData[] = [lyraBattle, rookerBattle, azraelBattle, thumpBattle, vicasBattle, spriggBattle, sombraGuestBattle]; // Sprigg, the Chapter 2 guest (D-103 pass 1, mirrored to face right), is a hero here too; so is Sombra, Chapter 3's (pass 2, D-501, D-502)
 export const HERO_BATTLE_IDS: readonly string[] = HERO_BATTLE_DATA.map((d) => d.id);
 
 const heroBattleData = (id: string): BattleSpriteData => {

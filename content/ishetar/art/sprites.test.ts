@@ -148,8 +148,8 @@ describe('ishetar monster attack-scene sprites (Q-20)', () => {
 });
 
 describe("ishetar heroes' attack-scene sprites (D-126, D-137)", () => {
-  it('wires all five heroes and the guest Sprigg, and no hero lists its attack-scene sprite as a stand-in', () => {
-    expect([...HERO_BATTLE_IDS].sort()).toEqual(['azrael', 'lyra', 'rooker', 'sprigg', 'thump', 'vicas']);
+  it('wires all five heroes and the guests Sprigg and Sombra, and no hero lists its attack-scene sprite as a stand-in', () => {
+    expect([...HERO_BATTLE_IDS].sort()).toEqual(['azrael', 'lyra', 'rooker', 'sombra-guest', 'sprigg', 'thump', 'vicas']);
     for (const id of [...HERO_BATTLE_IDS, 'azrael-winged']) {
       const c = chars[id];
       expect(c.battle, id).toBe(`bat-${id === 'azrael-winged' ? 'azrael' : id}`);
