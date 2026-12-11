@@ -72,7 +72,11 @@ function supportCutaway(s: BattleState, r: ActionResult, t: TargetResult): Cutaw
 export function cutawayFor(s: BattleState, r: ActionResult, t: TargetResult): CutawayRequest | null {
   if (!r.ok) return null;
   if (!t.roll && (t.outcome === 'heal' || t.outcome === 'restore' || t.outcome === 'buff')) return supportCutaway(s, r, t);
-  if (!r.abilityId || !t.roll) return null;
+  if (!r.abilityId) return null;
+  const ability = getAbility(r.abilityId);
+  // An ability that never rolls but deals damage (Magic Missile, D-461) still plays its exchange: it always hits, so no roll line.
+  const sureHit = !t.roll && ability.roll === 'none' && t.damage > 0;
+  if (!t.roll && !sureHit) return null;
   const actor = s.units.find((u) => u.id === r.actorId);
   const target = s.units.find((u) => u.id === t.unitId);
   if (!actor || !target || actor.side === target.side) return null;
@@ -86,9 +90,10 @@ export function cutawayFor(s: BattleState, r: ActionResult, t: TargetResult): Cu
     left,
     right,
     attackerSide: heroAttacks ? 'left' : 'right',
-    ability: { name: getAbility(r.abilityId).name, kind: t.roll.kind === 'attack' ? 'attack' : 'spell', fx: fxArt(r.fx) },
+    // a sure hit plays as an attack when it's the free attack (cost 0), else as a spell
+    ability: { name: ability.name, kind: t.roll ? (t.roll.kind === 'attack' ? 'attack' : 'spell') : ability.cost === 0 ? 'attack' : 'spell', fx: fxArt(r.fx) },
     outcome: {
-      rollText: t.roll.text,
+      rollText: t.roll?.text ?? '',
       resultText: resultText(t),
       damage: t.damage,
       crit: t.outcome === 'crit',

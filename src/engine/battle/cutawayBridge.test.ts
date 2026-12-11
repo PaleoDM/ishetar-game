@@ -1,6 +1,6 @@
 /** The cutaway's outcome carries what a cleanse removed, so its line says so instead of "It has no effect." */
 import { beforeAll, expect, it } from 'vitest';
-import { applyCondition, createBattleFromUnits, createHeroUnit, createRng, newHeroProgress, resolveAction } from '../../rules';
+import { applyCondition, createBattleFromUnits, createHeroUnit, createMonsterUnit, createRng, newHeroProgress, resolveAction, scriptedRng } from '../../rules';
 import { useTestEngine } from '../testing';
 import { cutawayFor } from './cutawayBridge';
 
@@ -40,4 +40,18 @@ it('every other buff and heal is as it was: no effect, and the condition names t
   const req = cutawayFor(b, bark, bark.targets[0]!);
   expect(req?.ability.fx).toBeNull();
   expect(req?.outcome.resultText).toBe('BARKSKIN');
+});
+
+it('Magic Missile, which never rolls, still plays its attack scene: a sure hit with its damage and no roll line (D-461)', () => {
+  const sombra = createHeroUnit(newHeroProgress('sombra', 5), { x: 1, y: 1 }, { id: 'sombra', name: 'Sombra' });
+  const foe = createMonsterUnit('redcap', { x: 3, y: 1 }, { id: 'r', name: 'Redcap' });
+  const s = createBattleFromUnits({ width: 8, height: 4, units: [sombra, foe] });
+  const r = resolveAction(s, 'sombra', { type: 'ability', abilityId: 'magic-missile', target: { x: 3, y: 1 } }, scriptedRng([2, 2, 2]));
+  expect(r.ok).toBe(true);
+  const req = cutawayFor(s, r, r.targets[0]!);
+  expect(req).not.toBeNull();
+  expect(req?.ability.name).toBe('Magic Missile');
+  expect(req?.ability.kind).toBe('attack'); // her free attack plays her attack pose
+  expect(req?.attackerSide).toBe('left');
+  expect(req?.outcome).toMatchObject({ rollText: '', resultText: 'HIT!', damage: 6, missed: false, crit: false });
 });
